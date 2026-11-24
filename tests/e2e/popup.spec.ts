@@ -44,6 +44,8 @@ test('the pop-up stays inside a 320 px wide screen for pins at both edges', asyn
     const box = await page.locator('#bx-pop').boundingBox();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(700);
     await page.keyboard.press('Escape');
   }
 });
@@ -71,6 +73,7 @@ test('a pin that must not be used shows its warning, not a code to type', async 
   await expect(pop).toBeVisible();
   await expect(pop).toContainText('Do not use');
   await expect(pop).not.toContainText('In code');
+  await expect(pop).toContainText('Leave it unconnected');
 });
 
 test('a tap on a pill or a pad opens the pop-up, a tap elsewhere closes it', async ({ page, isMobile }) => {
@@ -109,5 +112,57 @@ test('Enter on a pin goes to its row in the pin list', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('#pin-vp')).toBeFocused();
   await expect(page.locator('#pin-vp')).toBeInViewport();
+  await expect(page.locator('#bx-pop')).toBeHidden();
+});
+
+type Box = { x: number; y: number; width: number; height: number };
+function expectBeside(pop: Box, pill: Box, vw: number, vh: number) {
+  expect(pop.x).toBeGreaterThanOrEqual(0);
+  expect(pop.y).toBeGreaterThanOrEqual(0);
+  expect(pop.x + pop.width).toBeLessThanOrEqual(vw);
+  expect(pop.y + pop.height).toBeLessThanOrEqual(vh);
+  const overlapY = pop.y < pill.y + pill.height && pop.y + pop.height > pill.y;
+  const beside = pop.x >= pill.x + pill.width - 1 || pop.x + pop.width <= pill.x + 1;
+  const above = pop.y + pop.height <= pill.y + 1;
+  const below = pop.y >= pill.y + pill.height - 1;
+  expect((overlapY && beside) || above || below).toBe(true);
+}
+
+test('after a long jump the pop-up sits beside the pin that took focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto(url);
+  await page.locator('#stage svg .pill.pn[tabindex="0"]').focus();
+  await page.keyboard.press('End');
+  const pill = page.locator('#stage svg .pill.pn:focus');
+  await expect(page.locator('#bx-pop')).toBeVisible();
+  await page.waitForTimeout(150);
+  expectBeside((await page.locator('#bx-pop').boundingBox())!, (await pill.boundingBox())!, 1280, 600);
+});
+
+test('the pop-up follows its pin when the page scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(url);
+  await page.locator('#stage svg .pill.pn[data-pin="io12"]').focus();
+  await page.mouse.wheel(0, 120);
+  await page.waitForTimeout(300);
+  const pill = page.locator('#stage svg .pill.pn[data-pin="io12"]');
+  await expect(page.locator('#bx-pop')).toBeVisible();
+  expectBeside((await page.locator('#bx-pop').boundingBox())!, (await pill.boundingBox())!, 1280, 900);
+});
+
+test('moving the pointer away from the pin and the pop-up hides it', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'pointer only');
+  await page.goto(url);
+  await page.locator('#stage svg .pad.pn[data-pin="io12"]').hover();
+  await expect(page.locator('#bx-pop')).toBeVisible();
+  await page.mouse.move(900, 40);
+  await expect(page.locator('#bx-pop')).toBeHidden();
+});
+
+test('Tab from a pill to a key button closes the pop-up', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('#stage svg .pill.pn[tabindex="0"]').focus();
+  await expect(page.locator('#bx-pop')).toBeVisible();
+  await page.keyboard.press('Tab');
   await expect(page.locator('#bx-pop')).toBeHidden();
 });

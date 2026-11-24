@@ -17,6 +17,16 @@ describe('placePop', () => {
     expect(at.left).toBeGreaterThanOrEqual(8);
     expect(at.left + pop.width).toBeLessThanOrEqual(312);
   });
+  it('stays inside the viewport even when the target is outside it', () => {
+    const narrow = { width: 320, height: 700 };
+    for (const top of [-300, 896, 2000]) {
+      const at = placePop({ left: 40, top, width: 40, height: 14 }, { width: 304, height: 160 }, narrow);
+      expect(at.top).toBeGreaterThanOrEqual(8);
+      expect(at.top + 160).toBeLessThanOrEqual(692);
+      expect(at.left).toBeGreaterThanOrEqual(8);
+      expect(at.left + 304).toBeLessThanOrEqual(312);
+    }
+  });
   it('goes above when there is no room below either', () => {
     const at = placePop({ left: 140, top: 700, width: 20, height: 20 }, pop, { width: 320, height: 740 });
     expect(at.top).toBe(532);

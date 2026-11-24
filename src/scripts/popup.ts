@@ -16,14 +16,14 @@ export function placePop(target: Box, pop: Size, view: Size, gap = 8): { left: n
   const across = clamp(target.top + target.height / 2 - pop.height / 2, MARGIN, maxTop);
   const along = clamp(target.left + target.width / 2 - pop.width / 2, MARGIN, maxLeft);
   const right = target.left + target.width + gap;
-  if (right <= maxLeft) return { left: right, top: across };
+  if (right <= maxLeft) return { left: Math.max(right, MARGIN), top: across };
   const left = target.left - gap - pop.width;
   if (left >= MARGIN) return { left, top: across };
+  // Below, then above, then wherever it fits. Even a target outside the viewport gives a position inside it.
   const below = target.top + target.height + gap;
-  if (below <= maxTop) return { left: along, top: below };
+  if (below <= maxTop) return { left: along, top: Math.max(below, MARGIN) };
   const above = target.top - gap - pop.height;
-  if (above >= MARGIN) return { left: along, top: above };
-  return { left: along, top: across };
+  return { left: along, top: clamp(above >= MARGIN ? above : across, MARGIN, maxTop) };
 }
 
 /**
@@ -146,7 +146,7 @@ export function initPopups(root: Document = document): void {
     clearTimeout(timer);
     const id = (anchor as HTMLElement | SVGElement).dataset.pin!;
     const info = pins[id];
-    if (!info) return;
+    if (!info) { hide(); return; }
     if (open?.id !== id || open.anchor !== anchor) {
       open?.anchor.closest('.pill')?.removeAttribute('aria-describedby');
       const tone = [...anchor.classList].find((c) => /^c-/.test(c)) ?? 'c-control';
@@ -156,6 +156,17 @@ export function initPopups(root: Document = document): void {
     }
     showPop(pop, anchor);
   };
+  // The pop-up is fixed to the viewport, so it is placed again when the pin moves under it.
+  let frame = 0;
+  const follow = (): void => {
+    if (open === null || pop.hidden || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (open !== null && !pop.hidden) showPop(pop, open.anchor);
+    });
+  };
+  window.addEventListener('scroll', follow, { capture: true, passive: true });
+  window.addEventListener('resize', follow);
   const pinAt = (t: EventTarget | null): Element | null => (t instanceof Element ? t.closest(PIN) : null);
   const inStage = (e: Element | null): e is Element => !!e && stage.contains(e);
 
@@ -183,9 +194,10 @@ export function initPopups(root: Document = document): void {
   // Touch: a tap on a pin, or just beside it, opens it. The pills are smaller than a finger.
   stage.addEventListener('click', (e) => {
     let pin = pinAt(e.target);
-    if (!pin && (e as PointerEvent).pointerType === 'touch') {
+    const drawing = stage.querySelector('svg');
+    if (!pin && (e as PointerEvent).pointerType === 'touch' && drawing?.contains(e.target as Node)) {
       let best = 18; // px
-      for (const p of stage.querySelectorAll(PIN)) {
+      for (const p of drawing.querySelectorAll(PIN)) {
         const r = p.getBoundingClientRect();
         const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
         if (d < best) { best = d; pin = p; }
@@ -207,10 +219,12 @@ export function initPopups(root: Document = document): void {
     if (!pin || !pin.matches('.pill')) return;
     for (const p of pills) p.setAttribute('tabindex', p === pin ? '0' : '-1');
     show(pin);
+    follow(); // focus() scrolls the pill into view after this event, so place the pop-up again then
   });
   stage.addEventListener('focusout', (e) => {
     const to = e.relatedTarget as Node | null;
-    if (moving || overPop || (to && (stage.contains(to) || pop.contains(to)))) return;
+    const toPill = to instanceof Element && stage.contains(to) && to.matches('.pill');
+    if (moving || overPop || toPill || (to && pop.contains(to))) return;
     hide();
   });
   stage.addEventListener('keydown', (e) => {
@@ -237,10 +251,13 @@ export function initPopups(root: Document = document): void {
     const id = open?.id;
     hide();
     const pill = id ? pillOf(id) : undefined;
-    if (pill && root.activeElement !== pill) {
+    const at = root.activeElement;
+    // Back to the pin only when focus was in the drawing (or the pop-up); never pull it in from elsewhere.
+    if (pill && at !== pill && at && (stage.contains(at) || pop.contains(at))) {
       moving = true;
       pill.focus();
       moving = false;
+      for (const p of pills) p.setAttribute('tabindex', p === pill ? '0' : '-1');
     }
   });
 }
