@@ -17,7 +17,7 @@ outside it, rendered there, and only measurements were written down.
 | File | Link | What was read | Licence |
 |---|---|---|---|
 | Dimensions drawing, 1 page (AutoCAD 2016 export, created 2023-06-28) | https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf | Board outline, header rows, module and antenna, and the outlines of every part on the top face | The file carries no licence, copyright or terms text. No open licence was found. Linked, not copied. |
-| PCB layout, 6 pages | https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_pcb_layout.pdf | Reference designators and pad centres (pages 1, 2 and 5); top silkscreen (page 5) | The file carries no licence, copyright or terms text. No open licence was found. Linked, not copied. Not listed in `board.json` sources (the source list there is fixed); cited here. |
+| PCB layout, 6 pages | https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_pcb_layout.pdf | Reference designators and pad centres (pages 1, 2 and 5); top silkscreen (page 5) | The file carries no licence, copyright or terms text. No open licence was found. Linked, not copied. Listed in `board.json` sources as `devkitc-v4-pcb-layout`, for the board-size conflict. |
 | ESP32-WROOM-32E datasheet v2.1, Figure 10, page 40 | https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf | Module size, module board thickness, metal can size and position | Page 52: "Copyright © 2026 Espressif Systems (Shanghai) Co., Ltd. All rights reserved." and "No licenses express or implied ... are granted herein." Numbers only were read. |
 | Schematic, 1 sheet | https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf | Which designator is which part (U1 bridge, U2 regulator, D1 power LED, SW1 on IO0, SW2 on EN), via the registry facts | The file carries no licence text. Linked, not copied. |
 
@@ -79,8 +79,6 @@ unfitted ESP32-WROVER footprint (U3 on the layout and schematic), not the fitted
 Not modelled: the auto-program transistors Q1 and Q2, diodes D3 to D6, and the resistors and
 capacitors. The brief asks only for the eight shapes above.
 
-## Known but not shown on the page
-
 ## IO0 is not tagged as an analog input
 
 GPIO0 is ADC2 channel 1 on the chip, so the approved mockup tagged IO0 Analog in* like the
@@ -89,6 +87,8 @@ Hardware Limitations, says: "ESP32-DevKitC: GPIO0 cannot be used in oneshot mode
 DevKit has used it for auto-flash" (source `idf-adc-oneshot`). The pin's note says so, and the
 Wi-Fi watch-out now lists nine pins instead of ten. `ADC2_CH1` stays in its functions, because
 that is what the chip's pin is.
+
+## Known but not shown on the page
 
 These are in the research file with sources but have no place in the approved copy:
 

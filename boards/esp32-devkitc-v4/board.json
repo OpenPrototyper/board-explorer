@@ -53,9 +53,9 @@
           "id": "io12", "name": "IO12", "printed": "12", "code": "12", "type": "I/O", "category": "digital",
           "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
           "functions": ["ADC2_CH5", "TOUCH_CH5", "MTDI"],
-          "warning": { "level": "careful", "text": "Read at reset. Must be low at reset. {esp32-datasheet} {esptool-boot-mode}" },
-          "note": "Read at reset. Keep it low while the board powers up.",
-          "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet", "esptool-boot-mode"]
+          "warning": { "level": "careful", "text": "Read at reset. Must be low at reset. {esp32-datasheet} {esptool-boot-mode} {idf-sd-pullup}" },
+          "note": "Read at reset. Keep it low at reset.",
+          "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet", "esptool-boot-mode", "idf-sd-pullup"]
         },
         { "id": "gnd-j2", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["devkitc-user-guide"] },
         { "id": "io13", "name": "IO13", "printed": "13", "code": "13", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }], "functions": ["ADC2_CH4", "TOUCH_CH4", "MTCK"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
@@ -152,7 +152,7 @@
     {
       "id": "read-at-reset",
       "title": "Five pins are read at reset",
-      "text": "IO0, IO2, IO5, IO12 and IO15 tell the chip how to start. A button, LED or sensor that holds one at the wrong level can stop it booting. IO12 must be low at that moment. {esp32-datasheet} {esptool-boot-mode}",
+      "text": "IO0, IO2, IO5, IO12 and IO15 tell the chip how to start. A button, LED or sensor that holds one at the wrong level can stop it booting {esp32-datasheet} {esptool-boot-mode}. IO12 must be low at that moment {idf-sd-pullup}.",
       "badge": "careful",
       "pins": ["io12", "io5", "io0", "io2", "io15"]
     },
@@ -219,7 +219,7 @@
       "id": "regulator",
       "name": "3.3 V regulator",
       "partNumber": "AMS1117-3.3",
-      "summary": "An AMS1117-3.3. It makes 3.3 V for the module from the 5 V that USB supplies. {devkitc-v4-schematic}",
+      "summary": "An AMS1117-3.3. It makes 3.3 V for the module from the 5 V supply. {devkitc-v4-schematic}",
       "shapes": [{ "kind": "regulator", "x": 4.95, "z": -0.13, "w": 6.5, "d": 7.0, "h": 1.8, "label": "Regulator" }],
       "src": ["devkitc-v4-schematic"]
     },
@@ -269,7 +269,7 @@
     },
     {
       "topic": "Board size",
-      "text": "The dimensions drawing gives 48.26 × 27.94 mm {devkitc-v4-dimensions}. The layout print rounds it to 48.2 × 27.9 mm. This sheet uses the drawing."
+      "text": "The dimensions drawing gives 48.26 × 27.94 mm {devkitc-v4-dimensions}. The layout print gives 48.2 × 27.9 mm {devkitc-v4-pcb-layout}. This sheet uses the drawing."
     }
   ],
   "sources": [
@@ -282,7 +282,9 @@
     { "key": "esp-faq-hardware", "label": "ESP-FAQ, hardware design", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html", "kind": "reference" },
     { "key": "idf-adc-oneshot", "label": "ESP-IDF Programming Guide, ADC oneshot mode driver", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_oneshot.html", "kind": "reference" },
     { "key": "esptool-boot-mode", "label": "esptool documentation, boot mode selection", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html", "kind": "reference" },
-    { "key": "arduino-pins", "label": "Arduino core for ESP32, pins_arduino.h for the esp32 variant", "publisher": "Espressif Systems", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h", "kind": "code" }
+    { "key": "arduino-pins", "label": "Arduino core for ESP32, pins_arduino.h for the esp32 variant", "publisher": "Espressif Systems", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h", "kind": "code" },
+    { "key": "devkitc-v4-pcb-layout", "label": "ESP32-DevKitC V4 PCB layout", "publisher": "Espressif Systems", "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_pcb_layout.pdf", "kind": "other" },
+    { "key": "idf-sd-pullup", "label": "ESP-IDF Programming Guide, SD pull-up requirements", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sd_pullup_requirements.html", "kind": "reference" }
   ],
   "checkedOn": "2026-11-24",
   "modelNote": "The drawing is measured from Espressif's dimension drawing and layout. Part positions are good to about half a millimetre."
