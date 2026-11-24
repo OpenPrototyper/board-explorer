@@ -1,0 +1,1741 @@
+{
+ "group": "strong-makers-b",
+ "docsPattern": "Four makers, four distinct recipes; inside each maker the layout is consistent.\n\nADAFRUIT (Feathers). Each product has a Learn guide at learn.adafruit.com/<slug> with fixed subpages: /pinouts (a prose tour of every pin and part, the PrettyPins PNG, and a link to the PrettyPins PDF) and /downloads (chip datasheet, the \"EagleCAD PCB files on GitHub\" repo, the Fritzing part, the PrettyPins PDF and SVG, the schematic and \"fab print\" as PNGs in inches, and sometimes a link to Adafruit_CAD_Parts for STEP). The shop page adafruit.com/product/<PID> has a \"Technical Details\" block with a dated \"Revision History\" and the product dimensions. The PCB repo github.com/adafruit/Adafruit-<Board>-PCB holds Eagle XML .brd/.sch (positions can be read directly), the PrettyPins PDF (text extractable), a README and license.txt. Pin numbers live in the Arduino core variant (adafruit/ArduinoCore-samd for SAMD, espressif/arduino-esp32 variants/adafruit_* for ESP32, earlephilhower/arduino-pico for RP2040) and in CircuitPython ports/<port>/boards/<board>/pins.c.\n\nSEEED (XIAO). wiki.seeedstudio.com/<Board_Getting_Started>/ is static Docusaurus HTML (source: github.com/Seeed-Studio/wiki-documents). It always has a Specification table, a Hardware overview, a \"Pin Map\" table (XIAO Pin | Function | Chip Pin | Alternate Functions | Description), a Strapping Pins section, and a Resources section at the bottom. The Resources links on files.seeedstudio.com point to the schematic PDF, a KiCad 9 \"SCH&PCB\" zip (.kicad_pcb, from which positions can be read directly), a pinout .xlsx, DXF files, a 3D model (a STEP zip or GrabCAD), and for newer boards a long Seeed datasheet PDF. Pin numbers live in espressif/arduino-esp32 variants/XIAO_*/pins_arduino.h. File names carry version and date (v1.3_..._260116 = 2026-01-16), but the version in a file name is not always the version inside the file.\n\nSIPEED (Tang). wiki.sipeed.com/hardware/en/tang/<Board>/<Board>.html is the board page, with example pages under /examples/. Images are often served from the zh path. The download station dl.sipeed.com/shareURL/TANG/<Board>/ is a JavaScript shell; the same tree is listed as JSON at dl.sipeed.com/fileList/TANG/<Board>/<folder>/, and files download from the same fileList path. The folders are numbered: 1_Specification (or 1_Datasheet), 2_Schematic, 3_Bit_number_map (KiCad interactive BOM + designator drawings), 4_Dimensional_drawing (PDF/DXF/DWG), 5_3D_file (STEP in .rar), and 6_Chip_Manual (Gowin datasheets and guides). File names carry the PCB number (3672, 3674), which is the board revision. There is no Arduino core; Sipeed's own constraint files (.cst) live in github.com/sipeed/TangNano-<board>-example, and a pinout image on the wiki gives header position, FPGA pin number, bank and bank voltage.\n\nDIGILENT (Basys). The reference wiki pages digilent.com/reference/programmable-logic/<board>/start and /reference-manual are HTML, and they return HTTP 403 to automated fetches. PDFs under digilent.com/reference/_media/reference/programmable-logic/<board>/ download fine (reference manual PDF, schematics). The shop page digilent.com/shop/<slug>/ is reachable and links the latest public schematic. Pin data is in github.com/Digilent/digilent-xdc (<Board>-Master.xdc) and Vivado board files in github.com/Digilent/vivado-boards/new/board_files/<board>/<rev>/ (board.xml, part0_pins.xml). No CAD, STEP or dimension drawing for the board was found.",
+ "authorities": [
+  {
+   "factKind": "Header pin order and which header a pin is on",
+   "source": "Adafruit: the Eagle .brd/.sch in the PCB repo (elements JP1 1x16 and JP3 1x12), cross-checked against the PrettyPins PDF. Seeed: the KiCad .kicad_pcb/.kicad_sch in the SCH&PCB zip plus the wiki Pin Map table and the pinout .xlsx. Sipeed: schematic sheet with J5/J6 plus the wiki pinout image (bank colours). Digilent: reference manual Pmod table (Table 6) plus the master XDC comments ('Sch name = JA1').",
+   "format": "Eagle 6/9 XML; KiCad 9 S-expression; PDF; WebP image; XDC text",
+   "note": "Sipeed's pin diagram and schematic have disagreed before (Tang Nano 20K); always cross-check them."
+  },
+  {
+   "factKind": "Number used in code / default I2C, SPI, UART, LED pins",
+   "source": "Adafruit SAMD: adafruit/ArduinoCore-samd variants/feather_m0/variant.cpp + variant.h. Adafruit ESP32-S3: espressif/arduino-esp32 variants/adafruit_feather_esp32s3*/pins_arduino.h. Adafruit RP2040: CircuitPython pins.c (Adafruit's own) and raspberrypi/pico-sdk boards/adafruit_feather_rp2040.h; the Arduino core used in Adafruit's guide is the community arduino-pico variants/adafruit_feather/pins_arduino.h. Seeed: espressif/arduino-esp32 variants/XIAO_ESP32C3 and XIAO_ESP32S3/pins_arduino.h. FPGA boards: no defaults; Sipeed .cst files in the example repo; Digilent Basys-3-Master.xdc and the Vivado board files (board.xml interfaces such as usb_uart, qspi_flash, sys_clock, reset).",
+   "format": "C/C++ header and source; Gowin .cst; Xilinx .xdc; Vivado board XML"
+  },
+  {
+   "factKind": "Pin alternate functions (ADC channel, touch, PWM, SERCOM, JTAG, strapping)",
+   "source": "The chip maker's datasheet (Microchip SAMD21, Raspberry Pi RP2040, Espressif ESP32-S3/C3, Gowin UG803 pinout, Xilinx). For a quick cross-check: Adafruit PrettyPins PDF (text extractable, lists ADC/SERCOM/timer per pin) and the Seeed wiki Pin Map table.",
+   "format": "PDF"
+  },
+  {
+   "factKind": "Board-level warnings (pins used by on-board parts, dividers, pull-ups, boot buttons)",
+   "source": "Adafruit Learn /pinouts page; Seeed wiki Hardware overview / Strapping Pins / Battery Usage sections and the Seeed datasheet (XIAO ESP32-S3 Series Datasheet ch. 3.5 and 6); Sipeed wiki 'Attention and Best Practices' plus schematic net names (suffix _1V8); Digilent reference manual sections 8 and 9.",
+   "format": "HTML / PDF"
+  },
+  {
+   "factKind": "Limits: supply range, regulator current, logic level, per-pin current, absolute maximum",
+   "source": "Board-level: Adafruit Learn /pinouts ('3.3V ... 500mA peak'); Seeed wiki Specification table, and for XIAO ESP32-S3 the Seeed datasheet Tables 6-1 to 6-3; Sipeed datasheet 'Working conditions'; Digilent reference manual section 1 (power) and 9 (Pmod 1 A). Chip-level (absolute maximum, per-pin drive): the chip maker's datasheet (Microchip DS40001882, RP2040 datasheet, Espressif ESP32-S3/C3 datasheets, Gowin DS117 Table 4-1, Xilinx for the Artix-7, not opened here).",
+   "format": "HTML / PDF"
+  },
+  {
+   "factKind": "Part numbers and which pins each part uses",
+   "source": "Element/footprint values in the board file (Eagle 'value', KiCad 'Value' property, iBOM BOM fields) and the schematic PDF. Digilent: schematic Rev D.1 (sheet 4, USB PROG/UART, is published blank).",
+   "format": "Eagle XML / KiCad / iBOM HTML / PDF"
+  },
+  {
+   "factKind": "Board outline, thickness, mounting holes, header and part positions",
+   "source": "Adafruit: Eagle .brd (layer 20 outline, <plain><hole>, MOUNTINGHOLE elements, element x/y/rot). Seeed: .kicad_pcb (Edge.Cuts, footprint 'at', general/thickness 1.6) plus the Seeed datasheet ch. 7 for XIAO ESP32-S3. Sipeed: the iBOM (decoded) for positions and the dimension drawing PDF for the outline. Digilent: none; measure a straight-on image.",
+   "format": "Eagle XML; KiCad S-expression; LZString-compressed JSON inside iBOM HTML; vector PDF"
+  },
+  {
+   "factKind": "Part heights",
+   "source": "Not in Eagle files. Seeed footprint names encode W x D x H (e.g. U-FL3P-SMD-2.6X2.6X1.0MM, BTB30-0.4-7.52X2.97X1.14). STEP models: Adafruit_CAD_Parts (MIT), Seeed 3D model zip, Sipeed 5_3D_file .rar. Otherwise the part maker's datasheet (e.g. Espressif ESP32-S3-MINI-1: 15.4 x 20.5 x 2.4 mm).",
+   "format": "STEP / footprint name / PDF"
+  },
+  {
+   "factKind": "Revisions and revision dates",
+   "source": "Adafruit: shop page 'Technical Details > Revision History' plus the repo commit history and file names (e.g. 'rev B', 'Original'). Seeed: the '01 Descriptions' sheet of the KiCad schematic (revision table). Sipeed: schematic page 1 'Revision History' table and the file dates in the fileList JSON. Digilent: the schematic title block 'Rev' (C.0 2014, D.1 2021) and 'This manual applies to the Basys 3 rev. C' in the manual PDF.",
+   "format": "HTML / KiCad / PDF / JSON"
+  },
+  {
+   "factKind": "Licence of design files",
+   "source": "Adafruit: the PCB repo README.md and license.txt; Adafruit_CAD_Parts LICENSE; CircuitPython SPDX header. Seeed: text 'CC BY-SA 4.0' on the KiCad schematic sheets; the Seeed datasheet copyright page. Sipeed: datasheet footer; the sipeed_wiki repo LICENSE. Digilent: PDF footers; LICENSE / License.txt in the GitHub repos.",
+   "format": "text"
+  }
+ ],
+ "procedure": [
+  "0. Tooling that works here: the GitHub REST API is rate-limited from this IP, so list repo files with `git clone --depth 1 --filter=blob:none --no-checkout <repo>` + `git ls-tree -r -l HEAD`, and read single files with `git show HEAD:<path>` or raw.githubusercontent.com. Download each file into a new empty directory. Parsers written during this scout, in /tmp/claude-1001/-home-alex-Documents-coding-projects-schematic-visuals/549a958d-86f7-4478-aecd-26ed982c2886/scratchpad/wf-scout/strong-makers-b/scripts/ (may be cleared): eagle_brd.py (outline, holes, elements in mm relative to the outline centre), eagle_pkg.py (package extents), kicad_pcb.py (Edge.Cuts, footprints; reads zip::member), ibom.py (decodes a KiCad iBOM), pdftext.py (pypdf), raster.py (pymupdf).",
+  "ADAFRUIT 1. Open learn.adafruit.com/<slug>/downloads. Record the repo link, the PrettyPins PDF link, the chip datasheet, and whether a '3D Models on GitHub' link exists (Adafruit_CAD_Parts/<PID> <name>/<PID> <name>.step, MIT).",
+  "ADAFRUIT 2. Open adafruit.com/product/<PID>. Copy the 'Revision History' entries (date + change) and 'Product Dimensions'. Note every PID that shares the design; the repo README lists them.",
+  "ADAFRUIT 3. List the PCB repo. Pick the .brd/.sch whose name matches the current revision (files are often named 'Original', 'rev B', or carry no suffix for the newest). Compare the repo's last commit date with the shop page's revision dates. If the shop page changed later (e.g. a part swap), the board file is stale for that part.",
+  "ADAFRUIT 4. Parse the .brd (Eagle XML). Outline = layer-20 wires in <plain>; units are mm; the origin is bottom-left with y up. Subtract the outline centre and flip y if the site uses z-down. Mounting holes are MOUNTINGHOLE2.5 elements (plated) plus <plain><hole>. Headers are elements JP1 (1X16_ROUND) and JP3 (1X12_ROUND); their x/y is the strip centre. Read each main element's value, package, x, y and rot; for footprint sizes use the package's tDocu (layer 51) extents.",
+  "ADAFRUIT 5. Read the PrettyPins PDF text (pypdf works) for the printed name, Arduino number, CircuitPython name, port/GPIO and peripheral functions of each pin. Then confirm the code numbers and default buses in the Arduino variant file and in CircuitPython pins.c.",
+  "ADAFRUIT 6. Read the Learn /pinouts page for board-level warnings (dividers, pull-ups, power-control pins, boot button GPIO, NeoPixel and STEMMA QT power pins). Take regulator current from the same page. Take per-pin limits and absolute maximums from the chip maker's datasheet, not from Adafruit.",
+  "SEEED 1. Open the wiki getting-started page and the 'Resources' section at the bottom. If links are cut off in a text conversion, regex every files.seeedstudio.com URL out of the raw HTML. Record the schematic PDF, the KiCad SCH&PCB zip, the pinout xlsx, the DXF, the 3D model and any Seeed datasheet PDF.",
+  "SEEED 2. Download the KiCad zip and list it. Check that the project name and the schematic title block match the board you want: the XIAO ESP32-S3 zip named v1.4 actually holds the 'XIAO ESP32S3 Sense_v1.5' project with title block V1.3. Read the revision table on the '01 Descriptions' sheet and the 'CC BY-SA 4.0' text.",
+  "SEEED 3. Parse the .kicad_pcb. Edge.Cuts gives the outline and general/thickness gives the board thickness (1.6). Footprint 'at' gives position and rotation. KiCad y points down, and the XIAO files are not all in the same orientation (the C3 file runs its long axis along x, the S3 file along y), so normalise to the site's axis. Footprint anchors are not always body centres (USB-C, half-hole strips), so use the courtyard, silkscreen or pad extents. The castellated edges are footprints J1/J2 (H7-HALF-HOLE-2.54) or one 'XIAO-14P-Add-On' footprint. Bottom pads (BAT, GND, JTAG test points) are B.Cu footprints.",
+  "SEEED 4. Take pin names and chip GPIO numbers from the wiki Pin Map, cross-checked with the schematic. Take code numbers and default buses from arduino-esp32 variants/XIAO_*/pins_arduino.h. Read the 'Strapping Pins' and 'Battery Usage' sections for warnings. For XIAO ESP32-S3, take limits and mechanical tables from the Seeed datasheet (ch. 6 and 7).",
+  "SIPEED 1. Open wiki.sipeed.com/hardware/en/tang/<Board>/<Board>.html and its /examples/ pages. Save the pinout image (it may sit under /hardware/zh/... and be WebP) and any 'Attention' notes.",
+  "SIPEED 2. List https://dl.sipeed.com/fileList/TANG/<Board>/ (JSON: file_name, file_size, last_update, file_url) and walk into 1_*, 2_Schematic, 3_Bit_number_map, 4_Dimensional_drawing and 5_3D_file. Download from https://dl.sipeed.com/fileList/<file_url>. Note which PCB number (36xx) each file covers; drawings and STEP often exist only for an older PCB.",
+  "SIPEED 3. Decode the newest iBOM (LZString base64 in the HTML; JSON has edges_bbox, footprints with bbox.pos, angle, layer, pads; bom.both maps refs to footprint indices; no nets). That gives part and header-pad positions. Use the dimension-drawing PDF (vector; rasterise and read) for outline, row spacing, hole diameters and mounting holes. Record any disagreement between the two.",
+  "SIPEED 4. Read the schematic. Net names on the FPGA sheet carry the FPGA pin number and the bank voltage (e.g. PIN86_IOT8A_BL_PWM_1V8). The power sheet shows which regulator feeds each VCCO bank. Build the header table from the pin diagram and confirm every position against the schematic header symbols.",
+  "SIPEED 5. Clone sipeed/TangNano-<board>-example and read every .cst. IO_LOC gives the FPGA pin used by each on-board peripheral (clock, LEDs, keys, UART to the debugger, HDMI, LCD); IO_PORT gives IO_TYPE and DRIVE. These replace 'default bus pins'. Take absolute maximum and recommended VCCO from Gowin DS117 (copy in 6_Chip_Manual/EN).",
+  "DIGILENT 1. Do not rely on the HTML reference wiki (HTTP 403 to automated clients here, and WebFetch is blocked by a local hook). Use the PDF manual at digilent.com/reference/_media/reference/programmable-logic/<board>/<board>_rm.pdf and the schematic PDFs in the same _media folder. Get the newest schematic link from the shop page HTML (it linked basys-3-sch-public-rev-d.pdf).",
+  "DIGILENT 2. Read the schematic title blocks (Rev letter, date) and the sheet list. Note sheets left intentionally blank (USB PROG/UART). Extract part numbers with a regex over the page text; Altium PDFs also contain PI*/NL*/CO* tokens, so filter those out.",
+  "DIGILENT 3. Read <Board>-Master.xdc in Digilent/digilent-xdc: each on-board device and Pmod pin has PACKAGE_PIN, IOSTANDARD and a 'Sch name' comment. Read board.xml and part0_pins.xml in Digilent/vivado-boards for the named interfaces (clock, reset button, UART, QSPI, Pmod connectors). These are the FPGA equivalent of 'default bus pins'. On-board peripherals (switches, LEDs, 7-segment, buttons, VGA, UART, PS/2, flash) claim their pins permanently; only Pmod pins are free.",
+  "DIGILENT 4. Geometry: no board file or drawing is published. Measure a straight-on photo (manual Figure 1 or shop images), using the 100-mil Pmod pin pitch as the ruler. Record the accuracy in modelNote.",
+  "ALL. Finish with a conflicts pass: product page versus board file dimensions; guide text versus the variant file; file-name version versus title-block version; old versus new revision. Record each as a conflict with both sources."
+ ],
+ "licence": "ADAFRUIT: each PCB repo README says \"Creative Commons Attribution/Share-Alike, all text above must be included in any redistribution. See license.txt\". license.txt is CC BY-SA 3.0 Unported, checked in Adafruit-Feather-M0-Basic-Proto-PCB and Adafruit-Feather-ESP32-S3-PCB. The Feather RP2040 README (https://github.com/adafruit/Adafruit-Feather-RP2040-PCB) also says \"Creative Commons Attribution, Share-Alike license, check license.txt\", but the repo contains no license.txt. Adafruit_CAD_Parts (STEP models): MIT, \"Copyright (c) 2016 Adafruit Industries\" (LICENSE in https://github.com/adafruit/Adafruit_CAD_Parts). CircuitPython pins.c: SPDX MIT.\n\nSEEED: the KiCad schematics carry the text \"CC BY-SA 4.0\" on every sheet (XIAO_ESP32C3_v1.3_KiCad_260116.zip and its PDF; the XIAO ESP32-S3 (Sense) v1.5 project and its PDF). The XIAO ESP32-S3 Series Datasheet says \"Copyright © Seeed Technology Co., Ltd. 2026. All rights reserved.\" and has its own licence-agreement page.\n\nSIPEED: the Tang Nano 9K Datasheet V1.0 says \"Copyrights © 2021 Sipeed Limited. All rights reserved.\" No licence text was found on the 9K schematics (3672, 3674), the iBOM or the dimension drawing. The wiki source repo sipeed/sipeed_wiki is MIT, \"Copyright (c) 2021 Neucrack\" (https://raw.githubusercontent.com/sipeed/sipeed_wiki/main/LICENSE). sipeed/TangNano-9K-example has no LICENSE file; its generated .cst headers say \"Copyright (C)2014-2022 Gowin Semiconductor Corporation. All rights reserved.\"\n\nDIGILENT: the reference manual PDF and schematics (Rev C.0, D.1) say \"Copyright Digilent, Inc. All rights reserved.\" Digilent/digilent-xdc License.txt is MIT \"Copyright (c) 2017 Digilent\". Digilent/vivado-boards License.txt is MIT \"Copyright (c) 2021 Digilent, Inc.\".\n\nConsequence: positions read from Adafruit and Seeed board files come from share-alike files (CC BY-SA 3.0 and 4.0), the same situation as the Arduino Uno. Sipeed and Digilent drawings are all-rights-reserved, so only facts and links can be used.",
+ "pitfalls": [
+  "GitHub REST API returns 403 'rate limit exceeded' from this machine; use git blob-less clones and raw.githubusercontent.com instead.",
+  "Digilent reference wiki HTML pages return HTTP 403 to automated clients and WebFetch is blocked by a local hook; only the _media PDFs, the shop page and GitHub are readable. Do not try to get around the 403.",
+  "dl.sipeed.com/shareURL/... is an empty JavaScript shell; use dl.sipeed.com/fileList/... (JSON for folders, the file itself for files).",
+  "Board files lag the product: the Adafruit Feather ESP32-S3 Eagle file still has the LC709203F battery monitor (replaced by MAX17048 in Feb/Mar 2023) and a BME280 footprint that no listed PID carries. The Feather M0 repo (last commit 2022-04-19) predates the July 2023 silkscreen change.",
+  "Seeed file names lie about versions: '202003751_XIAO ESP32S3_v1.4_SCH&PCB_260226.zip' contains '202003753_XIAO ESP32S3 Sense_v1.5' with title block 'V1.3'; the XIAO ESP32-C3 KiCad is v1.3 but the dimensioning DXF is v1.2.",
+  "Product-page dimensions are rounded or include overhangs and disagree with the board file (Feather RP2040: 50.8 x 22.8 x 7 mm and 51.0 x 23.0 x 7.5 mm on the same page; the Eagle outline is 50.80 x 22.86). Use the board file for the outline and quote the product page in conflicts.",
+  "Coordinate systems differ: Eagle has y up with the origin at the board corner; KiCad and iBOM have y down with arbitrary sheet coordinates. Footprint anchors are often not body centres (USB-C, header strips: Eagle 1X16 anchor = strip centre, KiCad Conn_01x24 anchor = pin 1).",
+  "Feathers are not identical: the plain (non-plated) mounting holes on the ESP32-S3 Feather are 2.2 mm at y offsets of -9.59/+9.53 mm, against 2.54 mm at ±8.89 mm on the M0 and RP2040. The RP2040 JP3 sits 0.064 mm off the others. Read every board's own file; never copy another Feather's numbers.",
+  "Elements in a board file are not always fitted: the RP2040 Feather 2x5 SWD header is a footprint only (Learn: 'a footprint to solder'); the S3 Feather BME280 U4 is not on the product; the XIAO ESP32-S3 B2B connector is fitted only on the Pre-Soldered SKU.",
+  "Heights are missing from Eagle and KiCad files; take them from STEP models, Seeed footprint names, or part datasheets, and say so in modelNote.",
+  "On FPGA boards there are no 'default bus pins': the constraint file (Sipeed .cst, Digilent .xdc) and Vivado board files say which FPGA pin each on-board part uses. Bank voltage (1.8 V vs 3.3 V) is per bank, not per board.",
+  "Arduino pin numbers are not chip GPIO numbers on several boards: Feather M0 D0 = PA11; Feather RP2040 D4/D5/D6 = GP6/GP7/GP8; XIAO D6/D7 = GPIO21/20 (C3) or 43/44 (S3). The schema's 'code' field must say which naming it uses.",
+  "Guides contradict their own code: the ESP32-S3 Learn page names the I2C power pin 'TFT_I2C_POWER' in one paragraph and 'PIN_I2C_POWER' in another, while the variant defines I2C_POWER and PIN_I2C_POWER = 7. The Feather M0 Learn page says RX/TX can be analog inputs, but variant.cpp gives them No_ADC_Channel."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "usb-c-socket",
+   "description": "Mid-mount or top-mount USB Type-C receptacle at a short board edge, usually overhanging the edge slightly.",
+   "usedBy": [
+    "Adafruit Feather RP2040",
+    "Adafruit Feather ESP32-S3",
+    "Seeed Studio XIAO ESP32C3",
+    "Seeed Studio XIAO ESP32S3",
+    "Sipeed Tang Nano 9K"
+   ],
+   "typicalSizeMm": "Adafruit CUSB31-CFM2AX-01-X footprint tDocu 8.94 x 7.35 (Feather RP2040/S3 .brd); Seeed UBF31-0171 silkscreen 7.35 x 9.00 (XIAO .kicad_pcb); Tang Nano 9K J1 iBOM bbox 10.59 x 8.98 incl. pads. Height not stated in board files."
+  },
+  {
+   "kind": "micro-usb-socket",
+   "description": "Micro-B USB receptacle at the board edge.",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto",
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "Adafruit 4UCONN_20329_V2 tDocu 8.32 x 5.95 (Feather M0 .brd); Basys 3 not stated"
+  },
+  {
+   "kind": "jst-ph-2-battery-connector",
+   "description": "2-pin JST PH 2.0 mm LiPo connector, top-mounted near the USB end.",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto",
+    "Adafruit Feather RP2040",
+    "Adafruit Feather ESP32-S3"
+   ],
+   "typicalSizeMm": "JSTPH2 / JSTPH2_BATT tDocu 8.00 x 7.50 (all three Feather .brd files); height not stated"
+  },
+  {
+   "kind": "jst-sh-4-stemma-qt",
+   "description": "4-pin JST SH 1.0 mm I2C connector (STEMMA QT); vertical on RP2040, right-angle on ESP32-S3.",
+   "usedBy": [
+    "Adafruit Feather RP2040",
+    "Adafruit Feather ESP32-S3"
+   ],
+   "typicalSizeMm": "vertical JST_SH4 tDocu 6.10 x 4.25 (RP2040 .brd); right-angle JST_SH4_RA tDocu 6.10 x 2.85 (S3 .brd)"
+  },
+  {
+   "kind": "male-pin-header-strip",
+   "description": "Single-row 2.54 mm male header (Feather 1x16 + 1x12; Tang Nano 9K 2 x 1x24, mounted on the bottom).",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto",
+    "Adafruit Feather RP2040",
+    "Adafruit Feather ESP32-S3",
+    "Sipeed Tang Nano 9K"
+   ],
+   "typicalSizeMm": "1X16_ROUND tDocu 39.62 x 1.27, 1X12_ROUND 29.46 x 1.27 (Feather .brd); Tang Nano 9K holes Ø1.0 (dimension drawing); header height not stated"
+  },
+  {
+   "kind": "castellated-edge-pads",
+   "description": "Half-hole pads on the two long edges (2 x 7, 2.54 mm pitch); XIAO ESP32-S3 also has full header holes behind them.",
+   "usedBy": [
+    "Seeed Studio XIAO ESP32C3",
+    "Seeed Studio XIAO ESP32S3"
+   ],
+   "typicalSizeMm": "pad 2.15 x 1.75, half-hole Ø0.70, header hole Ø0.95, pad rows 15.20 apart, header-hole rows 15.24 (inner five) / 15.4414 (end rows) (Seeed XIAO ESP32-S3 Series Datasheet Table 7-3); C3 KiCad rows 15.24 apart"
+  },
+  {
+   "kind": "shielded-radio-module-pcb-antenna",
+   "description": "Metal-can Wi-Fi/BLE module with a PCB antenna tab at one end (ESP32-S3-MINI-1).",
+   "usedBy": [
+    "Adafruit Feather ESP32-S3"
+   ],
+   "typicalSizeMm": "15.4 x 20.5 x 2.4 (Espressif ESP32-S3-MINI-1 datasheet p.3); MINI-1U (u.FL version, PID 5885) 15.4 x 15.4 x 2.4; Adafruit footprint tDocu 15.39 x 19.99"
+  },
+  {
+   "kind": "rf-shield-can",
+   "description": "Stamped shield over a bare SoC on the board itself (not a module).",
+   "usedBy": [
+    "Seeed Studio XIAO ESP32S3"
+   ],
+   "typicalSizeMm": "not stated; the shield is a body in the Seeed STEP ('Shield') but has no footprint in the .kicad_pcb; board nominal height 5.0 (Seeed datasheet Table 7-1)"
+  },
+  {
+   "kind": "qfn-chip",
+   "description": "Square no-lead chip package.",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto",
+    "Adafruit Feather RP2040",
+    "Seeed Studio XIAO ESP32C3",
+    "Seeed Studio XIAO ESP32S3",
+    "Sipeed Tang Nano 9K"
+   ],
+   "typicalSizeMm": "SAMD21 TQFN48 7.00 x 7.00; RP2040 QFN56 7.46 x 7.46 tDocu (Eagle); ESP32-C3FH4 QFN32 5 x 5; ESP32-S3R8 QFN56 7 x 7 (Seeed footprint names); GW1NR-9 QN88 iBOM bbox 11.15 x 10.75 incl. pads; BL702C QFN32 bbox 5.25 x 5.25; heights not stated"
+  },
+  {
+   "kind": "bga-chip",
+   "description": "Ball-grid FPGA.",
+   "usedBy": [
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "not stated (XC7A35T-1CPG236C; Xilinx package drawing not opened)"
+  },
+  {
+   "kind": "u-fl-antenna-connector",
+   "description": "Tiny coaxial snap connector for an external antenna.",
+   "usedBy": [
+    "Seeed Studio XIAO ESP32C3",
+    "Seeed Studio XIAO ESP32S3"
+   ],
+   "typicalSizeMm": "2.6 x 2.6 x 1.0 (Seeed footprint name U-FL3P-SMD-2.6X2.6X1.0MM)"
+  },
+  {
+   "kind": "tactile-button-smd",
+   "description": "Small SMD push button (reset/boot); one right-angle variant.",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto",
+    "Adafruit Feather RP2040",
+    "Adafruit Feather ESP32-S3",
+    "Seeed Studio XIAO ESP32C3",
+    "Seeed Studio XIAO ESP32S3",
+    "Sipeed Tang Nano 9K"
+   ],
+   "typicalSizeMm": "KMR2 4.20 x 2.80 (Feather .brd); RP2040 right-angle boot 'SPST_TACTILE_RA_2*4*3.5MM'; XIAO C3 TD-1183 silkscreen 3.00 x 2.60; XIAO S3 2.6 x 1.6 x 0.53 (footprint name SW4-SMD-2.8-2.6X1.6X0.53MM); Tang Key_3x4 bbox 5.75 x 3.75"
+  },
+  {
+   "kind": "addressable-rgb-led",
+   "description": "NeoPixel status LED.",
+   "usedBy": [
+    "Adafruit Feather RP2040",
+    "Adafruit Feather ESP32-S3"
+   ],
+   "typicalSizeMm": "WS2812B 3535 tDocu 3.50 x 3.50 (RP2040); SK6805 1515 tDocu 1.50 x 1.50 (S3)"
+  },
+  {
+   "kind": "led-smd",
+   "description": "Chip LEDs (user, charge, power, done).",
+   "usedBy": [
+    "all seven boards"
+   ],
+   "typicalSizeMm": "0805 tDocu 1.25 x 2.00 (Feather M0), 0603 (RP2040/S3), 0402 (XIAO, footprint LED-0402); Tang 'Orange LED' bbox 3.01 x 1.51 incl. pads"
+  },
+  {
+   "kind": "sot23-5-regulator",
+   "description": "SOT-23-5 LDO or charger chip.",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto",
+    "Adafruit Feather RP2040",
+    "Adafruit Feather ESP32-S3",
+    "Seeed Studio XIAO ESP32C3"
+   ],
+   "typicalSizeMm": "SOT23-5 tDocu 2.84 x 3.00 (Feather .brd); XIAO SOT-25 fab 2.84 x 3.00"
+  },
+  {
+   "kind": "crystal-can-smd",
+   "description": "SMD crystal or oscillator.",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto",
+    "Adafruit Feather RP2040",
+    "Seeed Studio XIAO ESP32C3",
+    "Seeed Studio XIAO ESP32S3",
+    "Sipeed Tang Nano 9K",
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "RP2040 12 MHz 2.50 x 2.00; M0 XTAL3215 3.2 x 1.4 silkscreen; XIAO C3 40 MHz 2.0 x 1.6 x 0.5 and 32.768 kHz 1.6 x 1.0 x 0.5, XIAO S3 1.6 x 1.2 x 0.35 (footprint names); Tang 27 MHz bbox 4.25 x 3.45; Basys 3 DSC1033 not stated"
+  },
+  {
+   "kind": "spi-flash-son8",
+   "description": "QSPI flash in a USON/WSON/SOP-8 package.",
+   "usedBy": [
+    "Adafruit Feather RP2040",
+    "Seeed Studio XIAO ESP32S3",
+    "Sipeed Tang Nano 9K",
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "W25Q64JV USON8 4 x 4 (RP2040 package name); GD25Q64 USON8 4 x 3 (XIAO S3 footprint name); P25Q32U bbox 6.90 x 5.55 (Tang iBOM); Basys 3 not stated"
+  },
+  {
+   "kind": "swd-2x5-1.27-box-header",
+   "description": "2x5 1.27 mm SWD box header footprint, unpopulated by default.",
+   "usedBy": [
+    "Adafruit Feather RP2040"
+   ],
+   "typicalSizeMm": "tDocu 12.55 x 5.00 (RP2040 .brd X2)"
+  },
+  {
+   "kind": "b2b-connector",
+   "description": "Hirose DF40C 30-pin board-to-board receptacle for the Sense camera board.",
+   "usedBy": [
+    "Seeed Studio XIAO ESP32S3"
+   ],
+   "typicalSizeMm": "7.52 x 2.97 x 1.14 (footprint name BTB30-0.4-7.52X2.97X1.14)"
+  },
+  {
+   "kind": "hdmi-socket",
+   "description": "Full-size HDMI type A at the board end.",
+   "usedBy": [
+    "Sipeed Tang Nano 9K"
+   ],
+   "typicalSizeMm": "iBOM bbox 16.10 x 10.00 incl. pads; height not stated"
+  },
+  {
+   "kind": "fpc-display-connector",
+   "description": "0.5 mm FPC sockets for the RGB LCD (40-pin) and SPI LCD (8-pin).",
+   "usedBy": [
+    "Sipeed Tang Nano 9K"
+   ],
+   "typicalSizeMm": "40-pin iBOM bbox 26.15 x 7.95; 8-pin iBOM bbox 7.20 x 3.88"
+  },
+  {
+   "kind": "microsd-slot",
+   "description": "TF card socket on the bottom side.",
+   "usedBy": [
+    "Sipeed Tang Nano 9K"
+   ],
+   "typicalSizeMm": "iBOM bbox 17.95 x 15.24"
+  },
+  {
+   "kind": "pmod-socket-2x6-right-angle",
+   "description": "12-pin right-angle female 100-mil Pmod connector at the board edge.",
+   "usedBy": [
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "pitch 2.54 (100 mil, reference manual section 9); body size not stated"
+  },
+  {
+   "kind": "seven-segment-display-4-digit",
+   "description": "4-digit common-anode 7-segment LED display.",
+   "usedBy": [
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "slide-switches-row",
+   "description": "Row of 16 SPDT slide switches.",
+   "usedBy": [
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "vga-db15-socket",
+   "description": "HD-15 VGA connector.",
+   "usedBy": [
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "usb-a-socket",
+   "description": "Single USB-A host socket (HID / memory stick).",
+   "usedBy": [
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "jumper-header",
+   "description": "2- or 3-pin 2.54 mm jumpers and small headers (JP1 mode, JP2 power select, J6 external power, J5 JTAG).",
+   "usedBy": [
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "slide-power-switch",
+   "description": "Board power switch SW16.",
+   "usedBy": [
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "mounting-hole",
+   "description": "Plated or unplated mounting holes.",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto",
+    "Adafruit Feather RP2040",
+    "Adafruit Feather ESP32-S3",
+    "Sipeed Tang Nano 9K",
+    "Digilent Basys 3"
+   ],
+   "typicalSizeMm": "Feather plated MOUNTINGHOLE_2.5 plus plain holes drill 2.54 (M0, RP2040) or 2.2 (S3); Tang Nano 9K Ø2.2, 20.8 apart (3672 dimension drawing); Basys 3 not stated"
+  },
+  {
+   "kind": "proto-hole-grid",
+   "description": "Grid of plated prototyping holes on the Feather M0 Basic Proto.",
+   "usedBy": [
+    "Adafruit Feather M0 Basic Proto"
+   ],
+   "typicalSizeMm": "not stated (read from the .brd pads)"
+  },
+  {
+   "kind": "bottom-test-pads",
+   "description": "Round or rectangular SMD pads on the underside (BAT+/BAT-, JTAG, SWD).",
+   "usedBy": [
+    "Seeed Studio XIAO ESP32C3",
+    "Seeed Studio XIAO ESP32S3",
+    "Adafruit Feather M0 Basic Proto",
+    "Adafruit Feather RP2040"
+   ],
+   "typicalSizeMm": "XIAO test pad Ø1.14, BAT pad 2.03 x 1.01 (Seeed XIAO ESP32-S3 datasheet Table 7-3)"
+  }
+ ],
+ "boards": [
+  {
+   "name": "Adafruit Feather M0 Basic Proto",
+   "variantToModel": "PID 2772 as sold now (shop page: 'As of July 11, 2023 - updated this PCB with Adafruit Pinguin' silkscreen). Copper positions come from the only published file, 'Adafruit Feather M0 Basic rev C.brd' (repo last commit 2022-04-19). Model rev C geometry and note that the silkscreen in the file predates the July 2023 change.",
+   "sources": [
+    {
+     "label": "Learn guide: Pinouts",
+     "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/pinouts",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "pin roles and warnings (A7/D9 battery divider ~2 V, no I2C pull-ups, A0 DAC, SPI = GPIO 24/23/22), 3V regulator '500mA peak', SWD pads",
+     "opened": true
+    },
+    {
+     "label": "Learn guide: Downloads",
+     "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/downloads",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "links to datasheet, Eagle repo, PrettyPins PDF/SVG; schematic and fab-print PNGs (inches)",
+     "opened": true
+    },
+    {
+     "label": "Shop page PID 2772",
+     "url": "https://www.adafruit.com/product/2772",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "revision history, dimensions '51mm x 23mm x 8mm / 2.0\" x 0.9\" x 0.28\"', weight 4.6 g",
+     "opened": true
+    },
+    {
+     "label": "PCB repo",
+     "url": "https://github.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB",
+     "kind": "repository",
+     "format": "Git repo (Eagle, PDF, README, license.txt CC BY-SA 3.0)",
+     "authorityFor": "design files and licence",
+     "opened": true
+    },
+    {
+     "label": "Eagle board file rev C",
+     "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/master/Adafruit%20Feather%20M0%20Basic%20rev%20C.brd",
+     "kind": "other",
+     "format": "Eagle 6.6.0 XML .brd",
+     "authorityFor": "outline 50.80 x 22.86 mm, holes, header and part positions, part values",
+     "opened": true
+    },
+    {
+     "label": "PrettyPins PDF",
+     "url": "https://github.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/blob/master/Adafruit%20Feather%20M0%20Basic%20Proto%20Pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF (text extractable, 2022-04-14)",
+     "authorityFor": "per-pin Arduino number, CircuitPython name, port pin, AIN, SERCOM, timer",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-samd variant.cpp",
+     "url": "https://github.com/adafruit/ArduinoCore-samd/blob/master/variants/feather_m0/variant.cpp",
+     "kind": "code",
+     "format": "C++",
+     "authorityFor": "Arduino pin number to port pin, ADC channel, PWM/timer, interrupt",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-samd variant.h",
+     "url": "https://github.com/adafruit/ArduinoCore-samd/blob/master/variants/feather_m0/variant.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "default buses: Serial1 0/1, Wire 20/21 (SERCOM3), SPI 22/23/24 (SERCOM4), A0-A7, LED 13",
+     "opened": true
+    },
+    {
+     "label": "CircuitPython pins.c (feather_m0_basic)",
+     "url": "https://github.com/adafruit/circuitpython/blob/main/ports/atmel-samd/boards/feather_m0_basic/pins.c",
+     "kind": "code",
+     "format": "C",
+     "authorityFor": "CircuitPython pin names",
+     "opened": true
+    },
+    {
+     "label": "SAMD21 datasheet (Adafruit-hosted Atmel 42181)",
+     "url": "https://www.adafruit.com/images/product-files/2772/atmel-42181-sam-d21_datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF (redirects to cdn-shop.adafruit.com)",
+     "authorityFor": "chip limits as linked by Adafruit",
+     "opened": true
+    },
+    {
+     "label": "Microchip SAM D21/DA1 datasheet DS40001882",
+     "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "current chip absolute maximum and per-pin drive",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/adafruit/ArduinoCore-samd/blob/master/variants/feather_m0/variant.cpp holds the g_APinDescription table: Arduino 0 = PA11 (RX, SERCOM0), 1 = PA10 (TX), 5 = PA15, 6 = PA20, 9 = PA07 (also A7), 10 = PA18, 11 = PA16, 12 = PA19, 13 = PA17 (LED), 14-19 = A0-A5 (PA02, PB08, PB09, PA04, PA05, PB02), 20/21 = SDA/SCL (PA22/PA23), 22/23/24 = MISO/MOSI/SCK (PA12/PB10/PB11). Default buses are in variant.h. The variant is shared by every Feather M0.",
+   "positionsFrom": "cad: the Eagle 6.6 XML .brd. Outline = layer 20 (50.80 x 22.86 mm, 4 rounded corners). Plated MOUNTINGHOLE2.5 at (-22.86, ±8.89) and plain holes drill 2.54 at (+22.86, ±8.89) from centre. JP1 1x16 strip centre (0, -10.16) R180; JP3 1x12 (+5.08, +10.16). U$4 ATSAMD21G18 at (-1.27, -1.78); X3 micro-USB (-20.96, 0) R270; X1 JST PH (-14.61, +7.87); SW1 reset (-16.00, -4.95). Eagle y is up. No STEP for PID 2772 exists in Adafruit_CAD_Parts (only Feather M0 Express/WiFi/RFM95/Bluefruit).",
+   "size": "50.80 x 22.86 mm (Eagle outline). Shop page says 51 x 23 x 8 mm and also 0.28 in (7.1 mm) thick, so the thickness disagrees.",
+   "headers": "2 single-row 2.54 mm male headers, supplied loose: 16 pins (JP1) along one long edge and 12 pins (JP3) along the other, offset 5.08 mm toward the end away from USB; rows 20.32 mm apart. Proto-hole grid in the free area. SWCLK/SWDIO pads on the bottom.",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "ATSAMD21G18 (TQFN48 7 mm)",
+     "shapeKind": "qfn-chip",
+     "source": "Eagle .brd element U$4"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "SPX3819-3.3 (SOT23-5)",
+     "shapeKind": "sot23-5-regulator",
+     "source": "Eagle .brd U2"
+    },
+    {
+     "name": "LiPo charger",
+     "partNumber": "MCP73831T-2ACI/OT",
+     "shapeKind": "sot23-5-regulator",
+     "source": "Eagle .brd U3"
+    },
+    {
+     "name": "USB",
+     "partNumber": "micro-USB 4UCONN 20329",
+     "shapeKind": "micro-usb-socket",
+     "source": "Eagle .brd X3"
+    },
+    {
+     "name": "Battery connector",
+     "partNumber": "JST PH 2-pin",
+     "shapeKind": "jst-ph-2-battery-connector",
+     "source": "Eagle .brd X1"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "KMR2",
+     "shapeKind": "tactile-button-smd",
+     "source": "Eagle .brd SW1"
+    },
+    {
+     "name": "32.768 kHz crystal",
+     "partNumber": "XTAL3215",
+     "shapeKind": "crystal-can-smd",
+     "source": "Eagle .brd X2"
+    },
+    {
+     "name": "LEDs",
+     "partNumber": "red D13 (L) and orange CHG, 0805",
+     "shapeKind": "led-smd",
+     "source": "Eagle .brd L, CHG"
+    },
+    {
+     "name": "Header strips",
+     "partNumber": "1x16 + 1x12 2.54 mm",
+     "shapeKind": "male-pin-header-strip",
+     "source": "Eagle .brd JP1, JP3"
+    }
+   ],
+   "traps": [
+    "Arduino pin numbers are not port numbers: D0 is PA11 and D1 is PA10 (variant.cpp).",
+    "D9 is also A7 and is wired to the battery divider, so it 'sits at around 2VDC' (Learn /pinouts).",
+    "SDA/SCL have no pull-ups on the board (Learn /pinouts).",
+    "A0 is the only true analog output (10-bit DAC) (Learn /pinouts).",
+    "The Learn page says #0/#1 'can be analog input', but variant.cpp gives both No_ADC_Channel, so analogRead() will not work on them in Arduino.",
+    "The RST text on the Learn page says 'reset the AVR' (copied from an AVR board); the chip is a SAMD21.",
+    "Logic is 3.3 V only; take per-pin current and absolute maximum from the Microchip datasheet, not from Adafruit."
+   ],
+   "revisionsAndConflicts": [
+    "Thickness: shop page '8mm' vs '0.28\"' (7.1 mm) on the same page.",
+    "Repo files (rev C, 2022) predate the July 11, 2023 'Pinguin' silkscreen revision; any silkscreen modelled from the file is the old one.",
+    "Learn says pins 0/1 are analog-capable; the Arduino variant says no ADC on them.",
+    "Adafruit links the old Atmel 42181 SAMD21 datasheet; Microchip's current document is DS40001882."
+   ],
+   "difficulty": "small",
+   "blockers": []
+  },
+  {
+   "name": "Adafruit Feather RP2040",
+   "variantToModel": "PID 4884, current revision (shop page: 'As of November 28, 2022' right-angle BOOT button, BOOT wired to GPIO4; Learn: 'Revision D and later'). Model from 'Adafruit Feather RP2040.brd' (repo commit 2022-12-02 'Add new rev.'), which has the right-angle SW3. The repo also holds the 'Original' and 'rev B' files; do not use those.",
+   "sources": [
+    {
+     "label": "Learn guide: Pinouts",
+     "url": "https://learn.adafruit.com/adafruit-feather-rp2040-pico/pinouts",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "pin functions per GPIO (UART/I2C/SPI/PWM slice), ADC A0-A3 = GP26-29, BOOTSEL on GPIO4 from rev D, NeoPixel, SWD footprint, 3.3V 500 mA peak",
+     "opened": true
+    },
+    {
+     "label": "Learn guide: Downloads",
+     "url": "https://learn.adafruit.com/adafruit-feather-rp2040-pico/downloads",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "links; note 'schematic references 2MB Flash ... ships with 8MB' for the original version",
+     "opened": true
+    },
+    {
+     "label": "Shop page PID 4884",
+     "url": "https://www.adafruit.com/product/4884",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "revision history (Nov 28 2022, temporary pink PCB Feb 2022), dimensions (two disagreeing values)",
+     "opened": true
+    },
+    {
+     "label": "PCB repo",
+     "url": "https://github.com/adafruit/Adafruit-Feather-RP2040-PCB",
+     "kind": "repository",
+     "format": "Git repo (Eagle Original / rev B / current, PrettyPins PDF+SVG, test firmware)",
+     "authorityFor": "design files; README licence statement",
+     "opened": true
+    },
+    {
+     "label": "Eagle board file (current)",
+     "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-PCB/main/Adafruit%20Feather%20RP2040.brd",
+     "kind": "other",
+     "format": "Eagle 9.6.2 XML .brd",
+     "authorityFor": "outline, holes, header and part positions",
+     "opened": true
+    },
+    {
+     "label": "Eagle schematic (current)",
+     "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-PCB/main/Adafruit%20Feather%20RP2040.sch",
+     "kind": "schematic",
+     "format": "Eagle 9.6.2 XML .sch",
+     "authorityFor": "part numbers and nets",
+     "opened": true
+    },
+    {
+     "label": "PrettyPins PDF",
+     "url": "https://github.com/adafruit/Adafruit-Feather-RP2040-PCB/blob/main/Adafruit%20Feather%20RP2040%20pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF",
+     "authorityFor": "printed names and functions per pin",
+     "opened": true
+    },
+    {
+     "label": "STEP model (Adafruit_CAD_Parts, MIT)",
+     "url": "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/4884%20Feather%20RP2040",
+     "kind": "other",
+     "format": "STEP / F3D / STL",
+     "authorityFor": "part heights and 3D cross-check",
+     "opened": true
+    },
+    {
+     "label": "Pico SDK board header",
+     "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/adafruit_feather_rp2040.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "SDK defaults: UART0 TX 0/RX 1, I2C1 SDA 2/SCL 3, SPI0 SCK 18/TX 19/RX 20, LED 13, WS2812 16, flash 8 MB",
+     "opened": true
+    },
+    {
+     "label": "CircuitPython pins.c",
+     "url": "https://github.com/adafruit/circuitpython/blob/main/ports/raspberrypi/boards/adafruit_feather_rp2040/pins.c",
+     "kind": "code",
+     "format": "C",
+     "authorityFor": "Adafruit's own name to GPIO map (D0 = GPIO1, D1 = GPIO0, D4 = GPIO6, BUTTON = GPIO4, NEOPIXEL = GPIO16)",
+     "opened": true
+    },
+    {
+     "label": "arduino-pico variant (community core used by Adafruit's guide)",
+     "url": "https://github.com/earlephilhower/arduino-pico/blob/master/variants/adafruit_feather/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Arduino defaults: Wire on i2c1 GP2/GP3, Wire1 on i2c0 GP24/25, SPI0 18/19/20 SS 17, Serial1 0/1, LED 13, NeoPixel 16, D4/D5/D6 = GP6/7/8",
+     "opened": true
+    },
+    {
+     "label": "RP2040 datasheet",
+     "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF (redirects to pip-assets.raspberrypi.com RP-008371-DS-2)",
+     "authorityFor": "chip limits, GPIO functions",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "Adafruit's own: https://github.com/adafruit/circuitpython/blob/main/ports/raspberrypi/boards/adafruit_feather_rp2040/pins.c (names to GPIO). SDK defaults: https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/adafruit_feather_rp2040.h. Arduino (Earle Philhower's arduino-pico, not Adafruit): https://github.com/earlephilhower/arduino-pico/blob/master/variants/adafruit_feather/pins_arduino.h, where Arduino pin numbers equal GPIO numbers except the D4/D5/D6 macros.",
+   "positionsFrom": "cad: Eagle 9.6.2 .brd. Outline 50.80 x 22.86. Plated holes (-22.86, ±8.89); plain holes drill 2.54 (+22.86, ±8.89). JP1 (0, -10.16), JP3 (+5.08, +10.224). IC1 RP2040 QFN56 (+9.02, 0) R270; X6 USB-C (-21.53, 0); X1 JST PH (-14.48, +6.22); U1 W25Q64JV (+16.64, +2.60); LED1 WS2812B-3535 (-7.65, -5.45); CONN1 STEMMA QT (+22.35, -3.18); SW1 reset (-13.59, -5.02); SW3 right-angle BOOT (+23.75, +3.87); Y1 12 MHz (+2.92, +4.76); X2 SWD footprint (-2.22, -1.14). STEP in Adafruit_CAD_Parts for heights.",
+   "size": "50.80 x 22.86 mm (Eagle outline). Shop page: 'Measures 2.0\" x 0.9\" x 0.28\" (50.8mm x 22.8mm x 7mm)' and 'Product Dimensions: 51.0mm x 23.0mm x 7.5mm' on the same page.",
+   "headers": "Feather standard: 1x16 (JP1) and 1x12 (JP3) 2.54 mm male headers, supplied loose; rows 20.32 mm apart; 1x12 offset 5.08 mm. STEMMA QT JST SH 4 at the far end. Unpopulated 2x5 1.27 mm SWD footprint on top; SWCLK/SWDIO pads on the bottom.",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "RP2040 (QFN56 7 mm)",
+     "shapeKind": "qfn-chip",
+     "source": "Eagle .brd IC1"
+    },
+    {
+     "name": "QSPI flash 8 MB",
+     "partNumber": "W25Q64JVSSIQ (USON8 4x4)",
+     "shapeKind": "spi-flash-son8",
+     "source": "Eagle .brd/.sch U1"
+    },
+    {
+     "name": "USB-C",
+     "partNumber": "CUSB31-CFM2AX-01-X",
+     "shapeKind": "usb-c-socket",
+     "source": "Eagle .brd X6"
+    },
+    {
+     "name": "Regulator",
+     "partNumber": "RT9080/AP2112-3.3 (SOT23-5)",
+     "shapeKind": "sot23-5-regulator",
+     "source": "Eagle .brd U2"
+    },
+    {
+     "name": "LiPo charger",
+     "partNumber": "MCP73831T-2ACI/OT",
+     "shapeKind": "sot23-5-regulator",
+     "source": "Eagle .brd U3"
+    },
+    {
+     "name": "NeoPixel",
+     "partNumber": "WS2812B 3535",
+     "shapeKind": "addressable-rgb-led",
+     "source": "Eagle .brd LED1"
+    },
+    {
+     "name": "STEMMA QT",
+     "partNumber": "JST SH 4-pin vertical",
+     "shapeKind": "jst-sh-4-stemma-qt",
+     "source": "Eagle .brd CONN1"
+    },
+    {
+     "name": "Battery connector",
+     "partNumber": "JST PH 2-pin",
+     "shapeKind": "jst-ph-2-battery-connector",
+     "source": "Eagle .brd X1"
+    },
+    {
+     "name": "Reset and BOOT buttons",
+     "partNumber": "KMR2; Mini RA switch",
+     "shapeKind": "tactile-button-smd",
+     "source": "Eagle .brd SW1, SW3"
+    },
+    {
+     "name": "12 MHz crystal",
+     "partNumber": "12MHz/12pF 2.5x2.0",
+     "shapeKind": "crystal-can-smd",
+     "source": "Eagle .brd Y1"
+    },
+    {
+     "name": "SWD header footprint (not fitted)",
+     "partNumber": "2x5 1.27 mm box",
+     "shapeKind": "swd-2x5-1.27-box-header",
+     "source": "Eagle .brd X2; Learn 'footprint to solder'"
+    }
+   ],
+   "traps": [
+    "In arduino-pico, `Wire` is I2C1 on SDA/SCL (GP2/GP3) and `Wire1` is I2C0 on D24/D25 (pins_arduino.h __WIRE0_DEVICE i2c1).",
+    "The printed label and the GPIO number run in opposite orders: D0/RX = GPIO1, D1/TX = GPIO0 (CircuitPython pins.c).",
+    "D4/D5/D6 are GP6/GP7/GP8. In arduino-pico, `digitalWrite(5)` drives GP5, which is not broken out; use the D5 macro.",
+    "Only A0-A3 (GP26-29) are analog (Learn).",
+    "The BOOT button is readable on GPIO4 only on rev D and later boards (Learn; shop revision Nov 28 2022).",
+    "The 2x5 SWD header is a footprint only; do not model it as fitted.",
+    "The two I2C, SPI and UART peripherals each have pin-mux limits, and PWM slices are shared (Learn).",
+    "The 3.3 V regulator gives 500 mA peak (Learn). The repo README points to a license.txt that is not in the repo."
+   ],
+   "revisionsAndConflicts": [
+    "Three revisions in the repo: 'Original' (schematic says 2 MB flash; Learn says it ships with 8 MB), 'rev B', and current (right-angle BOOT, BOOT on GPIO4).",
+    "Shop page gives two sizes (50.8 x 22.8 x 7 mm and 51.0 x 23.0 x 7.5 mm); the Eagle outline is 50.80 x 22.86.",
+    "Adafruit's own code (CircuitPython, Pico SDK) and the Arduino core used in the guide (community arduino-pico) number pins differently; the template must pick one convention for the 'code' field."
+   ],
+   "difficulty": "small",
+   "blockers": []
+  },
+  {
+   "name": "Adafruit Feather ESP32-S3",
+   "variantToModel": "PID 5477 'ESP32-S3 Feather with 4MB Flash 2MB PSRAM' with the MAX17048 battery monitor (shop: 'As of March 3, 2023'). It matches the Arduino variant adafruit_feather_esp32s3 and CircuitPython adafruit_feather_esp32s3_4mbflash_2mbpsram. Pins are identical on 5323 (8 MB, no PSRAM) and 5885 (8 MB, ESP32-S3-MINI-1U with u.FL). The only Eagle file is the 5323 'Adafruit ESP32-S3 8MB No PSRAM.brd', which still has the LC709203F, so the battery-monitor position must come from another source.",
+   "sources": [
+    {
+     "label": "Learn guide: Pinouts",
+     "url": "https://learn.adafruit.com/adafruit-esp32-s3-feather/pinouts",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "pin roles, A0-A4 on ADC2 and A5 on ADC1, no DAC, I2C 5k pull-ups, I2C power pin GPIO7, BOOT = GPIO0, Debug TX pad, MAX17048 at 0x36, LC709203 to MAX17048 change",
+     "opened": true
+    },
+    {
+     "label": "Learn guide: Downloads",
+     "url": "https://learn.adafruit.com/adafruit-esp32-s3-feather/downloads",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "repo link (PIDs 5323, 5477, 5885), PrettyPins, schematic/fab print PNG (inches)",
+     "opened": true
+    },
+    {
+     "label": "Shop page PID 5477",
+     "url": "https://www.adafruit.com/product/5477",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "revision history (MAX17048 March 3 2023, Pinguin silkscreen), 'Product Dimensions: 52.3mm x 22.7mm x 7.2mm', 6.3 g",
+     "opened": true
+    },
+    {
+     "label": "Shop page PID 5323",
+     "url": "https://www.adafruit.com/product/5323",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "MAX17048 change Feb 8 2023; regulator may differ from AP2112K since July 13 2022",
+     "opened": true
+    },
+    {
+     "label": "Shop page PID 5885",
+     "url": "https://www.adafruit.com/product/5885",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "the u.FL variant",
+     "opened": true
+    },
+    {
+     "label": "PCB repo",
+     "url": "https://github.com/adafruit/Adafruit-Feather-ESP32-S3-PCB",
+     "kind": "repository",
+     "format": "Git repo (Eagle 8MB No PSRAM only, PrettyPins PDF, factory-reset images, license.txt CC BY-SA 3.0)",
+     "authorityFor": "design files and licence",
+     "opened": true
+    },
+    {
+     "label": "Eagle board file (5323, LC709203F version)",
+     "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/main/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.brd",
+     "kind": "other",
+     "format": "Eagle 9.6.2 XML .brd",
+     "authorityFor": "outline, holes, header and part positions (except the battery monitor on current boards)",
+     "opened": true
+    },
+    {
+     "label": "PrettyPins PDF (2025-09-10)",
+     "url": "https://github.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/blob/main/Adafruit%20Feather%20ESP32-S3%20Pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF (text extractable)",
+     "authorityFor": "per-pin GPIO, ADC channel, touch, RTC, alternate functions",
+     "opened": true
+    },
+    {
+     "label": "STEP model 5323 (Adafruit_CAD_Parts, MIT)",
+     "url": "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/5323%20Feather%20ESP32-S3",
+     "kind": "other",
+     "format": "STEP / F3D / STL",
+     "authorityFor": "heights; may show the newer battery-monitor layout (not opened inside)",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variant adafruit_feather_esp32s3",
+     "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "TX 39, RX 38, SDA 3, SCL 4, SS 42, MOSI 35, SCK 36, MISO 37, A0-A5 = 18,17,16,15,14,8, LED 13, NEOPIXEL 33, NEOPIXEL_POWER 21, I2C_POWER/PIN_I2C_POWER 7",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variant adafruit_feather_esp32s3_nopsram",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/adafruit_feather_esp32s3_nopsram/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "same pins as the PSRAM variant (only USB PID/name differ)",
+     "opened": true
+    },
+    {
+     "label": "CircuitPython pins.c 4MB/2MB",
+     "url": "https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/adafruit_feather_esp32s3_4mbflash_2mbpsram/pins.c",
+     "kind": "code",
+     "format": "C",
+     "authorityFor": "CircuitPython names (Dn = GPIOn for D5-D13, BUTTON GPIO0)",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32-S3 datasheet",
+     "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF (redirects to documentation.espressif.com)",
+     "authorityFor": "chip limits, strapping pins, ADC",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32-S3-MINI-1/1U datasheet",
+     "url": "https://documentation.espressif.com/esp32-s3-mini-1_mini-1u_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "module size 15.4 x 20.5 x 2.4 mm (MINI-1U 15.4 x 15.4 x 2.4), N8 vs N4R2 memory",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/espressif/arduino-esp32/blob/master/variants/adafruit_feather_esp32s3/pins_arduino.h (Arduino; numbers are GPIOs) and https://github.com/adafruit/circuitpython/blob/main/ports/espressif/boards/adafruit_feather_esp32s3_4mbflash_2mbpsram/pins.c (CircuitPython names).",
+   "positionsFrom": "cad, with a gap. Eagle 9.6.2 .brd: outline 50.80 x 22.86. Plated holes (-22.86, ±8.89); plain holes drill 2.2 at (+22.86, -9.59) and (+22.86, +9.53). JP1 (0, -10.16), JP3 (+5.08, +10.16). U1 ESP32-S3-MINI-1 (+15.24, 0) R270, antenna end at the far edge; X3 USB-C (-22.73, 0); X1 JST PH (-14.48, +7.94); SW1/SW2 KMR2 (-4.45, -6.22)/(-14.61, -6.29); CONN1 STEMMA QT right-angle (-3.05, 0); LED1 SK6805-1515 (+4.00, -3.30); IC1 LC709203F (-3.56, +6.60) is replaced by the MAX17048 on current boards; U4 BME280 footprint (-0.64, +4.57) is not on the product. Take the MAX17048 position from the 5323 STEP or measure the Learn photo.",
+   "size": "50.80 x 22.86 mm (Eagle outline). Shop page 5477: 52.3 x 22.7 x 7.2 mm (conflict, possibly antenna or USB overhang).",
+   "headers": "Feather standard 1x16 (JP1) + 1x12 (JP3), 2.54 mm, loose male headers, rows 20.32 mm apart. STEMMA QT right-angle JST SH 4 mid-board. Debug TX (DB) pad.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi/BLE module",
+     "partNumber": "ESP32-S3-MINI-1-N4R2 (5477) / -N8 (5323) / MINI-1U (5885)",
+     "shapeKind": "shielded-radio-module-pcb-antenna",
+     "source": "Eagle .brd U1 + Espressif module datasheet + shop pages"
+    },
+    {
+     "name": "USB-C",
+     "partNumber": "CUSB31-CFM2AX-01-X",
+     "shapeKind": "usb-c-socket",
+     "source": "Eagle .brd X3"
+    },
+    {
+     "name": "Battery monitor",
+     "partNumber": "MAX17048 (current); LC709203F in file",
+     "shapeKind": "qfn-chip",
+     "source": "Learn pinouts + shop revision history; Eagle IC1"
+    },
+    {
+     "name": "LiPo charger",
+     "partNumber": "MCP73831T-2ACI/OT",
+     "shapeKind": "sot23-5-regulator",
+     "source": "Eagle .brd U3"
+    },
+    {
+     "name": "Regulators",
+     "partNumber": "AP2112/RT9080-3.3 x2 (U2 main, U5)",
+     "shapeKind": "sot23-5-regulator",
+     "source": "Eagle .brd"
+    },
+    {
+     "name": "NeoPixel",
+     "partNumber": "SK6805 1515",
+     "shapeKind": "addressable-rgb-led",
+     "source": "Eagle .brd LED1"
+    },
+    {
+     "name": "STEMMA QT",
+     "partNumber": "JST SH 4 right-angle",
+     "shapeKind": "jst-sh-4-stemma-qt",
+     "source": "Eagle .brd CONN1"
+    },
+    {
+     "name": "Battery connector",
+     "partNumber": "JST PH 2-pin",
+     "shapeKind": "jst-ph-2-battery-connector",
+     "source": "Eagle .brd X1"
+    },
+    {
+     "name": "Reset and BOOT buttons",
+     "partNumber": "KMR2",
+     "shapeKind": "tactile-button-smd",
+     "source": "Eagle .brd SW1, SW2"
+    }
+   ],
+   "traps": [
+    "The STEMMA QT port and I2C pull-ups are powered through GPIO7. The Learn page calls the Arduino name `TFT_I2C_POWER` in one place and `PIN_I2C_POWER` in another; the variant defines I2C_POWER/PIN_I2C_POWER = 7 and no TFT_I2C_POWER.",
+    "A0-A4 are on ADC2 (Learn). Source any Wi-Fi restriction on ADC2 from Espressif's ADC documentation (not opened in this scout).",
+    "No DAC (Learn).",
+    "The NeoPixel (GPIO33) has a power-enable pin GPIO21 (variant NEOPIXEL_POWER).",
+    "BOOT is GPIO0, a strapping pin (Learn: pin 0 in Arduino).",
+    "The 'DB' debug TX pad is the ROM/IDF log UART, not where Serial.print goes (Learn).",
+    "There is no battery-voltage pin; use the I2C monitor at 0x36 (MAX17048) (Learn).",
+    "Only PID 5885 has a u.FL connector and uses the MINI-1U module (shop page and Learn)."
+   ],
+   "revisionsAndConflicts": [
+    "Battery monitor LC709203F to MAX17048: Learn and 5323 say Feb 8, 2023; 5477 says Mar 3, 2023. The Eagle file and README still show LC709203; the README also says Arduino support is 'coming soon'.",
+    "The Eagle file has a BME280 (U4) that no listed PID carries; the Learn page has a BME280 section ('if present').",
+    "Shop 5323: 'As of July 13, 2022 - This board may come with a different regulator than AP2112K'.",
+    "Module length: Adafruit footprint tDocu 19.99 mm vs Espressif 20.5 mm.",
+    "Board size: Eagle 50.80 x 22.86 vs shop 52.3 x 22.7 x 7.2."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "No published Eagle file for the MAX17048 revision; the battery-monitor position needs the STEP (not opened) or photo measurement."
+   ]
+  },
+  {
+   "name": "Seeed Studio XIAO ESP32C3",
+   "variantToModel": "Board v1.3, the only design Seeed publishes in KiCad (project and schematic dated 2026-01-15, file suffix 260116). The 'Bottom Pad Data' DXF is still v1.2; the pin-out is unchanged per the wiki.",
+   "sources": [
+    {
+     "label": "Wiki: Getting Started with XIAO ESP32C3",
+     "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+     "kind": "user-guide",
+     "format": "HTML (Docusaurus)",
+     "authorityFor": "spec table (size 21 x 17.8 mm, 3.3V out max 500 mA, charge 380/40 mA, VIN 5 V, BAT 3.7 V), Pin Map table, strapping pins GPIO2/8/9, A3/ADC2 warning, Resources links",
+     "opened": true
+    },
+    {
+     "label": "Shop page",
+     "url": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "product listing (the wiki's lower-case link .../seeed-xiao-esp32c3-p-5431.html returns 404)",
+     "opened": true
+    },
+    {
+     "label": "Schematic v1.3",
+     "url": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_SCH_260116.pdf",
+     "kind": "schematic",
+     "format": "PDF (KiCad 9, 3 sheets, text extractable)",
+     "authorityFor": "parts (ESP32-C3FH4, TLV75733PDBVR, UBF31-0171, U.FL), revision table, CC BY-SA 4.0",
+     "opened": true
+    },
+    {
+     "label": "KiCad project v1.3",
+     "url": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_KiCad_260116.zip",
+     "kind": "other",
+     "format": "zip: .kicad_pcb (format 20241229), .kicad_sch x3",
+     "authorityFor": "outline 20.955 x 17.780, thickness 1.6, castellated rows, part and bottom-pad positions",
+     "opened": true
+    },
+    {
+     "label": "Pinout sheet",
+     "url": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO-ESP32C3-pinout_sheet.xlsx",
+     "kind": "pinout",
+     "format": "XLSX",
+     "authorityFor": "pin list (cross-check)",
+     "opened": true
+    },
+    {
+     "label": "DXF top/bottom",
+     "url": "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO-ESP32C3-DXF.zip",
+     "kind": "dimensions",
+     "format": "zip of 2 DXF (Gerber-derived silkscreen and mask layers, no dimension text)",
+     "authorityFor": "silkscreen and mask outlines",
+     "opened": true
+    },
+    {
+     "label": "Bottom pad dimensioning v1.2",
+     "url": "https://files.seeedstudio.com/wiki/Seeed-Studio-XIAO-ESP32/XIAO_ESP32C3_v1.2_Dimensioning.zip",
+     "kind": "dimensions",
+     "format": "zip of 1 DXF",
+     "authorityFor": "bottom pad dimensions (v1.2)",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variant XIAO_ESP32C3",
+     "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32C3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "D0-D10 = GPIO 2,3,4,5,6,7,21,20,8,9,10; A0-A2 only; SDA 6, SCL 7, TX 21, RX 20, SCK 8, MISO 9, MOSI 10, SS 20",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32-C3 datasheet",
+     "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF (redirects to documentation.espressif.com)",
+     "authorityFor": "chip limits, strapping, ADC",
+     "opened": true
+    },
+    {
+     "label": "XIAO series KiCad footprints",
+     "url": "https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip",
+     "kind": "other",
+     "format": "zip",
+     "authorityFor": "carrier footprint (cross-check of pad geometry)",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32C3/pins_arduino.h (static const D0..D10, A0..A2, SDA/SCL, TX/RX, SPI).",
+   "positionsFrom": "cad: .kicad_pcb in the v1.3 zip. Edge.Cuts 20.955 x 17.780; long axis along x; KiCad y down. J1/J2 'H7-HALF-HOLE-2.54' castellated rows at y ±7.62 from centre (15.24 apart). U4 ESP32-C3FH4 at (-0.69, +2.39); USB0 anchor (+4.64, 0) with the body running to the +x edge; ANT0 U.FL (-9.08, 0), BOOT0 (-8.95, -4.45) and RST0 (-8.95, +4.45) at the opposite end; U2 LDO (-0.32, -4.45). On B.Cu: BAT0/GND0 pads and TP1-TP6 (JTAG). Heights from footprint names (U.FL 1.0 mm); the 3D model is only on GrabCAD.",
+   "size": "21 x 17.8 mm (wiki spec); KiCad Edge.Cuts 20.955 x 17.780; thickness 1.6 (KiCad).",
+   "headers": "Two castellated half-hole edges of 7 pads each, 2.54 mm pitch, rows 15.24 mm apart: D0-D6 on one side; D7-D10, 3V3, GND, 5V on the other (wiki Pin Map). Bottom: BAT+/BAT- pads and 4 JTAG pads (MTDO/MTDI/MTCK/MTMS). Headers are optional (SMD-mountable 'single-sided' design).",
+   "mainParts": [
+    {
+     "name": "SoC (in-package 4 MB flash)",
+     "partNumber": "ESP32-C3FH4 (QFN32 5x5)",
+     "shapeKind": "qfn-chip",
+     "source": "KiCad U4 + schematic"
+    },
+    {
+     "name": "USB-C",
+     "partNumber": "UBF31-0171",
+     "shapeKind": "usb-c-socket",
+     "source": "KiCad USB0"
+    },
+    {
+     "name": "Antenna connector",
+     "partNumber": "U.FL-R-SMT-1",
+     "shapeKind": "u-fl-antenna-connector",
+     "source": "KiCad ANT0"
+    },
+    {
+     "name": "Boot and reset buttons",
+     "partNumber": "TD-1183SN-A3N-D1R",
+     "shapeKind": "tactile-button-smd",
+     "source": "KiCad BOOT0, RST0"
+    },
+    {
+     "name": "LDO 3.3 V",
+     "partNumber": "TLV75733PDBVR (SOT-25)",
+     "shapeKind": "sot23-5-regulator",
+     "source": "KiCad U2 + schematic"
+    },
+    {
+     "name": "Li-ion charger",
+     "partNumber": "ETA4054 (U1, SOT-25; value blank in PCB, named in the schematic revision note)",
+     "shapeKind": "sot23-5-regulator",
+     "source": "schematic revision table 'Change U1 to ETA4054'"
+    },
+    {
+     "name": "40 MHz crystal",
+     "partNumber": "306011483 (2.0x1.6x0.5)",
+     "shapeKind": "crystal-can-smd",
+     "source": "KiCad X4"
+    },
+    {
+     "name": "32.768 kHz crystal",
+     "partNumber": "DST1610A",
+     "shapeKind": "crystal-can-smd",
+     "source": "KiCad X2"
+    },
+    {
+     "name": "Charge LED",
+     "partNumber": "red 0402",
+     "shapeKind": "led-smd",
+     "source": "KiCad CHG0"
+    },
+    {
+     "name": "Castellated edges",
+     "partNumber": "H7-HALF-HOLE-2.54 x2",
+     "shapeKind": "castellated-edge-pads",
+     "source": "KiCad J1, J2"
+    }
+   ],
+   "traps": [
+    "GPIO2, GPIO8 and GPIO9 (D0, D8, D9) are strapping pins (wiki); D9/GPIO9 is also the BOOT button (Pin Map 'Boot | GPIO9').",
+    "D3/A3 is GPIO5 on ADC2, which 'may become inoperative due to false sampling signals' (wiki; the wiki misprints it as 'GP105'). The Arduino variant defines no A3.",
+    "Arduino `SS` is 20, the same pin as RX/D7 (variant).",
+    "There is no user LED, only the charge LED.",
+    "D4/D5 (GPIO6/7) double as JTAG MTCK/MTDO.",
+    "The antenna must be fitted for usable radio; the board has only a U.FL, no PCB antenna (wiki).",
+    "GPIOs are 3.3 V (take absolute maximum from the Espressif datasheet; Seeed gives no limits table for the C3)."
+   ],
+   "revisionsAndConflicts": [
+    "KiCad and schematic v1.3 (2026-01-15) vs 'Bottom Pad Data' DXF v1.2.",
+    "The schematic revision table (1.0 2021-01-11 first release, entries dated 2022-05-27, 2022-06-29, 2024-02-26, 2024-08-06) is printed out of order; read it from the '01 Descriptions' sheet. Changes include the U4 part code 310011516 to 310011777, crystal and capacitor value changes, and the ETA4054 charger.",
+    "The wiki 3D-model link (GrabCAD) returned 403 to an automated fetch; not opened.",
+    "The wiki's 'Get One Now' link (lower-case) returns 404; the capitalised URL works."
+   ],
+   "difficulty": "small",
+   "blockers": []
+  },
+  {
+   "name": "Seeed Studio XIAO ESP32S3",
+   "variantToModel": "Standard XIAO ESP32-S3 (not Sense, not Plus). The Seeed datasheet says Standard and Sense share the V1.5 main PCB, and on the Standard board 'the B2B connector is populated on the Pre-Soldered SKU and is not populated on' the Un-Soldered SKU. The owner must pick the SKU (see open questions). Positions come from the V1.5 KiCad project.",
+   "sources": [
+    {
+     "label": "Wiki: Getting Started with XIAO ESP32-S3 Series",
+     "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+     "kind": "user-guide",
+     "format": "HTML (Docusaurus)",
+     "authorityFor": "spec table, Pin Map (D0-D12, JTAG pads, USER_LED GPIO21), strapping pins (GPIO0, 3, 45, 46), battery notes, Resources links",
+     "opened": true
+    },
+    {
+     "label": "Shop page",
+     "url": "https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "product listing",
+     "opened": true
+    },
+    {
+     "label": "Seeed Studio XIAO ESP32-S3 Series Datasheet v1.0 (2026-11-03)",
+     "url": "https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 107 pages, 29.7 MB",
+     "authorityFor": "absolute maximum (Table 6-1: USB 6.0 V, BAT 4.5 V, GPIO 3.6 V, not 5 V tolerant), recommended conditions (BAT 3.3-4.2 V), GPIO drive (8-9 mA typical, 26 mA at VOH min), ADC ranges, mechanical (21.0 x 17.8 x 5.0 mm, pad and hole sizes Table 7-3), B2B per SKU",
+     "opened": true
+    },
+    {
+     "label": "Schematic (file says v1.4; title 'XIAO ESP32-S3-Sense', Rev V1.3)",
+     "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf",
+     "kind": "schematic",
+     "format": "PDF (KiCad 9, 4 sheets)",
+     "authorityFor": "parts (ESP32-S3R8, SGM6029, SGM40567, GD25Q64), revision table v1.0-v1.3, CC BY-SA 4.0",
+     "opened": true
+    },
+    {
+     "label": "KiCad project (zip named v1.4, contains 'XIAO ESP32S3 Sense_v1.5')",
+     "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH&PCB_260226.zip",
+     "kind": "other",
+     "format": "zip: XIAO ESP32S3_V1.5.kicad_pcb + 4 .kicad_sch + drawio",
+     "authorityFor": "outline, part positions, B2B J3, bottom pads",
+     "opened": true
+    },
+    {
+     "label": "3D model",
+     "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip",
+     "kind": "other",
+     "format": "zip: 'XIAO-ESP32S3 v2.step' (2023-05-27, product 'Seeed Studio XIAO-ESP32-S3 (Sense)'), PNG/JPG views",
+     "authorityFor": "shield-can and part heights",
+     "opened": true
+    },
+    {
+     "label": "Dimension DXF v1.1",
+     "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf",
+     "kind": "dimensions",
+     "format": "DXF",
+     "authorityFor": "dimensioned outline (older revision)",
+     "opened": true
+    },
+    {
+     "label": "Pinout sheet (shared with Sense)",
+     "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx",
+     "kind": "pinout",
+     "format": "XLSX",
+     "authorityFor": "pin list cross-check",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variant XIAO_ESP32S3",
+     "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32S3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "D0-D10 = GPIO 1,2,3,4,5,6,43,44,7,8,9; A0-A5 = GPIO1-6, A8-A10 = GPIO7-9; SDA 5, SCL 6; TX 43, RX 44; SCK 7, MISO 8, MOSI 9, SS 44; LED_BUILTIN 21; T1-T9",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32-S3 datasheet (Seeed copy)",
+     "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "chip limits and strapping",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32S3/pins_arduino.h",
+   "positionsFrom": "cad: XIAO ESP32S3_V1.5.kicad_pcb (KiCad format 20241229). Edge.Cuts 17.780 x 21.135, long axis along y (rotated 90° compared with the C3 file). U1 ESP32-S3R8 QFN56 (+1.52, +1.62); USB0 (0, -4.73) rot -90; K1/K2 buttons (∓5.84, -8.92); ANT1 U.FL (-4.85, +8.84); J3 DF40C-30DP B2B (+2.16, +8.84); U5 GD25Q64 flash (-4.19, -1.38); U3 SGM6029 (-4.21, +3.60); U4 SGM40567 (-1.13, -2.76); D3 user LED (+5.89, -6.71); CHG0 (-5.84, -6.71); U9 'XIAO-14P-Add-On' is the castellated edge and hole footprint. The shield can has no footprint; take it from the STEP. Mechanical numbers from datasheet Table 7-3.",
+   "size": "21.0 x 17.8 mm, nominal height 5.0 mm (Seeed datasheet Table 7-1); KiCad Edge.Cuts 21.135 x 17.780; thickness 1.6.",
+   "headers": "2 x 7 castellated half-holes, 2.54 mm pitch (pad 2.15 x 1.75, half-hole Ø0.70), with separate header holes Ø0.95. Header-hole rows are 15.24 mm apart for the inner five positions and 15.4414 mm for the two end positions; pad rows are 15.20 apart (datasheet Table 7-3). Bottom: BAT pads 2.03 x 1.01; Ø1.14 test pads including JTAG MTDO/MTDI/MTCK/MTMS (D11 = GPIO42 = MTMS, D12 = GPIO41 = MTDI).",
+   "mainParts": [
+    {
+     "name": "SoC with 8 MB PSRAM in package",
+     "partNumber": "ESP32-S3R8 (QFN56 7x7) under a shield can",
+     "shapeKind": "rf-shield-can",
+     "source": "KiCad U1 + STEP 'Shield'"
+    },
+    {
+     "name": "Flash 8 MB",
+     "partNumber": "GD25Q64ENIGR (USON8 4x3)",
+     "shapeKind": "spi-flash-son8",
+     "source": "KiCad U5"
+    },
+    {
+     "name": "USB-C",
+     "partNumber": "UBF31-0171",
+     "shapeKind": "usb-c-socket",
+     "source": "KiCad USB0"
+    },
+    {
+     "name": "Antenna connector",
+     "partNumber": "U.FL-R-SMT-1",
+     "shapeKind": "u-fl-antenna-connector",
+     "source": "KiCad ANT1"
+    },
+    {
+     "name": "B2B connector (Pre-Soldered SKU only)",
+     "partNumber": "Hirose DF40C-30DP-0.4V(51)",
+     "shapeKind": "b2b-connector",
+     "source": "KiCad J3 + datasheet 5.14.2"
+    },
+    {
+     "name": "Buck regulator",
+     "partNumber": "SGM6029CYG/TR",
+     "shapeKind": "qfn-chip",
+     "source": "KiCad U3"
+    },
+    {
+     "name": "Charger",
+     "partNumber": "SGM40567-4.2XG/TR (WLCSP)",
+     "shapeKind": "qfn-chip",
+     "source": "KiCad U4"
+    },
+    {
+     "name": "Boot and reset buttons",
+     "partNumber": "SKTAAAE010",
+     "shapeKind": "tactile-button-smd",
+     "source": "KiCad K1, K2"
+    },
+    {
+     "name": "40 MHz crystal",
+     "partNumber": "306011364 (1.6x1.2x0.35)",
+     "shapeKind": "crystal-can-smd",
+     "source": "KiCad X1"
+    },
+    {
+     "name": "LEDs",
+     "partNumber": "yellow user (GPIO21), red charge, 0402",
+     "shapeKind": "led-smd",
+     "source": "KiCad D3, CHG0"
+    },
+    {
+     "name": "Castellated edges",
+     "partNumber": "XIAO-14P-Add-On",
+     "shapeKind": "castellated-edge-pads",
+     "source": "KiCad U9"
+    }
+   ],
+   "traps": [
+    "GPIO input is not 5 V tolerant: absolute maximum 3.6 V (datasheet Table 6-1).",
+    "BAT+ has no reverse-polarity protection (datasheet 6.1).",
+    "No GPIO measures battery voltage, and the 5V pin is dead on battery power (wiki 'Battery Usage').",
+    "D11/D12 (GPIO42/41) are bottom JTAG pads, not edge pads; on the Sense board they become the PDM microphone (wiki Pin Map).",
+    "Arduino `SS` is 44, the same pin as RX/D7 (variant).",
+    "D2/GPIO3 is the JTAG-source strapping pin (wiki 'Strapping Pins').",
+    "The user LED is GPIO21; on the Sense board GPIO21 is also the SD card CS (wiki Pin Map).",
+    "GPIO drive is ~8-9 mA typical for <5% rail droop, ~26 mA at VOH min (datasheet 6.3.1).",
+    "The antenna must be fitted; there is no PCB antenna."
+   ],
+   "revisionsAndConflicts": [
+    "Version numbers disagree: download named v1.4, project 'Sense_v1.5', title block 'V1.3', revision table v1.0 (2023/1/4) to v1.3 (2025/10/21); the datasheet calls it the 'Standard/Sense V1.5 PCB file'.",
+    "The wiki says 'On-chip 8MB PSRAM & 8MB Flash', but the schematic and PCB show an external GD25Q64 flash chip; only the PSRAM is in the ESP32-S3R8 package.",
+    "The B2B connector is in the KiCad file (not marked DNP), but the wiki spec does not list it for the Standard board; the datasheet says it is fitted only on the Pre-Soldered SKU.",
+    "The dimension DXF is v1.1 and the STEP (2023) is labelled 'Sense'.",
+    "KiCad Edge.Cuts 21.135 mm vs the stated 21.0 mm."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "Owner decision needed on SKU (Pre-Soldered with B2B and headers, or Un-Soldered without).",
+    "The shield-can footprint and height must be read from the STEP (body 'Shield'), which was not opened in a CAD reader."
+   ]
+  },
+  {
+   "name": "Sipeed Tang Nano 9K",
+   "variantToModel": "PCB 3674, the newest: schematic PDF created 2025-11-03 (title-block date 2024-03-11, KiCad 9.0.5), iBOM title 'Tang_nano_9K_3674' dated 2026-06-11. Positions come from the 3674 iBOM. The dimension drawing, STEP and designator drawings exist only for 3672, so use them as a cross-check.",
+   "sources": [
+    {
+     "label": "Wiki: Tang Nano 9K",
+     "url": "https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "FPGA GW1NR-LV9QN88PC6/I5, 8640 LUT4, 27 MHz clock, 32 Mbit flash, 'Attention' list (avoid JTAG/MODE/DONE pins, HDMI IO pulled up), download-folder links",
+     "opened": true
+    },
+    {
+     "label": "Wiki: Light LED example",
+     "url": "https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/examples/led.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "'Use DONE as regular IO' (error PR2017), constraint workflow, LED code (active low)",
+     "opened": true
+    },
+    {
+     "label": "Download station folder listing",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/",
+     "kind": "other",
+     "format": "JSON (shareURL equivalent https://dl.sipeed.com/shareURL/TANG/Nano%209K/ is a JS shell)",
+     "authorityFor": "which files exist per PCB revision and their dates",
+     "opened": true
+    },
+    {
+     "label": "Datasheet EN V1.0 (2021-12-23)",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/1_Specification/Sipeed_Tang_nano_9K_Datasheet_ENV1.0.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 6 pages",
+     "authorityFor": "size 70.0 x 26.0 mm, USB-C 5 V ±10% 0.5 A, -10 to 65 °C, I/O drive 4/8/16/24 mA, '2x24P 2.54mm IO pad', BL702 debugger, copyright",
+     "opened": true
+    },
+    {
+     "label": "Schematic 3674",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_nano_9K_3674_schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF (KiCad 9, 5 sheets)",
+     "authorityFor": "nets with FPGA pin and bank voltage (PINxx_..._1V8), VCCO3 = 1.8 V, ME6211C12, revision table",
+     "opened": true
+    },
+    {
+     "label": "Schematic 3672",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_Nano_9k_3672_Schematic.pdf",
+     "kind": "schematic",
+     "format": "PDF (KiCad 6.0.8, 5 sheets)",
+     "authorityFor": "older revision; shows the duplicated PIN87 label later fixed",
+     "opened": true
+    },
+    {
+     "label": "Interactive BOM 3674",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/3_Bit_number_map/Tang_nano_9K_3674-ibom.html",
+     "kind": "other",
+     "format": "HTML with LZString JSON (no nets)",
+     "authorityFor": "outline bbox 70.09 x 26.07, every footprint position, angle, layer and pad position",
+     "opened": true
+    },
+    {
+     "label": "Interactive BOM 3672",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/3_Bit_number_map/Tang_Nano_9K_3672_ibom.html",
+     "kind": "other",
+     "format": "HTML (iBOM)",
+     "authorityFor": "older revision positions (resolves; not decoded)",
+     "opened": true
+    },
+    {
+     "label": "Dimension drawing 3672",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/4_Dimensional_drawing/Tang_Nano_9K_3672_size.pdf",
+     "kind": "dimensions",
+     "format": "PDF (vector, rasterise to read)",
+     "authorityFor": "70.0 x 26.0 mm, header row spacing 22.8169, pitch 2.54, hole Ø1.0, mounting holes Ø2.2 20.8 apart",
+     "opened": true
+    },
+    {
+     "label": "Dimension DXF 3672",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/4_Dimensional_drawing/Tang_Nano_9K_3672_size.dxf",
+     "kind": "dimensions",
+     "format": "DXF",
+     "authorityFor": "same drawing in CAD form",
+     "opened": true
+    },
+    {
+     "label": "STEP 3672",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/5_3D_file/Tang_Nano_9K_3672_step.rar",
+     "kind": "other",
+     "format": "RAR containing STEP (resolves; not extracted)",
+     "authorityFor": "part heights",
+     "opened": true
+    },
+    {
+     "label": "Pinout image",
+     "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/assets/clip_image010.webp",
+     "kind": "pinout",
+     "format": "WebP image (embedded on the English wiki page)",
+     "authorityFor": "header order with FPGA pin number, IO name, on-board function, and bank legend (BANK1/BANK2 VIO = 3.3 V, BANK3 VIO = 1.8 V)",
+     "opened": true
+    },
+    {
+     "label": "HDMI pull-up crop",
+     "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/assets/nano_9k_hdmi_io.png",
+     "kind": "schematic",
+     "format": "PNG",
+     "authorityFor": "HDMI lines pulled to +3V3 through 49.9 Ω, AC-coupled 100 nF",
+     "opened": true
+    },
+    {
+     "label": "Example repo (constraint files)",
+     "url": "https://github.com/sipeed/TangNano-9K-example",
+     "kind": "repository",
+     "format": "Git repo: .cst, Verilog, Gowin projects (no LICENSE)",
+     "authorityFor": "FPGA pins of on-board peripherals: clock 52, LEDs 10/11/13/14/15/16, reset 4, UART 17/18, HDMI 68-75, LCD",
+     "opened": true
+    },
+    {
+     "label": "LED constraint file",
+     "url": "https://github.com/sipeed/TangNano-9K-example/blob/main/led/src/9K_LED_project.cst",
+     "kind": "code",
+     "format": "Gowin .cst",
+     "authorityFor": "IO_LOC for LEDs, clock and reset",
+     "opened": true
+    },
+    {
+     "label": "Gowin DS117-2.9.3E GW1NR datasheet",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/DS117-2.9.3E_GW1NR%20series%20of%20%20FPGA%20Products%20DataSheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 78 pages",
+     "authorityFor": "Table 4-1 absolute max VCCO -0.5 to 3.75 V; recommended VCCO 1.14-3.6 V; I/O standard levels",
+     "opened": true
+    },
+    {
+     "label": "Gowin UG803-1.6E GW1NR-9 Pinout",
+     "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/UG803-1.6E_GW1NR-9%20Pinout.pdf",
+     "kind": "datasheet",
+     "format": "PDF (+ XLSX alongside)",
+     "authorityFor": "FPGA pin to bank and dual-purpose function",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "No Arduino core and no default bus pins. Sipeed's constraint files are the authority for on-board peripheral pins: https://github.com/sipeed/TangNano-9K-example/blob/main/led/src/9K_LED_project.cst (sys_clk 52, led[0..5] = 10, 11, 13, 14, 15, 16, sys_rst_n 4), uart/src/top.cst (uart_tx 17, uart_rx 18 to the BL702 USB-UART, LVCMOS33; rst_n 3; header says Device GW1NR-9C), hdmi/src/hdmi.cst (TMDS pairs 71/70, 73/72, 75/74, clock 69/68), plus lcd_led, lcd_4.3, spi_lcd and picotiny .cst files. Header positions map to FPGA pins via the pinout image and the schematic.",
+   "positionsFrom": "iBOM (decoded) plus drawing. 3674 iBOM: edges 70.09 x 26.07; long axis x; y down. U5 GW1NR-9 QN88 (-8.16, +0.36); J1 USB-C (-31.22, 0) at one end; J7 HDMI-A (+29.79, 0) at the other; H1/H2 mounting holes (+32.39, -10.39/+10.45) at the HDMI end; J4 40-pin FPC (+17.98, +6.49); P2 8-pin FPC (+14.72, 0); J3 TF card on the bottom (-31.22, 0); S1/S2 (-31.41, -8.19/+8.02); U30 BL702C (-22.33, +5.19); U3 P25Q32U (+6.35, -7.18); U16 27 MHz (+2.54, +0.72); LED1-6 at x -16.2; J5/J6 1x24 on the bottom, pin 1 at x -32.49, rows at y +11.41 and -11.45 (22.86 apart). STEP exists for 3672 only (.rar).",
+   "size": "70.0 x 26.0 mm (datasheet V1.0 and 3672 drawing); 3674 iBOM edges 70.09 x 26.07. Thickness: datasheet says 'Please check the 3D drawing'.",
+   "headers": "Two single-row 1x24 2.54 mm rows along the long edges (48 positions), through-holes Ø1.0. Header footprints are on the bottom layer in the iBOM (pins solder downward). Rows include 5V, GND and 3V3 near the HDMI end (pinout image). On-board connectors: USB-C, HDMI-A, 40-pin RGB LCD FPC, 8-pin SPI LCD FPC, TF slot.",
+   "mainParts": [
+    {
+     "name": "FPGA",
+     "partNumber": "GW1NR-LV9QN88PC6/I5 (QN88)",
+     "shapeKind": "qfn-chip",
+     "source": "wiki + iBOM U5"
+    },
+    {
+     "name": "USB-JTAG/UART debugger",
+     "partNumber": "BL702C_A0-Q2I (QFN32)",
+     "shapeKind": "qfn-chip",
+     "source": "iBOM U30; datasheet 'Onboard BL702'"
+    },
+    {
+     "name": "SPI flash 32 Mbit",
+     "partNumber": "PUYA P25Q32U",
+     "shapeKind": "spi-flash-son8",
+     "source": "iBOM U3 + schematic"
+    },
+    {
+     "name": "27 MHz oscillator",
+     "partNumber": "27MHz (U16)",
+     "shapeKind": "crystal-can-smd",
+     "source": "iBOM U16"
+    },
+    {
+     "name": "USB-C",
+     "partNumber": "USB_C_Receptacle_USB2.0",
+     "shapeKind": "usb-c-socket",
+     "source": "iBOM J1"
+    },
+    {
+     "name": "HDMI",
+     "partNumber": "HDMI_A",
+     "shapeKind": "hdmi-socket",
+     "source": "iBOM J7"
+    },
+    {
+     "name": "RGB LCD connector",
+     "partNumber": "FPC-40-0.5mm",
+     "shapeKind": "fpc-display-connector",
+     "source": "iBOM J4"
+    },
+    {
+     "name": "SPI LCD connector",
+     "partNumber": "FPC-0.5-8P-1.14inch",
+     "shapeKind": "fpc-display-connector",
+     "source": "iBOM P2"
+    },
+    {
+     "name": "microSD",
+     "partNumber": "TF_CARD",
+     "shapeKind": "microsd-slot",
+     "source": "iBOM J3 (bottom)"
+    },
+    {
+     "name": "User buttons",
+     "partNumber": "Key_3x4 (S1, S2)",
+     "shapeKind": "tactile-button-smd",
+     "source": "iBOM"
+    },
+    {
+     "name": "LEDs x6",
+     "partNumber": "Orange LED",
+     "shapeKind": "led-smd",
+     "source": "iBOM LED1-6"
+    },
+    {
+     "name": "1.2 V core LDO",
+     "partNumber": "ME6211C12",
+     "shapeKind": "sot23-5-regulator",
+     "source": "iBOM U24 + schematic"
+    },
+    {
+     "name": "Other power",
+     "partNumber": "LP3320 (U11), TMI7003C (U23)",
+     "shapeKind": "qfn-chip",
+     "source": "iBOM"
+    },
+    {
+     "name": "Header rows",
+     "partNumber": "Conn_01x24 x2",
+     "shapeKind": "male-pin-header-strip",
+     "source": "iBOM J5, J6"
+    }
+   ],
+   "traps": [
+    "Bank 3 runs at 1.8 V: header pins 79-88, the LEDs and both buttons are on VCCO3_1V8 (schematic net suffix _1V8; pinout legend 'BANK3, VIO=1.8V'). Other header pins are 3.3 V. Constraints must use LVCMOS18 there.",
+    "The header carries a 5V pin next to I/O that is not 5 V tolerant: VCCO absolute maximum 3.75 V (DS117 Table 4-1); the datasheet warns not to exceed the schematic voltages.",
+    "Header pins 68-75 are also the HDMI lines, pulled up to 3.3 V through 49.9 Ω (wiki 'Attention' + nano_9k_hdmi_io.png), so they do not behave as free I/O.",
+    "Avoid JTAG, MODE0/MODE1 (pins 88/87) and DONE pins (wiki); pin 4 (S2) is also JTAG_SEL (schematic net PIN4_IOL5A_JTAG_SEL_S2_1V8).",
+    "Tick 'Use DONE as regular IO' or place-and-route fails with PR2017 (LED example, example README).",
+    "In Gowin IDE select device GW1NR-9C (the .cst header says 'Device: GW1NR-9C').",
+    "The LEDs are active low (LED example code).",
+    "The datasheet V1.0 'Plugging' note mentions a camera the board does not have (copied text)."
+   ],
+   "revisionsAndConflicts": [
+    "3672 vs 3674: both schematics carry the same revision table (6200 2021/9, 6201 2022/6/11 S1/S2 silkscreen fix, 6202 2022/10/23 pin-name fix); Sipeed does not say what changed in 3674.",
+    "Header row spacing: 22.8169 mm on the 3672 dimension drawing vs 22.86 mm between the J5/J6 pads in the 3674 iBOM.",
+    "Outline: 70.0 x 26.0 (drawing, datasheet) vs 70.09 x 26.07 (iBOM edges, includes line width).",
+    "The 3672 schematic labels two nets PIN87 (IOT5A and IOT6B); fixed in later issues.",
+    "Dimension drawing, STEP and designator drawings are 3672 only; the iBOM exists for both revisions."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "Header order must be cross-checked position by position between the pinout image and the schematic J5/J6 symbols (Sipeed disagreed with itself on the 20K); not done in this scout."
+   ]
+  },
+  {
+   "name": "Digilent Basys 3",
+   "variantToModel": "Rev D. The schematic 'basys-3-sch-public-rev-d.pdf' (Rev D.1, 2021-02-05) is the one linked from Digilent's shop page today. Older references: reference manual PDF (rev C, revised July 10, 2019), master XDC (header says 'Basys3 rev B'), Vivado board files (revision C.0), schematic C.0 (2014).",
+   "sources": [
+    {
+     "label": "Reference manual PDF (rev C, revised 2019-07-10)",
+     "url": "https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys3_rm.pdf",
+     "kind": "user-guide",
+     "format": "PDF, 19 pages",
+     "authorityFor": "power (external 4.5-5.5 V, ≥1 A; LTC3633 3.3 V 2 A), programming modes, clock W5 100 MHz bank 34, FT2232HQ UART, PIC24 HID host, LEDs via 330 Ω active high, 7-segment AN and segments active low, Pmod pinout (Table 6) and 1 A VCC, JXADC filter caps not loaded, flash vendors",
+     "opened": true
+    },
+    {
+     "label": "Schematic Rev D.1 (2021-02-05)",
+     "url": "https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys-3-sch-public-rev-d.pdf",
+     "kind": "schematic",
+     "format": "PDF (Altium, 8 sheets; sheet 4 'USB PROG/UART' intentionally blank)",
+     "authorityFor": "parts (XC7A35T-1CPG236C, PIC24FJ128GB106, MX25L3233FMI / S25FL032P, DSC1033CC1, LTC3633EUFD), Pmod 200 Ω series resistors, bank supplies",
+     "opened": true
+    },
+    {
+     "label": "Schematic Rev C.0 (2014)",
+     "url": "https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys-3_sch.pdf",
+     "kind": "schematic",
+     "format": "PDF (Altium, 7 pages published of 8)",
+     "authorityFor": "older revision (S25FL032P flash only)",
+     "opened": true
+    },
+    {
+     "label": "Shop page",
+     "url": "https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "feature list (16 switches, 16 LEDs, 5 buttons, 4 Pmod ports, SKU 410-183), link to the Rev D schematic; no dimensions",
+     "opened": true
+    },
+    {
+     "label": "Master XDC",
+     "url": "https://github.com/Digilent/digilent-xdc/blob/master/Basys-3-Master.xdc",
+     "kind": "code",
+     "format": "Xilinx XDC text (MIT)",
+     "authorityFor": "PACKAGE_PIN and IOSTANDARD LVCMOS33 of every switch, LED, 7-segment, button, Pmod, VGA, UART, PS/2, QSPI; CONFIG_VOLTAGE 3.3, CFGBVS VCCO, SPIx4",
+     "opened": true
+    },
+    {
+     "label": "Vivado board files C.0",
+     "url": "https://github.com/Digilent/vivado-boards/tree/master/new/board_files/basys3/C.0",
+     "kind": "code",
+     "format": "board.xml, part0_pins.xml, preset.xml (MIT)",
+     "authorityFor": "named interfaces: sys_clock 100 MHz, reset = BTNC, usb_uart, qspi_flash, dip_switches_16bits, led_16bits, push_buttons_4bits, seven_seg, ja/jb/jc/jxadc; part xc7a35tcpg236-1",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/Digilent/digilent-xdc/blob/master/Basys-3-Master.xdc (every on-board signal with its FPGA ball, e.g. clk W5, sw[0] V17, led[0] U16, seg[0] W7, an[0] U2, btnC U18, JA[0] J1 = 'Sch name JA1', RsRx B18, RsTx A18). Vivado interface defaults: https://github.com/Digilent/vivado-boards/blob/master/new/board_files/basys3/C.0/board.xml with part0_pins.xml beside it.",
+   "positionsFrom": "image-measure only. No CAD, STEP or dimension drawing was found in any document reachable here. The HTML resource center (https://digilent.com/reference/programmable-logic/basys-3/start) returns HTTP 403 to automated clients. Measure a straight-on top photo (reference manual Figure 1, or the shop images), using the 2.54 mm Pmod pin pitch as the ruler.",
+   "size": "not stated in any opened source (reference manual PDF, schematics and shop page give no board size).",
+   "headers": "No pin headers in the breadboard sense. Four 2x6 right-angle female 100-mil Pmod sockets: JA, JB, JC and JXADC. Pins 1-6 are the top row and 7-12 the bottom row; pins 5/11 are GND and 6/12 are 3.3 V (reference manual Fig. 20). Also J5 external JTAG header (below JA), J6 2-pin external power header, JP1 programming-mode jumper, JP2 power-select jumper.",
+   "mainParts": [
+    {
+     "name": "FPGA",
+     "partNumber": "XC7A35T-1CPG236C",
+     "shapeKind": "bga-chip",
+     "source": "schematic D.1 + reference manual"
+    },
+    {
+     "name": "USB-JTAG/UART bridge",
+     "partNumber": "FT2232HQ (schematic sheet withheld)",
+     "shapeKind": "qfn-chip",
+     "source": "reference manual section 6"
+    },
+    {
+     "name": "USB HID host controller",
+     "partNumber": "PIC24FJ128GB106",
+     "shapeKind": "qfn-chip",
+     "source": "schematic D.1 sheet 3"
+    },
+    {
+     "name": "QSPI flash 32 Mbit",
+     "partNumber": "MX25L3233FMI or S25FL032P",
+     "shapeKind": "spi-flash-son8",
+     "source": "schematic D.1 sheet 5 + reference manual"
+    },
+    {
+     "name": "100 MHz oscillator",
+     "partNumber": "DSC1033CC1",
+     "shapeKind": "crystal-can-smd",
+     "source": "schematic D.1 sheet 6"
+    },
+    {
+     "name": "Power",
+     "partNumber": "LTC3633EUFD and others",
+     "shapeKind": "qfn-chip",
+     "source": "schematic D.1 sheet 8"
+    },
+    {
+     "name": "Micro-USB PROG/UART",
+     "partNumber": "J4",
+     "shapeKind": "micro-usb-socket",
+     "source": "reference manual"
+    },
+    {
+     "name": "USB host",
+     "partNumber": "J2 Type A",
+     "shapeKind": "usb-a-socket",
+     "source": "reference manual"
+    },
+    {
+     "name": "VGA",
+     "partNumber": "DB15",
+     "shapeKind": "vga-db15-socket",
+     "source": "reference manual"
+    },
+    {
+     "name": "7-segment display",
+     "partNumber": "4-digit common anode",
+     "shapeKind": "seven-segment-display-4-digit",
+     "source": "reference manual section 8"
+    },
+    {
+     "name": "Slide switches",
+     "partNumber": "16x",
+     "shapeKind": "slide-switches-row",
+     "source": "reference manual"
+    },
+    {
+     "name": "Push buttons",
+     "partNumber": "5x (BTNC/U/L/R/D)",
+     "shapeKind": "tactile-button-smd",
+     "source": "reference manual + XDC"
+    },
+    {
+     "name": "LEDs",
+     "partNumber": "16 user + DONE + power-good",
+     "shapeKind": "led-smd",
+     "source": "reference manual"
+    },
+    {
+     "name": "Pmod sockets",
+     "partNumber": "2x6 right-angle female x4",
+     "shapeKind": "pmod-socket-2x6-right-angle",
+     "source": "reference manual section 9"
+    },
+    {
+     "name": "Power switch and jumpers",
+     "partNumber": "SW16, JP1, JP2, J6",
+     "shapeKind": "slide-power-switch",
+     "source": "reference manual section 1"
+    }
+   ],
+   "traps": [
+    "There are no Arduino-style pins: everything is assigned in the constraint file, and the on-board switches, LEDs, display, buttons, VGA, UART, PS/2 and flash permanently own their FPGA pins. Only the Pmod pins are free.",
+    "XDC bus indices are not Pmod pin numbers: JA[4] is Pmod pin JA7 (XDC comments).",
+    "The 7-segment anodes (AN0-3) and segments (CA-CG, DP) are both active low (reference manual p16); LEDs are active high via 330 Ω (p15); buttons are momentary active high (p14).",
+    "Pmod signal lines have 200 Ω series resistors (schematic sheet 1), which limits drive current. Pmod VCC/GND supply up to 1 A (manual section 9).",
+    "JXADC pins are routed as analog pairs with unpopulated filter capacitors C33-C36 (manual 9.1). Take the analog input range from Xilinx's XADC guide (not opened).",
+    "External supply must be 4.5-5.5 V and at least 1 A; USB host power is unregulated (manual p3).",
+    "Designs must set CONFIG_VOLTAGE 3.3 / CFGBVS VCCO (XDC)."
+   ],
+   "revisionsAndConflicts": [
+    "Revision labels disagree: XDC header 'Basys3 rev B'; reference manual PDF 'applies to the Basys 3 rev. C'; Vivado board files C.0; schematics C.0 (2014) and D.1 (2021).",
+    "Rev D.1 adds the Macronix MX25L3233F flash beside the Spansion S25FL032P; the manual says boards ship with either.",
+    "The manual PDF names the power-select jumper JP3 on p2 and JP2 on p3.",
+    "The HTML reference manual may be newer than the 2019 PDF but could not be read here."
+   ],
+   "difficulty": "large",
+   "blockers": [
+    "The Digilent HTML reference manual and resource center (https://digilent.com/reference/programmable-logic/basys-3/reference-manual and /start) return HTTP 403 to automated fetches, and WebFetch is blocked by a local hook, so the current HTML manual (and any mechanical drawing or 3D file it may link) could not be checked. The owner needs to open it in a browser.",
+    "No board size, CAD, STEP or dimension drawing found; all geometry must be measured from photos."
+   ]
+  }
+ ],
+ "openQuestions": [
+  "Schema gap: header.style only allows male-down, female-up and castellated, and a header is one row. The Basys 3's 2x6 right-angle female Pmod sockets need either a new style (e.g. 'female-right-angle') plus a rows field, or two headers per Pmod. Decide before building Basys 3.",
+  "Schema gap for FPGA boards: which value goes in pin.code (Gowin pin number '52', Xilinx ball 'W5', or the XDC port name 'JA[0]')? Should on-board peripherals with no header pin (Basys 3 switches, LEDs, 7-segment) appear as parts with pin lists only?",
+  "When the only board file is older than the shipping board (Feather ESP32-S3: LC709203 file vs MAX17048 product; Tang Nano 9K: 3672 drawing vs 3674 iBOM), should the template model the shipping revision with measured patches, or the revision that has the file, and say so in modelNote?",
+  "XIAO ESP32-S3: model the Pre-Soldered SKU (headers and B2B connector fitted) or the Un-Soldered SKU (neither)?",
+  "Feather RP2040 'code' field: Adafruit's own naming (CircuitPython/Pico SDK GPIO numbers) or the community Arduino core used in Adafruit's guide (arduino-pico, where Wire = I2C1)?",
+  "Licences: Adafruit (CC BY-SA 3.0) and Seeed (CC BY-SA 4.0) board files are share-alike, like Arduino's. Confirm that reading positions from them is handled the same way as the Uno (section 17, question 2). Sipeed and Digilent are all rights reserved: facts and links only.",
+  "May STEP models (Adafruit_CAD_Parts MIT, Seeed 3D zip, Sipeed .rar) be used as the source for part heights, given that Eagle and KiCad files carry none?",
+  "Basys 3 has no published size: is a photo-measured model acceptable for a board where every dimension will be marked as measured?"
+ ]
+}

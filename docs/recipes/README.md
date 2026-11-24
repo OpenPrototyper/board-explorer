@@ -27,7 +27,15 @@ folder does.
    README under "Left out".
 3. **Never guess a pin.** A wrong pin function costs a beginner a board. If two sources
    disagree, the page follows the one the recipe ranks higher and shows the disagreement
-   under "Where sources disagree".
+   under "Where sources disagree". Where the recipe ranks nothing, these defaults decide:
+   - pin numbers, default bus pins, PWM and interrupt pins: the maker's code (core or SDK
+     pin file) beats any PDF or printed mark;
+   - part numbers: the bill of materials or schematic of the revision modelled beats prose;
+   - limits: the safer value wins (the lower current, the narrower voltage range), and the
+     other goes under "Where sources disagree";
+   - anything else: the newer dated document.
+   A source a script cannot open (a shop page that refuses requests) is used only where it was
+   opened and quoted, and then only in a "Where sources disagree" entry, never in a limits row.
 4. **Nothing from a maker is copied into the repository:** no photos, logos, drawings, CAD
    or PDF files. Download them only to your scratch directory, read facts and numbers from
    them, and link to them.
@@ -112,6 +120,17 @@ Warnings, most to least severe:
   cannot take the board's usual voltage. Pins with a lower current limit than the rest.
   Anything that varies between factories on a community board.
 
+**What counts as a header pin.** A position is a pin entry only when a person can plug a
+wire into it or solder one to it, and the maker labels it. Chip signals that reach only a part
+on the board (a memory-card socket's lines, pads of an empty footprint) are not pins: name them
+in that part's text and facts. Debug and programming headers are drawn only when the board is
+sold with them fitted, with bus kind `debug`. Where the maker gives no numbering for a block,
+number it in reading order on the maker's own picture (`order: "by-row"` for two rows) and say
+so in the README.
+
+**Turns.** `rot` takes right angles only. A part fitted at another angle (a chip at 45 degrees)
+is drawn square to the board, and the README says so.
+
 **Watch out.** Three to six items, the most damaging first: what voltage the signal pins
 work at and what happens above it, how the board may be powered, pins that stop it starting,
 and whatever is particular to this board. Each names its pins so the page can light them.
@@ -169,6 +188,12 @@ both exist.
    - `tools/positions/gerber.py --outline <layer.gbr> --drill <holes.txt> --top <...>` for
      boards published as fabrication files
    `--top` names the edge of the maker's view that becomes the top of the flat drawing.
+   **No file a tool can read** (only a dimensioned drawing or a picture): still do not convert
+   by hand. Type your readings into a CSV in the drawing's own frame (`ref,x,y,w,h,layer`, in
+   millimetres from the drawing's origin, `w` and `h` along the drawing's own axes) and run
+   `tools/positions/table.py <file.csv> --board <width> <height> --top <...>`. A position read
+   from a picture is scaled by a known distance on it (the 2.54 mm header pitch is the usual
+   ruler), and the README says "measured from <picture>" for it.
 3. A footprint size from a board file is the pad area, not the body. Use the part maker's
    datasheet for body size and height where the category recipe allows it; otherwise
    estimate and label it.
