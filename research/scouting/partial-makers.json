@@ -1,0 +1,1590 @@
+{
+ "group": "partial-makers",
+ "docsPattern": "These six makers do not share one document layout. What they do share is how complete their documents are. Each publishes three or four things: (1) a product or wiki page with a spec table and a size line; (2) a schematic PDF, usually an Altium export (LilyGO, Heltec, WeAct, AI-Thinker) or Eagle/KiCad (SparkFun, LOLIN); (3) the pinout, which is usually an IMAGE rather than a text table (LOLIN V4, LilyGO, Heltec, WeAct). Heltec is the exception, with real pin tables in its datasheet; (4) sometimes geometry. That can be a dimension drawing (LOLIN PDF, WeAct \"Board Shape\" PDF, page 13 of the Heltec datasheet, SparkFun PNG), a STEP assembly with reference designators (LilyGO T-Display, Heltec, WeAct), a DWG (LilyGO S3, Heltec) or an Eagle .brd (SparkFun only). None of them publishes electrical limits for the pins. Per-pin current, logic levels and absolute maximums always come from the chip maker (Espressif, Microchip, ST). Board-level supply ranges come from the board maker only where one is published: Heltec power tables, the T-Display-S3 README, the SparkFun hookup guide and schematic note, and the AI-Thinker spec. The pin numbers used in code never come from these makers' own pages. They come from a third-party Arduino core variant file: esp8266/Arduino, espressif/arduino-esp32 (which also hosts the LilyGO, Heltec and AI-Thinker entries) or stm32duino. SparkFun and Heltec are the exceptions; each has its own board package. Revisions are only partly documented: LOLIN version list, Heltec hardware update log, WeAct Hardware/README release notes, SparkFun changelog printed on the schematic, LilyGO \"V1.1\" in the pinmap title. The live docs often lag the board being sold, or have moved on to a newer board (Heltec docs now lead with V4). Expect at least one conflict per board between the spec page, the drawing, the pinmap image and the schematic.",
+ "authorities": [
+  {
+   "factKind": "Board identity, variant/revision, board-level features",
+   "source": "Maker product or wiki page plus its revision list (wemos.cc board page and Version list; heltec.org product page plus wiki.heltec.org hardware-update-log; WeAct GitHub README and Hardware/README.md release notes; sparkfun.com product page plus changelog printed on the schematic; LilyGO GitHub README plus wiki.lilygo.cc page)",
+   "format": "HTML / Markdown",
+   "note": "Always confirm the revision against the schematic title block, and against the silkscreen version text visible in the maker's own image"
+  },
+  {
+   "factKind": "Header pin order and printed labels",
+   "source": "Schematic header symbols (J2/J3, P1/P2, JP6/JP7), cross-checked against the maker's pinmap image or board-shape drawing for printed text. Heltec only: datasheet tables 2.2-1/2.2-2. SparkFun only: Eagle .brd/.sch. WeAct: Board Shape PDF silkscreen",
+   "format": "PDF schematic; PNG/JPG pinmap; Eagle XML",
+   "note": "Pinmap images carry typos (Heltec GPIO19/20 both 'ADC2_CH9'), so the schematic decides"
+  },
+  {
+   "factKind": "Number used in code and default I2C/SPI/serial pins",
+   "source": "Arduino core variant file: esp8266/Arduino variants/d1_mini; espressif/arduino-esp32 variants/{lilygo_t_display, lilygo_t_display_s3, heltec_wifi_lora_32_V3, esp32} plus CameraWebServer/camera_pins.h; sparkfun/Arduino_Boards variants/promicro; stm32duino variants/STM32F4xx/F411C(C-E)(U-Y)/variant_BLACKPILL_F411CE.h",
+   "format": "C header",
+   "note": "Defaults often point at on-board parts or at pins that are not broken out. Check every default against the schematic"
+  },
+  {
+   "factKind": "Pins used by on-board parts (display, LoRa, camera, LEDs, buttons, flash)",
+   "source": "Maker schematic first. Then the maker's README/wiki pin tables (LilyGO README 'Pinout', Heltec wiki 'GPIO Usage Guide', AI-Thinker wiki notes)",
+   "format": "PDF / Markdown",
+   "note": ""
+  },
+  {
+   "factKind": "Per-pin current, logic thresholds, absolute maximum, strapping/boot pins, ADC range",
+   "source": "Chip maker datasheet: Espressif ESP8266EX / ESP32 / ESP32-S3 (documentation.espressif.com), Microchip ATmega16U4/32U4, ST STM32F411xC/xE (DocID026289)",
+   "format": "PDF",
+   "note": "Board makers do not restate these. WeAct ships a 2017 copy (Rev 7) of the ST datasheet in its repo; cite ST's current revision where it can be fetched"
+  },
+  {
+   "factKind": "Board-level supply ranges and output current",
+   "source": "Heltec datasheet sections 3.2/3.3; T-Display-S3 README 'Electrical parameters'; SparkFun hookup guide 'Power Pins' and the schematic regulator note; AI-Thinker spec (archived); LOLIN: only the A0 'max 3.2V' and 'IO 3.3V' notes",
+   "format": "PDF / HTML",
+   "note": "Where a regulator limit is not stated, it comes from the regulator's own datasheet"
+  },
+  {
+   "factKind": "Geometry (outline, holes, header positions, part centres)",
+   "source": "In order of preference: SparkFun Eagle .brd (XML), then a STEP assembly with designators (LilyGO T-Display, Heltec, WeAct), then the maker's dimension drawing (LOLIN PDF, WeAct Board Shape PDF, Heltec datasheet p13, SparkFun PNG), then DWG (needs conversion), then measuring the maker image",
+   "format": "Eagle XML / STEP AP214 / PDF / DWG / PNG",
+   "note": "Read positions as facts only; never copy the files"
+  },
+  {
+   "factKind": "Licence of design files",
+   "source": "Repo LICENSE file, plus any licence text printed on the schematic or drawing, plus the site footer",
+   "format": "text",
+   "note": "Differs per maker (see licence field)"
+  }
+ ],
+ "procedure": [
+  "1. Open the maker hub for the board. LOLIN: https://www.wemos.cc/en/latest/d1/<board>.html and its source at https://www.wemos.cc/en/latest/_sources/d1/<board>.rst.txt (plain text; lists the Documentation PDFs and the Version list). SparkFun: https://www.sparkfun.com/products/<sku> 'Documentation' list plus https://github.com/sparkfun/<repo> (Hardware/vNN). LilyGO: https://github.com/Xinyuan-LilyGO/<repo> README 'Resources' table plus https://wiki.lilygo.cc/products/<series>/<board>/ (markdown source at https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/master/en/products/<series>/<board>/index.md). Heltec: https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/<board>/ plus the directory https://resource.heltec.cn/download/<Board_Folder>/ (plain HTML index; list subfolders 3D, datasheet, schematic). WeAct: https://github.com/WeActStudio/<repo> (Hardware/, Datasheet/, General document/). AI-Thinker: https://docs.ai-thinker.com/en/<board>. It timed out from the build machine on 2026-11-24, so use the web.archive.org 'id_' captures and mark them as archived.",
+  "2. Fix the variant. Read every revision note: LOLIN 'Version' list; Heltec hardware-update-log; WeAct Hardware/README.md; SparkFun changelog printed at the right of the schematic; LilyGO pinmap title and schematic date. Choose the revision the maker currently sells and has a schematic for. Write down what changed in each revision (pin moves, USB chip, regulator, connector).",
+  "3. Download the schematic PDF into a fresh directory. Extract words with pymupdf (page.get_text('words')) and list the designators and part numbers (U*, J*, P*, SW*, Y*, ANT*). For each header symbol, record the pin number and net name. Render a crop around anything unclear (pymupdf get_pixmap with a clip) and read it.",
+  "4. Build the header table: physical order, net name, printed label. Printed labels come from the maker image or board-shape drawing, never from a third-party pinout. Mark which end pin 1 is at (Heltec: USB end; LilyGO: antenna end; LOLIN: antenna end, J2 left; WeAct: silk shows B12...3V3 bottom row and 5V...VB top row).",
+  "5. Open the core variant file for the board (exact URLs per board below). Record the numbers used in code, the default SDA/SCL, SPI and Serial pins, LED_BUILTIN and button names. For every default pin, check in the schematic whether it reaches the header or is taken by an on-board part, and add a warning where it is.",
+  "6. Limits. Board-level supply rows come from the maker's power table or note, if one exists. Per-pin and absolute-maximum rows come from the chip datasheet, with page numbers (ESP8266EX v7.1 p24; ESP32 and ESP32-S3 from documentation.espressif.com; ATmega32U4 'Electrical Characteristics'; STM32F411 DocID026289 Table 11/12 p60-62). Do not copy limits from pinmap images.",
+  "7. Geometry. (a) Eagle .brd: parse the XML. Use layer-20 wires for the outline, <hole> for holes and <element> for name/package/x/y/rot, in mm from the lower-left corner; convert to board-centre coordinates. (b) STEP assembly: list components with bounding boxes. `uv run --python 3.11 --with cadquery-ocp==7.7.2` works. Newer cadquery-ocp has no TDF_LabelSequence, so that release breaks the usual XCAF listing. Names are reference designators (U4, P1, S1); match them to the schematic. Some components come out with empty geometry (T-Display U5). (c) Dimension PDF: if text extraction is empty (LOLIN, WeAct), render and read the dimensions. (d) DWG (LilyGO S3, Heltec): AutoCAD 2013 (AC1027) binary; needs a DWG-to-DXF converter before reading. (e) Otherwise measure a straight-on maker image, using the 2.54 mm header pitch as the ruler.",
+  "8. Compare every numeric fact across spec page, drawing, STEP and schematic: board size, flash size, USB chip, connector use. Record each mismatch as a conflict, with both sources and which one the page follows.",
+  "9. Record the licence printed on each file used (repo LICENSE, schematic title block, drawing footer, site footer). Positions are read as facts; files are linked, never copied.",
+  "10. Note what the maker says about clones (only WeAct says anything) and which revision differences a buyer will meet. Do not use third-party pinout images to fill gaps."
+ ],
+ "licence": "The licence differs per maker. LOLIN: the site footer reads '© Copyright 2021-2024, wemos.cc' (https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html). The schematic and dimension PDFs carry no licence text, and https://github.com/wemos/docs has no LICENSE file, so treat them as all rights reserved. AI-Thinker: the archived DokuWiki page footer (https://web.archive.org/web/20250122180807id_/https://docs.ai-thinker.com/en/esp32-cam) says wiki content is 'CC Attribution 4.0 International' except where noted. The spec PDF says 'Copyright © 2017 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved'. The schematic has no licence. The new VitePress site footer (archived 2026 capture) says 'Released under the MIT License'. The current site could not be checked live. SparkFun: https://raw.githubusercontent.com/sparkfun/Pro_Micro/master/LICENSE.md puts hardware under CC BY-SA 4.0 and code under MIT, and the v13 schematic title block prints CC BY-SA 4.0. The board-dimensions PNG prints 'Creative Commons Attribution Share-Alike 3.0'. LilyGO: MIT License ('Copyright (c) 2020 Xinyuan-LilyGO') at https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/LICENSE and https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/LICENSE, covering the repos that hold the schematic, STEP and DWG. The S3 repo also holds a Thingiverse STL zip credited to a third party, under its own terms. Heltec: page 3 of the V3.2 datasheet (https://resource.heltec.cn/download/WiFi_LoRa_32_V3/datasheet/HTIT-WB32LA_V3.2.pdf) says all rights are reserved, commercial copying or distribution is forbidden without written permission, and personal non-commercial download or print is welcome. No licence is printed on the schematic, STEP or pinmap. Heltec's Arduino framework fork is LGPL-2.1. WeAct: no LICENSE file and no licence text in README.md or Hardware/README.md of https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1, so treat it as all rights reserved. Cores: esp8266/Arduino variant files are LGPL-2.1 (file header). For every maker, the site states facts and links to the files; it never redistributes them.",
+ "pitfalls": [
+  "The pinout is often only an image (LOLIN V4, LilyGO, Heltec pinmap, WeAct), and the images carry typos. Heltec V3.2 pinmap labels both GPIO19 and GPIO20 'ADC2_CH9'; the datasheet says GPIO19 = ADC2_CH8. The Heltec datasheet table labels J2 pin 6 'TX ... GPIO43, U0RXD', which should be U0TXD. The schematic decides.",
+  "Default bus pins in the Arduino core often land on on-board parts or on pins that are not broken out. T-Display core SPI (SS5/MOSI23/MISO19/SCK18) is the TFT bus and TFT reset. ESP32-CAM uses the generic esp32 variant (SDA21/SCL22, SPI 5/18/19/23), which are all camera pins with no header pad. Heltec SPI 8-11 is the LoRa radio. SparkFun SS=17 is the RX LED and LED_BUILTIN=13 is not on a header.",
+  "Maker sites move, slow down or block scripts. docs.ai-thinker.com timed out on every attempt (2026-11-24), and its old /_media PDF URLs now return the homepage. lilygo.cc product pages return HTTP 429 after one request. docs.heltec.org says 'no longer updated, see wiki.heltec.org'. www.st.com datasheet PDFs time out. The GitHub REST API is limited to 60 calls/hour unauthenticated. Use github.com tree pages and raw.githubusercontent.com instead.",
+  "Board names hide several different boards. Heltec V3/V3.1/V3.2 (and V4 is now the docs default). LOLIN D1 mini V3.x (micro-USB, D-labels) vs V4.0.0 (USB-C, GPIO-number labels, I2C port). T-Display V1.0 schematic (CP2104) vs V1.1 image (CH9102). WeAct V2.x/V3.0/V3.1. SparkFun DEV-12640 (micro-B, v13) vs DEV-15795 (USB-C, castellated, Qwiic, v20) in the same repo.",
+  "Size on the spec page differs from the drawing or CAD. LOLIN gives 34.2x25.6 on the page and 34.3x25.4 on the drawing. Heltec gives 50.2x25.5 on the page and datasheet, while the STEP PCB body measures 51.69x25.40. WeAct README says 1.6 mm thick (V2.0 note) but the V3.1 STEP board is 1.49 mm.",
+  "Third-party material sits inside maker repos and docs: WeAct's KiCad library README (contradicts the schematic on flash pins), the Richard Balint pin diagram in the WeAct repo, the LilyGO Thingiverse STL. Mark these as contributed and never let them overrule the schematic.",
+  "The camera, display or OLED module covers most of the top side (ESP32-CAM, T-Display, T-Display-S3, Heltec). STEP files can omit these modules (Heltec STEP has no headers and no OLED) or merge everything into one solid (T-Display-S3 pcb STEP), so modelling needs the drawing as well.",
+  "Headers ship loose on some boards (Heltec packing list: '2.54*18 Header Pin x2'). The 3D model should state whether pins are drawn as fitted.",
+  "ESP32-family ADC and boot details (strapping pins, ADC2 unusable with Wi-Fi, input-only GPIO34-39) are not restated by the board makers and must be cited from Espressif."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "USB-C socket (16-pin receptacle)",
+   "description": "USB-C receptacle at a board end, sometimes overhanging the edge",
+   "usedBy": [
+    "LOLIN D1 mini V4.0.0",
+    "LilyGO T-Display",
+    "LilyGO T-Display-S3",
+    "Heltec WiFi LoRa 32 V3",
+    "WeAct Black Pill V3.1",
+    "SparkFun Qwiic Pro Micro USB-C (v20, not the modelled variant)"
+   ],
+   "typicalSizeMm": "Heltec STEP P1 bounding box 8.30 x 9.50 x 4.62 (HTIT-WB32LAF_V3.7(3).step); SparkFun v20 Eagle footprint USB-C-16P-5 extent 9.64 x 7.83 (footprint, not body)"
+  },
+  {
+   "kind": "micro-USB B socket",
+   "description": "Micro-B receptacle overhanging the board end",
+   "usedBy": [
+    "SparkFun Pro Micro 5V/16MHz v13",
+    "LOLIN D1 mini V3.x (older revision)"
+   ],
+   "typicalSizeMm": "SparkFun v13 Eagle footprint USB-AB-MICRO-SMD-V03 extent 8.17 x 10.65 (footprint). The dimension PNG shows the overhang taking board length 1.30 in to 1.37 in"
+  },
+  {
+   "kind": "male pin header strip 1xN, 2.54 mm pitch",
+   "description": "Single-row headers along both long edges; pins down",
+   "usedBy": [
+    "D1 mini (2x 1x8)",
+    "ESP32-CAM (2x 1x8)",
+    "Pro Micro (2x 1x12)",
+    "T-Display (2x 1x12)",
+    "T-Display-S3 (2x 1x12)",
+    "Heltec V3 (2x 1x18)",
+    "WeAct Black Pill (2x 1x20)"
+   ],
+   "typicalSizeMm": "T-Display STEP P4/P5 (12-pin): 2.54 x 30.48 x 11.50 including plastic and pins (T-Display.step)"
+  },
+  {
+   "kind": "castellated edge pads",
+   "description": "Half-hole pads on the board edge",
+   "usedBy": [
+    "SparkFun Qwiic Pro Micro USB-C v20 (alternative variant)"
+   ],
+   "typicalSizeMm": "not stated (Eagle package 1X12_CASTELLATED extent 1.82 x 30.23)"
+  },
+  {
+   "kind": "QFN chip",
+   "description": "Square flat no-lead package; sometimes placed rotated 45 degrees",
+   "usedBy": [
+    "ESP8266EX (D1 mini, QFN32)",
+    "ESP32-D0WDQ6 (T-Display)",
+    "ESP32-S3R8 (T-Display-S3)",
+    "ESP32-S3FN8 (Heltec)",
+    "SX1262 (Heltec)",
+    "CP2102 (Heltec)",
+    "ATmega32U4 (Pro Micro, QFN44, rot 315)",
+    "STM32F411CEU6 (WeAct, UFQFPN48, rot 45)"
+   ],
+   "typicalSizeMm": "Heltec STEP: ESP32-S3FN8 7.00 x 7.00 x 0.80, SX1262 4.02 x 4.02 x 1.00, CP2102 5.02 x 5.02 x 0.93. T-Display STEP U3 (ESP32) 6.02 x 6.02 x 0.82. WeAct STEP QFN48 bounding box 9.90 x 9.90 x 0.80 (7x7 body rotated 45 degrees)"
+  },
+  {
+   "kind": "SOIC-8 / SOP-8 memory chip",
+   "description": "8-lead SPI flash or PSRAM",
+   "usedBy": [
+    "D1 mini (25Q 4MB, '150MIL')",
+    "T-Display (W25Q32)",
+    "T-Display-S3 (W25Q128JV)",
+    "ESP32-CAM (PSRAM U5)",
+    "WeAct (W25QxxJVSSIQ footprint, not fitted)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "SOP-16 chip",
+   "description": "16-lead USB-UART bridge",
+   "usedBy": [
+    "D1 mini V4 (CH340C)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+   "description": "Small 3- or 5-lead SMD packages",
+   "usedBy": [
+    "ME6211C33 (D1 mini)",
+    "MIC5219 (Pro Micro)",
+    "AP2112K-3.3 and TP4054/TP4065 (LilyGO)",
+    "XC6206-2.8/1.2 (ESP32-CAM)",
+    "ME6231A33M3G (WeAct)",
+    "CE6260B33M (Heltec)"
+   ],
+   "typicalSizeMm": "WeAct STEP U2 (SOT-23-3) 2.90 x 2.80 x 1.35; Heltec STEP U2/U5 2.80 x 2.90 x 1.20"
+  },
+  {
+   "kind": "SOT-223 regulator",
+   "description": "Larger 3-pin regulator with tab",
+   "usedBy": [
+    "ESP32-CAM (AMS1117 3.3V; package not stated in the maker schematic)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "shielded radio module with PCB antenna",
+   "description": "Metal-can Wi-Fi/BT module with antenna area",
+   "usedBy": [
+    "ESP32-CAM (AI-Thinker ESP-32S module M1)"
+   ],
+   "typicalSizeMm": "not stated (ESP-32S spec not reachable)"
+  },
+  {
+   "kind": "printed PCB trace antenna",
+   "description": "Copper meander antenna at the board end, no part body",
+   "usedBy": [
+    "D1 mini V4 (ANT_PCB_2.4G_15.2MM_F)"
+   ],
+   "typicalSizeMm": "about 15.2 wide, from the footprint name in sch_d1_mini_v4.0.0.pdf"
+  },
+  {
+   "kind": "metal spring antenna (2.4 GHz)",
+   "description": "Coil spring antenna standing on the board",
+   "usedBy": [
+    "Heltec WiFi LoRa 32 V3"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "u.FL / IPEX antenna connector",
+   "description": "Small coaxial snap connector",
+   "usedBy": [
+    "Heltec V3 (LoRa ANT, IPEX1.0)",
+    "T-Display-S3 (optional external Wi-Fi antenna, selected by moving a resistor)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "TFT display module (glass on top, FPC to board)",
+   "description": "Display module covering most of the top side",
+   "usedBy": [
+    "T-Display (1.14 in ST7789V, 135x240)",
+    "T-Display-S3 (1.9 in ST7789V, 170x320)"
+   ],
+   "typicalSizeMm": "T-Display STEP P1 17.60 x 32.00 x 1.56. T-Display-S3 STEP LCD-NFP190B 25.95 x 49.87 x 1.53 (t-display-s3-full.stp)"
+  },
+  {
+   "kind": "OLED display module",
+   "description": "0.96 in 128x64 OLED on a frame, soldered to the board",
+   "usedBy": [
+    "Heltec WiFi LoRa 32 V3"
+   ],
+   "typicalSizeMm": "Datasheet p13 drawing: active/glass 27.28 and outer 33.28 along the board length; total height 10.2"
+  },
+  {
+   "kind": "camera module on flex + 24-pin FPC connector",
+   "description": "OV2640 camera on a flex cable plugged into a 24-pin FPC socket",
+   "usedBy": [
+    "ESP32-CAM"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "microSD slot",
+   "description": "Push-push or hinged TF card socket",
+   "usedBy": [
+    "ESP32-CAM"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "tactile button (top-actuated SMD)",
+   "description": "Small square or rectangular push button",
+   "usedBy": [
+    "Heltec PRG/RST",
+    "T-Display buttons IO0/IO35",
+    "T-Display-S3 BOOT/IO14",
+    "WeAct NRST/BOOT0/KEY",
+    "ESP32-CAM reset K1",
+    "Pro Micro v20 reset"
+   ],
+   "typicalSizeMm": "Heltec STEP S1/S2 5.00 x 2.95 x 2.00; T-Display STEP S1/S2 2.77 x 3.99 x 2.03; SparkFun package TACTILE_SWITCH_SMD_4.6X2.8MM"
+  },
+  {
+   "kind": "side-actuated button",
+   "description": "Reset button pressed from the board edge",
+   "usedBy": [
+    "D1 mini V4 (SW_2x4x3.5)",
+    "T-Display RST",
+    "T-Display-S3 RST"
+   ],
+   "typicalSizeMm": "T-Display STEP S3 2.34 x 4.60 x 2.03; D1 mini footprint name SW_2x4x3.5"
+  },
+  {
+   "kind": "JST SH 1.0 mm 4-pin connector",
+   "description": "Small 4-pin wire-to-board socket (Qwiic / STEMMA QT style)",
+   "usedBy": [
+    "D1 mini V4 'LOLIN I2C port' (SH1.0_4P)",
+    "T-Display-S3 (WAFER-100W-4A, wired to UART0)",
+    "Pro Micro v20 Qwiic"
+   ],
+   "typicalSizeMm": "SparkFun Eagle package JST04_1MM_RA extent 6.00 x 4.90"
+  },
+  {
+   "kind": "battery connector 1.25 mm 2-pin",
+   "description": "Li-Po battery socket",
+   "usedBy": [
+    "T-Display (JST GH 1.25)",
+    "T-Display-S3 (JST 1.25 / JST-GH 1.25)",
+    "Heltec V3 (SH1.25-2)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "crystal can",
+   "description": "SMD quartz crystal or TCXO",
+   "usedBy": [
+    "WeAct 25 MHz and 32.768 kHz",
+    "Heltec 40 MHz TCXO and 32.768 kHz",
+    "Pro Micro 16 MHz",
+    "D1 mini 26 MHz",
+    "LilyGO 40 MHz"
+   ],
+   "typicalSizeMm": "WeAct STEP Y2 (3225) 2.50 x 3.20 x 0.61, Y1 (NX3215SA) 1.61 x 3.31 x 0.90; Heltec STEP X2 2.05 x 1.65 x 0.45, X1 1.51 x 3.21 x 0.62; SparkFun v13 package CRYSTAL-SMD-5X3"
+  },
+  {
+   "kind": "LED (0603)",
+   "description": "Small SMD indicator LED",
+   "usedBy": [
+    "all boards (power, user LED, charge LED)"
+   ],
+   "typicalSizeMm": "WeAct STEP 1.62 x 0.80 x 0.60; Heltec STEP 1.60 x 0.82 x 0.82"
+  },
+  {
+   "kind": "high-power flash LED",
+   "description": "White illumination LED next to the camera",
+   "usedBy": [
+    "ESP32-CAM (LED_FLASH1, driven by Q1 S8050 from GPIO4)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "SWD 4-pin right-angle header",
+   "description": "1x4 2.54 mm right-angle debug header at the board end",
+   "usedBy": [
+    "WeAct Black Pill (3V3, SWDIO, SWCLK, GND)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "small SMD diode / PTC fuse / solder jumper",
+   "description": "SOD-323 diode, 1206 PTC fuse, open or closed solder jumper",
+   "usedBy": [
+    "Pro Micro (D2, F1, SJ1)",
+    "WeAct (D4 B5819WS)",
+    "D1 mini (JP1 RST-IO16)"
+   ],
+   "typicalSizeMm": "WeAct STEP D4 (SOD-323) 2.70 x 1.25 x 1.10"
+  },
+  {
+   "kind": "polarised capacitor",
+   "description": "Bulk capacitor",
+   "usedBy": [
+    "ESP32-CAM (C4 100uF)"
+   ],
+   "typicalSizeMm": "not stated"
+  }
+ ],
+ "boards": [
+  {
+   "name": "LOLIN (Wemos) D1 Mini (ESP8266)",
+   "variantToModel": "LOLIN D1 mini V4.0.0. The maker's page marks it 'current', and the page, schematic, dimension drawing and pin image all exist only for V4.0.0. V3.1.0 has a page whose schematic link points to sch_d1_mini_v3.0.0.pdf. V3.0.0, V2.3.0 and V2.2.0 are listed without pages. V4 differs from V3: USB-C instead of micro-USB; adds the 'LOLIN I2C' SH1.0 4-pin port; the pin image labels GPIO numbers instead of D0-D8; the header pin is 'VBUS' instead of '5V'; no fuse or Schottky diode appears between USB and VBUS (V3.0.0 had F1 0.5A and B5819W).",
+   "sources": [
+    {
+     "label": "LOLIN D1 mini board page (V4.0.0)",
+     "url": "https://www.wemos.cc/en/latest/d1/d1_mini.html",
+     "kind": "product-page",
+     "format": "HTML (Sphinx)",
+     "authorityFor": "Variant list, specs (3.3V logic, 4MB flash, 80/160MHz, size 34.2*25.6mm, A0 max 3.2V, 'except D0' for interrupt/PWM/I2C)",
+     "opened": true
+    },
+    {
+     "label": "Page source (plain reStructuredText)",
+     "url": "https://www.wemos.cc/en/latest/_sources/d1/d1_mini.rst.txt",
+     "kind": "product-page",
+     "format": "text",
+     "authorityFor": "Exact document links and version list without HTML",
+     "opened": true
+    },
+    {
+     "label": "Schematic V4.0.0",
+     "url": "https://www.wemos.cc/en/latest/_static/files/sch_d1_mini_v4.0.0.pdf",
+     "kind": "schematic",
+     "format": "PDF (KiCad, 1 page)",
+     "authorityFor": "Header nets J2 (RST, A0, IO16, IO14, IO12, IO13, IO15, +3V3) and J3 (TX, RX, IO5, IO4, IO0, IO2, GND, VBUS); parts; pull-ups 12k on IO0/IO2, pull-down 12k on IO15; A0 divider 220k/100k; LED on IO2",
+     "opened": true
+    },
+    {
+     "label": "Dimension drawing V4.0.0",
+     "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf",
+     "kind": "dimensions",
+     "format": "PDF, image only (no text layer; render and read)",
+     "authorityFor": "Outline 34.3 x 25.4 mm, header rows 22.86 mm apart, two 2.0 mm holes 2.5 mm from the side edges and 20.4 mm apart, rounded top corners, notch at bottom left",
+     "opened": true
+    },
+    {
+     "label": "V4.0.0 pin image",
+     "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png",
+     "kind": "pinout",
+     "format": "PNG",
+     "authorityFor": "Printed/marketing labels, side reset button, I2C port pin order (GND, 4, 5, 3.3V), USB-C position",
+     "opened": true
+    },
+    {
+     "label": "D1 mini V3.1.0 page",
+     "url": "https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "The only text pin table: D0=GPIO16, D1=GPIO5 SCL, D2=GPIO4 SDA, D3=GPIO0 10k pull-up, D4=GPIO2 10k pull-up LED, D5-D7 SPI, D8=GPIO15 10k pull-down",
+     "opened": true
+    },
+    {
+     "label": "Schematic V3.0.0 (linked as 'V3.1.0')",
+     "url": "https://www.wemos.cc/en/latest/_static/files/sch_d1_mini_v3.0.0.pdf",
+     "kind": "schematic",
+     "format": "PDF (Eagle 7.5)",
+     "authorityFor": "Older revision: micro-USB, F1 0.5A, D2 B5819W, W25Q32FVSS, 'VCC Range 1.7V->3.6V' note, D0-D8 header labels",
+     "opened": true
+    },
+    {
+     "label": "Docs source repo",
+     "url": "https://github.com/wemos/docs",
+     "kind": "repository",
+     "format": "GitHub",
+     "authorityFor": "Confirms that only sch_ and dim_ PDFs exist (docs/en/_static/files); no CAD; no LICENSE",
+     "opened": true
+    },
+    {
+     "label": "ESP8266 Arduino core d1_mini variant",
+     "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/d1_mini/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "D0-D8 to GPIO map, SDA=4, SCL=5, LED_BUILTIN=2",
+     "opened": true
+    },
+    {
+     "label": "ESP8266 core common.h",
+     "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/generic/common.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "SPI defaults SS=15, MOSI=13, MISO=12, SCK=14; A0=17",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP8266EX datasheet v7.1 (NRND)",
+     "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 31 pages",
+     "authorityFor": "Working voltage 2.5/3.3/3.6 V, VIH max 3.6 V, IMAX 12 mA (p24), TOUT 0-1.0 V (p22), pin definitions",
+     "opened": true
+    },
+    {
+     "label": "Get started with Arduino (D1 series)",
+     "url": "https://www.wemos.cc/en/latest/tutorials/d1/get_started_with_arduino_d1.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Which core/board package LOLIN points to",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/d1_mini/pins_arduino.h holds the D0-D8 names: D0=16, D1=5, D2=4, D3=0, D4=2, D5=14, D6=12, D7=13, D8=15, RX=3, TX=1, SDA=4, SCL=5, LED_BUILTIN=2. It includes https://raw.githubusercontent.com/esp8266/Arduino/master/variants/generic/common.h for the SPI defaults (SS 15, MOSI 13, MISO 12, SCK 14) and A0 (=17).",
+   "positionsFrom": "Use the drawing: dim_d1_mini_v4.0.0.pdf, rendered with pymupdf at zoom 2. It is a top-copper plot with dimensions (34.3 x 25.4, rows 22.86 apart, holes as above, 17.7 mm from the bottom edge to a header pad). Part centres need image measurement from the same plot: the QFN, the SOIC-8 flash, the SOP-16 CH340C and the USB-C are visible as copper. The pin image is a secondary check. No CAD is published.",
+   "size": "Drawing: 34.3 x 25.4 mm (dim_d1_mini_v4.0.0.pdf). Page: 34.2 x 25.6 mm. Thickness not stated.",
+   "headers": "Two 1x8 through-hole rows, 2.54 mm pitch, 22.86 mm apart. Left J2 from the antenna end: RST, A0, D0/IO16, D5/IO14, D6/IO12, D7/IO13, D8/IO15, 3V3. Right J3: TX, RX, D1/IO5, D2/IO4, D3/IO0, D4/IO2, GND, VBUS. Also a 4-pin SH1.0 I2C socket P1 (GND, IO4 SDA, IO5 SCL, 3V3) at the bottom right and a side reset button at the bottom left.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi SoC",
+     "partNumber": "ESP8266EX (QFN32)",
+     "shapeKind": "QFN chip",
+     "source": "sch_d1_mini_v4.0.0.pdf U1"
+    },
+    {
+     "name": "SPI flash 4MB",
+     "partNumber": "25Q (150 mil), value not given",
+     "shapeKind": "SOIC-8 / SOP-8 memory chip",
+     "source": "sch_d1_mini_v4.0.0.pdf U3"
+    },
+    {
+     "name": "USB-UART",
+     "partNumber": "CH340C",
+     "shapeKind": "SOP-16 chip",
+     "source": "sch_d1_mini_v4.0.0.pdf U4"
+    },
+    {
+     "name": "3.3V LDO",
+     "partNumber": "ME6211C33",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "sch_d1_mini_v4.0.0.pdf U2"
+    },
+    {
+     "name": "Auto-reset transistors",
+     "partNumber": "UMH3N",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "sch_d1_mini_v4.0.0.pdf U5"
+    },
+    {
+     "name": "USB-C socket",
+     "partNumber": "USB_C_16P",
+     "shapeKind": "USB-C socket (16-pin receptacle)",
+     "source": "sch_d1_mini_v4.0.0.pdf J1"
+    },
+    {
+     "name": "LOLIN I2C port",
+     "partNumber": "SH1.0_4P",
+     "shapeKind": "JST SH 1.0 mm 4-pin connector",
+     "source": "sch_d1_mini_v4.0.0.pdf P1"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "SW_2x4x3.5",
+     "shapeKind": "side-actuated button",
+     "source": "sch_d1_mini_v4.0.0.pdf SW1 and pin image"
+    },
+    {
+     "name": "26 MHz crystal",
+     "partNumber": "Y1 26Mhz",
+     "shapeKind": "crystal can",
+     "source": "sch_d1_mini_v4.0.0.pdf"
+    },
+    {
+     "name": "Blue LED on IO2",
+     "partNumber": "LED_0603_B",
+     "shapeKind": "LED (0603)",
+     "source": "sch_d1_mini_v4.0.0.pdf LED1"
+    },
+    {
+     "name": "PCB antenna",
+     "partNumber": "ANT_PCB_2.4G_15.2MM_F",
+     "shapeKind": "printed PCB trace antenna",
+     "source": "sch_d1_mini_v4.0.0.pdf ANT1"
+    }
+   ],
+   "traps": [
+    "SOURCE SPLIT: LOLIN documents header nets, parts, pull resistors, A0 divider and outline. Every per-pin limit (12 mA, 3.6 V max) and boot behaviour comes from Espressif's ESP8266EX datasheet (v7.1, marked Not Recommended for New Designs). The D-number to GPIO map comes from the esp8266 Arduino core, not LOLIN.",
+    "V4 prints and labels GPIO numbers (16, 14, ...), while code examples and the V3.1.0 table use D0-D8. Show both; D1 is GPIO5, not GPIO1.",
+    "D3/GPIO0 and D4/GPIO2 must be high at boot and D8/GPIO15 low. They have pull-ups/pull-down on the board (schematic V4: 12k; V3.1.0 page says 10k).",
+    "D4/GPIO2 drives the on-board LED (to 3.3V through 2k, so the LED is lit when GPIO2 is LOW).",
+    "D0/GPIO16 has no PWM, I2C or interrupt (page: 'except D0'). It is the deep-sleep wake pin; solder jumper JP1 ties RST to IO16 through 470R.",
+    "A0 accepts 0-3.2 V only because of the 220k/100k divider; the chip pin itself is 0-1.0 V.",
+    "On V4 the VBUS pin is USB 5V; no protection diode appears in the V4 schematic.",
+    "Clones: LOLIN publishes nothing about clones. Many sold 'D1 mini' boards are not V4.0.0, so check USB type and labels before using V4 data."
+   ],
+   "revisionsAndConflicts": [
+    "Size: page 34.2*25.6 mm vs dimension drawing 34.3 x 25.4 mm.",
+    "Pull resistor values: V3.1.0 page '10k' vs V4 and V3 schematics 12k.",
+    "Supply: V3.0.0 schematic note 'VCC Range 1.7V->3.6V' vs Espressif datasheet 2.5-3.6 V.",
+    "The V3.1.0 page links 'Schematic V3.1.0' to sch_d1_mini_v3.0.0.pdf, so no V3.1.0 schematic exists.",
+    "The V4 dimension drawing shows a 9th round pad at the top of the right column that is not in the J3 header (likely a test pad). Confirm before modelling."
+   ],
+   "difficulty": "small",
+   "blockers": []
+  },
+  {
+   "name": "AI-Thinker ESP32-CAM",
+   "variantToModel": "AI-Thinker ESP32-CAM as drawn in schematic ESP32_CAM_V1.6 (dated 2018-01-30), the only schematic AI-Thinker linked. It has an ESP-32S module, 8MB PSRAM (spec), OV2640 camera, microSD, flash LED and no USB-serial on the board. The 'ESP32-CAM-MB' USB base and USB-equipped clones are not covered by any AI-Thinker document that could be opened.",
+   "sources": [
+    {
+     "label": "AI-Thinker ESP32-CAM page (live)",
+     "url": "https://docs.ai-thinker.com/en/esp32-cam",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "NOT REACHABLE: connect timeout on every attempt from the build machine on 2026-11-24 (docs.ai-thinker.com, www.ai-thinker.com, en.ai-thinker.com all time out)",
+     "opened": false
+    },
+    {
+     "label": "Archived ESP32-CAM wiki page (2025-01-22)",
+     "url": "https://web.archive.org/web/20250122180807id_/https://docs.ai-thinker.com/en/esp32-cam",
+     "kind": "product-page",
+     "format": "HTML (archived DokuWiki)",
+     "authorityFor": "Size 27*40.5*4.5 mm, 8MB PSRAM, notes: 5V 2A supply, GPIO32 = camera power (pull low), IO0 = camera XCLK (leave floating), links to spec, schematic and OV2640 datasheet; licence footer CC BY 4.0",
+     "opened": true
+    },
+    {
+     "label": "Archived schematic ESP32_CAM V1.6",
+     "url": "https://web.archive.org/web/20250130103004id_/https://docs.ai-thinker.com/_media/esp32/docs/esp32_cam_sch.pdf",
+     "kind": "schematic",
+     "format": "PDF (Altium, 1 page)",
+     "authorityFor": "Parts (ESP-32S, AMS1117, XC6206-2.8/1.2, PSRAM, SD socket, flash LED + S8050, red LED on GPIO33, KEY), camera FPC nets, header P1/P2 nets, P1 'VCC' pin set by 0R links R1 (3V3) / R2 (5V)",
+     "opened": true
+    },
+    {
+     "label": "Archived product specification (Chinese) V1.0",
+     "url": "https://web.archive.org/web/20250130145726id_/https://docs.ai-thinker.com/_media/esp32/docs/esp32-cam_product_specification_zh.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 4 pages",
+     "authorityFor": "DIP-16 package, 27*40.5*4.5 (±0.2) mm, 32Mbit flash, 520KB + 8MB PSRAM, 9 IO, power 180mA@5V flash off, weight 10g, pin definition image",
+     "opened": true
+    },
+    {
+     "label": "Archived capture of the new docs site (2026-10-09)",
+     "url": "https://web.archive.org/web/20261009082141/https://docs.ai-thinker.com/en/esp32-cam",
+     "kind": "other",
+     "format": "HTML (VitePress)",
+     "authorityFor": "Shows that /en/esp32-cam now lands on the site homepage: the page moved and the new location is not known",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 CameraWebServer camera_pins.h",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "CAMERA_MODEL_AI_THINKER: PWDN 32, XCLK 0, SIOD 26, SIOC 27, Y9..Y2 = 35,34,39,36,21,19,18,5, VSYNC 25, HREF 23, PCLK 22, LED 4 (flash) or 33",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 boards.txt (esp32cam entry)",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "'AI Thinker ESP32-CAM' uses build.variant=esp32, 4MB flash, BOARD_HAS_PSRAM",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 generic esp32 variant",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Defaults used for this board: TX1 RX3, SDA21 SCL22, SS5 MOSI23 MISO19 SCK18",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32 datasheet",
+     "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Per-pin limits, strapping pins, input-only GPIO34-39, ADC2/Wi-Fi restriction",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "No variant file exists for this board. boards.txt entry 'esp32cam' uses the generic https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32/pins_arduino.h. The camera map is in https://raw.githubusercontent.com/espressif/arduino-esp32/master/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h (block CAMERA_MODEL_AI_THINKER).",
+   "positionsFrom": "none from the maker. No dimension drawing or CAD found; the spec only gives 27 x 40.5 x 4.5 mm. Image measurement is only possible from the pin-definition image inside the archived spec PDF (p3), and that image is not straight-on. Header pitch 2.54 can serve as the ruler.",
+   "size": "27 x 40.5 x 4.5 (±0.2) mm (archived spec V1.0 p2 and archived wiki page)",
+   "headers": "Two 1x8 male headers (P1, P2), 2.54 mm pitch, pins down (spec: 'DIP-16'); row spacing not stated. P2 nets in schematic order 1..8: HS2_DATA1/IO4, HS2_DATA0/IO2, HS2_CLK/IO14, HS2_CMD/IO15, HS2_DATA3/IO13, HS2_DATA2/IO12, GND, 5V. P1 carries GND, U0TXD, U0RXD, VCC (0R-selectable 3V3/5V), CSI_MCLK/IO0, GND, U2RXD/IO16, 3V3. Confirm the P1 order from the rendered schematic before building.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi/BT module",
+     "partNumber": "AI-Thinker ESP-32S (ESP32)",
+     "shapeKind": "shielded radio module with PCB antenna",
+     "source": "archived esp32_cam_sch.pdf M1"
+    },
+    {
+     "name": "PSRAM",
+     "partNumber": "not given (U5 'PSRAM', 8 pins)",
+     "shapeKind": "SOIC-8 / SOP-8 memory chip",
+     "source": "archived esp32_cam_sch.pdf U5"
+    },
+    {
+     "name": "3.3V regulator",
+     "partNumber": "AMS1117",
+     "shapeKind": "SOT-223 regulator",
+     "source": "archived esp32_cam_sch.pdf U2"
+    },
+    {
+     "name": "Camera regulators",
+     "partNumber": "XC6206-2.8, XC6206-1.2",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "archived esp32_cam_sch.pdf U1, U3"
+    },
+    {
+     "name": "Camera",
+     "partNumber": "OV2640 on 24-pin FPC (Cam_Connector)",
+     "shapeKind": "camera module on flex + 24-pin FPC connector",
+     "source": "archived schematic and wiki page"
+    },
+    {
+     "name": "microSD socket",
+     "partNumber": "SD1 Micro SD Socket",
+     "shapeKind": "microSD slot",
+     "source": "archived esp32_cam_sch.pdf"
+    },
+    {
+     "name": "Flash LED and driver",
+     "partNumber": "LED_FLASH1 + Q1 S8050",
+     "shapeKind": "high-power flash LED",
+     "source": "archived esp32_cam_sch.pdf"
+    },
+    {
+     "name": "Reset key",
+     "partNumber": "K1",
+     "shapeKind": "tactile button (top-actuated SMD)",
+     "source": "archived esp32_cam_sch.pdf"
+    },
+    {
+     "name": "Bulk capacitor",
+     "partNumber": "C4 100uF",
+     "shapeKind": "polarised capacitor",
+     "source": "archived esp32_cam_sch.pdf"
+    }
+   ],
+   "traps": [
+    "SOURCE SPLIT: AI-Thinker documents size, memory, power note, header nets and parts, but only in archived copies. Camera pin numbers come from Espressif's camera_pins.h. Every per-pin limit, strapping and input-only rule comes from the Espressif ESP32 datasheet.",
+    "There is no USB on the board. Programming needs an external USB-serial adapter on U0TXD/U0RXD with IO0 to GND, but IO0 is also the camera clock.",
+    "GPIO4 drives the bright flash LED and is also SD DATA1, so using the SD card flashes the LED.",
+    "GPIO16 on the header is wired as U2RXD/PSRAM-adjacent (schematic shows IO16 to PSRAM CS); using it can break PSRAM.",
+    "GPIO12 (HS2_DATA2) is a strapping pin (flash voltage) and has an SD pull-up on the board.",
+    "The P1 pin marked VCC outputs 3.3 V or 5 V depending on which 0R link is fitted, so measure before use.",
+    "The core's default I2C/SPI pins (21/22, 5/18/19/23) are camera pins and do not reach the header.",
+    "Maker note: the supply should give at least 5V 2A, otherwise the image shows lines."
+   ],
+   "revisionsAndConflicts": [
+    "The live maker site is unreachable and the old document URLs (docs.ai-thinker.com/_media/esp32/docs/...) now return the homepage (archived 2026 captures), so every AI-Thinker fact rests on 2025 archive copies.",
+    "Licence conflict: archived wiki footer CC BY 4.0 vs spec PDF 'All Rights Reserved' vs new site footer 'MIT'.",
+    "Flash: spec says 32Mbit default; arduino-esp32 entry uses 4MB, which agrees.",
+    "Schematic is V1.6 (2018) while the spec is V1.0 (2017). Which revision ships today is not documented."
+   ],
+   "difficulty": "large",
+   "blockers": [
+    "The maker's documentation site (docs.ai-thinker.com) did not resolve from the build machine on 2026-11-24. Current URLs for the spec and schematic are unknown; only web.archive.org copies were opened. The owner must decide whether archived maker copies count as primary sources.",
+    "No dimension drawing or CAD: part positions and header row spacing can only be measured from images."
+   ]
+  },
+  {
+   "name": "SparkFun Pro Micro (ATmega32U4, 5V/16MHz)",
+   "variantToModel": "DEV-12640 'Pro Micro - 5V/16MHz', board revision v13 (micro-B USB). Three sources agree: the product page links Pro_Micro_v13b.pdf, the Eagle zip is v13a, and GitHub Hardware/v13. Hardware/v20 in the same repo is a different product, the Qwiic Pro Micro USB-C DEV-15795 (USB-C, castellated pads, Qwiic, reset button, 0.8 mm PCB). Do not mix them.",
+   "sources": [
+    {
+     "label": "Product page DEV-12640",
+     "url": "https://www.sparkfun.com/products/12640",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Variant, features (9 ADC, 12 DIO, 5 PWM), 1.3\"x0.7\", RAW up to 12VDC, revision note (PTC fuse, diode, pin 14 silk fixed), documentation link list",
+     "opened": true
+    },
+    {
+     "label": "Pro Micro & Fio V3 Hookup Guide",
+     "url": "https://learn.sparkfun.com/tutorials/pro-micro--fio-v3-hookup-guide/all",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Pin roles, RAW <=12V and >=1V above VCC, VCC unregulated input, RST active-low 10k pull-up, double-reset bootloader, 'bricking' by wrong board setting",
+     "opened": true
+    },
+    {
+     "label": "Schematic v13 (Pro_Micro_v13b.pdf)",
+     "url": "https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/Pro_Micro_v13b.pdf",
+     "kind": "schematic",
+     "format": "PDF (Eagle 7.4)",
+     "authorityFor": "Parts, header nets JP6/JP7, MIC5219 note 'Max Voltage Input 16VDC, Max Current Output 500mA', changelog v1.1-v1.3, CC BY-SA 4.0",
+     "opened": true
+    },
+    {
+     "label": "Eagle files v13a",
+     "url": "https://cdn.sparkfun.com/assets/a/2/1/f/2/SparkFun_Pro_Micro_v13a.zip",
+     "kind": "cad",
+     "format": "ZIP: SparkFun_Pro_Micro_v13a.brd + .sch (Eagle XML)",
+     "authorityFor": "Exact geometry",
+     "opened": true
+    },
+    {
+     "label": "GitHub v13 board file",
+     "url": "https://raw.githubusercontent.com/sparkfun/Pro_Micro/main/Hardware/v13/SparkFun_Pro_Micro.brd",
+     "kind": "cad",
+     "format": "Eagle 7.3 XML",
+     "authorityFor": "Outline 17.780 x 33.020 mm; element positions (U3 ATmega32U4 at 8.89,13.97 rot 315; X1 micro-USB at 8.89,31.75; Y1 16MHz at 8.89,2.159; U2 MIC5219; JP6 at x 16.51, JP7 at x 1.27)",
+     "opened": true
+    },
+    {
+     "label": "GitHub v20 board file (Qwiic USB-C, other product)",
+     "url": "https://raw.githubusercontent.com/sparkfun/Pro_Micro/main/Hardware/v20/SparkFun_Pro_Micro.brd",
+     "kind": "cad",
+     "format": "Eagle 9.5 XML",
+     "authorityFor": "DEV-15795 geometry only (USB-C, castellated 1X12, JST 1mm Qwiic, reset switch)",
+     "opened": true
+    },
+    {
+     "label": "Board dimensions image",
+     "url": "https://cdn.sparkfun.com/assets/learn_tutorials/1/2/1/SparkFun_Pro_Micro_Board_Dimensions.png",
+     "kind": "dimensions",
+     "format": "PNG",
+     "authorityFor": "0.70 x 1.30 in board, 1.37 in including USB overhang; prints CC BY-SA 3.0",
+     "opened": true
+    },
+    {
+     "label": "Graphical datasheet ProMicro16MHzv2",
+     "url": "https://cdn.sparkfun.com/assets/f/d/8/0/d/ProMicro16MHzv2.pdf",
+     "kind": "pinout",
+     "format": "PDF (text layer present)",
+     "authorityFor": "Per-pin port names, ADC channels, PWM timers, INT numbers, TX/RX LED pins",
+     "opened": true
+    },
+    {
+     "label": "Repository and licence",
+     "url": "https://raw.githubusercontent.com/sparkfun/Pro_Micro/master/LICENSE.md",
+     "kind": "repository",
+     "format": "Markdown",
+     "authorityFor": "Hardware CC BY-SA 4.0, code MIT",
+     "opened": true
+    },
+    {
+     "label": "SparkFun Arduino board package, promicro variant",
+     "url": "https://raw.githubusercontent.com/sparkfun/Arduino_Boards/main/sparkfun/avr/variants/promicro/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "SDA=2, SCL=3, SS=17 (RX LED), MOSI=16, MISO=14, SCK=15, A0-A3=18-21, A6-A10 on D4/D6/D8/D9/D10, LED_BUILTIN 13, TXLED D30/PD5",
+     "opened": true
+    },
+    {
+     "label": "ATmega32U4 datasheet (SparkFun copy, Atmel 2010)",
+     "url": "https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/ATMega32U4.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 433 pages",
+     "authorityFor": "Linked by SparkFun. Prefer Microchip's copy for limits",
+     "opened": true
+    },
+    {
+     "label": "ATmega16U4/32U4 datasheet (Microchip)",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Absolute maximum ratings, per-pin and total current, logic levels",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/sparkfun/Arduino_Boards/main/sparkfun/avr/variants/promicro/pins_arduino.h (SparkFun's own board package). It holds the digital numbering, SDA 2/SCL 3, SPI 14/15/16 with SS 17, A0-A11, LED_BUILTIN 13, the RX LED (D17/PB0) and the TX LED (D30/PD5).",
+   "positionsFrom": "cad: parse SparkFun_Pro_Micro.brd v13 (Eagle XML). The outline is layer-20 wires (0..17.78 x 0..33.02 mm), there are no mounting holes, and the elements give name/package/x/y/rot. Package extents come from the embedded library packages. Subtract (8.89, 16.51) to get board-centre coordinates.",
+   "size": "17.78 x 33.02 mm (0.70 x 1.30 in) from the v13 .brd outline and the dimension PNG; 1.37 in including the USB overhang. Thickness not stated for v13 (v20 board text says 0.8 mm PCB).",
+   "headers": "Two 1x12 through-hole rows, 2.54 mm pitch, 15.24 mm (0.6 in) apart (x = 1.27 and 16.51 mm in the .brd). JP7 (left): TXO, RXI, GND, GND, 2, 3, 4, 5, 6, 7, 8, 9. JP6 (right): RAW, GND, RST, VCC, A3, A2, A1, A0, 15, 14, 16, 10. Pin 1 is at the USB end. Order to confirm from the .sch pin numbers.",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "ATmega32U4 (QFN-44, rotated 315 degrees)",
+     "shapeKind": "QFN chip",
+     "source": "v13 .brd U3 / schematic"
+    },
+    {
+     "name": "Regulator",
+     "partNumber": "MIC5219 (SOT23-5)",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "v13 .brd U2 / schematic"
+    },
+    {
+     "name": "16 MHz crystal",
+     "partNumber": "CRYSTAL-SMD-5X3",
+     "shapeKind": "crystal can",
+     "source": "v13 .brd Y1"
+    },
+    {
+     "name": "micro-USB socket",
+     "partNumber": "USB-AB-MICRO-SMD-V03",
+     "shapeKind": "micro-USB B socket",
+     "source": "v13 .brd X1"
+    },
+    {
+     "name": "PTC fuse 500mA",
+     "partNumber": "PTC-1206",
+     "shapeKind": "small SMD diode / PTC fuse / solder jumper",
+     "source": "v13 .brd F1"
+    },
+    {
+     "name": "Diode",
+     "partNumber": "SOD-323",
+     "shapeKind": "small SMD diode / PTC fuse / solder jumper",
+     "source": "v13 .brd D2"
+    },
+    {
+     "name": "LEDs (power red, RX/TX green/yellow)",
+     "partNumber": "LED-0603",
+     "shapeKind": "LED (0603)",
+     "source": "v13 .brd LED1, D1, D3"
+    },
+    {
+     "name": "Voltage jumper",
+     "partNumber": "SJ1 (closed for 5V board)",
+     "shapeKind": "small SMD diode / PTC fuse / solder jumper",
+     "source": "v13 schematic"
+    }
+   ],
+   "traps": [
+    "SOURCE SPLIT: SparkFun documents everything at board level (Eagle, schematic, pinmap PDF, guide). Only per-pin limits (current per pin, total, VIH/VIL) come from the Microchip ATmega32U4 datasheet.",
+    "v13 has no reset button. Reset (and the double-reset to enter the bootloader) means shorting RST to GND.",
+    "LED_BUILTIN is 13 in the core but D13 is not on a header. The RX LED is D17/SS (not broken out) and the TX LED is D30.",
+    "Choosing the 8MHz/3.3V board setting for a 5V/16MHz board 'bricks' USB until it is reflashed via the bootloader (hookup guide).",
+    "VCC is an unregulated input: feeding it more than 5 V bypasses the regulator. RAW is the regulated input.",
+    "On USB power, RAW sits at about 4.8 V (diode drop).",
+    "Clones: SparkFun documents only its own v13/v20. Clone boards with the same pin labels are not covered, so do not use v13 geometry for them."
+   ],
+   "revisionsAndConflicts": [
+    "RAW maximum: product page and hookup guide say 12 V; schematic regulator note says 'Max Voltage Input: 16VDC'.",
+    "Licence: LICENSE.md and v13 schematic say CC BY-SA 4.0; the dimension PNG says CC BY-SA 3.0.",
+    "Schematic file is v13b, Eagle zip is v13a, GitHub folder is v13. Treat them as the same board revision unless the .brd differs.",
+    "v13 changelog (printed on the schematic): v1.1 silk D14 fixed, 500mA regulator, fuse+diode; v1.2 micro-B package; v1.3 QFN package 1:1, SS renamed D14 to D17.",
+    "The hookup guide's power-pin links point to old SKUs (10999/11098)."
+   ],
+   "difficulty": "small",
+   "blockers": []
+  },
+  {
+   "name": "LILYGO T-Display (ESP32) and T-Display S3",
+   "variantToModel": "Two separate boards; model them as two files. (a) T-Display (ESP32-D0WDQ6, 1.14 in ST7789V 135x240, 4MB flash). The pinmap image is titled 'ESP32 TTGO T-Display V1.1' and the spec image lists CH9102; the only schematic is dated 2019-06-26 (wiki: 'T-Display V1.0 Schematic') and shows CP2104. Model V1.1 and record the USB-chip conflict. (b) T-Display-S3 non-touch (ESP32-S3R8, 16MB flash, 8MB OPI PSRAM, 1.9 in ST7789V 170x320 8-bit parallel). Silkscreen in LilyGO's pin image reads 'T_Display_S3 22-5-18 V1.0'; schematic dated 2024-04-29. The Touch version adds a CST816 touch controller and uses the same schematic.",
+   "sources": [
+    {
+     "label": "T-Display repository",
+     "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display",
+     "kind": "repository",
+     "format": "GitHub (README.MD, schematic/, 3d_file/, kicad/, eagle/, image/)",
+     "authorityFor": "Index of all T-Display files; MIT LICENSE",
+     "opened": true
+    },
+    {
+     "label": "T-Display README",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/README.MD",
+     "kind": "user-guide",
+     "format": "Markdown",
+     "authorityFor": "Pin table: TFT MOSI19 SCLK18 CS5 DC16 RST23 BL4, I2C SDA21 SCL22, ADC_IN 34, BUTTON1 35, BUTTON2 0, ADC power 14; board setting ESP32 Dev Module, 4MB, PSRAM disabled",
+     "opened": true
+    },
+    {
+     "label": "T-Display schematic ESP32-TFT(6-26)",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/schematic/ESP32-TFT(6-26).pdf",
+     "kind": "schematic",
+     "format": "PDF (Altium, 1 page, A2 drawing)",
+     "authorityFor": "Parts: ESP32, W25Q32, CP2104 (typed 'CP2014'), TP4054, AP2112K-3.3, ST7789; headers P4/P5 nets",
+     "opened": true
+    },
+    {
+     "label": "T-Display STEP assembly",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/3d_file/T-Display.step",
+     "kind": "cad",
+     "format": "STEP AP214 (OpenCascade, per-component, 13 MB)",
+     "authorityFor": "Board 25.19 x 51.48 x 1.01 mm; component centres by designator (U3 ESP32 6.02x6.02, P4/P5 headers, P1 display 17.60x32.00x1.56, S1-S3 buttons, P2 USB-C)",
+     "opened": true
+    },
+    {
+     "label": "T-Display pinmap image (V1.1)",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/image/pinmap.jpg",
+     "kind": "pinout",
+     "format": "JPG",
+     "authorityFor": "Header order and printed labels; ADC/touch/DAC per pin",
+     "opened": true
+    },
+    {
+     "label": "LilyGO wiki T-Display",
+     "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/",
+     "kind": "product-page",
+     "format": "HTML (VitePress); markdown at https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/master/en/products/t-display-series/t-display/index.md",
+     "authorityFor": "Spec table (ESP32-D0WDQ6, 4MB/16MB, working voltage 2.7-4.2 V, JST-GH 1.25), display and button pins; Dimensions section empty",
+     "opened": true
+    },
+    {
+     "label": "T-Display spec image",
+     "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/index/image/t-display-info.jpg",
+     "kind": "product-page",
+     "format": "JPG",
+     "authorityFor": "Serial chip CH9102, flash 4M/16M, JST GH 1.25",
+     "opened": true
+    },
+    {
+     "label": "T-Display-S3 repository",
+     "url": "https://github.com/Xinyuan-LilyGO/T-Display-S3",
+     "kind": "repository",
+     "format": "GitHub (schematic/, dimensions/, image/, datasheet/, examples/)",
+     "authorityFor": "Index; MIT LICENSE",
+     "opened": true
+    },
+    {
+     "label": "T-Display-S3 README",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/README.md",
+     "kind": "user-guide",
+     "format": "Markdown",
+     "authorityFor": "Pin table, GPIO15 power-enable note, battery ADC only without USB, LED meanings, antenna resistor, electrical parameters (USB 5V, battery 3.7-4.2 V, 3V pin load <=100 mA), Resources table",
+     "opened": true
+    },
+    {
+     "label": "T-Display-S3 schematic",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/schematic/T_Display_S3.pdf",
+     "kind": "schematic",
+     "format": "PDF (Altium, 1 page)",
+     "authorityFor": "Parts: ESP32-S3R8, W25Q128JV, TP4065, AP2112K-3.3, AW9364DNR, KH-FG0.5 30-pin LCD FPC, WAFER-100W-4A (GND, VDD3V3, U0TXD, U0RXD), P1/P2 'Header 12'",
+     "opened": true
+    },
+    {
+     "label": "T-Display-S3 PCB dimension DWG",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/dimensions/PCB.dwg",
+     "kind": "dimensions",
+     "format": "DWG (AutoCAD 2013, AC1027)",
+     "authorityFor": "PCB outline and holes; needs conversion to DXF to read",
+     "opened": true
+    },
+    {
+     "label": "T-Display-S3 full STEP",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/dimensions/t-display-s3-full.stp",
+     "kind": "cad",
+     "format": "STEP (3 bodies: T_DISPLAY_S3 PCB+parts merged, LCD-NFP190B, bracket)",
+     "authorityFor": "Overall envelope 26.10 x 61.99 x 7.87 mm for the board body; LCD 25.95 x 49.87 x 1.53. No per-part positions (t-display-s3-pcb.stp is one merged solid too)",
+     "opened": true
+    },
+    {
+     "label": "T-Display-S3 pinmap image",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/image/T-DISPLAY-S3.jpg",
+     "kind": "pinout",
+     "format": "JPG",
+     "authorityFor": "Header order and labels, ADC/touch per pin, 4-pin connector 'G 3V 43 44'",
+     "opened": true
+    },
+    {
+     "label": "LilyGO wiki T-Display-S3",
+     "url": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3/",
+     "kind": "product-page",
+     "format": "HTML; markdown at https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/master/en/products/t-display-series/t-display-s3/index.md",
+     "authorityFor": "Parameter table, display/button/battery/I2C/UART pin tables, links to DWG and schematic",
+     "opened": true
+    },
+    {
+     "label": "T-Display-S3 factory pin_config.h",
+     "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/examples/factory/pin_config.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "LilyGO's own pin constants (LCD bus, POWER_ON 15, buttons 0/14, BAT 4, IIC SCL17 SDA18, touch 16/21, SD shield 11/12/13)",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 lilygo_t_display variant",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/lilygo_t_display/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Code numbers/defaults; USB VID/PID 1A86:55D4 (WCH)",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 lilygo_t_display_s3 variant",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/lilygo_t_display_s3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Code numbers/defaults (SDA18 SCL17, SPI 10/11/12/13, TX43 RX44, LCD pins, BAT_VOLT 4)",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32 datasheet",
+     "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "T-Display per-pin limits, strapping, input-only 34-39",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32-S3 datasheet",
+     "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "T-Display-S3 per-pin limits, strapping pins",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "T-Display: https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/lilygo_t_display/pins_arduino.h (TX1 RX3, SDA21 SCL22, SPI SS5 MOSI23 MISO19 SCK18, VBAT 34, buttons 35/0, DAC 25/26). The README pin table is LilyGO's own. T-Display-S3: https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/lilygo_t_display_s3/pins_arduino.h (SDA18 SCL17, SS10 MOSI11 MISO13 SCK12, TX43 RX44, LCD_* pins, LCD_POWER_ON 15, BUTTON_1 0, BUTTON_2 14, BAT_VOLT 4), cross-checked with LilyGO's https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/main/examples/factory/pin_config.h.",
+   "positionsFrom": "T-Display: cad. T-Display.step is an Altium export with designators, so list components with an XCAF reader (cadquery-ocp 7.7.2 on Python 3.11). U5 has empty geometry. T-Display-S3: no per-part CAD (both STEP files are merged solids). Read the outline and holes from PCB.dwg after DWG-to-DXF conversion, then image-measure part centres from T-DISPLAY-S3.jpg using the 2.54 mm header pitch.",
+   "size": "T-Display: STEP board body 25.19 x 51.48 x 1.01 mm (not stated in any text source). T-Display-S3: not stated in text; STEP board-with-parts envelope 26.10 x 61.99 x 7.87 mm; exact PCB outline only in PCB.dwg.",
+   "headers": "T-Display: two 1x12 male rows, 2.54 mm pitch, about 22.9 mm apart (STEP P4/P5 at x -23.90 and -0.99). Left from the top/display end: GND, GND, 21, 22, 17, 2, 15, 13, 12, GND, GND, 3V3. Right: 3V3, 36, 37, 38, 39, 32, 33, 25, 26, 27, GND, 5V. Plus a JST GH 1.25 2-pin battery socket. T-Display-S3: two 1x12 rows (P1/P2 'Header 12'). P2 from the antenna end: 3V, 1, 2, 3, 10, 11, 12, 13, NC, NC, GND, 5V. P1: GND, GND, 43, 44, 18, 17, 21, 16, NC, GND, GND, 3V. Plus a 4-pin 1.0 mm connector (GND, 3V3, U0TXD/43, U0RXD/44) and a 1.25 mm 2-pin battery socket.",
+   "mainParts": [
+    {
+     "name": "T-Display SoC",
+     "partNumber": "ESP32-D0WDQ6",
+     "shapeKind": "QFN chip",
+     "source": "wiki spec table; STEP U3 6.02 x 6.02 x 0.82"
+    },
+    {
+     "name": "T-Display flash",
+     "partNumber": "W25Q32",
+     "shapeKind": "SOIC-8 / SOP-8 memory chip",
+     "source": "ESP32-TFT(6-26).pdf"
+    },
+    {
+     "name": "T-Display USB-UART",
+     "partNumber": "CP2104 (schematic) / CH9102 (V1.1 spec image)",
+     "shapeKind": "QFN chip",
+     "source": "schematic vs t-display-info.jpg"
+    },
+    {
+     "name": "T-Display charger / LDO",
+     "partNumber": "TP4054 / AP2112K-3.3",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "ESP32-TFT(6-26).pdf"
+    },
+    {
+     "name": "T-Display display",
+     "partNumber": "1.14 in ST7789V IPS 135x240",
+     "shapeKind": "TFT display module (glass on top, FPC to board)",
+     "source": "wiki; STEP P1 17.60 x 32.00 x 1.56"
+    },
+    {
+     "name": "T-Display-S3 SoC",
+     "partNumber": "ESP32-S3R8",
+     "shapeKind": "QFN chip",
+     "source": "T_Display_S3.pdf"
+    },
+    {
+     "name": "T-Display-S3 flash",
+     "partNumber": "W25Q128JV",
+     "shapeKind": "SOIC-8 / SOP-8 memory chip",
+     "source": "T_Display_S3.pdf"
+    },
+    {
+     "name": "T-Display-S3 charger / LDO / backlight",
+     "partNumber": "TP4065 / AP2112K-3.3 / AW9364DNR",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "T_Display_S3.pdf"
+    },
+    {
+     "name": "T-Display-S3 display",
+     "partNumber": "1.9 in ST7789V 170x320 (LCD-NFP190B), 30-pin 0.5 mm FPC",
+     "shapeKind": "TFT display module (glass on top, FPC to board)",
+     "source": "schematic; full STEP 25.95 x 49.87 x 1.53"
+    },
+    {
+     "name": "USB-C socket",
+     "partNumber": "TYPE-C",
+     "shapeKind": "USB-C socket (16-pin receptacle)",
+     "source": "both schematics"
+    },
+    {
+     "name": "Buttons",
+     "partNumber": "SW-PB (IO0, IO35 / IO0, IO14) + side RST",
+     "shapeKind": "tactile button (top-actuated SMD)",
+     "source": "schematics; pinmap images"
+    },
+    {
+     "name": "T-Display-S3 4-pin connector",
+     "partNumber": "WAFER-100W-4A",
+     "shapeKind": "JST SH 1.0 mm 4-pin connector",
+     "source": "T_Display_S3.pdf"
+    },
+    {
+     "name": "Battery connector",
+     "partNumber": "JST GH 1.25 2-pin",
+     "shapeKind": "battery connector 1.25 mm 2-pin",
+     "source": "wiki pages"
+    },
+    {
+     "name": "T-Display-S3 optional external antenna",
+     "partNumber": "IPEX (selected by resistor)",
+     "shapeKind": "u.FL / IPEX antenna connector",
+     "source": "README 'WiFi antenna'"
+    }
+   ],
+   "traps": [
+    "SOURCE SPLIT: LilyGO documents pin use (README tables, images), parts (schematic) and some supply values (S3 README). Per-pin limits, strapping pins and input-only pins come from Espressif. Code numbers come from the arduino-esp32 variant files.",
+    "T-Display: the core's default SPI pins (5, 18, 19, 23) are the on-board TFT, so an external SPI device needs other pins. GPIO4 is the backlight, 14 switches the battery ADC, 34 reads the battery, 35 is a button.",
+    "T-Display: GPIO36-39 on the header are input-only (Espressif).",
+    "T-Display-S3: GPIO15 must be set HIGH or the LCD and peripherals stay off on battery or 5V-pin power (README FAQ).",
+    "T-Display-S3: the battery voltage on GPIO4 reads correctly only when USB-C is unplugged (README).",
+    "T-Display-S3: the 4-pin connector is UART0 (43/44) per the schematic and LilyGO's own pin image, although the wiki calls it 'STEMMA QT / Qwiic' with I2C on 17/18.",
+    "T-Display-S3: with 'USB CDC On Boot' enabled, a board on external power waits for USB (README FAQ 5).",
+    "LilyGO says TFT_eSPI works only with arduino-esp32 <= 2.0.14. This is a software caveat, not a pin fact.",
+    "Clones: LilyGO publishes nothing on clones. TTGO-branded copies exist, so check the USB chip."
+   ],
+   "revisionsAndConflicts": [
+    "T-Display USB-UART: schematic (2019) CP2104 vs spec image and core VID/PID (1A86:55D4, WCH CH9102).",
+    "T-Display version: wiki links the 'V1.0 Schematic'; the pinmap image says V1.1; the wiki Version History lists only V1.0.",
+    "T-Display working voltage: wiki '2.7 V - 4.2 V' (looks like the battery range) vs spec image 'Working Power Supply: 3.3V' for the LCD.",
+    "T-Display-S3 4-pin connector: wiki 'STEMMA QT / Qwiic JST-SH 1.0mm 4-PIN' with I2C SDA18/SCL17 vs schematic CNC = GND, VDD3V3, U0TXD, U0RXD and pin image 'G 3V 43 44'.",
+    "T-Display-S3 battery connector: wiki 'JST-GH 1.25mm' vs README 'JST 1.25 mm'.",
+    "T-Display-S3: STEP files are dated 2022-09 and the schematic 2024-04, with no change log between them."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "T-Display-S3 PCB outline is only in a DWG (AutoCAD 2013). A DWG-to-DXF converter is needed, otherwise the outline must be measured from the pin image.",
+    "lilygo.cc product pages return HTTP 429 to scripted requests, so the store pages (variant SKUs, sizes) could not be read beyond one request."
+   ]
+  },
+  {
+   "name": "Heltec WiFi LoRa 32 V3",
+   "variantToModel": "WiFi LoRa 32 V3.2 (HTIT-WB32LA(F)). It is the latest V3 revision: Heltec's resource folder serves the V3.2 datasheet, V3.2 schematic and V3.2 pinmap as current, and the wiki V3 page links them. V3.1 removed the ideal diode and moved the 2.4G RF; V3.2 changed Vext to an LDO, the charger to LGS4056H, and the voltage-detect circuit (ADC_Ctrl GPIO37 must now be pulled up). Do not model V4 (ESP32-S3R2, 40 pins, no CP2102), which docs.heltec.org now shows first.",
+   "sources": [
+    {
+     "label": "Product page",
+     "url": "https://heltec.org/project/wifi-lora-32-v3/",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Spec table (ESP32-S3FN8, SX1262, CP2102, 8MB SiP flash, 2*18*2.54 headers, 50.2*25.5*10.2 mm), packing list (headers loose), FAQ (>=600 mA supply)",
+     "opened": true
+    },
+    {
+     "label": "Datasheet HTIT-WB32LA V3.2 (doc v1.2)",
+     "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/datasheet/HTIT-WB32LA_V3.2.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 14 pages (text layer)",
+     "authorityFor": "Pin tables J2/J3 (Table 2.2-1/2.2-2), power supply ranges (Table 3.2), power outputs (3.3), current draw (3.4), dimension drawing p13, copyright notice",
+     "opened": true
+    },
+    {
+     "label": "Older datasheet HTIT-WB32LA_V3 Rev1.1",
+     "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/HTIT-WB32LA_V3(Rev1.1).pdf",
+     "kind": "datasheet",
+     "format": "PDF, 15 pages",
+     "authorityFor": "Earlier V3 text, for revision comparison",
+     "opened": true
+    },
+    {
+     "label": "Schematic V3.2",
+     "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/schematic/WiFi_LoRa_32_V3.2_Schematic_Diagram.pdf",
+     "kind": "schematic",
+     "format": "PDF (Altium)",
+     "authorityFor": "Parts (ESP32-S3FN8, SX1262, CP2102, LGS4056HDA, CE6260B33M, UPG2179, AO3400/AO3401), JP2/JP3 'Header 18' nets, OLED/LoRa nets",
+     "opened": true
+    },
+    {
+     "label": "Schematic V3.1",
+     "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/HTIT-WB32LA(F)_V3.1_Schematic_Diagram.pdf",
+     "kind": "schematic",
+     "format": "PDF (Altium)",
+     "authorityFor": "V3.1 comparison; the wiki GPIO guide links this one",
+     "opened": true
+    },
+    {
+     "label": "Pinmap V3.2",
+     "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/Wi-Fi_LoRa32_V3.2_Pinmap.png",
+     "kind": "pinout",
+     "format": "PNG 3007x1984",
+     "authorityFor": "Physical order (pin 1 at USB end), printed labels, on-board connections (LoRa 8-14, OLED 17/18/21, Vext 36, LED 35, ADC_Ctrl 37, VBAT_Read 1)",
+     "opened": true
+    },
+    {
+     "label": "Pinmap on product page",
+     "url": "https://heltec.org/wp-content/uploads/2023/09/pin.png",
+     "kind": "pinout",
+     "format": "PNG",
+     "authorityFor": "Older pinmap shown on the product page",
+     "opened": true
+    },
+    {
+     "label": "Exact STEP model",
+     "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/3D/HTIT-WB32LAF_V3.7(3).step",
+     "kind": "cad",
+     "format": "STEP AP214 (OpenCascade from Altium, 179 products with designators)",
+     "authorityFor": "Board 51.69 x 25.40 x 1.12 mm; centres of U4 ESP32-S3 (7x7), U9 SX1262, U1 CP2102, P1 USB-C, S1/S2 buttons, E2, X1/X2. No headers and no OLED in the model",
+     "opened": true
+    },
+    {
+     "label": "Simplified STEP",
+     "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/3D/V3_Non-Exact%203D%20Model.STEP",
+     "kind": "cad",
+     "format": "STEP, one solid ('Simple-V33')",
+     "authorityFor": "Envelope only",
+     "opened": true
+    },
+    {
+     "label": "Resource folder",
+     "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/",
+     "kind": "repository",
+     "format": "HTML directory listing",
+     "authorityFor": "All V3 files; also lists WiFi_LoRa32_V3.dwg (not downloaded in this scout)",
+     "opened": true
+    },
+    {
+     "label": "Heltec wiki V3 page",
+     "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3/",
+     "kind": "product-page",
+     "format": "HTML (Docusaurus)",
+     "authorityFor": "Current doc hub and resource links (its parameter table is mislabelled 'V2')",
+     "opened": true
+    },
+    {
+     "label": "Heltec wiki GPIO Usage Guide (V3)",
+     "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3/Pin-diagram-guidance",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Maker's safe and reserved pin lists (reserved 33-38, 26, 21, 43/44; recommended 1, 2, 4-7, 19, 20, 47, 48)",
+     "opened": true
+    },
+    {
+     "label": "Hardware update log (old docs)",
+     "url": "https://docs.heltec.org/en/node/esp32/wifi_lora_32/hardware_update_log.html",
+     "kind": "user-guide",
+     "format": "HTML (marked 'no longer updated')",
+     "authorityFor": "V3 / V3.1 / V3.2 / V4 change notes",
+     "opened": true
+    },
+    {
+     "label": "Old docs index (V3 vs V4 table)",
+     "url": "https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "V3 vs V4 comparison",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 heltec_wifi_lora_32_V3 variant",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/heltec_wifi_lora_32_V3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Code numbers and defaults: LED 35, Vext 36, TX43 RX44, SDA41 SCL42, SPI SS8 SCK9 MOSI10 MISO11, OLED SDA17 SCL18 RST21, LoRa RST12 BUSY13 'DIO0'=14",
+     "opened": true
+    },
+    {
+     "label": "Heltec framework fork (same variant file)",
+     "url": "https://raw.githubusercontent.com/Heltec-Aaron-Lee/WiFi_Kit_series/master/variants/heltec_wifi_lora_32_V3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header (LGPL-2.1 repo)",
+     "authorityFor": "Byte-identical to Espressif's copy (checked)",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32-S3 datasheet",
+     "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Per-pin limits, strapping pins (0, 3, 45, 46)",
+     "opened": true
+    },
+    {
+     "label": "Semtech SX1262 product page",
+     "url": "https://www.semtech.com/products/wireless-rf/lora-connect/sx1262",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "LoRa radio datasheet entry point",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/heltec_wifi_lora_32_V3/pins_arduino.h, identical to Heltec's https://raw.githubusercontent.com/Heltec-Aaron-Lee/WiFi_Kit_series/master/variants/heltec_wifi_lora_32_V3/pins_arduino.h. It holds the defaults (SDA 41, SCL 42, SPI 8/9/10/11 = LoRa, TX 43, RX 44), the board names (LED 35, Vext 36, RST_OLED 21, SDA_OLED 17, SCL_OLED 18, RST_LoRa 12, BUSY_LoRa 13, DIO0 14) and A0-A19 / T1-T14.",
+   "positionsFrom": "cad plus drawing. Read component centres from HTIT-WB32LAF_V3.7(3).step with an XCAF listing (designators U4, U9, U1, P1, S1, S2, E2, X1, X2). Header positions and the OLED come from the datasheet p13 drawing (2.54*17 header span, 27.28/33.28 OLED, 25.5 width, 10.2 height, 8.2 USB height, 5 bottom clearance) and the pinmap, because the STEP has no headers and no OLED. A DWG exists in the resource folder but was not read.",
+   "size": "50.2 x 25.5 x 10.2 mm (datasheet Table 3.1 and product page). The STEP PCB body measures 51.69 x 25.40 x 1.12 mm.",
+   "headers": "Two 1x18 rows (J2 and J3), 2.54 mm pitch, along the long edges, pin 1 at the USB end. The headers ship loose (packing list '2.54*18 Header Pin x2'). J2 1-18: GND, 5V, Ve, Ve, RX(44), TX(43), RST, 0, 36, 35, 34, 33, 47, 48, 26, 21, 20, 19. J3 1-18: GND, 3V3, 3V3, 37, 46, 45, 42, 41, 40, 39, 38, 1, 2, 3, 4, 5, 6, 7. Plus an IPEX LoRa antenna socket and an SH1.25 2-pin battery socket.",
+   "mainParts": [
+    {
+     "name": "MCU",
+     "partNumber": "ESP32-S3FN8 (QFN56 7x7)",
+     "shapeKind": "QFN chip",
+     "source": "datasheet Table 3.1; STEP U4 7.00 x 7.00 x 0.80"
+    },
+    {
+     "name": "LoRa radio",
+     "partNumber": "SX1262",
+     "shapeKind": "QFN chip",
+     "source": "schematic V3.2; STEP U9 4.02 x 4.02 x 1.00"
+    },
+    {
+     "name": "USB-UART",
+     "partNumber": "CP2102",
+     "shapeKind": "QFN chip",
+     "source": "schematic V3.2; STEP U1 5.02 x 5.02 x 0.93"
+    },
+    {
+     "name": "Charger",
+     "partNumber": "LGS4056HDA",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "schematic V3.2"
+    },
+    {
+     "name": "LDO",
+     "partNumber": "CE6260B33M",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "schematic V3.2"
+    },
+    {
+     "name": "RF switch",
+     "partNumber": "UPG2179",
+     "shapeKind": "QFN chip",
+     "source": "schematic V3.2"
+    },
+    {
+     "name": "OLED 0.96 in 128x64",
+     "partNumber": "not given",
+     "shapeKind": "OLED display module",
+     "source": "product page; datasheet p13"
+    },
+    {
+     "name": "2.4 GHz antenna",
+     "partNumber": "metal spring antenna",
+     "shapeKind": "metal spring antenna (2.4 GHz)",
+     "source": "product page"
+    },
+    {
+     "name": "LoRa antenna socket",
+     "partNumber": "IPEX1.0",
+     "shapeKind": "u.FL / IPEX antenna connector",
+     "source": "product page"
+    },
+    {
+     "name": "USB-C",
+     "partNumber": "USB_Type-C",
+     "shapeKind": "USB-C socket (16-pin receptacle)",
+     "source": "STEP P1 8.30 x 9.50 x 4.62"
+    },
+    {
+     "name": "PRG and RST buttons",
+     "partNumber": "S1, S2",
+     "shapeKind": "tactile button (top-actuated SMD)",
+     "source": "STEP 5.00 x 2.95 x 2.00"
+    },
+    {
+     "name": "Battery socket",
+     "partNumber": "SH1.25-2",
+     "shapeKind": "battery connector 1.25 mm 2-pin",
+     "source": "product page"
+    },
+    {
+     "name": "Crystals (40 MHz TCXO / 32.768 kHz)",
+     "partNumber": "X2 2520, X1 3215",
+     "shapeKind": "crystal can",
+     "source": "schematic; STEP"
+    }
+   ],
+   "traps": [
+    "SOURCE SPLIT: Heltec documents pin tables, board supply ranges and outputs, parts and size. Per-pin current and absolute maximum come from Espressif's ESP32-S3 datasheet; LoRa RF limits come from Semtech.",
+    "The core's SPI defaults (8-11) and 12-14 drive the LoRa radio and do not reach the headers. The core's 'DIO0'=14 is actually SX1262 DIO1.",
+    "The core's I2C defaults SDA41/SCL42 are header pins; the OLED uses a separate bus on 17/18 with reset on 21. Vext (GPIO36) must be driven to power the OLED and the Ve pins.",
+    "GPIO1 reads battery voltage through a 390k/100k divider; on V3.2 ADC_Ctrl GPIO37 must be pulled up to enable it (update log).",
+    "Only one supply at a time, except that the battery may be connected together with USB or 5V (datasheet 3.2).",
+    "GPIO0, 3, 45 and 46 are strapping pins (wiki: GPIO46 can stop boot).",
+    "The 5V pin outputs only when on USB power, at most 500 mA; 3.3V up to 500 mA; Vext up to 350 mA (Table 3.3).",
+    "Always fit the LoRa antenna before transmitting. The maker's FAQ blames resets on weak supplies (<600 mA) and a squashed spring antenna.",
+    "Clones: Heltec publishes nothing on clones; boards copying the V3 layout are not covered."
+   ],
+   "revisionsAndConflicts": [
+    "Size: datasheet and product page 50.2 x 25.5 mm vs exact STEP PCB 51.69 x 25.40 mm; the STEP file name says V3.7.",
+    "MCU name: product page and datasheet 'ESP32-S3FN8' vs docs comparison table and update log 'ESP32-S3N8'.",
+    "Datasheet Table 2.2-1 J2 pin 6 'TX ... GPIO43, U0RXD' (should be U0TXD; pinmap shows U0TXD).",
+    "Pinmap V3.2 labels GPIO19 'ADC2_CH9' (datasheet: ADC2_CH8) and duplicates 'CLK_OUT2'.",
+    "Wiki GPIO guide says GPIO33-38 'must not be used' (flash/SubSPI), but the datasheet lists 33, 34, 37 and 38 as header I/O, and the board uses 35 (LED) and 36 (Vext). The wiki lists GPIO1 as free, but the datasheet says it reads VBAT.",
+    "Wiki V3 page parameter table is headed 'WiFi LoRa 32 (V2)'.",
+    "Datasheet footer says 'Rev 1.1 Sep 2022' on every page while its version table ends at V1.2 2025-08-03.",
+    "Receive sensitivity: product page -134 dBm vs datasheet -137 dBm; frequency: product page 433~510 MHz vs datasheet 470~510 MHz."
+   ],
+   "difficulty": "medium",
+   "blockers": []
+  },
+  {
+   "name": "WeAct Studio Black Pill (STM32F411CEU6)",
+   "variantToModel": "WeAct MiniSTM32F4x1 V3.1 with STM32F411CEU6 (the README marks F401CC/CE discontinued and F411CE on sale). Hardware/ holds V3.1 as the current files (Board Shape PDF, SchDoc PDF, 3D STEP, Altium IntLib), and older V1.3-V3.0 are in Hardware/legacy version. V3.1 changes: USB-C can output 5V / USB host, LDO changed to ME6231A33M3G, metallised logo; size and pins unchanged.",
+   "sources": [
+    {
+     "label": "Repository",
+     "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1",
+     "kind": "repository",
+     "format": "GitHub (Hardware/, Datasheet/, General document/, SDK/, Soft/, images/)",
+     "authorityFor": "Index of all files; no LICENSE file",
+     "opened": true
+    },
+    {
+     "label": "README",
+     "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/README.md",
+     "kind": "product-page",
+     "format": "Markdown",
+     "authorityFor": "Chip variants and status, 25 MHz + 32.768 kHz crystals, 3 keys, boot/ISP and HID bootloader method, clone statement",
+     "opened": true
+    },
+    {
+     "label": "Hardware release notes",
+     "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/Hardware/README.md",
+     "kind": "user-guide",
+     "format": "Markdown",
+     "authorityFor": "Revision history V1.2-V3.1 (flash MISO pin moves, 1.6 mm thickness, D4 B5819WS, KEY 330R, LDO change)",
+     "opened": true
+    },
+    {
+     "label": "Board Shape V3.1",
+     "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/Hardware/MiniF4x1Cx_V31%20Board%20Shape%20%E5%A4%96%E5%BD%A2.pdf",
+     "kind": "dimensions",
+     "format": "PDF (Altium, 3 pages, vector, no useful text layer: render it)",
+     "authorityFor": "52.81 x 20.78 mm outline, header rows 15.22 mm apart, silkscreen pin labels, button/LED/SWD positions, chamfered corners at SWD end",
+     "opened": true
+    },
+    {
+     "label": "Schematic V3.1",
+     "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/Hardware/MiniF4x1Cx_V31%20SchDoc.pdf",
+     "kind": "schematic",
+     "format": "PDF (Altium, 1 page)",
+     "authorityFor": "Parts and nets: optional W25QxxJVSSIQ flash on PA4/PA5/PA6/PA7 ('buy and solder yourself'), BAT54C, D4, USB-C on PA11/PA12, KEY on PA0, blue LED PC13, BOOT0 key",
+     "opened": true
+    },
+    {
+     "label": "3D STEP V3.1",
+     "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/Hardware/MiniF4x1Cx_V31_3D.step",
+     "kind": "cad",
+     "format": "STEP AP214 (OpenCascade from Altium, designators)",
+     "authorityFor": "Board 52.81 x 20.78 x 1.49 mm; part centres (QFN48 'S' at 26.31,10.46; U2 LDO; Y1/Y2; D1-D4)",
+     "opened": true
+    },
+    {
+     "label": "Pin layout (community, Richard Balint)",
+     "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/General%20document/STM32F4x1%20v2.0+%20Pin%20Layout.pdf",
+     "kind": "pinout",
+     "format": "PDF (LibreOffice, text layer)",
+     "authorityFor": "Alternate functions per header pin for v2.0+; contributed, not WeAct-authored",
+     "opened": true
+    },
+    {
+     "label": "KiCad library README (contributed)",
+     "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/Hardware/KiCAD/README.md",
+     "kind": "other",
+     "format": "Markdown",
+     "authorityFor": "Pin numbering 1-40 plus SWD 41-44 as a DIP-40 W15.24 footprint; its flash note conflicts with the schematic",
+     "opened": true
+    },
+    {
+     "label": "Legacy hardware folder",
+     "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/tree/master/Hardware/legacy%20version",
+     "kind": "repository",
+     "format": "GitHub folder",
+     "authorityFor": "V1.3, V2.0, V2.1, V2.2, V3.0 schematics and board shapes",
+     "opened": true
+    },
+    {
+     "label": "ST STM32F411xC/xE datasheet (WeAct repo copy, DocID026289 Rev 7, Dec 2017)",
+     "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/Datasheet/STM32F411CEU6_Datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 149 pages",
+     "authorityFor": "VDD 1.7-3.6 V (p62), per-pin 25 mA sink/source and 120 mA total (Table 12 p61), FT 5V-tolerant pins, PC13-PC15 3 mA and no current sourcing (p46)",
+     "opened": true
+    },
+    {
+     "label": "stm32duino BLACKPILL_F411CE variant",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F4xx/F411C(C-E)(U-Y)/variant_BLACKPILL_F411CE.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Pin numbering PA0..PC15 to 0..33, LED_BUILTIN PC13, USER_BTN PA0, SPI PA4-PA7, I2C PB7/PB6, Serial PA10/PA9, HSE 25 MHz (8 MHz for _8M build)",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F4xx/F411C(C-E)(U-Y)/variant_BLACKPILL_F411CE.h. It holds the Arduino numbers: PA0-PA7 = A0-A7, PA8-PA15 = 8-15, PB0/PB1 = A8/A9, PB2 = 18 ... PB15 = 30, PC13 = 31, PC14 = 32, PC15 = 33. It also gives LED_BUILTIN PC13, USER_BTN PA0, SPI SS PA4 / MOSI PA7 / MISO PA6 / SCK PA5, Wire SDA PB7 / SCL PB6, Serial RX PA10 / TX PA9, and HSE_VALUE 25 MHz. The matching PeripheralPins_BLACKPILL_F411CE.c sits in the same folder.",
+   "positionsFrom": "cad plus drawing. List MiniF4x1Cx_V31_3D.step components (cadquery-ocp 7.7.2, Python 3.11). The board origin is the lower-left corner, the QFN48 is named 'S', and the USB-C and buttons are grouped in a 'Free-Models' body. Header pad positions come from the Board Shape PDF (rendered; rows 15.22 mm apart, 2.54 pitch) because the STEP has no header pins.",
+   "size": "52.81 x 20.78 mm (Board Shape V3.1 PDF and STEP); STEP board thickness 1.49 mm.",
+   "headers": "Two 1x20 through-hole rows, 2.54 mm pitch, 15.22 mm apart as drawn (0.6 in footprint in the KiCad library). Top row printed: 5V, G, 3V3, B10, B2, B1, B0, A7, A6, A5, A4, A3, A2, A1, A0, R(NRST), C15, C14, C13, VB(VBAT). Bottom row: B12, B13, B14, B15, A8, A9, A10, A11, A12, A15, B3, B4, B5, B6, B7, B8, B9, 5V, G, 3V3. Plus a 4-pin right-angle SWD header (3V3, DIO/SWDIO, SCK/SWCLK, GND) at the end opposite the USB-C.",
+   "mainParts": [
+    {
+     "name": "MCU",
+     "partNumber": "STM32F411CEU6 (UFQFPN48 7x7, rotated 45 degrees)",
+     "shapeKind": "QFN chip",
+     "source": "README; STEP 'S' bbox 9.90 x 9.90 x 0.80"
+    },
+    {
+     "name": "3.3V LDO",
+     "partNumber": "ME6231A33M3G (SOT-23-3)",
+     "shapeKind": "SOT-23-5 / SOT-23-3 small regulator or charger",
+     "source": "Hardware/README V3.1; STEP U2 2.90 x 2.80 x 1.35"
+    },
+    {
+     "name": "25 MHz crystal",
+     "partNumber": "3225",
+     "shapeKind": "crystal can",
+     "source": "README; STEP Y2 2.50 x 3.20 x 0.61"
+    },
+    {
+     "name": "32.768 kHz crystal",
+     "partNumber": "NX3215SA",
+     "shapeKind": "crystal can",
+     "source": "STEP Y1 1.61 x 3.31 x 0.90"
+    },
+    {
+     "name": "USB-C",
+     "partNumber": "Type-C",
+     "shapeKind": "USB-C socket (16-pin receptacle)",
+     "source": "schematic V3.1"
+    },
+    {
+     "name": "Buttons NRST, BOOT0, KEY",
+     "partNumber": "not given",
+     "shapeKind": "tactile button (top-actuated SMD)",
+     "source": "Board Shape PDF"
+    },
+    {
+     "name": "LEDs C13 (blue) and PWR",
+     "partNumber": "0603",
+     "shapeKind": "LED (0603)",
+     "source": "schematic; STEP D2/D3 1.62 x 0.80 x 0.60"
+    },
+    {
+     "name": "USB protection diode",
+     "partNumber": "B5819WS (D4, SOD-323)",
+     "shapeKind": "small SMD diode / PTC fuse / solder jumper",
+     "source": "Hardware/README V3.0; STEP 2.70 x 1.25 x 1.10"
+    },
+    {
+     "name": "Optional SPI flash footprint",
+     "partNumber": "W25QxxJVSSIQ (not fitted)",
+     "shapeKind": "SOIC-8 / SOP-8 memory chip",
+     "source": "schematic V3.1 U3"
+    },
+    {
+     "name": "SWD header",
+     "partNumber": "1x4 right-angle",
+     "shapeKind": "SWD 4-pin right-angle header",
+     "source": "Board Shape PDF"
+    }
+   ],
+   "traps": [
+    "SOURCE SPLIT: WeAct documents the outline, parts, nets, revision notes and boot procedure only. All limits come from ST: VDD 1.7-3.6 V, 25 mA per pin, 120 mA total, which pins are 5V-tolerant (FT, except in analog mode). The Arduino numbers come from stm32duino.",
+    "PC13/PC14/PC15 can sink only 3 mA and must not source current. The blue LED on PC13 is wired so the pin sinks (on = LOW).",
+    "PA11/PA12 are the USB data lines; PA13/PA14 are SWD; PC14/PC15 hold the 32.768 kHz crystal.",
+    "B2 is BOOT1/PB2 and must be low while BOOT0 is sampled. BOOT0 and NRST are buttons, not header pins (NRST is also printed 'R').",
+    "The flash footprint is empty on purpose ('buy and solder yourself'). If fitted it takes PA4-PA7 (SPI1), the same as the Arduino SPI defaults.",
+    "Header rows are 5V-tolerant only on FT pins; analog pins (PA0-PA7, PB0, PB1 in analog mode) are not.",
+    "WeAct states: boards without the 'WeAct Studio' logo and a version number are not made by WeAct, so clone layouts and LDOs differ."
+   ],
+   "revisionsAndConflicts": [
+    "Flash wiring: V3.1 schematic F_CS PA4, SCK PA5, MISO PA6, MOSI PA7 vs the contributed KiCad README ('SPI2, pins 1-4' = PB12-PB15) vs Hardware/README history (V2.0 MISO PA6 to PB4, V2.1 back to PA6).",
+    "Thickness: Hardware/README V2.0 'changed to 1.6mm' vs V3.1 STEP board 1.49 mm.",
+    "Row spacing printed 15.22 mm on the Board Shape PDF vs 15.24 mm (0.6 in) DIP-40 footprint in the KiCad README.",
+    "The ST datasheet copy in WeAct's repo is Rev 7 (2017). st.com timed out from the build machine, so the current revision was not checked.",
+    "V3.0 and V2.2 notes both claim the same D4/e-marker fix."
+   ],
+   "difficulty": "small",
+   "blockers": []
+  }
+ ],
+ "openQuestions": [
+  "ESP32-CAM: AI-Thinker's docs site cannot be reached and the old document URLs now redirect to the homepage. Do web.archive.org copies of the maker's own files count as primary sources, or is the board parked until the maker site is reachable?",
+  "LilyGO T-Display and T-Display-S3: confirm they become two board files and two pages (different chip, display bus, pins and size), not one page with variants.",
+  "SparkFun Pro Micro: model the listed DEV-12640 (micro-B, v13), or the newer Qwiic USB-C DEV-15795 (v20, castellated) that shares the repo and hookup material?",
+  "Heltec: model V3.2 (latest V3 with complete files) even though Heltec's docs now lead with V4? Should V3/V3.1 differences (ADC_Ctrl polarity, ideal diode) appear as conflicts on the page?",
+  "Is a DWG-to-DXF converter (for example LibreDWG or the ODA converter) allowed in the toolchain? The LilyGO S3 outline and a Heltec drawing exist only as DWG.",
+  "Is cadquery-ocp 7.7.2 on Python 3.11 an accepted build-time tool for reading STEP part centres (LilyGO T-Display, Heltec, WeAct)?",
+  "Licences: may positions be read as facts from 'all rights reserved' files (LOLIN, Heltec, WeAct) the same way as from Espressif drawings? What credit should be shown for MIT (LilyGO) and CC BY-SA (SparkFun) sources, given the SparkFun drawing says BY-SA 3.0 and the repo says 4.0?",
+  "Contributed files inside maker repos (WeAct KiCad README and Richard Balint pin diagram, LilyGO Thingiverse STL): primary sources or not?",
+  "Clones: makers document none of them except WeAct's one-line statement. Should pages carry a standard 'clones differ; this page models <maker> <revision>' note, and may it name typical differences without a primary source?",
+  "Should the core default pins be shown as 'default' badges even when they land on on-board parts or unbroken pins (T-Display SPI, ESP32-CAM I2C/SPI, Heltec SPI, Pro Micro SS/LED_BUILTIN)?"
+ ]
+}
