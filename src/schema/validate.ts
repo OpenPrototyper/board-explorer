@@ -1,4 +1,5 @@
 import type { Board, LimitRow } from './board';
+import { pinPosition } from '../lib/pins';
 
 export interface Issue { board: string; path: string; message: string }
 
@@ -20,10 +21,11 @@ function insidePolygon([x, z]: Pt, poly: Pt[]): boolean {
   return inside;
 }
 
-export function validateBoard(board: Board, ctx: { families: string[]; makers: string[] }): Issue[] {
+export function validateBoard(board: Board, ctx: { families: string[]; makers: string[]; folder?: string }): Issue[] {
   const issues: Issue[] = [];
   const add = (path: string, message: string) => issues.push({ board: board.id, path, message });
 
+  if (ctx.folder !== undefined && ctx.folder !== board.id) add('id', `folder "${ctx.folder}" does not match id "${board.id}"`);
   if (!ctx.makers.includes(board.maker)) add('maker', `unknown maker "${board.maker}"`);
   board.families.forEach((f, i) => {
     if (!ctx.families.includes(f)) add(`families[${i}]`, `unknown family "${f}"`);
@@ -64,6 +66,9 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
 
   const checkText = (path: string, text: string | undefined) => {
     if (text === undefined) return;
+    text.replace(/`[^`]*`/g, '').match(/\{[^{}]*\}/g)?.forEach((m) => {
+      if (!/^\{[a-z0-9]+(?:-[a-z0-9]+)*\}$/.test(m)) add(path, `malformed citation "${m}"`);
+    });
     citedKeys(text).forEach((k) => {
       if (!sourceKeys.has(k)) add(path, `unknown source key "${k}"`);
     });
@@ -72,6 +77,7 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
   checkText('pinIntro', board.pinIntro);
   checkText('tagFootnote', board.tagFootnote);
   checkText('modelNote', board.modelNote);
+  checkText('provenanceNote', board.provenanceNote);
   board.headers.forEach((h, hi) =>
     h.pins.forEach((p, pi) => {
       checkText(`headers[${hi}].pins[${pi}].note`, p.note);
@@ -88,6 +94,26 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
   board.conflicts.forEach((c, i) => checkText(`conflicts[${i}].text`, c.text));
   checkText('limits.note', board.limits.note);
   checkText('limits.driveNote', board.limits.driveNote);
+
+  if (board.provenance === 'community' && board.provenanceNote === undefined) {
+    add('provenanceNote', 'a community board needs a provenanceNote');
+  }
+  board.headers.forEach((h, hi) => {
+    if (h.rows === 2 && h.pins.length % 2 !== 0) add(`headers[${hi}]`, 'a two-row header needs an even number of pins');
+    h.pins.forEach((p, pi) => {
+      if (h.rows === 2 && p.span !== undefined) add(`headers[${hi}].pins[${pi}].span`, 'span is only allowed on a single-row header');
+      p.sharedWith?.forEach((id, i) => {
+        if (!partIds.has(id)) add(`headers[${hi}].pins[${pi}].sharedWith[${i}]`, `unknown part id "${id}"`);
+      });
+    });
+  });
+  const total = board.headers.reduce((n, h) => n + h.pins.length, 0);
+  const checkCount = (path: string, text: string) => {
+    const m = /^(\d+) pins$/.exec(text);
+    if (m && Number(m[1]) !== total) add(path, `says ${m[1]} pins but the headers have ${total}`);
+  };
+  board.facts.forEach((f, i) => checkCount(`facts[${i}].label`, f.label));
+  board.cardFacts.forEach((f, i) => checkCount(`cardFacts[${i}]`, f));
 
   board.watchOuts.forEach((w, i) =>
     w.pins?.forEach((id, j) => {
@@ -106,14 +132,17 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
       ? Math.abs(x) <= sx / 2 && Math.abs(z) <= sz / 2
       : insidePolygon([x, z], board.outline.points);
 
-  board.headers.forEach((h, hi) =>
+  board.headers.forEach((h, hi) => {
+    if (h.style === 'castellated' || h.style === 'edge') return;
     h.pins.forEach((p, pi) => {
-      const off = pi * h.pitch * h.step;
-      const x = h.axis === 'x' ? h.origin.x + off : h.origin.x;
-      const z = h.axis === 'z' ? h.origin.z + off : h.origin.z;
+      const { x, z } = pinPosition(h, pi);
       if (!inside(x, z)) add(`headers[${hi}].pins[${pi}]`, `pin lies outside the board outline: "${p.id}" at (${x}, ${z})`);
-    }),
-  );
+    });
+  });
+
+  board.holes?.forEach((h, i) => {
+    if (!inside(h.x, h.z)) add(`holes[${i}]`, 'hole lies outside the board outline');
+  });
 
   board.parts.forEach((p, pi) =>
     p.shapes?.forEach((s, si) => {

@@ -1,20 +1,45 @@
 import type { Board, Header, Pin } from '../schema/board';
 import { BUS_LABEL, KEY, TAG_LABEL, categoryLabel } from './key';
 
-export interface PlacedPin { pin: Pin; header: Header; no: number; x: number; z: number }
+export interface PlacedPin { pin: Pin; header: Header; no: number; x: number; z: number; row: 0 | 1 }
+
+/**
+ * Where pin `index` (from 0) sits: the single source of truth for pin positions (spec 18.4).
+ * `along` is the distance from the origin along the header's axis, in pitch steps; it may end in .5 for a span.
+ */
+export function pinPosition(header: Header, index: number): { x: number; z: number; row: 0 | 1; along: number } {
+  let along: number;
+  let row: 0 | 1 = 0;
+  if (header.rows === 2) {
+    if (header.order === 'by-row') {
+      const k = header.pins.length / 2;
+      along = index % k;
+      row = Math.floor(index / k) as 0 | 1;
+    } else {
+      along = Math.floor(index / 2);
+      row = (index % 2) as 0 | 1;
+    }
+  } else {
+    const before = header.pins.slice(0, index).reduce((n, p) => n + (p.span ?? 1), 0);
+    along = before + ((header.pins[index]?.span ?? 1) - 1) / 2;
+  }
+  const main = along * header.pitch * header.step;
+  const cross = row * (header.rowStep ?? 1) * (header.rowPitch ?? header.pitch);
+  const alongX = header.axis === 'x';
+  return {
+    x: header.origin.x + (alongX ? main : cross),
+    z: header.origin.z + (alongX ? cross : main),
+    row,
+    along,
+  };
+}
 
 /** Every pin with its position on the board, in header order, then pin order. */
 export function placedPins(board: Board): PlacedPin[] {
   return board.headers.flatMap((header) =>
     header.pins.map((pin, i) => {
-      const along = i * header.pitch * header.step;
-      return {
-        pin,
-        header,
-        no: i + 1,
-        x: header.origin.x + (header.axis === 'x' ? along : 0),
-        z: header.origin.z + (header.axis === 'z' ? along : 0),
-      };
+      const { x, z, row } = pinPosition(header, i);
+      return { pin, header, no: i + 1, x, z, row };
     }),
   );
 }
