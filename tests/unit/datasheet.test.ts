@@ -13,9 +13,16 @@ describe('sheetModel', () => {
   });
   it('builds one pin table per header', () => {
     expect(s.headers.map((h) => [h.label, h.rows.length])).toEqual([['J2', 19], ['J3', 19]]);
-    expect(s.headers[0].rows[4]).toEqual({ no: 5, name: 'IO34', code: '34', type: 'I', functions: 'ADC1_CH6', note: 'Input only' });
+    expect(s.headers[0].rows[4]).toEqual({ no: 5, name: 'IO34 (printed 34)', code: '34', type: 'I', functions: 'ADC1_CH6', note: 'Input only' });
     expect(s.headers[0].rows[15].note).toBe('Do not use');
     expect(s.headers[1].rows[1].note).toBe('Default SPI MOSI');
+  });
+  it('adds what the board prints only where it differs from the name', () => {
+    const rows = s.headers.flatMap((h) => h.rows);
+    expect(rows.find((r) => r.name.startsWith('3V3'))!.name).toBe('3V3');
+    expect(rows.find((r) => r.name.startsWith('D2'))!.name).toBe('D2');
+    const same = { ...esp, headers: [{ ...esp.headers[0], pins: [{ ...esp.headers[0].pins[4], printed: 'IO34' }] }] };
+    expect(sheetModel(same, 'Espressif').headers[0].rows[0].name).toBe('IO34');
   });
   it('builds three limit tables with the right columns', () => {
     expect(s.limitTables.map((t) => [t.title, t.columns])).toEqual([

@@ -6,12 +6,13 @@ import Filters from '../components/home/Filters.astro';
 import FamilyTiles from '../components/home/FamilyTiles.astro';
 import KeyLegend from '../components/home/KeyLegend.astro';
 import { loadCatalog } from '../lib/cards';
+import { pickFeatured } from '../lib/catalog';
 
-// The board shown on the home stage. null means the first board by id.
-const FEATURED_ID: string | null = null;
+// The board shown on the home stage. If it is ever missing, the first board by id stands in and the build says so.
+const FEATURED_ID = 'esp32-devkitc-v4';
 
 const { boards, cards, families } = await loadCatalog();
-const featured = boards.find((b) => b.id === FEATURED_ID) ?? boards[0]!;
+const featured = pickFeatured(boards, FEATURED_ID);
 const quick = boards.slice(0, 4);
 const tiles = families.map((f) => ({ ...f, count: cards.filter((c) => c.families.includes(f.id)).length }));
 ---

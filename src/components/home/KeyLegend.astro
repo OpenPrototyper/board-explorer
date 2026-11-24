@@ -8,6 +8,10 @@ import { KEY, WARNINGS } from '../../lib/key';
       <div><strong>{k.label}</strong><p>{k.meaning}</p></div>
     </li>
   ))}
+  <li>
+    <span class="sw c-control" aria-hidden="true"></span>
+    <div><strong>Control</strong><p>Reset and other control pins. A plain outline.</p></div>
+  </li>
   {WARNINGS.map((w) => (
     <li>
       <span class:list={['sw', w.id === 'careful' ? 'sw-careful' : 'sw-dnu']} aria-hidden="true"></span>
@@ -40,6 +44,11 @@ import { KEY, WARNINGS } from '../../lib/key';
     width: 22px;
     height: 22px;
     margin-top: 2px;
+  }
+
+  /* A plain outline, as a control pin's pill on the board. */
+  .sw.c-control {
+    border: 1.5px solid var(--ink);
   }
 
   strong {

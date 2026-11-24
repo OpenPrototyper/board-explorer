@@ -42,7 +42,8 @@ export function sheetModel(board: Board, makerName: string): Sheet {
       label: h.label,
       rows: h.pins.map((pin, i) => ({
         no: i + 1,
-        name: pin.name,
+        // The vendor's name, and what the board prints where that differs: "IO34 (printed 34)".
+        name: pin.printed !== undefined && pin.printed !== pin.name ? `${pin.name} (printed ${pin.printed})` : pin.name,
         // The number is what you type in code; a pin to avoid must not look like one to type.
         code: pin.warning?.level === 'do-not-use' ? '' : (pin.code ?? ''),
         type: pin.type ?? '',

@@ -45,5 +45,9 @@ export function initCatalog(): void {
     if (!input.value.trim()) status.textContent = 'Type the name printed on your board first.';
     else if (shown.length === 0) status.textContent = `No board matches “${input.value.trim()}”.`;
     else if (shown.length === 1) location.href = `/boards/${shown[0]!.dataset.id}/`;
+    else {
+      status.textContent = `${shown.length} boards match. Pick one below.`;
+      shown[0]!.querySelector<HTMLAnchorElement>('a[href]')?.focus();
+    }
   });
 }

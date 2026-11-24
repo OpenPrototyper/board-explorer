@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matches, toCard } from '../../src/lib/catalog';
+import { matches, pickFeatured, toCard } from '../../src/lib/catalog';
 import { loadBoards } from './helpers';
 
 const card = toCard(loadBoards().find((b) => b.id === 'esp32-devkitc-v4')!, 'Espressif');
@@ -20,5 +20,19 @@ describe('catalog', () => {
     expect(matches(card, '', ['wifi', 'breadboard'])).toBe(true);
     expect(matches(card, '', ['wifi', 'linux'])).toBe(false);
     expect(matches(card, 'esp32', ['logic-5v'])).toBe(false);
+  });
+});
+
+describe('pickFeatured', () => {
+  const boards = [{ id: 'arduino-uno-r3' }, { id: 'esp32-devkitc-v4' }];
+  it('picks the board by id, without a warning', () => {
+    const said: string[] = [];
+    expect(pickFeatured(boards, 'esp32-devkitc-v4', (m) => said.push(m))).toBe(boards[1]);
+    expect(said).toEqual([]);
+  });
+  it('falls back to the first board and warns when the id is missing', () => {
+    const said: string[] = [];
+    expect(pickFeatured(boards, 'gone', (m) => said.push(m))).toBe(boards[0]);
+    expect(said).toEqual(['[board-explorer] featured board "gone" not found; the home page shows "arduino-uno-r3" instead.']);
   });
 });

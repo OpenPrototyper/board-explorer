@@ -21,6 +21,11 @@ test('a corrupt stored theme falls back to the device setting', async ({ page })
   expect(errors).toEqual([]);
 });
 
+test('the footer claims no licence', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-footer p')).toHaveText("Each board is one data file, checked against the maker's own documents.");
+});
+
 test('header links and wordmark are present', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Board Explorer' })).toBeVisible();

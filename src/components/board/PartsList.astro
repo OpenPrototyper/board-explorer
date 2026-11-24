@@ -8,31 +8,33 @@ interface Props {
 const { board } = Astro.props;
 const sourceKeys = board.sources.map((s) => s.key);
 ---
-<section id="parts" class="parts">
-  <h2 class="section-title">Parts on the board</h2>
-  <ul class="list">
-    {board.parts.map((part) => (
-      <li id={`part-${part.id}`}>
-        <h3>{part.name}</h3>
-        {part.partNumber && <p class="number">Part number: <code>{part.partNumber}</code></p>}
-        <p><Rich text={part.summary} sourceKeys={sourceKeys} /></p>
-        {part.body?.map((text) => <p><Rich text={text} sourceKeys={sourceKeys} /></p>)}
-        {part.facts && part.facts.length > 0 && (
-          <table>
-            <tbody>
-              {part.facts.map(([name, value]) => (
-                <tr>
-                  <th scope="row">{name}</th>
-                  <td><Rich text={value} sourceKeys={sourceKeys} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </li>
-    ))}
-  </ul>
-</section>
+{board.parts.length > 0 && (
+  <section id="parts" class="parts">
+    <h2 class="section-title">Parts on the board</h2>
+    <ul class="list">
+      {board.parts.map((part) => (
+        <li id={`part-${part.id}`}>
+          <h3>{part.name}</h3>
+          {part.partNumber && <p class="number">Part number: <code>{part.partNumber}</code></p>}
+          <p><Rich text={part.summary} sourceKeys={sourceKeys} /></p>
+          {part.body?.map((text) => <p><Rich text={text} sourceKeys={sourceKeys} /></p>)}
+          {part.facts && part.facts.length > 0 && (
+            <table>
+              <tbody>
+                {part.facts.map(([name, value]) => (
+                  <tr>
+                    <th scope="row">{name}</th>
+                    <td><Rich text={value} sourceKeys={sourceKeys} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 
 <style>
   .parts {

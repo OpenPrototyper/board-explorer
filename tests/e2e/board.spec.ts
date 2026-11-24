@@ -53,6 +53,40 @@ test('colour key lights the right pins and toggles off', async ({ page }) => {
   expect(await lit(page, '#stage svg .pad.pn')).toBe(38);
 });
 
+test('a pin row shows its warning, then its note, and what the board prints', async ({ page }) => {
+  await page.goto(url);
+  const io12 = page.locator('#pin-io12');
+  await expect(io12.locator('.warn')).toHaveText(/^\s*Read at reset\. Must be low at reset\./);
+  await expect(io12.locator('.warn a.cite')).toHaveCount(3);
+  await expect(io12).toContainText('printed 12');
+  const d2 = page.locator('#pin-d2');
+  // The warning first, then the note.
+  await expect(d2.locator('.note')).toHaveText(/^\s*Leave it unconnected\.[\s\S]*GPIO9\. Reserved for flash memory\.\s*$/);
+  await expect(d2.locator('.warn a.cite')).toHaveCount(2);
+  await expect(d2.locator('.pill')).toHaveCSS('text-decoration-line', 'line-through');
+  await expect(d2.locator('.tag')).toHaveText(['Do not use']);
+  await expect(page.locator('#pin-io0 .note')).toHaveText(/^\s*Read at reset\.[\s\S]*Wired to the Boot button\./);
+  await expect(page.locator('#pin-io34')).toContainText(/IO34\s*printed 34/);
+  for (const id of ['3v3', 'd2', 'tx']) await expect(page.locator(`#pin-${id}`)).not.toContainText('printed');
+});
+
+test('only the key buttons act as key buttons, whatever <html data-focus> holds', async ({ page }) => {
+  // Before the page scripts run, <html> already carries a focus, as it does once a key button is pressed.
+  await page.addInitScript(() => {
+    document.addEventListener('readystatechange', () => {
+      if (document.readyState === 'interactive') document.documentElement.dataset.focus = 'power';
+    });
+  });
+  await page.goto(url);
+  await page.locator('h1').click();
+  expect(await lit(page, '#stage svg .pad.pn')).toBe(38);
+  await expect(page.locator('html')).not.toHaveAttribute('aria-pressed');
+  await page.locator('#stage .kbtn[data-focus="ground"]').click();
+  expect(await lit(page, '#stage svg .pad.pn')).toBe(3);
+  await expect(page.locator('html')).toHaveAttribute('data-focus', 'ground');
+  await expect(page.locator('html')).not.toHaveAttribute('aria-pressed');
+});
+
 test('Show on board lights only the pins a warning is about and brings the stage into view', async ({ page }) => {
   await page.goto(url);
   await page.locator('.kbtn[data-focus="watch:wifi-analog"]').click();

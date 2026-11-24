@@ -41,6 +41,15 @@ export function toCard(board: Board, makerName: string): Card {
   };
 }
 
+/** The board with `id`; if it is missing, the first board stands in and `warn` says so (a build warning). */
+export function pickFeatured<T extends { id: string }>(boards: T[], id: string, warn: (message: string) => void = console.warn): T {
+  const found = boards.find((b) => b.id === id);
+  if (found) return found;
+  if (boards.length === 0) throw new Error('there are no boards to feature');
+  warn(`[board-explorer] featured board "${id}" not found; the home page shows "${boards[0].id}" instead.`);
+  return boards[0];
+}
+
 /** Every active filter present, and every whitespace-separated query word found in the card's search text. */
 export function matches(card: Pick<Card, 'filters' | 'search'>, query: string, active: string[]): boolean {
   if (!active.every((id) => card.filters.includes(id))) return false;

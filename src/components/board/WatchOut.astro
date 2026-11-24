@@ -21,26 +21,36 @@ function badge(w: WatchOut): { label: string; tone: string } {
   return { label: w.badgeLabel ?? categoryLabel(b), tone: `c-${b}` };
 }
 ---
-<h2 class="section-title" id="watch">Watch out</h2>
-<ul class="watch">
-  {board.watchOuts.map((w) => {
-    const { label, tone } = badge(w);
-    return (
-      <li>
-        <div class="head">
-          <span class:list={['tag', tone]}>{label}</span>
-          <strong>{w.title}</strong>
-        </div>
-        <p><Rich text={w.text} sourceKeys={sourceKeys} /></p>
-        {focuses.has(`watch:${w.id}`) && (
-          <button type="button" class="kbtn plain js-only" data-focus={`watch:${w.id}`} data-reveal aria-pressed="false">Show on board</button>
-        )}
-      </li>
-    );
-  })}
-</ul>
+{board.watchOuts.length > 0 && (
+  <div class="panel">
+    <h2 class="section-title" id="watch">Watch out</h2>
+    <ul class="watch">
+      {board.watchOuts.map((w) => {
+        const { label, tone } = badge(w);
+        return (
+          <li>
+            <div class="head">
+              <span class:list={['tag', tone]}>{label}</span>
+              <strong>{w.title}</strong>
+            </div>
+            <p><Rich text={w.text} sourceKeys={sourceKeys} /></p>
+            {focuses.has(`watch:${w.id}`) && (
+              <button type="button" class="kbtn plain js-only" data-focus={`watch:${w.id}`} data-reveal aria-pressed="false">Show on board</button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+)}
 
 <style>
+  /* Beside the stage on the board page (a flex item there). */
+  .panel {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+
   .watch {
     margin: 14px 0 0;
     padding: 0;

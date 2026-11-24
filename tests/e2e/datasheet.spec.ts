@@ -14,6 +14,15 @@ test('generated datasheet has every section and stays black on white', async ({ 
   await expect(page.locator('main')).not.toContainText(/undefined|NaN|\{[a-z-]+\}/);
 });
 
+test('pin tables name the code column "In code" and say what the board prints', async ({ page }) => {
+  await page.goto('/boards/esp32-devkitc-v4/datasheet/');
+  for (const table of await page.locator('#pins table').all()) {
+    await expect(table.locator('thead th')).toHaveText(['No.', 'Label', 'In code', 'Type', 'Functions', 'Notes']);
+  }
+  await expect(page.locator('#pins th.label', { hasText: 'IO34' })).toHaveText('IO34 (printed 34)');
+  await expect(page.locator('#pins th.label', { hasText: '3V3' })).toHaveText('3V3');
+});
+
 test('the way back opens the board page', async ({ page }) => {
   await page.goto('/boards/esp32-devkitc-v4/datasheet/');
   await page.getByRole('link', { name: 'Back to the visual page' }).click();

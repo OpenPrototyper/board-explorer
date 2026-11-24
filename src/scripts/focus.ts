@@ -7,7 +7,8 @@ export function initFocus(root: Document = document): void {
   const data = root.getElementById('bx-focus');
   if (!data?.textContent) return;
   const map: Record<string, string[]> = JSON.parse(data.textContent);
-  const buttons = [...root.querySelectorAll<HTMLElement>('[data-focus]')];
+  // Key buttons only: <html data-focus> carries the current focus for CSS and must never become a button.
+  const buttons = [...root.querySelectorAll<HTMLElement>('.kbtn[data-focus]')];
   const pins = [...root.querySelectorAll<HTMLElement>('.pn[data-pin]')];
   let current: string | null = null;
 
