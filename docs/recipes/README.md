@@ -194,7 +194,10 @@ both exist.
    `tools/positions/table.py <file.csv> --board <width> <height> --top <...>`. A position read
    from a picture is scaled by a known distance on it (the 2.54 mm header pitch is the usual
    ruler), and the README says "measured from <picture>" for it.
-3. A footprint size from a board file is the pad area, not the body. Use the part maker's
+3. A footprint size from a board file is the pad area, not the body. Body size and height come,
+   in this order, from: the maker's own 3D file of this board; the maker's 3D file of another
+   board that uses the same part number; the part maker's datasheet for the exact part number;
+   otherwise an estimate, labelled. Use the part maker's
    datasheet for body size and height where the category recipe allows it; otherwise
    estimate and label it.
 4. Record in the README: each source file with its URL and licence, how the scale was fixed,
