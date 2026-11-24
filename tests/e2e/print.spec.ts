@@ -1,0 +1,27 @@
+import { expect, test } from '@playwright/test';
+
+test('printing shows the pinout and pin lists in the light theme, without the controls', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/boards/esp32-devkitc-v4/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('#stage svg .pill.pn[data-pin="io12"]').focus();
+  await expect(page.locator('#bx-pop')).toBeVisible();
+
+  await page.emulateMedia({ colorScheme: 'dark', media: 'print' });
+  for (const hidden of ['.site-header', '.site-footer', '.stage-bar', '#bx-pop']) {
+    await expect(page.locator(hidden)).toBeHidden();
+  }
+  await expect(page.locator('.kbtn:visible')).toHaveCount(0); // key buttons and "Show on board"
+  await expect(page.getByRole('button', { name: 'Print this pinout' })).toBeHidden();
+  await expect(page.getByRole('link', { name: 'View generated datasheet' })).toBeHidden();
+  const look = await page.evaluate(() => {
+    const body = getComputedStyle(document.body);
+    const row = document.querySelector('#pin-io12')!;
+    return { bg: body.backgroundColor, ink: body.color, rowBreak: getComputedStyle(row).breakInside };
+  });
+  expect(look).toEqual({ bg: 'rgb(255, 255, 255)', ink: 'rgb(20, 33, 61)', rowBreak: 'avoid' });
+  await expect(page.getByRole('heading', { level: 1, name: 'ESP32-DevKitC V4' })).toBeVisible();
+  await expect(page.locator('#stage svg.poster')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Every pin', exact: true })).toBeVisible();
+  await expect(page.locator('[id^="pin-"].pn:visible')).toHaveCount(38);
+});

@@ -481,3 +481,30 @@ html.bx-full {
   max-width: 900px;
   margin-inline: auto;
 }
+
+/* ---- Print: the title, the pinout drawing and the pin lists, without the controls (light theme: tokens.css) ---- */
+@media print {
+  .site-header,
+  .site-footer,
+  .stage-bar,
+  .key,
+  .kbtn,
+  .no-print,
+  #bx-pop {
+    display: none !important;
+  }
+
+  /* Key colours are backgrounds and fills; without this the printer drops them, and white labels vanish. */
+  .poster,
+  .pill,
+  .tag,
+  .sw {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .stage,
+  .pin-row {
+    break-inside: avoid;
+  }
+}
