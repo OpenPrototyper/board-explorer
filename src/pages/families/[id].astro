@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import BoardCard from '../../components/home/BoardCard.astro';
+import { loadCatalog } from '../../lib/cards';
+
+export async function getStaticPaths() {
+  const { families, cards } = await loadCatalog();
+  return families
+    .map((family) => ({ params: { id: family.id }, props: { family, cards: cards.filter((c) => c.families.includes(family.id)) } }))
+    .filter((p) => p.props.cards.length > 0);
+}
+const { family, cards } = Astro.props;
+---
+<Base title={`${family.name} boards on Board Explorer`} description={family.blurb}>
+  <section class="top">
+    <nav class="path" aria-label="Breadcrumb"><a href="/#families">Families</a> / {family.name}</nav>
+    <h1>{family.name}</h1>
+    <p class="lead">{family.blurb}</p>
+    <ul class="cards">
+      {cards.map((c) => <BoardCard card={c} />)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .top { padding: 22px 0 28px; }
+  .path { margin: 0 0 6px; }
+  h1 { margin: 0; font-size: clamp(34px, 5.6vw, 64px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .lead { margin: 12px 0 24px; max-width: 62ch; font-size: 19px; color: var(--ink2); }
+  .cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+</style>

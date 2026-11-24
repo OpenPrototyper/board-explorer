@@ -1,0 +1,61 @@
+---
+import type { Card } from '../../lib/catalog';
+
+interface Props {
+  card: Card;
+}
+const { card } = Astro.props;
+---
+<li class="card" data-card data-id={card.id} data-search={card.search} data-filters={card.filters.join(' ')} style={`--accent:${card.mask}`}>
+  <span class="chip" aria-hidden="true"></span>
+  <div class="body">
+    <h3><a href={`/boards/${card.id}/`}>{card.name}</a></h3>
+    <p>{card.line}</p>
+  </div>
+</li>
+
+<style>
+  .card {
+    display: flex;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--soft);
+    overflow: hidden;
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .chip {
+    flex: none;
+    width: 14px;
+    background: var(--accent);
+    border-right: 1px solid var(--edge);
+  }
+
+  .body {
+    min-width: 0;
+    padding: 14px 16px 16px;
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--brand);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink2);
+  }
+</style>

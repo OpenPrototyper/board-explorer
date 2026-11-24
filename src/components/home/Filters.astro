@@ -1,0 +1,33 @@
+---
+import { FILTERS } from '../../lib/catalog';
+---
+<div class="filters js-only" role="group" aria-label="Filter boards">
+  {FILTERS.map((f) => <button type="button" class="chipbtn" data-filter={f.id} aria-pressed="false">{f.label}</button>)}
+</div>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chipbtn {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--muted);
+    border-radius: 22px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .chipbtn[aria-pressed='true'] {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px var(--ink);
+    background: var(--soft);
+  }
+</style>

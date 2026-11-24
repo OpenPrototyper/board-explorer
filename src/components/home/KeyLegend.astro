@@ -1,0 +1,53 @@
+---
+import { KEY, WARNINGS } from '../../lib/key';
+---
+<ul class="legend">
+  {KEY.map((k) => (
+    <li>
+      <span class:list={['sw', `c-${k.id}`]} aria-hidden="true"></span>
+      <div><strong>{k.label}</strong><p>{k.meaning}</p></div>
+    </li>
+  ))}
+  {WARNINGS.map((w) => (
+    <li>
+      <span class:list={['sw', w.id === 'careful' ? 'sw-careful' : 'sw-dnu']} aria-hidden="true"></span>
+      <div><strong>{w.label}</strong><p>{w.meaning}</p></div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .legend {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+  }
+
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--soft);
+  }
+
+  .sw {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+  }
+
+  strong {
+    color: var(--ink);
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--ink2);
+  }
+</style>

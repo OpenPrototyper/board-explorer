@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Add a board on Board Explorer" description="How a board gets onto Board Explorer: one data file, researched from primary sources.">
+  <article class="page">
+    <h1>Add a board</h1>
+    <p class="lead">Contributions open once the project is public. Until then this page shows how a board is made, so you can see what will be asked of you.</p>
+
+    <h2>What a board file is</h2>
+    <p>Every board on this site is one data file, <code>board.json</code>, in its own folder. It holds the board's name and maker, the pins on each header, the parts on the board, and a list of sources. The pages, the pinout drawing and the generated datasheet are all built from that one file, so nothing is written twice.</p>
+
+    <h2>The rule: every fact needs a primary source</h2>
+    <p>A primary source is a document from the people who made the board or its chip. Every number on a page points to one, and a build with a fact that has no source fails. Photos, drawings and CAD files from a vendor are never copied in. State the fact and link to the vendor's document.</p>
+
+    <h2>How to research a board</h2>
+    <ol>
+      <li><strong>Collect primary sources.</strong> In order of trust for pin data: vendor example projects with constraint files or pin headers that have run on real hardware, then the vendor schematic, then the vendor pinout diagram, then a photo of the board's printed labels, then third-party support files.</li>
+      <li><strong>Get top and bottom images.</strong> Vendor renders or straight-on photos. A vendor's annotated function diagram tells you which chip is which.</li>
+      <li><strong>Measure with the header as a ruler.</strong> Header pads sit exactly one pitch apart, usually 2.54 mm. Work out pixels per millimetre from the first and last pad, then convert any position to millimetres. Underside images are usually mirrored, so check against a landmark such as the USB connector.</li>
+      <li><strong>Cross-check every pin against at least two sources and record conflicts.</strong> When documents disagree, write the disagreement in the part's note. Do not settle it silently.</li>
+      <li><strong>Write the teaching text.</strong> For each part: a one-sentence summary, how it works in a few short paragraphs, the pin table and one exercise. State only what a source supports, and say so where the model is approximate.</li>
+      <li><strong>Verify.</strong> Build the site, open the board's page and look at it next to the vendor's own diagram.</li>
+    </ol>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 70ch; padding: 22px 0 28px; }
+  h1 { margin: 0; font-size: clamp(34px, 5.6vw, 64px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  h2 { margin: 28px 0 0; font-size: 26px; }
+  .lead { margin: 14px 0 0; font-size: 19px; color: var(--ink2); }
+  p, li { color: var(--ink2); }
+  ol { padding-left: 22px; }
+  li { margin-top: 10px; }
+  li strong { color: var(--ink); }
+</style>

@@ -1,6 +1,242 @@
 ---
 import Base from '../layouts/Base.astro';
+import Stage from '../components/board/Stage.astro';
+import BoardCard from '../components/home/BoardCard.astro';
+import Filters from '../components/home/Filters.astro';
+import FamilyTiles from '../components/home/FamilyTiles.astro';
+import KeyLegend from '../components/home/KeyLegend.astro';
+import { loadCatalog } from '../lib/cards';
+
+// The board shown on the home stage. null means the first board by id.
+const FEATURED_ID: string | null = null;
+
+const { boards, cards, families } = await loadCatalog();
+const featured = boards.find((b) => b.id === FEATURED_ID) ?? boards[0]!;
+const quick = boards.slice(0, 4);
+const tiles = families.map((f) => ({ ...f, count: cards.filter((c) => c.families.includes(f.id)).length }));
 ---
-<Base title="Board Explorer">
-  <h1>Board Explorer</h1>
+<Base title="Board Explorer" description="Find your development board by the name printed on it, see what every pin does, and follow each fact to its source.">
+  <section class="hero">
+    <div class="intro">
+      <h1>What's on your board?</h1>
+      <p class="lead">Pick your dev board and see every chip, connector and pin colour-coded and explained in plain words, with a link to the vendor document behind it.</p>
+      <form id="find" class="find js-only" role="search" novalidate>
+        <label for="q">Type the name printed on your board</label>
+        <div class="row">
+          <input id="q" name="q" type="search" autocomplete="off" placeholder="For example ESP32-DevKitC" />
+          <button type="submit" class="go">Find my board</button>
+        </div>
+        <p id="find-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="quick">
+        Or open one:
+        {quick.map((b) => <a href={`/boards/${b.id}/`}>{b.name}</a>)}
+      </p>
+    </div>
+    <Stage board={featured} heading={featured.name} openHref={`/boards/${featured.id}/`} />
+  </section>
+
+  <section id="families" class="band">
+    <h2 class="section-title">Start with the family you know</h2>
+    <FamilyTiles families={tiles} />
+  </section>
+
+  <section id="boards" class="band">
+    <h2 class="section-title">Or narrow it down</h2>
+    <Filters />
+    <p id="count" class="count js-only" aria-live="polite">Showing {cards.length} of {cards.length} boards</p>
+    <ul class="cards">
+      {cards.map((c) => <BoardCard card={c} />)}
+    </ul>
+    <div id="empty" class="empty" hidden>
+      <p>No boards match. Clear the search and filters.</p>
+      <button type="button" id="clear" class="go">Clear</button>
+    </div>
+  </section>
+
+  <section id="key" class="band">
+    <h2 class="section-title">One colour key for every board</h2>
+    <p class="sub">Five colours, chosen so they stay apart for colour-blind readers too. Two warnings sit on top of them, and each warning also has its own shape.</p>
+    <KeyLegend />
+  </section>
+
+  <section id="sources" class="band">
+    <h2 class="section-title">Every fact links to its source</h2>
+    <ul class="points">
+      <li><strong>Vendor documents first</strong><p>Pin tables, schematics and example code from the company that made the board.</p></li>
+      <li><strong>Disagreements are shown</strong><p>When two documents conflict, the page says so and shows both.</p></li>
+      <li><strong>Want it plain?</strong><p>Every board also comes as a generated datasheet: black on white, tables only, ready to print.</p></li>
+    </ul>
+  </section>
 </Base>
+
+<script>
+  import { initFocus } from '../scripts/focus';
+  import { initPopups } from '../scripts/popup';
+  import { initFullscreen } from '../scripts/fullscreen';
+  import { initCatalog } from '../scripts/catalog';
+  initFocus();
+  initPopups();
+  initFullscreen();
+  initCatalog();
+</script>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px 40px;
+    padding: 22px 0 12px;
+  }
+
+  .intro {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+
+  .hero > :global(.stage) {
+    flex: 1.1 1 340px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(34px, 6vw, 64px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 14px 0 22px;
+    max-width: 52ch;
+    font-size: 19px;
+    color: var(--ink2);
+  }
+
+  .find label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  input[type='search'] {
+    flex: 1 1 220px;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    border: 2px solid var(--ink);
+    border-radius: 26px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 17px;
+  }
+
+  .go {
+    height: 52px;
+    padding: 0 24px;
+    border: 2px solid var(--btn);
+    border-radius: 26px;
+    background: var(--btn);
+    color: var(--on-btn);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .status {
+    min-height: 1.5em;
+    margin: 8px 0 0;
+    font-weight: 700;
+  }
+
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 18px;
+    margin: 4px 0 0;
+    color: var(--ink2);
+  }
+
+  .quick a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+
+  .band {
+    padding: 30px 0 6px;
+  }
+
+  .band > :global(*) + :global(*) {
+    margin-top: 16px;
+  }
+
+  .sub {
+    max-width: 66ch;
+    color: var(--ink2);
+  }
+
+  .count {
+    margin: 14px 0 0;
+    color: var(--ink2);
+    font-weight: 700;
+  }
+
+  .cards {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+  }
+
+  .empty {
+    margin-top: 16px;
+    padding: 20px;
+    border: 2px dashed var(--muted);
+    border-radius: 16px;
+  }
+
+  .empty[hidden] {
+    display: none;
+  }
+
+  .empty p {
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  .points {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+  }
+
+  .points li {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--soft);
+  }
+
+  .points p {
+    margin: 4px 0 0;
+    color: var(--ink2);
+  }
+
+</style>
