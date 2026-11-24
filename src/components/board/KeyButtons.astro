@@ -1,0 +1,37 @@
+---
+import type { Board } from '../../schema/board';
+import { KEY, WARNINGS } from '../../lib/key';
+import { focusIds } from '../../lib/pins';
+
+interface Props {
+  board: Board;
+}
+const { board } = Astro.props;
+
+// Key colours, then warnings, only those this board uses; watch-out focuses have their own buttons.
+const buttons = focusIds(board)
+  .filter((id) => !id.startsWith('watch:'))
+  .map((id) => {
+    const key = KEY.find((k) => k.id === id);
+    if (key) return { id, label: key.label, swatch: `c-${key.id}` };
+    const warning = WARNINGS.find((w) => w.id === id)!;
+    return { id, label: warning.label, swatch: warning.id === 'careful' ? 'sw-careful' : 'sw-dnu' };
+  });
+---
+<div class="key" role="group" aria-label="Light up pins by what they do">
+  {buttons.map((b) => (
+    <button type="button" class="kbtn" data-focus={b.id} aria-pressed="false">
+      <span class:list={['sw', b.swatch]} aria-hidden="true"></span>
+      {b.id === 'careful' && (
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.8 15 14H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8 6.2v3.6M8 11.7v.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+      )}
+      {b.label}
+    </button>
+  ))}
+</div>
+
+<style>
+  .key {
+    padding: 12px 6px 0;
+  }
+</style>

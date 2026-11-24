@@ -119,6 +119,222 @@ h3,
   min-height: 44px;
 }
 
+code {
+  font-family: 'Atkinson Hyperlegible Mono Variable', Consolas, monospace;
+  font-size: 0.95em;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Colour key: one class per group sets the fill and the label ink ---- */
+.c-power { --c: var(--key-power); --c-ink: #ffffff; }
+.c-ground { --c: var(--key-ground); --c-ink: var(--key-ink); }
+.c-digital { --c: var(--key-digital); --c-ink: var(--key-ink); }
+.c-analog { --c: var(--key-analog); --c-ink: var(--key-ink); }
+.c-bus { --c: var(--key-bus); --c-ink: #ffffff; }
+.c-careful { --c: var(--key-careful); --c-ink: var(--key-ink); }
+.c-control { --c: transparent; --c-ink: var(--ink); }
+.c-dnu { --c: transparent; --c-ink: var(--ink); }
+.c-note { --c: transparent; --c-ink: var(--ink2); }
+
+/* ---- Pills (pin names) and tags ---- */
+.pill {
+  display: inline-block;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--c-ink);
+  font-family: 'Atkinson Hyperlegible Mono Variable', Consolas, monospace;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pill.c-control {
+  border-color: var(--ink);
+}
+
+.pill.c-dnu {
+  border: 2px dashed var(--ink);
+  text-decoration: line-through;
+}
+
+.w-careful .pill {
+  box-shadow: 0 0 0 2px var(--key-careful), 0 0 0 3px var(--key-ink);
+}
+
+.tag {
+  display: inline-block;
+  margin: 2px 6px 2px 0;
+  padding: 0 9px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--c-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.tag.c-control {
+  border-color: var(--ink);
+}
+
+.tag.c-note {
+  border-color: var(--muted);
+}
+
+.tag.c-dnu {
+  border: 2px dashed var(--ink);
+  line-height: 18px;
+}
+
+/* ---- Key buttons: a swatch in the key colour, then the label ---- */
+.kbtn {
+  display: inline-flex;
+  vertical-align: top;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: 0 6px 6px 0;
+  padding: 0 16px;
+  border: 1px solid var(--muted);
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kbtn.plain {
+  background: transparent;
+  border-color: var(--ink);
+}
+
+.sw {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.sw-careful {
+  border: 3px solid var(--key-careful);
+  background: transparent;
+  box-shadow: 0 0 0 1px var(--key-ink);
+}
+
+.sw-dnu {
+  border: 2px dashed currentColor;
+  background: transparent;
+}
+
+.kbtn svg {
+  flex: none;
+}
+
+/* ---- The flat pinout drawing (millimetre units inside the SVG) ---- */
+.poster {
+  display: block;
+  width: 100%;
+  max-width: 322px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible; /* the Careful ring on an outer pill reaches past the edge of the viewBox */
+}
+
+@container (min-width: 470px) {
+  .poster { max-width: 403px; }
+}
+
+@container (min-width: 600px) {
+  .poster { max-width: 483px; }
+}
+
+.poster .pcb {
+  stroke: var(--pcb-edge);
+  stroke-width: 0.25;
+}
+
+.poster .part rect {
+  fill: #c3cbd8;
+  stroke: #6c7fa8;
+  stroke-width: 0.2;
+}
+
+.poster .part text {
+  fill: #0b1322;
+  font-family: 'Atkinson Hyperlegible Next Variable', Verdana, sans-serif;
+  font-weight: 700;
+}
+
+.poster .pad {
+  fill: var(--c);
+  stroke: var(--pad-edge);
+  stroke-width: 0.18;
+  pointer-events: all;
+}
+
+.poster .pad.c-control {
+  fill: #e9edf5;
+}
+
+.poster .pad.c-dnu {
+  fill: none;
+  stroke: var(--silk);
+  stroke-width: 0.22;
+  stroke-dasharray: 0.42 0.3;
+}
+
+.poster .pad.w-careful {
+  stroke: var(--key-careful);
+  stroke-width: 0.5;
+}
+
+.poster .pill .body {
+  fill: var(--c);
+  stroke: var(--edge);
+  stroke-width: 0.12;
+}
+
+.poster .pill.c-control .body {
+  stroke: var(--ink);
+  stroke-width: 0.15;
+}
+
+.poster .pill.c-dnu .body {
+  stroke: var(--ink);
+  stroke-width: 0.22;
+  stroke-dasharray: 0.45 0.3;
+}
+
+.poster .pill .ring {
+  fill: var(--key-careful);
+  stroke: var(--key-ink);
+  stroke-width: 0.12;
+}
+
+.poster .pill text {
+  fill: var(--c-ink);
+  font-family: 'Atkinson Hyperlegible Mono Variable', Consolas, monospace;
+  font-weight: 700;
+}
+
+.poster .pill.c-dnu text {
+  text-decoration: line-through;
+}
+
 .js-only {
   display: none;
 }

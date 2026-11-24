@@ -1,0 +1,99 @@
+---
+import type { Board, Category, WarningLevel } from '../../schema/board';
+import { categoryLabel } from '../../lib/key';
+import { POSTER, layoutPoster } from '../../lib/poster';
+
+interface Props {
+  board: Board;
+}
+const { board } = Astro.props;
+const poster = layoutPoster(board);
+
+const mm = (n: number) => Math.round(n * 1000) / 1000;
+const tone = (category: Category, warning?: WarningLevel) =>
+  warning === 'do-not-use' ? 'c-dnu' : `c-${category}`;
+
+// Pin names in Atkinson Hyperlegible Mono: about 0.6 em per character, shrunk only if a long name would not fit.
+const nameSize = (name: string, w: number) => mm(Math.min(1.45, (w - 0.9) / (0.6 * Math.max(name.length, 1))));
+
+// Part labels: the largest of three sizes whose estimated width fits inside the part, or none.
+function labelSize(label: string, w: number, h: number): number | undefined {
+  return [1.3, 1.1, 0.9].find((s) => 0.62 * s * label.length <= w - 0.5 && s <= h - 0.4);
+}
+
+const ring = 0.35; // how far the Careful ring reaches outside a pill
+const firstPin = board.headers[0]?.pins[0]?.id;
+const label = `Flat pinout of the ${board.name}, with every pin coloured by what it does`;
+---
+<svg
+  class="poster"
+  viewBox={`0 0 ${mm(poster.width)} ${mm(poster.height)}`}
+  role="img"
+  aria-label={label}
+  style={`--silk: ${board.appearance.silk}; --pad-edge: ${board.appearance.pad}`}
+>
+  <rect
+    class="pcb"
+    x={mm(poster.board.x)}
+    y={mm(poster.board.y)}
+    width={mm(poster.board.w)}
+    height={mm(poster.board.h)}
+    rx={mm(poster.board.r)}
+    fill={board.appearance.mask}
+  />
+  {poster.parts.map((part) => {
+    const size = part.label === undefined ? undefined : labelSize(part.label, part.w, part.h);
+    return (
+      <g class="part">
+        <rect x={mm(part.x)} y={mm(part.y)} width={mm(part.w)} height={mm(part.h)} rx="0.6" />
+        {size !== undefined && (
+          <text
+            x={mm(part.x + part.w / 2)}
+            y={mm(part.y + part.h / 2)}
+            font-size={size}
+            text-anchor="middle"
+            dominant-baseline="central"
+          >{part.label}</text>
+        )}
+      </g>
+    );
+  })}
+  {poster.pads.map((pad) => (
+    <circle
+      class:list={['pad', 'pn', tone(pad.category, pad.warning), { 'w-careful': pad.warning === 'careful' }]}
+      data-pin={pad.pinId}
+      cx={mm(pad.cx)}
+      cy={mm(pad.cy)}
+      r={POSTER.padR}
+      aria-hidden="true"
+    />
+  ))}
+  {poster.pills.map((pill) => (
+    <g
+      class:list={['pill', 'pn', tone(pill.category, pill.warning), { 'w-careful': pill.warning === 'careful' }]}
+      data-pin={pill.pinId}
+      role="button"
+      aria-label={`${pill.name}, ${categoryLabel(pill.category)}`}
+      tabindex={pill.pinId === firstPin ? '0' : '-1'}
+    >
+      {pill.warning === 'careful' && (
+        <rect
+          class="ring"
+          x={mm(pill.x - ring)}
+          y={mm(pill.y - ring)}
+          width={mm(pill.w + 2 * ring)}
+          height={mm(pill.h + 2 * ring)}
+          rx={mm(pill.h / 2 + ring)}
+        />
+      )}
+      <rect class="body" x={mm(pill.x)} y={mm(pill.y)} width={mm(pill.w)} height={mm(pill.h)} rx={mm(pill.h / 2)} />
+      <text
+        x={mm(pill.x + pill.w / 2)}
+        y={mm(pill.y + pill.h / 2)}
+        font-size={nameSize(pill.name, pill.w)}
+        text-anchor="middle"
+        dominant-baseline="central"
+      >{pill.name}</text>
+    </g>
+  ))}
+</svg>

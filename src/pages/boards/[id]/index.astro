@@ -1,0 +1,154 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Rich from '../../../components/Rich.astro';
+import Stage from '../../../components/board/Stage.astro';
+import WatchOut from '../../../components/board/WatchOut.astro';
+import PinList from '../../../components/board/PinList.astro';
+import PartsList from '../../../components/board/PartsList.astro';
+import Sources from '../../../components/board/Sources.astro';
+import type { Board } from '../../../schema/board';
+import { validateBoard } from '../../../schema/validate';
+
+export async function getStaticPaths() {
+  const boards = await getCollection('boards');
+  return boards.map((entry) => ({ params: { id: entry.id }, props: { board: entry.data } }));
+}
+
+interface Props {
+  board: Board;
+}
+const { board } = Astro.props;
+
+const families = await getCollection('families');
+const makers = await getCollection('makers');
+const issues = validateBoard(board, { families: families.map((f) => f.id), makers: makers.map((m) => m.id) });
+if (issues.length > 0) {
+  throw new Error(
+    `Board data has ${issues.length} problem(s):\n${issues.map((i) => `${i.board}: ${i.path}: ${i.message}`).join('\n')}`,
+  );
+}
+
+// Validation above guarantees both lookups succeed.
+const family = families.find((f) => f.id === board.families[0])!.data;
+const maker = makers.find((m) => m.id === board.maker)!.data;
+const sourceKeys = board.sources.map((s) => s.key);
+// A key fact's sources become citation links after its label.
+const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `{${k}}`).join(' ')}`;
+---
+<Base title={`${board.name} on Board Explorer`}>
+  <section class="top">
+    <nav class="path" aria-label="Breadcrumb">
+      <a href="/#boards">Boards</a> / <a href={`/families/${family.id}/`}>{family.name}</a> / {board.name}
+    </nav>
+    <h1>{board.name}</h1>
+    <p class="maker">made by <a href={`/makers/${maker.id}/`}>{maker.name}</a></p>
+    <p class="summary"><Rich text={board.summary} sourceKeys={sourceKeys} /></p>
+    <ul class="facts" aria-label="Key facts">
+      {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} /></li>)}
+    </ul>
+    <div class="actions">
+      <a class="btn" href="./datasheet/">View generated datasheet</a>
+      <button type="button" class="btn js-only" onclick="window.print()">Print this pinout</button>
+    </div>
+  </section>
+
+  <section class="explore">
+    <Stage board={board} />
+    <div class="watch">
+      <WatchOut board={board} />
+    </div>
+  </section>
+
+  <PinList board={board} />
+  <PartsList board={board} />
+  <Sources board={board} />
+</Base>
+
+<style>
+  .top {
+    padding: 22px 0 28px;
+  }
+
+  .path {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(34px, 5.6vw, 70px);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .maker {
+    margin: 6px 0 0;
+    font-size: 18px;
+    color: var(--ink2);
+  }
+
+  .summary {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 19px;
+    color: var(--ink2);
+  }
+
+  .facts {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .facts li {
+    padding: 5px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    font-weight: 700;
+  }
+
+  .actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 22px;
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .explore {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px 36px;
+  }
+
+  .explore > :global(.stage) {
+    flex: 1.15 1 340px;
+  }
+
+  .watch {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+</style>

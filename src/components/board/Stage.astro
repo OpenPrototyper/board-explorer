@@ -1,0 +1,69 @@
+---
+import type { Board } from '../../schema/board';
+import { focusMap, pinPops } from '../../lib/pins';
+import KeyButtons from './KeyButtons.astro';
+import PinoutPoster from './PinoutPoster.astro';
+
+interface Props {
+  board: Board;
+  heading?: string;
+  openHref?: string;
+}
+const { board, heading, openHref } = Astro.props;
+
+// JSON inside <script>: escape "<" so no string in the data can close the element.
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+---
+<figure class="stage" id="stage" data-board={board.id}>
+  {(heading || openHref) && (
+    <div class="stage-head">
+      {heading && <h2>{heading}</h2>}
+      {openHref && <a href={openHref}>Open this board</a>}
+    </div>
+  )}
+  <div class="scene">
+    <PinoutPoster board={board} />
+  </div>
+  <KeyButtons board={board} />
+  <script type="application/json" id="bx-focus" is:inline set:html={json(focusMap(board))}></script>
+  <script type="application/json" id="bx-pins" is:inline set:html={json(pinPops(board))}></script>
+</figure>
+
+<style>
+  .stage {
+    container-type: inline-size;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    border-radius: 22px;
+    background: var(--soft);
+  }
+
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 0 6px 6px;
+  }
+
+  .stage-head h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .stage-head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+
+  .scene {
+    padding: 10px 6px 14px;
+    border-radius: 14px;
+    background: var(--stage);
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+import type { Board, Pin } from '../../schema/board';
+import Rich from '../Rich.astro';
+import { pinTags } from '../../lib/pins';
+
+interface Props {
+  board: Board;
+}
+const { board } = Astro.props;
+const sourceKeys = board.sources.map((s) => s.key);
+
+const TONE = { analog: 'c-analog', bus: 'c-bus', careful: 'c-careful', note: 'c-note' } as const;
+
+function row(pin: Pin) {
+  const dnu = pin.warning?.level === 'do-not-use';
+  const pill = dnu ? 'c-dnu' : `c-${pin.category}`;
+  const tags = [
+    ...(dnu ? [{ label: 'Do not use', tone: 'c-dnu' }] : []),
+    ...pinTags(pin).map((t) => ({ label: t.label, tone: TONE[t.tone] })),
+  ];
+  const roles = (pin.buses ?? []).map((b) => (b.signal ? `${b.role} (${b.signal})` : b.role)).join('. ');
+  // The note is shown once; the warning text stands in only for a pin that has no note.
+  const note = pin.note ?? pin.warning?.text;
+  return { dnu, pill, tags, roles, note };
+}
+---
+<section id="pins" class="pins">
+  <h2 class="section-title">Every pin</h2>
+  <p class="intro"><Rich text={board.pinIntro} sourceKeys={sourceKeys} /></p>
+  <div class="headers">
+    {board.headers.map((header) => (
+      <div>
+        <h3>{header.title}</h3>
+        <ol class="rows">
+          {header.pins.map((pin, i) => {
+            const r = row(pin);
+            return (
+              <li
+                class:list={['pin-row', 'pn', { 'w-careful': pin.warning?.level === 'careful', 'w-dnu': r.dnu }]}
+                id={`pin-${pin.id}`}
+                data-pin={pin.id}
+              >
+                <span class="no">{i + 1}</span>
+                <span class:list={['pill', r.pill]}>{pin.name}</span>
+                {r.tags.length > 0 && (
+                  <span class="tags">{r.tags.map((t) => <Fragment><span class:list={['tag', t.tone]}>{t.label}</span>{' '}</Fragment>)}</span>
+                )}
+                {(r.roles || r.note) && (
+                  <span class="note">
+                    {r.roles}{r.roles && r.note ? '. ' : ''}{r.note && <Rich text={r.note} sourceKeys={sourceKeys} />}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))}
+  </div>
+  {board.tagFootnote && <p class="foot"><Rich text={board.tagFootnote} sourceKeys={sourceKeys} /></p>}
+</section>
+
+<style>
+  .pins {
+    margin-top: 56px;
+  }
+
+  .intro {
+    margin: 8px 0 0;
+    max-width: 74ch;
+    color: var(--ink2);
+  }
+
+  .headers {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 28px 44px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pin-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 7px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .no {
+    flex: 0 0 22px;
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pill {
+    min-width: 62px;
+    padding: 0 9px;
+    font-size: 13.5px;
+    line-height: 22px;
+  }
+
+  .pill.c-dnu {
+    line-height: 20px;
+  }
+
+  /* a space separates the tags for screen readers, so the margin is smaller */
+  .tag {
+    margin-right: 2px;
+  }
+
+  .note {
+    flex: 1 1 150px;
+    min-width: 0;
+    font-size: 14.5px;
+    color: var(--ink2);
+  }
+
+  .foot {
+    margin: 16px 0 0;
+    max-width: 74ch;
+    font-size: 14.5px;
+    color: var(--ink2);
+  }
+</style>

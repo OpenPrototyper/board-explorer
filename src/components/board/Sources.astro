@@ -1,0 +1,49 @@
+---
+import type { Board } from '../../schema/board';
+import Rich from '../Rich.astro';
+
+interface Props {
+  board: Board;
+}
+const { board } = Astro.props;
+const sourceKeys = board.sources.map((s) => s.key);
+
+const checked = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  .format(new Date(`${board.checkedOn}T00:00:00Z`));
+const isPdf = (url: string) => new URL(url).pathname.toLowerCase().endsWith('.pdf');
+---
+<section id="sources" class="sources">
+  <h2 class="section-title">Sources</h2>
+  <ol>
+    {board.sources.map((s, i) => (
+      <li id={`source-${i + 1}`}><a href={s.url}>{s.label}</a>, {s.publisher}{isPdf(s.url) && ' (PDF)'}</li>
+    ))}
+  </ol>
+  <p class="checked">Checked against these documents on {checked}. <Rich text={board.modelNote} sourceKeys={sourceKeys} /></p>
+</section>
+
+<style>
+  .sources {
+    margin-top: 56px;
+    padding: 24px 24px 26px;
+    border-radius: 22px;
+    background: var(--soft);
+  }
+
+  ol {
+    margin: 12px 0 0;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .checked {
+    margin: 12px 0 0;
+    max-width: 80ch;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+</style>

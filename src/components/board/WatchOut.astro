@@ -1,0 +1,78 @@
+---
+import type { Board, WatchOut } from '../../schema/board';
+import Rich from '../Rich.astro';
+import { WARNINGS, categoryLabel } from '../../lib/key';
+import { focusIds } from '../../lib/pins';
+
+interface Props {
+  board: Board;
+}
+const { board } = Astro.props;
+const sourceKeys = board.sources.map((s) => s.key);
+const focuses = new Set(focusIds(board)); // a watch-out gets "Show on board" only if it lights at least one pin
+
+function badge(w: WatchOut): { label: string; tone: string } {
+  const b = w.badge;
+  if (b === 'note') return { label: w.badgeLabel ?? 'Note', tone: 'c-note' };
+  if (b === 'careful' || b === 'do-not-use') {
+    const label = w.badgeLabel ?? WARNINGS.find((x) => x.id === b)!.label;
+    return { label, tone: b === 'careful' ? 'c-careful' : 'c-dnu' };
+  }
+  return { label: w.badgeLabel ?? categoryLabel(b), tone: `c-${b}` };
+}
+---
+<h2 class="section-title" id="watch">Watch out</h2>
+<ul class="watch">
+  {board.watchOuts.map((w) => {
+    const { label, tone } = badge(w);
+    return (
+      <li>
+        <div class="head">
+          <span class:list={['tag', tone]}>{label}</span>
+          <strong>{w.title}</strong>
+        </div>
+        <p><Rich text={w.text} sourceKeys={sourceKeys} /></p>
+        {focuses.has(`watch:${w.id}`) && (
+          <button type="button" class="kbtn plain" data-focus={`watch:${w.id}`} data-reveal aria-pressed="false">Show on board</button>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .watch {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .head .tag {
+    margin: 0;
+  }
+
+  strong {
+    font-size: 18px;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--ink2);
+  }
+
+  .kbtn {
+    margin: 8px 0 0;
+  }
+</style>
