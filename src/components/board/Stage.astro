@@ -1,6 +1,7 @@
 ---
 import type { Board } from '../../schema/board';
 import { focusMap, pinPops } from '../../lib/pins';
+import ThemeSwitch from '../ThemeSwitch.astro';
 import KeyButtons from './KeyButtons.astro';
 import PinoutPoster from './PinoutPoster.astro';
 
@@ -21,6 +22,10 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
       {openHref && <a href={openHref}>Open this board</a>}
     </div>
   )}
+  <div class="stage-bar">
+    <button type="button" class="full-btn js-only" data-fullscreen aria-pressed="false">Full screen</button>
+    <div class="full-only"><ThemeSwitch /></div>
+  </div>
   <div class="scene">
     <PinoutPoster board={board} />
   </div>
@@ -60,6 +65,33 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
     align-items: center;
     min-height: 44px;
     font-weight: 700;
+  }
+
+  .stage-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 6px 8px;
+  }
+
+  .full-btn {
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* The second theme switch is only for full screen, where the header is out of reach. */
+  .stage:not(.is-full) .full-only {
+    display: none;
   }
 
   .scene {

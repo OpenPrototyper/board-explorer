@@ -453,3 +453,31 @@ html:not(.js) .js-only {
     opacity: 0;
   }
 }
+
+/* ---- Full screen: the stage covers the window, whatever it holds (src/scripts/fullscreen.ts) ---- */
+html.bx-full {
+  overflow: hidden;
+}
+
+.stage.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 40; /* under the pin pop-up (50), which travels inside the stage */
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: normal; /* containment would make the fixed pop-up place itself against the stage, not the window */
+  border-radius: 0;
+  padding: 12px;
+}
+
+.stage.is-full .poster {
+  /* Wide as the window allows, but short enough that the colour key stays on screen (bar 52 + key 120 + padding). */
+  max-width: min(100%, 560px, calc((100dvh - 180px) * 0.66));
+}
+
+.stage.is-full .scene,
+.stage.is-full .key {
+  max-width: 900px;
+  margin-inline: auto;
+}
