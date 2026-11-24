@@ -431,9 +431,9 @@ Required values:
 - `filters`: logic `3.3`, wireless `['wifi','bluetooth']`, shape `['breadboard']`, core `Xtensa LX6`, armCortex `false`, linux `false`. `cardFacts`: `['3.3 V logic', 'Wi-Fi and Bluetooth', 'Fits a breadboard']`.
 - `size`: `{ x: 48.26, z: 27.94, t: 1.6 }` (thickness is not in the drawing; say so in the README). Outline rounded-rect, radius 1. `appearance`: mask `#1B2333`, silk `#E9EDF5`, pad `#C3CBD8`.
 - Headers: `j2` ("Left side, header J2") at `z = +12.70`, `j3` ("Right side, header J3") at `z = -12.70`; axis `x`, pitch 2.54, step 1, style `male-down`, pin 1 at `x = -22.88` (antenna end; the drawing leaves 1.25 mm at that end and 1.29 mm at the USB end). 19 pins each, in the vendor's order (registry facts E2 and E3).
-- Pin ids: lowercase name; the three grounds are `gnd-j2`, `gnd-j3-1`, `gnd-j3-7`. Categories: `3V3`, `5V` power; grounds ground; `EN` control; `VP`, `VN`, `IO34`, `IO35` analog with tag `input-only`; `TX`, `RX` bus (serial); `D0` to `D3`, `CMD`, `CLK` digital with warning `do-not-use`; everything else digital. ADC1 pins `IO32`, `IO33` carry tag `analog-in`; the ten ADC2 pins (`IO4`, `IO0`, `IO2`, `IO15`, `IO13`, `IO12`, `IO14`, `IO27`, `IO25`, `IO26`) carry `analog-in` with `limited: true`. Strapping pins `IO0`, `IO2`, `IO5`, `IO12`, `IO15` carry warning `careful`. Default buses from the Arduino core (fact E13), each as `{ bus, role, signal, default: true }`: `IO21` i2c "Data" SDA, `IO22` i2c "Clock" SCL, `IO23` spi "Data out" MOSI, `IO19` spi "Data in" MISO, `IO18` spi "Clock" SCK, `IO5` spi "Chip select" SS. `TX` and `RX` are `{ bus: 'serial', role: 'Transmit' | 'Receive' }` with no `default`. `printed` is the bare number for `IOn` pins (`IO34` prints `34`); `code` is the GPIO number. `type` and `functions` are the ones in the mockup datasheet's pin tables (for `IO34`: type `I`, functions `['ADC1_CH6']`; the flash pins have `['Reserved for flash']`).
+- Pin ids: lowercase name; the three grounds are `gnd-j2`, `gnd-j3-1`, `gnd-j3-7`. Categories: `3V3`, `5V` power; grounds ground; `EN` control; `VP`, `VN`, `IO34`, `IO35` analog with tag `input-only`; `TX`, `RX` bus (serial); `D0` to `D3`, `CMD`, `CLK` digital with warning `do-not-use`; everything else digital. ADC1 pins `IO32`, `IO33` carry tag `analog-in`; nine ADC2 pins (`IO4`, `IO2`, `IO15`, `IO13`, `IO12`, `IO14`, `IO27`, `IO25`, `IO26`) carry `analog-in` with `limited: true`. `IO0` is the tenth ADC2 pin but carries no `analog-in` tag: Espressif states "ESP32-DevKitC: GPIO0 cannot be used in oneshot mode, because the DevKit has used it for auto-flash" (source `idf-adc-oneshot`, Hardware Limitations). Its `note` says in plain words that its analog input cannot be used on this board and cites `{idf-adc-oneshot}`; `ADC2_CH1` stays in its `functions`, and `idf-adc-oneshot` is in its `src`. Strapping pins `IO0`, `IO2`, `IO5`, `IO12`, `IO15` carry warning `careful`. Default buses from the Arduino core (fact E13), each as `{ bus, role, signal, default: true }`: `IO21` i2c "Data" SDA, `IO22` i2c "Clock" SCL, `IO23` spi "Data out" MOSI, `IO19` spi "Data in" MISO, `IO18` spi "Clock" SCK, `IO5` spi "Chip select" SS. `TX` and `RX` are `{ bus: 'serial', role: 'Transmit' | 'Receive' }` with no `default`. `printed` is the bare number for `IOn` pins (`IO34` prints `34`); `code` is the GPIO number. `type` and `functions` are the ones in the mockup datasheet's pin tables (for `IO34`: type `I`, functions `['ADC1_CH6']`; the flash pins have `['Reserved for flash']`).
 - `tagFootnote`: "Analog in* cannot be used while Wi-Fi is on. {idf-gpio}".
-- Watch-outs, ids and pins: `signals-3v3` (badge `note`, badgeLabel "Every signal pin", no pins), `one-supply` (badge `power`, pins `3v3`, `5v`), `flash-pins` (badge `do-not-use`, the six flash pins), `read-at-reset` (badge `careful`, the five strapping pins), `wifi-analog` (badge `analog`, the ten ADC2 pins). Text as in the mockup, with citations as `{key}`.
+- Watch-outs, ids and pins: `signals-3v3` (badge `note`, badgeLabel "Every signal pin", no pins), `one-supply` (badge `power`, pins `3v3`, `5v`), `flash-pins` (badge `do-not-use`, the six flash pins), `read-at-reset` (badge `careful`, the five strapping pins), `wifi-analog` (badge `analog`, the nine ADC2 pins that carry `analog-in`, so not `io0`; title "Wi-Fi switches off nine analog inputs"). Text as in the mockup apart from that count, with citations as `{key}`.
 - Sources: the registry's keys for this board, in this order: `devkitc-user-guide`, `esp32-datasheet`, `wroom-32e-datasheet`, `devkitc-v4-schematic`, `devkitc-v4-dimensions`, `idf-gpio`, `esp-faq-hardware`, `idf-adc-oneshot`, `esptool-boot-mode`, `arduino-pins`. Shorten labels to what a reader needs ("ESP32-DevKitC V4 user guide"). For `arduino-pins` link the GitHub page, not the raw file.
 - Conflicts: the four in the mockup datasheet (flash pins, IO16 and IO17, analog inputs with Wi-Fi, board size).
 - `checkedOn` `2026-11-24`. `modelNote`: "The drawing is measured from Espressif's dimension drawing and layout. Part positions are good to about half a millimetre."
@@ -470,11 +470,12 @@ describe('esp32-devkitc-v4', () => {
     expect(ids((p) => p.category === 'bus')).toEqual(['TX', 'RX']);
     expect(ids((p) => p.warning?.level === 'careful').sort()).toEqual(['IO0', 'IO12', 'IO15', 'IO2', 'IO5']);
     expect(ids((p) => p.warning?.level === 'do-not-use').sort()).toEqual(['CLK', 'CMD', 'D0', 'D1', 'D2', 'D3']);
-    expect(ids((p) => !!p.tags?.some((t) => t.id === 'analog-in' && t.limited))).toHaveLength(10);
+    expect(ids((p) => !!p.tags?.some((t) => t.id === 'analog-in' && t.limited))).toHaveLength(9);
+    expect(ids((p) => !!p.tags?.some((t) => t.id === 'analog-in'))).not.toContain('IO0');
   });
   it('has the five watch-outs with the right pin counts', () => {
     expect(esp.watchOuts.map((w) => [w.id, w.pins?.length ?? 0])).toEqual([
-      ['signals-3v3', 0], ['one-supply', 2], ['flash-pins', 6], ['read-at-reset', 5], ['wifi-analog', 10],
+      ['signals-3v3', 0], ['one-supply', 2], ['flash-pins', 6], ['read-at-reset', 5], ['wifi-analog', 9],
     ]);
   });
   it('places the headers from the dimension drawing', () => {
@@ -559,8 +560,8 @@ describe('pins', () => {
   });
   it('builds focus sets with the approved sizes', () => {
     const size = (f: string) => focusPins(esp, f).length;
-    expect([size('power'), size('ground'), size('digital'), size('analog'), size('bus')]).toEqual([2, 3, 20, 16, 8]);
-    expect([size('careful'), size('do-not-use'), size('watch:wifi-analog'), size('watch:one-supply')]).toEqual([5, 6, 10, 2]);
+    expect([size('power'), size('ground'), size('digital'), size('analog'), size('bus')]).toEqual([2, 3, 20, 15, 8]);
+    expect([size('careful'), size('do-not-use'), size('watch:wifi-analog'), size('watch:one-supply')]).toEqual([5, 6, 9, 2]);
     expect(focusIds(esp)).toEqual(['power', 'ground', 'digital', 'analog', 'bus', 'careful', 'do-not-use', 'watch:one-supply', 'watch:flash-pins', 'watch:read-at-reset', 'watch:wifi-analog']);
   });
   it('orders and labels tags', () => {
@@ -765,7 +766,7 @@ test('colour key lights the right pins and toggles off', async ({ page }) => {
   expect(await lit(page, '#stage svg .pad.pn')).toBe(5);
   expect(await lit(page, '[id^="pin-"].pn')).toBe(5);
   await page.locator('#stage .kbtn[data-focus="analog"]').click();
-  expect(await lit(page, '#stage svg .pad.pn')).toBe(16);
+  expect(await lit(page, '#stage svg .pad.pn')).toBe(15);
   await expect(careful).toHaveAttribute('aria-pressed', 'false');
   await page.locator('#stage .kbtn[data-focus="analog"]').click();
   expect(await lit(page, '#stage svg .pad.pn')).toBe(38);
@@ -774,7 +775,7 @@ test('colour key lights the right pins and toggles off', async ({ page }) => {
 test('Show on board lights only the pins a warning is about and brings the stage into view', async ({ page }) => {
   await page.goto(url);
   await page.locator('.kbtn[data-focus="watch:wifi-analog"]').click();
-  expect(await lit(page, '#stage svg .pad.pn')).toBe(10);
+  expect(await lit(page, '#stage svg .pad.pn')).toBe(9);
   await expect(page.locator('#stage')).toBeInViewport();
 });
 ```
