@@ -335,6 +335,23 @@ code {
   text-decoration: line-through;
 }
 
+/* Inside the SVG, 1 px is 1 mm, so the page's 3 px outline would be 3 mm thick. The pill draws its own ring instead. */
+.poster .pill:focus-visible {
+  outline: none;
+}
+
+.poster .pill .focus {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 0.3;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.poster .pill:focus-visible .focus {
+  visibility: visible;
+}
+
 .js-only {
   display: none;
 }

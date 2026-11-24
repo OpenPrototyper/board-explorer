@@ -1,6 +1,6 @@
 ---
 import type { Board, Category, WarningLevel } from '../../schema/board';
-import { categoryLabel } from '../../lib/key';
+import { WARNINGS, categoryLabel } from '../../lib/key';
 import { POSTER, layoutPoster } from '../../lib/poster';
 
 interface Props {
@@ -22,6 +22,12 @@ function labelSize(label: string, w: number, h: number): number | undefined {
 }
 
 const ring = 0.35; // how far the Careful ring reaches outside a pill
+// The keyboard focus ring (0.3 mm stroke) sits just outside the pill's own edge, Careful ring or dashes,
+// so it never covers them: the edge's reach, a 0.05 mm gap, then half the stroke.
+const focusAt = (warning?: WarningLevel) =>
+  (warning === 'careful' ? ring + 0.06 : warning === 'do-not-use' ? 0.11 : 0.075) + 0.05 + 0.15;
+const pillLabel = (name: string, category: Category, warning?: WarningLevel) =>
+  [name, categoryLabel(category), ...(warning ? [WARNINGS.find((w) => w.id === warning)!.label] : [])].join(', ');
 const firstPin = board.headers[0]?.pins[0]?.id;
 const label = `Flat pinout of the ${board.name}, with every pin coloured by what it does`;
 ---
@@ -44,7 +50,7 @@ const label = `Flat pinout of the ${board.name}, with every pin coloured by what
   {poster.parts.map((part) => {
     const size = part.label === undefined ? undefined : labelSize(part.label, part.w, part.h);
     return (
-      <g class="part">
+      <g class="part" aria-hidden="true">
         <rect x={mm(part.x)} y={mm(part.y)} width={mm(part.w)} height={mm(part.h)} rx="0.6" />
         {size !== undefined && (
           <text
@@ -73,7 +79,7 @@ const label = `Flat pinout of the ${board.name}, with every pin coloured by what
       class:list={['pill', 'pn', tone(pill.category, pill.warning), { 'w-careful': pill.warning === 'careful' }]}
       data-pin={pill.pinId}
       role="button"
-      aria-label={`${pill.name}, ${categoryLabel(pill.category)}`}
+      aria-label={pillLabel(pill.name, pill.category, pill.warning)}
       tabindex={pill.pinId === firstPin ? '0' : '-1'}
     >
       {pill.warning === 'careful' && (
@@ -94,6 +100,14 @@ const label = `Flat pinout of the ${board.name}, with every pin coloured by what
         text-anchor="middle"
         dominant-baseline="central"
       >{pill.name}</text>
+      <rect
+        class="focus"
+        x={mm(pill.x - focusAt(pill.warning))}
+        y={mm(pill.y - focusAt(pill.warning))}
+        width={mm(pill.w + 2 * focusAt(pill.warning))}
+        height={mm(pill.h + 2 * focusAt(pill.warning))}
+        rx={mm(pill.h / 2 + focusAt(pill.warning))}
+      />
     </g>
   ))}
 </svg>
