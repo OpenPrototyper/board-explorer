@@ -37,6 +37,25 @@ test('Find my board goes straight to a single match', async ({ page }) => {
   await expect(page).toHaveURL(/\/boards\/esp32-devkitc-v4\/$/);
 });
 
+test('on the home page a pin goes to its row on the board page', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#stage svg .pill.pn[data-pin="io12"]').focus();
+  const link = page.locator('#bx-pop').getByRole('link', { name: 'See it in the list' });
+  await expect(link).toHaveAttribute('href', '/boards/esp32-devkitc-v4/#pin-io12');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/boards\/esp32-devkitc-v4\/#pin-io12$/);
+  await expect(page.locator('#pin-io12')).toBeInViewport();
+});
+
+test('on the home page the pop-up link opens the board page at the pin', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const pad = page.locator('#stage svg .pad.pn[data-pin="io23"]');
+  if (isMobile) await pad.tap(); else await pad.hover();
+  await page.locator('#bx-pop').getByRole('link', { name: 'See it in the list' }).click();
+  await expect(page).toHaveURL(/\/boards\/esp32-devkitc-v4\/#pin-io23$/);
+  await expect(page.locator('#pin-io23')).toBeInViewport();
+});
+
 test('family and maker pages list their boards', async ({ page }) => {
   await page.goto('/families/esp32/');
   await expect(page.getByRole('heading', { level: 1, name: 'ESP32' })).toBeVisible();

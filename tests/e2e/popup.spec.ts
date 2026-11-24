@@ -88,6 +88,31 @@ test('a tap on a pill or a pad opens the pop-up, a tap elsewhere closes it', asy
   await expect(pop).toBeHidden();
 });
 
+test('a tap just beside a pad opens that pin', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'touch only');
+  await page.goto(url);
+  const pad = page.locator('#stage svg .pad.pn[data-pin="io23"]');
+  await pad.scrollIntoViewIfNeeded();
+  const a = (await pad.boundingBox())!;
+  const b = (await page.locator('#stage svg .pill.pn[data-pin="io23"]').boundingBox())!;
+  // 4 px past the pad's edge, on the side away from its pill: on the board, not on any pin.
+  const cx = a.x + a.width / 2;
+  const cy = a.y + a.height / 2;
+  const dx = cx - (b.x + b.width / 2);
+  const dy = cy - (b.y + b.height / 2);
+  const len = Math.hypot(dx, dy);
+  const x = cx + (dx / len) * (a.width / 2 + 4);
+  const y = cy + (dy / len) * (a.height / 2 + 4);
+  const hit = await page.evaluate(([px, py]) => {
+    const e = document.elementFromPoint(px, py);
+    return { pin: !!e?.closest('.pn'), drawing: !!e?.closest('svg.poster') };
+  }, [x, y]);
+  expect(hit).toEqual({ pin: false, drawing: true });
+  await page.touchscreen.tap(x, y);
+  await expect(page.locator('#bx-pop')).toBeVisible();
+  await expect(page.locator('#bx-pop .pop-head')).toContainText('IO23');
+});
+
 test('"See it in the list" is at least 44 px tall', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url);

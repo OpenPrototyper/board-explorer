@@ -1,4 +1,5 @@
 import type { PinPop } from '../lib/pins';
+import { leaveFullscreen } from './fullscreen';
 
 interface Box { left: number; top: number; width: number; height: number }
 interface Size { width: number; height: number }
@@ -60,8 +61,11 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
-/** Fills the pop-up. `tone` is the pin's key class (c-power, c-dnu ...); `careful` adds the yellow ring. */
-export function fillPop(pop: HTMLElement, id: string, data: PinPop, tone: string, careful: boolean): void {
+/**
+ * Fills the pop-up. `tone` is the pin's key class (c-power, c-dnu ...); `careful` adds the yellow ring;
+ * `href` is where "See it in the list" goes.
+ */
+export function fillPop(pop: HTMLElement, data: PinPop, tone: string, careful: boolean, href: string): void {
   const dnu = tone === 'c-dnu';
   const nodes: HTMLElement[] = [];
 
@@ -89,7 +93,7 @@ export function fillPop(pop: HTMLElement, id: string, data: PinPop, tone: string
   if (data.shared.length > 0) nodes.push(el('p', 'pop-line', `Also wired to: ${data.shared.join(', ')}`));
 
   const link = el('a', 'pop-link', 'See it in the list');
-  link.href = `#pin-${id}`;
+  link.href = href;
   nodes.push(link);
 
   pop.replaceChildren(...nodes);
@@ -126,6 +130,10 @@ export function initPopups(root: Document = document): void {
   const sides = [...new Set(pills.map((p) => p.dataset.side ?? ''))];
   const groups = sides.map((s) => pills.filter((p) => (p.dataset.side ?? '') === s).map((p) => p.dataset.pin!));
   const pillOf = (id: string): SVGElement | undefined => pills.find((p) => p.dataset.pin === id);
+  // Each pin's row in "Every pin": on this page, or on the board's own page where this one has no list (the home page).
+  const rowOf = (id: string): HTMLElement | null => root.getElementById(`pin-${id}`);
+  const rowHref = (id: string): string => (rowOf(id) ? `#pin-${id}` : `/boards/${stage.dataset.board}/#pin-${id}`);
+  const inFull = (): boolean => root.documentElement.classList.contains('bx-full');
 
   let open: { id: string; anchor: Element } | null = null;
   let timer: number | undefined;
@@ -150,7 +158,7 @@ export function initPopups(root: Document = document): void {
     if (open?.id !== id || open.anchor !== anchor) {
       open?.anchor.closest('.pill')?.removeAttribute('aria-describedby');
       const tone = [...anchor.classList].find((c) => /^c-/.test(c)) ?? 'c-control';
-      fillPop(pop, id, info, tone, anchor.classList.contains('w-careful'));
+      fillPop(pop, info, tone, anchor.classList.contains('w-careful'), rowHref(id));
       open = { id, anchor };
       anchor.closest('.pill')?.setAttribute('aria-describedby', 'bx-pop');
     }
@@ -167,6 +175,19 @@ export function initPopups(root: Document = document): void {
   };
   window.addEventListener('scroll', follow, { capture: true, passive: true });
   window.addEventListener('resize', follow);
+
+  // Goes to a pin's row. In full screen the row is behind the stage, so the stage leaves full screen first and the
+  // page stays where the row is. A row on another page is opened there.
+  const goToRow = async (id: string): Promise<void> => {
+    hide();
+    const row = rowOf(id);
+    if (!row) { location.assign(rowHref(id)); return; }
+    await leaveFullscreen(root);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    row.focus({ preventScroll: true });
+  };
+
   const pinAt = (t: EventTarget | null): Element | null => (t instanceof Element ? t.closest(PIN) : null);
   const inStage = (e: Element | null): e is Element => !!e && stage.contains(e);
 
@@ -189,12 +210,22 @@ export function initPopups(root: Document = document): void {
     overPop = false;
     if (e.pointerType !== 'touch') hideSoon();
   });
-  pop.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) hide(); });
+  pop.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest('a');
+    if (!link) return;
+    const id = open?.id;
+    // Outside full screen the link does what a link does; in full screen its row would be hidden behind the stage.
+    if (id === undefined || !inFull() || !rowOf(id)) { hide(); return; }
+    e.preventDefault();
+    history.pushState(null, '', link.href);
+    void goToRow(id);
+  });
 
   // Touch: a tap on a pin, or just beside it, opens it. The pills are smaller than a finger.
   stage.addEventListener('click', (e) => {
     let pin = pinAt(e.target);
-    const drawing = stage.querySelector('svg');
+    // The drawing itself: the stage also holds other SVG, such as the theme switch's icon.
+    const drawing = stage.querySelector('svg.poster');
     if (!pin && (e as PointerEvent).pointerType === 'touch' && drawing?.contains(e.target as Node)) {
       let best = 18; // px
       for (const p of drawing.querySelectorAll(PIN)) {
@@ -232,13 +263,8 @@ export function initPopups(root: Document = document): void {
     if (!pin || !pin.matches('.pill')) return;
     if (e.key === 'Enter' || e.key === ' ') {
       // role=button: activating a pin goes to its row in "Every pin".
-      const row = root.getElementById(`pin-${(pin as SVGElement).dataset.pin}`);
-      if (!row) return;
       e.preventDefault();
-      hide();
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      row.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-      row.focus({ preventScroll: true });
+      void goToRow((pin as SVGElement).dataset.pin!);
       return;
     }
     const to = nextPin(groups, (pin as SVGElement).dataset.pin!, e.key);
