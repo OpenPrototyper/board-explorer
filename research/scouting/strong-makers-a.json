@@ -1,0 +1,1412 @@
+{
+ "group": "strong-makers-a",
+ "docsPattern": "This category has three makers, and each one organises its documents differently. [micro:bit] The Micro:bit Educational Foundation splits its documents four ways. (1) tech.microbit.org is a Docusaurus site built from GitHub microbit-foundation/dev-docs. It has one page per hardware revision (/hardware/2-0-revision/, /hardware/2-2-revision/), and each part on the board gets a small 'item | details' table with model and link. Shared pages (/hardware/edge-connector/, /hardware/schematic/, /hardware/power-supply/, /hardware/i2c/) hold V2 and V1 content in tabs inside the same HTML, with V2 first. The dimensioned assembly drawings are image assets on /hardware/schematic/. (2) GitHub microbit-foundation/microbit-v2-hardware has one folder per revision (V2.00, V2.21), each holding an Altium-exported schematic PDF and a BOM CSV. There is no layout or CAD. (3) support.microbit.org has articles for accessory makers. (4) Pin definitions in code are in lancaster-university/codal-microbit-v2 model/MicroBitIO.h. [PJRC] Each board has one long store page (pjrc.com/store/teensy40.html, teensy41.html) with fixed anchors #specs #digital #analog #power #tech. The #tech section embeds a dimension drawing PNG in mm, a schematic PNG, top and bottom parts-placement PNGs, a test-point PNG and a dated 'Design Changes' list. There are no revision letters: changes are listed as 'manufactured after <month year>'. Pinout cards are PDFs at /teensy/cardNNa_revN_web.pdf (front) and cardNNb (back). PJRC mirrors chip datasheets at /teensy/*.pdf, and /teensy/techspecs.html compares every model. Code is in github.com/PaulStoffregen/cores/teensy4. PJRC publishes no CAD and no licence. [ST] All Nucleo-64 boards share one user manual, UM1724 (board MB1136), linked from each board's st.com product page. On that page the Documentation tab holds the user manual and data brief, and the CAD Resources tab holds the schematic pack and 'Board manufacturing specifications' (Gerber/BOM). UM1724 has per-MCU tables for the ARDUINO and ST morpho connectors, solder-bridge tables, power options and a mechanical drawing. MCU limits are in the STM32 datasheet on the MCU product page. Every st.com request timed out from this machine, so those documents must be opened in a normal browser. ST's own GitHub (STMicroelectronics/STM32_open_pin_data, stm32f4xx-nucleo-bsp) and stm32duino/Arduino_Core_STM32 can be reached and give pin data in machine-readable form.",
+ "authorities": [
+  {
+   "factKind": "[micro:bit] identity, chip, flash/RAM, per-part models, power summary, overall dimensions",
+   "source": "tech.microbit.org revision page: https://tech.microbit.org/hardware/2-2-revision/ (V2.2x) and https://tech.microbit.org/hardware/2-0-revision/ (V2.00)",
+   "format": "HTML (Docusaurus), one 'item | details' table per part",
+   "note": "The 'Mechanical' link on these pages points to the reference-design repo, which is a different board. Do not use it for geometry."
+  },
+  {
+   "factKind": "[micro:bit] every edge-connector position in order, edge name (s/w), schematic net, nRF52833 pad, functions, start-up direction, pull resistors",
+   "source": "https://tech.microbit.org/hardware/edge-connector/ : first <table> under 'Pins and signals' (V2). The second table is V1, and the third is the column legend.",
+   "format": "HTML table, 40 rows = 40 positions at 1.27 mm",
+   "note": "Bold function = default; brackets = use with caution. The notes under the table are partly V1-era."
+  },
+  {
+   "factKind": "[micro:bit] internal pins (not on the edge) and the pin-to-interface-chip map",
+   "source": "https://tech.microbit.org/hardware/schematic/ section 'V2 pinmap', cross-checked with the schematic PDFs",
+   "format": "HTML table + PDF",
+   "note": "UART_INT_TX/RX are named from the interface chip's point of view (footnote '*')."
+  },
+  {
+   "factKind": "[micro:bit] names and numbers used in code, plus default SPI/I2C/UART pins",
+   "source": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/model/MicroBitIO.h (MICROBIT_PIN_* defines)",
+   "format": "C header",
+   "note": "No first-party Arduino core exists. MicroPython names are in microbit-foundation/micropython-microbit-v2 src/codal_port/microbit_pin.c."
+  },
+  {
+   "factKind": "[micro:bit] part numbers and designators",
+   "source": "BOM CSV per revision in https://github.com/microbit-foundation/microbit-v2-hardware (V2.00/, V2.21/)",
+   "format": "CSV",
+   "note": "Some parts differ from the tech-site tables (battery connector). Show the conflict."
+  },
+  {
+   "factKind": "[micro:bit] which pins each part uses, and the licence",
+   "source": "Schematic PDFs in the same repo (3 pages, Altium). The title block prints the licence.",
+   "format": "PDF (text extractable with pypdf)"
+  },
+  {
+   "factKind": "[micro:bit] geometry: outline, ring centres, LED grid, buttons, holes, part heights",
+   "source": "Front assembly drawing on /hardware/schematic/: https://tech.microbit.org/assets/images/microbit-v2-assembly-front-e8f614f153f5c6c8fbe4f12be9aa1ad4.png (dimensioned in mm). Back parts come from the back assembly drawing https://tech.microbit.org/assets/images/microbit-v2-assembly-back-1a15a1a3646ade1cf6b4752ddc4ab7d9.png (no dimensions; scale from the 51.60 mm width).",
+   "format": "PNG drawings",
+   "note": "The back drawing is silk-marked V2.00."
+  },
+  {
+   "factKind": "[micro:bit] limits: supply range, regulator, current budget, GPIO drive",
+   "source": "https://tech.microbit.org/hardware/power-supply/ + power table on the revision page + support article https://support.microbit.org/support/solutions/articles/19000119053-guidance-on-using-the-latest-micro-bit-revision-for-accessory-makers. GPIO drive values are transcribed on the edge-connector page ('GPIO capabilities', from nRF52833 PS v1.2).",
+   "format": "HTML",
+   "note": "The three pages give different current budgets and supply ranges. Record them as conflicts."
+  },
+  {
+   "factKind": "[PJRC] identity, specs, pin behaviour, power limits, design changes by date",
+   "source": "Store page https://www.pjrc.com/store/teensy40.html or teensy41.html (#specs, #digital, #analog, #power, #tech 'Design Changes')",
+   "format": "HTML"
+  },
+  {
+   "factKind": "[PJRC] printed pin labels and pin order, functions per pin",
+   "source": "Pinout cards: https://www.pjrc.com/teensy/card10a_rev2_web.pdf / card10b_rev2_web.pdf (4.0); card11a_rev4_web.pdf / card11b_rev4_web.pdf (4.1)",
+   "format": "PDF (vector; text extracts unordered, so read the rendered card)"
+  },
+  {
+   "factKind": "[PJRC] code numbers, analog map, PWM-capable pins, default SPI/I2C/Serial pins",
+   "source": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/pins_arduino.h",
+   "format": "C header with #if ARDUINO_TEENSY40 / ARDUINO_TEENSY41 blocks"
+  },
+  {
+   "factKind": "[PJRC] pin number to i.MX RT pad and GPIO port/bit",
+   "source": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/core_pins.h (CORE_PINn_CONFIG = IOMUXC_SW_MUX_CTL_PAD_GPIO_xxx)",
+   "format": "C header"
+  },
+  {
+   "factKind": "[PJRC] geometry",
+   "source": "https://www.pjrc.com/teensy/dimensions_teensy40.png and dimensions_teensy41.png (mm) + parts_placement_teensyNN_top.png / _bottom.png",
+   "format": "PNG drawings",
+   "note": "No CAD from PJRC. The forum 3D models are user-contributed, so they are not primary sources."
+  },
+  {
+   "factKind": "[PJRC] parts and nets",
+   "source": "https://www.pjrc.com/teensy/schematic40.png / schematic41.png, corrected by the store page 'Design Changes' list",
+   "format": "PNG",
+   "note": "The schematics show pre-2022 parts."
+  },
+  {
+   "factKind": "[PJRC] chip absolute maximum and operating ranges",
+   "source": "NXP i.MX RT1060 datasheet IMXRT1060CEC Rev. 4 04/2024, mirrored by PJRC at https://www.pjrc.com/teensy/IMXRT1060CEC_rev4.pdf (Table 7 abs max p23-24, Table 10 operating ranges p25-26, GPIO drive p37-40)",
+   "format": "PDF 119 pages",
+   "note": "NXP's own URL https://www.nxp.com/docs/en/data-sheet/IMXRT1060CEC.pdf returned 404 to this client."
+  },
+  {
+   "factKind": "[ST] header pin tables per MCU, solder bridges, jumpers, power options, board revision, mechanical drawing",
+   "source": "UM1724 'STM32 Nucleo-64 boards (MB1136)', st.com (search index shows Rev 17, Sep 2025, at https://www.st.com/resource/en/user_manual/DM00105823-.pdf)",
+   "format": "PDF",
+   "note": "NOT OPENED: st.com timed out on every automated request. The owner must download it in a browser."
+  },
+  {
+   "factKind": "[ST] code numbers D0-D51/A0-A5, default Serial/SPI/I2C, LED and button pins, solder-bridge notes in comments",
+   "source": "stm32duino variant files, e.g. https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32F4xx/F401R(B-C-D-E)T/variant_NUCLEO_F401RE.cpp and .h, + cores/arduino/pins_arduino.h (PIN_SPI_*, PIN_WIRE_*)",
+   "format": "C source (BSD-3-Clause, copyright STMicroelectronics)"
+  },
+  {
+   "factKind": "[ST] which pins exist on the MCU package, pin functions, labels of on-board parts",
+   "source": "https://github.com/STMicroelectronics/STM32_open_pin_data : mcu/STM32F401R(D-E)Tx.xml, mcu/STM32F446R(C-E)Tx.xml, boards/A40_..._NUCLEO-F401RE_...ioc, boards/A42_..._NUCLEO-F446RE_...ioc",
+   "format": "XML / CubeMX .ioc text (BSD-3-Clause)"
+  },
+  {
+   "factKind": "[ST] MCU absolute maximum, 5 V tolerance per pin, current per pin and total",
+   "source": "STM32F401RE and STM32F446RE datasheets on st.com MCU product pages",
+   "format": "PDF",
+   "note": "NOT OPENED (st.com blocked)."
+  },
+  {
+   "factKind": "[ST] geometry",
+   "source": "UM1724 mechanical drawing, or the 'Board manufacturing specifications' (Gerber) and schematic pack on the st.com board product page",
+   "format": "PDF / zip",
+   "note": "NOT OPENED (st.com blocked). Licence of these files unknown."
+  }
+ ],
+ "procedure": [
+  "[micro:bit] 1. Open https://tech.microbit.org/hardware/2-2-revision/ and /2-0-revision/. From each 'item | details' table, record the target MCU (nRF52833, Cortex-M4F, 512 KB flash, 128 KB RAM, 64 MHz), the interface MCU, motion sensor, microphone, speaker, buttons, USB connector part, battery connector part, power table (operating range, 300 mA LDO, peripherals budget, edge-connector current) and the Mechanical row (51.60 x 42.00 x 11.65 mm; button 4.55, speaker 3.00, JST 5.50 mm above the board).",
+  "[micro:bit] 2. Fetch https://tech.microbit.org/hardware/edge-connector/ as raw HTML and parse the FIRST <table> after 'Pins and signals' (V2). It has 40 rows; row order = left-to-right positions on the FRONT edge at 1.27 mm pitch. Ring rows repeat (RING0/1/2 = 4 positions each; +V_TGT and GND = 6 each, including guard strips). For each pin, take 'schem' (net), 'MCU' (pad), 's/w' (edge name P0..P20), 'functions' (bold = default, brackets = caution), 'dir', 'pull?'. Ignore the 'mod' column: it is the reference-design module pin number.",
+  "[micro:bit] 3. Open https://raw.githubusercontent.com/lancaster-university/codal-microbit-v2/master/model/MicroBitIO.h and check every MICROBIT_PIN_Pn define against the edge table (e.g. P0=P0_02, P19=P0_26, P20=P1_00). Take the default buses from the same file: SPI MOSI P0_13 (P15), MISO P0_01 (P14), SCK P0_17 (P13); external I2C P19/P20; internal I2C P0_16/P0_08; UART to the USB interface P0_06 (TX)/P1_08 (RX), which are not on the edge.",
+  "[micro:bit] 4. Open https://tech.microbit.org/hardware/schematic/ ('V2 pinmap', test points) and https://tech.microbit.org/hardware/i2c/ (internal vs external I2C, addresses 0x19/0x1E/0x70/0x72).",
+  "[micro:bit] 5. Download both BOM CSVs and both schematic PDFs from https://github.com/microbit-foundation/microbit-v2-hardware (V2.00, V2.21) via raw.githubusercontent.com. Take part numbers and designators from the BOM, net usage from the schematic, and the licence from the schematic title block.",
+  "[micro:bit] 6. Geometry: download the front assembly PNG (dimensioned) and the back assembly PNG from /hardware/schematic/. Read from the front drawing: outline 51.60 x 42.00, PCB 1.6 +/-0.16, ring centres at x = 4.21/14.37/25.80/37.23/47.39 mm from the left edge and 6.86 mm above the bottom edge, LED grid columns 17.80..33.80 and rows 12.00..28.00 mm from the bottom (4.0 mm pitch), button centre lines at 5.86 and 45.74 mm from the left, and two small holes 1.54 mm in from each side at 20.96 mm from the bottom. Convert to board-centre coordinates: x = x_left - 25.80, z = 21.00 - y_bottom. Back parts (nRF52833, interface chip, speaker, USB, JST, sensor, mic): measure the back PNG, scaling by the 51.60 mm board width (the image is mirrored relative to the front).",
+  "[micro:bit] 7. Limits: take the operating range and absolute max from https://tech.microbit.org/hardware/power-supply/ (per-chip table), and the current budgets from the power-supply page, the revision page power table and the support article. All three disagree, so enter each as a conflict. GPIO drive comes from the 'GPIO capabilities' table on the edge-connector page (transcribed from nRF52833 PS v1.2). The Nordic PS itself returned HTTP 403 to automated clients.",
+  "[PJRC] 1. Open https://www.pjrc.com/store/teensy40.html (or teensy41.html). Record #specs bullets (600 MHz Cortex-M7, flash/RAM/EEPROM, counts), #digital ('not 5V tolerant', 'recommended maximum output current is 4mA'), #analog (0-3.3 V, not 5 V tolerant), #power (VIN/VUSB joined with cut pads, 3.3V pin 250 mA recommended max, VBAT coin cell), and the dated #tech 'Design Changes' list, which gives current production parts.",
+  "[PJRC] 2. Download the front and back pinout card PDFs (card10a/b_rev2_web.pdf, card11a/b_rev4_web.pdf). The card is the authority for printed labels and pin order. Text extraction comes out of order, so render or read the card visually to fix positions.",
+  "[PJRC] 3. Open https://raw.githubusercontent.com/PaulStoffregen/cores/master/teensy4/pins_arduino.h for NUM_DIGITAL_PINS, A0.. = pins 14.., the digitalPinHasPWM list per board, and LED_BUILTIN 13, SS 10, MOSI 11, MISO 12, SCK 13, SDA 18, SCL 19, Serial RX 0, TX 1. Open core_pins.h and read the ARDUINO_TEENSY40 or ARDUINO_TEENSY41 block: CORE_PINn_CONFIG gives each pin's i.MX RT pad (e.g. pin 0 = GPIO_AD_B0_03).",
+  "[PJRC] 4. Geometry: read https://www.pjrc.com/teensy/dimensions_teensyNN.png (all mm): board length, width 17.78, PCB 1.57, 2.54 hole grid starting 1.27 from the edges, USB 7.5 wide x 5.0 deep x 3.07 high with 0.7 overhang, program button 3.0 x 2.5 x 1.8 high, and bottom-pad and extra-header positions. The store text gives hole diameters (0.965 mm; 0.762 mm for the 4.1 Ethernet pads) and the 4.0 bottom pad sizes. Read part centres and footprints from parts_placement_teensyNN_top.png and _bottom.png (top-view renders); scale them by the 2.54 mm pad pitch.",
+  "[PJRC] 5. Parts: use schematicNN.png for designators and nets, then replace parts according to the Design Changes list (bootloader chip, regulator, diodes, SD socket). Record each replacement as a revision note.",
+  "[PJRC] 6. Limits: chip abs max and operating ranges come from the PJRC mirror of the NXP datasheet https://www.pjrc.com/teensy/IMXRT1060CEC_rev4.pdf (Table 7, Table 10). Pin current: the store page says 4 mA and techspecs.html says 10 mA, so record a conflict. The VIN range on the card is 3.6 to 5.5 V.",
+  "[ST] 1. BLOCKER STEP, done by a person in a browser: open https://www.st.com/en/evaluation-tools/nucleo-f401re.html (and nucleo-f446re.html). Under Documentation download UM1724 (newest revision) and the data brief. Under CAD Resources download the MB1136 schematic pack and 'Board manufacturing specifications'. On the MCU product page download the STM32F401RE or STM32F446RE datasheet. Copy them into the laptop transfer folder so the builder can read them.",
+  "[ST] 2. From UM1724: read the board revision (MB1136 C-0x) and model the newest. Read the ARDUINO connector table (CN5, CN6, CN8, CN9) and the morpho table (CN7, CN10) for the exact MCU column. Read the solder-bridge table: which bridges are open or closed by default for USART2-to-ST-LINK vs D0/D1, LSE PC14/PC15, HSE/MCO PH0/PH1, and AVDD/VREF. Also read jumpers CN2/JP5/JP6, the power section (U5V/E5V/VIN/3V3 limits, regulator part numbers) and the mechanical drawing (board size, hole positions, header positions).",
+  "[ST] 3. Code numbers: from the stm32duino variant_NUCLEO_xxx.cpp digitalPin[] array (D0..D51, with comments naming CN7/CN10 sides and default-open bridges), analogInputPin[], the variant .h (Serial = USART2 PA2/PA3 to ST-LINK, LED_GREEN PA5, USER_BTN PC13) and cores/arduino/pins_arduino.h (SPI SS/MOSI/MISO/SCK = D10..D13, I2C SDA/SCL = D14/D15).",
+  "[ST] 4. Check every header pin against STM32_open_pin_data mcu/<MCU>.xml (package pin list, signals) and the board .ioc (on-board labels: LD2 PA5, B1 PC13, SWD PA13/PA14, SWO PB3, LSE, HSE). Take PWM, ADC, I2C, SPI and UART functions per pin from the variant's PeripheralPins.c (generated from the CubeMX database).",
+  "[ST] 5. Limits: from the STM32 datasheet take the absolute maximum table, the FT/TT/TC column of the pin table (5 V tolerance per pin), per-pin and total current, and the operating VDD range (ST XML gives 1.7-3.6 V for F401RE and 1.8-3.6 V for F446RE).",
+  "[ST] 6. Build NUCLEO-F401RE first, then clone it for NUCLEO-F446RE: same MB1136 PCB and headers, swap the MCU column of the UM1724 tables, the variant file and the limits."
+ ],
+ "licence": "[micro:bit] The V2 schematics and BOMs are CC BY-SA 4.0, copyright Micro:bit Educational Foundation. This is stated in https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/LICENSE.md and the README, and printed in the title block of both schematic PDFs ('LICENCE Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)'). The README says the trademarks (micro:bit logo) are licensed separately. The tech site's text and images, including the dimensioned assembly drawings, come from https://github.com/microbit-foundation/dev-docs/blob/main/LICENSE.MD. That file's badge says CC BY-SA 4.0 but its heading reads 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International', so the licence is ambiguous. CODAL is MIT (GitHub licence field). https://github.com/microbit-foundation/microbit-reference-design is Solderpad Hardware License 0.51 (LICENSE file), but it is a different board. [PJRC] No licence or copyright statement appears in the HTML of teensy40.html, teensy41.html, techspecs.html or pinout.html, or on the cards, drawings and schematic images. 'Teensy' is a registered trademark (® on the cards). Treat all of it as all rights reserved: state facts and link, never copy. The core library headers (e.g. teensy4/pins_arduino.h) carry an MIT-style permission notice with an extra clause 2: if the software is incorporated into a build system that lets you choose target devices, similar PJRC devices must be selectable too. [ST] The terms on st.com, UM1724 and the board design files could not be read because st.com was unreachable; check them in a browser. ST code on GitHub is BSD-3-Clause: the stm32duino variant and PeripheralPins file headers say 'licensed by ST under BSD 3-Clause license', https://github.com/STMicroelectronics/STM32_open_pin_data/blob/master/LICENSE says BSD 3-Clause, and stm32f4xx-nucleo-bsp's GitHub licence field is BSD-3-Clause.",
+ "pitfalls": [
+  "Chip and board makers block automated clients. st.com (every page and PDF, including wiki.st.com) timed out. docs.nordicsemi.com and nordicsemi.com returned HTTP 403. nxp.com datasheet URLs returned 404. Do not get around this with browser-impersonation tools or third-party mirrors: this sandbox refused both, and mirrors are not primary sources. Have a person download the files, or use the maker's own mirror (PJRC hosts the NXP datasheet).",
+  "micro:bit pages hold V1 and V2 content in tabs inside one HTML file. A scraper sees both, and the edge-connector notes still contain V1 text: P19/P20 'used by the on-board motion sensor' and an 'LED 3x9 matrix'. On V2 the motion sensor is on a separate internal I2C bus (i2c page, support article).",
+  "The micro:bit revision pages' 'Mechanical' row calls https://github.com/microbit-foundation/microbit-reference-design 'CAD drawings and models of the micro:bit'. That repo's README says it 'isn't identical in size/shape to the BBC micro:bit', and its Dimensioned Drawing.PDF shows a 60 x 54 mm module board. Use the front assembly drawing instead.",
+  "micro:bit UART names in the pinmap are from the interface chip's point of view: UART_INT_TX is the nRF52833's RX.",
+  "The schema's header model cannot yet describe three things in this category: the micro:bit card-edge connector (rings span 4-6 positions at 1.27 mm pitch, contacts on both faces, back strips unconnected), Teensy bottom SMT pads, and Nucleo morpho pins that stick out on both sides.",
+  "The number used in code differs by ecosystem. micro:bit has no first-party Arduino core; use the Foundation's 'P0'..'P20' (CODAL) or MicroPython 'pin0'. On Teensy the code number is the printed number (0-54), with A0 = pin 14. On Nucleo the vendor name is the port (PA5), the printed ARDUINO label is D13, and stm32duino numbers morpho pins D16-D51 in its own order.",
+  "On-board LEDs share SPI clock pins: Teensy pin 13 (LED and SCK) and Nucleo D13 = PA5 (LD2 green LED and SPI1 SCK).",
+  "PJRC schematic PNGs show the original parts (TLV75733P, BAT54C, MKL02Z32VFG4). Current boards use different parts, listed only in the store page's 'Design Changes' text.",
+  "PJRC's own pages disagree on pin current: 4 mA recommended max on the store pages vs 10 mA in techspecs.html. They also disagree on PWM counts (31 and 35 on the store pages vs 27 and 31 'Total PWM Outputs' in techspecs).",
+  "Nucleo-64 is one manual (UM1724) for dozens of boards. Always read the column or table for the exact MCU. Default solder bridges decide whether a header pin is connected at all.",
+  "os.mbed.com platform pinout pages, which many beginner tutorials link, now redirect to github.com/ArmMbed. They are gone."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "edge-connector-rings",
+   "description": "Card-edge contacts along one board edge at 1.27 mm pitch (40 positions on the front), with 5 large plated rings for 4 mm banana plugs or crocodile clips. The rings are repeated on the back; the small strips are on the front only (back strips unconnected).",
+   "usedBy": [
+    "BBC micro:bit V2"
+   ],
+   "typicalSizeMm": "1.27 mm pitch (tech.microbit.org/hardware/edge-connector/). Ring centres 4.21/14.37/25.80/37.23/47.39 mm from the left edge, 6.86 mm above the bottom edge (front assembly drawing). Ring and strip sizes not stated."
+  },
+  {
+   "kind": "usb-micro-b-socket",
+   "description": "Right-angle SMT micro-USB B socket at a board edge",
+   "usedBy": [
+    "BBC micro:bit V2 (J3 MCR-B-S-RA-SMT-CS5-T/R)",
+    "Teensy 4.0 (J1)",
+    "Teensy 4.1 (J1)"
+   ],
+   "typicalSizeMm": "7.5 w x 5.0 d x 3.07 h, overhanging the board edge by 0.7 (https://www.pjrc.com/teensy/dimensions_teensy40.png). micro:bit size not stated."
+  },
+  {
+   "kind": "usb-mini-b-socket",
+   "description": "Mini-USB B socket for the ST-LINK/V2-1 debugger",
+   "usedBy": [
+    "NUCLEO-F401RE",
+    "NUCLEO-F446RE"
+   ],
+   "typicalSizeMm": "not stated (UM1724 not opened)"
+  },
+  {
+   "kind": "battery-connector-jst-ph-2",
+   "description": "2-pin 2 mm right-angle SMT battery socket (JST PH family)",
+   "usedBy": [
+    "BBC micro:bit V2 (J2)"
+   ],
+   "typicalSizeMm": "5.50 above the board (tech.microbit.org 2-2-revision 'Mechanical'). Width and depth not stated."
+  },
+  {
+   "kind": "magnetic-speaker-smt",
+   "description": "Square SMT magnetic buzzer/speaker on the back",
+   "usedBy": [
+    "BBC micro:bit V2 (SP1 MLT-8530)"
+   ],
+   "typicalSizeMm": "9 mm (BOM: 'Speaker magnetic 9mm SMT') x 3.00 high (tech site)"
+  },
+  {
+   "kind": "mems-microphone",
+   "description": "Small SMT MEMS microphone with a sound port",
+   "usedBy": [
+    "BBC micro:bit V2 (U4 SPU0410LR5H-QB-7)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "tactile-button-6mm",
+   "description": "6 mm SMT tactile switch with J-leads",
+   "usedBy": [
+    "BBC micro:bit V2 (SW1-SW3)",
+    "NUCLEO-F401RE/F446RE (B1 user, B2 reset; size unverified)"
+   ],
+   "typicalSizeMm": "6 mm (micro:bit BOM), 4.55 high above the board (front assembly drawing side view)"
+  },
+  {
+   "kind": "tactile-button-small",
+   "description": "Small SMT pushbutton (Teensy Program button)",
+   "usedBy": [
+    "Teensy 4.0",
+    "Teensy 4.1"
+   ],
+   "typicalSizeMm": "3.0 x 2.5, 1.8 high (dimensions_teensy40.png)"
+  },
+  {
+   "kind": "led-matrix-5x5",
+   "description": "25 discrete 0603 red LEDs on a square grid (not a single module)",
+   "usedBy": [
+    "BBC micro:bit V2"
+   ],
+   "typicalSizeMm": "0603 LEDs (BOM) on a 4.0 mm grid: columns 17.80-33.80 mm from the left edge, rows 12.00-28.00 mm from the bottom edge (front assembly drawing)"
+  },
+  {
+   "kind": "led-0603",
+   "description": "Single SMT indicator LED (power, user, bootloader, mic indicator, bicolour COM LED on Nucleo)",
+   "usedBy": [
+    "BBC micro:bit V2",
+    "Teensy 4.0",
+    "Teensy 4.1",
+    "NUCLEO-F401RE",
+    "NUCLEO-F446RE"
+   ],
+   "typicalSizeMm": "0603 for micro:bit (BOM). Others not stated."
+  },
+  {
+   "kind": "aqfn-qfn-chip",
+   "description": "Square no-lead chip (radio MCU, interface MCU, Ethernet PHY)",
+   "usedBy": [
+    "BBC micro:bit V2 (nRF52833-QIAA aQFN; KL27 QFN32 on V2.00; nRF52820-QDAA on V2.2x)",
+    "Teensy 4.1 (DP83825I)"
+   ],
+   "typicalSizeMm": "not stated in the sources opened"
+  },
+  {
+   "kind": "bga-chip",
+   "description": "Ball-grid-array MCU (i.MX RT1062)",
+   "usedBy": [
+    "Teensy 4.0 (MIMXRT1062DVL6B)",
+    "Teensy 4.1 (MIMXRT1062DVJ6B)"
+   ],
+   "typicalSizeMm": "196-pin MAPBGA 10 x 10 mm, 0.65 pitch (DVL6, Teensy 4.0) and 12 x 12 mm, 0.8 pitch (DVJ6, Teensy 4.1) (NXP IMXRT1060CEC Rev. 4, page 1). Height not stated."
+  },
+  {
+   "kind": "lga-sensor",
+   "description": "Small LGA motion sensor",
+   "usedBy": [
+    "BBC micro:bit V2 (U6 LSM303AGR, LGA-12)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "lqfp-chip",
+   "description": "Quad flat pack MCU with gull-wing leads",
+   "usedBy": [
+    "NUCLEO-F401RE (STM32F401RET6, LQFP64 per ST XML)",
+    "NUCLEO-F446RE (STM32F446RET6, LQFP64)",
+    "Nucleo ST-LINK MCU (unverified)"
+   ],
+   "typicalSizeMm": "not stated (datasheets not opened)"
+  },
+  {
+   "kind": "small-ic-son-soic",
+   "description": "Small flash or regulator chip (USON/WSON/SOT/uDFN)",
+   "usedBy": [
+    "BBC micro:bit V2 (U3 NCP114 uDFN-4)",
+    "Teensy 4.0 (W25Q16JVUXIM, AP7366, GD32E230F8)",
+    "Teensy 4.1 (W25Q64JVXGIM, TLV75533P, TPD3S014, GD32E230F8, optional PSRAM/flash pads on the bottom)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "crystal-smd",
+   "description": "SMD crystal (main clock or 32.768 kHz RTC)",
+   "usedBy": [
+    "BBC micro:bit V2 (X1 32 MHz; X2 on V2.21)",
+    "Teensy 4.0/4.1 (Y1 24 MHz, Y2 32.768 kHz)",
+    "Nucleo (X2 32.768 kHz LSE; HSE from ST-LINK MCO, unverified)"
+   ],
+   "typicalSizeMm": "3.2 x 2.5 x 0.6 for the micro:bit 32 MHz crystal (BOM description). Others not stated."
+  },
+  {
+   "kind": "male-pin-header-1xN",
+   "description": "Single-row 2.54 mm through-hole pins pointing down (breadboard style), or bare plated holes when pins are not fitted",
+   "usedBy": [
+    "Teensy 4.0 (2 x 14 + 5 end + 1)",
+    "Teensy 4.1 (2 x 24 + 5 end + 1 + 5-pin USB host row)"
+   ],
+   "typicalSizeMm": "2.54 pitch, rows 15.24 apart on a 17.78-wide board, finished hole 0.965 (PJRC store page and drawings). Pin height not stated."
+  },
+  {
+   "kind": "pin-header-2x3-2mm",
+   "description": "2 x 3 holes at 2.0 mm pitch for the Ethernet MagJack kit",
+   "usedBy": [
+    "Teensy 4.1"
+   ],
+   "typicalSizeMm": "2.0 mm pitch, holes 0.762 mm finished (6 locations) (teensy41.html, dimensions_teensy41.png)"
+  },
+  {
+   "kind": "smt-pad-row-bottom",
+   "description": "Bare SMT pads on the board underside carrying signals (no header)",
+   "usedBy": [
+    "Teensy 4.0 (pins 24-33, USB host D+/D-, SD x8)",
+    "Teensy 4.1 (7 bottom pads)"
+   ],
+   "typicalSizeMm": "Teensy 4.0: USB host 3.048 x 1.016, SD 2.000 x 0.600, pins 24-33 2.794 x 0.889 (teensy40.html)"
+  },
+  {
+   "kind": "microsd-slot",
+   "description": "Push-push microSD socket at a board end",
+   "usedBy": [
+    "Teensy 4.1 (J2, changed March 2023)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "female-header-1xN",
+   "description": "Single-row 2.54 mm female header pointing up (ARDUINO Uno R3 layout: 10, 8, 6, 8 pins)",
+   "usedBy": [
+    "NUCLEO-F401RE",
+    "NUCLEO-F446RE"
+   ],
+   "typicalSizeMm": "not stated (UM1724 not opened)"
+  },
+  {
+   "kind": "male-pin-header-2xN-both-sides",
+   "description": "2 x 19 ST morpho male headers with pins out on both the top and bottom of the board",
+   "usedBy": [
+    "NUCLEO-F401RE (CN7, CN10)",
+    "NUCLEO-F446RE (CN7, CN10)"
+   ],
+   "typicalSizeMm": "2.54 pitch (standard). Lengths not stated."
+  },
+  {
+   "kind": "jumper-header",
+   "description": "2-pin or 3-pin header with a jumper cap (power source select, IDD, ST-LINK enable), plus a 6-pin SWD header",
+   "usedBy": [
+    "NUCLEO-F401RE",
+    "NUCLEO-F446RE"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "battery-pads-lozenge",
+   "description": "Two rounded-rectangle bare pads on the back for an external battery (3V/GND)",
+   "usedBy": [
+    "BBC micro:bit V2"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "pcb-antenna",
+   "description": "Printed trace antenna area (copper, keep-out)",
+   "usedBy": [
+    "BBC micro:bit V2"
+   ],
+   "typicalSizeMm": "not stated (angled on V2 per the support article)"
+  },
+  {
+   "kind": "touch-logo-pad",
+   "description": "Capacitive touch logo pad on the front",
+   "usedBy": [
+    "BBC micro:bit V2 (P1.04)"
+   ],
+   "typicalSizeMm": "not stated; image-measure from the front drawing"
+  },
+  {
+   "kind": "electrolytic-or-bulk-capacitor",
+   "description": "Large bulk capacitor",
+   "usedBy": [
+    "Teensy 4.1 (C33 100 uF on the USB host supply)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "snap-off-section",
+   "description": "ST-LINK debugger section joined to the board by a breakable score line",
+   "usedBy": [
+    "NUCLEO-F401RE",
+    "NUCLEO-F446RE"
+   ],
+   "typicalSizeMm": "not stated"
+  }
+ ],
+ "boards": [
+  {
+   "name": "BBC micro:bit V2 (V2.00 and V2.2x)",
+   "variantToModel": "Recommended: V2.21 identity and parts (current production: nRF52833-QIAA target + nRF52820-QDAA interface, schematic 'MicroBit_V2.2.1_nRF52820'), with geometry from the V2 front assembly drawing. The edge connector, front parts, outline and pin map are the same on V2.00 and V2.2x in every source. Caveat: the back assembly drawing is silk-marked 'V2.00', and no V2.2x drawing exists, so the back interface-chip area of V2.2x is approximate. Record V2.00 differences (KL27 interface chip) as a revision note.",
+   "sources": [
+    {
+     "label": "micro:bit 2.2x revision hardware page",
+     "url": "https://tech.microbit.org/hardware/2-2-revision/",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "V2.2x identity, part models, interface-chip variants, power table (1.8-3.6 V, 300 mA LDO, 90 mA peripherals, 190 mA edge), dimensions 51.60 x 42.00 x 11.65 and part heights",
+     "opened": true
+    },
+    {
+     "label": "micro:bit 2.0 revision hardware page",
+     "url": "https://tech.microbit.org/hardware/2-0-revision/",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "V2.00 identity and parts (KL27 interface chip), the same mechanical row",
+     "opened": true
+    },
+    {
+     "label": "Edge connector and pinout",
+     "url": "https://tech.microbit.org/hardware/edge-connector/",
+     "kind": "pinout",
+     "format": "HTML (V2 table is the first <table>, 40 rows)",
+     "authorityFor": "edge positions in order, edge names, nRF pads, functions, default direction, pulls, uncoupling notes, PWM limited to 3 pins at once, GPIO drive table",
+     "opened": true
+    },
+    {
+     "label": "Schematic page (V2 pinmap, test points, assembly drawings)",
+     "url": "https://tech.microbit.org/hardware/schematic/",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "pins not on the edge (speaker P0.00, mic P0.05, run-mic P0.20, logo P1.04, internal I2C, UART to interface, sensor interrupt P0.25), test points, links to schematic and BOM",
+     "opened": true
+    },
+    {
+     "label": "V2 front assembly drawing (dimensioned)",
+     "url": "https://tech.microbit.org/assets/images/microbit-v2-assembly-front-e8f614f153f5c6c8fbe4f12be9aa1ad4.png",
+     "kind": "dimensions",
+     "format": "PNG",
+     "authorityFor": "outline 51.60 x 42.00, PCB 1.6 +/-0.16, ring centres, LED grid, button lines, two side holes, heights of JST (5.50), speaker (3.00), buttons (4.55)",
+     "opened": true
+    },
+    {
+     "label": "V2 back assembly drawing (test points, part footprints)",
+     "url": "https://tech.microbit.org/assets/images/microbit-v2-assembly-back-1a15a1a3646ade1cf6b4752ddc4ab7d9.png",
+     "kind": "dimensions",
+     "format": "PNG (6271 x 5229), not dimensioned, silk 'V2.00'",
+     "authorityFor": "positions and footprints of back-side parts by image measurement",
+     "opened": true
+    },
+    {
+     "label": "Power supply",
+     "url": "https://tech.microbit.org/hardware/power-supply/",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "per-chip operating and absolute-max voltages (nRF52 1.7-3.6 V, 3.9 V abs), power paths, back-powering rules, current budgets (these conflict)",
+     "opened": true
+    },
+    {
+     "label": "I2C bus",
+     "url": "https://tech.microbit.org/hardware/i2c/",
+     "kind": "reference",
+     "format": "HTML (V2/V1 tabs)",
+     "authorityFor": "V2 internal vs external I2C, addresses used on board",
+     "opened": true
+    },
+    {
+     "label": "microbit-v2-hardware repository",
+     "url": "https://github.com/microbit-foundation/microbit-v2-hardware",
+     "kind": "repository",
+     "format": "GitHub (schematic PDFs + BOM CSVs, no layout)",
+     "authorityFor": "licence (CC BY-SA 4.0), list of revisions",
+     "opened": true
+    },
+    {
+     "label": "V2.2.1 schematic",
+     "url": "https://raw.githubusercontent.com/microbit-foundation/microbit-v2-hardware/main/V2.21/MicroBit_V2.2.1_nRF52820%20schematic.PDF",
+     "kind": "schematic",
+     "format": "PDF, 3 sheets, Altium",
+     "authorityFor": "nets and the pins each part uses (J1 expansion connector), licence in the title block",
+     "opened": true
+    },
+    {
+     "label": "V2.2.1 BOM",
+     "url": "https://raw.githubusercontent.com/microbit-foundation/microbit-v2-hardware/main/V2.21/Bill%20of%20Materials%20MicroBit_V2.2.1.csv",
+     "kind": "reference",
+     "format": "CSV",
+     "authorityFor": "part numbers and designators for V2.21",
+     "opened": true
+    },
+    {
+     "label": "V2.0.0 schematic",
+     "url": "https://raw.githubusercontent.com/microbit-foundation/microbit-v2-hardware/main/V2.00/MicroBit_V2.0.0_S_schematic.PDF",
+     "kind": "schematic",
+     "format": "PDF, 3 sheets",
+     "authorityFor": "V2.00 nets (KL27 interface)",
+     "opened": true
+    },
+    {
+     "label": "V2.0.0 BOM",
+     "url": "https://raw.githubusercontent.com/microbit-foundation/microbit-v2-hardware/main/V2.00/Bill.of.Materials-BBC-microbit_V2.0.0.csv",
+     "kind": "reference",
+     "format": "CSV",
+     "authorityFor": "V2.00 part numbers",
+     "opened": true
+    },
+    {
+     "label": "Accessory makers guidance (support article)",
+     "url": "https://support.microbit.org/support/solutions/articles/19000119053-guidance-on-using-the-latest-micro-bit-revision-for-accessory-makers",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "V2 board changes, separate I2C, lozenge pads now on the 3V net, 300/110/190 mA budget",
+     "opened": true
+    },
+    {
+     "label": "CODAL MicroBitIO.h",
+     "url": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/model/MicroBitIO.h",
+     "kind": "code",
+     "format": "C header (MIT)",
+     "authorityFor": "code names and pad mapping, default bus pins",
+     "opened": true
+    },
+    {
+     "label": "MicroPython for micro:bit V2 pin module",
+     "url": "https://github.com/microbit-foundation/micropython-microbit-v2/blob/master/src/codal_port/microbit_pin.c",
+     "kind": "code",
+     "format": "C source",
+     "authorityFor": "MicroPython pin names (pin0..pin20, pin_logo, pin_speaker)",
+     "opened": true
+    },
+    {
+     "label": "dev-docs licence (tech site source)",
+     "url": "https://github.com/microbit-foundation/dev-docs/blob/main/LICENSE.MD",
+     "kind": "other",
+     "format": "Markdown",
+     "authorityFor": "licence of tech-site text and drawings (ambiguous BY-SA vs BY-NC-SA)",
+     "opened": true
+    },
+    {
+     "label": "micro:bit reference design (NOT this board)",
+     "url": "https://github.com/microbit-foundation/microbit-reference-design",
+     "kind": "other",
+     "format": "GitHub (Eagle/Altium/KiCad/STEP, Solderpad 0.51)",
+     "authorityFor": "nothing for the V2 board. The README says it is not the micro:bit's size or shape, and its dimensioned drawing shows a 60 x 54 mm module board.",
+     "opened": true
+    },
+    {
+     "label": "Nordic nRF52833 Product Specification",
+     "url": "https://docs.nordicsemi.com/bundle/ps_nrf52833/page/keyfeatures_html5.html",
+     "kind": "datasheet",
+     "format": "HTML/PDF",
+     "authorityFor": "chip absolute maximum and GPIO drive (the tech site transcribes PS v1.2)",
+     "opened": false
+    }
+   ],
+   "pinDefinitions": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/model/MicroBitIO.h contains '#define MICROBIT_PIN_P0 P0_02' ... 'MICROBIT_PIN_P20 P1_00'. It also defines BUTTON_A P0_14, BUTTON_B P0_23, LOGO_TOUCH P1_04, SPEAKER P0_00, MIC_IN P0_05, RUN_MIC P0_20, ROW1-5 and COL1-5, INT_SDA P0_16 / INT_SCL P0_08, EXT_SDA P1_00 / EXT_SCL P0_26, MOSI P0_13 / MISO P0_01 / SCK P0_17, and UART_TX P0_06 / UART_RX P1_08 (to the interface chip, not on the edge). No first-party Arduino core exists. MicroPython names are in microbit-foundation/micropython-microbit-v2 src/codal_port/microbit_pin.c.",
+   "positionsFrom": "drawing: the front assembly PNG on tech.microbit.org/hardware/schematic/ is dimensioned in mm. Outline 51.60 x 42.00; PCB 1.6 +/-0.16. Ring centres at 4.21/14.37/25.80/37.23/47.39 mm from the left edge, 6.86 mm above the bottom edge. LED grid columns 17.80-33.80 mm and rows 12.00-28.00 mm from the bottom, 4.0 mm pitch. Button centre lines at 5.86 and 45.74 mm. Two small holes 1.54 mm in from each side at 20.96 mm. Heights: JST 5.50, speaker 3.00, buttons 4.55. Back parts: image-measure on the back assembly PNG, using the 51.60 mm width as the ruler. To centre coordinates: x = x_left - 25.80, z = 21.00 - y_bottom. The outline is a rounded rectangle with 5 notches between the rings on the bottom edge, so use a polygon.",
+   "size": "51.60 x 42.00 mm, PCB 1.6 +/-0.16 mm, overall depth 11.65 mm (tech.microbit.org 2-2-revision 'Mechanical' and the front assembly drawing). The BOM says 'PCB ... 42x52mm' (rounded).",
+   "headers": "No pin headers. One card-edge connector along the bottom edge: 40 contact positions at 1.27 mm pitch on the front, left to right: P3 | RING0 = P0 (4 positions) | P4 P5 P6 P7 | RING1 = P1 (4) | P8 P9 P10 P11 P12 | RING2 = P2 (4) | P13 P14 P15 P16 | 3V (6 positions: big ring + guard strips) | P19 P20 | GND (6). The 5 big rings are plated through to matching rings on the back; the small strips on the back are unconnected. Mates with a 2x40 (80-way) 1.27 mm edge socket. Other connections: micro-USB (top edge), JST 2-pin battery socket and two lozenge battery pads on the back.",
+   "mainParts": [
+    {
+     "name": "Target MCU with Bluetooth radio",
+     "partNumber": "nRF52833-QIAA (U2)",
+     "shapeKind": "aqfn-qfn-chip",
+     "source": "V2.21 BOM; 2-2-revision page"
+    },
+    {
+     "name": "USB interface MCU (DAPLink)",
+     "partNumber": "nRF52820-QDAA (U5) on V2.2x; MKL27Z256VFM4 QFN32 on V2.00",
+     "shapeKind": "aqfn-qfn-chip",
+     "source": "V2.21 and V2.00 BOMs; 2-2-revision page (a limited run used nRF52833-QDAA)"
+    },
+    {
+     "name": "Accelerometer + magnetometer",
+     "partNumber": "LSM303AGRTR (U6), LGA-12",
+     "shapeKind": "lga-sensor",
+     "source": "BOM; revision page (footprint also takes FXOS8700CQ)"
+    },
+    {
+     "name": "MEMS microphone",
+     "partNumber": "SPU0410LR5H-QB-7 (U4)",
+     "shapeKind": "mems-microphone",
+     "source": "BOM; revision page"
+    },
+    {
+     "name": "Speaker",
+     "partNumber": "MLT-8530 (SP1)",
+     "shapeKind": "magnetic-speaker-smt",
+     "source": "BOM; revision page"
+    },
+    {
+     "name": "5x5 LED display",
+     "partNumber": "19-217/R6C-AL1M2VY/3T x25 (0603 red)",
+     "shapeKind": "led-matrix-5x5",
+     "source": "BOM (26 red LEDs listed); front assembly drawing D2-D50"
+    },
+    {
+     "name": "Buttons A, B and reset",
+     "partNumber": "DTSJ-61K-Q-T/R (SW1-SW3)",
+     "shapeKind": "tactile-button-6mm",
+     "source": "BOM; revision page"
+    },
+    {
+     "name": "USB socket",
+     "partNumber": "MCR-B-S-RA-SMT-CS5-T/R (J3)",
+     "shapeKind": "usb-micro-b-socket",
+     "source": "BOM; revision page"
+    },
+    {
+     "name": "Battery connector",
+     "partNumber": "WB200SW-02SR01 (J2) per BOM; JST S2B-PH-SM4-TB per revision page",
+     "shapeKind": "battery-connector-jst-ph-2",
+     "source": "BOM vs revision page (conflict)"
+    },
+    {
+     "name": "3.3 V regulator 300 mA",
+     "partNumber": "NCP114BMX330TCG (U3), uDFN-4",
+     "shapeKind": "small-ic-son-soic",
+     "source": "BOM"
+    },
+    {
+     "name": "32 MHz crystal",
+     "partNumber": "X32M000000S045 (X1; X2 also on V2.21)",
+     "shapeKind": "crystal-smd",
+     "source": "BOM"
+    },
+    {
+     "name": "Edge connector",
+     "partNumber": "J1 'Expansion connector' (PCB edge)",
+     "shapeKind": "edge-connector-rings",
+     "source": "schematic sheet 2; edge-connector page"
+    },
+    {
+     "name": "Touch logo",
+     "partNumber": "FACE_TOUCH on P1.04",
+     "shapeKind": "touch-logo-pad",
+     "source": "schematic page pinmap"
+    },
+    {
+     "name": "Bluetooth antenna",
+     "partNumber": "PCB trace",
+     "shapeKind": "pcb-antenna",
+     "source": "back assembly drawing label; support article"
+    }
+   ],
+   "traps": [
+    "P3, P4, P6, P7 and P10 drive LED columns, and P5/P11 are buttons A/B with external 4K7 pull-ups. Using them for anything else needs the display or buttons disabled (edge-connector page 'Uncoupling default functionality'; revision page).",
+    "P12 is reserved for the accessibility mode and 'should not be used for anything else' (edge-connector notes). It is a do-not-use candidate.",
+    "Only 3 pins can output PWM at the same time (edge-connector notes).",
+    "P8/P9 are the nRF NFC pins (disabled by default). P9 is bracketed (caution) in the V2 table.",
+    "P19/P20 are the external I2C pins with 4.7k pull-ups on the board. On V2 they are NOT shared with the motion sensor, despite older text on the edge-connector page (i2c page; support article).",
+    "USB serial runs through the interface chip on P0.06/P1.08. It is not on the edge connector, and the pinmap names those pins from the interface chip's side.",
+    "The 3V ring is both an output and an input. Back-powering needs a regulated supply and a protection diode (power-supply page). On V2 the lozenge pads are on the same 3V net (accessories page, support article).",
+    "Rings span several 1.27 mm positions, and 3V/GND have guard strips. Only the front small strips carry signals.",
+    "The 'mod' column in the edge table is the reference-design module pin number, not a position.",
+    "The 'number used in code' is P0..P20 in Foundation docs and CODAL, and pin0 in MicroPython. Third-party Arduino nRF5 cores are not primary sources.",
+    "Logic is 3.3 V nominal (often ~3 V on batteries). The nRF52 absolute max is 3.9 V (power-supply page), so the pins are not 5 V tolerant."
+   ],
+   "revisionsAndConflicts": [
+    "V2.00 vs V2.2x: the interface MCU changed from KL27 (MKL27Z256VFM4) to nRF52820-QDAA, with a limited run on nRF52833-QDAA (2-2-revision page; BOMs). The V2.21 BOM also adds X2, L1, D74 and C43.",
+    "Current available at the edge connector: 190 mA (2-2-revision power table; support article: '300mA ... 110mA reserved ... 190mA available'; power-supply page 'USB powering' section) vs 270 mA (power-supply page overview: 'leaving 90mA V1 / 270mA V2').",
+    "On-board peripheral budget: 90 mA (revision page) vs 110 mA (support article) vs 30 mA worst case (power-supply page overview).",
+    "Operating range: 1.8-3.6 V (revision page power table) vs 1.7-3.6 V (power-supply page per-chip table for V2.00/V2.2x).",
+    "Battery connector: JST S2B-PH-SM4-TB (revision pages) vs MTCONN WB200SW-02SR01 (both V2 BOMs).",
+    "Board size: 51.60 x 42.00 (tech site, drawing) vs '42x52mm' (BOM, rounded).",
+    "The edge-connector page notes still describe the V1 '3x9' LED matrix and P19/P20 shared with the motion sensor. The V2 i2c page and support article say the buses are separate. Follow the V2 pages.",
+    "The tech-site licence file's badge says CC BY-SA 4.0 but its text says BY-NC-SA 4.0.",
+    "The tech site's nRF52833 datasheet links (infocenter.nordicsemi.com) are dead or return 403. docs.nordicsemi.com also returned 403 to an automated client."
+   ],
+   "difficulty": "large",
+   "blockers": [
+    "Schema: header.style has no card-edge connector type, pins cannot span several positions (rings), and there is no way to mark contacts on both faces. These need a schema decision before building.",
+    "The nRF52833 Product Specification (docs.nordicsemi.com) returns 403 to automated fetches. Cite the tech site's transcribed GPIO table, or have a person open the PS.",
+    "The tech-site drawing licence is ambiguous (BY-SA vs BY-NC-SA). Reading dimensions as facts is fine, but the credit line needs a decision."
+   ]
+  },
+  {
+   "name": "Teensy 4.0",
+   "variantToModel": "TEENSY40 (standard; the lockable version differs only in security fusing), as manufactured after August 2022. That means U1 MIMXRT1062DVL6B (Dec 2021), U4 AP7366 and D1/D2 BAS40-05V (Mar 2022), U2 GD32E230F8 (Jun 2022) and R4 470K (Aug 2022), per the store page 'Design Changes'. These are the current production parts. The store page now says SparkFun manufactures Teensy; it lists no SparkFun design change.",
+   "sources": [
+    {
+     "label": "Teensy 4.0 store page",
+     "url": "https://www.pjrc.com/store/teensy40.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "specs, 'not 5V tolerant', 4 mA recommended per pin, VIN/VUSB, 3.3V 250 mA, Design Changes, hole and bottom-pad sizes",
+     "opened": true
+    },
+    {
+     "label": "Pinout card front (rev 2)",
+     "url": "https://www.pjrc.com/teensy/card10a_rev2_web.pdf",
+     "kind": "pinout",
+     "format": "PDF",
+     "authorityFor": "printed labels and order, functions per pin, VIN 3.6-5.5 V, 3.3V 250 mA",
+     "opened": true
+    },
+    {
+     "label": "Pinout card back (rev 2)",
+     "url": "https://www.pjrc.com/teensy/card10b_rev2_web.pdf",
+     "kind": "pinout",
+     "format": "PDF",
+     "authorityFor": "bottom pads (pins 24-33, SD, USB host), VUSB/VIN cut pads",
+     "opened": true
+    },
+    {
+     "label": "Dimension drawing",
+     "url": "https://www.pjrc.com/teensy/dimensions_teensy40.png",
+     "kind": "dimensions",
+     "format": "PNG, mm",
+     "authorityFor": "outline 35.56 x 17.78, PCB 1.57, hole grid, USB and button sizes and heights, bottom pad positions",
+     "opened": true
+    },
+    {
+     "label": "Schematic",
+     "url": "https://www.pjrc.com/teensy/schematic40.png",
+     "kind": "schematic",
+     "format": "PNG",
+     "authorityFor": "nets, designators, chip pads per pin (shows pre-2022 parts)",
+     "opened": true
+    },
+    {
+     "label": "Parts placement top",
+     "url": "https://www.pjrc.com/teensy/parts_placement_teensy40_top.png",
+     "kind": "dimensions",
+     "format": "PNG render",
+     "authorityFor": "part centres and footprints (image measure)",
+     "opened": true
+    },
+    {
+     "label": "Parts placement bottom",
+     "url": "https://www.pjrc.com/teensy/parts_placement_teensy40_bottom.png",
+     "kind": "dimensions",
+     "format": "PNG render",
+     "authorityFor": "bottom part and pad positions",
+     "opened": true
+    },
+    {
+     "label": "Test points",
+     "url": "https://www.pjrc.com/store/test_points_teensy40.png",
+     "kind": "other",
+     "format": "PNG",
+     "authorityFor": "test pad locations",
+     "opened": true
+    },
+    {
+     "label": "Teensy technical specs comparison",
+     "url": "https://www.pjrc.com/teensy/techspecs.html",
+     "kind": "reference",
+     "format": "HTML table",
+     "authorityFor": "chip part (IMXRT1062DVL6), current output 10 mA (conflicts with the store page), PWM totals, EEPROM bytes",
+     "opened": true
+    },
+    {
+     "label": "NXP i.MX RT1060 datasheet Rev. 4 (PJRC mirror)",
+     "url": "https://www.pjrc.com/teensy/IMXRT1060CEC_rev4.pdf",
+     "kind": "datasheet",
+     "format": "PDF 119 pages",
+     "authorityFor": "absolute maximum (Table 7), operating ranges (Table 10), package 10 x 10 mm 0.65 pitch MAPBGA196",
+     "opened": true
+    },
+    {
+     "label": "Teensyduino core pins_arduino.h",
+     "url": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "code numbers, analog map, PWM pins, default SPI/I2C/Serial, LED_BUILTIN",
+     "opened": true
+    },
+    {
+     "label": "Teensyduino core core_pins.h",
+     "url": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/core_pins.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "pin number to i.MX RT pad (CORE_PINn_CONFIG) for ARDUINO_TEENSY40",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/pins_arduino.h gives NUM_DIGITAL_PINS 40, NUM_ANALOG_INPUTS 14, A0..A13 = pins 14..27, LED_BUILTIN 13, SS 10, MOSI 11, MISO 12, SCK 13, SDA 18, SCL 19, PIN_SERIAL_RX 0 / TX 1, and digitalPinHasPWM for ARDUINO_TEENSY40 (0-15, 18, 19, 22-25, 28, 29, 33-39). https://github.com/PaulStoffregen/cores/blob/master/teensy4/core_pins.h, in the block '#if defined(__IMXRT1062__) && defined(ARDUINO_TEENSY40)', gives each CORE_PINn_CONFIG as an i.MX RT pad: pin 0 = GPIO_AD_B0_03, 13 = GPIO_B0_03, 18 = GPIO_AD_B1_01, 19 = GPIO_AD_B1_00, 24 = GPIO_AD_B0_12, 33 = GPIO_EMC_07, 34 = GPIO_SD_B0_03.",
+   "positionsFrom": "drawing: https://www.pjrc.com/teensy/dimensions_teensy40.png (mm). It gives the outline, PCB 1.57, the 2.54 hole grid starting 1.27 from the edges, the USB socket (7.5 w, 5.0 d, 3.07 h, 0.7 overhang), the program button (3.0 x 2.5, 1.8 h) and the bottom pad blocks. Read other part centres by image-measuring parts_placement_teensy40_top.png and _bottom.png, scaled by the 2.54 mm pad pitch. No CAD from PJRC.",
+   "size": "35.56 x 17.78 mm, PCB 1.57 mm (dimensions_teensy40.png; the width is written '17.78 +/-0.6').",
+   "headers": "Two 14-hole rows along the long edges at 2.54 mm, rows 15.24 mm apart, finished holes 0.965 mm (34 in total). Per card10a: one row is GND, 0-12; the other is Vin, GND, 3.3V, 23-13. There are 5 holes across the end away from USB (On/Off, Program, GND, 3.3V, VBat) and one more hole beside the USB socket. Confirm the exact order on the rendered card. Bottom: 16 SMT pads, namely pins 24-33 (2.794 x 0.889), USB host D+/D- (3.048 x 1.016) and SDIO x8 (2.000 x 0.600). Header style is male-down when pins are fitted (sold separately, 2 x 14x1), bare holes otherwise.",
+   "mainParts": [
+    {
+     "name": "MCU, Cortex-M7 600 MHz",
+     "partNumber": "MIMXRT1062DVL6B (U1), MAPBGA196 10 x 10 mm",
+     "shapeKind": "bga-chip",
+     "source": "store page Design Changes; NXP datasheet p1; schematic40.png"
+    },
+    {
+     "name": "2 MB QSPI program flash",
+     "partNumber": "W25Q16JVUXIM (U3)",
+     "shapeKind": "small-ic-son-soic",
+     "source": "schematic40.png; datasheet link on store page"
+    },
+    {
+     "name": "Bootloader chip",
+     "partNumber": "GD32E230F8 (U2) since June 2022; MKL02Z32VFG4 before",
+     "shapeKind": "aqfn-qfn-chip",
+     "source": "store page Design Changes; schematic40.png"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "AP7366 (U4) since March 2022; TLV75733P before",
+     "shapeKind": "small-ic-son-soic",
+     "source": "store page Design Changes; schematic40.png"
+    },
+    {
+     "name": "USB socket",
+     "partNumber": "USB Micro-B (J1)",
+     "shapeKind": "usb-micro-b-socket",
+     "source": "schematic40.png; dimensions_teensy40.png"
+    },
+    {
+     "name": "Program button",
+     "partNumber": "S1",
+     "shapeKind": "tactile-button-small",
+     "source": "dimensions_teensy40.png; schematic40.png"
+    },
+    {
+     "name": "Crystals 24 MHz and 32.768 kHz",
+     "partNumber": "Y1, Y2",
+     "shapeKind": "crystal-smd",
+     "source": "schematic40.png"
+    },
+    {
+     "name": "Pin 13 LED and red bootloader LED",
+     "partNumber": "D3, D4",
+     "shapeKind": "led-0603",
+     "source": "schematic40.png; store page 'Red LED'"
+    },
+    {
+     "name": "Power path (P-MOSFET, 500 mA fuse, dual diodes)",
+     "partNumber": "DMG2305UX (Q1), F1 500 mA, BAS40-05V (D1/D2; BAT54C before March 2022)",
+     "shapeKind": "small-ic-son-soic",
+     "source": "schematic40.png; Design Changes"
+    },
+    {
+     "name": "Bottom SMT pads",
+     "partNumber": "pins 24-33, USB host, SDIO",
+     "shapeKind": "smt-pad-row-bottom",
+     "source": "store page Dimensions text; card10b"
+    }
+   ],
+   "traps": [
+    "Pins are 3.3 V only and not 5 V tolerant, including the analog pins (store page #digital/#analog; card).",
+    "Pin 13 is both the orange LED and SPI SCK (pins_arduino.h; schematic).",
+    "The Program button is not a reset button: it enters the bootloader (store page #programming).",
+    "VIN and VUSB are joined. Do not feed VIN while USB is plugged in unless the bottom pads are cut (store page #power; card10b).",
+    "The 3.3V pin has a 250 mA recommended maximum for external use. It is not meant as an input (store page; card).",
+    "Pins 24-33, the USB host and SD signals are bottom SMT pads, not breadboard pins. USB host on 4.0 has no power switch, so do not hot-plug (store page).",
+    "Code numbers are Teensy's own (0-39), not port names. A0 is pin 14.",
+    "On/Off and VBAT are not GPIO.",
+    "The schematic PNG shows parts that have since been replaced. Use the Design Changes list."
+   ],
+   "revisionsAndConflicts": [
+    "Design Changes (store page) vs schematic40.png: the schematic shows TLV75733P, BAT54C and MKL02Z32VFG4. Current production uses AP7366, BAS40-05V and GD32E230F8, plus MIMXRT1062DVL6B since Dec 2021 and R4 470K since Aug 2022.",
+    "Per-pin current: 'recommended maximum output current is 4mA' (store page) vs 'Current Output 10mA' (techspecs.html).",
+    "PWM: '31 PWM output pins' (store page) vs 'Total PWM Outputs 27' (techspecs.html). pins_arduino.h digitalPinHasPWM lists 31.",
+    "EEPROM: '1K (emulated)' (store page) vs '1080 (emu)' bytes (techspecs.html). Flash: '2 Mbyte' chip (spec table) vs '1984K' usable (bullets).",
+    "VIN: '3.6 to 5.5 volts' (card) vs '5V power may be applied' (store page). Before Aug 2022, start-up could fail when VUSB-VIN was below 4.1 V (Design Changes).",
+    "NXP's own datasheet URL (https://www.nxp.com/docs/en/data-sheet/IMXRT1060CEC.pdf) returned 404 to this client. PJRC's mirror is Rev. 4, 04/2024."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "Schema: no header style for bottom SMT pads (castellated is the closest but wrong). Needs a decision.",
+    "PJRC publishes no CAD. User-contributed forum models are not primary, so positions come from the PNG drawing and placement renders."
+   ]
+  },
+  {
+   "name": "Teensy 4.1",
+   "variantToModel": "TEENSY41 (with the DP83825I Ethernet PHY fitted; TEENSY41_NE leaves it off), as manufactured after March 2023. That means U1 MIMXRT1062DVJ6B (Jul 2021), U2 GD32E230F8 (Jun 2022), R7 470K (Aug 2022), and U4 TLV75533P, D1/D2 BAT54CTB6 and the new SD socket J2 (Mar 2023), per the store page Design Changes. Model without the optional bottom PSRAM/flash chips and without the Ethernet kit.",
+   "sources": [
+    {
+     "label": "Teensy 4.1 store page",
+     "url": "https://www.pjrc.com/store/teensy41.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "specs, pin behaviour, power, Design Changes (5 dated entries), hole diameters (0.965 x59, 0.762 x6), SD/USB host/Ethernet descriptions",
+     "opened": true
+    },
+    {
+     "label": "Pinout card front (rev 4)",
+     "url": "https://www.pjrc.com/teensy/card11a_rev4_web.pdf",
+     "kind": "pinout",
+     "format": "PDF",
+     "authorityFor": "printed labels, pin order 0-41, functions",
+     "opened": true
+    },
+    {
+     "label": "Pinout card back (rev 4)",
+     "url": "https://www.pjrc.com/teensy/card11b_rev4_web.pdf",
+     "kind": "pinout",
+     "format": "PDF",
+     "authorityFor": "bottom pads 42-54, SD and QSPI signals, USB host and Ethernet pad names, VIN/VUSB cut, 'not 5 volt tolerant'",
+     "opened": true
+    },
+    {
+     "label": "Dimension drawing",
+     "url": "https://www.pjrc.com/teensy/dimensions_teensy41.png",
+     "kind": "dimensions",
+     "format": "PNG, mm",
+     "authorityFor": "outline 60.96 x 17.78, PCB 1.57, USB host row, Ethernet 2x3 pad block, button, bottom features",
+     "opened": true
+    },
+    {
+     "label": "Schematic",
+     "url": "https://www.pjrc.com/teensy/schematic41.png",
+     "kind": "schematic",
+     "format": "PNG",
+     "authorityFor": "nets and designators (shows pre-2022 parts)",
+     "opened": true
+    },
+    {
+     "label": "Parts placement top",
+     "url": "https://www.pjrc.com/teensy/parts_placement_teensy41_top.png",
+     "kind": "dimensions",
+     "format": "PNG render",
+     "authorityFor": "positions of U1, U2-U6, J1, J2, Y1/Y2, S1, C33",
+     "opened": true
+    },
+    {
+     "label": "Parts placement bottom",
+     "url": "https://www.pjrc.com/teensy/parts_placement_teensy41_bottom.png",
+     "kind": "dimensions",
+     "format": "PNG render",
+     "authorityFor": "bottom PSRAM/flash footprints, pads",
+     "opened": true
+    },
+    {
+     "label": "March 2022 change photo",
+     "url": "https://www.pjrc.com/store/teensy41_changes_march2022.jpg",
+     "kind": "other",
+     "format": "JPEG",
+     "authorityFor": "visual of the regulator/diode change",
+     "opened": true
+    },
+    {
+     "label": "Teensy technical specs comparison",
+     "url": "https://www.pjrc.com/teensy/techspecs.html",
+     "kind": "reference",
+     "format": "HTML table",
+     "authorityFor": "IMXRT1062DVJ6, 10 mA current output, PWM total 31, EEPROM 4284 bytes",
+     "opened": true
+    },
+    {
+     "label": "NXP i.MX RT1060 datasheet Rev. 4 (PJRC mirror)",
+     "url": "https://www.pjrc.com/teensy/IMXRT1060CEC_rev4.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "absolute maximum, operating ranges, MAPBGA196 12 x 12 mm 0.8 pitch (DVJ6)",
+     "opened": true
+    },
+    {
+     "label": "Teensyduino core pins_arduino.h",
+     "url": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "ARDUINO_TEENSY41 code numbers 0-54, A14-A17 = 38-41, PWM list, defaults",
+     "opened": true
+    },
+    {
+     "label": "Teensyduino core core_pins.h",
+     "url": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/core_pins.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "pin to pad for ARDUINO_TEENSY41 (e.g. pin 34 = bit 29 on GPIO7, unlike 4.0)",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/pins_arduino.h gives NUM_DIGITAL_PINS 55, NUM_ANALOG_INPUTS 18, A0-A13 = 14-27 and A14-A17 = 38-41, and digitalPinHasPWM for ARDUINO_TEENSY41 (0-15, 18, 19, 22-25, 28, 29, 33, 36, 37, 42-47, 51, 54). Defaults are the same as 4.0 (SS 10, MOSI 11, MISO 12, SCK 13, SDA 18, SCL 19, Serial1 0/1, LED 13). https://github.com/PaulStoffregen/cores/blob/master/teensy4/core_pins.h has its own block '#elif defined(__IMXRT1062__) && defined(ARDUINO_TEENSY41)'. Pins 34-39 map to different pads than on Teensy 4.0.",
+   "positionsFrom": "drawing: https://www.pjrc.com/teensy/dimensions_teensy41.png (mm). It gives the outline, PCB 1.57, the hole grid, the 5-hole USB host row (13.97 and 11.43 offsets), the Ethernet 2x3 block (2.0 pitch), button and USB sizes, and bottom PSRAM/flash pad blocks. Read the remaining part centres by image-measuring parts_placement_teensy41_top.png and _bottom.png (600 px renders of a 60.96 mm board, about 9.8 px/mm). No CAD from PJRC.",
+   "size": "60.96 x 17.78 mm, PCB 1.57 mm (dimensions_teensy41.png).",
+   "headers": "Two 24-hole rows along the long edges at 2.54 mm, rows 15.24 apart, holes 0.965 mm. Per card11a: one row is GND, 0-12, 3.3V, 24-32; the other is Vin, GND, 3.3V, 23-13, GND, 41-33. Confirm on the rendered card. There are 5 holes across the end away from USB (VBAT, 3.3V, GND, Program, On/Off) and one more hole beside USB (59 holes of 0.965 in total). Inboard 5-hole USB host row at 2.54 (+5V, D-, D+, GND, GND). Ethernet 2x3 pads at 2.0 mm, 0.762 mm holes (TX+/TX-/RX+/RX-/LED/GND). A microSD socket J2 at the far end carries SDIO pins 42-47. Bottom: 7 SMT pads plus footprints for optional PSRAM/flash (pins 48-54 QSPI). Header style is male-down when pins are fitted (sold separately, 2 x 24x1).",
+   "mainParts": [
+    {
+     "name": "MCU, Cortex-M7 600 MHz",
+     "partNumber": "MIMXRT1062DVJ6B (U1), MAPBGA196 12 x 12 mm 0.8 pitch",
+     "shapeKind": "bga-chip",
+     "source": "Design Changes; NXP datasheet p1; schematic41.png"
+    },
+    {
+     "name": "8 MB QSPI program flash",
+     "partNumber": "W25Q64JVXGIM (U3)",
+     "shapeKind": "small-ic-son-soic",
+     "source": "schematic41.png; store page datasheet link"
+    },
+    {
+     "name": "Ethernet PHY 10/100",
+     "partNumber": "DP83825I (U6); absent on TEENSY41_NE",
+     "shapeKind": "aqfn-qfn-chip",
+     "source": "schematic41.png; store page"
+    },
+    {
+     "name": "USB host power switch",
+     "partNumber": "TPD3S014 (U5) + C33 100 uF",
+     "shapeKind": "small-ic-son-soic",
+     "source": "schematic41.png"
+    },
+    {
+     "name": "microSD socket",
+     "partNumber": "J2 (different part since March 2023)",
+     "shapeKind": "microsd-slot",
+     "source": "schematic41.png; Design Changes"
+    },
+    {
+     "name": "Bootloader chip",
+     "partNumber": "GD32E230F8 (U2) since June 2022; MKL02Z32VFG4 before",
+     "shapeKind": "aqfn-qfn-chip",
+     "source": "Design Changes; schematic41.png"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "TLV75533P (U4) since March 2023; NCV8186AMN330TAG Mar 2022 to Mar 2023; TLV75733P before",
+     "shapeKind": "small-ic-son-soic",
+     "source": "Design Changes"
+    },
+    {
+     "name": "USB socket",
+     "partNumber": "USB Micro-B (J1)",
+     "shapeKind": "usb-micro-b-socket",
+     "source": "schematic41.png; dimensions_teensy41.png"
+    },
+    {
+     "name": "Program button",
+     "partNumber": "S1",
+     "shapeKind": "tactile-button-small",
+     "source": "dimensions_teensy41.png"
+    },
+    {
+     "name": "Crystals 24 MHz and 32.768 kHz",
+     "partNumber": "Y1, Y2",
+     "shapeKind": "crystal-smd",
+     "source": "schematic41.png"
+    },
+    {
+     "name": "Optional PSRAM and flash footprints (bottom)",
+     "partNumber": "unpopulated by default",
+     "shapeKind": "small-ic-son-soic",
+     "source": "schematic41.png; parts_placement_teensy41_bottom.png"
+    },
+    {
+     "name": "Ethernet pad block",
+     "partNumber": "2x3 at 2.0 mm",
+     "shapeKind": "pin-header-2x3-2mm",
+     "source": "store page; dimensions_teensy41.png"
+    },
+    {
+     "name": "USB host pin row",
+     "partNumber": "5 pins at 2.54 mm",
+     "shapeKind": "male-pin-header-1xN",
+     "source": "store page; card11b"
+    }
+   ],
+   "traps": [
+    "Same as Teensy 4.0: pins are 3.3 V only, pin 13 is both the LED and SCK, Program is not reset, VIN and VUSB are joined, and the 3.3V pin has a 250 mA recommended maximum.",
+    "The Ethernet pads are 2.0 mm pitch, not 2.54. They need PJRC's kit (MagJack), and on the _NE version the PHY is missing.",
+    "The built-in microSD uses 4-bit SDIO on pins 42-47 (SD.begin(BUILTIN_SDCARD)), not the SPI pins.",
+    "Pins 34-41 sit at the far end of the long rows, numbered backwards (41..33 on one side).",
+    "The bottom PSRAM/flash footprints are empty by default. Pins 48-54 only matter if chips are soldered on.",
+    "The Power Consumption paragraph on the 4.1 page says 'Teensy 4.0 consumes approximately 100 mA'. That text was copied from the 4.0 page, so do not cite it for 4.1."
+   ],
+   "revisionsAndConflicts": [
+    "Design Changes: MIMXRT1062DVJ6B since Jul 2021; NCV8186AMN330TAG + BAS40-05V since Mar 2022; GD32E230F8 since Jun 2022; R7 470K since Aug 2022 (start-up below 3.8 V VUSB-VIN); TLV75533P + BAT54CTB6 + new SD socket since Mar 2023. schematic41.png still shows TLV75733P, BAT54C and MKL02Z32VFG4.",
+    "Per-pin current: 4 mA (store page) vs 10 mA (techspecs.html).",
+    "PWM: '35 PWM output pins' (store page) vs 'Total PWM Outputs 31' (techspecs.html). pins_arduino.h lists 35.",
+    "EEPROM: '4K (emulated)' (store page) vs '4284 (emu)' bytes (techspecs). Flash: 8 Mbyte chip vs 7936K usable.",
+    "Regulatory pages are split between SparkFun-made boards (after March 2025) and PJRC-made boards (before). No design change is listed for the move."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "Same schema decision as Teensy 4.0 for bottom SMT pads, plus the microSD socket and the 2.0 mm Ethernet block as new shapes.",
+    "No CAD from PJRC. Positions come from the drawing and placement renders."
+   ]
+  },
+  {
+   "name": "ST Nucleo-64 NUCLEO-F401RE",
+   "variantToModel": "NUCLEO-F401RE on the MB1136 board, newest board revision in UM1724 (expected C-0x; not checked because st.com was unreachable), default solder-bridge configuration as shipped. The MCU is the STM32F401RET6 in LQFP64 (STM32_open_pin_data board file: Mcu.Name STM32F401R(D-E)Tx, Package LQFP64; 84 MHz, 512 KB flash, 96 KB RAM, VDD 1.7-3.6 V in the MCU XML).",
+   "sources": [
+    {
+     "label": "UM1724 STM32 Nucleo-64 boards (MB1136) user manual",
+     "url": "https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+     "kind": "user-guide",
+     "format": "PDF",
+     "authorityFor": "ARDUINO and morpho pin tables per MCU, solder bridges, jumpers, power, board revisions, mechanical drawing. NOT OPENED: st.com timed out. The search index also lists https://www.st.com/resource/en/user_manual/DM00105823-.pdf (Rev 17, Sep 2025), which also timed out.",
+     "opened": false
+    },
+    {
+     "label": "NUCLEO-F401RE product page",
+     "url": "https://www.st.com/en/evaluation-tools/nucleo-f401re.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "links to UM1724, data brief, schematic pack, board manufacturing specifications (Gerber). NOT OPENED: st.com unreachable.",
+     "opened": false
+    },
+    {
+     "label": "STM32F401RE MCU product page (datasheet)",
+     "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32f401re.html",
+     "kind": "datasheet",
+     "format": "HTML to PDF",
+     "authorityFor": "absolute maximum, FT/TT pins, current per pin and total. NOT OPENED: st.com unreachable.",
+     "opened": false
+    },
+    {
+     "label": "stm32duino variant (pins)",
+     "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32F4xx/F401R(B-C-D-E)T/variant_NUCLEO_F401RE.cpp",
+     "kind": "code",
+     "format": "C++ (BSD-3-Clause, STMicroelectronics)",
+     "authorityFor": "code numbers D0-D51, A0-A5 = D46-D51, CN7/CN10 grouping, BOOT0 at D18",
+     "opened": true
+    },
+    {
+     "label": "stm32duino variant header",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F4xx/F401R%28B-C-D-E%29T/variant_NUCLEO_F401RE.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Serial = USART2 PA2/PA3 'Connected to ST-Link', LED_GREEN PA5, USER_BTN PC13, NUM_DIGITAL_PINS 52",
+     "opened": true
+    },
+    {
+     "label": "stm32duino core pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/cores/arduino/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "default SPI SS D10, MOSI D11, MISO D12, SCK D13, I2C SDA D14, SCL D15",
+     "opened": true
+    },
+    {
+     "label": "stm32duino PeripheralPins.c (F401R)",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F4xx/F401R%28B-C-D-E%29T/PeripheralPins.c",
+     "kind": "code",
+     "format": "C, generated from CubeMX DB 6.0.180",
+     "authorityFor": "ADC, PWM, I2C, SPI and UART functions per pin",
+     "opened": true
+    },
+    {
+     "label": "STM32_open_pin_data board file NUCLEO-F401RE",
+     "url": "https://github.com/STMicroelectronics/STM32_open_pin_data/blob/master/boards/A40_Nucleo_NUCLEO-F401RE_STM32F401RE_Board_AllConfig.ioc",
+     "kind": "code",
+     "format": "CubeMX .ioc text (BSD-3-Clause)",
+     "authorityFor": "ST's own labels: PA2/PA3 USART_TX/RX, PA5 LD2 [Green Led], PC13 B1 [Blue PushButton], PA13/PA14 SWD, PB3 SWO, PC14/15 LSE, PH0/PH1 HSE",
+     "opened": true
+    },
+    {
+     "label": "STM32_open_pin_data MCU XML STM32F401R(D-E)Tx",
+     "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32F401R%28D-E%29Tx.xml",
+     "kind": "reference",
+     "format": "XML",
+     "authorityFor": "which package pins exist (pin 30 = VCAP1, no PB11), core and memory, VDD range",
+     "opened": true
+    },
+    {
+     "label": "STM32F4xx-Nucleo BSP",
+     "url": "https://github.com/STMicroelectronics/stm32f4xx-nucleo-bsp/blob/main/stm32f4xx_nucleo.h",
+     "kind": "code",
+     "format": "C header (BSD-3-Clause)",
+     "authorityFor": "LED2 PA5, user button PC13, Arduino SPI on PA5/PA6/PA7",
+     "opened": true
+    },
+    {
+     "label": "Arm Mbed platform page (retired)",
+     "url": "https://os.mbed.com/platforms/ST-Nucleo-F401RE/",
+     "kind": "other",
+     "format": "redirect",
+     "authorityFor": "nothing: it now redirects to https://github.com/ArmMbed. Many tutorials still link it.",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32F4xx/F401R(B-C-D-E)T/variant_NUCLEO_F401RE.cpp: digitalPin[] maps D0 PA3, D1 PA2, D2 PA10, D3 PB3, D4 PB5, D5 PB4, D6 PB10, D7 PA8, D8 PA9, D9 PC7, D10 PB6, D11 PA7, D12 PA6, D13 PA5, D14 PB9, D15 PB8, then morpho CN7 (D16-D31) and CN10 (D32-D45), and A0-A5 = D46-D51 = PA0, PA1, PA4, PB0, PC1, PC0. The variant .h sets Serial = USART2 on PA2/PA3 to the ST-LINK, LED_GREEN PA5, USER_BTN PC13. cores/arduino/pins_arduino.h sets SPI SS/MOSI/MISO/SCK = D10/D11/D12/D13 and I2C SDA/SCL = D14/D15. ST's own pin labels: STM32_open_pin_data boards/A40_Nucleo_NUCLEO-F401RE_STM32F401RE_Board_AllConfig.ioc.",
+   "positionsFrom": "none so far. The UM1724 mechanical drawing and the st.com 'Board manufacturing specifications' (Gerber) could not be opened. Once a person downloads them, use the Gerber or drawing (and check its licence). The fallback is image measurement of an ST photo, using the 2.54 mm morpho pitch.",
+   "size": "not stated (UM1724 not opened)",
+   "headers": "NOT VERIFIED this session (UM1724 blocked). Expected from UM1724: ARDUINO Uno V3 female headers CN5 (10), CN6 (8, power), CN8 (6, A0-A5) and CN9 (8, D0-D7); ST morpho 2x19 male headers CN7 (left) and CN10 (right) at 2.54 mm, pins on both faces; in the ST-LINK area, CN1 Mini-USB, CN2 ST-LINK jumpers, CN4 SWD, and jumpers JP5 (power select) and JP6 (IDD). The stm32duino comments confirm the CN7/CN10 left and right column split and that BOOT0 sits on CN7.",
+   "mainParts": [
+    {
+     "name": "Target MCU",
+     "partNumber": "STM32F401RET6 (LQFP64)",
+     "shapeKind": "lqfp-chip",
+     "source": "STM32_open_pin_data board .ioc and MCU XML"
+    },
+    {
+     "name": "User LED LD2 (green) on PA5",
+     "partNumber": "LD2",
+     "shapeKind": "led-0603",
+     "source": ".ioc 'LD2 [Green Led]'; stm32f4xx_nucleo.h"
+    },
+    {
+     "name": "User button B1 (blue) on PC13",
+     "partNumber": "B1",
+     "shapeKind": "tactile-button-6mm",
+     "source": ".ioc 'B1 [Blue PushButton]'"
+    },
+    {
+     "name": "Reset button B2",
+     "partNumber": "B2 (unverified)",
+     "shapeKind": "tactile-button-6mm",
+     "source": "UM1724 (not opened)"
+    },
+    {
+     "name": "32.768 kHz LSE crystal on PC14/PC15",
+     "partNumber": "X2 (designator unverified)",
+     "shapeKind": "crystal-smd",
+     "source": ".ioc RCC_OSC32_IN/OUT"
+    },
+    {
+     "name": "ST-LINK/V2-1 debugger MCU",
+     "partNumber": "unverified (UM1724 not opened)",
+     "shapeKind": "lqfp-chip",
+     "source": "variant .h 'Connected to ST-Link'; part number needs UM1724"
+    },
+    {
+     "name": "ST-LINK USB socket",
+     "partNumber": "CN1 Mini-USB (unverified)",
+     "shapeKind": "usb-mini-b-socket",
+     "source": "UM1724 (not opened)"
+    },
+    {
+     "name": "ARDUINO female headers",
+     "partNumber": "CN5, CN6, CN8, CN9 (unverified)",
+     "shapeKind": "female-header-1xN",
+     "source": "UM1724 (not opened)"
+    },
+    {
+     "name": "ST morpho headers",
+     "partNumber": "CN7, CN10 2x19 (stm32duino comments)",
+     "shapeKind": "male-pin-header-2xN-both-sides",
+     "source": "variant_NUCLEO_F401RE.cpp comments"
+    },
+    {
+     "name": "Regulators (5 V from VIN, 3.3 V)",
+     "partNumber": "unverified (UM1724 not opened)",
+     "shapeKind": "small-ic-son-soic",
+     "source": "UM1724 (not opened)"
+    },
+    {
+     "name": "ST-LINK snap-off section",
+     "partNumber": "-",
+     "shapeKind": "snap-off-section",
+     "source": "UM1724 (not opened)"
+    }
+   ],
+   "traps": [
+    "D13 = PA5 is both the green user LED LD2 and SPI1 SCK (.ioc; stm32f4xx_nucleo.h; stm32duino).",
+    "Serial (USART2, PA2/PA3) goes to the ST-LINK virtual COM port. D0/D1 on the ARDUINO header depend on solder bridges and are expected to be disconnected by default. Confirm in UM1724's solder-bridge table before marking them.",
+    "PC14/PC15 (LSE crystal) and PH0/PH1 (HSE) are not on the morpho headers by default. The stm32duino F446RE comments say 'NC by default SB49/SB48/SB55 opened'; check the same for F401RE in UM1724.",
+    "PA13/PA14 are SWD and PB3 is SWO. Using them as GPIO breaks debugging.",
+    "BOOT0 is on a morpho pin (stm32duino D18 = NC/BOOT0). It is not GPIO.",
+    "Only some pins are 5 V tolerant (FT in the datasheet pin table). Analog inputs are 3.3 V max. Needs the datasheet.",
+    "Vendor name vs printed vs code: the port name (PA5) is ST's name, the ARDUINO silk label (D13) is the printed name, and stm32duino accepts both PA5 and D13.",
+    "STM32_open_pin_data also has a 'NUCLEO-F401RE2' board file. It is a second CubeMX board entry, not a different PCB as far as can be told.",
+    "Pinout links to os.mbed.com are dead (they redirect to github.com/ArmMbed)."
+   ],
+   "revisionsAndConflicts": [
+    "The stm32duino NUCLEO_F401RE variant maps D39 to PB_11, but the STM32F401RE LQFP64 has no PB11. ST's MCU XML gives pin 30 = VCAP1, the generic F401R variant lists no PB11, and PeripheralPins.c has no PB_11. The F446RE variant has NC at D39. Follow UM1724's morpho table for CN10 pin 18.",
+    "MB1136 board revisions (C-0x) differ in clock and solder-bridge defaults. The revision table needs UM1724.",
+    "The search index says UM1724 Rev 17 (Sep 2025) while an ST data brief listing it is Rev 23 (Oct 2026). The current revision must be checked on st.com."
+   ],
+   "difficulty": "large",
+   "blockers": [
+    "st.com timed out on every automated request (product pages, UM1724 PDF, MCU pages, wiki.st.com). The sandbox refused both browser-impersonation fetching and third-party mirrors. A person must download UM1724, the MB1136 schematic pack, the board manufacturing specifications and the STM32F401RE datasheet in a browser, and put them in the transfer folder.",
+    "Without UM1724 there is no verified board size, header positions, solder-bridge defaults or mechanical drawing.",
+    "Schema: morpho pins stick out on both faces, and no header style covers that."
+   ]
+  },
+  {
+   "name": "ST Nucleo-64 NUCLEO-F446RE",
+   "variantToModel": "NUCLEO-F446RE on the same MB1136 PCB as the F401RE, newest revision in UM1724, default solder bridges. The MCU is the STM32F446RET6 in LQFP64 (MCU XML: 180 MHz, 512 KB flash, 128 KB RAM, VDD 1.8-3.6 V). Build it after the F401RE by cloning that file and swapping the MCU tables, code variant and limits.",
+   "sources": [
+    {
+     "label": "UM1724 STM32 Nucleo-64 boards (MB1136) user manual",
+     "url": "https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf",
+     "kind": "user-guide",
+     "format": "PDF",
+     "authorityFor": "F446RE columns of the ARDUINO and morpho tables, solder bridges, mechanical drawing. NOT OPENED: st.com unreachable.",
+     "opened": false
+    },
+    {
+     "label": "NUCLEO-F446RE product page",
+     "url": "https://www.st.com/en/evaluation-tools/nucleo-f446re.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "documents and CAD resources. NOT OPENED: st.com unreachable.",
+     "opened": false
+    },
+    {
+     "label": "stm32duino variant (pins)",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F4xx/F446R%28C-E%29T/variant_NUCLEO_F446RE.cpp",
+     "kind": "code",
+     "format": "C++ (BSD-3-Clause)",
+     "authorityFor": "code numbers D0-D51. Comments: D13 = LD2; D23 = USER_BTN; D24 PC14, D25 PC15 and D26 PH0 'NC by default SB49/SB48/SB55 opened'; D39 NC",
+     "opened": true
+    },
+    {
+     "label": "stm32duino variant header",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F4xx/F446R%28C-E%29T/variant_NUCLEO_F446RE.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Serial = USART2 PA2/PA3 to the ST-LINK; tone/servo timers TIM6/TIM7",
+     "opened": true
+    },
+    {
+     "label": "stm32duino PeripheralPins.c (F446R)",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F4xx/F446R%28C-E%29T/PeripheralPins.c",
+     "kind": "code",
+     "format": "C, generated from CubeMX DB",
+     "authorityFor": "pin functions (more PWM alternatives than the F401)",
+     "opened": true
+    },
+    {
+     "label": "stm32duino core pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/cores/arduino/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "default SPI and I2C pins (D10-D13, D14/D15)",
+     "opened": true
+    },
+    {
+     "label": "STM32_open_pin_data board file NUCLEO-F446RE",
+     "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/boards/A42_Nucleo_NUCLEO-F446RE_STM32F446RE_Board_AllConfig.ioc",
+     "kind": "code",
+     "format": "CubeMX .ioc",
+     "authorityFor": "ST labels: PA5 LD2, PC13 B1, PA2/PA3 USART, SWD, SWO",
+     "opened": true
+    },
+    {
+     "label": "STM32_open_pin_data MCU XML STM32F446R(C-E)Tx",
+     "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32F446R%28C-E%29Tx.xml",
+     "kind": "reference",
+     "format": "XML",
+     "authorityFor": "package pins (pin 30 = VCAP_1), 180 MHz, memories, VDD 1.8-3.6 V",
+     "opened": true
+    },
+    {
+     "label": "STM32F4xx-Nucleo BSP",
+     "url": "https://github.com/STMicroelectronics/stm32f4xx-nucleo-bsp/blob/main/stm32f4xx_nucleo.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "LED2 PA5, button PC13",
+     "opened": true
+    },
+    {
+     "label": "Arm Mbed platform page (retired)",
+     "url": "https://os.mbed.com/platforms/ST-Nucleo-F446RE/",
+     "kind": "other",
+     "format": "redirect",
+     "authorityFor": "nothing: it redirects to https://github.com/ArmMbed",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F4xx/F446R%28C-E%29T/variant_NUCLEO_F446RE.cpp has the same D0-D51 order as the F401RE. Differences: D39 = NC (no PB11), and comments mark the PC14/PC15/PH0 bridges as open. Default buses come from cores/arduino/pins_arduino.h (SPI D10-D13, I2C D14/D15), and Serial = USART2 PA2/PA3 to the ST-LINK. ST labels are in boards/A42_Nucleo_NUCLEO-F446RE_STM32F446RE_Board_AllConfig.ioc.",
+   "positionsFrom": "none so far. It is the same MB1136 PCB as the F401RE, so it reuses the F401RE geometry once UM1724 or the Gerber is in hand.",
+   "size": "not stated (UM1724 not opened)",
+   "headers": "Same as NUCLEO-F401RE (MB1136): ARDUINO CN5/CN6/CN8/CN9 female and morpho CN7/CN10 2x19 male, not verified this session. Pin assignments come from the F446RE column of the UM1724 tables.",
+   "mainParts": [
+    {
+     "name": "Target MCU",
+     "partNumber": "STM32F446RET6 (LQFP64)",
+     "shapeKind": "lqfp-chip",
+     "source": "STM32_open_pin_data .ioc and MCU XML"
+    },
+    {
+     "name": "User LED LD2 (green) on PA5",
+     "partNumber": "LD2",
+     "shapeKind": "led-0603",
+     "source": ".ioc"
+    },
+    {
+     "name": "User button B1 (blue) on PC13",
+     "partNumber": "B1",
+     "shapeKind": "tactile-button-6mm",
+     "source": ".ioc"
+    },
+    {
+     "name": "ST-LINK USB, MCU, regulators, ARDUINO and morpho headers",
+     "partNumber": "same as NUCLEO-F401RE (unverified)",
+     "shapeKind": "usb-mini-b-socket / lqfp-chip / female-header-1xN / male-pin-header-2xN-both-sides",
+     "source": "UM1724 (not opened)"
+    }
+   ],
+   "traps": [
+    "All of the NUCLEO-F401RE traps apply (D13 is the LED and SCK, Serial goes to the ST-LINK, SWD pins, BOOT0, 5 V tolerance, dead Mbed links).",
+    "D39 / CN10 pin 18 is not a GPIO on the F446RE (VCAP_1 at package pin 30). Mark it do-not-use or not-connected per UM1724.",
+    "The F446RE runs at 180 MHz with voltage scale 1. Flash wait states and power numbers differ from the F401RE, so do not copy the F401RE limits.",
+    "STM32_open_pin_data also has a 'NUCLEO-F446RE2' board entry; check before treating it as a different PCB."
+   ],
+   "revisionsAndConflicts": [
+    "The stm32duino variants differ: F446RE D39 = NC while F401RE D39 = PB_11. Both MCUs lack PB11 in LQFP64 per ST's MCU XML, so the F401RE variant is the inconsistent one.",
+    "Analog labels differ between the variants (F446RE D0/D1 = A14/A15; F401RE D0/D1 = A13/A14 and D13 = A15). These are code-only aliases and need checking against UM1724, which may not show them.",
+    "MB1136 revision and UM1724 revision questions are the same as for the F401RE."
+   ],
+   "difficulty": "large",
+   "blockers": [
+    "Same st.com access blocker as the F401RE: UM1724, schematic pack, board manufacturing specifications and the STM32F446RE datasheet were not opened.",
+    "Depends on the F401RE file and on the same schema decision for morpho pins on both faces."
+   ]
+  }
+ ],
+ "openQuestions": [
+  "Schema: how should the micro:bit card-edge connector be modelled? Recommended: add header.style 'edge', and give each pin an optional span (number of 1.27 mm positions) and a 'bothFaces' flag, so rings, guard strips and unconnected back strips are represented truthfully.",
+  "Schema: add header.style 'male-both' (or 'male-up') for ST morpho pins, which stick out on top and bottom. Recommended: 'male-both'.",
+  "Schema: add header.style 'smt-pad' for bare signal pads on the underside (Teensy 4.0 pins 24-33, USB host, SD; Teensy 4.1 bottom pads). Recommended over reusing 'castellated'.",
+  "micro:bit: model V2.2x (current production) with geometry from the V2.00-labelled drawings and the back interface-chip area marked approximate, or model V2.00 exactly? Recommended: V2.2x, because the front, edge and outline are the same in every source and V2.2x is what people buy.",
+  "ST access: st.com blocks automated fetches from this server, and the sandbox refused impersonation and mirrors. Will the owner download UM1724 (newest revision), the MB1136 schematic pack, the board manufacturing specifications and both STM32 datasheets into the laptop transfer folder? Without them the two Nucleo boards cannot be built.",
+  "Teensy: model with pins fitted (male-down headers) or as bare holes? Recommended: with pins, which is how beginners use it on a breadboard, with the bare-hole version mentioned in the model note. Teensy 4.1: model TEENSY41 (Ethernet chip fitted). Recommended: yes.",
+  "micro:bit licence: the tech-site licence file says both CC BY-SA 4.0 (badge) and BY-NC-SA 4.0 (text). Positions are read as facts either way, but the credit line and the data-file licence should name it. The owner decides the wording, or asks the Foundation.",
+  "Which 'code' name for micro:bit pins: CODAL/MakeCode 'P0' or MicroPython 'pin0'? Recommended: 'P0', the edge name used in every Foundation document, with the MicroPython name in the note.",
+  "Nucleo D0/D1 (expected to be disconnected by default via solder bridges) and CN10-18 (no GPIO on F401RE/F446RE): mark them 'careful', 'do-not-use' or leave unconnected? This can only be decided once UM1724 confirms the defaults."
+ ]
+}

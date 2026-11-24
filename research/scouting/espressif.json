@@ -1,0 +1,1047 @@
+{
+ "group": "espressif",
+ "docsPattern": "Espressif's own kits all follow one documentation pattern. Each kit has an esp-dev-kits page at https://docs.espressif.com/projects/esp-dev-kits/en/latest/<chip>/<board>/index.html. That index links one user guide per board revision: user_guide.html is the current revision on C3 and C6, and user_guide_vX.Y.html covers older revisions. The S3 has only user_guide_v1.0.html and user_guide_v1.1.html; user_guide.html returns 404. Every newer user guide has the same sections in the same order:\n- Getting Started: Description of Components, Ordering Information and Contents and Packaging.\n- Hardware Reference: Block Diagram, Power Supply Options and Header Block. Header Block holds the J1 and J3 tables with columns No. / Name / Type / Function, plus footnotes and a Pin Layout image.\n- Hardware Revision Details.\n- Related Documents: chip datasheet, module datasheet, then on dl.espressif.com the Schematic PDF, PCB layout PDF, Dimensions PDF and Dimensions DXF.\n- Disclaimer and Copyright Notice.\nThe guide source is reStructuredText in github.com/espressif/esp-dev-kits/docs/en/<board>/, which each page's \"Edit on GitHub\" link points to.\n\nDatasheets are linked as www.espressif.com/sites/default/files/documentation/<name>.pdf. Those links now redirect to https://documentation.espressif.com/<name>.pdf. Module datasheets link the module's STEP 3D model and footprint DXF in their PCB Layout Recommendations section.\n\nPin numbers used in code come from espressif/arduino-esp32 variants/<chip>/pins_arduino.h. These are generic \"<CHIP> Dev Module\" variants; there is no per-DevKit variant. ESP-IDF has a per-chip GPIO page (GPIO Summary table and notes), an ADC oneshot page (Hardware Limitations) and an esptool Boot Mode Selection page.\n\nSome kits also have a Reference Design ZIP on Espressif's Centralized Documentation Platform (documentation.espressif.com). It contains the schematic source, the PADS board file, Gerbers, a BOM with part heights, and a placement (centroid) file. The S3 guide links one. ESP32-DevKitC-V4 also has one, but its guide does not link it. A filename lookup found none for C3-DevKitM-1 or C6-DevKitC-1.\n\nCompared with the ESP32-DevKitC V4 already done, the pattern holds:\n- Shared: same doc site and section types; dl.espressif.com schematic, layout, dimension PDF and DXF; module and chip datasheets; male 2.54 mm headers on both long edges with pin 1 at the antenna end; antenna overhanging the board end; no mounting holes; CP2102N bridge; Boot and EN buttons with two-transistor auto-program.\n- Different:\n  - Header IDs are J1/J3, not J2/J3.\n  - Table names are bare numbers (\"4\") on S3 and C6, \"IO4\" on C3 (V4 used \"IO34\").\n  - The regulator is SGM2212-3.3 SOT-223, not AMS1117.\n  - There is an addressable RGB LED (absent on V4).\n  - A second USB port wired to the chip's own USB (S3 micro-USB, C6 USB-C).\n  - Flash pins are not on the headers. On S3 octal-PSRAM variants, GPIO35-37 are on the headers but unusable.\n  - Strapping pins differ per chip.\n  - Several board revisions, each with its own user guide or schematic.\n  - DXF formats differ per board.",
+ "authorities": [
+  {
+   "factKind": "Exact variant, module, flash/PSRAM sizes, antenna type, EOL status",
+   "source": "User guide > Getting Started > Contents and Packaging > Ordering Information table; cross-check the Buy list at https://www.espressif.com/en/products/devkits (it still lists some variants the guide omits)",
+   "format": "HTML table",
+   "note": "S3 v1.0 guide adds SPI voltage and QD/OT (quad/octal) columns that v1.1 dropped"
+  },
+  {
+   "factKind": "Board revision differences",
+   "source": "User guide > Hardware Revision Details, plus the older user_guide_vX.Y.html pages and per-revision schematic links in Related Documents",
+   "format": "HTML",
+   "note": "C6 changes are tied to PW batch numbers printed only on wholesale cartons"
+  },
+  {
+   "factKind": "Header pin order, vendor pin name (= silkscreen text), pin type, alternate functions (ADCn_CHm, TOUCHn, SPI, UART, USB_D+/-, JTAG MTxx, RGB LED)",
+   "source": "User guide > Hardware Reference > Header Block > J1 and J3 tables and footnotes",
+   "format": "HTML tables",
+   "note": "Cross-check against the silkscreen text layer in the dimensions DXF and against the schematic connector symbols (CON22X1 / CON15X1_2P54 / CON16X1_2P54)"
+  },
+  {
+   "factKind": "Strapping pins and their boot effect",
+   "source": "Chip datasheet Section 3 Boot Configurations (Table 3-1 Default Configuration of Strapping Pins, Table 3-3 Chip Boot Mode Control); plain-language effects from the esptool Boot Mode Selection page per chip; C3/C6 user-guide footnotes",
+   "format": "PDF tables + HTML",
+   "note": "The S3 user guide has no strapping footnotes. Docs still say 'Strapping Pins', but the current datasheet section is '3 Boot Configurations'."
+  },
+  {
+   "factKind": "GPIO restrictions (SPI0/1 flash pins, USB-JTAG pins, octal PSRAM pins, RTC/LP pins, ADC channel per GPIO)",
+   "source": "ESP-IDF GPIO & RTC GPIO page per chip (GPIO Summary table + Note), and chip datasheet Section 2.3.4 'Restrictions for GPIOs'",
+   "format": "HTML table",
+   "note": ""
+  },
+  {
+   "factKind": "Pins taken by flash/PSRAM inside the module, 1.8 V pins",
+   "source": "Module datasheet Section 3 Pin Definitions notes (e.g. S3-WROOM-1 v1.8 p.12: IO35-IO37 taken by octal PSRAM; R16V modules run GPIO47/48 at 1.8 V); user-guide Note under Description of Components",
+   "format": "PDF",
+   "note": ""
+  },
+  {
+   "factKind": "On-board use of GPIOs (RGB LED, Boot button, UART bridge, native USB port)",
+   "source": "User guide Description of Components table; schematic net labels (RGB_CTRL, GPIOx, USB_DN/DP, U0TXD/U0RXD); silkscreen 'RGB@IOxx'",
+   "format": "HTML + PDF schematic (text extractable with pymupdf)",
+   "note": ""
+  },
+  {
+   "factKind": "Default bus pins and pin constants in code (TX/RX, SDA/SCL, SS/MOSI/MISO/SCK, A-pins, T-pins, PIN_RGB_LED)",
+   "source": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/<chip>/pins_arduino.h; board menu options (PSRAM, flash mode) in https://raw.githubusercontent.com/espressif/arduino-esp32/master/boards.txt",
+   "format": "C header / text",
+   "note": "Generic per-chip variant, not per-board"
+  },
+  {
+   "factKind": "ADC usability limits (ADC2 with Wi-Fi, ADC2 unsupported on C3)",
+   "source": "ESP-IDF ADC Oneshot Mode Driver page per chip > Hardware Limitations",
+   "format": "HTML",
+   "note": ""
+  },
+  {
+   "factKind": "Touch channels (S3 only)",
+   "source": "User guide Function column (TOUCHn) + Arduino T-constants + ESP-IDF cap_touch_sens page",
+   "format": "HTML / C header",
+   "note": "C3 and C6 have no touch or DAC functions listed"
+  },
+  {
+   "factKind": "Electrical limits (supply abs-max and recommended, ambient temperature, IOH/IOL, VIH/VIL, pull-up value)",
+   "source": "Module datasheet Section 6: Table 6-1 Absolute Maximum Ratings, Table 6-2 Recommended Operating Conditions, Table 6-3 DC Characteristics",
+   "format": "PDF tables",
+   "note": "Ambient temperature depends on module variant (S3 R8 octal-PSRAM modules: max 65 °C)"
+  },
+  {
+   "factKind": "Cumulative IO output current",
+   "source": "Chip datasheet Table 5-1 Absolute Maximum Ratings (S3 1500 mA, C3 1000 mA, C6 1000 mA)",
+   "format": "PDF table",
+   "note": ""
+  },
+  {
+   "factKind": "GPIO voltage tolerance in words",
+   "source": "ESP-FAQ Hardware design page (https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html), same as for DevKitC V4",
+   "format": "HTML",
+   "note": ""
+  },
+  {
+   "factKind": "Power options and warnings",
+   "source": "User guide > Power Supply Options (three mutually exclusive options); C6 also has the Current Measurement section about the J5 jumper",
+   "format": "HTML",
+   "note": "No Espressif document gives an input voltage range for the 5V header pin"
+  },
+  {
+   "factKind": "Part numbers of on-board chips and connectors",
+   "source": "Schematic PDF (part values printed next to reference designators); for S3 also the BOM in the Reference Design ZIP, which adds manufacturer, alternates and body height (H values)",
+   "format": "PDF / XLSX",
+   "note": ""
+  },
+  {
+   "factKind": "Board outline, width, length, row spacing, pin pitch, edge margins, antenna overhang",
+   "source": "Dimensions PDF (labelled numbers) for the facts; Dimensions DXF for geometry (BOARD_OUTLINE layer, origin at the board's bottom-left corner, USB end at y=0, units mm though INSUNITS is unset)",
+   "format": "PDF + DXF",
+   "note": "Use centreline vertices, not the bounding box (the outline is drawn with 0.127 mm line width)"
+  },
+  {
+   "factKind": "Part positions and footprints",
+   "source": "Best: Placement_*.html in the Reference Design ZIP (S3 only). Otherwise the DXF layers PLACEMENT_OUTLINE_TOP/BOTTOM (courtyards), PADLAYER_TOP (pads) and text layers (reference designators). PCB layout PDF as a visual check",
+   "format": "HTML table / DXF / PDF",
+   "note": ""
+  },
+  {
+   "factKind": "Module body size and antenna area",
+   "source": "Module datasheet Section 10 Module Dimensions and Table 1-1 size column; STEP model link in the module datasheet's PCB layout section",
+   "format": "PDF / STEP",
+   "note": ""
+  },
+  {
+   "factKind": "Board thickness, solder-mask and silkscreen colour",
+   "source": "BOM 'PCB' line in the Reference Design ZIP (S3: 62.74*25.4*1.6mm, matte black mask, white silkscreen, ENIG)",
+   "format": "XLSX",
+   "note": "Not stated in any document for C3 or C6"
+  },
+  {
+   "factKind": "Licence of files",
+   "source": "Title blocks of the PCB layout, dimension PDF/DXF and schematic; esp-dev-kits README 'Open Source Licensing'; Disclaimer and Copyright Notice page",
+   "format": "PDF/DXF text, Markdown, HTML",
+   "note": ""
+  }
+ ],
+ "procedure": [
+  "1. Open https://docs.espressif.com/projects/esp-dev-kits/en/latest/<chip>/index.html (chip = esp32s3, esp32c3, esp32c6...). Follow the board to its index.html and list every user guide it links (user_guide.html and/or user_guide_vX.Y.html). Fetch each with a small HTML-to-text script that writes one line per table row.",
+  "2. Pick the variant. Read Ordering Information in the current guide and Hardware Revision Details in every guide. Compare with the Buy table at https://www.espressif.com/en/products/devkits. Choose the latest board revision and the main non-EOL part number. Record the module part number, flash, PSRAM (quad or octal), antenna, and which revision moved which pin.",
+  "3. Copy the J1 and J3 tables as given (No., Name, Type, Function) with their footnotes. Name is the printed text. Pin 1 of both headers is at the antenna end; J1 is on the left with the antenna pointing up.",
+  "4. Download every Related Documents file into a fresh directory each: schematic PDF(s), PCB layout PDF, Dimensions PDF, Dimensions DXF. Note the date or revision in each filename and title block. Note when the Header Block text links a different schematic than Related Documents.",
+  "5. Look for a Reference Design ZIP on Espressif's documentation platform. The user-guide link (documentation.espressif.com/<Board>_Reference_Design.zip) is a JavaScript page; a plain fetch returns a 15 KB HTML shell. A script can GET https://documentation.espressif.com/api/docCenter/getDocumentByFilePath?filePath=<Board>_Reference_Design.zip&requirePDF=true to get result.id, then download https://documentation.espressif.com/api/resource/doc/file/<id>/FILE/<filename>. This is an undocumented route; otherwise download it in a browser. List the ZIP contents and extract only the .html placement, .xlsx BOM and .asc files. Known to exist: ESP32-S3-DevKitC-1 (id 0wyBg1eV) and ESP32-DevKitC-V4 (id Wb1W49Yx). Not found by name: C3-DevKitM-1, C6-DevKitC-1.",
+  "6. Part numbers: extract schematic text with pymupdf (get_text). Pair each reference designator with the value printed after it (U2 SGM2212-3.3XKC3G/TR, U3 CP2102N-A02-GQFN28, D6 SK68XXMINI-HS or WS2812B, SW1/SW2 NTC013-AT1J-A160T, J2/J4 MICRO USB or USB_TYPEC_16P_F, and so on). Render the schematic page to PNG to check what any 0 Ω '(NC)' option resistor does. If a BOM exists, take manufacturer part numbers and body heights (H values) from its Description column.",
+  "7. Geometry from the DXF, parsed with ezdxf in a uv environment:\n   a. Board outline: centreline vertices on BOARD_OUTLINE. Read the corner radius from where the straight edges begin.\n   b. Header pads and pin 1: PADLAYER_TOP.\n   c. Part outlines: PLACEMENT_OUTLINE_TOP/BOTTOM.\n   d. Silkscreen and reference-designator text: LAYNR3 / LAYNR4 / TEXT_1.\n   e. Antenna area beyond the board edge: a rectangle labelled MINI-ANT-TYPEB/TYPED on layer TOP/Top.\n   Check every number against the labelled values in the Dimensions PDF (render it to PNG). Convert to centre origin: x' = x - W/2 and y' = y - L/2, then map to the project's x/z axes.",
+  "8. If a placement file exists, use its PositionX/Y, Layer and Orient for every part. These are footprint origins, often pin 1 for headers and the module, not body centres. Take body centres and footprints from the DXF part outlines or the module datasheet.",
+  "9. Module: open the module datasheet. Read Table 1-1 (sizes, flash/PSRAM type, ambient temperature by variant), the Section 3 pin-definition notes (pins used by PSRAM, 1.8 V pins), Section 6 tables 6-1/6-2/6-3 (limits), and Section 10 (dimensions). Record the STEP model link, but do not copy the model.",
+  "10. Chip datasheet: Section 3 Boot Configurations (Table 3-1 strapping pins and defaults, Table 3-3 boot mode), Section 2.3.4 Restrictions for GPIOs, and Table 5-1 cumulative IO output current.",
+  "11. Code pins: open https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/<chip>/pins_arduino.h and copy TX/RX, SDA/SCL, SS/MOSI/MISO/SCK, A-pins, T-pins and PIN_RGB_LED, with line numbers. Compare PIN_RGB_LED with the board's RGB LED pin. Check boards.txt for the <chip> menus (PSRAM, FlashMode, CDCOnBoot).",
+  "12. ESP-IDF pages for the chip:\n   a. GPIO (gpio.html): GPIO Summary table and notes on SPI0/1, USB-JTAG and octal pins.\n   b. adc/adc_oneshot.html: Hardware Limitations.\n   c. LEDC and the GPIO matrix sentence ('peripheral output signals can be routed to any GPIO pin'): the source for PWM on every output GPIO.\n   d. cap_touch_sens.html: S3 only.\n   Then open the esptool Boot Mode Selection page for the chip.",
+  "13. Mark warnings per pin:\n   - strapping pins;\n   - Boot-button pin;\n   - RGB LED pin;\n   - UART0 TX/RX to the CP2102N;\n   - native USB D-/D+ (and whether they reach a connector, from the schematic);\n   - JTAG pins;\n   - pins lost to octal PSRAM or flash on the chosen variant;\n   - 1.8 V pins;\n   - NC header pins.",
+  "14. Licence check: read the title block of every drawing for 'Proprietary' or 'Confidential and Proprietary'. Read the esp-dev-kits README licensing section and the Disclaimer page. Record which file each fact came from, so no vendor file is copied.",
+  "15. Write conflicts. At least: the outline length in the drawing vs the DXF geometry; two schematic links that differ; ordering tables vs the product page; Arduino defaults vs board wiring; section-name drift ('Strapping Pins' vs 'Boot Configurations')."
+ ],
+ "licence": "No open licence was found on Espressif's board hardware files, which are on dl.espressif.com and in the documentation platform ZIP:\n- 'Proprietary' title block: the S3 dimension drawing and DXF v1.0 and v1.1 (DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf/.dxf: 'Rev 1.1 ... Proprietary'), the S3 PCB layout v1.1, and the C6 PCB layout v1.1.\n- 'Confidential and Proprietary': the C3 PCB layout (PCB_ESP32-C3-DEVKITM-1_V1_20200915AA.pdf) and the C6 PCB layout v1.2.\n- 'Proprietary' on the C6 schematic v1.4. The S3 and C3 schematics and the C3/C6 dimension PDFs carry no licence text.\n- The S3 and DevKitC-V4 Reference Design ZIPs contain no licence file; the V4 README.pdf lists only tools and revision history.\n- Module datasheets end with 'Copyright © 2026 Espressif Systems (Shanghai) Co., Ltd. All rights reserved.' The esp-dev-kits Disclaimer page (https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/disclaimer-and-copyright.html) says 'No licenses express or implied, by estoppel or otherwise, to any intellectual property rights are granted herein.'\n\nThe esp-dev-kits GitHub repository is different. Its README (https://raw.githubusercontent.com/espressif/esp-dev-kits/master/README.md, section 'Open Source Licensing') says code is Apache-2.0 and 'All documentation content in this repository (including text, diagrams, and images) is licensed under ... CC BY-SA 4.0'. That covers the user-guide text, pin-layout images and annotated photos built from the repo, but not the dl.espressif.com PDFs/DXFs or the ZIP.\n\narduino-esp32 is LGPL-2.1 (LICENSE.md).\n\nPractical rule, as for DevKitC V4: read dimensions and part positions from the drawings as facts, link the files, never copy them. If a user-guide image or text is ever reused, CC BY-SA 4.0 applies: attribution, licence link and share-alike.",
+ "pitfalls": [
+  "Datasheet links on the docs pages (www.espressif.com/sites/default/files/documentation/X.pdf) now redirect to https://documentation.espressif.com/X.pdf. Record the final URL and the version printed on page 1.",
+  "The S3 'Reference Design (ZIP)' link opens a JavaScript page. A plain download returns a 15 KB HTML shell, not a ZIP; see procedure step 5.",
+  "User guide filenames vary by board. The S3 has only user_guide_v1.0.html and user_guide_v1.1.html (user_guide.html is 404). On C6, user_guide.html is v1.2 and user_guide_v1.1.html is the old one. Old ESP-IDF hw-reference board URLs redirect to esp-dev-kits for S3 and C3; the C6 one returns 404.",
+  "DXF formats differ per board:\n- S3: AutoCAD 2013 format with lightweight polylines and named layers.\n- C3: old R12-style POLYLINEs; ezdxf prints many 'non-unique entity handle' warnings, which are harmless.\n- C6 v1.2: silk and pad blocks only, in an offset coordinate frame, plus 8 DIMENSION entities.\n- C6 v1.1: full layers but 52 MB.\nINSUNITS is unset in all of them; the units are mm, confirmed by the labelled dimensions.",
+  "BOARD_OUTLINE polylines are drawn 0.127 mm wide. Take sizes from vertex coordinates, not from bounding boxes, which come out 0.127 mm too large.",
+  "Placement-file coordinates are footprint origins, not body centres. On the S3, J1 at (1.270, 61.300) is header pin 1 and the module U4 at (3.750, 61.650) is its corner. Headers are listed on layer 'Bottom' because their housings sit under the board with the pins pointing down.",
+  "The antenna end of every module hangs over the board edge: S3 about 6.3 mm, C6 6.35 mm, C3 about 5.3 mm. The board outline alone is not the model's footprint.",
+  "None of these boards has mounting holes. The DRILLHOLE layer holds only the USB connector legs.",
+  "Silkscreen labels sit beside or below their pads. Take pin order from the user-guide tables, not from where the labels sit in an image.",
+  "Arduino variants are per chip, not per board, so their defaults can contradict the board:\n- S3 PIN_RGB_LED is 48, but v1.1 boards use GPIO38.\n- C3 SDA=8 and SCL=9 land on the RGB LED and Boot button strapping pins.",
+  "Strapping pins differ per chip, and the S3 user guide does not flag them:\n- S3: GPIO0, 3, 45, 46.\n- C3: GPIO2, 8, 9.\n- C6: MTMS=GPIO4, MTDI=GPIO5, GPIO8, 9, 15.\n- ESP32 (V4) was GPIO0, 2, 5, 12, 15.",
+  "The guides and esptool say 'Strapping Pins', but the current chip datasheets name the section '3 Boot Configurations'. Cite the table number (Table 3-1).",
+  "On S3 kits with octal PSRAM or octal flash (every non-EOL S3 variant), GPIO35-37 are on header J3 (pins 11-13) but cannot be used. On R16V/WROOM-2 kits, GPIO47 and GPIO48 run at 1.8 V.",
+  "The S3 and C6 have two identical-looking USB connectors. Silkscreen 'UART' is the CP2102N bridge; 'USB' is the chip's own USB on GPIO19/20 (S3) or GPIO12/13 (C6). On C3, GPIO18/19 (USB D-/D+) reach only the headers: the 0 Ω links R2/R3 to the micro-USB connector are not fitted.",
+  "No Espressif document gives an input voltage range for the 5V header pin. Only 'three mutually exclusive ways' to power the board are stated. The S3 BOM describes the LDO as Input.max=20 V, but that is a part rating, not a board specification.",
+  "Part heights are stated only where a BOM exists (S3). C3 and C6 use the same part numbers (SGM2212-3.3, CP2102N-A02-GQFN28, NTC013-AT1J-A160T, 1N5819HW-7-F), so the S3 BOM heights can be reused only if the owner accepts a cross-board source.",
+  "pdftotext and pdftoppm are not installed. Use pymupdf in a uv environment for text and rendering, and ezdxf for DXF and openpyxl for XLSX the same way. Probing the documentation platform's POST search API was blocked by the permission system; only GET lookups by exact filename were used."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "shielded radio module with PCB antenna (WROOM size)",
+   "description": "Metal-can Wi-Fi/BLE module with a PCB-antenna tongue that overhangs the board end. Modelled as a can plus a thin antenna slab. Pads are on the underside.",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1 (ESP32-S3-WROOM-1 / WROOM-2)",
+    "ESP32-C6-DevKitC-1 (ESP32-C6-WROOM-1)",
+    "ESP32-DevKitC V4 (WROOM-32E, different size)"
+   ],
+   "typicalSizeMm": "18.0 x 25.5 x 3.1 (ESP32-S3-WROOM-1 v1.8 Table 1-1 and Fig. 10-1; ESP32-S3-WROOM-2 v1.7 Fig. 10-1; ESP32-C6-WROOM-1 v1.4 Table 1-1). Overhang beyond the board edge: 6.35 (C6 dimension drawing); S3 DXF antenna area 62.84..69.15 vs board edge 62.865, about 6.3"
+  },
+  {
+   "kind": "small shielded radio module with PCB antenna (MINI size)",
+   "description": "Small metal-can module with LGA pads and an antenna that overhangs the board end",
+   "usedBy": [
+    "ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1-N4X)"
+   ],
+   "typicalSizeMm": "13.2 x 16.6 x 2.4 (ESP32-C3-MINI-1 datasheet v2.2 Table 1-1 and Fig. 10-1). Overhang about 5.3 (DXF antenna area 38.87..44.25 vs board edge 38.91)"
+  },
+  {
+   "kind": "shielded radio module with u.FL antenna connector",
+   "description": "Shorter module with a u.FL socket instead of a PCB antenna; only on the 1U kit variants",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1U (WROOM-1U)",
+    "ESP32-C3-MINI-1U (not in the current C3 kit ordering table)",
+    "ESP32-C6-WROOM-1U (not in the C6 ordering table)"
+   ],
+   "typicalSizeMm": "18.0 x 19.2 x 3.2 (S3-WROOM-1U and C6-WROOM-1U datasheets); 13.2 x 12.5 x 2.4 (C3-MINI-1U)"
+  },
+  {
+   "kind": "male pin header strip, single row, 2.54 mm, pins down",
+   "description": "Through-hole headers along both long edges, housing under the board, rows 22.86 mm apart and 1.27 mm in from each long edge",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1 (2 x 22, CON22X1)",
+    "ESP32-C3-DevKitM-1 (2 x 15, CON15X1_2P54)",
+    "ESP32-C6-DevKitC-1 (2 x 16, CON16X1_2P54)"
+   ],
+   "typicalSizeMm": "Pitch 2.54, row spacing 22.86, edge margin 1.27 (all three dimension drawings); housing and pin heights not stated"
+  },
+  {
+   "kind": "micro-USB socket (Micro-B, SMD with through-hole legs)",
+   "description": "Mid-mount micro-B receptacle at the board end; the shell overhangs the edge slightly",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1 (J2 UART, J4 USB)",
+    "ESP32-C3-DevKitM-1 (J2)"
+   ],
+   "typicalSizeMm": "Height 3.0 (S3 BOM: 敏乐 1110-205001 'H3.0') or 2.61 (alternate U-wilcome I42-0531-3121); footprint courtyard 8.2 x 5.3 (S3 DXF PLACEMENT_OUTLINE_TOP)"
+  },
+  {
+   "kind": "USB-C socket (16-pin)",
+   "description": "USB Type-C receptacle at the board end",
+   "usedBy": [
+    "ESP32-C6-DevKitC-1 (J2 UART, J4 USB; footprint USB_TYPEC_16P_F)"
+   ],
+   "typicalSizeMm": "not stated (no BOM published; footprint only in the C6 v1.1 DXF)"
+  },
+  {
+   "kind": "tactile button, SMD 4-pad",
+   "description": "Boot and Reset (EN/CHIP_PU) push buttons",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1",
+    "ESP32-C3-DevKitM-1",
+    "ESP32-C6-DevKitC-1 (all NTC013-AT1J-A160T)"
+   ],
+   "typicalSizeMm": "4.2 x 3.2 x 2.5 (S3 BOM line 18)"
+  },
+  {
+   "kind": "addressable RGB LED",
+   "description": "WS2812-type one-wire RGB LED driven by one GPIO",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1 (D6, footprint LED3535B)",
+    "ESP32-C3-DevKitM-1 (D6 SK68XXMINI-HS)",
+    "ESP32-C6-DevKitC-1 (D6 WS2812B)"
+   ],
+   "typicalSizeMm": "3.5 x 3.5 x 1.9 (S3 BOM: '3535, H1.9', Worldsemi WS2812B-Mini-V3); C6 WS2812B package not stated"
+  },
+  {
+   "kind": "SOT-223 regulator",
+   "description": "5 V to 3.3 V LDO",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1",
+    "ESP32-C3-DevKitM-1",
+    "ESP32-C6-DevKitC-1 (all U2 SGM2212-3.3XKC3G/TR)",
+    "ESP32-DevKitC V4 (AMS1117-3.3)"
+   ],
+   "typicalSizeMm": "Height 1.8 (S3 BOM line 19); width and length not stated by Espressif"
+  },
+  {
+   "kind": "QFN chip",
+   "description": "USB-to-UART bridge",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1",
+    "ESP32-C3-DevKitM-1",
+    "ESP32-C6-DevKitC-1 (all U3 CP2102N-A02-GQFN28)"
+   ],
+   "typicalSizeMm": "5 x 5 x 0.8 (S3 BOM: footprint QFN28_0P5_5, 'H0.8')"
+  },
+  {
+   "kind": "LED (0603 SMD)",
+   "description": "Red power-on LED",
+   "usedBy": [
+    "all three (D5)"
+   ],
+   "typicalSizeMm": "1.6 x 0.8 x 0.6 (S3 BOM: LED0603, NationStar FC-DA1608HRK-620D, H0.6)"
+  },
+  {
+   "kind": "SOD-123 diode",
+   "description": "Schottky diodes in the USB power paths",
+   "usedBy": [
+    "all three (1N5819HW-7-F)"
+   ],
+   "typicalSizeMm": "Height 1.35 (S3 BOM line 11); footprint size not stated"
+  },
+  {
+   "kind": "SOT-23 transistor",
+   "description": "Auto-program transistors on DTR/RTS",
+   "usedBy": [
+    "ESP32-S3-DevKitC-1 and ESP32-C3-DevKitM-1 (Q1/Q2 L8050QLT1G)",
+    "ESP32-C6-DevKitC-1 (U6 BC847BDW1T1G dual NPN, SOT-363 class)"
+   ],
+   "typicalSizeMm": "Height 1.11 (S3 BOM line 17); C6 part not stated"
+  },
+  {
+   "kind": "2-pin jumper header with shunt",
+   "description": "J5 current-measurement jumper between the 3.3 V rail and the module",
+   "usedBy": [
+    "ESP32-C6-DevKitC-1"
+   ],
+   "typicalSizeMm": "2.54 pitch (schematic JUMPER-2.54MM). Straight on v1.1, 'curved' (right-angle) from PW-2023-02-0139 per the user guide; height not stated"
+  },
+  {
+   "kind": "SOD-523 ESD diode and 0402/0603 passives (optional detail)",
+   "description": "Small parts; can be skipped or shown as flat blocks",
+   "usedBy": [
+    "all three"
+   ],
+   "typicalSizeMm": "SOD-523 H0.7, 0402 H0.35-0.5, 0603 H0.45-0.8 (S3 BOM)"
+  }
+ ],
+ "boards": [
+  {
+   "name": "ESP32-S3-DevKitC-1",
+   "variantToModel": "ESP32-S3-DevKitC-1-N16R8, board v1.1 (ESP32-S3-WROOM-1-N16R8: 16 MB quad flash, 8 MB octal PSRAM, PCB antenna). It is the first WROOM-1 non-EOL entry in the v1.1 Ordering Information, it is sold today (espressif.com devkits Buy table), and v1.1 is the current revision with the RGB LED on GPIO38. Every non-EOL variant (N16R8, N8R8, 1U-N16R8, N32R16V) has octal PSRAM, so GPIO35-37 are unusable on all of them; show the EOL N8/N8R2 exception as a note. Treat v1.0 (RGB on GPIO48) as a revision conflict, not a second page.",
+   "sources": [
+    {
+     "label": "ESP32-S3-DevKitC-1 index (esp-dev-kits latest)",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "List of user guides per revision",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3-DevKitC-1 v1.1 user guide",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Ordering table, components, RGB LED on GPIO38, octal note (GPIO35-37), power options, J1/J3 tables (22 pins each), revision note (v1.0 GPIO48 vs v1.1 GPIO38), Related Documents links",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3-DevKitC-1 v1.0 user guide",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "v1.0 differences: RGB LED on GPIO48, ordering with SPI voltage and QD/OT columns (N8R8, N32R16V 1.8 V, 1U-N8R8), v1.0 file links",
+     "opened": true
+    },
+    {
+     "label": "Schematic v1.1, dated 2022-11-30 (Related Documents; also inside the Reference Design ZIP)",
+     "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+     "kind": "schematic",
+     "format": "PDF, 2 pages, text extractable",
+     "authorityFor": "Part numbers and net names (RGB_CTRL = GPIO38, USB_DN/DP, U0TXD/U0RXD, CP2102N, SGM2212, SK68XXMINI-HS, L8050QLT1G, NTC013)",
+     "opened": true
+    },
+    {
+     "label": "Schematic v1.1, dated 2022-04-13 (linked from the Header Block text)",
+     "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf",
+     "kind": "schematic",
+     "format": "PDF, 2 pages",
+     "authorityFor": "Same circuit; differs only in the title-block date and an 'IO2' label in the auto-program truth table",
+     "opened": true
+    },
+    {
+     "label": "PCB layout v1.1 (2022-04-29)",
+     "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+     "kind": "other",
+     "format": "PDF, 5 pages",
+     "authorityFor": "Visual check of placement per layer; title block 'Proprietary'",
+     "opened": true
+    },
+    {
+     "label": "Dimensions drawing v1.1 (PDF)",
+     "url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+     "kind": "dimensions",
+     "format": "PDF, 1 page, image only (no text layer)",
+     "authorityFor": "62.74 x 25.40 mm, 1.27 edge margins, 2.54 pitch, 8.00 from last pin to USB edge, antenna overhang outline, silkscreen labels including 'RGB@IO38'; title block 'Proprietary'",
+     "opened": true
+    },
+    {
+     "label": "Dimensions source file v1.1 (DXF)",
+     "url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf",
+     "kind": "cad",
+     "format": "DXF AC1027 (LWPOLYLINE/TEXT/SOLID), 744 KB",
+     "authorityFor": "Outline (BOARD_OUTLINE 25.4 x 62.865 centreline, 0.5 mm corner radius), pads, part courtyards (PLACEMENT_OUTLINE_TOP/BOTTOM), silkscreen and reference-designator text, antenna area (layer TOP, x 3.75..21.75, y 62.84..69.15)",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3-DevKitC-1 Reference Design ZIP (official link: a JavaScript page)",
+     "url": "https://documentation.espressif.com/ESP32-S3-DevKitC-1_Reference_Design.zip",
+     "kind": "cad",
+     "format": "HTML app shell; triggers the ZIP download in a browser",
+     "authorityFor": "Official location of the reference design (CDP doc TCD000001079, revision date 2026-06-17)",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3-DevKitC-1 Reference Design ZIP (direct file via the documentation platform API)",
+     "url": "https://documentation.espressif.com/api/resource/doc/file/0wyBg1eV/FILE/ESP32-S3-DevKitC-1_Reference_Design.zip",
+     "kind": "cad",
+     "format": "ZIP 3.4 MB: OrCAD .DSN + PDF schematic, PADS .pcb/.asc board file (metric ASCII), Gerber ZIP, fabrication .xls, BOM(V0.3) .xlsx, Assemble PDF, Placement_ESP32-S3-DevKitC-1_V1.1_20220429.html",
+     "authorityFor": "Part positions (48 parts: RefDes, PartDecal, Layer, Orient, PositionX/Y mm from the bottom-left corner); BOM part numbers, alternates and body heights; PCB 2-layer 62.74*25.4*1.6 mm, matte black solder mask, white silkscreen, ENIG",
+     "opened": true
+    },
+    {
+     "label": "v1.0 schematic / PCB layout / dimensions PDF / DXF (2021-03-12)",
+     "url": "https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.dxf",
+     "kind": "dimensions",
+     "format": "DXF R12 plus companions SCH_ESP32-S3-DEVKITC-1_V1_20210312C.pdf, PCB_ESP32-S3-DevKitC-1_V1_20210312CB.pdf, DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf (all opened, HTTP 200)",
+     "authorityFor": "v1.0: same outline and labels, silkscreen 'RGB@IO48', schematic RGB_CTRL = GPIO48",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3 Series Datasheet v2.2",
+     "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 87 pages",
+     "authorityFor": "Strapping pins (Table 3-1, p.32: GPIO0 weak pull-up, GPIO3 floating, GPIO45 and GPIO46 weak pull-down), boot mode (Table 3-3), VDD_SPI by GPIO45 (Table 3-4), JTAG source by GPIO3 (Table 3-5), GPIO restrictions (2.3.4), abs-max input 3.6 V and cumulative IO output 1500 mA (Table 5-1, p.64), IOH 40 mA / IOL 28 mA (Table 5-4, p.65)",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8",
+     "url": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 53 pages",
+     "authorityFor": "Module variants and sizes (Table 1-1: N16R8 = 16 MB quad + 8 MB octal, -40..65 °C, 18.0 x 25.5 x 3.1); p.12 notes: IO35-37 taken by octal PSRAM, GPIO47/48 at 1.8 V on R16V; Table 6-1 VDD33 -0.3..3.6 V; Table 6-2 3.0/3.3/3.6 V, 0.5 A; Table 6-3 DC; Section 10 dimensions; STEP and footprint links (p.45)",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3-WROOM-2 Datasheet v1.7",
+     "url": "https://documentation.espressif.com/esp32-s3-wroom-2_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 50 pages",
+     "authorityFor": "N32R16V variant: octal flash and PSRAM; module pads at the IO35-37 positions are NC (pin layout p.10); GPIO47/48 at 1.8 V (p.12); 18 x 25.5 x 3.1",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3-WROOM-1 STEP model (module only)",
+     "url": "https://www.espressif.com/sites/default/files/3dmodel/ESP32-S3-WROOM-1_20211021.STEP",
+     "kind": "cad",
+     "format": "STEP AP214, 6.2 MB",
+     "authorityFor": "Module 3D shape reference (link only, never copy)",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variants/esp32s3/pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32s3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header, 69 lines",
+     "authorityFor": "PIN_RGB_LED 48 (line 13, with a comment about a 'board design bug' and using 38), TX 43, RX 44, SDA 8, SCL 9, SS 10, MOSI 11, MISO 13, SCK 12, A0-A19 = GPIO1-20, T1-T14 = GPIO1-14",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 boards.txt",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "esp32s3 = 'ESP32S3 Dev Module', variant esp32s3; PSRAM menu (Disabled / QSPI PSRAM / OPI PSRAM); FlashMode menu (QIO/DIO/OPI)",
+     "opened": true
+    },
+    {
+     "label": "ESP-IDF GPIO & RTC GPIO (ESP32-S3)",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "GPIO summary (ADC channel per GPIO); SPI0/1 note (GPIO26-32; GPIO33-37 with octal); USB-JTAG on GPIO19/20; 'routed to any GPIO pin' (PWM basis)",
+     "opened": true
+    },
+    {
+     "label": "ESP-IDF ADC oneshot (ESP32-S3)",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc/adc_oneshot.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "'ADC2 is also used by Wi-Fi' (Hardware Limitations)",
+     "opened": true
+    },
+    {
+     "label": "ESP-IDF capacitive touch (ESP32-S3)",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/cap_touch_sens.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "Touch channel to GPIO table",
+     "opened": true
+    },
+    {
+     "label": "esptool Boot Mode Selection (ESP32-S3)",
+     "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32s3/advanced-topics/boot-mode-selection.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "GPIO0 low = bootloader; GPIO46 must be floating or low to enter the bootloader",
+     "opened": true
+    },
+    {
+     "label": "Espressif DevKits product listing",
+     "url": "https://www.espressif.com/en/products/devkits",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Variants on sale today: N8R8, N16R8, 1U-N8R8, 1U-N16R8, N32R16V",
+     "opened": true
+    },
+    {
+     "label": "esp-dev-kits source of the v1.1 guide",
+     "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst",
+     "kind": "repository",
+     "format": "reStructuredText",
+     "authorityFor": "Same content as the HTML guide, diffable",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32s3/pins_arduino.h — the generic 'ESP32S3 Dev Module' variant (boards.txt: esp32s3.build.variant=esp32s3); there is no per-DevKitC variant. Contents:\n- USB_VID 0x303a / PID 0x1001.\n- PIN_RGB_LED 48 (wrong for v1.1 boards, which use 38).\n- LED_BUILTIN = SOC_GPIO_PIN_COUNT+48.\n- TX 43, RX 44; SDA 8, SCL 9; SS 10, MOSI 11, MISO 13, SCK 12.\n- A0..A19 = GPIO1..20; T1..T14 = GPIO1..14.",
+   "positionsFrom": "cad. Use Placement_ESP32-S3-DevKitC-1_V1.1_20220429.html from the Reference Design ZIP: 48 parts with PositionX/Y in mm from the board's bottom-left corner (USB end at y=0), Layer and Orient. Examples:\n- J1 (1.270, 61.300) Bottom 270; J3 (24.130, 61.300) Bottom.\n- J2 UART micro-USB (6.000, 4.967); J4 USB (19.400, 4.967).\n- U4 module origin (3.750, 61.650); module x 3.75..21.75, antenna top at y 69.15 in the DXF.\n- U3 CP2102N (13.589, 20.142); U2 LDO (10.338, 36.373).\n- D6 RGB (7.493, 29.083); D5 power LED (19.101, 34.976).\n- SW1 BOOT (7.525, 13.959); SW2 RESET (17.905, 13.959).\nTake outlines, pads and courtyards from DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf (BOARD_OUTLINE, PADLAYER_TOP, PLACEMENT_OUTLINE_TOP/BOTTOM, TOP) and heights from BOM H values. The PADS ASCII .asc in the ZIP is a full metric board file if more detail is needed.",
+   "size": "62.74 x 25.40 x 1.6 mm, from the dimension drawing labels and the BOM PCB line '62.74*25.4*1.6mm'. The DXF BOARD_OUTLINE centreline measures 62.865 x 25.40 with 0.5 mm corner radius (conflict). Antenna overhangs about 6.3 mm beyond the far edge.",
+   "headers": "Two single-row 22-pin male 2.54 mm headers, pins down (placement layer Bottom). J1 runs along the left long edge at x=1.27 and J3 along the right at x=24.13 (rows 22.86 apart, 1.27 from each edge). Pin 1 of both is at the antenna end, 61.30 mm from the USB edge; pin 22 is at 7.96 mm (drawing label 8.00).\n- J1: 3V3, 3V3, RST, 4, 5, 6, 7, 15, 16, 17, 18, 8, 3, 46, 9, 10, 11, 12, 13, 14, 5V, G.\n- J3: G, TX(43), RX(44), 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20(USB_D+), 19(USB_D-), G, G.\nTwo micro-USB sockets sit at the short edge opposite the antenna.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi/BLE module",
+     "partNumber": "ESP32-S3-WROOM-1-N16R8 (U4; WROOM-1U or WROOM-2-N32R16V on other variants)",
+     "shapeKind": "shielded radio module with PCB antenna (WROOM size)",
+     "source": "User guide v1.1 Ordering Information; BOM line 21; module datasheet Table 1-1"
+    },
+    {
+     "name": "USB-to-UART bridge",
+     "partNumber": "CP2102N-A02-GQFN28 (U3)",
+     "shapeKind": "QFN chip",
+     "source": "Schematic v1.1; BOM line 20"
+    },
+    {
+     "name": "3.3 V LDO",
+     "partNumber": "SGM2212-3.3XKC3G/TR (U2)",
+     "shapeKind": "SOT-223 regulator",
+     "source": "Schematic; BOM line 19 (800 mA, Vin max 20 V, H1.8)"
+    },
+    {
+     "name": "USB-to-UART port and ESP32-S3 USB port",
+     "partNumber": "Micro-USB 5P female, 敏乐 1110-205001 or U-wilcome I42-0531-3121 (J2 'UART', J4 'USB')",
+     "shapeKind": "micro-USB socket",
+     "source": "BOM line 16; DXF silkscreen UART/USB"
+    },
+    {
+     "name": "Boot and Reset buttons",
+     "partNumber": "NTC013-AT1J-A160T (SW1 BOOT on GPIO0, SW2 RESET on EN)",
+     "shapeKind": "tactile button, SMD 4-pad",
+     "source": "BOM line 18; DXF silkscreen"
+    },
+    {
+     "name": "Addressable RGB LED",
+     "partNumber": "WS2812B-Mini-V3 (BOM manufacturer part; schematic and BOM value 'SK68XXMINI-HS') (D6)",
+     "shapeKind": "addressable RGB LED",
+     "source": "BOM line 14; schematic"
+    },
+    {
+     "name": "Power-on LED",
+     "partNumber": "FC-DA1608HRK-620D red 0603 (D5)",
+     "shapeKind": "LED (0603 SMD)",
+     "source": "BOM line 13"
+    },
+    {
+     "name": "Pin headers",
+     "partNumber": "CON22X1 male 2.54 mm 22-pin (J1, J3)",
+     "shapeKind": "male pin header strip, single row, 2.54 mm, pins down",
+     "source": "BOM line 15"
+    },
+    {
+     "name": "Auto-program transistors",
+     "partNumber": "L8050QLT1G (Q1, Q2)",
+     "shapeKind": "SOT-23 transistor",
+     "source": "BOM line 17"
+    },
+    {
+     "name": "Schottky diodes",
+     "partNumber": "1N5819HW-7-F (D1, D7)",
+     "shapeKind": "SOD-123 diode",
+     "source": "BOM line 11"
+    }
+   ],
+   "traps": [
+    "Two board revisions are on sale with different RGB LED pins: v1.0 uses GPIO48, v1.1 uses GPIO38. Source: user guide v1.1 Hardware Revision Details. Tell them apart by the silkscreen 'RGB@IO48' or 'RGB@IO38' (the two DXFs).",
+    "Arduino's PIN_RGB_LED / RGB_BUILTIN is 48, so the built-in-LED examples do nothing on v1.1 boards (variants/esp32s3/pins_arduino.h, line 13 and its comment).",
+    "GPIO35, 36 and 37 are on header J3 (pins 11-13) but are used by octal PSRAM or flash on every currently sold variant. Sources: user guide v1.1 Note; WROOM-1 datasheet p.12; WROOM-2 shows them as NC.",
+    "On the N32R16V variant (WROOM-2, 1.8 V flash and PSRAM), GPIO47 and GPIO48 work at 1.8 V, not 3.3 V (WROOM-2 datasheet p.12).",
+    "The strapping pins GPIO0, GPIO3, GPIO45 and GPIO46 are not flagged in the S3 user-guide tables. GPIO46 must be floating or low to enter download mode (S3 datasheet Table 3-1; esptool S3 page). GPIO0 is also the BOOT button.",
+    "GPIO19 and GPIO20 are the native USB D-/D+ wired to the 'USB' port; using them as plain GPIOs disables USB-JTAG (IDF GPIO page).",
+    "TX/RX (GPIO43/44) go to the CP2102N; wiring other parts to them can break uploads and the serial monitor (schematic U0TXD/U0RXD).",
+    "The two micro-USB sockets look identical: left 'UART' (CP2102N), right 'USB' (native) (DXF silkscreen).",
+    "Printed pin names are bare numbers ('4'), and the user guide's Name column is too; the schematic says GPIO4 (user guide J1/J3 tables).",
+    "R8 octal-PSRAM modules are rated only to 65 °C ambient (WROOM-1 datasheet Table 1-1, Table 6-2).",
+    "ADC2 pins (GPIO11-20) share the ADC with Wi-Fi (IDF adc_oneshot Hardware Limitations).",
+    "Power from only one source at a time: USB ports, 5V pin or 3V3 pin. No input range is given for the 5V pin (user guide Power Supply Options)."
+   ],
+   "revisionsAndConflicts": [
+    "v1.0 (2021-03) vs v1.1 (2022-04): RGB LED moved from GPIO48 to GPIO38 (user guides, schematics, silkscreen). Both revisions are still on the market.",
+    "Board length: the dimension label and BOM say 62.74 mm, but the DXF BOARD_OUTLINE centreline is 62.865 mm, so 0.125 mm is unexplained. The last pin is 7.96 mm from the USB edge by DXF and placement, against 8.00 on the label.",
+    "The Header Block text links SCH_..._V1.1_20220413.pdf, while Related Documents and the ZIP use SCH_..._V1.1_20221130.pdf. The only differences found are the title-block date and an 'IO2' label in the auto-program truth table.",
+    "Ordering: the v1.1 guide lists N16R8, 1U-N16R8 and N32R16V, plus N8, N8R2, 1U-N8 and 1U-N8R2 as EOL. The v1.0 guide lists N8R8, N32R16V and 1U-N8R8. espressif.com/en/products/devkits still sells N8R8 and 1U-N8R8, which the v1.1 table omits.",
+    "RGB LED part: schematic and BOM value 'SK68XXMINI-HS', but the BOM manufacturer part is Worldsemi WS2812B-Mini-V3.",
+    "Octal pins: the user guide says GPIO35-37 are 'used for the internal communication'; the WROOM-2 datasheet shows those module pads as NC; the IDF GPIO page says GPIO33-37 (GPIO33/34 are not on the module).",
+    "The v1.0 guide says the ESP32-S3 USB port is 'not fully implemented in software'; v1.1 drops that line.",
+    "Section-name drift: the esptool page cites the datasheet section 'Strapping Pins', which the current datasheet v2.2 calls '3 Boot Configurations'."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "Not a blocker: the official Reference Design ZIP link is a JavaScript page. The file came through the documentation platform's undocumented GET API. The owner may prefer a manual browser download for the record.",
+    "The owner must decide which outline length to use (62.74 labelled vs 62.865 drawn) and how to show the v1.0 vs v1.1 RGB pin difference."
+   ]
+  },
+  {
+   "name": "ESP32-C3-DevKitM-1",
+   "variantToModel": "ESP32-C3-DevKitM-1-N4X: ESP32-C3-MINI-1-N4X module, 4 MB in-package flash, chip revision v1.1 per MINI-1 datasheet Table 1-1, PCB antenna. It is the only non-EOL part number in the user guide's Ordering Information and is sold on espressif.com/en/products/devkits. Only one board revision (V1.0) is documented ('No previous versions available').",
+   "sources": [
+    {
+     "label": "ESP32-C3-DevKitM-1 index (esp-dev-kits latest)",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/index.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Entry page; says MINI-1 or MINI-1U",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C3-DevKitM-1 user guide",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Components (RGB LED on GPIO8, 5 V power-on LED, 3 Mbps bridge), ordering (N4X; original EOL), power options, J1/J3 tables (15 pins each), footnote [2]: GPIO2, GPIO8 and GPIO9 are strapping pins",
+     "opened": true
+    },
+    {
+     "label": "Schematic V1.0 (file dated 2020-09-15; title block 2021-05-20)",
+     "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-C3-DEVKITM-1_V1_20200915A.pdf",
+     "kind": "schematic",
+     "format": "PDF, 2 pages (559 x 432 mm), text extractable",
+     "authorityFor": "Part numbers: U4 ESP32-C3-MINI-1, U3 CP2102N-A02-GQFN28, U2 SGM2212-3.3XKC3G/TR, D6 SK68XXMINI-HS, SW1 (GPIO9) / SW2 (CHIP_PU) NTC013-AT1J-A160T, Q1/Q2 L8050QLT1G, J2 MICRO USB, J1/J3 CON15X1_2P54. Also: R20 10 kΩ pull-up on GPIO8; R2/R3 0 Ω (NC) option from micro-USB to GPIO18/19",
+     "opened": true
+    },
+    {
+     "label": "PCB layout V1.0",
+     "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-C3-DEVKITM-1_V1_20200915AA.pdf",
+     "kind": "other",
+     "format": "PDF, 6 pages",
+     "authorityFor": "Visual placement check; title block 'Confidential and Proprietary', 2020.09.16, Rev 1.0",
+     "opened": true
+    },
+    {
+     "label": "Dimensions drawing V1.0 (PDF)",
+     "url": "https://dl.espressif.com/dl/schematics/DIMENSION_ESP32-C3-DEVKITM-1_V1_20200915AA.pdf",
+     "kind": "dimensions",
+     "format": "PDF, 1 page, text layer present",
+     "authorityFor": "38.91 x 25.40 mm, rows 22.86 apart, 2.54 pitch, MINI-ANT-TYPED antenna overhang outline, silkscreen labels including 'RGB@IO8', Boot/RST",
+     "opened": true
+    },
+    {
+     "label": "Dimensions source file V1.0 (DXF)",
+     "url": "https://dl.espressif.com/dl/schematics/DIMENSION_ESP32-C3-DEVKITM-1_V1_20200915AA.dxf",
+     "kind": "cad",
+     "format": "DXF R12 (POLYLINE/TEXT/SOLID), 685 KB, duplicate-handle warnings",
+     "authorityFor": "BOARD_OUTLINE 25.4 x 38.91, 1.0 mm corner radius; PADLAYER_TOP header pads (J1 pin 1 at (1.27, 36.85), J3 pin 1 at (24.13, 36.85)); PLACEMENT_OUTLINE_TOP courtyards; TEXT_1 reference designators; 'Top' antenna area x 6.10..19.29, y 38.87..44.25",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C3 Series Datasheet v2.5",
+     "url": "https://documentation.espressif.com/esp32-c3_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 78 pages",
+     "authorityFor": "Strapping Table 3-1 (p.30: GPIO2 floating, GPIO8 floating, GPIO9 weak pull-up); boot Table 3-3 (p.31: download = GPIO8 1, GPIO9 0); Table 5-1 (p.55): input 3.6 V max, cumulative IO 1000 mA; IOH 40 / IOL 28 mA (p.56)",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C3-MINI-1 & MINI-1U Datasheet v2.2",
+     "url": "https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 48 pages",
+     "authorityFor": "Table 1-1: MINI-1-N4X 4 MB, chip v1.1, -40..85 °C, 13.2 x 16.6 x 2.4; NRND MINI-1-N4 (chip v0.4); Table 6-1 VDD33 -0.3..3.6 V; Table 6-2 3.0-3.6 V, 0.5 A; Section 10 dimensions; STEP link p.38",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C3-MINI-1 STEP model (module only)",
+     "url": "https://www.espressif.com/sites/default/files/3dmodel/ESP32-C3-MINI-1_20210903_0.STEP",
+     "kind": "cad",
+     "format": "STEP AP214, 3.7 MB",
+     "authorityFor": "Module 3D reference (link only). The footprint DXF linked beside it (…/modules-dxf/ESP32-C3-MINI-1 PCB Footprint_0.dxf) returns 404",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variants/esp32c3/pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32c3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header, 34 lines",
+     "authorityFor": "PIN_RGB_LED 8, TX 21, RX 20, SDA 8, SCL 9, SS 7, MOSI 6, MISO 5, SCK 4, A0-A5 = GPIO0-5",
+     "opened": true
+    },
+    {
+     "label": "ESP-IDF GPIO & RTC GPIO (ESP32-C3)",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/gpio.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "ADC1_CH0-4 on GPIO0-4 and ADC2_CH0 on GPIO5; GPIO12-17 SPI flash; USB-JTAG on GPIO18/19; deep-sleep wake only on GPIO0-5",
+     "opened": true
+    },
+    {
+     "label": "ESP-IDF ADC oneshot (ESP32-C3)",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/adc/adc_oneshot.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "'ADC2 oneshot mode is no longer supported, due to hardware limitations' (refers to the C3 errata)",
+     "opened": true
+    },
+    {
+     "label": "esptool Boot Mode Selection (ESP32-C3)",
+     "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "GPIO9 low = bootloader; GPIO8 must be high; GPIO8=0 with GPIO9=0 is invalid",
+     "opened": true
+    },
+    {
+     "label": "Espressif DevKits product listing",
+     "url": "https://www.espressif.com/en/products/devkits",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "ESP32-C3-DevKitM-1-N4X on sale",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32c3/pins_arduino.h — the generic 'ESP32C3 Dev Module' variant (boards.txt esp32c3.build.variant=esp32c3). Contents:\n- PIN_RGB_LED 8 (matches the board); LED_BUILTIN = SOC_GPIO_PIN_COUNT+8.\n- TX 21, RX 20; SDA 8, SCL 9.\n- SS 7, MOSI 6, MISO 5, SCK 4.\n- A0..A5 = GPIO0..5.\n- No touch or DAC constants.",
+   "positionsFrom": "cad (DXF only; no placement file or BOM published). Read DIMENSION_ESP32-C3-DEVKITM-1_V1_20200915AA.dxf with ezdxf, origin at the bottom-left corner with the USB end at y=0:\n- BOARD_OUTLINE: 25.4 x 38.91, r1.0 corners.\n- PADLAYER_TOP: header pads, each made of two 1.27 circles at x±0.32. J1 x=1.27 and J3 x=24.13; pin 1 at y=36.85, pin 15 at y=1.29.\n- PLACEMENT_OUTLINE_TOP courtyards with TEXT_1 reference designators (U2, U3, U4, D6, SW1, SW2, J2, Q1, Q2, D1-D5).\n- 'Top': module antenna area x 6.10..19.29, y 38.87..44.25.\nThe module body (16.6 long) spans about y 27.65..44.25. Part heights are not stated; reuse identical part numbers' heights from the S3 BOM only if the owner agrees.",
+   "size": "38.91 x 25.40 mm (dimension drawing labels; DXF outline 38.912 x 25.40, 1.0 mm corner radius). Thickness not stated. Antenna overhangs about 5.3 mm.",
+   "headers": "Two single-row 15-pin male 2.54 mm headers (schematic CON15X1_2P54), pins down. J1 runs along the left long edge, J3 along the right; rows 22.86 apart, 1.27 from each edge. Pin 1 of both is at the antenna end (36.85 mm from the USB edge, 2.06 from the top edge); pin 15 is 1.29 mm from the USB edge.\n- J1: GND, 3V3, 3V3, IO2, IO3, GND, RST(CHIP_PU), GND, IO0, IO1, IO10, GND, 5V, 5V, GND.\n- J3: GND, TX(GPIO21), RX(GPIO20), GND, IO9, IO8, GND, IO7, IO6, IO5, IO4, GND, IO18(USB_D-), IO19(USB_D+), GND.\nOne micro-USB sits mid-way along the short edge opposite the antenna, with Boot (left) and RST (right) buttons beside it.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi/BLE module",
+     "partNumber": "ESP32-C3-MINI-1-N4X (U4)",
+     "shapeKind": "small shielded radio module with PCB antenna (MINI size)",
+     "source": "User guide Ordering Information; MINI-1 datasheet Table 1-1; schematic U4"
+    },
+    {
+     "name": "USB-to-UART bridge",
+     "partNumber": "CP2102N-A02-GQFN28 (U3)",
+     "shapeKind": "QFN chip",
+     "source": "Schematic"
+    },
+    {
+     "name": "3.3 V LDO",
+     "partNumber": "SGM2212-3.3XKC3G/TR (U2)",
+     "shapeKind": "SOT-223 regulator",
+     "source": "Schematic"
+    },
+    {
+     "name": "Micro-USB port",
+     "partNumber": "not stated (schematic 'MICRO USB', J2)",
+     "shapeKind": "micro-USB socket",
+     "source": "Schematic"
+    },
+    {
+     "name": "Boot and Reset buttons",
+     "partNumber": "NTC013-AT1J-A160T (SW1 Boot on GPIO9, SW2 RST on CHIP_PU)",
+     "shapeKind": "tactile button, SMD 4-pad",
+     "source": "Schematic"
+    },
+    {
+     "name": "Addressable RGB LED",
+     "partNumber": "SK68XXMINI-HS (D6), data from GPIO8 through R17 0 Ω, powered from 3V3",
+     "shapeKind": "addressable RGB LED",
+     "source": "Schematic"
+    },
+    {
+     "name": "5 V power-on LED",
+     "partNumber": "Red LED (D5) with 5.1 kΩ on VCC_5V",
+     "shapeKind": "LED (0603 SMD)",
+     "source": "Schematic; size from the DXF courtyard"
+    },
+    {
+     "name": "Pin headers",
+     "partNumber": "CON15X1_2P54 (J1, J3)",
+     "shapeKind": "male pin header strip, single row, 2.54 mm, pins down",
+     "source": "Schematic"
+    },
+    {
+     "name": "Auto-program transistors and diode",
+     "partNumber": "L8050QLT1G (Q1, Q2); 1N5819HW-7-F (D1)",
+     "shapeKind": "SOT-23 transistor; SOD-123 diode",
+     "source": "Schematic"
+    }
+   ],
+   "traps": [
+    "GPIO8 drives the RGB LED and is a strapping pin. It must be high to enter download mode; there is a 10 kΩ pull-up (R20) on the board. Sources: user guide footnote [2]; esptool C3 page; schematic.",
+    "GPIO9 is the BOOT button and a strapping pin; holding it low at reset enters the bootloader (esptool C3 page; schematic SW1).",
+    "Arduino's default I2C is SDA=8, SCL=9, the same two pins as the LED and Boot button. An I2C device that pulls GPIO9 low at power-up stops the sketch from running (variants/esp32c3/pins_arduino.h + esptool page).",
+    "GPIO2 is a third strapping pin (floating default; recommended high) (C3 datasheet Table 3-1/3-3).",
+    "GPIO5 lists ADC2_CH0 in the user guide, but ESP-IDF no longer supports ADC2 oneshot on C3, and Arduino A5 = GPIO5. Only GPIO0-4 are reliable analog inputs (IDF adc_oneshot C3 page).",
+    "GPIO18/19 are USB D-/D+ (USB-JTAG by default) but reach only the headers. The micro-USB port goes to the CP2102N, and the 0 Ω links R2/R3 to GPIO18/19 are not fitted (schematic; IDF GPIO page).",
+    "TX/RX are GPIO21/GPIO20, wired to the CP2102N through 0 Ω resistors (schematic R21/R22; user guide J3).",
+    "Pin names in the table use 'IO2' style, while the S3 and C6 tables use bare numbers (user guide J1/J3).",
+    "The RST pin is CHIP_PU, not a GPIO (user guide J1 pin 7).",
+    "Power from one source only: micro-USB, 5V pin or 3V3 pin (user guide Power Supply Options)."
+   ],
+   "revisionsAndConflicts": [
+    "Ordering: ESP32-C3-DevKitM-1-N4X (current) and ESP32-C3-DevKitM-1 (EOL) both list the module only as 'ESP32-C3-MINI-1'. The MINI-1 datasheet says N4X = chip revision v1.1 and the older MINI-1-N4 (NRND) = chip v0.4. No Espressif document says whether the N4X board has any hardware change; there is only one schematic.",
+    "The schematic filename says 2020-09-15, its title block says 'Thursday, May 20, 2021', and the PCB layout title block says 2020.09.16.",
+    "The index and the components table say 'ESP32-C3-MINI-1 or ESP32-C3-MINI-1U', but the ordering table lists no MINI-1U kit.",
+    "MINI-1 datasheet revision history: MINI-1-N4 switched from ESP32-C3FN4 to ESP32-C3FH4. The C3 chip datasheet marks FN4 as EOL.",
+    "The user guide lists ADC2_CH0 on IO5, but ESP-IDF says ADC2 oneshot is unsupported on C3.",
+    "The footnote cites 'Section Boot Configurations' (consistent with datasheet v2.5), while the esptool page still says 'Strapping Pins'.",
+    "The MINI-1 footprint DXF linked from the datasheet returns 404; the STEP link works."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "No BOM and no placement file: part heights and some footprint sizes are not stated. They can come from DXF courtyards, from the S3 BOM for identical part numbers (owner's decision), or by measurement.",
+    "Board solder-mask colour is not stated in any text source."
+   ]
+  },
+  {
+   "name": "ESP32-C6-DevKitC-1",
+   "variantToModel": "ESP32-C6-DevKitC-1-N8, board v1.2 with the v1.4 schematic values (boards from PW-2024-03-0595 / -0921 on). Module ESP32-C6-WROOM-1-N8: 8 MB quad flash, no PSRAM, PCB antenna. N8 is the only part number in Ordering Information and on espressif.com/en/products/devkits; v1.2 is the current user guide (user_guide.html). The v1.1 to v1.2 changes (J5 header style, resistor values) do not change the layout, so geometry can come from the v1.1 DXF.",
+   "sources": [
+    {
+     "label": "ESP32-C6-DevKitC-1 index (esp-dev-kits latest)",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/index.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Entry page (WROOM-1(U), 8 MB flash; Wi-Fi 6, BLE, Zigbee, Thread)",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C6-DevKitC-1 v1.2 user guide",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Components (RGB LED on GPIO8, two USB-C ports, J5 current-measurement jumper, 3.3 V power LED); ordering (N8); power options; J5 note; J1/J3 tables (16 pins each, pin 16 NC); strapping footnote [3] (MTMS, MTDI, GPIO8, GPIO9, GPIO15); revision history by PW number; schematics v1.2/v1.3/v1.4",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C6-DevKitC-1 v1.1 user guide",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide_v1.1.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Initial revision; same header tables; v1.1 file links",
+     "opened": true
+    },
+    {
+     "label": "Schematic v1.4 (boards from PW-2024-03-0595 / PW-2024-03-0921)",
+     "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics_v1.4.pdf",
+     "kind": "schematic",
+     "format": "PDF, 2 pages, title block 'Proprietary', dated 2024-05-09",
+     "authorityFor": "Part numbers: U4 ESP32-C6-WROOM-1, U3 CP2102N-A02-GQFN28, U2 SGM2212-3.3XKC3G/TR, J2/J4 USB_TYPEC_16P_F, J1/J3 CON16X1_2P54, J5 JUMPER-2.54MM, U6 BC847BDW1T1G (dual NPN), D6 WS2812B, D5 red LED, SW1/SW2 NTC013-AT1J-A160T, D1/D7 1N5819HW-7-F; R7 470 Ω on UART RXD",
+     "opened": true
+    },
+    {
+     "label": "Schematics v1.3 and v1.2",
+     "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics_v1.3.pdf",
+     "kind": "schematic",
+     "format": "PDF (v1.2 at …/esp32-c6-devkitc-1-schematics_v1.2.pdf, also opened)",
+     "authorityFor": "v1.3: WS2812 driver R29 4.7 kΩ to 10 kΩ and R6 10 kΩ to 3.3 kΩ (from PW-2023-07-0440); v1.2: boards before that",
+     "opened": true
+    },
+    {
+     "label": "Schematic v1.1 (initial)",
+     "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "v1.1 boards",
+     "opened": true
+    },
+    {
+     "label": "PCB layout v1.2",
+     "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-pcb-layout_v1.2.pdf",
+     "kind": "other",
+     "format": "PDF, 5 pages; title block 'Confidential and Proprietary', Rev 1.2, 2023-01-11",
+     "authorityFor": "Visual placement check; repeats 25.4 x 51.8, 22.86, 1.27, 2.54",
+     "opened": true
+    },
+    {
+     "label": "Dimensions drawing v1.2 (PDF)",
+     "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.pdf",
+     "kind": "dimensions",
+     "format": "PDF, 1 page (AutoCAD plot), text layer present",
+     "authorityFor": "25.40 x 51.80 mm, rows 22.86, module 18.00 wide, antenna overhang 6.35, edge 1.27, pitch 2.54, 12.125 from pin 16 to the USB edge; silkscreen labels (UART/USB, RESET/BOOT, ESP_3V3 at J5, RGB@IO8)",
+     "opened": true
+    },
+    {
+     "label": "Dimensions source file v1.2 (DXF)",
+     "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.dxf",
+     "kind": "cad",
+     "format": "DXF AC1015, 4 MB: silkscreen photo layer + pad block inserts + 8 DIMENSION entities, offset coordinate frame",
+     "authorityFor": "Dimension values as data (25.4, 51.8, 1.27, 22.86, 18.0, 6.347, 2.54, 12.125); no placement-outline layer",
+     "opened": true
+    },
+    {
+     "label": "Dimensions source file v1.1 (DXF) and drawing",
+     "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions.dxf",
+     "kind": "cad",
+     "format": "DXF AC1024, 52.5 MB (PADS export: BOARD_OUTLINE, PADLAYER_TOP/BOTTOM, PLACEMENT_OUTLINE_TOP/BOTTOM, TOP/BOTTOM copper, DRILLHOLE, text layers); drawing PDF at …/esp32-c6-devkitc-1-dimensions.pdf (opened)",
+     "authorityFor": "Part positions and footprints: outline 25.4 x 51.8 with r0.5 corners, origin at the bottom-left corner, USB end at y=0; antenna area x 3.708..21.708, y 51.847..58.157",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C6 Series Datasheet v1.6",
+     "url": "https://documentation.espressif.com/esp32-c6_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 87 pages",
+     "authorityFor": "Strapping Table 3-1 (p.33: MTMS, MTDI, GPIO8 floating; GPIO9 weak pull-up; GPIO15 floating); GPIO restrictions p.25 (GPIO4/5 strapping and JTAG, GPIO12/13 USB, GPIO16/17 UART0, GPIO24-30 flash); Table 5-1 (p.64): input 3.6 V max, cumulative IO 1000 mA; IOH 40 / IOL 28 mA (p.65)",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C6-WROOM-1 & WROOM-1U Datasheet v1.4",
+     "url": "https://documentation.espressif.com/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 52 pages",
+     "authorityFor": "Table 1-1 (N8 8 MB quad, -40..85 °C, 18.0 x 25.5 x 3.1); Table 6-1 VDD33 -0.3..3.6 V; Table 6-2 3.0-3.6 V, 0.5 A; Section 10 dimensions; STEP link p.44",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C6-WROOM-1 STEP model (module only)",
+     "url": "https://www.espressif.com/sites/default/files/3dmodel/ESP32-C6-WROOM-1.STEP",
+     "kind": "cad",
+     "format": "STEP AP214, 8.0 MB",
+     "authorityFor": "Module 3D reference (link only). The module-packaging PDF link in the same datasheet returns 404",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variants/esp32c6/pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32c6/pins_arduino.h",
+     "kind": "code",
+     "format": "C header, 40 lines",
+     "authorityFor": "PIN_RGB_LED 8, TX 16, RX 17, SDA 23, SCL 22, SS 18, MOSI 19, MISO 20, SCK 21, A0-A6 = GPIO0-6, SDA1 6 / SCL1 7 (WIRE1)",
+     "opened": true
+    },
+    {
+     "label": "ESP-IDF GPIO & RTC GPIO (ESP32-C6)",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/peripherals/gpio.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "ADC1_CH0-6 on GPIO0-6, LP_GPIO0-7, USB-JTAG on GPIO12/13, SPI0/1 on GPIO24-30; GPIO10/11 and GPIO14 availability rules",
+     "opened": true
+    },
+    {
+     "label": "ESP-IDF ADC oneshot (ESP32-C6)",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/peripherals/adc/adc_oneshot.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "ADC hardware limitations (single ADC1)",
+     "opened": true
+    },
+    {
+     "label": "esptool Boot Mode Selection (ESP32-C6)",
+     "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32c6/advanced-topics/boot-mode-selection.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "GPIO9 low = bootloader; GPIO8 must be high",
+     "opened": true
+    },
+    {
+     "label": "Espressif DevKits product listing",
+     "url": "https://www.espressif.com/en/products/devkits",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "ESP32-C6-DevKitC-1-N8 on sale",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32c6/pins_arduino.h — the generic 'ESP32C6 Dev Module' variant (boards.txt esp32c6.build.variant=esp32c6). Contents:\n- PIN_RGB_LED 8 (matches the board).\n- TX 16, RX 17; SDA 23, SCL 22.\n- SS 18, MOSI 19, MISO 20, SCK 21.\n- A0..A6 = GPIO0..6.\n- Second I2C (LP I2C) SDA1 6, SCL1 7.",
+   "positionsFrom": "cad + drawing. The v1.1 DXF esp32-c6-devkitc-1-dimensions.dxf (52 MB) has the full PADS layers, origin at the bottom-left corner with the USB end at y=0:\n- BOARD_OUTLINE: 25.4 x 51.8, r0.5.\n- PADLAYER_TOP: header pads; J1 x=1.27, J3 x=24.13; pin 1 at about y=50.225, pin 16 at y=12.125.\n- PLACEMENT_OUTLINE_TOP/BOTTOM: part courtyards.\n- TOP: antenna area x 3.708..21.708, y 51.847..58.157.\nCheck it against the v1.2 drawing labels (identical numbers apart from 12.12 vs 12.125). The v1.2 DXF has no placement layers. No placement file or BOM: heights not stated.",
+   "size": "51.80 x 25.40 mm (dimension drawings v1.1 and v1.2; DXF outline r0.5 corners). Thickness not stated. Antenna overhang 6.35 mm.",
+   "headers": "Two single-row 16-pin male 2.54 mm headers (CON16X1_2P54), pins down. J1 runs along the left long edge, J3 along the right; rows 22.86 apart, 1.27 from each edge. Pin 1 of both is at the antenna end; pin 16 of both is NC and sits 12.125 mm from the USB edge.\n- J1: 3V3, RST, 4, 5, 6, 7, 0, 1, 8, 10, 11, 2, 3, 5V, G, NC.\n- J3: G, TX(16), RX(17), 15, 23, 22, 21, 20, 19, 18, 9, G, 13(USB_D+), 12(USB_D-), G, NC.\nAlso J5: a 2-pin 2.54 mm jumper header with shunt, silkscreen ESP_3V3, left of the LDO; straight on v1.1, curved from PW-2023-02-0139. Two USB-C sockets sit at the short edge: 'UART' on the left, 'USB' on the right.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi 6 / BLE / 802.15.4 module",
+     "partNumber": "ESP32-C6-WROOM-1-N8 (U4)",
+     "shapeKind": "shielded radio module with PCB antenna (WROOM size)",
+     "source": "User guide Ordering Information; module datasheet Table 1-1; schematic U4"
+    },
+    {
+     "name": "USB-to-UART bridge",
+     "partNumber": "CP2102N-A02-GQFN28 (U3)",
+     "shapeKind": "QFN chip",
+     "source": "Schematic v1.4"
+    },
+    {
+     "name": "3.3 V LDO",
+     "partNumber": "SGM2212-3.3XKC3G/TR (U2)",
+     "shapeKind": "SOT-223 regulator",
+     "source": "Schematic v1.4"
+    },
+    {
+     "name": "USB Type-C to UART port and ESP32-C6 USB Type-C port",
+     "partNumber": "USB_TYPEC_16P_F footprint (J2, J4); manufacturer part not stated",
+     "shapeKind": "USB-C socket (16-pin)",
+     "source": "Schematic v1.4; user guide components"
+    },
+    {
+     "name": "Boot and Reset buttons",
+     "partNumber": "NTC013-AT1J-A160T (SW1, SW2)",
+     "shapeKind": "tactile button, SMD 4-pad",
+     "source": "Schematic v1.4"
+    },
+    {
+     "name": "Addressable RGB LED",
+     "partNumber": "WS2812B (D6), on GPIO8",
+     "shapeKind": "addressable RGB LED",
+     "source": "Schematic v1.4; user guide"
+    },
+    {
+     "name": "Current-measurement jumper",
+     "partNumber": "JUMPER-2.54MM (J5)",
+     "shapeKind": "2-pin jumper header with shunt",
+     "source": "Schematic v1.4; user guide Current Measurement"
+    },
+    {
+     "name": "Auto-program transistor",
+     "partNumber": "BC847BDW1T1G dual NPN (U6)",
+     "shapeKind": "SOT-23 transistor (SOT-363 class; size not stated)",
+     "source": "Schematic v1.4"
+    },
+    {
+     "name": "Pin headers",
+     "partNumber": "CON16X1_2P54 (J1, J3)",
+     "shapeKind": "male pin header strip, single row, 2.54 mm, pins down",
+     "source": "Schematic v1.4"
+    },
+    {
+     "name": "Power LED and diodes",
+     "partNumber": "Red LED (D5); 1N5819HW-7-F (D1, D7)",
+     "shapeKind": "LED (0603 SMD); SOD-123 diode",
+     "source": "Schematic v1.4"
+    }
+   ],
+   "traps": [
+    "J5 must carry its jumper or the module gets no 3.3 V. When powering through the 3V3 pin, the guide says to remove J5 and put an ammeter in series (user guide Current Measurement and Note).",
+    "Five strapping pins: GPIO4 (MTMS), GPIO5 (MTDI), GPIO8 (RGB LED), GPIO9 (BOOT button) and GPIO15. GPIO8 must be high to enter download mode. Sources: user guide footnote [3]; C6 datasheet Table 3-1; esptool C6 page.",
+    "GPIO4-7 are also the JTAG pins (MTMS, MTDI, MTCK, MTDO) (C6 datasheet restrictions, p.25).",
+    "GPIO12/13 are USB D-/D+ wired to the 'USB' Type-C port; reusing them disables USB-JTAG (IDF GPIO page; schematic).",
+    "TX/RX are GPIO16/17, wired to the CP2102N; from v1.4 there is a 470 Ω resistor in RXD (user guide revision details).",
+    "Pin 16 on both headers is NC, not a GPIO (user guide J1/J3).",
+    "Only ADC1 exists, on GPIO0-6. ADC accuracy depends on the production batch (PW number) (user guide v1.2 revision details).",
+    "The two USB-C ports look the same: 'UART' goes to the CP2102N, 'USB' is native (dimension-drawing silkscreen).",
+    "Arduino's default I2C is SDA 23 / SCL 22; the LP I2C pins 6/7 are exposed as SDA1/SCL1 (variants/esp32c6/pins_arduino.h).",
+    "Pin names on the board are bare numbers; the RST pin is CHIP_PU (user guide J1)."
+   ],
+   "revisionsAndConflicts": [
+    "v1.1 (initial, 2022-09 layout) to v1.2 (2023-01 layout). Changes are tied to PW numbers printed only on wholesale cartons, so owners cannot easily tell which they have:\n- J5 straight to curved header from PW-2023-02-0139.\n- ADC multi-point calibration from PW-2023-07.\n- R29/R6 values changed in schematic v1.3 from PW-2023-07-0440.\n- R7 changed from 0 to 470 Ω on UART_RXD in schematic v1.4 from PW-2024-03-0595 / -0921.",
+    "The Header Block text links schematic v1.2, although v1.4 is the newest in Related Documents.",
+    "Dimension to the USB edge: 12.12 (v1.1 drawing) vs 12.125 (v1.2 drawing and DXF), a rounding difference.",
+    "The v1.2 DXF is a silkscreen and pad drawing in an offset frame; the v1.1 DXF is the full CAD export. For a v1.2 board, positions come from the v1.1 file (same drawing numbers).",
+    "The user guide says WROOM-1(U), but ordering lists only N8 with WROOM-1.",
+    "The user guide cites the datasheet 'Section Strapping Pins'; datasheet v1.6 calls it 'Boot Configurations'.",
+    "Schematic and PCB layout title blocks say 'Proprietary' / 'Confidential and Proprietary'."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "No BOM and no placement file: USB-C socket and WS2812B package sizes and part heights are not stated by Espressif; take them from DXF courtyards or by measurement.",
+    "The v1.1 DXF is 52 MB and slow to parse (about 1-2 minutes with ezdxf); allow time.",
+    "Board solder-mask colour is not stated in any text source."
+   ]
+  }
+ ],
+ "openQuestions": [
+  "S3 board length: use the labelled 62.74 mm (stated in both the drawing and the BOM) or the DXF outline 62.865 mm? Recommendation: 62.74, keep the DXF coordinate frame, and record the conflict.",
+  "S3 revisions: model v1.1 (RGB on GPIO38) and show v1.0 (GPIO48) as a conflict and watch-out, or make the RGB pin depend on the revision? Recommendation: one page for v1.1, plus a watch-out that says how to read the 'RGB@IO48' / 'RGB@IO38' silkscreen.",
+  "Pin naming: the S3 and C6 tables name pins by bare number ('4'), C3 and DevKitC V4 use 'IO4'. Should the site show the vendor's form as-is (spec section 9) or normalise to GPIOn with the printed form in 'printed'?",
+  "Where a board has no BOM (C3, C6), may part heights be taken from the S3 BOM for identical Espressif part numbers (SGM2212, CP2102N, NTC013, 1N5819HW, L8050), counting it as a primary source for those parts?",
+  "Is the undocumented documentation-platform GET route acceptable for scripted downloads of reference-design ZIPs, or should the owner download them in a browser? The site would link only the official user-guide URL.",
+  "Licence: the board drawings are marked 'Proprietary' while the esp-dev-kits docs repository is CC BY-SA 4.0. Confirm the DevKitC V4 rule still applies: read dimensions and positions as facts, link files, copy nothing.",
+  "C6: show J5 as straight (v1.1) or curved (v1.2+)? Recommendation: curved, since v1.2 is the current guide.",
+  "Board colours for C3 and C6 are not stated in text; may they be sampled from Espressif's own photos, or left as a default?",
+  "Should the 1U (external-antenna) variants be listed as aliases on the same page, or ignored?"
+ ]
+}

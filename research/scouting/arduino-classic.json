@@ -1,0 +1,1379 @@
+{
+ "group": "arduino-classic",
+ "docsPattern": "Every board has one docs page at https://docs.arduino.cc/hardware/SLUG/ (slugs: uno-rev3, nano, mega-2560, leonardo, due). The page is client-rendered. Its full content is in https://docs.arduino.cc/page-data/hardware/SLUG/page-data.json, which has these parts:\n- result.data.product.childMdx.frontmatter: title, sku list, core (arduino:avr or arduino:sam).\n- result.data.techspecs.fields.content: the Tech Specs tab as YAML-like text.\n- result.data.downloads.edges: SKU-schematics.pdf, SKU-cad-files.zip, SKU-full-pinout.pdf and sometimes SKU-fritzing.fzpz, each under /static/HASH/.\n- result.data.interactive.edges: SKU-pinout.png and an Altium archive.\n- result.data.datasheet.childMdx.frontmatter.identifier: the datasheet SKU, or null when there is no datasheet (Leonardo).\n- result.pageContext.directory: the board's folder in the docs source repository.\n\nThe three PDFs also have stable URLs without the hash: /resources/datasheets/SKU-datasheet.pdf, /resources/schematics/SKU-schematics.pdf and /resources/pinouts/SKU-full-pinout.pdf. The SKU in those names can differ between the datasheet and the other files (Due: datasheet A000062, files A000056).\n\nThe CAD zip has no stable URL, so cite the hardware page as its parent. The zip always holds Eagle XML sources (.brd and .sch, Eagle 7.7 to 9.3), usually with a License.txt.\n\nThe datasheet PDFs are titled 'User Manual'. Arduino generates them with headless Chrome from Markdown in github.com/arduino/docs-content, at content/hardware/FAMILY/boards/SLUG/datasheet/en-datasheet.md, next to tech-specs.yml. That Markdown is the same text in a form you can search. The full-pinout PDFs are InDesign posters, each with its own 'Last update' date.\n\nPin definitions are in github.com/arduino/ArduinoCore-avr: boards.txt names the variant, and variants/VARIANT/pins_arduino.h defines the pins. For the Due they are in ArduinoCore-sam: variants/arduino_due_x/variant.h and variant.cpp. Chip limits come from Microchip datasheets on ww1.microchip.com.\n\nThe Uno R3 checked earlier fits this pattern exactly, and the other four boards follow it.",
+ "authorities": [
+  {
+   "factKind": "Pin numbers used in code, default I2C/SPI/Serial pins, PWM-capable pins, interrupt pins, LED_BUILTIN, analog pin numbers (A0 = 14, 54 or 18), port and bit per pin",
+   "source": "For AVR boards: ArduinoCore-avr variants/VARIANT/pins_arduino.h, where VARIANT comes from boards.txt BOARD.build.variant (standard, eightanaloginputs, mega, leonardo). For the Due: ArduinoCore-sam variants/arduino_due_x/variant.h (pin macros) and variant.cpp (per-pin table with PIO port and bit, PIN_ATTR_PWM and PIN_ATTR_TIMER)",
+   "format": "C source text at raw.githubusercontent.com (master; ArduinoCore-avr tag 1.8.8 is byte-identical today; ArduinoCore-sam has no tags)",
+   "note": "This beats every PDF on PWM and bus pins. The pinout PDFs and datasheets contain errors here (see pitfalls)."
+  },
+  {
+   "factKind": "Usable flash and RAM in sketches, bootloader size, clock, board variants and menus",
+   "source": "ArduinoCore-avr boards.txt (uno.*, nano.*, mega.*, leonardo.*) and ArduinoCore-sam boards.txt (arduino_due_x_dbg.*, arduino_due_x.*), fields upload.maximum_size, upload.maximum_data_size and build.f_cpu",
+   "format": "plain-text key=value"
+  },
+  {
+   "factKind": "Physical header order, pad positions and pitch, board outline, mounting holes, part positions, rotation, side (top or bottom), designators, part values",
+   "source": "Eagle .brd inside SKU-cad-files.zip (docs hardware page, Downloads)",
+   "format": "Eagle XML. Coordinates are in mm with the origin at the board corner and +y up. Outline is layer-20 wires; holes are plain/hole; parts are elements with rot strings, where a rot containing M means the part is on the bottom side.",
+   "note": "Licensed CC BY-SA 4.0 (License.txt in the zip). Positions are taken as facts with attribution. The file itself is never copied."
+  },
+  {
+   "factKind": "Part numbers and nets",
+   "source": "Eagle .sch in the same zip (part value and deviceset), cross-checked with /resources/schematics/SKU-schematics.pdf",
+   "format": "Eagle XML and PDF",
+   "note": "The schematic PDFs for the Nano, Leonardo and Due have no text layer (vector strokes only), so read the .sch instead or render the PDF. The Nano .sch has a malformed attribute on line 177 that breaks strict XML parsers, so use a regex or a recovering parser."
+  },
+  {
+   "factKind": "Printed (silkscreen) labels and where they sit",
+   "source": "Eagle .brd plain/text elements on layers 21 and 25 (top silk) and 22 and 26 (bottom silk), cross-checked with the full-pinout PDF page 1",
+   "format": "Eagle XML text with x,y",
+   "note": "The silk shows the design file. Shipping boards may differ slightly. The Nano marks PWM with '*' and prints REF, RST, TX1 and RX0."
+  },
+  {
+   "factKind": "Arduino's own pin-function poster: port names, ADC channels, CIPO/COPI names, per-pin current note, VIN note",
+   "source": "/resources/pinouts/SKU-full-pinout.pdf",
+   "format": "PDF (InDesign) with a text layer; render page 1 to see the ~ PWM markers"
+  },
+  {
+   "factKind": "Headline specs: SKU, MCU, USB connector type, I/O voltage, nominal VIN, per-pin current, memory, clock, board length, width and weight",
+   "source": "Docs hardware page Tech Specs tab = page-data.json result.data.techspecs.fields.content (also docs-content .../tech-specs.yml)",
+   "format": "JSON or YAML text"
+  },
+  {
+   "factKind": "Recommended operating conditions, board topology list, block diagram, power tree, mechanical drawing, header tables",
+   "source": "/resources/datasheets/SKU-datasheet.pdf (User Manual), source text in docs-content .../datasheet/en-datasheet.md",
+   "format": "PDF generated from Markdown; drawings are images inside it",
+   "note": "This is the weakest source for pin facts: it has many copy errors. It is the only Arduino source for operating ranges and drawings. It does not exist for the Leonardo."
+  },
+  {
+   "factKind": "Chip absolute maximum ratings, per-pin and total current, voltage tolerance, ADC, package",
+   "source": "Microchip datasheets. ATmega328P: DS40002061B. ATmega2560: Atmel-2549, page 355. ATmega32U4: Atmel-7766, page 383. ATmega16U2: doc7799. SAM3X8E: Atmel-11057, page 1378 Table 45-1, and pages 1379-1380 for the I/O groups.",
+   "format": "PDF"
+  },
+  {
+   "factKind": "Component heights",
+   "source": "Mostly absent from Arduino sources. Exceptions: the Due datasheet p24 side views (barrel jack 11.18 mm above the board, 12.83 mm with the board; headers 8.3 mm), the Nano datasheet p11 side view (board 1.6 mm, plastic spacer 2.5 mm, overall 18.6 mm) and the female-header part value '8x1F-H8.5' (8.5 mm) in the Eagle files. Otherwise use the part maker's datasheet or measure an image.",
+   "format": "PDF image or Eagle value"
+  },
+  {
+   "factKind": "Licence of each vendor file",
+   "source": "License.txt in the CAD zip; the CC BY-SA notice on every full-pinout PDF; the CC BY-SA logo and 'AS IS' and trademark notice in every schematic PDF title block or side margin; LICENSE.md of github.com/arduino/docs-content",
+   "format": "text"
+  },
+  {
+   "factKind": "Behaviour notes (auto-reset, polyfuse, 6-20 V wording, Leonardo serial re-enumeration)",
+   "source": "Retired docs pages (via their page-data.json) and store pages",
+   "format": "JSON or HTML",
+   "note": "Store pages return HTTP 429 to scripts and need a browser. The retired pages are for sibling boards, so use them only as corroboration."
+  }
+ ],
+ "procedure": [
+  "0. Start from the Uno R3 entry in research/board-sources.json, which was already fact-checked. It shows what a finished source list, fact list and conflict list look like for this maker.",
+  "1. Fetch https://docs.arduino.cc/page-data/hardware/SLUG/page-data.json with a generic User-Agent. Record: frontmatter title, sku list and core; techspecs.fields.content (copy the whole tech-specs block into the research notes); downloads.edges and interactive.edges (base names and /static/HASH/ URLs); datasheet identifier (null means no datasheet); pageContext.directory.",
+  "2. Download the stable PDFs: /resources/datasheets/DATASHEET_SKU-datasheet.pdf, /resources/schematics/FILE_SKU-schematics.pdf and /resources/pinouts/FILE_SKU-full-pinout.pdf. FILE_SKU is the prefix of the download base names. Expect a 404 for the datasheet when the identifier is null. Record the page count, the 'Modified' footer date (datasheet) and the 'Last update' date (pinout).",
+  "3. Download SKU-cad-files.zip from its /static/HASH/ URL into a new empty directory. List it, skip __MACOSX, and extract only .brd, .sch and License.txt. Read License.txt. If it is missing or empty (the Due has only a macOS .textClipping), take the licence from the schematic and pinout PDFs.",
+  "4. Parse the .brd as XML. Outline: min and max of layer-20 wires (set an outline polygon if there are curved or angled wires; the Uno, Mega, Leonardo and Due have 12 wires, 3 of them curved). Board centre = (minx+maxx)/2, (miny+maxy)/2. Holes: board/plain/hole. Parts: board/elements/element (name, value, package, x, y, rot); a rot containing 'M' means bottom side. Footprint box: the package's pad, smd and tPlace extents, rotated. Header pins: the pad coordinates of each header element. Labels: plain/text on layers 21 and 25. Convert to the site's frame: x = x_eagle - cx, z = -(y_eagle - cy). Check this sign against the handoff brief's coordinate system before trusting it. A ready script that does all of this is in the scout's scratch scripts folder (eagle_brd_summary.py with --elements, --pads NAME and --silk).",
+  "5. Parse the .sch parts list (name, value, deviceset). Skip passives, test points, fiducials, FRAME and parts valued DNP or NM. Match every main part to its .brd element. Where the schematic PDF has a text layer, check the part numbers against it. Where it does not, render the PDF page.",
+  "6. Open boards.txt and find BOARD.build.variant, upload.maximum_size and maximum_data_size, and any menu.cpu options. Open variants/VARIANT/pins_arduino.h and extract NUM_DIGITAL_PINS, NUM_ANALOG_INPUTS, PIN_SPI_SS/MOSI/MISO/SCK, PIN_WIRE_SDA/SCL, LED_BUILTIN, digitalPinHasPWM, digitalPinToInterrupt, PIN_A0 onwards, SERIAL_PORT_* and the port and bit arrays. For the Due, read the same macros from variant.h and the per-pin table from variant.cpp.",
+  "7. Extract the pinout PDF text with pypdf. Render page 1 with pymupdf at about 80 dpi to read the ~ PWM markers and label order. Record the notes box: max current per I/O pin, max on +3.3V, VIN range.",
+  "8. Read the datasheet, or en-datasheet.md in docs-content: Ratings (Recommended Operating Conditions), Board Topology part list, connector tables and Mechanical Information. Render the drawing pages at 110 dpi or higher and read the dimensions by eye. Never take a datasheet pin table over the code or the CAD.",
+  "9. Open the chip datasheet from Microchip and record the absolute maximum ratings with page numbers. For the SAM3X, also map each Arduino pin's PIO port bit (from variant.cpp) to I/O group 1 or 2 (datasheet pages 1379-1380, footnotes 2 and 3).",
+  "10. Build the conflict list. Compare tech specs, datasheet, pinout PDF and CAD for: VIN range, per-pin current, board size, hole size, part numbers in the topology table against the schematic, MCU package, pin labels (MISO/MOSI against CIPO/COPI), and PWM markers against digitalPinHasPWM.",
+  "11. Heights: use the Due and Nano side views and the 8.5 mm header value where they apply. For everything else, cite the part maker's datasheet for the exact part number in the .sch, or fall back to measuring an image. Say in modelNote which method was used.",
+  "12. Write each source with its URL, kind and the facts it backs. Record the licence of each vendor file in the research notes. Never copy a PDF, PNG, .brd or Arduino logo into the site."
+ ],
+ "licence": "The hardware design files for all five boards are Creative Commons Attribution-ShareAlike 4.0 International. Where it is printed:\n- License.txt in the A000066, A000005, A000067 and A000057 CAD zips: \"This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License\" (https://creativecommons.org/licenses/by-sa/4.0/deed.en).\n- The same sentence, or the CC BY-SA logo in the title block, is on every schematic PDF: /resources/schematics/A000066, A000005, A000067, A000057 and A000056-schematics.pdf.\n- Every full-pinout PDF says \"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License\".\n\nThe Due CAD zip (A000056-cad-files.zip) contains only a macOS 'License.textClipping' whose text is just the word 'License'. Its licence therefore rests on the Due schematic and pinout PDFs, which both carry CC BY-SA.\n\nThe schematic PDFs also carry a disclaimer, \"Reference Designs ARE PROVIDED AS IS\", and a trademark notice: \"ARDUINO and other Arduino brands and logos and Trademarks of Arduino SA. All Arduino SA Trademarks cannot be used without owner's formal permission\". So the site's models must not reproduce the Arduino logo or wordmark from the silk layer.\n\nThe datasheet (User Manual) PDFs print no open licence; they show only the (R) marks. Their Markdown source is in github.com/arduino/docs-content, whose LICENSE.md links to CC BY-SA 4.0 (its first line says 'Creative Commons Attribution 4.0' but the link and full text are BY-SA; GitHub detects CC-BY-SA-4.0).\n\nThe core code (pins_arduino.h, variant.h, variant.cpp) is LGPL 2.1, per the file headers. Only facts are taken from it.\n\nThe Microchip chip datasheets have no open licence: state facts and link. The Altium archives (*-altium.zip.gpg) are GPG-encrypted and unusable.\n\nConsequence: positions read from the .brd files need credit to Arduino and keep share-alike on the board data, which matches spec section 9. No Arduino file is copied.",
+ "pitfalls": [
+  "The docs pages are rendered with JavaScript, so a plain fetch of /hardware/SLUG/ has no tech specs. Always use /page-data/hardware/SLUG/page-data.json. Language-reference and retired pages work the same way.",
+  "The SKU differs between files. Due: tech specs and datasheet say A000062; schematic, pinout, CAD and Fritzing say A000056; frontmatter lists both. Leonardo: frontmatter lists A000052 and A000057, all files are A000057, and there is no datasheet (/resources/datasheets/A000057-datasheet.pdf and A000052 both return 404).",
+  "CAD zip URLs contain a content hash (/static/HASH/) that changes when Arduino updates the file. Cite the hardware page as the stable parent. The PDFs have stable /resources/... URLs.",
+  "The datasheet header tables merge several physical headers into one numbered connector: Uno 'JDIGITAL' 18 pins, Mega and Due '24-pin' (POWER + ADCL + ADCH) and '26-pin' (JP6/PWMH + PWML + COMMUNICATION). Model the real headers by their .brd element names.",
+  "The datasheets have copy errors. Nano: Micro-B (it is Mini-B), the '+3V3' row described as '5V USB Power', two rows numbered 12, ATmega328 pins described as 'Serial Wire Debug'. Mega: 'D0/Tx1', 'Four 8-bit PWM Channels', F1 called 'Chip Capacitor'. Due: 'D0/TX0', 'USB Type-B', a '6-pin JTAG connector' with a 10-pin table, 'D21/SCL1' and 'D20/SDA1'. Code and CAD win every time.",
+  "The pinout PDFs are not always right either. The Mega poster puts ~ on D0/RX0 and D1/TX0, but the code's PWM pins are 2-13 and 44-46. The Due poster calls D66 'DAC2' and D67 'DAC1', while variant.h has DAC0 = 66 and DAC1 = 67.",
+  "In Eagle, a rot value containing 'M' (MR0, MR90) means the part is on the bottom. The Nano's FT232RL, LM1117 regulator, diode and resistor packs sit on the underside.",
+  "The Leonardo CAD has two alternative MCU footprints at the same spot: U1 QFN-44, marked 'NOT USED' on the schematic, and U2 TQFP-44. Model U2 only. Also skip parts valued DNP or NM (JP2/JP5 2x2, Due BR1), FRAME, fiducials and TP_ test points.",
+  "Eagle package boxes are footprints (pads plus silk), not body sizes. Connectors (USB-B, barrel jack, Nano mini-USB) overhang the board edge. Set overhang: true and take body sizes from the part maker or a drawing.",
+  "Board sizes disagree between sources. Use the Eagle outline (68.58 x 53.34, 101.6 x 53.34, 43.18 x 17.78 mm) and show the rounded tech-spec values as a conflict. The Mega datasheet drawing says 99 mm long and its holes are rounded to 3 mm.",
+  "Input-voltage and per-pin current statements disagree within Arduino's own documents for every board: VIN 6-20, 7-12, 7-15 and 6-16 V; I/O current 10, 20 and 40 mA. Always show these as conflicts rather than picking one silently.",
+  "Arduino's newer documents say CIPO and COPI where the code and older documents say MISO and MOSI. Use one name and mention the other.",
+  "The Altium archives in 'interactive' are .zip.gpg (OpenPGP-encrypted) for the Uno, Mega, Leonardo and Due. The Nano's 'A000005-altium.zip' actually contains Eagle NanoV3.3 files. No Arduino STEP or 3D files exist for these boards.",
+  "Scripted fetches of store.arduino.cc return 429. FTDI's site (ftdichip.com) and some Microchip aemDocuments URLs return 403. Microchip DS40002211A (ATmega2560) is AES-encrypted, so pypdf needs the cryptography package; the older Atmel-2549 URL opens directly. github.com/.../blob/ pages returned 503 to scripts, so cite raw.githubusercontent.com.",
+  "A builder may be tempted to use the docs 'pinout.png' or the store photos for geometry. Use the .brd instead. Those images are also vendor artwork that must not be copied."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "usb-b-socket",
+   "description": "Through-hole USB Type-B socket at the board edge, overhanging it (Eagle package PN61729)",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-mega-2560-rev3"
+   ],
+   "typicalSizeMm": "footprint 15.75 x 12.00 from the Uno and Mega .brd package; height not stated in Arduino sources"
+  },
+  {
+   "kind": "barrel-jack",
+   "description": "2.1 mm DC power jack, through-hole, overhanging the board edge (Eagle POWERSUPPLY_DC-21MM)",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-mega-2560-rev3",
+    "arduino-leonardo",
+    "arduino-due"
+   ],
+   "typicalSizeMm": "footprint 13.49 x 8.99 from the .brd; height 11.18 above the board top (12.83 including the board), Due datasheet p24 side view"
+  },
+  {
+   "kind": "micro-usb-b-socket",
+   "description": "SMD micro-USB B socket at the board edge",
+   "usedBy": [
+    "arduino-leonardo",
+    "arduino-due (USB2, programming port)"
+   ],
+   "typicalSizeMm": "footprint 5.65 x 11.68 from the .brd (CON2_USB_MICRO_B_AT); height not stated"
+  },
+  {
+   "kind": "micro-usb-ab-socket",
+   "description": "SMD micro-USB AB (OTG) socket, MCR-AB1-S-RA-SMT-TR",
+   "usedBy": [
+    "arduino-due (USB1, native port)"
+   ],
+   "typicalSizeMm": "footprint 6.00 x 10.70 from the .brd; height not stated"
+  },
+  {
+   "kind": "mini-usb-b-socket",
+   "description": "SMD mini-USB B socket at the board end",
+   "usedBy": [
+    "arduino-nano"
+   ],
+   "typicalSizeMm": "footprint 10.41 x 11.30 from the .brd (USB-MINI-B_2); height not stated (the Nano datasheet side view shows it about as tall as the parts)"
+  },
+  {
+   "kind": "female-header-strip",
+   "description": "1xN female socket strip, 2.54 mm pitch, the shield headers (1x6, 1x8, 1x10)",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-mega-2560-rev3",
+    "arduino-leonardo",
+    "arduino-due"
+   ],
+   "typicalSizeMm": "footprints 15.24 x 2.54 (1x6), 20.32 x 2.54 (1x8), 25.40 x 2.54 (1x10); height 8.5 (part value 8x1F-H8.5 in the .brd and .sch) or 8.3 (Due datasheet p24)"
+  },
+  {
+   "kind": "female-header-2x18",
+   "description": "2x18 female socket block at the far end (XIO: 5V,5V, D22-D53, GND,GND)",
+   "usedBy": [
+    "arduino-mega-2560-rev3",
+    "arduino-due"
+   ],
+   "typicalSizeMm": "footprint 5.08 x 45.72 from the .brd; height 8.5 (value 18x2F-H8.5)"
+  },
+  {
+   "kind": "male-pin-header-strip",
+   "description": "1x15 male header soldered pins-down for breadboards, black plastic spacer under the board",
+   "usedBy": [
+    "arduino-nano"
+   ],
+   "typicalSizeMm": "footprint 38.10 x 2.54 from the .brd; spacer 2.5 thick, board 1.6, overall 18.6 including the ICSP pins (Nano datasheet p11)"
+  },
+  {
+   "kind": "pin-header-2x3",
+   "description": "2x3 male ICSP header, 2.54 mm pitch, pins up",
+   "usedBy": [
+    "arduino-uno-r3 (x2)",
+    "arduino-nano",
+    "arduino-mega-2560-rev3 (x2)",
+    "arduino-leonardo",
+    "arduino-due (SPI and ICSP1)"
+   ],
+   "typicalSizeMm": "footprint 5.08 x 7.62 from the .brd; height not stated except the Nano overall 18.6"
+  },
+  {
+   "kind": "pin-header-2x5-1.27",
+   "description": "2x5 1.27 mm-pitch JTAG/SWD header (CN2)",
+   "usedBy": [
+    "arduino-due"
+   ],
+   "typicalSizeMm": "pad box 2.79 x 6.60 from the .brd; height not stated"
+  },
+  {
+   "kind": "pin-header-1x4",
+   "description": "1x4 male header labelled DEBUG",
+   "usedBy": [
+    "arduino-due"
+   ],
+   "typicalSizeMm": "footprint 10.16 x 2.54 from the .brd"
+  },
+  {
+   "kind": "dip-chip-in-socket",
+   "description": "DIP-28 chip in a turned or stamped socket (ATmega328P-PU)",
+   "usedBy": [
+    "arduino-uno-r3"
+   ],
+   "typicalSizeMm": "pad span 37.08 x 7.62 from the .brd (DIL28-3); body height not stated"
+  },
+  {
+   "kind": "tqfp-chip",
+   "description": "Square gull-wing QFP chip",
+   "usedBy": [
+    "arduino-mega-2560-rev3 (TQFP-100)",
+    "arduino-leonardo (TQFP-44)",
+    "arduino-nano (TQFP-32 per the datasheet drawing, rotated 45 degrees)"
+   ],
+   "typicalSizeMm": "lead-tip footprint 17.50 x 17.50 (TQFP-100), 13.00 x 13.00 (TQFP-44) from the .brd; body sizes are in the Microchip package drawings (not extracted)"
+  },
+  {
+   "kind": "lqfp-chip",
+   "description": "LQFP-144 main processor",
+   "usedBy": [
+    "arduino-due"
+   ],
+   "typicalSizeMm": "lead-tip footprint 22.80 x 22.80 from the .brd"
+  },
+  {
+   "kind": "qfn-chip",
+   "description": "Leadless square chip (ATmega16U2 MLF32; Nano MCU in the V3.3 CAD; MPM3610 buck module QFN-20)",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-mega-2560-rev3",
+    "arduino-due",
+    "arduino-nano"
+   ],
+   "typicalSizeMm": "pad box 5.60 x 5.60 (MLF32), 7.92 x 7.92 (Nano VQFN32 rotated 45 degrees), 3.60 x 5.30 (MPM3610) from the .brd"
+  },
+  {
+   "kind": "ssop-chip",
+   "description": "SSOP-28 USB-serial chip FT232RL, bottom side",
+   "usedBy": [
+    "arduino-nano"
+   ],
+   "typicalSizeMm": "footprint 9.91 x 9.14 from the .brd"
+  },
+  {
+   "kind": "sot-223-regulator",
+   "description": "SOT-223 linear regulator with a tab",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-nano (bottom)",
+    "arduino-mega-2560-rev3",
+    "arduino-leonardo",
+    "arduino-due (3.3 V)"
+   ],
+   "typicalSizeMm": "footprint 8.42 x 6.55 from the .brd"
+  },
+  {
+   "kind": "small-smd-ic",
+   "description": "SOT-23, SOT-23-5, MSOP-8 or SC70-5 parts (LP2985 3.3 V regulator, LMV358 op-amp, MOSFETs)",
+   "usedBy": [
+    "all five"
+   ],
+   "typicalSizeMm": "SOT-23 2.92 x 2.90, SOT-23-5 3.80 x 2.84, MSOP-8 5.43 x 3.25 footprints from the .brd"
+  },
+  {
+   "kind": "electrolytic-capacitor",
+   "description": "SMD aluminium electrolytic can, 47 uF",
+   "usedBy": [
+    "arduino-uno-r3 (2)",
+    "arduino-mega-2560-rev3 (2)",
+    "arduino-due (1)"
+   ],
+   "typicalSizeMm": "footprint 6.50 x 7.80 (PANASONIC_D) from the .brd; height not stated"
+  },
+  {
+   "kind": "tantalum-capacitor",
+   "description": "Moulded SMD capacitor, case B or A",
+   "usedBy": [
+    "arduino-leonardo",
+    "arduino-due",
+    "arduino-nano"
+   ],
+   "typicalSizeMm": "4.60 x 2.70 (SMC_B), 4.17 x 1.93 (TAN-A) footprints from the .brd"
+  },
+  {
+   "kind": "crystal-can",
+   "description": "HC-49 SMD crystal (QS package), the 16 MHz crystal for the ATmega16U2",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-mega-2560-rev3"
+   ],
+   "typicalSizeMm": "footprint 6.86 x 4.57 from the .brd"
+  },
+  {
+   "kind": "smd-crystal-small",
+   "description": "3.2 x 2.5 ceramic SMD crystal; 32.768 kHz cylinder-SMD",
+   "usedBy": [
+    "arduino-leonardo",
+    "arduino-due"
+   ],
+   "typicalSizeMm": "footprint 2.90 x 3.60 (CRYSTAL-3.2-2.5) and 1.80 x 4.57 (32.768 kHz) from the .brd"
+  },
+  {
+   "kind": "ceramic-resonator",
+   "description": "CSTCE16M0V53-R0 16 MHz resonator",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-nano",
+    "arduino-mega-2560-rev3"
+   ],
+   "typicalSizeMm": "footprint 3.20 x 2.00 from the .brd"
+  },
+  {
+   "kind": "tactile-button",
+   "description": "RESET pushbutton TS42 (larger SMD), or a small 157SW SMD button (Nano reset, Due ERASE)",
+   "usedBy": [
+    "all five"
+   ],
+   "typicalSizeMm": "TS42 footprint 10.00 x 6.00; 157SW footprint 2.54 x 5.02 from the .brd; heights not stated"
+  },
+  {
+   "kind": "led",
+   "description": "0805 chip LED (ON or PWR, L, TX, RX)",
+   "usedBy": [
+    "all five"
+   ],
+   "typicalSizeMm": "footprint 3.30 x 1.20 from the .brd"
+  },
+  {
+   "kind": "ptc-fuse",
+   "description": "1812 resettable fuse MF-MSMF050-2 (500 mA) on USB power",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-mega-2560-rev3",
+    "arduino-leonardo",
+    "arduino-due (2)",
+    "arduino-nano (MFFSMF050)"
+   ],
+   "typicalSizeMm": "footprint 3.40 x 5.80 from the .brd"
+  },
+  {
+   "kind": "diode-smb",
+   "description": "SMB rectifier M7 (reverse-polarity diode behind the jack)",
+   "usedBy": [
+    "arduino-uno-r3",
+    "arduino-mega-2560-rev3",
+    "arduino-leonardo"
+   ],
+   "typicalSizeMm": "footprint 6.80 x 3.81 from the .brd"
+  }
+ ],
+ "boards": [
+  {
+   "name": "Arduino Uno R3",
+   "variantToModel": "SKU A000066, Rev3, Eagle file UNO-TH_Rev3e (through-hole DIP ATmega328P in a socket). This is the board research/board-sources.json already verified. Re-checked today: same page-data layout, same /resources PDFs, and the CAD zip still holds UNO-TH_Rev3e.brd and .sch plus License.txt (CC BY-SA 4.0).",
+   "sources": [
+    {
+     "label": "Docs hardware page",
+     "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+     "kind": "product-page",
+     "format": "HTML (client-rendered)",
+     "authorityFor": "stable parent link for all downloads",
+     "opened": true
+    },
+    {
+     "label": "Docs page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/uno-rev3/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: ATmega328P, USB-B, 5V I/O, 7-12V nominal, 20 mA per pin, 68.6 x 53.4 mm, 25 g; download list",
+     "opened": true
+    },
+    {
+     "label": "Datasheet A000066 (User Manual)",
+     "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF 14 pages",
+     "authorityFor": "operating conditions, topology list, header tables, mechanical hole drawing p11",
+     "opened": true
+    },
+    {
+     "label": "Schematic",
+     "url": "https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF 2 pages, partial text layer",
+     "authorityFor": "part numbers and nets",
+     "opened": true
+    },
+    {
+     "label": "Full pinout",
+     "url": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF 5 pages",
+     "authorityFor": "printed labels, ports, 20 mA and 50 mA notes, VIN 7-12 V note",
+     "opened": true
+    },
+    {
+     "label": "CAD files (Eagle UNO-TH_Rev3e)",
+     "url": "https://docs.arduino.cc/static/6bb7a3ca51ebee82a252f60c0b418787/A000066-cad-files.zip",
+     "kind": "cad",
+     "format": "zip with Eagle 9.3.1 XML .brd and .sch, License.txt",
+     "authorityFor": "outline 68.58 x 53.34 mm, 4 holes of 3.2 mm, header and part positions, silk labels",
+     "opened": true
+    },
+    {
+     "label": "Altium archive (encrypted)",
+     "url": "https://docs.arduino.cc/static/5880b437e3670abb62f77cea27ce3547/A000066-altium.zip.gpg",
+     "kind": "other",
+     "format": "OpenPGP-encrypted, unusable",
+     "authorityFor": "nothing",
+     "opened": true
+    },
+    {
+     "label": "pins_arduino.h (standard)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "PWM 3,5,6,9,10,11; SPI 10-13; I2C 18/19 (A4/A5); LED 13; interrupts 2,3; port map",
+     "opened": true
+    },
+    {
+     "label": "boards.txt",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "uno.upload.maximum_size=32256, data 2048, 16 MHz, variant standard",
+     "opened": true
+    },
+    {
+     "label": "docs-content tech-specs and datasheet source",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/uno/boards/uno-rev3/datasheet/en-datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "same text as the datasheet PDF, searchable",
+     "opened": true
+    },
+    {
+     "label": "ATmega328P datasheet DS40002061B",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+     "kind": "datasheet",
+     "format": "PDF (33 MB)",
+     "authorityFor": "chip absolute maximum ratings (40 mA per pin, 200 mA VCC/GND), 1.8-5.5 V",
+     "opened": true
+    },
+    {
+     "label": "ATmega8U2/16U2/32U2 datasheet",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc7799.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "USB-serial chip facts",
+     "opened": true
+    },
+    {
+     "label": "Tutorial 'Overview of the Arduino UNO Components' page data",
+     "url": "https://docs.arduino.cc/page-data/tutorials/uno-rev3/intro-to-board/page-data.json",
+     "kind": "user-guide",
+     "format": "JSON",
+     "authorityFor": "conflict only: states 'DC Current per I/O Pin: 40 mA'",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h (identical at tag 1.8.8). NUM_DIGITAL_PINS 20, PIN_SPI_SS/MOSI/MISO/SCK 10/11/12/13, PIN_WIRE_SDA/SCL 18/19, LED_BUILTIN 13, PIN_A0 14, digitalPinHasPWM 3,5,6,9,10,11, digitalPinToInterrupt 2 and 3, plus port and bit arrays. boards.txt uno.* lines 61-106.",
+   "positionsFrom": "cad: UNO-TH_Rev3e.brd. Outline 68.58 x 53.34 mm (12 layer-20 wires, 3 curved). Holes, 3.2 mm drill, measured from the centre with Eagle +y up: (31.75,8.89), (31.75,-19.05), (-19.05,24.13), (-20.32,-24.13). Headers: IOH 1x10 centre (-4.06,24.13), IOL 1x8 (20.32,24.13), POWER 1x8 (2.54,-24.13), AD 1x6 (22.86,-24.13). ICSP 2x3 (30.61,1.27); ICSP1 2x3 (-16.00,19.56). ZU4 DIP-28 (12.06,-10.29) R180. X2 USB-B (-30.48,11.43). X1 jack (-28.96,-18.29).",
+   "size": "68.6 x 53.4 mm (docs Tech Specs); 68.58 x 53.34 mm Eagle outline",
+   "headers": "4 female 2.54 mm headers, 8.5 mm tall, along the two long edges: POWER 1x8 (NC, IOREF, RESET, 3V3, 5V, GND, GND, VIN) and AD 1x6 (A0-A5) on one edge; IOL 1x8 (D0-D7) and IOH 1x10 (D8-D13, GND, AREF, SDA, SCL) on the other, with a 160 mil gap between IOL and IOH. Two male 2x3 ICSP headers (main MCU at the far end; ATmega16U2 near the USB). JP2 2x2 not fitted.",
+   "mainParts": [
+    {
+     "name": "Main MCU",
+     "partNumber": "ATMEGA328P-PU (ZU4)",
+     "shapeKind": "dip-chip-in-socket",
+     "source": "A000066 schematic PDF and UNO-TH_Rev3e.sch"
+    },
+    {
+     "name": "USB-serial MCU",
+     "partNumber": "ATMEGA16U2-MU(R) (U3)",
+     "shapeKind": "qfn-chip",
+     "source": "schematic"
+    },
+    {
+     "name": "5 V regulator",
+     "partNumber": "NCP1117ST50T3G (U1)",
+     "shapeKind": "sot-223-regulator",
+     "source": "schematic (the datasheet topology table says SPX1117M3-L-5)"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "LP2985-33DBVR (U2)",
+     "shapeKind": "small-smd-ic",
+     "source": "schematic vector text and .sch"
+    },
+    {
+     "name": "USB-B socket",
+     "partNumber": "X2, package PN61729",
+     "shapeKind": "usb-b-socket",
+     "source": ".brd"
+    },
+    {
+     "name": "Power jack",
+     "partNumber": "X1 POWERSUPPLY_DC21MMX",
+     "shapeKind": "barrel-jack",
+     "source": ".brd"
+    },
+    {
+     "name": "Resonator for the 328P",
+     "partNumber": "CSTCE16M0V53-R0 (Y2)",
+     "shapeKind": "ceramic-resonator",
+     "source": "schematic"
+    },
+    {
+     "name": "16 MHz crystal for the 16U2",
+     "partNumber": "Y1 16MHz, QS package",
+     "shapeKind": "crystal-can",
+     "source": ".brd"
+    },
+    {
+     "name": "Bulk capacitors",
+     "partNumber": "PC1, PC2 47 uF PANASONIC_D",
+     "shapeKind": "electrolytic-capacitor",
+     "source": ".brd"
+    },
+    {
+     "name": "USB fuse",
+     "partNumber": "MF-MSMF050-2 500mA (F1)",
+     "shapeKind": "ptc-fuse",
+     "source": "schematic"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "TS42031-160R-TR-7260",
+     "shapeKind": "tactile-button",
+     "source": ".brd"
+    },
+    {
+     "name": "Reverse-polarity diode",
+     "partNumber": "M7 (D1)",
+     "shapeKind": "diode-smb",
+     "source": ".brd"
+    }
+   ],
+   "traps": [
+    "Recorded in research/board-sources.json, still valid: VIN 6-20 V appears only on the store page and the retired long-pins page, while the datasheet says 7-12 V; pins 0 and 1 are shared with the ATmega16U2; SDA and SCL by AREF are the same pins as A4 and A5; auto-reset; 500 mA USB fuse; do not feed the 5V or 3V3 pins.",
+    "The Uno tutorial 'intro-to-board' page data says 40 mA per I/O pin. That is the chip's absolute maximum, not the 20 mA in the pinout PDF and Tech Specs.",
+    "The ICSP header near the board edge programs the ATmega328P; the one near the USB programs the ATmega16U2."
+   ],
+   "revisionsAndConflicts": [
+    "All conflicts in research/board-sources.json (VIN range, regulator part numbers, datasheet clock wording, CIPO/COPI against MISO/MOSI, store weight) still hold.",
+    "Datasheet PDF footer now reads 'Modified: 19/11/2026'. Pinout PDF 'Last update: 12 Nov, 2026'.",
+    "Altium files are GPG-encrypted, so the Eagle files are the only CAD."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "None. Already fact-checked; use it as the worked example for this category."
+   ]
+  },
+  {
+   "name": "Arduino Nano",
+   "variantToModel": "SKU A000005, classic Nano (ATmega328P, FT232RL, Mini-B USB). Eagle files NanoV3.3.brd and .sch (title block 'NanoV3.3', 23/01/19) are the only CAD Arduino publishes. Model this, but note the MCU package conflict below.",
+   "sources": [
+    {
+     "label": "Docs hardware page",
+     "url": "https://docs.arduino.cc/hardware/nano/",
+     "kind": "product-page",
+     "format": "HTML (client-rendered)",
+     "authorityFor": "stable parent for downloads",
+     "opened": true
+    },
+    {
+     "label": "Docs page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/nano/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: ATmega328, Mini-B USB, 14 digital, 8 analog, 6 PWM, I2C A4/A5, SPI D11/D12/D13, 5V I/O, 7-12V nominal, 20 mA per pin, 45 x 18 mm, 7 g",
+     "opened": true
+    },
+    {
+     "label": "Datasheet A000005 (User Manual)",
+     "url": "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF 14 pages, Modified 19/11/2026",
+     "authorityFor": "mechanical drawing p11 (43.2 x 18 mm, holes 1.8 mm at 40.64 x 15.24, board 1.6, spacer 2.5, overall 18.6); temperature; power text. Pin tables are unreliable.",
+     "opened": true
+    },
+    {
+     "label": "Schematic",
+     "url": "https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF 2 pages, vector text only (render to read)",
+     "authorityFor": "NanoV3.3 circuit, header J1/J2 order",
+     "opened": true
+    },
+    {
+     "label": "Full pinout",
+     "url": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF 3 pages, Last update 30/06/2021",
+     "authorityFor": "labels, ports, ADC[6]/ADC[7] with no port, 20 mA per I/O, 50 mA on +3V3, VIN 7-12 V, ICSP and FT232RL pins on p3",
+     "opened": true
+    },
+    {
+     "label": "CAD files (Eagle NanoV3.3)",
+     "url": "https://docs.arduino.cc/static/e3c4fe1f9bee7ec63df398422b3257f4/A000005-cad-files.zip",
+     "kind": "cad",
+     "format": "zip: NanoV3.3.brd and .sch (Eagle 7.7.0 XML), License.txt CC BY-SA 4.0",
+     "authorityFor": "outline 43.18 x 17.78 mm, 4 holes, header pads, parts and sides, silk labels",
+     "opened": true
+    },
+    {
+     "label": "'Altium' archive (actually Eagle)",
+     "url": "https://docs.arduino.cc/static/ff9ce2fdf99a97ea77234e37d8fdcda8/A000005-altium.zip",
+     "kind": "cad",
+     "format": "zip with NanoV3.3.brd and .sch (Eagle, slightly different size)",
+     "authorityFor": "duplicate of the CAD files",
+     "opened": true
+    },
+    {
+     "label": "pins_arduino.h (eightanaloginputs)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/eightanaloginputs/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "includes ../standard/pins_arduino.h and sets NUM_ANALOG_INPUTS 8",
+     "opened": true
+    },
+    {
+     "label": "pins_arduino.h (standard)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "all pin numbers, PWM, buses, LED (shared with the Uno)",
+     "opened": true
+    },
+    {
+     "label": "boards.txt",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "nano.build.variant=eightanaloginputs; menu cpu atmega328 (Optiboot, 115200), atmega328old (57600) and atmega168; maximum_size 30720 for both 328P options",
+     "opened": true
+    },
+    {
+     "label": "docs-content datasheet source",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano/datasheet/en-datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "datasheet text without PDF extraction",
+     "opened": true
+    },
+    {
+     "label": "ATmega328P datasheet DS40002061B",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "chip absolute maximum ratings and package options",
+     "opened": true
+    },
+    {
+     "label": "FTDI FT232R datasheet",
+     "url": "https://ftdichip.com/wp-content/uploads/2020/08/DS_FT232R.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "3V3OUT current rating (the Nano's 3.3 V pin)",
+     "opened": false
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/eightanaloginputs/pins_arduino.h, which #includes ../standard/pins_arduino.h (https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h) and only redefines NUM_ANALOG_INPUTS to 8. NUM_DIGITAL_PINS stays 20, so A6 (20) and A7 (21) have no entry in the port tables and are analog-only. boards.txt nano.* lines 193-255.",
+   "positionsFrom": "cad: NanoV3.3.brd. Outline 43.18 x 17.78 mm (4 straight wires). Holes, 1.651 mm drill, at (+-20.32, +-7.62) from the centre. J1 and J2 are 1x15 headers at y = +7.62 and -7.62, 2.54 pitch, 15.24 row spacing. J1 pin 1 (TX1) is at x = +17.78, the end away from the USB; J2 pin 1 (VIN) is also at x = +17.78. J4 ICSP 2x3 at (18.95,0). J3 mini-USB at (-14.53,-1.60), overhanging the end. IC3 MCU at (-6.10,-0.05), R225 (rotated 45 degrees). Bottom side (rot with M): IC1 FT232RL (-6.98,-3.58), IC2 LM1117 (11.56,-2.41), C2, C5, D1, RP1, RP2. Silk labels on layer 25 give printed names. The datasheet p11 drawing gives heights.",
+   "size": "45 x 18 mm and 7 g (docs Tech Specs and features text); 43.2 x 18 mm (datasheet p11 drawing); 43.18 x 17.78 mm (Eagle outline)",
+   "headers": "Two 1x15 male headers, 2.54 mm pitch, soldered pins-down for a breadboard, along both long edges, rows 15.24 mm apart. J1: D1/TX, D0/RX, RESET, GND, D2-D12. J2: VIN, GND, RESET, 5V, A7, A6, A5-A0, AREF, 3V3, D13. One male 2x3 ICSP header at the end opposite the USB, pins up. No female headers and no barrel jack.",
+   "mainParts": [
+    {
+     "name": "Main MCU",
+     "partNumber": "ATmega328P: '328P-MUR' VQFN-32 in the V3.3 CAD and schematic; 'ATMEGA328P AU' TQFP-32 shown on the datasheet drawing",
+     "shapeKind": "tqfp-chip or qfn-chip (owner decision)",
+     "source": "NanoV3.3.sch IC3; datasheet p11"
+    },
+    {
+     "name": "USB-serial chip (bottom side)",
+     "partNumber": "FT232RL (IC1)",
+     "shapeKind": "ssop-chip",
+     "source": "NanoV3.3.sch and .brd (rot MR0)"
+    },
+    {
+     "name": "5 V regulator (bottom side)",
+     "partNumber": "LM1117IMPX-5.0 (IC2)",
+     "shapeKind": "sot-223-regulator",
+     "source": "NanoV3.3.sch and .brd (rot MR270)"
+    },
+    {
+     "name": "Mini-USB socket",
+     "partNumber": "J3 (Connettori 0219_14850)",
+     "shapeKind": "mini-usb-b-socket",
+     "source": ".sch and .brd"
+    },
+    {
+     "name": "Resonator",
+     "partNumber": "CSTCE16M0V53-R0 (Y1)",
+     "shapeKind": "ceramic-resonator",
+     "source": ".sch"
+    },
+    {
+     "name": "USB/VIN selector diode",
+     "partNumber": "SS1P3L (D1)",
+     "shapeKind": "small-smd-ic",
+     "source": ".sch"
+    },
+    {
+     "name": "USB fuse",
+     "partNumber": "MFFSMF050 PTC (F1)",
+     "shapeKind": "ptc-fuse",
+     "source": ".sch"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "IT-1185AP1C-160G-G (SW1)",
+     "shapeKind": "tactile-button",
+     "source": ".sch"
+    },
+    {
+     "name": "Pin headers",
+     "partNumber": "J1, J2 1x15; J4 2x3 ICSP",
+     "shapeKind": "male-pin-header-strip and pin-header-2x3",
+     "source": ".brd"
+    },
+    {
+     "name": "LEDs",
+     "partNumber": "TX green, RX red, PWR green, L yellow (0805)",
+     "shapeKind": "led",
+     "source": ".sch"
+    }
+   ],
+   "traps": [
+    "A6 and A7 are analog input only. They have no port (pinout PDF shows ADC[6] and ADC[7] with no Px name), and the standard variant's port tables stop at pin 19, so digitalRead and digitalWrite do not work on them. Mark them 'input-only'.",
+    "The board prints 'REF' for AREF, 'RST' for RESET, and 'TX1' and 'RX0' for D1 and D0. PWM pins are marked with '*' on the silk, not '~' (NanoV3.3.brd layer 25). The pinout PDF uses '~'.",
+    "The 3V3 pin comes from the FT232RL's 3V3OUT (schematic), limited to 50 mA (pinout PDF). FTDI's datasheet, which states that limit, is blocked to scripts and must be opened in a browser.",
+    "Several chips are on the underside (FT232RL, regulator, diode). They belong in the Underside view.",
+    "In the Arduino IDE, 'ATmega328P' (new bootloader) and 'ATmega328P (Old Bootloader)' are separate menu choices (boards.txt nano.menu.cpu). Both leave 30720 bytes for sketches, so the datasheet's '2 KB used by bootloader' matches.",
+    "The Nano datasheet is wrong in several places: it says 'Micro-B USB cable' (the board is Mini-B), describes the '+3V3' row as '5V USB Power', numbers two rows 12, calls ATmega328 port B 'Serial Wire Debug', and says '20 Digital' where Tech Specs say 14.",
+    "VIN: datasheet p2 says '7-15V unregulated external power supply (pin 30)'; pinout says 'VIN 7-12 V'; Tech Specs say 7-12 V nominal. 'Pin 30' and 'pin 27' use the old 1-30 numbering across both headers."
+   ],
+   "revisionsAndConflicts": [
+    "MCU package: the NanoV3.3 CAD and schematic say ATmega328P-MUR (VQFN-32); the datasheet p11 drawing (dated 2020/11/19) shows a gull-wing chip marked 'ATMEGA328P AU', which is TQFP-32. Tech Specs say just 'ATmega328'.",
+    "Board size: 45 x 18 mm (Tech Specs) against 43.2 x 18 (drawing) against 43.18 x 17.78 (Eagle).",
+    "Mounting holes: Eagle 1.651 mm drill against the drawing's 1.8 mm.",
+    "The datasheet power tree text says 'another regulator which limits the voltage to 3.3V'; the schematic shows the 3.3 V coming from the FT232RL's internal 3V3OUT, not a separate regulator part.",
+    "The A000005-altium.zip in 'interactive' is a second copy of the Eagle files (625546 bytes against 625103 in the CAD zip). Do not treat it as Altium."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "MCU package needs an owner decision (QFN per CAD, TQFP per drawing).",
+    "The FT232RL 3V3OUT rating cannot be confirmed from FTDI by script (HTTP 403). Open it in a browser or cite only Arduino's pinout PDF."
+   ]
+  },
+  {
+   "name": "Arduino Mega 2560 Rev3",
+   "variantToModel": "SKU A000067, Mega 2560 Rev3. Eagle files MEGA2560_Rev3e.brd and .sch (Eagle 9.3.0). This is the only revision documented on the docs page; previousDocumentation is empty.",
+   "sources": [
+    {
+     "label": "Docs hardware page",
+     "url": "https://docs.arduino.cc/hardware/mega-2560/",
+     "kind": "product-page",
+     "format": "HTML (client-rendered)",
+     "authorityFor": "stable parent",
+     "opened": true
+    },
+    {
+     "label": "Docs page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/mega-2560/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: ATmega2560, USB-B, 54 digital, 16 analog, 15 PWM, 4 UART, 5V I/O, 7-12V nominal, 20 mA per pin, 256 KB flash, 8 KB SRAM, 4 KB EEPROM, 101.5 x 53.3 mm, 37 g",
+     "opened": true
+    },
+    {
+     "label": "Datasheet A000067 (User Manual)",
+     "url": "https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF 17 pages, Modified 19/11/2026",
+     "authorityFor": "recommended VIN 7-12 V and VUSB 4.8-5.5 V (p5), topology (p6), header tables (p10-13), outline and holes drawing with rounded figures (p13-14)",
+     "opened": true
+    },
+    {
+     "label": "Schematic",
+     "url": "https://docs.arduino.cc/resources/schematics/A000067-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF 3 pages with a text layer",
+     "authorityFor": "part numbers and nets; 'AS IS' and trademark notice",
+     "opened": true
+    },
+    {
+     "label": "Full pinout",
+     "url": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF 4 pages, Last update 16/12/2020",
+     "authorityFor": "labels, ports, VIN 6-20 V note, 20 mA and 50 mA notes, D54-D69 numbering",
+     "opened": true
+    },
+    {
+     "label": "CAD files (Eagle MEGA2560_Rev3e)",
+     "url": "https://docs.arduino.cc/static/00ab83283ad8f7aae17832d0fe1b1d51/A000067-cad-files.zip",
+     "kind": "cad",
+     "format": "zip: .brd and .sch (Eagle 9.3.0 XML), License.txt CC BY-SA 4.0",
+     "authorityFor": "outline 101.6 x 53.34 mm, 6 holes, all header and part positions, silk labels",
+     "opened": true
+    },
+    {
+     "label": "Fritzing part",
+     "url": "https://docs.arduino.cc/static/e4273dd5557bfe76b4240a02cd22f349/A000067-fritzing.fzpz",
+     "kind": "other",
+     "format": "zip with an .fzp and breadboard, pcb and schematic SVGs",
+     "authorityFor": "secondary cross-check only",
+     "opened": true
+    },
+    {
+     "label": "pins_arduino.h (mega)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/mega/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "70 digital pins, A0 = 54, PWM 2-13 and 44-46, SPI 50-53, I2C 20/21, LED 13, interrupts 2,3,18-21, Serial1-3",
+     "opened": true
+    },
+    {
+     "label": "boards.txt",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "mega.menu.cpu.atmega2560.upload.maximum_size=253952 (8 KB bootloader), data 8192, stk500v2 bootloader",
+     "opened": true
+    },
+    {
+     "label": "docs-content datasheet source",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/mega/boards/mega-2560/datasheet/en-datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "datasheet text",
+     "opened": true
+    },
+    {
+     "label": "ATmega640/1280/1281/2560/2561 datasheet (Atmel-2549)",
+     "url": "https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF 435 pages",
+     "authorityFor": "absolute maximum ratings p355: 40 mA per I/O pin, 200 mA VCC/GND, -0.5 V to VCC+0.5 V, 6.0 V max",
+     "opened": true
+    },
+    {
+     "label": "ATmega2560 datasheet DS40002211A (newer)",
+     "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf",
+     "kind": "datasheet",
+     "format": "PDF, AES-encrypted (needs the cryptography package to read)",
+     "authorityFor": "same ratings, p355",
+     "opened": true
+    },
+    {
+     "label": "ATmega16U2 datasheet",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc7799.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "USB-serial chip",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/mega/pins_arduino.h (identical at 1.8.8): NUM_DIGITAL_PINS 70, NUM_ANALOG_INPUTS 16, analog pins 54-69, digitalPinHasPWM 2-13 and 44-46, PIN_SPI_SS/MOSI/MISO/SCK 53/51/50/52, PIN_WIRE_SDA/SCL 20/21, LED_BUILTIN 13, digitalPinToInterrupt 2,3,18,19,20,21, SERIAL_PORT_HARDWARE1-3 = Serial1-3, port and bit arrays. boards.txt mega.* lines 259-332 (menu atmega2560 and atmega1280).",
+   "positionsFrom": "cad: MEGA2560_Rev3e.brd. Outline 101.6 x 53.34 mm (12 wires, 3 curved). Six 3.2 mm holes from the centre: (45.75,-24.12), (-35.53,24.14), (39.40,24.14), (-36.80,-24.12), (15.27,8.90), (15.27,-19.04). Headers: JP6 1x10 (-20.55,24.14), PWML 1x8 (3.84,24.14), COMMUNICATION 1x8 (26.70,24.14), POWER 1x8 (-13.94,-24.12), ADCL 1x8 (8.92,-24.12), ADCH 1x8 (31.78,-24.12), XIO 2x18 (44.48,2.55) R270 with pin 1 at (43.21,24.14). ICSP 2x3 (14.12,1.28). ICSP1 2x3 (-32.49,19.57). IC3 TQFP-100 (0.03,1.69). X2 USB-B (-46.96,11.44). X1 jack (-45.44,-18.28). The datasheet drawing is too rounded to use.",
+   "size": "101.5 x 53.3 mm and 37 g (Tech Specs); 101.6 x 53.34 mm (Eagle); 99 x 53 mm (datasheet p13 drawing, rounded)",
+   "headers": "Uno-style female shield headers plus extras, all 2.54 mm and 8.5 mm tall. Top edge: JP6 1x10 (D8-D13, GND, AREF, SDA, SCL), PWML 1x8 (D0-D7), COMMUNICATION 1x8 (D14/TX3, D15/RX3, D16/TX2, D17/RX2, D18/TX1, D19/RX1, D20/SDA, D21/SCL). Bottom edge: POWER 1x8 (NC, IOREF, RESET, 3V3, 5V, GND, GND, VIN), ADCL 1x8 (A0-A7), ADCH 1x8 (A8-A15). Far end: XIO 2x18 double-row female (pins 1-2 +5V, D22-D53 with even numbers in one column and odd in the other, pins 35-36 GND). Male: ICSP 2x3 for the 2560, ICSP1 2x3 for the 16U2. JP5 2x2 not fitted.",
+   "mainParts": [
+    {
+     "name": "Main MCU",
+     "partNumber": "ATmega2560-16AU (IC3; the .sch value reads ATMEGA2560-15AU, the device ATMEGA2560-16AU)",
+     "shapeKind": "tqfp-chip",
+     "source": "MEGA2560_Rev3e.sch and schematic PDF"
+    },
+    {
+     "name": "USB-serial MCU",
+     "partNumber": "ATMEGA16U2-MU (IC4)",
+     "shapeKind": "qfn-chip",
+     "source": "schematic"
+    },
+    {
+     "name": "5 V regulator",
+     "partNumber": "LD1117S50CTR (IC1)",
+     "shapeKind": "sot-223-regulator",
+     "source": "schematic"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "LP2985-33DBVR (IC6)",
+     "shapeKind": "small-smd-ic",
+     "source": "schematic"
+    },
+    {
+     "name": "USB-B socket",
+     "partNumber": "X2 USB-B-S-RA-WT-SPCC (package PN61729)",
+     "shapeKind": "usb-b-socket",
+     "source": ".sch and .brd"
+    },
+    {
+     "name": "Power jack",
+     "partNumber": "X1 POWERSUPPLY_DC21MMX",
+     "shapeKind": "barrel-jack",
+     "source": ".brd"
+    },
+    {
+     "name": "Resonator (2560)",
+     "partNumber": "CSTCE16M0V53-R0 (Y1)",
+     "shapeKind": "ceramic-resonator",
+     "source": "schematic"
+    },
+    {
+     "name": "Crystal (16U2)",
+     "partNumber": "Y2 16MHz, QS package",
+     "shapeKind": "crystal-can",
+     "source": ".brd"
+    },
+    {
+     "name": "Bulk capacitors",
+     "partNumber": "PC1, PC2 47 uF",
+     "shapeKind": "electrolytic-capacitor",
+     "source": ".brd"
+    },
+    {
+     "name": "USB fuse",
+     "partNumber": "MF-MSMF050-2 500mA (F1)",
+     "shapeKind": "ptc-fuse",
+     "source": "schematic"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "TS42031-160W-TR-7260",
+     "shapeKind": "tactile-button",
+     "source": ".sch"
+    },
+    {
+     "name": "Op-amp",
+     "partNumber": "LMV358IDGKR (IC7)",
+     "shapeKind": "small-smd-ic",
+     "source": "schematic"
+    }
+   ],
+   "traps": [
+    "SPI is on D50-D53 (and the ICSP header), not D10-D13 as on the Uno (pins_arduino.h PIN_SPI_*). Shields that expect SPI on D11-D13 need the ICSP header.",
+    "SDA and SCL next to AREF are the same pins as D20 and D21 on the COMMUNICATION header. The pinout PDF shows PD1 and PD0 at both places.",
+    "Serial labels: TX3 and RX3 are 14 and 15, TX2 and RX2 are 16 and 17, TX1 and RX1 are 18 and 19 (silk and pinout). Serial (0 and 1) is shared with the ATmega16U2.",
+    "PWM pins are 2-13 and 44-46 (pins_arduino.h). The pinout PDF wrongly puts ~ on D0 and D1.",
+    "Analog pins are D54-D69 in code (A0 = 54).",
+    "The datasheet tables are wrong in places: 'D0/Tx1', 'D21/SCL Digital input 21/I2C Dataline', D14-D21 listed as if on the digital connector, 'Four 8-bit PWM Channels', F1 called 'Chip Capacitor' when it is a PTC fuse.",
+    "The 2x18 header pin 1 is +5V and the last two pins are GND (datasheet p12-13), so a beginner should not wire it as 36 I/O pins."
+   ],
+   "revisionsAndConflicts": [
+    "VIN: datasheet p5 recommended 7-12 V (Min 7, Typ 7.0, Max 12); Tech Specs 7-12 V nominal; pinout PDF 'VIN 6-20 V input to the board'.",
+    "Board size: 101.5 x 53.3 (Tech Specs), 101.6 x 53.34 (Eagle), 99 x 53 (datasheet drawing). Holes: Eagle 3.2 mm, drawing 'Ø3mm' and 'Ø2mm'.",
+    "PWM markers: the pinout PDF shows ~D0 and ~D1; the code says no.",
+    "The datasheet topology says F1 'Chip Capacitor'; the schematic says MF-MSMF050-2 500mA PTC.",
+    "The silk on the Eagle file says 'Arduino.org' (layer 21), from the period when two companies used the name. Do not reproduce it."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "None. It is the largest pin count in the AVR group (86 header positions plus 2 ICSP), but every source exists and follows the Uno pattern."
+   ]
+  },
+  {
+   "name": "Arduino Leonardo",
+   "variantToModel": "SKU A000057 (with headers; the frontmatter url_shop points to 'arduino-leonardo-with-headers'). A000052 is the same board without headers. Eagle files Leonardo_Rev3d.brd and .sch (title block 'Leonardo_Rev3d', 20/01/19).",
+   "sources": [
+    {
+     "label": "Docs hardware page",
+     "url": "https://docs.arduino.cc/hardware/leonardo/",
+     "kind": "product-page",
+     "format": "HTML (client-rendered)",
+     "authorityFor": "stable parent",
+     "opened": true
+    },
+    {
+     "label": "Docs page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/leonardo/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: ATmega32u4, 'Micro USB (USB-B)', 20 digital, 12 analog, 7 PWM, 5V I/O, 7-12V nominal, 10 mA per I/O pin, 2.5 KB SRAM, 32 KB flash, 1 KB EEPROM, 68.6 x 53.3 mm, 20 g; mouse and keyboard lock-out note",
+     "opened": true
+    },
+    {
+     "label": "Datasheet",
+     "url": "https://docs.arduino.cc/resources/datasheets/A000057-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "HTTP 404; A000052 also 404; datasheet identifier null in page-data",
+     "authorityFor": "does not exist",
+     "opened": true
+    },
+    {
+     "label": "Schematic",
+     "url": "https://docs.arduino.cc/resources/schematics/A000057-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF 2 pages, vector text only (render to read)",
+     "authorityFor": "circuit; shows U1 QFN 'NOT USED' and U2 TQFP fitted",
+     "opened": true
+    },
+    {
+     "label": "Full pinout",
+     "url": "https://docs.arduino.cc/resources/pinouts/A000057-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF 3 pages, Last update 25/11/2025",
+     "authorityFor": "labels (D2/SDA, ~D3/SCL, D4/A6 to D12/A11, ~D13), ports, 20 mA and 50 mA notes, VIN 6-20 V, ICSP",
+     "opened": true
+    },
+    {
+     "label": "CAD files (Eagle Leonardo_Rev3d)",
+     "url": "https://docs.arduino.cc/static/fd50e8f3be44a3217bbfd5d123295bdf/A000057-cad-files.zip",
+     "kind": "cad",
+     "format": "zip: .brd and .sch (Eagle 9.3.0 XML), License.txt CC BY-SA 4.0",
+     "authorityFor": "outline 68.58 x 53.34 mm, 4 holes (Uno positions), headers, parts, silk",
+     "opened": true
+    },
+    {
+     "label": "pins_arduino.h (leonardo)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/leonardo/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "31 digital pins, I2C 2/3, SPI 14-17 (ICSP only), LED 13, RX LED 17, TX LED 30, A0 = 18, A6-A11 on D4, D6, D8, D9, D10, D12, PWM 3,5,6,9,10,11,13, interrupts 0,1,2,3,7, Serial = USB, Serial1 = pins 0/1",
+     "opened": true
+    },
+    {
+     "label": "boards.txt",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "leonardo.upload.maximum_size=28672 (4 KB bootloader), data 2560, 16 MHz",
+     "opened": true
+    },
+    {
+     "label": "docs-content folder (hero family)",
+     "url": "https://github.com/arduino/docs-content/tree/main/content/hardware/hero/boards/leonardo",
+     "kind": "repository",
+     "format": "Markdown and YAML",
+     "authorityFor": "tech-specs.yml, tech-specs.md, product.md (no datasheet folder)",
+     "opened": true
+    },
+    {
+     "label": "Retired guide to the Leonardo and Micro (page data)",
+     "url": "https://docs.arduino.cc/page-data/retired/getting-started-guides/ArduinoLeonardoMicro/page-data.json",
+     "kind": "user-guide",
+     "format": "JSON (HTML page https://docs.arduino.cc/retired/getting-started-guides/ArduinoLeonardoMicro/ also opens)",
+     "authorityFor": "Serial is virtual and pins 0/1 are Serial1; the port re-enumerates on every reset; upload behaviour",
+     "opened": true
+    },
+    {
+     "label": "Retired Leonardo ETH page (page data)",
+     "url": "https://docs.arduino.cc/page-data/retired/boards/arduino-leonardo-eth/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "corroboration only (sibling board): 6-20 V external supply, 7-12 V recommended, 40 mA per pin",
+     "opened": true
+    },
+    {
+     "label": "ATmega16U4/32U4 datasheet (Atmel-7766)",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF 438 pages",
+     "authorityFor": "absolute maximum ratings p383: 40 mA per I/O pin, 200 mA VCC/GND, VBUS -0.5 to 6.0 V",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/leonardo/pins_arduino.h (identical at 1.8.8): NUM_DIGITAL_PINS 31, NUM_ANALOG_INPUTS 12, PIN_WIRE_SDA/SCL 2/3, PIN_SPI_SS/MOSI/MISO/SCK 17/16/14/15, LED_BUILTIN 13, LED_BUILTIN_RX 17, LED_BUILTIN_TX 30, PIN_A0 18 to PIN_A11 29 (A6-A11 = D4, D6, D8, D9, D10, D12), digitalPinHasPWM 3,5,6,9,10,11,13, digitalPinToInterrupt 0,1,2,3,7, SERIAL_PORT_MONITOR Serial (USB), SERIAL_PORT_HARDWARE Serial1. boards.txt leonardo.* lines 381-427.",
+   "positionsFrom": "cad: Leonardo_Rev3d.brd. Outline 68.58 x 53.34 mm, same as the Uno (12 wires, 3 curved). Four 3.2 mm holes at the Uno positions. Headers: JP1 1x10 (-4.06,24.13), J2 1x8 (20.32,24.13), J3 1x8 power (2.54,-24.13), J4 1x6 (22.86,-24.13). ICSP 2x3 (30.61,1.27). U2 TQFP-44 (12.70,-10.16) R180; ignore U1 QFN-44 at the same spot. J1 micro-USB (-32.84,11.43) R270. EXTPOWER jack (-28.96,-18.29). RESET (-27.94,22.73). Silk layer 25 has A6-A11 and SDA/SCL labels.",
+   "size": "68.6 x 53.3 mm and 20 g (Tech Specs); 68.58 x 53.34 mm (Eagle)",
+   "headers": "Same physical arrangement as the Uno: female 2.54 mm, 8.5 mm tall. J3 POWER 1x8 (NC, IOREF, RESET, 3V3, 5V, GND, GND, VIN), J4 1x6 (A0-A5 = D18-D23), J2 1x8 (D0/RX-D7), JP1 1x10 (D8-D13, GND, AREF, D2/SDA, D3/SCL). One male 2x3 ICSP header, which is the only place SPI is available. No second ICSP (no USB-serial chip).",
+   "mainParts": [
+    {
+     "name": "Main MCU with built-in USB",
+     "partNumber": "ATmega32U4-AU, TQFP-44 (U2, deviceset ATMEGA32U4-XUAU)",
+     "shapeKind": "tqfp-chip",
+     "source": "Leonardo_Rev3d.sch and schematic PDF ('NOT USED' on the U1 QFN alternative)"
+    },
+    {
+     "name": "5 V regulator",
+     "partNumber": "NCP1117ST50T3G (IC1)",
+     "shapeKind": "sot-223-regulator",
+     "source": ".sch"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "LP2985-33DBVR (U3)",
+     "shapeKind": "small-smd-ic",
+     "source": ".sch"
+    },
+    {
+     "name": "Micro-USB socket",
+     "partNumber": "J1 'USB Micro' (USB-MICRO-LEGACY)",
+     "shapeKind": "micro-usb-b-socket",
+     "source": ".sch and .brd"
+    },
+    {
+     "name": "Power jack",
+     "partNumber": "EXTPOWER POWERSUPPLY_DC21MMX",
+     "shapeKind": "barrel-jack",
+     "source": ".brd"
+    },
+    {
+     "name": "Crystal",
+     "partNumber": "16MHz KX-7 (Y1), 3.2 x 2.5",
+     "shapeKind": "smd-crystal-small",
+     "source": ".sch"
+    },
+    {
+     "name": "USB fuse",
+     "partNumber": "MF-MSMF050-2 500mA (F1)",
+     "shapeKind": "ptc-fuse",
+     "source": ".sch"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "TS42 (RESET)",
+     "shapeKind": "tactile-button",
+     "source": ".sch"
+    },
+    {
+     "name": "Capacitors",
+     "partNumber": "C8, C10, C12 10 uF SMC_B",
+     "shapeKind": "tantalum-capacitor",
+     "source": ".brd"
+    },
+    {
+     "name": "Op-amp and MOSFET",
+     "partNumber": "LMV358IDGKR (IC2), FDN340P (T1)",
+     "shapeKind": "small-smd-ic",
+     "source": ".sch"
+    }
+   ],
+   "traps": [
+    "I2C is on D2 (SDA) and D3 (SCL), not A4 and A5 as on the Uno. The SDA and SCL pins by AREF are the same pins as D2 and D3 (pinout PDF, pins_arduino.h).",
+    "SPI is only on the 2x3 ICSP header (internal pins 14-17). D11, D12 and D13 are not SPI. Uno shields that use D11-D13 for SPI will not work.",
+    "Serial is the USB virtual port. Pins 0 and 1 are Serial1 (retired guide, SERIAL_PORT_HARDWARE).",
+    "The USB port disappears and comes back on every reset, so serial monitors must reconnect (retired guide).",
+    "A6-A11 are on D4, D6, D8, D9, D10 and D12; the board prints them beside the digital numbers.",
+    "PWM includes D13 (7 PWM pins: 3, 5, 6, 9, 10, 11, 13).",
+    "A sketch that runs Keyboard or Mouse all the time makes re-programming hard (Tech Specs note).",
+    "Per-pin current: docs Tech Specs say 10 mA, the pinout PDF says 20 mA, the chip's absolute maximum is 40 mA.",
+    "Tech Specs say the connector is 'Micro USB (USB-B)'. It is a micro-USB B socket."
+   ],
+   "revisionsAndConflicts": [
+    "There is no Arduino datasheet or user manual, so no Arduino-stated operating range table exists. Limits rest on Tech Specs, the pinout PDF notes and the ATmega32U4 datasheet.",
+    "I/O current: 10 mA (Tech Specs) against 20 mA (pinout PDF) against 40 mA (ATmega32U4 absolute maximum p383, and the sibling Leonardo ETH retired page).",
+    "VIN: 7-12 V nominal (Tech Specs) against 'VIN 6-20 V input to the board' (pinout PDF).",
+    "Two MCU footprints in the CAD: U1 QFN-44 'NOT USED' and U2 TQFP-44."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "No datasheet, so the limits table will be thinner and carry conflicts. The store page that may hold the classic prose returns HTTP 429 to scripts and must be checked in a browser if wanted."
+   ]
+  },
+  {
+   "name": "Arduino Due",
+   "variantToModel": "The Due as documented today. Tech Specs and the datasheet use SKU A000062; the schematic, pinout, CAD and Fritzing files use A000056; frontmatter lists both and the certificates say 'with or without headers'. Eagle files DUE_V02g.brd and .sch (title block 'DUE_V02g', 28/01/19, 5 V from an MPM3610 buck module). Model DUE_V02g with headers.",
+   "sources": [
+    {
+     "label": "Docs hardware page",
+     "url": "https://docs.arduino.cc/hardware/due/",
+     "kind": "product-page",
+     "format": "HTML (client-rendered)",
+     "authorityFor": "stable parent",
+     "opened": true
+    },
+    {
+     "label": "Docs page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/due/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: AT91SAM3X8E 84 MHz, Micro USB, 54 digital, 12 analog, 2 DAC, 12 PWM, CAN (external transceiver needed), 4 UART, 3.3V I/O, 7-12V nominal, 9 mA (group 1) and 3 mA (group 2) per pin, 130 mA total, 96 KB SRAM, 512 KB flash, 101.5 x 53.3 mm, 36 g",
+     "opened": true
+    },
+    {
+     "label": "Datasheet A000062 (User Manual)",
+     "url": "https://docs.arduino.cc/resources/datasheets/A000062-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF 28 pages, Modified 19/11/2026",
+     "authorityFor": "VIN 7-12 V supply and 6-16 V permissible (p7-8), 3.3 V safety note, current consumption, header tables (p10-21), JTAG table, topology (p16), outline and holes drawing in mm (p23), connector placement and side views with heights (p24)",
+     "opened": true
+    },
+    {
+     "label": "Schematic",
+     "url": "https://docs.arduino.cc/resources/schematics/A000056-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF 3 pages, vector text only (render to read)",
+     "authorityFor": "DUE_V02g circuit, power stage MPM3610 and NX1117CE33Z",
+     "opened": true
+    },
+    {
+     "label": "Full pinout",
+     "url": "https://docs.arduino.cc/resources/pinouts/A000056-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF 8 pages, Last update 29 Jun 2022",
+     "authorityFor": "labels, SAM3X ports (SDA/SCL by AREF = PA17/PA18), D66-D69, JTAG/SWD names, '130mA' total note",
+     "opened": true
+    },
+    {
+     "label": "CAD files (Eagle DUE_V02g)",
+     "url": "https://docs.arduino.cc/static/f051671bbed80ddf7352991d62cb0d5c/A000056-cad-files.zip",
+     "kind": "cad",
+     "format": "zip: .brd and .sch (Eagle 9.3.0 XML) and an empty macOS License.textClipping",
+     "authorityFor": "outline 101.6 x 53.34 mm, 6 holes, headers, parts, silk",
+     "opened": true
+    },
+    {
+     "label": "Fritzing part",
+     "url": "https://docs.arduino.cc/static/258ff00bd16245baf45d92d20e59d045/A000056-fritzing.fzpz",
+     "kind": "other",
+     "format": "zip with .fzp and SVGs",
+     "authorityFor": "secondary cross-check only",
+     "opened": true
+    },
+    {
+     "label": "variant.h (arduino_due_x)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/variants/arduino_due_x/variant.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "LED 13, RX/TX LEDs 72/73, SPI 74/75/76 with SS 10/4/52 (pins 77/87/86), Wire SDA/SCL 20/21 (TWI1), Wire1 SDA1/SCL1 70/71 (TWI0), A0 = 54 to A11 = 65, DAC0/DAC1 66/67, CANRX/CANTX 68/69, ADC and DAC resolution 12",
+     "opened": true
+    },
+    {
+     "label": "variant.cpp (arduino_due_x)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/variants/arduino_due_x/variant.cpp",
+     "kind": "code",
+     "format": "C++ table",
+     "authorityFor": "per-pin PIO port and bit, PWM and timer attributes (pins 2-13), CAN1 sharing pins 66 and 53",
+     "opened": true
+    },
+    {
+     "label": "boards.txt (sam)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "two upload targets: Programming Port (16U2, PID 0x003d) and Native USB Port (PID 0x003e); maximum_size 524288; 84 MHz",
+     "opened": true
+    },
+    {
+     "label": "docs-content datasheet source",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/mega/boards/due/datasheet/en-datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "datasheet text",
+     "opened": true
+    },
+    {
+     "label": "SAM3X/SAM3A datasheet (Atmel-11057)",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-11057-32-bit-Cortex-M3-Microcontroller-SAM3X-SAM3A_Datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF 1459 pages",
+     "authorityFor": "Table 45-1 p1378: input pins -0.3 to +4.0 V, VDDIO max 4.0 V, total I/O current 130 mA (144-LQFP). p1379-1380: group 1 source 15 / sink 9 mA, group 2 source 3 / sink 6 mA at VDDIO 3.0-3.6 V, with the group pin lists in footnotes 2 and 3",
+     "opened": true
+    },
+    {
+     "label": "ATmega16U2 datasheet",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc7799.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "programming-port USB-serial chip",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/variants/arduino_due_x/variant.h for the macros, and https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/variants/arduino_due_x/variant.cpp for the g_APinDescription table. Pin numbers are given in comments ('// 0 .. 53 - Digital pins', '// 54 .. 65 - Analog pins', '// 66/67 - DAC0/DAC1', '// 68/69 - CANRX0/CANTX0', '// 70/71 - TWI0', '// 72/73 - LEDs', '// 74/75/76 - SPI'). Each row gives the PIO port and bit and PIN_ATTR_PWM or PIN_ATTR_TIMER. ArduinoCore-sam has no release tags, so cite master.",
+   "positionsFrom": "cad: DUE_V02g.brd. Outline 101.6 x 53.34 mm (12 wires, 3 curved). Six 3.2 mm holes at the Mega positions: (45.72,-24.13), (-35.56,24.13), (39.37,24.13), (-36.83,-24.13), (15.24,8.89), (15.24,-19.05). Headers: PWMH 1x10 (-20.57,24.13), PWML 1x8 (3.81,24.13), COMMUNICATION 1x8 (26.67,24.13), POWER 1x8 (-13.97,-24.13), ADCL 1x8 (8.89,-24.13), ADCH 1x8 (31.75,-24.13), XIO 2x18 (44.45,2.54) R270. SPI 2x3 (14.10,1.27). ICSP1 2x3 (-26.01,-11.94). CN2 2x5 1.27 mm (-28.45,11.84). DEBUG 1x4 (-17.14,16.81). U1 LQFP-144 (-1.90,-0.64). USB1 micro-AB (-49.40,11.43). USB2 micro-B (-49.40,-4.45). X2 jack (-45.47,-18.29). RESET (-44.58,22.10). ERASE (23.88,12.04). Heights from datasheet p24.",
+   "size": "101.5 x 53.3 mm and 36 g (Tech Specs); 101.6 x 53.34 mm (datasheet p6 table, p23 drawing and Eagle); the datasheet p23 text says 101.52 x 53.3 mm",
+   "headers": "Mega layout, female 2.54 mm. Top edge: PWMH 1x10 (D8-D13, GND, AREF, SDA1, SCL1), PWML 1x8 (D0-D7), COMMUNICATION 1x8 (D14/TX3, D15/RX3, D16/TX2, D17/RX2, D18/TX1, D19/RX1, D20/SDA, D21/SCL). Bottom edge: POWER 1x8 (NC, IOREF=3.3V, RESET, 3V3, 5V, GND, GND, VIN), ADCL 1x8 (A0-A7), ADCH 1x8 (A8-A11, DAC0, DAC1, CANRX, CANTX). Far end: XIO 2x18 (5V, 5V, D22-D53, GND, GND). Male: SPI 2x3 in the middle (SPI only here), ICSP1 2x3 for the 16U2, CN2 2x5 1.27 mm JTAG, DEBUG 1x4. JP5 2x2 not fitted.",
+   "mainParts": [
+    {
+     "name": "Main MCU (ARM Cortex-M3)",
+     "partNumber": "ATSAM3X8EA-AU (U1), LQFP-144",
+     "shapeKind": "lqfp-chip",
+     "source": "DUE_V02g.sch"
+    },
+    {
+     "name": "USB-serial MCU (programming port)",
+     "partNumber": "ATMEGA16U2-MU (IC6)",
+     "shapeKind": "qfn-chip",
+     "source": ".sch"
+    },
+    {
+     "name": "5 V buck regulator module",
+     "partNumber": "MPM3610 (IC5, MPM3610GQV-P)",
+     "shapeKind": "qfn-chip",
+     "source": ".sch and schematic PDF"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "NX1117CE33Z (IC4)",
+     "shapeKind": "sot-223-regulator",
+     "source": ".sch and schematic PDF"
+    },
+    {
+     "name": "Native USB socket",
+     "partNumber": "MCR-AB1-S-RA-SMT-TR (USB1), micro-AB",
+     "shapeKind": "micro-usb-ab-socket",
+     "source": ".sch"
+    },
+    {
+     "name": "Programming USB socket",
+     "partNumber": "MCR-B-S-RA-SMT-CS1TR (USB2), micro-B",
+     "shapeKind": "micro-usb-b-socket",
+     "source": ".brd"
+    },
+    {
+     "name": "Power jack",
+     "partNumber": "X2 POWER-SUPPLY (DC-21MM)",
+     "shapeKind": "barrel-jack",
+     "source": ".brd"
+    },
+    {
+     "name": "Crystals",
+     "partNumber": "Y1 12 MHz (SAM3X), Y2 32.768 kHz, Y4 16 MHz (16U2)",
+     "shapeKind": "smd-crystal-small",
+     "source": ".sch"
+    },
+    {
+     "name": "Reset and Erase buttons",
+     "partNumber": "TS42031-160W-TR-7260 (RESET), IT-1185AP1C-160G-G (ERASE)",
+     "shapeKind": "tactile-button",
+     "source": ".sch"
+    },
+    {
+     "name": "USB fuses",
+     "partNumber": "MF-MSMF050-2 500mA (F1, F2)",
+     "shapeKind": "ptc-fuse",
+     "source": ".sch"
+    },
+    {
+     "name": "Bulk capacitor",
+     "partNumber": "PC1 47 uF",
+     "shapeKind": "electrolytic-capacitor",
+     "source": ".sch"
+    },
+    {
+     "name": "Buffer and transistors",
+     "partNumber": "74LVC1G125DCKR (IC10), BC847B (Q2), PMV48XP (T1-T3), LMV358IDGKR (IC1)",
+     "shapeKind": "small-smd-ic",
+     "source": ".sch"
+    }
+   ],
+   "traps": [
+    "3.3 V logic, not 5 V tolerant. The SAM3X absolute maximum on input pins is 4.0 V (Table 45-1), and the datasheet safety note says more than 3.3 V on any I/O pin can damage the board. This is the main beginner trap; every I/O pin should carry a Careful warning.",
+    "Current limits are per pin group. At 3.0-3.6 V, group 1 sources 15 mA and sinks 9 mA; group 2 sources 3 mA and sinks 6 mA; the total for the 144-pin package is 130 mA (SAM3X datasheet p1378-1380). Map each pin's PIO bit from variant.cpp to the group lists. Example: D2 is PB25 and D13 (the LED pin) is PB27, and PB[25-31] are group 2.",
+    "SDA1 and SCL1 next to AREF are separate pins: 70 and 71 (Wire1, TWI0, PA17 and PA18). They are not D20 and D21 (Wire, TWI1). The datasheet table mislabels them 'D21/SCL1' and 'D20/SDA1'.",
+    "SPI is only on the central 6-pin SPI header (74/75/76), with chip selects on 10, 4 and 52. It is not on D11-D13.",
+    "There are two USB ports. The programming port goes through the ATmega16U2 (micro-B, USB2). The native port is the SAM3X's own USB (micro-AB, USB1). They appear as two separate entries in the Arduino IDE (sam boards.txt).",
+    "The ERASE button wipes the program flash.",
+    "CANRX and CANTX need an external CAN transceiver (Tech Specs). DAC0 doubles as CANRX1 and D53 as CANTX1 (variant.cpp comment).",
+    "IOREF is 3.3 V, so shields that read IOREF will switch to 3.3 V logic.",
+    "The datasheet calls both ports 'USB Type-B' or 'two USB-B connectors'; they are micro-USB. It also calls JTAG a '6-pin JTAG connector' while showing a 10-pin table; the .brd CN2 is 2x5 at 1.27 mm."
+   ],
+   "revisionsAndConflicts": [
+    "SKU: A000062 (Tech Specs, datasheet) against A000056 (schematic, pinout, CAD, Fritzing). Which SKU is with or without headers is not stated on the docs page.",
+    "Per-pin current: 9 mA and 3 mA by group (Tech Specs) against 'DC Current per I/O Pin: 8 mA' (datasheet p6) against source 15/3 mA and sink 9/6 mA (SAM3X datasheet). Total 130 mA agrees across Tech Specs, the pinout and the SAM3X datasheet.",
+    "VIN: 7-12 V supply and 6-16 V permissible (datasheet p8) against 7-12 V nominal (Tech Specs).",
+    "DAC names: the pinout PDF says 'DAC2/D66' and 'DAC1/D67'; variant.h and the silk say DAC0 = 66 and DAC1 = 67.",
+    "Datasheet 26-pin table row 18 reads 'D0/TX0'; it should be RX0.",
+    "Board size wording: 101.52 x 53.3 (datasheet p23 text), 101.60 x 53.34 (p23 drawing and Eagle), 101.5 x 53.3 (Tech Specs).",
+    "The CAD zip carries no licence text (only a macOS clipping with the word 'License'); the schematic title block and pinout carry CC BY-SA 4.0."
+   ],
+   "difficulty": "large",
+   "blockers": [
+    "None hard. Mapping 54+ pins to SAM3X current groups through variant.cpp is laborious and must be done for correct warnings. The SKU naming (A000062 against A000056) needs an owner decision."
+   ]
+  }
+ ],
+ "openQuestions": [
+  "Nano MCU package: model TQFP-32 as shown on the datasheet drawing ('ATMEGA328P AU', 2020), or QFN-32 as in the NanoV3.3 CAD ('328P-MUR', 2019)? Recommend TQFP at the CAD position with a conflict entry: the drawing is Arduino's newer document and matches the 'ATmega328P-AU' boards people buy (this last part is unverified).",
+  "Board size to model: use the Eagle outline (exact, e.g. Nano 43.18 x 17.78 mm) and show the rounded Tech Specs figures as a conflict? Recommend yes, for all five.",
+  "Heights are missing from Arduino's documents for most parts. Accept part-maker datasheets (looked up by the exact part numbers in the .sch) as primary sources for heights, falling back to image measurement? Recommend part-maker datasheets first.",
+  "Silkscreen: draw printed pin labels taken from the .brd silk layers, but leave out the Arduino logo, wordmark, 'Arduino.org' and designer names, because of the trademark notice in the schematics? Recommend yes.",
+  "Unpopulated footprints (JP2/JP5 2x2, Leonardo U1 QFN, Due BR1) and bottom-side parts (Nano FT232RL and regulator): skip the first group and show the second in the Underside view? Recommend yes to both.",
+  "Due SKU naming: name the page after A000062 (what Tech Specs and the datasheet use) with A000056 as an alias? Recommend yes.",
+  "Retired pages for sibling boards (Leonardo ETH, Uno with long pins) state classic limits such as 40 mA and 6-20 V. Allow them only as corroborating sources, labelled as sibling-board pages? Recommend yes. Never use them as the sole source.",
+  "Store pages (HTTP 429 to scripts) and ftdichip.com (403): should the recipe include a headless-browser check, or drop those sources? Recommend dropping them unless a fact has no other primary source (the Nano's 3V3 50 mA is already on Arduino's pinout PDF)."
+ ]
+}

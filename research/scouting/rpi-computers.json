@@ -1,0 +1,1269 @@
+{
+ "group": "rpi-computers",
+ "docsPattern": "Raspberry Pi Ltd keeps every hardware file for a board in its Product Information Portal (PIP). datasheets.raspberrypi.com now redirects there. Each board has a category page, for example https://pip.raspberrypi.com/categories/892-raspberry-pi-5, which lists the product brief, the mechanical drawing (PDF for all three boards, plus DXF for Pi 4 and STEP for Pi 5), reduced schematics (Pi 4 and Zero 2 W only), a datasheet (Pi 4 only), the SoC or RP1 peripherals datasheet, and a PCN subcategory with one Product Change Notification per PCB revision.\n\nEvery file has a fixed ID, RP-NNNNNN-XX, where DS is a datasheet, brief or drawing, CA is CAD, PC/PP is a PCN and WP is a white paper. The short link https://pip.raspberrypi.com/documents/<ID> answers 302 to the newest file on pip-assets.raspberrypi.com. That file name carries a revision suffix that changes over time (the Pi 5 brief is currently -DS-10-), so cite the short link and note the resolved file name.\n\nThe prose documentation (40-pin header table, GPIO electrical tables, pad current, power-supply table, per-board component and port lists, UART mapping, revision codes) is AsciiDoc in github.com/raspberrypi/documentation, licensed CC BY-SA 4.0. The rendered site www.raspberrypi.com/documentation returns HTTP 403 (Cloudflare) to scripts, so read the GitHub source instead.\n\nThere is no Arduino core. The code authority is the Linux device tree in github.com/raspberrypi/linux (default branch rpi-6.18.y on 2026-11-24), which holds the gpio-line-names and the default I2C/SPI/UART pin groups, plus the pinctrl tool in github.com/raspberrypi/utils (header pin to GPIO table, alternate-function tables).\n\nWhat \"limits\" means for these Linux boards:\n- Supply: 5 V (5.1 V recommended) and the PSU current.\n- Total downstream USB current.\n- 3.3 V GPIO logic levels (VIL, VIH, VOL, VOH) for each SoC family.\n- Current per GPIO pin and the 50 mA total.\n- Drive-strength settings.\n- Whatever 3.3 V or 5 V header budget is published. In practice none is published for 3V3.\n- Connector budgets: PCIe FFC 5 V, RTC charger.\n- Operating temperature and typical board current.",
+ "authorities": [
+  {
+   "factKind": "Identity and marketing spec: SoC, CPU clock, RAM options, wireless, port list, input power rating, operating temperature, production lifetime",
+   "source": "Product brief on PIP (Pi 5 RP-008348-DS, Pi 4 RP-008344-DS, Zero 2 W RP-008359-DS)",
+   "format": "PDF (Typst or InDesign); the spec table is extractable text, the physical-spec page is a drawing",
+   "note": "Briefs are revised often (prices, RAM options). The Pi 4 brief (Oct 2026) says 1.8 GHz and 1/2/3/4/8 GB, while the older Pi 4 datasheet and processors/bcm2711.adoc say 1.5 GHz."
+  },
+  {
+   "factKind": "Component and port descriptions for each board (what each connector is, pin count, pitch, where it is)",
+   "source": "documentation repo: computers/sbcs/sbc-models.adoc (Pi 5, Pi 4) and computers/zero/zero-models.adoc (Zero 2 W)",
+   "format": "AsciiDoc tables (raw.githubusercontent.com)",
+   "note": "Gives FPC pin counts and pitches, JST connectors, PoE header location. Contains at least one error: the fan connector is 'JST-SH 1.25 mm' here but '1 mm pitch JST-SH' in frequency-management.adoc."
+  },
+  {
+   "factKind": "Board outline, mounting holes, connector positions",
+   "source": "Mechanical drawing on PIP (Pi 5 RP-008347-DS, Pi 4 RP-008343-DS PDF + RP-008342-DS DXF, Zero 2 W RP-008358-DS)",
+   "format": "Pi 5 and Zero 2 W: vector PDF at exactly 1:1 (1 pt = 0.35278 mm). Pi 4 PDF: Allegro 'Print to PDF' at about 2.05:1 with no text layer. Pi 4 DXF: true mm, origin at the bottom-left corner, layers BOARD_OUTLINE / PARTS_TOP / PARTS_BOTTOM / PINS_TOP / SILK_TOP with J-designators",
+   "note": "Each drawing says 'approximate, for reference only'. The Pi 4 DXF and PDF show the 2019 PCB R4 (board rev 1.1)."
+  },
+  {
+   "factKind": "3D positions and component heights",
+   "source": "Pi 5: STEP RP-010083-CA (MIT). Pi 4: 'Z=' height labels on RP-008343-DS. Zero 2 W: none published",
+   "format": "STEP AP214 (FreeCAD export, mm, 2689 anonymous solids named OBJ#) inside a zip; PDF labels",
+   "note": "STEP solids carry no names. Identify them by size and position against the drawing, the port descriptions in sbc-models.adoc and the PCN photos."
+  },
+  {
+   "factKind": "Header pin order (physical pin 1-40), what each pin is, power and ground pins, ID EEPROM pins",
+   "source": "documentation repo computers/raspberry-pi/gpio-on-raspberry-pi.adoc (40-row table)",
+   "format": "AsciiDoc table",
+   "note": "Cross-check against J8 in the reduced schematic (Pi 4, Zero 2 W) and against hdr_gpios[] in raspberrypi/utils pinctrl/gpiolib.c lines 258-289."
+  },
+  {
+   "factKind": "Pin names used in code (libgpiod line names) and other SoC/RP1 lines",
+   "source": "Linux device tree gpio-line-names: bcm2712-rpi-5-b.dts, bcm2711-rpi-4-b.dts, bcm2710-rpi-zero-2-w.dts in raspberrypi/linux",
+   "format": "DTS source (GPL-2.0; Pi 5 file GPL-2.0 OR MIT)",
+   "note": "Header lines are named ID_SDA, ID_SCL, GPIO2 ... GPIO27. The documentation table calls them GP0..GP27."
+  },
+  {
+   "factKind": "Default bus pins (I2C, SPI, UART) and which UART is the console",
+   "source": "DTS: bcm2712-rpi.dtsi + rp1.dtsi (Pi 5); bcm2711-rpi-ds.dtsi + bcm2711-rpi-4-b.dts + bcm270x-rpi.dtsi (Pi 4); bcm2710-rpi-zero-2-w.dts (Zero 2 W). Prose: computers/configuration/interfaces.adoc",
+   "format": "DTS source; AsciiDoc",
+   "note": "i2c_arm = i2c1 on GPIO2/3. spi0 on GPIO9/10/11 with CE0 = GPIO8 and CE1 = GPIO7. UART on GPIO14/15. On Pi 5 the console UART is on the 3-pin debug connector (UART10)."
+  },
+  {
+   "factKind": "GPIO alternate functions (PWM, extra I2C/SPI/UART, PCM/I2S, GPCLK)",
+   "source": "Pi 5: RP1 peripherals RP-008370-DS Table 4. Pi 4: Pi 4 datasheet RP-008341-DS Table 5 (also gives default pulls). Zero 2 W: BCM2835 peripherals RP-008249-DS. Code: raspberrypi/utils pinctrl/gpiochip_rp1.c and gpiochip_bcm2835.c",
+   "format": "PDF tables; C source",
+   "note": "The docs point Pi 5 readers to the CM5 datasheet RP-008180-DS, whose table matches RP1 except small naming differences."
+  },
+  {
+   "factKind": "GPIO electrical limits (VIL, VIH, VOL, VOH, pull resistors, drive strength, safe current per pin and total)",
+   "source": "documentation repo gpio-on-raspberry-pi.adoc ('Voltage specifications', one table per SoC family) and gpio-pad-controls.adoc ('Safe current' table). Pi 4 also has Table 3 in RP-008341-DS",
+   "format": "AsciiDoc tables; PDF",
+   "note": "The Pi 4 datasheet and the docs disagree on drive strength and pull values. The docs disagree with themselves on per-pin current (see pitfalls)."
+  },
+  {
+   "factKind": "Supply and USB current budget, typical current, undervoltage threshold",
+   "source": "documentation repo power-supplies.adoc, plus product brief input-power line, plus Pi 4 datasheet section 4.1 / 5.3 and Table 2 (VIN absolute max)",
+   "format": "AsciiDoc table; PDF",
+   "note": "Only the Pi 4 has a published absolute maximum (VIN -0.5 to 6.0 V)."
+  },
+  {
+   "factKind": "HAT rules: ID pins, GPIO2/3 pull-ups, STANDBY power state, Power HAT back-feeding",
+   "source": "HAT+ specification RP-008281-DS",
+   "format": "PDF (CC BY-ND 4.0)",
+   "note": "Says GPIO2/3 have '~2 kΩ' pull-ups, while the docs say 1.8 kΩ. ID_SD/ID_SC may carry only the EEPROM and 3.9 kΩ pull-ups."
+  },
+  {
+   "factKind": "Board revisions and part substitutions",
+   "source": "PCN documents in each board's PIP PCN subcategory, plus revision-codes.adoc",
+   "format": "PDF (text + comparison photos)",
+   "note": "The PCNs name parts that no other document names (DA9121, DA9090, AP3429KTTR-G1, BCM54213 to MXL86110, SYN43436S to SYN43436P, Trxcom MagJack). revision-codes.adoc lags behind them (no Pi 5 rev 1.7)."
+  },
+  {
+   "factKind": "Part numbers of on-board chips and connectors",
+   "source": "Reduced schematic (rich for Zero 2 W; Pi 4 names only small discretes) + PCNs + docs (VL805 in sbc-models.adoc)",
+   "format": "PDF schematic with vector text (pypdf extracts it)",
+   "note": "Pi 5 has no reduced schematic: the legacy URL datasheets.raspberrypi.com/rpi5/raspberry-pi-5-reduced-schematics.pdf returns 404. Wireless chip part numbers for Pi 4 and Pi 5 appear in no source opened."
+  },
+  {
+   "factKind": "Connector standards (PCIe FFC, debug UART)",
+   "source": "RP-008298-DS (Raspberry Pi Connector for PCIe) and RP-008189-DS (debug connector specification)",
+   "format": "PDF",
+   "note": "PCIe: 16-pin 0.5 mm FFC, 5 V on pins 1-2 at 500 mA each. Debug: 1.0 mm JST-SH 3-pin, BM03B-SRSS-TB or SM03B-SRSS-TB."
+  }
+ ],
+ "procedure": [
+  "1. Open the board's PIP category page (Pi 5 https://pip.raspberrypi.com/categories/892-raspberry-pi-5, Pi 4 .../545-raspberry-pi-4-model-b, Zero 2 W .../584-raspberry-pi-zero-2-w). The pages are server-rendered HTML and urllib with a generic User-Agent works. List every document link and every subcategory (PCN, Mechanical, Compliance). For each file, record its RP-ID, the short link https://pip.raspberrypi.com/documents/<RP-ID>, and the resolved pip-assets file name, which includes the revision suffix.",
+  "2. Download the product brief, mechanical drawing(s), DXF/STEP, reduced schematics, datasheet and every PCN into a new empty folder. Extract text with 'uv run --with pypdf python3 -I'. Rasterise image-only pages (brief page 'Physical specification', PCN comparison photos, schematics) with 'uv run --with pymupdf'. The Pi 4 drawing PDF has no text layer, so read its numbers from the raster.",
+  "3. Identity: copy SoC, CPU type and clock, RAM options, wireless, port list, input power, operating temperature and production lifetime from the brief's Specification table. Compare with sbcs/sbc-models.adoc or zero/zero-models.adoc and the processors/<soc>.adoc page. Every disagreement (CPU clock, GPU clock, RAM sizes, 4K60 claims) becomes a conflict entry.",
+  "4. Revisions: read every PCN, then build a table of PCB revision, software model number (as /proc/cpuinfo reports it), what changed (including 'Mechanical' and 'Identification' sections) and transition date. Pick the variant to model. Check whether revision-codes.adoc lists that revision.",
+  "5. Header pins: fetch https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc and copy the 40-row table (pin, name GPn/3V3/5V/GND, typical function). Confirm pin-to-GPIO with hdr_gpios[] in https://raw.githubusercontent.com/raspberrypi/utils/master/pinctrl/gpiolib.c (lines 258-289). Take code names from gpio-line-names in the board DTS. Where a reduced schematic exists, check J8 nets.",
+  "6. Pin flags. GPIO0/1 (pins 27/28) = Do not use: reserved for the HAT ID EEPROM (gpio docs + HAT+ spec). GPIO2/3 = Careful: fixed pull-ups to 3.3 V, 1.8 kΩ in the docs vs ~2 kΩ in HAT+ spec. 5V pins 2/4 = power in and out, wired straight to the supply. 3V3 pins 1/17 = power out with no published current limit. There are no analog, touch or DAC tags on any Pi. Tag PWM on GPIO12/13/18/19 from the alternate-function table (on Pi 5, RP1 also has PWM0 on GPIO14/15).",
+  "7. Default buses: read the DTS. Pi 5: bcm2712-rpi.dtsi gives i2c_arm=&i2c1 (rp1_i2c1_2_3), spi0 = rp1_spi0_gpio9 + rp1_spi0_cs_gpio7 (CE0 GPIO8, CE1 GPIO7), uart0 = rp1_uart0_14_15, stdout-path serial10. Pi 4: bcm2711-rpi-ds.dtsi gives spi0_pins 9/10/11, cs 8/7, i2c1 2/3, serial0=&uart1 (mini UART), serial1=&uart0 (Bluetooth). Zero 2 W: the same values live in bcm2710-rpi-zero-2-w.dts. Mark these default=true. Cite configuration/interfaces.adoc for which UART is primary.",
+  "8. Limits: take the logic-level table for the board's SoC family from gpio-on-raspberry-pi.adoc ('Voltage specifications': BCM2835/2836/2837/RP3A0, BCM2711, RP1) and the drive-strength and safe-current tables from gpio-pad-controls.adoc. Take PSU and USB current from power-supplies.adoc and the brief. Take the absolute maximum from the board datasheet where one exists (Pi 4 only). Write 'not specified by maker' rows rather than inventing values (3V3 pin budget; per-pin current on BCM2711 and RP1).",
+  "9. Geometry, Pi 4: parse the DXF (plain ASCII DXF, INSUNITS=4 mm). BOARD_OUTLINE is 0..85 x 0..56. PARTS_TOP/PARTS_BOTTOM polylines are part outlines; take their bounding boxes. PINS_TOP circles and polylines are pads; pin 1 is the 1.6 mm square pad. SILK_TOP TEXT gives the J-designators and port names. Layer '0' circles are mounting holes (r 1.35) with r 3.0 keep-out. Heights come from the 'Z=' labels on the PDF.",
+  "10. Geometry, Pi 5: extract rpi-5b_no_graphics.step from the RP-010083-CA zip into its own folder. Run a script that loads it with 'uv run --with cadquery-ocp' (STEPControl_Reader, about 31 s), walks TopAbs_SOLID and prints Bnd_Box CornerMin/CornerMax. The origin is the board's bottom-left corner on its underside; x runs along the 85 mm edge, y goes toward the 40-pin header, z points up. The board solid is z 0.03-1.31 and parts sit at about z 1.34. Name the solids by matching them to the 1:1 drawing (rasterise at a known zoom, px/mm = zoom*72/25.4), the sbc-models.adoc port list and the PCN 22 photos.",
+  "11. Geometry, Zero 2 W: the RP-008358-DS drawing is vector at 1:1 (verified: holes 58.0 x 23.0 mm apart). Measure outlines from vector paths (pymupdf get_drawings) or a raster. Place underside test pads from RP-008361-DS, whose X/Y table is in a bottom view: x_top = 65 - x. No heights are published: either measure a physical board or take heights from the connector makers' datasheets (part numbers in the reduced schematic), and say so in modelNote.",
+  "12. Convert every position from the bottom-left-corner frame to board-centre millimetres (85 x 56 boards: subtract 42.5, 28; Zero: subtract 32.5, 15). Apply the axis sign the handoff brief uses for z. Mark connectors that stick out past the edge (USB, Ethernet, microSD card) with overhang:true.",
+  "13. Parts list: use the reduced-schematic designators and part numbers (Zero 2 W: U1 RP3A0, U3 PAM2306AYPKE, U16 RT8088AWSC, U20 RT9081A-1BGQZA, J1 690-005-298-486, J6 JTHDC-19F02A, J12 M00-718-001-022, X1 19.2 MHz, D7 ACT LED; Pi 4: J1..J14, D3, D5) plus PCN-named parts. Leave partNumber empty where no primary source names the chip (Pi 4/Pi 5 wireless chips, Pi 4 Ethernet PHY, Pi 5 PMIC).",
+  "14. Conflicts: record each pair of disagreeing primary sources with both quotes. Category-wide conflicts to carry on every board: per-pin GPIO current (16 mA in gpio-on-raspberry-pi.adoc vs 'Not specified' in gpio-pad-controls.adoc for BCM2711/RP1), GPIO2/3 pull-up 1.8 kΩ vs ~2 kΩ, the fan connector pitch (Pi 5).",
+  "15. Licence: record the licence for each file as listed in the licence field. Read dimensions and facts only; copy no drawing, photo, STEP or schematic onto the site. Note the date checked and the resolved file revision for every PIP document."
+ ],
+ "licence": "There is no single licence; it varies by file.\n\n(a) Prose documentation, github.com/raspberrypi/documentation: Creative Commons Attribution-ShareAlike 4.0. Licence read from the GitHub API repo metadata on 2026-11-24.\n\n(b) Newer PIP datasheets, specifications, white papers and PCNs: the colophon says 'licensed under a Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND)'. A legal notice adds 'RPL grants users permission to use the RESOURCES solely in conjunction with the Raspberry Pi products. All other use of the RESOURCES is prohibited.' Files read with this text:\n- RP-008370-DS RP1 peripherals\n- RP-008281-DS HAT+ spec\n- RP-008298-DS PCIe connector\n- RP-008180-DS CM5 datasheet\n- RP-004340-WP\n- PCNs RP-006041-PC, RP-009659-PC, RP-010685-PC, RP-009063-PP, RP-009677-PC, RP-009258-PC\n\n(c) The 2021 Pi 4 PCNs (RP-001246/7/8-PC) carry '© 2021 Raspberry Pi (Trading) Ltd' and the same RESOURCES notice. The Pi 4 datasheet RP-008341-DS says 'Copyright 2024 Raspberry Pi (Trading) Ltd. All rights reserved.'\n\n(d) No licence statement at all on the mechanical drawings (RP-008347-DS, RP-008343-DS, RP-008358-DS), the Pi 4 DXF RP-008342-DS (silk text 'c Raspberry Pi 2018' only), the reduced schematics (title blocks '© Raspberry Pi 2018' for Pi 4, '© Raspberry Pi 2017' for Zero 2 W), the test-pad sheet, or the product briefs (only 'Raspberry Pi is a trademark of Raspberry Pi Ltd'). Treat these as all rights reserved: read dimensions as facts, link, never copy.\n\n(e) Pi 5 STEP RP-010083-CA: LICENSE.txt in the zip says MIT, 'Copyright (c) 2026 Raspberry Pi Ltd'. It adds that the model is 'for guidance only and without guarantee of accuracy' and 'may not reflect the most current version(s)'. Positions may be read freely; the MIT notice is owed only if the file itself is redistributed.\n\n(f) Linux device trees: SPDX GPL-2.0 (bcm2711-rpi-4-b.dts) and '(GPL-2.0 OR MIT)' (bcm2712-rpi-5-b.dts). raspberrypi/utils (pinctrl): BSD-3-Clause, per the GitHub API. Only facts are taken from either.\n\nThe trademark line appears on every brief.",
+ "pitfalls": [
+  "www.raspberrypi.com/documentation/... returns HTTP 403 (Cloudflare) to urllib, ctx_fetch_and_index and WebFetch, so a script cannot confirm the rendered URL. Use the AsciiDoc in github.com/raspberrypi/documentation (master) and cite that, or decide the citation policy (open question).",
+  "datasheets.raspberrypi.com/<board>/<name>.pdf and pip.raspberrypi.com/documents/<RP-ID> both redirect to a pip-assets file whose name carries a revision suffix (e.g. -DS-10-). Never cite the pip-assets URL as the stable link.",
+  "Raspberry Pi boards have no analog inputs, no DAC and no touch pins. All GPIO is 3.3 V and not 5 V tolerant (gpio-on-raspberry-pi.adoc WARNING).",
+  "Physical pin numbers (1-40) are not GPIO numbers: pin 11 is GPIO17 (gpio-on-raspberry-pi.adoc). Pin 1 (3V3) is the square pad on the inner row at the end nearest the SD-card-side mounting hole. Pi 4 DXF puts pin 1 at (8.37, 51.23) mm from the bottom-left corner.",
+  "The 40-pin header pins point UP from the top face. The schema's header styles are male-down, female-up and castellated, so none fits, and the Zero 2 W ships with bare through-holes (J8 marked DNF/DNI on its schematic).",
+  "Per-pin GPIO current conflicts inside the docs. gpio-on-raspberry-pi.adoc and power-supplies.adoc say 'up to 16 mA' per pin for all models. gpio-pad-controls.adoc says per-pin maximum is 'Not specified' for BCM2711 (Pi 4) and RP1 (Pi 5), and 16 mA only for BCM2835/6/7 and RP3A0 (Zero 2 W). All agree on 50 mA total.",
+  "Drive strength is not a current limit (gpio-pad-controls.adoc). On RP1 the 12 mA setting can sink up to 40.5 mA. On BCM2711 the settings are 1-8 mA, half the BCM2835 values.",
+  "No current budget for the 3V3 header pins appears in any current primary source opened. The only statement is that the 3.3 V supply 'was designed with a maximum current of approximately 3 mA per GPIO pin'. Show 'not specified' rather than an old forum value.",
+  "The 5V header pins connect straight to the supply and also accept power in (gpio docs). Back-powering bypasses protection (power-supplies.adoc). On Pi 4 and later the 3.3 V rail can be off while 5 V stays on (HAT+ spec, STANDBY state).",
+  "GPIO0/GPIO1 (ID_SD/ID_SC, pins 27/28) may carry only a HAT ID EEPROM with 3.9 kΩ pull-ups (HAT+ spec): category Do not use. GPIO2/3 have fixed pull-ups to 3.3 V.",
+  "The UART on GPIO14/15 differs by board (configuration/interfaces.adoc). Pi 5: the console is the 3-pin debug connector (UART10, /dev/ttyAMA10), and GPIO14/15 is UART0 only when enabled. Pi 4 and Zero 2 W: GPIO14/15 is the mini UART (serial0 = uart1) because the PL011 serves Bluetooth, and enable_uart=1 fixes core_freq=250 (configuration/reference.adoc).",
+  "Revision drift: the Pi 4 DXF and reduced schematic are PCB R4 = board rev 1.1. The DXF silk says 'PCB-R4' and the schematic is dated 18 June 2019. Current production is rev 1.5 (PCB R9/R11/R13a), with power parts moved (PCN R6, R9) and an optional rear RAM site (PCN 45).",
+  "The Pi 4 PDF mechanical drawing is not 1:1 (about 2.05:1, Allegro print, no text layer). Use the DXF for coordinates and the PDF only for the 'Z=' heights. The Pi 5 and Zero 2 W PDFs are 1:1 (verified from hole spacing). Check the scale on every drawing before measuring.",
+  "The Pi 5 STEP holds 2689 anonymous solids (products named OBJ0...). Pin solids are separate from header bodies (the header body box is 50.8 x 5.08 x 2.54). Loading needs an OpenCascade wheel (about 200 MB download with vtk).",
+  "The Zero 2 W test-pad coordinates (RP-008361-DS) are drawn from the underside, with the origin at the bottom-left of that view. Mirror X (x_top = 65 - x) before using them with the top-view drawing.",
+  "Connectors stick out past the 85 mm edge: the Pi 4 DXF extents reach x=88 and the Pi 5 STEP reaches 88.05. The microSD card on Pi 4/5 protrudes past x=0 under the board. Use overhang:true.",
+  "HDMI0 is the micro-HDMI next to USB-C, HDMI1 the next one along (Pi 4 DXF SILK_TOP 'HDMI0' at x=21.8, 'HDMI1' at x=35.3).",
+  "The kernel DTS branch name (rpi-6.18.y) will move on. Record the commit SHA, or the date checked, next to every DTS citation.",
+  "The PCB antenna is a copper trace, not a part. The Pi 4 DXF bottom silk carries 'Licensed From Proant AB' at the left edge. Model it as a keep-out area, if at all. None of these boards has a u.FL or SMA connector.",
+  "The Zero range has no low-voltage detection (power-supplies.adoc: the 4.63 V ±5% warning applies 'since the Raspberry Pi B+ except the Zero range')."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "2x20 male pin header, pins up, 2.54 mm",
+   "description": "Standard 40-pin GPIO header soldered on the top face with pins pointing up. Pin 1 is a square pad.",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B",
+    "Raspberry Pi Zero 2 WH (pre-soldered variant)"
+   ],
+   "typicalSizeMm": "Footprint 50.8 x 5.0, height Z=8.5 above board (Pi 4 DXF PARTS_TOP box and Pi 4 drawing 'Z=8.5'). Pi 5 STEP: body 50.8 x 5.08 x 2.54, pins separate solids."
+  },
+  {
+   "kind": "2x20 unpopulated through-hole footprint",
+   "description": "Bare plated holes for the 40-pin header (Zero 2 W without headers; J8 marked DNF on the schematic)",
+   "usedBy": [
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "2.54 mm pitch, 2 x 20. Hole diameter not stated."
+  },
+  {
+   "kind": "2x2 male pin header (PoE)",
+   "description": "4-pin PoE header that a PoE/PoE+ HAT plugs into",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 5.0 x 5.0 at (61.5, 46.36). Pi 5 STEP body 5.08 x 5.08 x 2.54 at (61.5, 9.5)."
+  },
+  {
+   "kind": "1x3 header footprint (RUN / GLOBAL_EN)",
+   "description": "J2 on Pi 4: RUN (3.3 V) and GLOBAL_EN (5 V) breakout",
+   "usedBy": [
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "not stated (whether a header is fitted is not confirmed by any source opened)"
+  },
+  {
+   "kind": "USB-C socket (power)",
+   "description": "Mid-mount USB-C receptacle on the board edge, power only (5 V; PD on Pi 5)",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 8.65 x 7.4, height Z=3.2 (Pi 4 drawing). Pi 5 STEP 8.94 x 7.32, z 0.34-4.60."
+  },
+  {
+   "kind": "micro-HDMI socket",
+   "description": "Type-D HDMI receptacle on the board edge",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 7.2 x 7.95, Z=3.0 (Pi 4 drawing). Pi 5: from STEP (drawing side view labels 3.4)."
+  },
+  {
+   "kind": "mini-HDMI socket",
+   "description": "Type-C HDMI receptacle (J6 JTHDC-19F02A)",
+   "usedBy": [
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "not stated (centre 12.4 mm from left edge per RP-008358-DS)"
+  },
+  {
+   "kind": "micro-USB socket",
+   "description": "Micro-B receptacle. Zero 2 W has two: PWR IN (J1 690-005-298-486) and USB OTG.",
+   "usedBy": [
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "not stated (centres 41.4 and 54 mm from left edge per RP-008358-DS)"
+  },
+  {
+   "kind": "RJ45 jack with magnetics and LEDs",
+   "description": "Gigabit Ethernet MagJack overhanging the board edge",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 21.35 x 15.51, Z=13.5. Pi 5 STEP 21.6 x 15.93, top z 14.64. PCN 44: the new Pi 5 part is 0.3 mm longer, into the PCB."
+  },
+  {
+   "kind": "stacked dual USB-A sockets",
+   "description": "Two-high USB-A stack. USB 3.0 is blue, USB 2.0 black.",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 17.5 x 13.82 and 17.7 x 13.92, Z=16.0. Pi 5 STEP 17.55 x 14.5, top z 17.53 (about 16.2 above board top)."
+  },
+  {
+   "kind": "3.5 mm 4-pole A/V jack",
+   "description": "TRRS stereo audio and composite video jack",
+   "usedBy": [
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 7.0 x 12.5, Z=6.0"
+  },
+  {
+   "kind": "FPC connector 15-pin 1.0 mm (CSI or DSI)",
+   "description": "Camera / display ribbon connector with latch. Docs: '15-pin, 1 mm-pitch, 16 mm-wide'.",
+   "usedBy": [
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 3.95 x 22.4, Z=5.5"
+  },
+  {
+   "kind": "FPC connector 22-pin 0.5 mm (mini CSI/DSI)",
+   "description": "Fine-pitch MIPI connector. Docs: 'mini 22-pin, 0.5 mm pitch, 11.5 mm wide'.",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "Pi 5 STEP 3.0 x 16.7, z 1.64-5.29 (two of them). Zero 2 W J12 M00-718-001-022: not stated."
+  },
+  {
+   "kind": "FFC connector 16-pin 0.5 mm vertical (PCIe)",
+   "description": "J20 single-lane PCIe connector (RP-008298-DS)",
+   "usedBy": [
+    "Raspberry Pi 5"
+   ],
+   "typicalSizeMm": "Pi 5 STEP 3.0 x 13.7, z 1.64-5.29, at the left edge"
+  },
+  {
+   "kind": "JST-SH 1.0 mm socket (2, 3 or 4 pins)",
+   "description": "Small wire-to-board sockets: RTC battery (2-pin, 'BAT'), debug UART (3-pin), fan (4-pin PWM)",
+   "usedBy": [
+    "Raspberry Pi 5"
+   ],
+   "typicalSizeMm": "Pi 5 STEP: 2-pin 4.0 x 2.9, 3-pin 5.0 x 2.9, 4-pin 2.9 x 6.0, top z 5.64. Debug spec names BM03B-SRSS-TB / SM03B-SRSS-TB."
+  },
+  {
+   "kind": "microSD slot (underside)",
+   "description": "Push-push or friction microSD socket on the bottom face; the card protrudes past the edge",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B",
+    "Raspberry Pi Zero 2 W (top face, left edge)"
+   ],
+   "typicalSizeMm": "Pi 4 DXF PARTS_BOTTOM 11.45 x 11.99 (+3.95 x 11 card area past x=0). Pi 5 STEP 11.4 x 11.95, 1.42 below board."
+  },
+  {
+   "kind": "SoC with metal heat spreader (BGA)",
+   "description": "Main processor with lid",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 5 BCM2712 17 x 17, top z 3.71 (STEP). Pi 4 BCM2711 15 x 15, Z=2.4 (DXF + drawing)."
+  },
+  {
+   "kind": "BGA DRAM package",
+   "description": "LPDDR4/LPDDR4X SDRAM",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 11.5 x 15. Pi 5 STEP 14.5 x 10, z 1.62-2.34."
+  },
+  {
+   "kind": "square IC (QFN/BGA, package not stated)",
+   "description": "RP1 south bridge, VL805 USB controller, Ethernet PHY, PMIC",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Pi 5 STEP: RP1 12 x 12 at (58.5, 35.1); a 6 x 6 chip rotated 45° (bbox 8.49) at (64.0, 23.5). Pi 4 DXF: 8 x 8 at (59.5, 24.0), 6 x 6 at (58.5, 38.0), 5 x 5 at (9.9, 12.2)."
+  },
+  {
+   "kind": "System-in-Package chip",
+   "description": "RP3A0 (BCM2710A1 + 512 MB LPDDR2 in one package)",
+   "usedBy": [
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "not stated (the 1:1 drawing has an unlabelled 15 x 15 outline at board centre)"
+  },
+  {
+   "kind": "shielded radio can (PCB trace antenna)",
+   "description": "Wi-Fi/Bluetooth chip under a metal can; the antenna is a PCB trace (licensed from Proant AB per Pi 4 DXF silk)",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B",
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "Pi 4 DXF 10.8 x 13.0 at (12.0, 42.6). Pi 5 STEP 10.8 x 13.0 at (12.3, 42.7), z 1.34-3.04. Zero 2 W: not stated."
+  },
+  {
+   "kind": "side-actuated tactile button",
+   "description": "Pi 5 power button on the left board edge",
+   "usedBy": [
+    "Raspberry Pi 5"
+   ],
+   "typicalSizeMm": "Pi 5 STEP 2.55 x 4.5, top z 4.64, at (1.67, 18.4)"
+  },
+  {
+   "kind": "SMD LED",
+   "description": "PWR (red) and ACT (green) status LEDs",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B",
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "Zero 2 W D7 '1608' (1.6 x 0.8) per schematic. Pi 4 D3/D5 size not stated."
+  },
+  {
+   "kind": "SMD power inductor",
+   "description": "Buck-converter inductors (Zero 2 W L1 SRN4018TA-4R7MH, L2 SRN2512-2R2M)",
+   "usedBy": [
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "not stated in Raspberry Pi files (look up the inductor maker's datasheet)"
+  },
+  {
+   "kind": "crystal can",
+   "description": "19.2 MHz SoC crystal X1",
+   "usedBy": [
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "mounting hole with keep-out ring",
+   "description": "M2.5 mounting holes",
+   "usedBy": [
+    "Raspberry Pi 5",
+    "Raspberry Pi 4 Model B",
+    "Raspberry Pi Zero 2 W"
+   ],
+   "typicalSizeMm": "ø2.7 drill, ø6 keep-out. Pi 4 DXF r 1.35 / r 3.0. Zero 2 W drawing 2.68 / 5.99. Pi 5 drawing 'ø2.7'. Centres 3.5 mm from edges."
+  },
+  {
+   "kind": "underside test pads",
+   "description": "Round production test pads on the bottom face",
+   "usedBy": [
+    "Raspberry Pi Zero 2 W",
+    "Raspberry Pi 4 Model B"
+   ],
+   "typicalSizeMm": "Zero 2 W positions in RP-008361-DS (bottom view). Pi 4 TP labels on DXF SILK_BOTTOM. Pad size not stated."
+  }
+ ],
+ "boards": [
+  {
+   "name": "Raspberry Pi 5",
+   "variantToModel": "Raspberry Pi 5 (Model B), board revision 1.1 = PCB revision 4 (D0-stepping BCM2712), with RAM size not modelled. The drawing RP-008347-DS, the STEP RP-010083-CA and the PCN 22 photos all show this layout; PCN 22 says rev 3 to rev 4 had 'No mechanical changes'. Current production is PCB revision 7 (PCN 65, Oct 2026), which changes the Ethernet PHY and may add a RAM device on the rear. Record that as a revision note, or move to rev 7 if the owner prefers.",
+   "sources": [
+    {
+     "label": "PIP category page: Raspberry Pi 5",
+     "url": "https://pip.raspberrypi.com/categories/892-raspberry-pi-5",
+     "kind": "other",
+     "format": "HTML index",
+     "authorityFor": "List of all Pi 5 documents and the PCN subcategory (https://pip.raspberrypi.com/categories/1129-pcn)",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 5 product brief (RP-008348-DS, resolves to ...-DS-10-raspberry-pi-5-product-brief.pdf, published November 2026)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008348-DS",
+     "kind": "datasheet",
+     "format": "PDF, 7 pages, text extractable",
+     "authorityFor": "Identity: BCM2712 2.4 GHz quad Cortex-A76, VideoCore VII 800 MHz, LPDDR4X-4267 1/2/4/8/16 GB, 802.11ac + BT 5.0, 2x USB3 + 2x USB2, GbE with PoE+ via HAT, 2x 4-lane MIPI, PCIe 2.0 x1, '5V/5A DC power via USB-C, with Power Delivery support', RTC, power button, 0-70 °C, production until at least January 2036",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 5 mechanical drawing (RP-008347-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008347-DS",
+     "kind": "dimensions",
+     "format": "Vector PDF (Illustrator), A4 at exactly 1:1 (verified: hole spacing 57.9 mm at 1 pt = 0.35278 mm). The board view is one compound path, so measure from a raster.",
+     "authorityFor": "Board 85 x 56. Holes ø2.7 at 3.5 mm in, 58 x 49 apart. Header centre 29 mm right of the left hole. USB-C at 11.2, micro-HDMI at 25.8 / 39.2 from left. Ethernet centre 10.2, USB stacks 29.1 / 47 from bottom. A side view with a few heights (0.45, 4.1, 3.2, 3.4, 4.4, 4.1, 3), not all clearly assigned.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 5 3D STEP, no graphics (RP-010083-CA-1, zip 13.3 MB, rpi-5b_no_graphics.step 77.6 MB + LICENSE.txt)",
+     "url": "https://pip.raspberrypi.com/documents/RP-010083-CA",
+     "kind": "cad",
+     "format": "STEP AP214 (FreeCAD export 2026-05-27), mm",
+     "authorityFor": "3D positions and heights of every part (2689 solids, all unnamed). Board solid 0..85 x 0..56, z 0.03-1.31. Overall bbox x -0.45..88.05, y -1.20..56.00, z -1.45..17.53. MIT licence.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 5 3D STEP, with graphics (RP-010082-CA-1, large)",
+     "url": "https://pip.raspberrypi.com/documents/RP-010082-CA",
+     "kind": "cad",
+     "format": "zip with STEP",
+     "authorityFor": "Same model with colours. Resolves (302, then HTTP 200 HEAD); not downloaded.",
+     "opened": false
+    },
+    {
+     "label": "RP1 peripherals datasheet (RP-008370-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008370-DS",
+     "kind": "datasheet",
+     "format": "PDF, 93 pages, CC BY-ND 4.0",
+     "authorityFor": "Pi 5 GPIO alternate functions (Table 4, functions a0-a8 for GPIO0-27). Pad features: drive 2/4/8/12 mA, Schmitt trigger, fault-tolerant below 3.63 V when IOVDD is 0 V, ESD 4 kV HBM. Bank voltage VDDIO0.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi Connector for PCIe (RP-008298-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008298-DS",
+     "kind": "reference",
+     "format": "PDF, CC BY-ND 4.0",
+     "authorityFor": "J20 16-pin 0.5 mm FFC pinout. 5 V on pins 1-2 'each rated at 500mA (for 1A total current)'. FFC no longer than 50 mm.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi debug connector specification (RP-008189-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008189-DS",
+     "kind": "reference",
+     "format": "PDF",
+     "authorityFor": "3-pin debug/UART connector: '1.0mm pitch 3-pin JST SH', BM03B-SRSS-TB or SM03B-SRSS-TB",
+     "opened": true
+    },
+    {
+     "label": "PCN 22: Raspberry Pi 5 Revision 4 PCB (RP-006041-PC-2)",
+     "url": "https://pip.raspberrypi.com/documents/RP-006041-PC",
+     "kind": "other",
+     "format": "PDF with comparison photos",
+     "authorityFor": "Rev 3 (model 1.0) to Rev 4 (model 1.1), D0 stepping, 'No mechanical changes'. Photos and red boxes locate the 'Dialog PMIC' and the BCM2712.",
+     "opened": true
+    },
+    {
+     "label": "PCN 44: Updated Ethernet Jack (RP-009659-PC-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-009659-PC",
+     "kind": "other",
+     "format": "PDF",
+     "authorityFor": "Trxcom MagJack revised, Feb 2026. New part is 0.3 mm longer, into the PCB; outside dimensions unchanged.",
+     "opened": true
+    },
+    {
+     "label": "PCN 65: Revision 7 PCB (RP-010685-PC-2)",
+     "url": "https://pip.raspberrypi.com/documents/RP-010685-PC",
+     "kind": "other",
+     "format": "PDF with photos",
+     "authorityFor": "Rev 4 to Rev 7: Ethernet PHY Broadcom BCM54213 replaced by MaxLinear MXL86110. Optional rear RAM on rev 7. Firmware from 25/9/2026; reverting firmware may break Ethernet.",
+     "opened": true
+    },
+    {
+     "label": "HAT+ specification (RP-008281-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008281-DS",
+     "kind": "reference",
+     "format": "PDF, CC BY-ND 4.0",
+     "authorityFor": "STANDBY state (5 V on, 3.3 V off). GPIO2/3 '~2KΩ' pull-ups. ID_SD/ID_SC reserved, with 3.9 kΩ pull-ups. Power HAT+ rules.",
+     "opened": true
+    },
+    {
+     "label": "Compute Module 5 datasheet (RP-008180-DS-8)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008180-DS",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Alternative-function table the docs cite for the Pi 5 family. 'Don't exceed 50 mA for total current load on all 28 GPIO pins'.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: 40-pin GPIO header",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc",
+     "kind": "pinout",
+     "format": "AsciiDoc",
+     "authorityFor": "Pin 1-40 table, 3.3 V logic and not 5 V tolerant, GP2/GP3 1.8 kΩ pull-ups, 16 mA per pin / 50 mA total statement, RP1 voltage table (VIL 0.8, VIH 2.0, VOH 2.9, output current at each drive strength, pulls 37-86 / 35-98 kΩ)",
+     "opened": true
+    },
+    {
+     "label": "Docs source: GPIO pads control",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-pad-controls.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "RP1 drive settings 2/4/8/12 mA. Safe current: RP1 per pin 'Not specified', total 50 mA. The 12 mA setting can sink up to 40.5 mA. '≈3 mA per GPIO pin' design note for the 3.3 V supply.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: power supplies",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "5.0 A recommended. USB total 1.6 A (600 mA with a 3 A supply). Typical 800 mA. Off-state 1-1.4 W (0.01 W with POWER_OFF_ON_HALT=1). PoE+ 802.3at. Undervoltage warning 4.63 V ±5%. No PPS support.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: classic SBC models (Pi 5 components and ports)",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/sbcs/sbc-models.adoc",
+     "kind": "user-guide",
+     "format": "AsciiDoc",
+     "authorityFor": "Port list: 22-pin 0.5 mm 11.5 mm-wide CSI/DSI x2 labelled CAM/DISP 0/1, 16-pin PCIe FFC, fan JST, BAT 2-pin JST right of USB-C, 3-pin UART between the HDMI ports, PoE header between Ethernet and CSI/DSI, microSD underneath",
+     "opened": true
+    },
+    {
+     "label": "Docs source: UARTs and interfaces",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/configuration/interfaces.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "Pi 5 UART0-4 and UART10 are PL011 with no mini UART. The primary UART is UART10 on the debug header. /dev/ttyAMA10.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: fan connector pinout (frequency management)",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc",
+     "kind": "pinout",
+     "format": "AsciiDoc",
+     "authorityFor": "Fan: '1 mm pitch JST-SH' 4-pin. 1 +5V, 2 PWM, 3 GND, 4 Tach.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: RTC and power button",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/rtc.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "J5 (BAT) connector location. Charger 3 mA constant current, charging voltage 1.3-4.4 V. About 3 mA wake-alarm standby. power-button.adoc (same folder) covers J2 pads and the note that attaching a HAT can reset the PMIC.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: BCM2712 processor page",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/processors/bcm2712.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "SoC description. Conflicts with the brief on GPU clock (960 MHz vs 800 MHz) and Vulkan version (1.3 vs 1.2).",
+     "opened": true
+    },
+    {
+     "label": "Docs source: revision codes",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/revision-codes.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "Pi 5 revision codes. Lists only 1.0 and 1.1 (1/2/4/8/16 GB), not 1.7.",
+     "opened": true
+    },
+    {
+     "label": "Linux DTS: bcm2712-rpi-5-b.dts (rpi-6.18.y)",
+     "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts",
+     "kind": "code",
+     "format": "DTS (GPL-2.0 OR MIT)",
+     "authorityFor": "rp1_gpio gpio-line-names: ID_SDA, ID_SCL, GPIO2..GPIO27, then internal lines (FAN_TACH 29, FAN_PWM 45, ETH_RST_N 32, USB_VBUS_EN 42, ...)",
+     "opened": true
+    },
+    {
+     "label": "Linux DTS: bcm2712-rpi.dtsi",
+     "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi",
+     "kind": "code",
+     "format": "DTSI",
+     "authorityFor": "Default buses: i2c_arm = i2c1 (rp1_i2c1_2_3), spi0 (rp1_spi0_gpio9 + rp1_spi0_cs_gpio7), uart0 (rp1_uart0_14_15), stdout-path serial10",
+     "opened": true
+    },
+    {
+     "label": "Linux DTS: rp1.dtsi",
+     "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm64/boot/dts/broadcom/rp1.dtsi",
+     "kind": "code",
+     "format": "DTSI",
+     "authorityFor": "Pin-group definitions for the RP1 i2c/spi/uart groups",
+     "opened": true
+    },
+    {
+     "label": "raspberrypi/utils pinctrl gpiolib.c",
+     "url": "https://raw.githubusercontent.com/raspberrypi/utils/master/pinctrl/gpiolib.c",
+     "kind": "code",
+     "format": "C (BSD-3-Clause)",
+     "authorityFor": "Header pin to GPIO table hdr_gpios[] (lines 258-289), used for both bcm2* and rp1 chips",
+     "opened": true
+    },
+    {
+     "label": "raspberrypi/utils pinctrl gpiochip_rp1.c",
+     "url": "https://raw.githubusercontent.com/raspberrypi/utils/master/pinctrl/gpiochip_rp1.c",
+     "kind": "code",
+     "format": "C",
+     "authorityFor": "RP1 function names in code (cross-check for RP1 Table 4)",
+     "opened": true
+    },
+    {
+     "label": "Rendered docs page (blocked)",
+     "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Rendered version of the AsciiDoc above. Returned HTTP 403 (Cloudflare) to every automated fetch on 2026-11-24.",
+     "opened": false
+    }
+   ],
+   "pinDefinitions": "There is no Arduino core. Three code files define the pins.\n\n1. Header pin to GPIO number: https://raw.githubusercontent.com/raspberrypi/utils/master/pinctrl/gpiolib.c, hdr_gpios[] in lines 258-289. For example hdr_gpios[3]=GPIO2, [8]=GPIO14, [27]=GPIO0, [40]=GPIO21; power and ground pins are absent.\n2. Names used in code: https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts, the third gpio-line-names block (54 names, for the RP1 bank): 'ID_SDA','ID_SCL','GPIO2'..'GPIO27', then board-internal lines.\n3. Default bus pins: https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi. i2c_arm: &i2c1 uses rp1_i2c1_2_3 (SDA GPIO2, SCL GPIO3). spi0 uses rp1_spi0_gpio9 (MISO 9, MOSI 10, SCLK 11) and rp1_spi0_cs_gpio7 (CE0 8, CE1 7). uart0 uses rp1_uart0_14_15 (TX 14, RX 15). stdout-path = serial10 (debug connector).",
+   "positionsFrom": "cad: RP-010083-CA STEP (MIT). Load with 'uv run --with cadquery-ocp' (STEPControl_Reader, about 31 s) and print the bounding box of every TopAbs_SOLID. The frame origin is the bottom-left board corner on the underside: x along the 85 mm USB-C/HDMI edge, y toward the 40-pin header, z up, parts seated at about z 1.34. Board centre = (42.5, 28).\n\nIdentified boxes (centre x,y; w x d; z range):\n- PCB 0..85 x 0..56, z 0.03-1.31\n- 40-pin body (32.5, 52.5) 50.8 x 5.08, z 1.34-3.88\n- BCM2712 lid (33.15, 22.75) 17 x 17, top 3.71\n- RAM (33.15, 39.2) 14.5 x 10\n- RP1 (58.5, 35.1) 12 x 12\n- 45°-rotated 6 mm chip (64.0, 23.5)\n- radio can (12.3, 42.7) 10.8 x 13.0\n- USB-C (11.2, 2.46) 8.94 x 7.32\n- RJ45 (77.25, 10.25) 21.6 x 15.93, top 14.64\n- USB stacks (79.23, 29.0) and (79.05, 47.0) 17.5 x 14.5, top 17.5\n- MIPI FPCs (48.6, 8.49) and (54.8, 8.49) 3.0 x 16.7\n- PCIe FFC (2.6, 30.0) 3.0 x 13.7\n- fan JST (66.75, 52.0)\n- UART JST (32.5, 3.95)\n- BAT JST (19.0, 4.75)\n- PoE 2x2 (61.5, 9.5)\n- power button (1.67, 18.4)\n- microSD underside (7.95, 28.09)\n\nCross-check against the 1:1 drawing RP-008347-DS. Name the chips from the PCN 22 photos.",
+   "size": "85 x 56 mm (RP-008347-DS; sbc-models.adoc says 'approximately 85 mm × 56 mm'). Corner radius not stated on the drawing. Thickness not stated in any document; the STEP board solid spans z 0.03-1.31 and parts sit at z about 1.34.",
+   "headers": "Main header: one 2x20 male header, 2.54 mm pitch, pins pointing UP on the top face, along the long edge opposite USB-C. Centre 29 mm right of the left mounting hole and 3.5 mm in from the edge, at (32.5, 52.5) from the bottom-left corner. Pin 1 (3V3) is on the inner row at the left end (docs: pin 1 lower-left when the header is at the top). Odd pins are on the inner row, even pins on the edge row.\n\nOther connectors that could be modelled as small headers:\n- 2x2 male PoE header at (61.5, 9.5), between the Ethernet jack and the CSI/DSI connectors\n- 4-pin JST-SH fan socket (+5V, PWM, GND, Tach) at upper right between the header and the USB 2.0 stack\n- 3-pin JST-SH UART debug socket between the two micro-HDMI ports\n- 2-pin JST-SH RTC battery socket (J5, 'BAT') right of USB-C\n- J2 power-button pads (designator from power-button.adoc)\n- 16-pin 0.5 mm PCIe FFC (J20) at the left edge\n- two 22-pin 0.5 mm MIPI FPCs",
+   "mainParts": [
+    {
+     "name": "SoC",
+     "partNumber": "BCM2712 (C1 or D0 stepping)",
+     "shapeKind": "SoC with metal heat spreader (BGA)",
+     "source": "product brief RP-008348-DS; PCN 22 (D0)"
+    },
+    {
+     "name": "I/O controller (south bridge, owns all 40-pin GPIO)",
+     "partNumber": "RP1",
+     "shapeKind": "square IC (package not stated)",
+     "source": "sbc-models.adoc; RP-008370-DS"
+    },
+    {
+     "name": "SDRAM",
+     "partNumber": "LPDDR4X-4267 (maker not named; PCN 46 alt RAM sources listed but not opened)",
+     "shapeKind": "BGA DRAM package",
+     "source": "product brief"
+    },
+    {
+     "name": "Wi-Fi/Bluetooth radio",
+     "partNumber": "not named in any source opened",
+     "shapeKind": "shielded radio can (PCB trace antenna)",
+     "source": "product brief; STEP"
+    },
+    {
+     "name": "Ethernet PHY",
+     "partNumber": "BCM54213 (to rev 4); MXL86110 (rev 7)",
+     "shapeKind": "square IC (6 x 6, rotated 45°)",
+     "source": "PCN 65 RP-010685-PC"
+    },
+    {
+     "name": "PMIC",
+     "partNumber": "'Dialog PMIC' (exact part not named)",
+     "shapeKind": "square IC",
+     "source": "PCN 22 RP-006041-PC"
+    },
+    {
+     "name": "USB-C power input (5 V / 5 A PD)",
+     "partNumber": "not stated",
+     "shapeKind": "USB-C socket (power)",
+     "source": "product brief; sbc-models.adoc"
+    },
+    {
+     "name": "HDMI0 / HDMI1",
+     "partNumber": "not stated",
+     "shapeKind": "micro-HDMI socket",
+     "source": "sbc-models.adoc"
+    },
+    {
+     "name": "Gigabit Ethernet MagJack",
+     "partNumber": "Trxcom MagJack (model not stated)",
+     "shapeKind": "RJ45 jack with magnetics and LEDs",
+     "source": "PCN 44"
+    },
+    {
+     "name": "USB 3.0 stack (blue) and USB 2.0 stack (black)",
+     "partNumber": "not stated",
+     "shapeKind": "stacked dual USB-A sockets",
+     "source": "sbc-models.adoc"
+    },
+    {
+     "name": "CAM/DISP 0 and CAM/DISP 1",
+     "partNumber": "not stated",
+     "shapeKind": "FPC connector 22-pin 0.5 mm (mini CSI/DSI)",
+     "source": "sbc-models.adoc"
+    },
+    {
+     "name": "PCIe connector J20",
+     "partNumber": "not stated",
+     "shapeKind": "FFC connector 16-pin 0.5 mm vertical (PCIe)",
+     "source": "RP-008298-DS"
+    },
+    {
+     "name": "Fan, UART debug and RTC battery sockets",
+     "partNumber": "JST SH series (debug spec allows BM03B-SRSS-TB / SM03B-SRSS-TB)",
+     "shapeKind": "JST-SH 1.0 mm socket (2, 3 or 4 pins)",
+     "source": "frequency-management.adoc; RP-008189-DS; rtc.adoc"
+    },
+    {
+     "name": "40-pin GPIO header",
+     "partNumber": "not stated",
+     "shapeKind": "2x20 male pin header, pins up, 2.54 mm",
+     "source": "gpio-on-raspberry-pi.adoc"
+    },
+    {
+     "name": "PoE header",
+     "partNumber": "not stated",
+     "shapeKind": "2x2 male pin header (PoE)",
+     "source": "sbc-models.adoc; power-supplies.adoc"
+    },
+    {
+     "name": "Power button",
+     "partNumber": "not stated",
+     "shapeKind": "side-actuated tactile button",
+     "source": "power-button.adoc; STEP"
+    },
+    {
+     "name": "microSD slot (underside)",
+     "partNumber": "not stated",
+     "shapeKind": "microSD slot (underside)",
+     "source": "sbc-models.adoc; STEP"
+    }
+   ],
+   "traps": [
+    "The console UART is on the 3-pin debug connector (UART10, /dev/ttyAMA10), not GPIO14/15 (configuration/interfaces.adoc; bcm2712-rpi.dtsi stdout-path serial10).",
+    "All header GPIOs belong to RP1, not the SoC. Drive-strength settings are 2/4/8/12 mA, and the 12 mA setting can sink up to 40.5 mA (gpio-pad-controls.adoc).",
+    "On a 3 A supply, total USB current is cut to 600 mA (power-supplies.adoc; sbc-models.adoc).",
+    "The MIPI ports are 22-pin 0.5 mm (Pi 4 uses 15-pin 1 mm), so cables differ (sbc-models.adoc).",
+    "There is no 3.5 mm A/V jack; the port list in sbc-models.adoc has none.",
+    "The PoE header moved from beside the GPIO header (Pi 4) to between Ethernet and CSI/DSI (sbc-models.adoc).",
+    "Attaching a HAT can reset the PMIC; disconnect power first (power-button.adoc).",
+    "The board draws 1-1.4 W when 'off' unless POWER_OFF_ON_HALT=1 (power-supplies.adoc).",
+    "The fan connector pitch is 1 mm (frequency-management.adoc), not the '1.25 mm' printed in sbc-models.adoc."
+   ],
+   "revisionsAndConflicts": [
+    "Revisions: PCB rev 3 = model 1.0, PCB rev 4 = model 1.1 (D0 stepping, no mechanical change, PCN 22, Aug 2024), PCB rev 7 (PCN 65, Ethernet PHY BCM54213 to MXL86110, optional rear RAM). PCN 44 changes the MagJack (0.3 mm longer). PCN 46 (alternative RAM) and PCN 53 (alternative SPI flash) are listed on the PCN page; not opened.",
+    "PCN 65 says /proc/cpuinfo reports 'Raspberry Pi 5 Model B+ Rev 1.7'. revision-codes.adoc lists only Pi 5 revisions 1.0 and 1.1. The 'Model B+' wording may be an error; show it as a conflict.",
+    "GPU clock: brief and sbc-models.adoc say 800 MHz; processors/bcm2712.adoc says '960 MHz versus 500 MHz on Raspberry Pi 4'. Vulkan: brief says 1.2, bcm2712.adoc says 1.3.",
+    "Fan connector pitch: frequency-management.adoc says '1 mm pitch JST-SH'; sbc-models.adoc says 'JST-SH 1.25 mm'.",
+    "Per-pin GPIO current: gpio-on-raspberry-pi.adoc says 'up to 16 mA'; gpio-pad-controls.adoc says per-pin 'Not specified' for RP1 products.",
+    "GPIO2/3 pull-up value: 1.8 kΩ (gpio-on-raspberry-pi.adoc) vs '~2KΩ' (HAT+ spec).",
+    "The STEP licence says it 'may not reflect the most current version(s)'. Which PCB revision it shows is not stated."
+   ],
+   "difficulty": "large",
+   "blockers": [
+    "Schema gap: the header style enum has no 'male pins pointing up', and the 40-pin header needs it.",
+    "No reduced schematic is published for Pi 5 (the legacy URL returns 404), so on-board nets (pull-ups, J2, J5) come only from docs and DTS.",
+    "STEP solids are unnamed. A builder must run the OCP script and identify about 20 parts by size and position. Feasible, but it needs the cadquery-ocp download (about 200 MB).",
+    "No published current limits for the 3V3 pins, the 5V pins, or per-pin GPIO on RP1. The limits table must show 'not specified'.",
+    "The rendered docs site cannot be opened by script (403). The citation policy for docs facts needs an owner decision."
+   ]
+  },
+  {
+   "name": "Raspberry Pi 4 Model B",
+   "variantToModel": "Raspberry Pi 4 Model B, board revision 1.5 (current production: PCB R9, R11 for 1 GB/2 GB, R13a dual-RAM). Connectors and large chips are placed from the DXF, which shows PCB R4 = rev 1.1. PCNs R5, R6, R9, R11 and R13a report no form-fit change to connectors; only small power parts near the USB 2 socket moved (R6) and an optional rear RAM site appeared (R13a). The alternative is to model rev 1.1 exactly as the DXF shows it; that is an owner decision. RAM size is not modelled.",
+   "sources": [
+    {
+     "label": "PIP category page: Raspberry Pi 4 Model B",
+     "url": "https://pip.raspberrypi.com/categories/545-raspberry-pi-4-model-b",
+     "kind": "other",
+     "format": "HTML index",
+     "authorityFor": "Document list. Subcategories: Mechanical (RP-001185-MD, a byte-identical copy of RP-008343-DS) and PCN (https://pip.raspberrypi.com/categories/560-pcn).",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 4 Model B product brief (RP-008344-DS-7, published October 2026)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008344-DS",
+     "kind": "datasheet",
+     "format": "PDF, 7 pages",
+     "authorityFor": "BCM2711 quad Cortex-A72 at 1.8 GHz, 1/2/3/4/8 GB LPDDR4, 802.11ac + BT 5.0, GbE, 2x USB3 + 2x USB2, 2x micro-HDMI, 2-lane DSI and CSI, 4-pole A/V, input 5 V via USB-C or GPIO 'minimum 3A' (2.5 A if USB < 500 mA), 0-50 °C, production until at least January 2034",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 4 Model B datasheet, Release 1.1, March 2024 (RP-008341-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008341-DS",
+     "kind": "datasheet",
+     "format": "PDF, 13 pages (LaTeX)",
+     "authorityFor": "Absolute max VIN -0.5 to 6.0 V (Table 2). GPIO DC characteristics (Table 3). GPIO alternate functions with default pulls (Table 5). Downstream USB about 1.1 A aggregate. 32 Ω headphone drive. 0-50 °C.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 4 mechanical drawing DXF (RP-008342-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008342-DS",
+     "kind": "cad",
+     "format": "ASCII DXF AC1021, INSUNITS=4 (mm), 2339 LWPOLYLINE + 1052 CIRCLE + 69 TEXT",
+     "authorityFor": "All 2D positions: BOARD_OUTLINE 0..85 x 0..56. PARTS_TOP/BOTTOM outlines. PINS_TOP pads (pin 1 square pad at 8.37, 51.23; pitch 2.54; rows y=51.23 and 53.77). Holes (3.5, 3.5) (3.5, 52.5) (61.5, 3.5) (61.5, 52.5) r 1.35 with r 3.0 keep-out. SILK_TOP designators J1..J14 and port names. SILK_BOTTOM test points.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 4 mechanical drawing PDF (RP-008343-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008343-DS",
+     "kind": "dimensions",
+     "format": "PDF (Allegro via Microsoft Print to PDF, A3, about 2.05:1, no text layer)",
+     "authorityFor": "Component heights: header Z=8.5, Ethernet Z=13.5, USB stacks Z=16.0, USB-C Z=3.2, micro-HDMI Z=3.0, FPC Z=5.5, A/V Z=6.0, SoC Z=2.4. Corner radius 3.0 mm.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 4 reduced schematics (RP-008345-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008345-DS",
+     "kind": "schematic",
+     "format": "PDF, 1 page A2, vector text extractable; title 'Raspberry Pi 4 Model B (REDUCED)', Rev 4, 18 June 2019",
+     "authorityFor": "J8 GPIO nets. J1 USB-C, J6 HDMI0, J13 HDMI1, J3 camera, J4 display, J10 Ethernet, J7 A/V, J14 PoE, J2 RUN/GLOBAL_EN ('RUN IS 3V3, GLOBAL_EN IS 5V'). U2 PMIC (part number not printed), U5 audio buffer, D3 red PWR LED, D5 green ACT LED.",
+     "opened": true
+    },
+    {
+     "label": "Legacy schematic URL (redirect check)",
+     "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-reduced-schematics.pdf",
+     "kind": "schematic",
+     "format": "redirect to the pip-assets PDF",
+     "authorityFor": "Shows that the old links widely used online still resolve",
+     "opened": true
+    },
+    {
+     "label": "BCM2711 peripherals (RP-008248-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008248-DS",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "BCM2711 peripheral and alternate-function detail. Resolves (HEAD 200); content not read.",
+     "opened": false
+    },
+    {
+     "label": "PCN: Raspberry Pi 4 Revision 5 PCB (RP-001246-PC-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-001246-PC",
+     "kind": "other",
+     "format": "PDF",
+     "authorityFor": "R4 (model 1.1) to R5 (1.2). Fixes the USB-C CC resistor bug (some PSUs and e-marked cables fail on 1.1). Moves U4 and Q1.",
+     "opened": true
+    },
+    {
+     "label": "PCN: Raspberry Pi 4 Revision 6 PCB (RP-001247-PC-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-001247-PC",
+     "kind": "other",
+     "format": "PDF",
+     "authorityFor": "R5 to R6 (1.4). Adds DA9121 core regulator, removes AP3429KTTR-G1 buck near USB 2, adds current-limited SD power switch.",
+     "opened": true
+    },
+    {
+     "label": "PCN: Raspberry Pi 4 Revision 9 PCB (RP-001248-PC-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-001248-PC",
+     "kind": "other",
+     "format": "PDF",
+     "authorityFor": "R6 to R9 (1.5). New DA9090 PMIC, Oct 2021.",
+     "opened": true
+    },
+    {
+     "label": "PCN 34: Revision 11 PCB (RP-009063-PP-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-009063-PP",
+     "kind": "other",
+     "format": "PDF",
+     "authorityFor": "R11 for 1 GB/2 GB, functionally and physically identical to R9",
+     "opened": true
+    },
+    {
+     "label": "PCN 45: Dual RAM variant (RP-009677-PC-3)",
+     "url": "https://pip.raspberrypi.com/documents/RP-009677-PC",
+     "kind": "other",
+     "format": "PDF",
+     "authorityFor": "R13a: optional second LPDDR4 site on the rear, passives moved, '2025' silk, still model 1.5",
+     "opened": true
+    },
+    {
+     "label": "Docs source: classic SBC models (Pi 4 components and ports)",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/sbcs/sbc-models.adoc",
+     "kind": "user-guide",
+     "format": "AsciiDoc",
+     "authorityFor": "VL805 USB controller. CSI/DSI '15-pin, 1 mm-pitch, 16 mm-wide'. PoE header near GPIO. 'two 4K displays at 30 Hz or one 4K display at 60 Hz'. LPDDR4 at 3200 MHz.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: 40-pin header, pads, power, UARTs, BCM2711",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc",
+     "kind": "pinout",
+     "format": "AsciiDoc",
+     "authorityFor": "Pin table and BCM2711 voltage table (VIL 0.8, VIH 2.0, VOL 0.4 at 4 mA, VOH 2.6, default drive 4 mA, max 8 mA, pulls 33-73 kΩ). Companion files in the same folder were also read: gpio-pad-controls.adoc (1-8 mA settings, per-pin 'Not specified', 50 mA total), power-supplies.adoc (3.0 A, USB 1.2 A, typical 600 mA, current table), and ../processors/bcm2711.adoc (1.5 GHz).",
+     "opened": true
+    },
+    {
+     "label": "Linux DTS: bcm2711-rpi-4-b.dts (rpi-6.18.y)",
+     "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm2711-rpi-4-b.dts",
+     "kind": "code",
+     "format": "DTS (GPL-2.0)",
+     "authorityFor": "gpio-line-names (ID_SDA, ID_SCL, GPIO2..GPIO27, then RGMII, SD1, PWM0_MISO/PWM1_MOSI audio, STATUS_LED_G_CLK on GPIO42). Expander lines (BT_ON, WL_ON, PWR_LED_OFF, GLOBAL_RESET, ...). uart1 = uart1_gpio14. Bluetooth on uart0 via GPIO30-33.",
+     "opened": true
+    },
+    {
+     "label": "Linux DTS: bcm2711-rpi-ds.dtsi",
+     "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm2711-rpi-ds.dtsi",
+     "kind": "code",
+     "format": "DTSI",
+     "authorityFor": "serial0 = &uart1 (mini UART), serial1 = &uart0. spi0_pins <9 10 11>, spi0_cs_pins <8 7>, i2c1_pins <2 3>, i2c_arm: &i2c1",
+     "opened": true
+    },
+    {
+     "label": "raspberrypi/utils pinctrl gpiochip_bcm2835.c",
+     "url": "https://raw.githubusercontent.com/raspberrypi/utils/master/pinctrl/gpiochip_bcm2835.c",
+     "kind": "code",
+     "format": "C (BSD-3-Clause)",
+     "authorityFor": "BCM2835/BCM2711 alternate-function names in code; header map in gpiolib.c (same repo)",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "Header pin to GPIO: https://raw.githubusercontent.com/raspberrypi/utils/master/pinctrl/gpiolib.c (hdr_gpios[], lines 258-289).\n\nNames used in code: https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm2711-rpi-4-b.dts, gpio-line-names: 'ID_SDA','ID_SCL','GPIO2'..'GPIO27', and beyond the header 'RGMII_MDIO','RGMIO_MDC','CTS0','RTS0','TXD0','RXD0','SD1_*','PWM0_MISO','PWM1_MOSI','STATUS_LED_G_CLK','SPIFLASH_CE_N','SDA0','SCL0','RGMII_*'.\n\nDefault buses: https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm2711-rpi-ds.dtsi. spi0_pins <9 10 11> (MISO, MOSI, SCLK), spi0_cs_pins <8 7> (CE0, CE1, driven as GPIO outputs). i2c1_pins <2 3>, with i2c_arm = i2c1. serial0 = uart1 (mini UART on GPIO14/15 via uart1_gpio14 in the board DTS), serial1 = uart0 (Bluetooth).\n\nAlternate functions with default pulls: Pi 4 datasheet RP-008341-DS Table 5.",
+   "positionsFrom": "cad (2D): the RP-008342-DS DXF gives positions in mm from the bottom-left corner (USB-C/HDMI edge is y=0). Read PARTS_TOP bounding boxes, PINS_TOP pads and SILK_TOP J-designators.\n\nIdentified (centre; w x d):\n- 40-pin (32.5, 52.5) 50.8 x 5.0\n- BCM2711 (29.25, 32.5) 15 x 15\n- RAM (44.8, 32.5) 11.5 x 15\n- radio can (12.0, 42.6) 10.8 x 13.0\n- 8 x 8 IC (59.5, 24.0), probably VL805 'behind the USB ports'\n- 6 x 6 IC (58.5, 38.0)\n- USB-C J1 (11.2, 2.45) 8.65 x 7.4\n- HDMI0 J6 (26.0, 2.54) and HDMI1 J13 (39.5, 2.54) 7.2 x 7.95\n- A/V J7 (54.0, 6.25) 7 x 12.5\n- CSI J3 (47.02, 11.5) and DSI J4 (3.48, 28.0) 3.95 x 22.4\n- RJ45 J10 (77.33, 45.75) 21.35 x 15.51\n- USB3 J12 (79.25, 27.34) and USB2 J11 (79.15, 8.61)\n- PoE J14 (61.5, 46.36) 5 x 5\n- microSD bottom (7.41, 28.11)\n\nHeights come from the 'Z=' labels on the RP-008343-DS PDF. Board centre = (42.5, 28).",
+   "size": "85 x 56 mm, corner radius 3.0 mm (RP-008343-DS note 'CORNER RADIUS = 3.0mm'; DXF BOARD_OUTLINE 0..85 x 0..56). Thickness not stated.",
+   "headers": "J8: one 2x20 male header, 2.54 mm, pins pointing up, centre (32.5, 52.5) from the bottom-left corner. Pin 1 is the 1.6 mm square pad at (8.37, 51.23), inner row, left end. Odd pins sit on the inner row y=51.23, even pins on the edge row y=53.77 (DXF PINS_TOP). The only nearby silk is 'GPIO' and 'J8'; there are no per-pin labels.\n\nJ14: 2x2 male PoE header at (61.5, 46.36), beside the GPIO header.\n\nJ2: 3-position RUN/GLOBAL_EN header at about (16.3, 20) on the silk (reduced schematic: 'RUN IS 3V3, GLOBAL_EN IS 5V'). Whether pins are fitted is not confirmed.",
+   "mainParts": [
+    {
+     "name": "SoC",
+     "partNumber": "BCM2711",
+     "shapeKind": "SoC with metal heat spreader (BGA)",
+     "source": "product brief; DXF; drawing Z=2.4"
+    },
+    {
+     "name": "SDRAM",
+     "partNumber": "LPDDR4 (maker not named)",
+     "shapeKind": "BGA DRAM package",
+     "source": "product brief; DXF"
+    },
+    {
+     "name": "USB 3 controller",
+     "partNumber": "VL805",
+     "shapeKind": "square IC (package not stated)",
+     "source": "sbc-models.adoc"
+    },
+    {
+     "name": "Ethernet PHY",
+     "partNumber": "not named in any source opened",
+     "shapeKind": "square IC (package not stated)",
+     "source": "sbc-models.adoc"
+    },
+    {
+     "name": "Wi-Fi/Bluetooth radio",
+     "partNumber": "not named in any source opened",
+     "shapeKind": "shielded radio can (PCB trace antenna)",
+     "source": "product brief; DXF"
+    },
+    {
+     "name": "PMIC U2 / core regulator",
+     "partNumber": "U2 unnamed on rev 1.1; DA9121 added at R6; DA9090 PMIC at R9 (rev 1.5)",
+     "shapeKind": "square IC",
+     "source": "reduced schematic; PCNs RP-001247-PC, RP-001248-PC"
+    },
+    {
+     "name": "USB-C power J1",
+     "partNumber": "not stated",
+     "shapeKind": "USB-C socket (power)",
+     "source": "reduced schematic; DXF"
+    },
+    {
+     "name": "HDMI0 J6 / HDMI1 J13",
+     "partNumber": "not stated",
+     "shapeKind": "micro-HDMI socket",
+     "source": "reduced schematic; DXF"
+    },
+    {
+     "name": "A/V jack J7",
+     "partNumber": "not stated",
+     "shapeKind": "3.5 mm 4-pole A/V jack",
+     "source": "reduced schematic; DXF"
+    },
+    {
+     "name": "Camera J3 / Display J4",
+     "partNumber": "not stated",
+     "shapeKind": "FPC connector 15-pin 1.0 mm (CSI or DSI)",
+     "source": "reduced schematic; sbc-models.adoc"
+    },
+    {
+     "name": "Ethernet J10",
+     "partNumber": "not stated",
+     "shapeKind": "RJ45 jack with magnetics and LEDs",
+     "source": "reduced schematic; DXF"
+    },
+    {
+     "name": "USB 2 stack J11 / USB 3 stack J12",
+     "partNumber": "not stated",
+     "shapeKind": "stacked dual USB-A sockets",
+     "source": "DXF silk"
+    },
+    {
+     "name": "GPIO J8",
+     "partNumber": "not stated",
+     "shapeKind": "2x20 male pin header, pins up, 2.54 mm",
+     "source": "reduced schematic; DXF"
+    },
+    {
+     "name": "PoE J14",
+     "partNumber": "not stated",
+     "shapeKind": "2x2 male pin header (PoE)",
+     "source": "reduced schematic; DXF"
+    },
+    {
+     "name": "RUN/GLOBAL_EN J2",
+     "partNumber": "not stated",
+     "shapeKind": "1x3 header footprint (RUN / GLOBAL_EN)",
+     "source": "reduced schematic"
+    },
+    {
+     "name": "PWR LED D3 (red) / ACT LED D5 (green)",
+     "partNumber": "not stated",
+     "shapeKind": "SMD LED",
+     "source": "reduced schematic"
+    },
+    {
+     "name": "microSD slot (underside)",
+     "partNumber": "not stated",
+     "shapeKind": "microSD slot (underside)",
+     "source": "DXF PARTS_BOTTOM; sbc-models.adoc"
+    }
+   ],
+   "traps": [
+    "GPIO14/15 carry the mini UART (serial0 = uart1) because the PL011 serves Bluetooth. enable_uart=1 forces core_freq=250 (configuration/interfaces.adoc; configuration/reference.adoc; bcm2711-rpi-ds.dtsi).",
+    "Rev 1.1 boards (PCB R4, the revision the DXF and schematic show) reject some USB-C supplies and e-marked cables (PCN RP-001246-PC).",
+    "HDMI0 is the micro-HDMI next to USB-C (DXF silk).",
+    "The drawing PDF is not 1:1; take coordinates from the DXF.",
+    "BCM2711 drive strengths are half the BCM2835 values: 1-8 mA (gpio-pad-controls.adoc).",
+    "The 3.3 V rail may be off while 5 V is on in STANDBY (HAT+ spec)."
+   ],
+   "revisionsAndConflicts": [
+    "Revisions: R4 = 1.1 (2019, the DXF and schematic), R5 = 1.2 (USB-C CC fix), R6 = 1.4 (DA9121; 2/4/8 GB share the board), R9 = 1.5 (DA9090 PMIC, Oct 2021), R11 (1/2 GB, same as R9), R13a (optional rear RAM, model 1.5). revision-codes.adoc lists 1.1/1.2/1.4/1.5 but no 1 GB 1.5 and no 3 GB rows.",
+    "CPU clock: 1.8 GHz in the brief (Oct 2026) and sbc-models.adoc; 1.5 GHz in the datasheet (Release 1.1) and processors/bcm2711.adoc.",
+    "RAM options: datasheet section 2.1 says '1, 2 and 4 Gigabyte', its introduction says 1/2/4/8, and the brief says 1/2/3/4/8.",
+    "USB downstream current: about 1.1 A aggregate (datasheet 5.3) vs 1.2 A (power-supplies.adoc).",
+    "GPIO DC characteristics: the datasheet Table 3 footnotes give default 8 mA / max 16 mA, pulls 18-73 kΩ, VOL at 2 mA. The docs BCM2711 table gives default 4 mA / max 8 mA, pulls 33-73 kΩ, VOL at 4 mA, VOH 2.6 V.",
+    "Dual 4K60: the datasheet says both micro-HDMI ports support 4Kp60; sbc-models.adoc says 'two 4K displays at 30 Hz or one 4K display at 60 Hz'.",
+    "LPDDR4 speed: LPDDR4-2400 (processors/bcm2711.adoc) vs 3200 MHz (sbc-models.adoc).",
+    "PSU: brief and datasheet say 3 A, or 2.5 A if USB < 500 mA; power-supplies.adoc says 3.0 A recommended.",
+    "Per-pin GPIO current: '16 mA' (gpio-on-raspberry-pi.adoc) vs 'Not specified' for BCM2711 (gpio-pad-controls.adoc)."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "Schema gap: no header style for male pins pointing up.",
+    "The DXF shows rev 1.1 (PCB R4), not current rev 1.5. The owner must choose which revision the page names.",
+    "Part numbers for the Ethernet PHY, the radio and the rev 1.1 PMIC appear in no primary source opened; leave them blank.",
+    "Board thickness is not published."
+   ]
+  },
+  {
+   "name": "Raspberry Pi Zero 2 W",
+   "variantToModel": "Raspberry Pi Zero 2 W, board revision 1.0 (schematic RPI-ZERO2W_R1; revision code 902120). Model the plain Zero 2 W with an unpopulated 40-pin footprint, or the 'with headers' (WH) variant with a pre-soldered 2x20 header; the owner decides. Either way the PCB is the same (zero-models.adoc). The SYN43436S to SYN43436P radio change (PCN 38) changes nothing on the outside.",
+   "sources": [
+    {
+     "label": "PIP category page: Raspberry Pi Zero 2 W",
+     "url": "https://pip.raspberrypi.com/categories/584-raspberry-pi-zero-2-w",
+     "kind": "other",
+     "format": "HTML index",
+     "authorityFor": "Document list. No STEP or DXF is published for this board.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi Zero 2 W product brief (RP-008359-DS-1, published April 2024)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008359-DS",
+     "kind": "datasheet",
+     "format": "PDF, 6 pages (InDesign)",
+     "authorityFor": "65 x 30 mm. RP3A0 SiP = BCM2710A1 quad Cortex-A53 1 GHz + 512 MB LPDDR2. 2.4 GHz 802.11b/g/n, BT 4.2, BLE, onboard antenna. 1x USB 2.0 OTG, mini HDMI, CSI-2, microSD, HAT-compatible 40-pin footprint. Input power 5 V DC 2.5 A. -20 to +70 °C. Production until at least January 2030.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi Zero 2 W mechanical drawing (RP-008358-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008358-DS",
+     "kind": "dimensions",
+     "format": "Vector PDF, 110 x 100 mm page at 1:1 (verified: holes 58.04 x 23.02 mm apart)",
+     "authorityFor": "65 x 30. Holes ø2.7 (vector 2.68) with ø6 keep-out, 3.5 mm in. Header 29 mm right of the left hole. Mini-HDMI centre at 12.4, micro-USB at 41.4 and 54. Unlabelled outlines of SD slot, chips and the CSI connector. No heights.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi Zero 2 W reduced schematics (RP-008360-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008360-DS",
+     "kind": "schematic",
+     "format": "PDF, 1 page A3, vector text extractable; dated 15 Oct 2021, Rev R1",
+     "authorityFor": "Part numbers: U1 RP3A0, U3 PAM2306AYPKE dual buck, U16 RT8088AWSC core regulator, U20 RT9081A-1BGQZA LDO, X1 19.2 MHz, J1 micro-USB 690-005-298-486 (power), J6 mini-HDMI JTHDC-19F02A, J12 22-pin camera M00-718-001-022, D7 green ACT LED. J8 40-pin nets marked DNF/DNI. J5 JTAG pads NF. The USB OTG port, radio and SD are not drawn.",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi Zero 2 W test pad locations (RP-008361-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008361-DS",
+     "kind": "dimensions",
+     "format": "PDF, 1 page, text table + diagram",
+     "authorityFor": "X/Y in mm of 23 underside test pads (STATUS_LED, CORE, RUN, 5V, GND, USB_DP/DM, OTG, 1V8, TV composite, 3V3, SD_*, BT_ON, WL_ON). The view is the underside; mirror X.",
+     "opened": true
+    },
+    {
+     "label": "PCN 38: Move to 43436P wireless device (RP-009258-PC-2)",
+     "url": "https://pip.raspberrypi.com/documents/RP-009258-PC",
+     "kind": "other",
+     "format": "PDF",
+     "authorityFor": "Radio chip SYN43436SXKUBG replaced by SYN43436PXKUBG. No mechanical or electrical change.",
+     "opened": true
+    },
+    {
+     "label": "BCM2835 peripherals (RP-008249-DS-1)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008249-DS",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Alternate-function table that the docs cite for Zero models. Resolves (302 to pip-assets); content not read.",
+     "opened": false
+    },
+    {
+     "label": "Docs source: Zero models (Zero 2 W components, ports, test pads)",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/zero/zero-models.adoc",
+     "kind": "user-guide",
+     "format": "AsciiDoc",
+     "authorityFor": "With and without headers. Two micro-USB (power, OTG). Mini-HDMI 'up to 1080p at 60 Hz'. CSI 'mini 22-pin, 0.5 mm pitch, 11.5 mm-wide'. GPU 400 MHz, LPDDR2 at 450 MHz. Test-pad table.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: 40-pin header and BCM2835-family GPIO table",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc",
+     "kind": "pinout",
+     "format": "AsciiDoc",
+     "authorityFor": "Pin table. RP3A0 voltage table: VIL 0.9 max, VIH 1.6 min, VOL 0.14, VOH 3.0, IOL 18 / IOH 17 mA at max drive, pulls 50-65 kΩ.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: GPIO pads control",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-pad-controls.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "RP3A0: drive 2-16 mA in 2 mA steps. Safe current 16 mA per pin, 50 mA total.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: power supplies",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "Zero 2 W: PSU 2 A recommended, USB 'limited by PSU, board, and connector ratings only', typical 350 mA. The Zero range has no low-voltage detection.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: RP3A0 processor page",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/processors/rp3a0.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "RP3A0 = BCM2710A1 + 512 MB DRAM in one SiP. 1 GHz, possibly 1.2 GHz with cooling.",
+     "opened": true
+    },
+    {
+     "label": "Docs source: UARTs",
+     "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/configuration/interfaces.adoc",
+     "kind": "reference",
+     "format": "AsciiDoc",
+     "authorityFor": "Zero 2 W primary UART = UART1 (mini UART) on GPIO14/15; UART0 serves Bluetooth",
+     "opened": true
+    },
+    {
+     "label": "Linux DTS: bcm2710-rpi-zero-2-w.dts (rpi-6.18.y)",
+     "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm2710-rpi-zero-2-w.dts",
+     "kind": "code",
+     "format": "DTS",
+     "authorityFor": "gpio-line-names (ID_SDA, ID_SCL, GPIO2..GPIO27, HDMI_HPD_N, STATUS_LED_N, ...). serial0=&uart1, serial1=&uart0. spi0_pins <9 10 11>, spi0_cs_pins <8 7>, i2c1 <2 3>. ACT LED on GPIO29 active low. The arm64 copy only #includes this file.",
+     "opened": true
+    },
+    {
+     "label": "raspberrypi/utils pinctrl gpiolib.c",
+     "url": "https://raw.githubusercontent.com/raspberrypi/utils/master/pinctrl/gpiolib.c",
+     "kind": "code",
+     "format": "C (BSD-3-Clause)",
+     "authorityFor": "Header pin to GPIO table hdr_gpios[]",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "Header pin to GPIO: https://raw.githubusercontent.com/raspberrypi/utils/master/pinctrl/gpiolib.c (hdr_gpios[], lines 258-289).\n\nNames and default buses: https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm2710-rpi-zero-2-w.dts.\n- gpio-line-names (54): 'ID_SDA','ID_SCL','GPIO2'..'GPIO27', then 'HDMI_HPD_N','STATUS_LED_N','CTS0','RTS0','TXD0','RXD0','SD1_*','CAM_GPIO1','WL_ON','BT_ON','WIFI_CLK','SDA0','SCL0','SMPS_SCL','SMPS_SDA','SD_*_R'\n- spi0_pins <9 10 11>, spi0_cs_pins <8 7>\n- i2c1_pins <2 3>\n- aliases serial0 = &uart1 (mini UART on GPIO14/15), serial1 = &uart0 (Bluetooth)\n\nAlternate functions: BCM2835 peripherals RP-008249-DS (docs pointer), or pinctrl/gpiochip_bcm2835.c.",
+   "positionsFrom": "drawing: RP-008358-DS is a vector PDF at 1:1. Read outlines with pymupdf get_drawings() (separate paths: holes, corner arcs, part rectangles) or from a raster at a known zoom. The header centre (32.5, 26.5) and holes (3.5, 3.5) (61.5, 3.5) (3.5, 26.5) (61.5, 26.5) come from the stated dimensions. Underside pads come from RP-008361-DS after mirroring X.\n\nHeights: none published. Options are image-measure from a side photo, the connector makers' datasheets for J1/J6/J12, or the owner's own board. Part identity: the drawing outlines are unlabelled. Match the SD slot, chips and CSI connector against a straight-on vendor photo and the schematic. Board centre = (32.5, 15).",
+   "size": "65 x 30 mm (RP-008359-DS 'Form factor: 65mm × 30mm'; RP-008358-DS). Corner radius not stated (the vector corner arcs measure 3.0 mm). Thickness not stated.",
+   "headers": "J8: 2x20 footprint of plated through-holes, 2.54 mm, along the top long edge. Centre (32.5, 26.5) from the bottom-left corner. Pin 1 (square pad) is at the lower-left end of the header in the top view. No header is fitted on the Zero 2 W (schematic J8 'DNF', 'DNI'); the 'with headers' variant has a pre-soldered 2x20 male header pointing up (zero-models.adoc). J5 (RUN, VC_TRST_N, VC_TDI, VC_TDO, VC_TMS, VC_TCK, GND) is not fitted. Underside test pads per RP-008361-DS.",
+   "mainParts": [
+    {
+     "name": "System-in-Package (SoC + 512 MB LPDDR2)",
+     "partNumber": "RP3A0 (U1, BCM2710A1 die)",
+     "shapeKind": "System-in-Package chip",
+     "source": "product brief; reduced schematic; rp3a0.adoc"
+    },
+    {
+     "name": "Wi-Fi/Bluetooth radio",
+     "partNumber": "SYN43436SXKUBG, later SYN43436PXKUBG",
+     "shapeKind": "shielded radio can (PCB trace antenna)",
+     "source": "PCN 38 RP-009258-PC"
+    },
+    {
+     "name": "Dual buck regulator (3V3, 1V8)",
+     "partNumber": "PAM2306AYPKE (U3)",
+     "shapeKind": "QFN chip",
+     "source": "reduced schematic"
+    },
+    {
+     "name": "Core regulator",
+     "partNumber": "RT8088AWSC (U16)",
+     "shapeKind": "QFN/WLCSP chip (package not stated)",
+     "source": "reduced schematic"
+    },
+    {
+     "name": "DDR 1.25 V LDO",
+     "partNumber": "RT9081A-1BGQZA (U20)",
+     "shapeKind": "small SMD regulator (package not stated)",
+     "source": "reduced schematic"
+    },
+    {
+     "name": "Crystal 19.2 MHz",
+     "partNumber": "X1 (part number not printed)",
+     "shapeKind": "crystal can",
+     "source": "reduced schematic"
+    },
+    {
+     "name": "Power micro-USB (PWR IN)",
+     "partNumber": "690-005-298-486 (J1)",
+     "shapeKind": "micro-USB socket",
+     "source": "reduced schematic; drawing (54 mm)"
+    },
+    {
+     "name": "USB OTG micro-USB",
+     "partNumber": "not stated (not in reduced schematic)",
+     "shapeKind": "micro-USB socket",
+     "source": "zero-models.adoc; drawing (41.4 mm)"
+    },
+    {
+     "name": "Mini-HDMI",
+     "partNumber": "JTHDC-19F02A (J6)",
+     "shapeKind": "mini-HDMI socket",
+     "source": "reduced schematic; drawing (12.4 mm)"
+    },
+    {
+     "name": "Camera connector",
+     "partNumber": "M00-718-001-022 (J12)",
+     "shapeKind": "FPC connector 22-pin 0.5 mm (mini CSI/DSI)",
+     "source": "reduced schematic; zero-models.adoc"
+    },
+    {
+     "name": "40-pin footprint",
+     "partNumber": "J8 (DNF)",
+     "shapeKind": "2x20 unpopulated through-hole footprint",
+     "source": "reduced schematic; zero-models.adoc"
+    },
+    {
+     "name": "ACT LED (green)",
+     "partNumber": "D7, 1608 package",
+     "shapeKind": "SMD LED",
+     "source": "reduced schematic"
+    },
+    {
+     "name": "Inductors",
+     "partNumber": "SRN4018TA-4R7MH (L1), SRN2512-2R2M (L2), 470 nH (L3)",
+     "shapeKind": "SMD power inductor",
+     "source": "reduced schematic"
+    },
+    {
+     "name": "microSD slot",
+     "partNumber": "not stated",
+     "shapeKind": "microSD slot (underside)",
+     "source": "zero-models.adoc; drawing outline at the left end"
+    }
+   ],
+   "traps": [
+    "No header is soldered on the plain Zero 2 W; a beginner expects pins (zero-models.adoc).",
+    "The two micro-USB ports differ: PWR IN at 54 mm, USB OTG data at 41.4 mm (RP-008358-DS; zero-models.adoc).",
+    "The video port is mini-HDMI, not micro-HDMI.",
+    "GPIO14/15 carry the mini UART (serial0 = uart1) (interfaces.adoc; DTS).",
+    "There is no low-voltage warning on the Zero range (power-supplies.adoc).",
+    "Test-pad coordinates are given from the underside, so X is mirrored (RP-008361-DS).",
+    "Composite video is available only on the TV test pad (product brief; RP-008361-DS).",
+    "Wi-Fi is 2.4 GHz only, with Bluetooth 4.2 (brief).",
+    "GPIO limits here are 16 mA per pin and 50 mA total, the BCM2835-family values (gpio-pad-controls.adoc)."
+   ],
+   "revisionsAndConflicts": [
+    "Only one PCB revision exists (1.0, revision code 902120). PCN 38 changed the radio die (SYN43436S to SYN43436P). PCN 21 (country of origin) is listed but not opened.",
+    "PSU: '5V DC 2.5A' (product brief) vs '2A' recommended (power-supplies.adoc).",
+    "GPIO2/3 pull-up: 1.8 kΩ (docs) vs ~2 kΩ (HAT+ spec).",
+    "The brief lists 'Composite video' as video output while the docs port table omits it; it exists only as a test pad."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "Schema gap: no header style for unpopulated through-holes, or for the WH male-up header. The owner must pick Zero 2 W vs Zero 2 WH.",
+    "No component heights in any primary source, and no STEP or DXF. Heights need measurement or the connector makers' datasheets.",
+    "The drawing outlines are unlabelled. Telling the RP3A0, the radio can and the SD slot apart needs a labelled photo or the physical board."
+   ]
+  }
+ ],
+ "openQuestions": [
+  "Header style: the schema needs 'male-up' (Raspberry Pi 40-pin header) and a bare 'holes' style (Zero 2 W). Add both, or reuse male-down drawn upward? Recommend adding 'male-up' and 'holes'.",
+  "Zero 2 W: model the plain board (bare holes) or the 'with headers' variant? Recommend the plain board with a note, because it is the product named in the list.",
+  "Pi 4 revision: name the page rev 1.5 (current) with geometry from the rev 1.1 DXF plus a modelNote, or model rev 1.1 exactly? Pi 5: rev 1.1 (matches STEP and drawing) or rev 1.7 (current, new PHY, optional rear RAM)?",
+  "Citations for documentation facts: the rendered www.raspberrypi.com/documentation pages return 403 to scripts. Cite the GitHub AsciiDoc source (verifiable), the rendered page (what readers expect), or both?",
+  "Limits with no published value (3V3 header budget; per-pin GPIO current on Pi 4/Pi 5; Pi 5 and Zero 2 W absolute maximum input): show explicit 'not specified by Raspberry Pi' rows, or omit them?",
+  "Secondary connectors (PoE 2x2, J2 RUN/GLOBAL_EN, Pi 5 fan/UART/battery JST, PCIe FFC, MIPI FPCs): colour-coded headers with pins, or parts only? Recommend PoE and the JST sockets as small headers, because they carry power pins beginners plug into.",
+  "Part numbers that appear only in PCNs (DA9090, MXL86110, SYN43436P): are PCNs acceptable as the primary source for a part number? They are first-party documents.",
+  "Pi 5 STEP processing needs a ~200 MB OpenCascade wheel (cadquery-ocp). Is that acceptable in the build-research workflow, or should positions for the cheaper-model recipe come from the 1:1 drawing only?"
+ ]
+}
