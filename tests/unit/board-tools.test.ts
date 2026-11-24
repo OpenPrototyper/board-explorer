@@ -22,7 +22,8 @@ function copy(name: string, edit: (b: any) => void, readme?: string): string {
   return dir;
 }
 
-describe('board:validate', () => {
+// Each run starts its own vitest with Astro's Vite setup (a few seconds), and some tests make two runs.
+describe('board:validate', { timeout: 60_000 }, () => {
   it('passes for the ESP32 board and prints a summary', () => {
     const r = run('esp32-devkitc-v4');
     expect(r.code, r.out).toBe(0);
