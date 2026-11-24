@@ -1,0 +1,1159 @@
+{
+ "group": "rpi-pico",
+ "docsPattern": "Raspberry Pi keeps every Pico-family fact in five places that follow the same pattern for every board. (1) The website page https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html covers all eight variants in one page (variant tables, debug-connector table, pin-function summary, resource links). It is behind Cloudflare and returns HTTP 403 to scripted clients, so read its source instead: raspberrypi/documentation on GitHub, file documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc on the master branch (CC BY-SA 4.0). (2) The Product Information Portal (pip.raspberrypi.com) is the download store. There is one category per product (610 Pico, 753 Pico H, 686 Pico W, 1005 Pico 2, 1264 Pico 2 with headers, 1088 Pico 2 W, plus a 1262 PCN subcategory), and each document has a stable ID link https://pip.raspberrypi.com/documents/RP-xxxxxx-XX that redirects to a pip-assets file whose name carries a revision number. Old datasheets.raspberrypi.com links redirect there, but some old file names now return 404. (3) One board datasheet PDF per board, always laid out the same way: About (key features, on-board parts, design-files section with the licence grant), Mechanical specification (Figure 3 dimension drawing, Figure 4 pin numbering, the list of GPIOs used inside the board, the meaning of each power and control pin, test points), SMT footprint and paste stencil, Recommended operating conditions, power consumption, Applications information (GPIO, ADC, powerchain, USB, debugging, wireless), Availability and ordering, Schematic appendix, Component locations appendix, Release history. Every drawing and pinout in these PDFs is vector art with the letters drawn as outlines (no text layer), so it has to be rasterised and read, or measured from its vector paths. (4) The chip datasheets (RP2040, RP2350) give the per-GPIO function table (real text, machine-readable), absolute maximum ratings and IO electrical characteristics. (5) Code: the pico-sdk board headers (src/boards/include/boards/pico.h, pico_w.h, pico2.h, pico2_w.h) hold default UART, I2C and SPI pins, the LED pin, flash size and the GPIOs used inside the board. CAD comes as STEP zips on PIP (Pico, Pico W, Pico 2, Pico 2 with headers; none for Pico 2 W). Cadence Allegro layout zips exist only for Pico and Pico W. Fritzing parts exist for Pico, Pico H, Pico W and Pico 2.",
+ "authorities": [
+  {
+   "factKind": "Variants (H, W, WH, with headers), debug-connector location and type per variant, which boards share a layout",
+   "source": "Docs source about_pico.adoc on GitHub (raspberrypi/documentation, master): sections Models, Debug connector (SWD) table, Board layouts",
+   "format": "AsciiDoc text (raw file readable; the website renders it but blocks scripts)",
+   "note": "Its Models section wrongly gives the W boards dual-band 802.11ac Wi-Fi, and its Pin functions section gives VSYS as 2 V to 5 V. The board datasheets win on both."
+  },
+  {
+   "factKind": "Physical pin order 1-40 and SWD pins, pin names (GP0, VBUS, 3V3_EN, ADC_VREF, AGND, RUN)",
+   "source": "Board datasheet: Figure 2 (pinout), Figure 4 (pin numbering), and the PIN40...PIN30 list in the Mechanical specification section",
+   "format": "PDF. The figures are outlined vector art: rasterise at 110 dpi or more and read. The list of named pins is real text.",
+   "note": "Machine-readable cross-check: the Fritzing .fzp inside the PIP Fritzing zip lists connector0..42 with descriptions. It has typos, so do not use it as the authority."
+  },
+  {
+   "factKind": "Printed silkscreen labels",
+   "source": "Board datasheet Figure 1 photo. The Pico 2 datasheet shows both sides: the underside prints GP0..GP28, GP26_A0, GP27_A1, GP28_A2, ADC_VREF, 3V3, 3V3_EN, VSYS, VBUS, RUN, AGND, GND, SWDIO/GND/SWCLK; the top prints only 1, 2, 39, 40, LED, USB, BOOTSEL, DEBUG",
+   "format": "Raster photo inside the PDF",
+   "note": "The pinout diagram labels pin 36 '3V3(OUT)', the silkscreen prints '3V3'"
+  },
+  {
+   "factKind": "Alternate functions of each GPIO (SPI, UART, I2C, PWM slice and channel, ADC)",
+   "source": "Chip datasheet GPIO function table: RP2040 Datasheet section 1.4.3 Table 2 (columns F1-F9); RP2350 Datasheet section 1.2.3 Table 3 (columns F0-F11, adds HSTX on GPIO12-19 and extra UART TX/RX on the CTS/RTS pins in F11)",
+   "format": "PDF text (extractable)",
+   "note": "ADC: GPIO26-28 on the header (ADC0-2); GPIO29 (ADC3) is wired to VSYS/3 inside the board"
+  },
+  {
+   "factKind": "Default bus pins and the number used in code",
+   "source": "pico-sdk board header for the board (PICO_DEFAULT_UART/I2C/SPI_* defines)",
+   "format": "C header, raw text on GitHub",
+   "note": "The SDK calls SPI MOSI 'TX' and MISO 'RX'. The number in code is the GPIO number (GP0 = 0) in the SDK, MicroPython and arduino-pico. Raspberry Pi publishes no Arduino core."
+  },
+  {
+   "factKind": "GPIOs used inside the board (LED, SMPS power-save, VBUS sense, VSYS sense, wireless SPI)",
+   "source": "Board datasheet Mechanical specification section (list GPIO29, GPIO25, GPIO24, GPIO23, plus WL_GPIO0-2 on W boards), confirmed by the pico-sdk header (PICO_SMPS_MODE_PIN, PICO_VBUS_PIN, PICO_VSYS_PIN, CYW43_DEFAULT_PIN_WL_*)",
+   "format": "PDF text plus C header",
+   "note": ""
+  },
+  {
+   "factKind": "Board supply and temperature limits, 3V3 output current, VSYS/VBUS meaning, 3V3_EN and RUN behaviour",
+   "source": "Board datasheet: 'Recommended operating conditions' section, plus the pin descriptions after the PIN list",
+   "format": "PDF text",
+   "note": "Product briefs repeat some of these with different values (temperature, production lifetime). Record both."
+  },
+  {
+   "factKind": "Chip absolute maximum ratings, IO thresholds, total GPIO current, drive strengths, 5 V tolerance",
+   "source": "RP2040 Datasheet section 5.5.3 (Tables 643, 646); RP2350 Datasheet section 14.9 (Table 1680 absolute maximum, Table 1683 IO characteristics including IIOVDD_MAX, section 14.9.4.1 drive strengths)",
+   "format": "PDF text",
+   "note": "Per-pin drive (2/4/8/12 mA) is a setting, not a hard limit; the total current limit is the binding one"
+  },
+  {
+   "factKind": "Board outline, thickness, holes, header pitch and row spacing, USB overhang, SWD position, antenna keep-out",
+   "source": "Board datasheet Figure 3 (dimensions) and the Mechanical specification text (51 x 21 mm, 1 mm thick, 4 x 2.1 mm holes, 1 mm pin holes); W boards: section 2.2.1 Keep-out area (14 x 9 mm)",
+   "format": "PDF vector drawing (outlined numbers: read visually)",
+   "note": "Rows 17.78 mm apart, pin 1 to pin 20 span 48.26 mm, holes 11.4 mm apart and 2.0 mm from the short edges, USB overhang 1.3 mm typ"
+  },
+  {
+   "factKind": "Centre, footprint and height of each main part",
+   "source": "STEP file from PIP (Pico R3, Pico W, Pico 2, Pico 2 with headers), read with OpenCascade (cadquery-ocp) to list each component's bounding box; the Component locations appendix of the datasheet gives reference designators",
+   "format": "STEP AP203/AP214 in a zip; datasheet appendix is a vector drawing",
+   "note": "The three STEP files use different coordinate frames (see pitfalls). Pico 2 W has no STEP of its own."
+  },
+  {
+   "factKind": "Part numbers of on-board chips and connectors",
+   "source": "Pico: BOM xlsx and schematic PDF inside the design-files zip RP-008379-DS. Pico 2 W: separate schematic PDF RP-008306-DS (has a text layer). Pico W and Pico 2: Schematic appendix of the datasheet (outlined text, read at about 300 dpi), plus the component names inside the STEP files.",
+   "format": "XLSX / PDF / STEP product names",
+   "note": "STEP stand-in models do not always match the schematic (Pico W USB socket)"
+  },
+  {
+   "factKind": "Board revisions and silicon steppings",
+   "source": "Datasheet 'Documentation Release History' appendix; PCN 32 (RP-008978-PC) for the RP2350 A4 move; RP2350 Datasheet appendix D errata (RP2350-E9)",
+   "format": "PDF text",
+   "note": ""
+  },
+  {
+   "factKind": "Licence of each vendor file",
+   "source": "Datasheet colophon (page 2) for documents; datasheet section 1.1 'design files' for designs; LICENSE.txt inside the Pico R3 design zip and the Pico 2 STEP zips; documentation repo LICENSE.md; pico-sdk LICENSE.TXT",
+   "format": "PDF text / text files",
+   "note": "See licence field"
+  }
+ ],
+ "procedure": [
+  "1. Read the docs source, not the website: https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc (raw: raw.githubusercontent.com/raspberrypi/documentation/master/...). Note the variant table, the Debug connector table (where the SWD connector sits and what type it is) and the board's 'Resources' links. Each link is a PIP document ID.",
+  "2. Open the board's PIP category page (pip.raspberrypi.com/categories/<id>) and list every document: datasheet, product brief, A4 pinout, STEP zip, design-files zip, Fritzing zip, schematic. Cite each one as https://pip.raspberrypi.com/documents/<RP-ID>, never the pip-assets file name, which carries a revision number.",
+  "3. Download the board datasheet with urllib into a fresh downloads/<n>/ folder and extract text with 'uv run --with pymupdf'. Record Release and Build date from page 2 (colophon). Read in order: About (key features, the parts list sentence 'flash (...), crystal (...)', design-files section), Mechanical specification, Recommended operating conditions, Applications information, Ordering, Release history.",
+  "4. Rasterise these pages at 110 dpi or more: Figure 1 (photo; Pico 2 shows both sides with the underside silkscreen), Figure 2 (pinout), Figure 3 (dimensions), Figure 4 (pin numbering), SMT footprint, Component locations, Schematic. Text in them is outlined, so read the numbers visually. Crop the schematic at about 300 dpi to read part numbers.",
+  "5. Build the 40-pin table plus 3 SWD pins from Figure 2 and Figure 4. Left row, top to bottom from the USB end: 1 GP0, 2 GP1, 3 GND, 4 GP2, 5 GP3, 6 GP4, 7 GP5, 8 GND, 9 GP6, 10 GP7, 11 GP8, 12 GP9, 13 GND, 14 GP10, 15 GP11, 16 GP12, 17 GP13, 18 GND, 19 GP14, 20 GP15. Right row, bottom to top: 21 GP16, 22 GP17, 23 GND, 24 GP18, 25 GP19, 26 GP20, 27 GP21, 28 GND, 29 GP22, 30 RUN, 31 GP26/ADC0, 32 GP27/ADC1, 33 AGND, 34 GP28/ADC2, 35 ADC_VREF, 36 3V3(OUT), 37 3V3_EN, 38 GND, 39 VSYS, 40 VBUS. Cross-check against the Fritzing .fzp (zip in zip; connector0-42 descriptions) and fix its typos rather than copying them.",
+  "6. For each GPIO, take functions from the chip datasheet function table (RP2040 Table 2 / RP2350 Table 3): SPIx RX/CSn/SCK/TX, UARTx TX/RX/CTS/RTS, I2Cx SDA/SCL, PWM slice A/B (every GPIO has PWM, so tag pwm on all 26), ADC on GP26-28. RP2350 only: HSTX on GP12-19 and UART on F11.",
+  "7. Open the pico-sdk board header and mark default:true for the roles it names (all four boards: UART0 TX GP0 / RX GP1, I2C0 SDA GP4 / SCL GP5, SPI0 RX GP16 / CSn GP17 / SCK GP18 / TX GP19). Map SDK TX to MOSI/COPI and RX to MISO/CIPO in the role text. Set code = the GPIO number.",
+  "8. Write warnings and watch-outs from the board datasheet: GPIOs used inside the board (non-W: GP23 SMPS PS, GP24 VBUS sense, GP25 LED, GP29 VSYS/3; W: GP23 WL_ON, GP24 WL data/IRQ, GP25 WL CS, GP29 WL CLK + VSYS/3, LED on WL_GPIO0); 3V3_EN pulled up to VSYS; RUN = reset (no reset button); ADC pins GP26-28 limited to 3V3 + ~0.3 V and leak when unpowered; AGND; ADC_VREF; test points TP4/TP5 (and TP7 on Pico 2) not for use.",
+  "9. Limits: board datasheet Recommended operating conditions (temperature, VBUS 5 V +/-10 %, VSYS 1.8-5.5 V), 3V3 pin load under 300 mA. From the chip datasheet: IOVDD and VPIN absolute maxima, VIH/VIL/VOH/VOL at 3.3 V, total IOVDD source/sink current (RP2040 50 mA, RP2350 100 mA), drive settings 2/4/8/12 mA, and RP2350 5 V tolerance (powered only, not the ADC pins).",
+  "10. Geometry: unzip the STEP into a new folder and list components with bounding boxes using cadquery-ocp (STEPCAFControl_Reader + XCAFDoc_ShapeTool, Bnd_Box per label; Sequence_TDF_Label is in OCP.OCP.collections; use CornerMin/CornerMax, not Bnd_Box.Get). Convert to board-centred mm using the frame rules in the pitfalls. Take holes, pin rows and SWD position from Figure 3: rows at x = +/-8.89, pins at 2.54 pitch over a 48.26 mm span centred on the board, holes at x = +/-5.7 and 2.0 mm in from each short edge, diameter 2.1, USB overhang 1.3 mm.",
+  "11. Parts: match each STEP body to a reference designator using the Component locations appendix and the schematic/BOM (U1 MCU, U2 SMPS, U3 flash, X1 crystal, J1 micro-USB, SW1 BOOTSEL, D1 Schottky, D2 LED, L1 inductor, Q1 MOSFET; W boards also U4/U19 CYW43439 under SH1). Put the part number from the schematic/BOM, not from the STEP model name.",
+  "12. Conflicts and revisions: compare datasheet against product brief (temperature, lifetime), docs page (VSYS range, Wi-Fi standard), schematic (flash part), STEP (connector model). Read the release history and, for Pico 2 / 2 W, PCN 32 and RP2350 erratum E9. Record each one as a conflict rather than resolving it silently.",
+  "13. Record licences: datasheet colophon CC BY-ND 4.0 (facts only, no figures copied); design-file grant (permissive, antenna excluded on W); MIT on the Pico 2 STEP zips; pico-sdk BSD-3-Clause; docs repo CC BY-SA 4.0."
+ ],
+ "licence": "Board datasheets, product briefs, chip datasheets and PCNs: the colophon on page 2 says 'This documentation is licensed under a Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND)', and the legal notice adds 'RPL grants users permission to use the RESOURCES solely in conjunction with the Raspberry Pi products' (seen in RP-008307-DS, RP-008312-DS, RP-008299-DS, RP-008304-DS, RP-008371-DS, RP-008373-DS, RP-008978-PC). Facts and links are fine; figures must not be reproduced. Board design files: LICENSE.txt inside https://pip.raspberrypi.com/documents/RP-008379-DS (Pico R3 design zip) says 'These design files are made available openly, with no limitations. Permission to use, copy, modify, and/or distribute this design for any purpose with or without fee is hereby granted.' (ISC/0BSD-style, no attribution required). The same grant is printed in section 1.1 of each board datasheet and on the docs page. Pico W and Pico 2 W datasheets add 'except for the antenna. The Niche antenna is an Abracon/Proant patented antenna technology.' The Pico W design zip and the Pico R3 / Pico W STEP zips contain no licence file; the datasheet grant covers them. Pico 2 and Pico 2 with headers STEP zips (https://pip.raspberrypi.com/documents/RP-009061-CA, RP-009062-CA) contain LICENSE.txt: MIT License, 'Copyright (c) 2025 Raspberry Pi Ltd', plus a disclaimer that the 3D model is for guidance only and may not reflect current product. pico-sdk: BSD-3-Clause, Copyright 2020 Raspberry Pi (Trading) Ltd (https://github.com/raspberrypi/pico-sdk/blob/master/LICENSE.TXT). Documentation repo: README and LICENSE.md say CC BY-SA 4.0, although the first line of LICENSE.md calls it 'Creative Commons Attribution 4.0' while linking to by-sa (https://github.com/raspberrypi/documentation/blob/master/LICENSE.md). Positions may be read from the STEP and design files; vendor files are not copied onto the site.",
+ "pitfalls": [
+  "www.raspberrypi.com (documentation and product pages) answers scripted requests with HTTP 403 and a Cloudflare 'Just a moment' page. Read the docs from the GitHub source (raspberrypi/documentation, branch master; 'develop' returns 404) and take product facts from the PIP product briefs.",
+  "Cite PIP documents by their stable ID link https://pip.raspberrypi.com/documents/RP-xxxxxx-DS. The redirect target's file name contains a revision (RP-008307-DS-3-...) and will change. Old datasheets.raspberrypi.com links redirect for Pico/Pico W/Pico 2/Pico 2 W datasheets, but guessed names like /pico/Pico-2-step.zip return 404.",
+  "All drawings, pinouts and three of the four schematics have no text layer (glyphs are vector outlines; the Pico 2 W pinout PDF is a raster PNG). Text extraction returns nothing from them. Rasterise and read, or measure vector paths. The Pico 2 W schematic PDF (RP-008306-DS) and the Pico R3 BOM xlsx are the only machine-readable part lists.",
+  "The three STEP files use different coordinate frames. Pico-R3.step (SolidWorks AP203): Y is height, board spans X 0..21 and Z 0..-51 with the USB toward Z = -51; components named by vendor (PICO_REF_USB...). PicoW.stp (Allegro via Spatial, AP214): Z up with board top at Z = 0, origin at the board corner (X 0..21, Y 0..51, USB toward +Y); components named by reference designator; passives, flash, inductor and SWD not included. rpi_pico2.step / rpi_pico2h.step (FreeCAD, AP214, MIT): origin at board centre, Z up, PCB top at Z = 0.99, every part including passives, named by model (rpi_rp2350a, edac_690-005-298-486...) with no reference designators.",
+  "Physical pin numbers (1-40) are not GPIO numbers. Code uses GPIO numbers (GP0 = 0). Only 26 GPIOs reach the header; GP23, GP24, GP25 and GP29 are used inside the board, differently on non-W and W boards.",
+  "The top silkscreen prints only 1, 2, 39, 40 (plus LED, USB, BOOTSEL, DEBUG). Pin names are printed on the underside. A top-view photo is not a source for printed labels.",
+  "The Fritzing parts (Pico R3 and the 'Pico or Pico 2' part) have wrong descriptions: pin 7 says 'GP5/UART1 RX/I2C0 SDA' (should be I2C0 SCL), pin 26 says 'CP20/I2C SDA', pin 25 'SPIO TX', and pins 41/43 say 'DEGUG'. Use them only to cross-check pin order.",
+  "pico-sdk names SPI data pins TX (= MOSI) and RX (= MISO). The RP2040/RP2350 function tables use the same TX/RX names.",
+  "The RP2040 and RP2350 function tables are numbered differently (RP2040 F1-F9, RP2350 F0-F11). Do not copy a column index from one chip to the other.",
+  "Pico 2 / Pico 2 W boards built before the July 2025 A4 move carry RP2350 A2 silicon with erratum E9: inputs latch at about 2.2 V and internal pull-downs do not work. Datasheet photos and the Pico 2 W schematic still show RP2350A0A2.",
+  "W boards: the on-board LED is driven by the wireless chip (WL_GPIO0), not GP25. pico_w.h / pico2_w.h define no PICO_DEFAULT_LED_PIN.",
+  "Design-file availability is uneven. Allegro .brd/.DSN exist only for Pico and Pico W and need Cadence tools. Pico 2 has STEP but no layout. Pico 2 W has a schematic but no STEP and no layout, even though both Pico 2 datasheets say the layout is 'made available openly'.",
+  "Several datasheet passages were copied from the older board and not updated. The Pico 2 W datasheet names the flash as W25Q16JV (a 2 MB part) while its schematic and section 3.1 say 4 MB / W25Q32RV. Check every part number against the schematic.",
+  "Raspberry Pi publishes no Arduino core. Arduino's own core (ArduinoCore-mbed) supports only the RP2040 Pico. The widely used arduino-pico core is a community project, so treat it as secondary. Pin numbers are the same GPIO numbers except LED_BUILTIN = 64 on W boards.",
+  "Board datasheets give the per-pin and total GPIO current limits only by reference. Take them from the chip datasheets (RP2040: 50 mA total; RP2350: 100 mA total)."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "castellated-through-hole-pad-row",
+   "description": "Row of 20 half-cut edge pads that are also 1.0 mm plated through-holes at 2.54 mm pitch along each long edge (the 40-pin 'DIP' interface, vendor ref J0, 'not fitted')",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "pitch 2.54, hole 1.0, rows 17.78 apart, pin 1-20 span 48.26 (Pico/Pico 2/Pico W/Pico 2 W datasheet Figure 3)"
+  },
+  {
+   "kind": "male-pin-header-strip-1x20",
+   "description": "Pre-soldered 1x20 male headers pointing down with a plastic spacer (H / WH / 'with headers' variants only)",
+   "usedBy": [
+    "Raspberry Pi Pico (H variant note)",
+    "Raspberry Pi Pico W (WH variant note)",
+    "Raspberry Pi Pico 2 (with headers variant note)",
+    "Raspberry Pi Pico 2 W (with headers variant note)"
+   ],
+   "typicalSizeMm": "pair modelled as one body 20.32 x 50.80 x 10.04, pins 6.0 below the base, PCB raised 2.62 (rpi_pico2h.step, part mtconn_jtp254dl36-220sb1n15)"
+  },
+  {
+   "kind": "micro-usb-b-socket",
+   "description": "Right-angle micro-USB B socket, through-hole shell, overhanging the top short edge (EDAC 690-005-298-486)",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "8.00 x 6.08 x 3.50 bounding box including pins through the board, about 2.7 above the PCB top (rpi_pico2.step); body 8.00 x 5.60 x 2.94 (Pico-R3.step); overhang 1.3 typ (datasheet Figure 3)"
+  },
+  {
+   "kind": "tactile-button",
+   "description": "BOOTSEL push button, Toneparts TP-1221U-K9K5325",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "BOM: 4.2 x 3.4 mm; STEP 3.40 x 4.50 x 2.50 (rpi_pico2.step), 3.20 x 4.25 x 2.50 (PicoW.stp)"
+  },
+  {
+   "kind": "qfn-chip",
+   "description": "Square no-lead package: RP2040 (QFN-56) or RP2350A (QFN-60) microcontroller",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "RP2040 7.00 x 7.00 x 0.90 (Pico-R3.step, PicoW.stp; BOM '7x7 QFN'); RP2350A 7.02 x 7.02 x 0.85 (rpi_pico2.step)"
+  },
+  {
+   "kind": "dfn-chip-small",
+   "description": "Small no-lead packages: QSPI flash (USON-8 2x3) and buck-boost SMPS (RT6150B WDFN-10, RT6154A)",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "flash 2.00 x 3.00 x 0.35 (rpi_pico2.step winbond_w25q32rvxhjq; Pico BOM 'USON_2x3mm'); RT6150B 2.5 x 2.5 x 0.8 (Pico BOM), 2.50 x 2.50 x 0.75 (rpi_pico2.step); RT6154A 4.00 x 3.00 x 0.80 (PicoW.stp 'RT-WDFN-14AL')"
+  },
+  {
+   "kind": "smd-power-inductor",
+   "description": "SMPS inductor (Bourns SRN2512-2R2M 2.2 uH) and, on Pico 2, the RP2350 core-regulator inductor (Abracon AOTA-B201610S3R3)",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "SRN2512 2.5 x 2.0 x 1.2 (Pico BOM; rpi_pico2.step 2.00 x 2.50 x 1.20); AOTA-B201610 2.00 x 1.60 x 1.00 (rpi_pico2.step)"
+  },
+  {
+   "kind": "crystal-smd-3225",
+   "description": "12 MHz crystal in a 3.2 x 2.5 mm ceramic SMD can (W boards add a 37.4 MHz crystal under the shield)",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "3.2 x 2.5 x 0.6 (Pico BOM); 3.23 x 2.53 x 0.80 (rpi_pico2.step); 3.20 x 2.50 x 0.92 (PicoW.stp)"
+  },
+  {
+   "kind": "led-smd-0603",
+   "description": "Green user LED, Avago/Broadcom QSME-C194, beside the USB socket",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "1.6 x 1.15 x 0.55 (Pico BOM); 1.60 x 0.80 x 0.60 (rpi_pico2.step)"
+  },
+  {
+   "kind": "diode-sod-123fl",
+   "description": "VBUS-to-VSYS Schottky diode, OnSemi MBR120VLSFT1G",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "4.2 x 1.65 x 0.95 including leads (Pico BOM); 1.71 x 3.50 x 1.00 (rpi_pico2.step); 1.65 x 3.60 x 0.98 (PicoW.stp)"
+  },
+  {
+   "kind": "mosfet-sot-523",
+   "description": "Small N-MOSFET Diodes DMG1012T (blocks ADC3 leakage when 3V3 is off, per the Pico 2 W schematic note)",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "1.60 x 1.60 x 0.80 (rpi_pico2.step generic_sot50p160x80-3); 1.60 x 0.80 x 0.80 body (Pico-R3.step PICO_DIODES)"
+  },
+  {
+   "kind": "rf-shield-can",
+   "description": "Metal shield over the Infineon CYW43439 radio and its parts",
+   "usedBy": [
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "12.00 x 10.00 x 1.70 (PicoW.stp SH1 RF_SHIELD_PICOW); Pico 2 W SH1 is SHJJ-031306 (schematic), size not stated"
+  },
+  {
+   "kind": "pcb-trace-antenna",
+   "description": "Flat licensed Abracon 'Niche' PCB antenna at the bottom edge between the lower mounting holes, keep-out area (no height)",
+   "usedBy": [
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "antenna cutout 14 x 9 (Pico W and Pico 2 W datasheets, section 2.2.1 Keep-out area)"
+  },
+  {
+   "kind": "swd-castellated-pads-3",
+   "description": "Three castellated through-hole debug pads on the bottom short edge (SWCLK, GND, SWDIO), vendor ref J2 'not fitted'",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico 2"
+   ],
+   "typicalSizeMm": "2.54 pitch, pads 1.6 wide, 6.68 overall (Pico datasheet SMT footprint figure)"
+  },
+  {
+   "kind": "swd-through-hole-pads-3",
+   "description": "Three plain through-hole debug pads in mid-board, just below the MCU (W boards)",
+   "usedBy": [
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "2.54 pitch; middle pad 7.3759 from the right edge and 19.8 above the bottom edge (Pico W / Pico 2 W datasheet Figure 3, read visually)"
+  },
+  {
+   "kind": "jst-sh-3pin-debug-connector",
+   "description": "Keyed 3-pin 1.0 mm JST SH debug connector fitted instead of the SWD pads on H / WH / 'with headers' variants",
+   "usedBy": [
+    "Raspberry Pi Pico (H variant note)",
+    "Raspberry Pi Pico W (WH variant note)",
+    "Raspberry Pi Pico 2 (with headers variant note)",
+    "Raspberry Pi Pico 2 W (with headers variant note)"
+   ],
+   "typicalSizeMm": "5.00 x 5.21 x 2.95 at the bottom edge, centre y = -22.09 (rpi_pico2h.step, mtconn_wtb10-03-01-2); spec: 1.0 mm pitch JST SH BM03B-SRSS-TB or SM03B-SRSS-TB (RP-008189-DS)"
+  },
+  {
+   "kind": "mounting-hole",
+   "description": "Four drilled 2.1 mm holes near the corners",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "diameter 2.1 +/-0.05, 11.4 apart across, 2.0 from each short edge (datasheet section 2 text and Figure 3)"
+  },
+  {
+   "kind": "smd-chip-passive",
+   "description": "Optional small chip capacitors and resistors (0201, 0402, 0805) if the model shows passives",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico 2"
+   ],
+   "typicalSizeMm": "0201 0.6 x 0.3 x 0.3, 0402 1.0 x 0.5 x 0.5, 0805 2.0 x 1.25 x 1.25 (Pico BOM; rpi_pico2.step generic_capc*/resc*)"
+  },
+  {
+   "kind": "test-pad-underside",
+   "description": "Bare square SMD test points on the underside (TP1-TP6, plus TP7 = 1V1 on Pico 2)",
+   "usedBy": [
+    "Raspberry Pi Pico",
+    "Raspberry Pi Pico W",
+    "Raspberry Pi Pico 2",
+    "Raspberry Pi Pico 2 W"
+   ],
+   "typicalSizeMm": "1.5 x 1.5 with 0.3 corner radius (Pico datasheet SMT footprint note)"
+  }
+ ],
+ "boards": [
+  {
+   "name": "Raspberry Pi Pico",
+   "variantToModel": "Raspberry Pi Pico Rev3 bare board (castellated pads, no headers), RP2040, the board drawn in every 'Rev3' figure of datasheet RP-008307-DS release 22 (build 19 Nov 2026). The bare board has a STEP (Pico-R3.step), an Allegro layout and a BOM. Pico H differs only by pre-soldered headers and a JST SH debug connector (docs Debug connector table), so it becomes a variant note. Pico W gets its own page: it has different internal pins, LED, SWD location, parts and temperature limit.",
+   "sources": [
+    {
+     "label": "Raspberry Pi Pico Datasheet (release 22)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008307-DS",
+     "kind": "datasheet",
+     "format": "PDF, 31 pages; figures are outlined vector art",
+     "authorityFor": "identity, key features, internal GPIOs, power/control pin meanings, test points, recommended operating conditions, dimension drawing (Fig 3), pin numbering (Fig 4), SMT footprint, schematic (App. B), component locations (App. C), release history",
+     "opened": true
+    },
+    {
+     "label": "Pico-series docs source (about_pico.adoc)",
+     "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc",
+     "kind": "user-guide",
+     "format": "AsciiDoc on GitHub (rendered site blocks scripts)",
+     "authorityFor": "variants Pico/Pico H, SWD connector type and location, resource links, design-file licence statement",
+     "opened": true
+    },
+    {
+     "label": "Pico design files (RPi-Pico-R3-PUBLIC-20200119)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008379-DS",
+     "kind": "schematic",
+     "format": "ZIP: LICENSE.txt, schematic PDF, OrCAD .DSN, Allegro .brd (binary), BOM .xlsx",
+     "authorityFor": "part numbers and sizes (BOM), schematic, licence text",
+     "opened": true
+    },
+    {
+     "label": "Pico STEP (Pico-R3-step)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008311-DS",
+     "kind": "cad",
+     "format": "ZIP with Pico-R3.step (SolidWorks AP203, mm, Y-up, corner origin)",
+     "authorityFor": "part centres, footprints and heights for the 3D model",
+     "opened": true
+    },
+    {
+     "label": "Pico R3 A4 pinout diagram",
+     "url": "https://pip.raspberrypi.com/documents/RP-008309-DS",
+     "kind": "pinout",
+     "format": "PDF 1 page, vector, no pin text layer",
+     "authorityFor": "pin functions and default buses as drawn by the maker (visual cross-check)",
+     "opened": true
+    },
+    {
+     "label": "Pico product brief",
+     "url": "https://pip.raspberrypi.com/documents/RP-008308-DS",
+     "kind": "product-page",
+     "format": "PDF 6 pages",
+     "authorityFor": "summary spec (input 1.8-5.5 V, -20 to +85 C, production until at least January 2028), physical spec drawing",
+     "opened": true
+    },
+    {
+     "label": "Pico Fritzing part",
+     "url": "https://pip.raspberrypi.com/documents/RP-008310-DS",
+     "kind": "other",
+     "format": "ZIP containing .fzpz (zip) with .fzp XML",
+     "authorityFor": "machine-readable pin order cross-check only (contains typos)",
+     "opened": true
+    },
+    {
+     "label": "Pico H Fritzing part",
+     "url": "https://pip.raspberrypi.com/documents/RP-008314-DS",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "H variant only",
+     "opened": true
+    },
+    {
+     "label": "PIP category Raspberry Pi Pico",
+     "url": "https://pip.raspberrypi.com/categories/610-raspberry-pi-pico",
+     "kind": "repository",
+     "format": "HTML document list",
+     "authorityFor": "which documents exist and their update dates",
+     "opened": true
+    },
+    {
+     "label": "RP2040 Datasheet",
+     "url": "https://pip.raspberrypi.com/documents/RP-008371-DS",
+     "kind": "datasheet",
+     "format": "PDF 615 pages, text",
+     "authorityFor": "GPIO function table (s.1.4.3 Table 2), absolute maximum (Table 643), IO characteristics and 50 mA total IOVDD current (Table 646), ADC characteristics",
+     "opened": true
+    },
+    {
+     "label": "pico-sdk boards/pico.h",
+     "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "default UART/I2C/SPI pins, LED pin 25, flash size, SMPS/VBUS/VSYS pins",
+     "opened": true
+    },
+    {
+     "label": "Raspberry Pi 3-pin Debug Connector Specification",
+     "url": "https://pip.raspberrypi.com/documents/RP-008189-DS",
+     "kind": "reference",
+     "format": "PDF 4 pages",
+     "authorityFor": "JST SH 1.0 mm connector on the H variant",
+     "opened": true
+    },
+    {
+     "label": "MicroPython rp2 RPI_PICO pins.csv (secondary)",
+     "url": "https://github.com/micropython/micropython/blob/master/ports/rp2/boards/RPI_PICO/pins.csv",
+     "kind": "code",
+     "format": "CSV",
+     "authorityFor": "MicroPython pin names (GP0..GP28, LED = GPIO25); not the maker's own code",
+     "opened": true
+    },
+    {
+     "label": "Arduino ArduinoCore-mbed RASPBERRY_PI_PICO pins_arduino.h (secondary)",
+     "url": "https://github.com/arduino/ArduinoCore-mbed/blob/main/variants/RASPBERRY_PI_PICO/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Arduino's official core pin defaults (Wire SDA 4/SCL 5, SPI 16/19/18/17, Serial1 0/1, LED 25)",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico.h defines RASPBERRYPI_PICO; PICO_DEFAULT_UART 0 with TX 0 and RX 1; PICO_DEFAULT_LED_PIN 25; PICO_DEFAULT_I2C 0 with SDA 4 and SCL 5; PICO_DEFAULT_SPI 0 with SCK 18, TX 19, RX 16, CSN 17; PICO_FLASH_SIZE_BYTES 2 MB; PICO_SMPS_MODE_PIN 23; PICO_VBUS_PIN 24; PICO_VSYS_PIN 29.",
+   "positionsFrom": "cad: Pico-R3.step from RP-008311-DS. Convert with x = X - 10.5 and y (toward USB) = -(Z + 25.5); height is Y. Values read with OCP (bounding-box centres, mm from board centre): USB J1 (0, 24.0) 8.0 x 5.6 x 2.94; SW1 (-3.5, 13.5) 3.2 x 4.25 x 2.5; RP2040 U1 (0, -0.5) 7 x 7 x 0.9; flash U3 (-3.8, 6.4) 2 x 3 x 0.6; crystal X1 (-2.3, -9.05) 3.2 x 2.5 x 0.6; LED D2 (-5.7, 20.7); RT6150 U2 (2.9, 14.6); inductor L1 (6.0, 14.6); D1 (6.0, 18.9); Q1 (6.4, 7.2); C1/C2 (2.9, 17.1)/(2.9, 12.1). Board 21 x 51 x 1.00. Holes, pin rows and SWD pads come from datasheet Figure 3 and the SMT footprint; reference designators from Appendix C.",
+   "size": "51 x 21 mm, 1 mm thick PCB (Pico datasheet section 2, Mechanical specification); USB overhangs the top edge by 1.3 mm typ (Figure 3)",
+   "headers": "Two 20-pin castellated plus through-hole rows (vendor J0, 'CON_PICO_40W, not fitted' in the BOM), 2.54 mm pitch, 1.0 mm holes, at x = +/-8.89 mm. Pins 1-20 run down the left edge from the USB end; pins 21-40 run up the right edge, so pin 40 VBUS sits top-right by the USB. Plus a 3-pad SWD row J2 ('CON_PICO_3W, not fitted') of castellated pads on the bottom short edge, ordered SWCLK, GND, SWDIO left to right in top view. Schema: two headers axis z, style castellated, and one 3-pin header axis x, style castellated. The H variant has male-down headers and a JST SH debug connector.",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "RP2040 (U1)",
+     "shapeKind": "qfn-chip",
+     "source": "Pico BOM in RP-008379-DS; datasheet s.1"
+    },
+    {
+     "name": "QSPI flash 2 MB",
+     "partNumber": "Winbond W25Q16JVUXIQ (U3)",
+     "shapeKind": "dfn-chip-small",
+     "source": "Pico BOM"
+    },
+    {
+     "name": "Buck-boost SMPS 3.3 V",
+     "partNumber": "Richtek RT6150B-33GQW (U2)",
+     "shapeKind": "dfn-chip-small",
+     "source": "Pico BOM; datasheet s.4.4"
+    },
+    {
+     "name": "SMPS inductor 2.2 uH",
+     "partNumber": "Bourns SRN2512-2R2M (L1)",
+     "shapeKind": "smd-power-inductor",
+     "source": "Pico BOM"
+    },
+    {
+     "name": "12 MHz crystal",
+     "partNumber": "AEL X12M000000S096 in BOM; datasheet text says Abracon ABM8-272-T3 (X1)",
+     "shapeKind": "crystal-smd-3225",
+     "source": "Pico BOM vs datasheet s.1"
+    },
+    {
+     "name": "Micro-USB B socket",
+     "partNumber": "EDAC 690-005-298-486 (J1)",
+     "shapeKind": "micro-usb-b-socket",
+     "source": "Pico BOM"
+    },
+    {
+     "name": "BOOTSEL button",
+     "partNumber": "Toneparts TP-1221U-K9K5325 (SW1)",
+     "shapeKind": "tactile-button",
+     "source": "Pico BOM"
+    },
+    {
+     "name": "User LED (GP25)",
+     "partNumber": "Avago QSME-C194 green (D2)",
+     "shapeKind": "led-smd-0603",
+     "source": "Pico BOM; datasheet s.2.1"
+    },
+    {
+     "name": "VBUS-VSYS Schottky",
+     "partNumber": "OnSemi MBR120VLSFT1G (D1)",
+     "shapeKind": "diode-sod-123fl",
+     "source": "Pico BOM; datasheet s.4.4"
+    },
+    {
+     "name": "N-MOSFET",
+     "partNumber": "Diodes DMG1012T (Q1)",
+     "shapeKind": "mosfet-sot-523",
+     "source": "Pico BOM"
+    },
+    {
+     "name": "40-pin edge interface",
+     "partNumber": "J0 (not fitted)",
+     "shapeKind": "castellated-through-hole-pad-row",
+     "source": "Pico BOM; datasheet s.2"
+    },
+    {
+     "name": "SWD debug pads",
+     "partNumber": "J2 (not fitted)",
+     "shapeKind": "swd-castellated-pads-3",
+     "source": "Pico BOM; docs Debug connector table"
+    }
+   ],
+   "traps": [
+    "Physical pin numbers are not GPIO numbers. GP0 is pin 1, but GP16 is pin 21 and GP26 is pin 31; code uses the GPIO number (pico.h, datasheet Fig 2/4).",
+    "GP23 (SMPS power-save), GP24 (VBUS sense), GP25 (LED) and GP29 (VSYS/3 on ADC3) are used inside the board and are not on the header. TP4 = GP23 is 'do not use'; TP5 = GP25 'not recommended' (datasheet s.2.1).",
+    "ADC pins GP26-28 have a diode to 3V3: input must not exceed 3V3 + about 300 mV, and voltage applied while unpowered leaks into the 3V3 rail (datasheet s.4.2). RP2040 GPIOs are not 5 V tolerant: VPIN maximum is IOVDD + 0.5 V (RP2040 Datasheet Table 643).",
+    "3V3_EN (pin 37) is pulled up to VSYS (up to 5.5 V), not to 3.3 V. Pulling it low switches off the 3.3 V rail and the RP2040 (datasheet s.2.1).",
+    "There is no reset button. RUN (pin 30) is the reset, with about 50 kOhm pull-up: short it to GND to reset (datasheet s.2.1).",
+    "VBUS carries 5 V only when USB is connected. USB host mode needs 5 V fed into VBUS (datasheet s.4.5).",
+    "Keep the 3V3 pin load under 300 mA (datasheet s.2.1). All GPIO source current together is limited to 50 mA (RP2040 Datasheet Table 646, IIOVDD_MAX).",
+    "AGND (pin 33) is the analog ground return for GP26-29. ADC_VREF (pin 35) is filtered 3V3 with about 30 mV offset (datasheet s.4.3).",
+    "The top silkscreen labels only pins 1, 2, 39, 40. GPIO names are on the underside (Pico 2 datasheet Fig 1 shows the same layout from both sides).",
+    "pico.h calls MOSI 'TX' and MISO 'RX' (PICO_DEFAULT_SPI_TX_PIN 19, RX_PIN 16)."
+   ],
+   "revisionsAndConflicts": [
+    "Docs page (about_pico.adoc, Pin functions) says VSYS is a '2 V to 5 V system input'; the Pico datasheet says 1.8 V to 5.5 V (s.2.1 and s.2.3).",
+    "Datasheet s.2.3 lists Operating Temp Max 85 C (including self-heating) but also 'Recommended maximum ambient temperature of operation is 70 C'. The product brief says -20 C to +85 C.",
+    "Crystal: the design-zip BOM lists AEL X12M000000S096; the datasheet text names Abracon ABM8-272-T3 (changed in the 02 Feb 2024 release, 'new recommended part number for crystals').",
+    "The datasheet release history mixes RP2040 chip-level changes into the board history (RP2040 B2 release; operating minimum changed to -40 C for the chip while the board stays -20 C).",
+    "Ordering table in Appendix A extracts out of order (SC0915/SC0916/SC0917). PIP lists SC0915, SC0916, SC0917, SC0932, SC1023 for this category. Do not assign order codes to variants from the PDF text alone.",
+    "The Fritzing part has typos (pin 7 I2C0 SDA for GP5, 'CP20', 'SPIO', 'DEGUG')."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "None. Every fact has a primary source. The raspberrypi.com product page cannot be fetched by script (HTTP 403), so use the PIP product brief instead."
+   ]
+  },
+  {
+   "name": "Raspberry Pi Pico W",
+   "variantToModel": "Raspberry Pi Pico W Rev3 bare board (no headers), RP2040 + Infineon CYW43439, per datasheet RP-008312-DS release 8 (build 19 Nov 2026) and STEP PicoW.stp (from layout rpi-picow-r3-2.brd). Pico WH differs only by pre-soldered headers and a JST SH debug connector, so it becomes a variant note. Give it its own page rather than a note on Pico: four GPIOs change role, the LED moves to the radio chip, the SWD moves to mid-board, and it adds a shield can, an antenna keep-out, a different SMPS (RT6154A) and a lower 70 C limit.",
+   "sources": [
+    {
+     "label": "Raspberry Pi Pico W Datasheet (release 8)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008312-DS",
+     "kind": "datasheet",
+     "format": "PDF 26 pages; figures and schematic are outlined vector art",
+     "authorityFor": "identity, internal GPIOs (GP23/24/25/29, WL_GPIO0-2), power pins, test points, operating conditions (70 C), dimension drawing, antenna keep-out (14 x 9 mm), wireless interface, schematic (App. B), component locations (App. C)",
+     "opened": true
+    },
+    {
+     "label": "Pico-series docs source (about_pico.adoc)",
+     "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc",
+     "kind": "user-guide",
+     "format": "AsciiDoc on GitHub",
+     "authorityFor": "W/WH variants, SWD location and type, wireless hardware and pin sharing, software licensing of libcyw43/BTstack",
+     "opened": true
+    },
+    {
+     "label": "Pico W STEP (PicoW-step)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008318-DS",
+     "kind": "cad",
+     "format": "ZIP with PicoW.stp (AP214, mm, Z-up, corner origin, parts named by reference designator)",
+     "authorityFor": "positions and sizes of J1, SW1, U1, U2, D1, D2, X1, SH1",
+     "opened": true
+    },
+    {
+     "label": "Pico W design files (RPi-PicoW-PUBLIC-20220607)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008380-DS",
+     "kind": "cad",
+     "format": "ZIP: Allegro rpi-picow-r3-2.brd and OrCAD RPI-PICOW-R2.DSN only (no schematic PDF, BOM or licence file)",
+     "authorityFor": "layout source, readable only with Cadence tools",
+     "opened": true
+    },
+    {
+     "label": "Pico W A4 pinout diagram",
+     "url": "https://pip.raspberrypi.com/documents/RP-008315-DS",
+     "kind": "pinout",
+     "format": "PDF 1 page, vector, no pin text layer",
+     "authorityFor": "pin functions as drawn by the maker, SWD pin order",
+     "opened": true
+    },
+    {
+     "label": "Pico W product brief",
+     "url": "https://pip.raspberrypi.com/documents/RP-008313-DS",
+     "kind": "product-page",
+     "format": "PDF 6 pages",
+     "authorityFor": "summary spec (-20 to +70 C, production until at least January 2036)",
+     "opened": true
+    },
+    {
+     "label": "Connecting to the internet with Raspberry Pi Pico W-series",
+     "url": "https://pip.raspberrypi.com/documents/RP-008257-DS",
+     "kind": "user-guide",
+     "format": "PDF (resolved; contents not reviewed in this scout)",
+     "authorityFor": "wireless software use",
+     "opened": true
+    },
+    {
+     "label": "Pico W Fritzing part",
+     "url": "https://pip.raspberrypi.com/documents/RP-008316-DS",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "pin order cross-check only",
+     "opened": true
+    },
+    {
+     "label": "PIP category Raspberry Pi Pico W",
+     "url": "https://pip.raspberrypi.com/categories/686-raspberry-pi-pico-w",
+     "kind": "repository",
+     "format": "HTML document list",
+     "authorityFor": "document inventory (order codes SC0918, SC0919)",
+     "opened": true
+    },
+    {
+     "label": "RP2040 Datasheet",
+     "url": "https://pip.raspberrypi.com/documents/RP-008371-DS",
+     "kind": "datasheet",
+     "format": "PDF 615 pages",
+     "authorityFor": "GPIO functions, absolute maximum, IO characteristics, 50 mA total current",
+     "opened": true
+    },
+    {
+     "label": "pico-sdk boards/pico_w.h",
+     "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico_w.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "default buses, CYW43 pin assignments, no PICO_DEFAULT_LED_PIN",
+     "opened": true
+    },
+    {
+     "label": "MicroPython rp2 RPI_PICO_W pins.csv (secondary)",
+     "url": "https://github.com/micropython/micropython/blob/master/ports/rp2/boards/RPI_PICO_W/pins.csv",
+     "kind": "code",
+     "format": "CSV",
+     "authorityFor": "LED = EXT_GPIO0, WL_GPIO0-2 names",
+     "opened": true
+    },
+    {
+     "label": "arduino-pico rpipicow pins_arduino.h (community, secondary)",
+     "url": "https://github.com/earlephilhower/arduino-pico/blob/master/variants/rpipicow/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Arduino LED_BUILTIN = 64 (virtual CYW43 pin); Serial2 8/9, Wire1 26/27",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico_w.h defines RASPBERRYPI_PICO_W; UART0 TX 0 / RX 1; I2C0 SDA 4 / SCL 5; SPI0 SCK 18, TX 19, RX 16, CSN 17; flash 2 MB; CYW43_WL_GPIO_LED_PIN 0, CYW43_WL_GPIO_SMPS_PIN 1, CYW43_WL_GPIO_VBUS_PIN 2; PICO_VSYS_PIN 29; CYW43_DEFAULT_PIN_WL_REG_ON 23, WL_DATA_OUT/IN and HOST_WAKE 24, WL_CLOCK 29, WL_CS 25. It deliberately has no PICO_DEFAULT_LED_PIN.",
+   "positionsFrom": "cad: PicoW.stp from RP-008318-DS (origin at board corner, X 0..21, Y 0..51, USB toward +Y, Z up with board top at 0, bottom at -0.96). Subtract (10.5, 25.5) to get centre coordinates: J1 (0, 23.81) 7.99 x 6.08 x 3.50; SW1 (-3.5, 13.5) 3.2 x 4.25 x 2.5; U1 RP2040 (0, 1.55) 7 x 7 x 0.9; U2 RT6154 (2.27, 14.59) 4 x 3 x 0.8; D1 (6.0, 18.9); D2 LED (-5.71, 20.69); X1 (-4.7, -4.91) 3.2 x 2.5 x 0.92; SH1 shield (0, -12.3) 12 x 10 x 1.7. Missing from the STEP: U3 flash, L1, Q1, passives and the SWD pads. Take those from datasheet Appendix C (vector drawing, scale = 21 mm across the board) and Figure 3 (SWD middle pad 7.3759 mm from the right edge, 19.8 mm above the bottom edge; antenna cutout 14 x 9 mm at the bottom edge).",
+   "size": "51 x 21 x 1 mm PCB (Pico W datasheet s.2 Mechanical specification); USB overhang 1.3 mm typ (Figure 3)",
+   "headers": "Same 40-pin layout as Pico: two 20-pin castellated plus through-hole rows at x = +/-8.89 mm, 2.54 mm pitch, pins 1-20 down the left from the USB end, 21-40 up the right. SWD (J2) is three plain through-hole pads at 2.54 mm pitch in mid-board just below the RP2040 (axis x), not on the bottom edge (docs Debug connector table; datasheet Figure 3). The WH variant has male-down headers and a JST SH debug connector in that mid-board position.",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "RP2040 (U1)",
+     "shapeKind": "qfn-chip",
+     "source": "PicoW.stp U1 RPI_RP2040; datasheet s.1"
+    },
+    {
+     "name": "Wi-Fi 4 / Bluetooth 5.2 radio under shield",
+     "partNumber": "Infineon CYW43439 (U19 in App. C drawing)",
+     "shapeKind": "rf-shield-can",
+     "source": "datasheet s.1 and s.3.8; PicoW.stp SH1 RF_SHIELD_PICOW"
+    },
+    {
+     "name": "PCB antenna (licensed Abracon/ProAnt Niche)",
+     "partNumber": "none (PCB trace)",
+     "shapeKind": "pcb-trace-antenna",
+     "source": "datasheet s.1.1 and s.2.2.1"
+    },
+    {
+     "name": "Buck-boost SMPS",
+     "partNumber": "Richtek RT6154A (U2; STEP model RT-WDFN-14AL)",
+     "shapeKind": "dfn-chip-small",
+     "source": "PicoW.stp; Pico W schematic App. B"
+    },
+    {
+     "name": "QSPI flash 2 MB",
+     "partNumber": "Winbond W25Q16JVUXIQ (U3)",
+     "shapeKind": "dfn-chip-small",
+     "source": "Pico W schematic App. B (read at about 300 dpi); datasheet s.1"
+    },
+    {
+     "name": "12 MHz crystal",
+     "partNumber": "Abracon ABM8-272-T3 (X1)",
+     "shapeKind": "crystal-smd-3225",
+     "source": "datasheet s.1"
+    },
+    {
+     "name": "Micro-USB B socket",
+     "partNumber": "EDAC 690-005-298-486 (J1) per schematic; STEP models FCI 10103594-0001LF",
+     "shapeKind": "micro-usb-b-socket",
+     "source": "Pico W schematic App. B; PicoW.stp"
+    },
+    {
+     "name": "BOOTSEL button",
+     "partNumber": "Toneparts TP-1221U-K9K5325 (SW1)",
+     "shapeKind": "tactile-button",
+     "source": "Pico W schematic; PicoW.stp"
+    },
+    {
+     "name": "User LED (on WL_GPIO0)",
+     "partNumber": "Avago QSME-C194 (D2)",
+     "shapeKind": "led-smd-0603",
+     "source": "PicoW.stp D2 AVAGO_QSM; datasheet s.2.1"
+    },
+    {
+     "name": "VBUS-VSYS Schottky",
+     "partNumber": "OnSemi MBR120VLSFT1G (D1)",
+     "shapeKind": "diode-sod-123fl",
+     "source": "Pico W schematic App. B"
+    },
+    {
+     "name": "SWD pads",
+     "partNumber": "J2 (not fitted)",
+     "shapeKind": "swd-through-hole-pads-3",
+     "source": "docs Debug connector table; datasheet Fig 3"
+    }
+   ],
+   "traps": [
+    "The LED is not on GP25. It is WL_GPIO0 on the CYW43439. pico_w.h has no PICO_DEFAULT_LED_PIN, MicroPython uses Pin('LED'), and arduino-pico uses LED_BUILTIN = 64 (datasheet s.2.1; pico_w.h).",
+    "GP23 (WL_ON), GP24 (wireless data/IRQ), GP25 (wireless CS) and GP29 (wireless clock + VSYS/3) belong to the radio. VSYS can be read on ADC3 only when no SPI transfer is in progress and with GP25 high (datasheet s.2.1, s.3.8).",
+    "VBUS sense and the SMPS power-save pin move to WL_GPIO2 and WL_GPIO1. TP4 = WL_GPIO1 'do not use' (datasheet s.2.1).",
+    "The maximum operating temperature is 70 C, not 85 C as on Pico (datasheet s.2.3).",
+    "Keep metal and ground planes away from the 14 x 9 mm antenna area at the bottom edge (datasheet s.2.2.1).",
+    "The SWD pads are in mid-board below the RP2040, not on the bottom edge (docs Debug connector table).",
+    "Same RP2040 limits as Pico: ADC pins at most 3V3 + ~0.3 V, no 5 V tolerance, 50 mA total GPIO current, 3V3 out under 300 mA, 3V3_EN pulled to VSYS, RUN is reset (datasheet s.2.1, s.3.2; RP2040 Datasheet Tables 643/646)."
+   ],
+   "revisionsAndConflicts": [
+    "Docs page Models section says W models have 'Dual-band (either 2.4 GHz or 5 GHz) 802.11ac Wi-Fi (10 Mb/s)'. The Pico W datasheet and the same page's Key features say single-band 2.4 GHz 802.11n.",
+    "Production lifetime: datasheet Appendix A says until at least January 2028; product brief says January 2036.",
+    "STEP models the USB socket as FCI 10103594-0001LF; the schematic J1 is EDAC 690-005-298-486.",
+    "The design zip is named R2 for the .DSN and r3-2 for the .brd. It contains no schematic PDF although the datasheet says the schematic is 'distributed alongside'.",
+    "Ordering codes are printed 'SCO918'/'SCO919' with a letter O in Appendix A; PIP shows SC0918, SC0919."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "No hard blocker. The flash, inductor, MOSFET and SWD pad positions are not in the STEP and must be measured from the datasheet's vector component-location drawing. The schematic is outlined vector art only (read visually)."
+   ]
+  },
+  {
+   "name": "Raspberry Pi Pico 2",
+   "variantToModel": "Raspberry Pi Pico 2 bare board (castellated pads), RP2350A, current production with RP2350 A4 silicon (PCN 32, July 2025), per datasheet RP-008299-DS release 5 (build 03 Jul 2026). Its STEP (RP-009061-CA) is the best geometry source in the category: centred origin and every part. 'Pico 2 with headers' (SC1632) has its own STEP (RP-009062-CA) and becomes a variant note. Pico 2 W gets its own page.",
+   "sources": [
+    {
+     "label": "Raspberry Pi Pico 2 Datasheet (release 5)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008299-DS",
+     "kind": "datasheet",
+     "format": "PDF 24 pages; figures outlined vector art; Figure 1 photo shows both sides",
+     "authorityFor": "identity, differences from Pico, internal GPIOs, power pins, test points TP1-TP7, operating conditions, dimension drawing, pinout, schematic (App. B), component locations (App. C), release history",
+     "opened": true
+    },
+    {
+     "label": "Pico 2 3D STEP",
+     "url": "https://pip.raspberrypi.com/documents/RP-009061-CA",
+     "kind": "cad",
+     "format": "ZIP: rpi_pico2.step (FreeCAD AP214, mm, centred, Z-up) + LICENSE.txt (MIT)",
+     "authorityFor": "centre, footprint and height of every part",
+     "opened": true
+    },
+    {
+     "label": "Pico 2 H 3D STEP (with headers)",
+     "url": "https://pip.raspberrypi.com/documents/RP-009062-CA",
+     "kind": "cad",
+     "format": "ZIP: rpi_pico2h.step + LICENSE.txt (MIT)",
+     "authorityFor": "header and JST debug connector geometry for the 'with headers' variant",
+     "opened": true
+    },
+    {
+     "label": "Pico 2 pinout (for Pico 1 and Pico 2)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008301-DS",
+     "kind": "pinout",
+     "format": "PDF 1 page, vector",
+     "authorityFor": "pin functions and default buses as drawn by the maker",
+     "opened": true
+    },
+    {
+     "label": "Pico 2 series product brief",
+     "url": "https://pip.raspberrypi.com/documents/RP-008302-DS",
+     "kind": "product-page",
+     "format": "PDF 6 pages",
+     "authorityFor": "summary spec for Pico 2 and Pico 2 W (-20 to +85 C, MTBF, production until at least January 2040)",
+     "opened": true
+    },
+    {
+     "label": "PCN 32: Pico 2 products moving to RP2350 A4 silicon",
+     "url": "https://pip.raspberrypi.com/documents/RP-008978-PC",
+     "kind": "other",
+     "format": "PDF 6 pages",
+     "authorityFor": "A3/A4 transition July 2025, E9 fixed, chip marking suffix A4, SDK 2.1 support",
+     "opened": true
+    },
+    {
+     "label": "Pico-series docs source (about_pico.adoc)",
+     "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc",
+     "kind": "user-guide",
+     "format": "AsciiDoc",
+     "authorityFor": "variants, SWD connector, resources (no design files listed for Pico 2)",
+     "opened": true
+    },
+    {
+     "label": "Pico 2 Fritzing part",
+     "url": "https://pip.raspberrypi.com/documents/RP-008300-DS",
+     "kind": "other",
+     "format": "ZIP (.fzpz) titled 'Raspberry Pi Pico or Pico 2'",
+     "authorityFor": "pin order cross-check only (same typos as Pico part)",
+     "opened": true
+    },
+    {
+     "label": "PIP categories Pico 2 / Pico 2 with headers / PCN",
+     "url": "https://pip.raspberrypi.com/categories/1005-raspberry-pi-pico-2",
+     "kind": "repository",
+     "format": "HTML document list (also /categories/1264-raspberry-pi-pico-2-with-headers and /categories/1262-pcn)",
+     "authorityFor": "document inventory; no layout files listed",
+     "opened": true
+    },
+    {
+     "label": "RP2350 Datasheet",
+     "url": "https://pip.raspberrypi.com/documents/RP-008373-DS",
+     "kind": "datasheet",
+     "format": "PDF 1371 pages, text",
+     "authorityFor": "GPIO function table (s.1.2.3 Table 3), absolute maximum (Table 1680), IIOVDD_MAX 100 mA (Table 1683), drive strengths (s.14.9.4.1), 5 V tolerance, erratum RP2350-E9 (App. D.5.1)",
+     "opened": true
+    },
+    {
+     "label": "pico-sdk boards/pico2.h",
+     "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico2.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "default buses, LED 25, flash 4 MB, SMPS/VBUS/VSYS pins, RP2350A",
+     "opened": true
+    },
+    {
+     "label": "MicroPython rp2 RPI_PICO2 pins.csv (secondary)",
+     "url": "https://github.com/micropython/micropython/blob/master/ports/rp2/boards/RPI_PICO2/pins.csv",
+     "kind": "code",
+     "format": "CSV",
+     "authorityFor": "MicroPython names",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico2.h defines RASPBERRYPI_PICO2; PICO_RP2350A 1; UART0 TX 0 / RX 1; LED 25; I2C0 SDA 4 / SCL 5; SPI0 SCK 18, TX 19, RX 16, CSN 17; flash 4 MB; PICO_SMPS_MODE_PIN 23; PICO_VBUS_PIN 24; PICO_VSYS_PIN 29; PICO_RP2350_A2_SUPPORTED 1.",
+   "positionsFrom": "cad: rpi_pico2.step from RP-009061-CA. The origin is already the board centre: X across, Y along (USB +Y), Z up, PCB top at z = 0.99, so no conversion is needed beyond the axis mapping. OCP bounding boxes (centre x,y; size w x d x h): J1 USB (0, 23.76) 8.00 x 6.08 x 3.50; SW1 (-3.5, 13.5) 3.40 x 4.50 x 2.50; U1 RP2350A (0, -0.5) 7.02 x 7.02 x 0.85; U3 flash (-4.2, 6.4) 2.0 x 3.0 x 0.35; U2 RT6150B (2.9, 14.6) 2.5 x 2.5 x 0.75; L1 (6.0, 14.6) 2.0 x 2.5 x 1.2; L2 core inductor (2.0, 6.5) 2.0 x 1.6 x 1.0; D1 (6.0, 18.9) 1.71 x 3.5 x 1.0; D2 LED (-5.7, 20.7); X1 (-2.9, -7.5) 3.23 x 2.53 x 0.8; Q1 (6.35, 7.2); C1/C2 (2.9, 17.1)/(2.9, 12.1). Reference designators from datasheet Appendix C; holes and pins from Figure 3.",
+   "size": "51 x 21 mm, 1 mm thick PCB (Pico 2 datasheet s.3 Mechanical specification); STEP PCB 21.00 x 51.00, 0.91 core plus mask; USB overhang 1.3 mm typ",
+   "headers": "Identical to Pico: two 20-pin castellated plus through-hole rows at x = +/-8.89 mm, 2.54 mm pitch, pin 1 top-left by the USB, pin 40 top-right. A 3-pad castellated SWD row on the bottom edge (SWCLK, GND, SWDIO in top view; underside silkscreen SWDIO/GND/SWCLK). 'With headers' variant: male-down 1x20 strips (board raised 2.62 mm, pins 6.0 mm below the base) and a JST SH 3-pin connector at y = -22.09 (rpi_pico2h.step).",
+   "mainParts": [
+    {
+     "name": "Microcontroller (dual Cortex-M33 or Hazard3 RISC-V)",
+     "partNumber": "RP2350A (U1); A4 stepping in current production",
+     "shapeKind": "qfn-chip",
+     "source": "datasheet s.1; rpi_pico2.step rpi_rp2350a; PCN 32"
+    },
+    {
+     "name": "QSPI flash 4 MB",
+     "partNumber": "Winbond W25Q32RV (U3; STEP winbond_w25q32rvxhjq)",
+     "shapeKind": "dfn-chip-small",
+     "source": "datasheet s.1; rpi_pico2.step"
+    },
+    {
+     "name": "Buck-boost SMPS",
+     "partNumber": "Richtek RT6150B-33GQW (U2)",
+     "shapeKind": "dfn-chip-small",
+     "source": "rpi_pico2.step; datasheet s.5.4"
+    },
+    {
+     "name": "SMPS inductor",
+     "partNumber": "Bourns SRN2512-2R2M (L1)",
+     "shapeKind": "smd-power-inductor",
+     "source": "rpi_pico2.step"
+    },
+    {
+     "name": "RP2350 core regulator inductor",
+     "partNumber": "Abracon AOTA-B201610S3R3 (L2)",
+     "shapeKind": "smd-power-inductor",
+     "source": "rpi_pico2.step; App. C"
+    },
+    {
+     "name": "12 MHz crystal",
+     "partNumber": "Abracon ABM8-272-T3 (X1)",
+     "shapeKind": "crystal-smd-3225",
+     "source": "datasheet s.1"
+    },
+    {
+     "name": "Micro-USB B socket",
+     "partNumber": "EDAC 690-005-298-486 (J1)",
+     "shapeKind": "micro-usb-b-socket",
+     "source": "rpi_pico2.step"
+    },
+    {
+     "name": "BOOTSEL button",
+     "partNumber": "Toneparts TP-1221U-K9K5325 (SW1)",
+     "shapeKind": "tactile-button",
+     "source": "rpi_pico2.step"
+    },
+    {
+     "name": "User LED (GP25)",
+     "partNumber": "Avago QSME-C194 (D2)",
+     "shapeKind": "led-smd-0603",
+     "source": "rpi_pico2.step; datasheet s.3.1"
+    },
+    {
+     "name": "VBUS-VSYS Schottky",
+     "partNumber": "SOD-123FL (D1; MBR120VLSFT1G on sister boards' schematics)",
+     "shapeKind": "diode-sod-123fl",
+     "source": "rpi_pico2.step generic_sodfl3517x100; datasheet s.5.4"
+    },
+    {
+     "name": "N-MOSFET",
+     "partNumber": "SOT-523 (Q1)",
+     "shapeKind": "mosfet-sot-523",
+     "source": "rpi_pico2.step generic_sot50p160x80-3"
+    },
+    {
+     "name": "SWD pads",
+     "partNumber": "J2",
+     "shapeKind": "swd-castellated-pads-3",
+     "source": "App. C; docs Debug connector table"
+    }
+   ],
+   "traps": [
+    "Boards made before about July 2025 carry RP2350 A2 (the datasheet photo shows 'RP2350A0A2'). Erratum E9 makes a GPIO input with input enabled latch at about 2.2 V and source about 120 uA, so internal pull-downs do not work. It is fixed on A4; the chip marking ends in A4 (RP2350 Datasheet App. D.5.1; PCN 32).",
+    "RP2350 GPIOs are 5 V tolerant only while powered (VPIN_FT up to 5.5 V at IOVDD = 3.3 V, 3.63 V unpowered). The ADC pins GP26-29 are not (IOVDD + 0.5 V) (RP2350 Datasheet Table 1680; Pico 2 datasheet s.5.2). Tell beginners to stay at 3.3 V.",
+    "Total GPIO current is 100 mA (RP2350 IIOVDD_MAX), against 50 mA on Pico. Per-pin 2/4/8/12 mA are drive settings, not limits (RP2350 Datasheet Table 1683, s.14.9.4.1).",
+    "GP23/24/25/29 are internal as on Pico. TP7 is the 1V1 core supply, 'do not use' (datasheet s.3.1).",
+    "Function-table columns are F0-F11 on RP2350 (HSTX on GP12-19, extra UART on F11), not F1-F9 as on RP2040.",
+    "The core can be Arm Cortex-M33 or RISC-V Hazard3 (selectable). The filter should still say ARM Cortex with a RISC-V note (datasheet s.1).",
+    "The STEP has no reference designators. Match bodies to U1/U2/U3/L1/L2 using datasheet Appendix C."
+   ],
+   "revisionsAndConflicts": [
+    "RP2350 A2 to A3/A4 transition from July 2025 (PCN 32; 'Some Pico 2 products will be made with RP2350A A3 stepping during the transition'). The datasheet photo still shows A2.",
+    "Datasheet s.1.1 says design files including the PCB layout 'are made available openly', but no layout or KiCad files are on PIP or the docs page. The release history says '20 September 2024: Removed KiCad link until the file is ready'.",
+    "Datasheet Appendix A labels SC1632 'Raspberry Pi Pico with headers' (missing '2').",
+    "The datasheet keeps both 'Operating Temp Max 85 C (including self-heating)' and 'Recommended maximum ambient temperature ... 70 C' (s.3.3).",
+    "Pico 2 datasheet says '2 x Timer with 4 alarms'; the Pico 2 W datasheet says '1 x timer with 4 alarms' (same chip)."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "None. The STEP gives all positions, and the datasheet, RP2350 datasheet and pico2.h cover pins and limits. No PCB layout files exist (not needed)."
+   ]
+  },
+  {
+   "name": "Raspberry Pi Pico 2 W",
+   "variantToModel": "Raspberry Pi Pico 2 W bare board (no headers), RP2350A + Infineon CYW43439, per datasheet RP-008304-DS release 3 (build 19 Nov 2026) and schematic RP-008306-DS (RPI-PICO2W, 19 Jul 2024). Model the A4 production stepping and note A2/A3 (PCN 32 lists Pico 2W and Pico 2WH). 'Pico 2 W with headers' becomes a variant note. Give it its own page: pins and parts follow Pico W, the chip follows Pico 2.",
+   "sources": [
+    {
+     "label": "Raspberry Pi Pico 2 W Datasheet (release 3)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008304-DS",
+     "kind": "datasheet",
+     "format": "PDF 24 pages; figures outlined vector art; no schematic appendix",
+     "authorityFor": "identity, internal GPIOs (GP23/24/25/29, WL_GPIO0-2), power pins, test points, operating conditions (70 C), dimension drawing, antenna keep-out, wireless interface, component locations (App. B), MTBF",
+     "opened": true
+    },
+    {
+     "label": "Pico 2 W schematic",
+     "url": "https://pip.raspberrypi.com/documents/RP-008306-DS",
+     "kind": "schematic",
+     "format": "PDF 2 pages with a real text layer",
+     "authorityFor": "part numbers: RP2350A0A2, W25Q32RVXHJQ ('32MBit (4MiB) Flash'), RT6154AGQW, CYW43439KUBG, SHJJ-031306 shield, 690-005-298-486, TP-1221U-K9K5325, ABM8-272-T3, 37.4 MHz X2, DMG1012T note",
+     "opened": true
+    },
+    {
+     "label": "Pico 2 W pinout",
+     "url": "https://pip.raspberrypi.com/documents/RP-008305-DS",
+     "kind": "pinout",
+     "format": "PDF 1 page wrapping a raster PNG",
+     "authorityFor": "pin functions as drawn by the maker, SWD order",
+     "opened": true
+    },
+    {
+     "label": "Pico 2 series product brief",
+     "url": "https://pip.raspberrypi.com/documents/RP-008302-DS",
+     "kind": "product-page",
+     "format": "PDF 6 pages",
+     "authorityFor": "series summary (states -20 to +85 C for the series; conflicts with the datasheet)",
+     "opened": true
+    },
+    {
+     "label": "PCN 32: RP2350 A4 silicon",
+     "url": "https://pip.raspberrypi.com/documents/RP-008978-PC",
+     "kind": "other",
+     "format": "PDF",
+     "authorityFor": "stepping change, E9 fixed",
+     "opened": true
+    },
+    {
+     "label": "Pico-series docs source (about_pico.adoc)",
+     "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc",
+     "kind": "user-guide",
+     "format": "AsciiDoc",
+     "authorityFor": "layout is 'the same as for Raspberry Pi Pico W and Pico WH'; SWD location; only a schematic listed as design resource",
+     "opened": true
+    },
+    {
+     "label": "Pico W STEP (shared layout reference)",
+     "url": "https://pip.raspberrypi.com/documents/RP-008318-DS",
+     "kind": "cad",
+     "format": "ZIP, PicoW.stp",
+     "authorityFor": "positions of parts the docs say share the W layout (J1, SW1, D1, D2, SH1); inferred, mark as such",
+     "opened": true
+    },
+    {
+     "label": "Connecting to the internet with Raspberry Pi Pico W-series",
+     "url": "https://pip.raspberrypi.com/documents/RP-008257-DS",
+     "kind": "user-guide",
+     "format": "PDF (resolved; contents not reviewed)",
+     "authorityFor": "wireless software use",
+     "opened": true
+    },
+    {
+     "label": "PIP category Raspberry Pi Pico 2 W",
+     "url": "https://pip.raspberrypi.com/categories/1088-raspberry-pi-pico-2-w",
+     "kind": "repository",
+     "format": "HTML document list",
+     "authorityFor": "inventory (SC1633, SC1634); shows no STEP, Fritzing or layout file",
+     "opened": true
+    },
+    {
+     "label": "RP2350 Datasheet",
+     "url": "https://pip.raspberrypi.com/documents/RP-008373-DS",
+     "kind": "datasheet",
+     "format": "PDF 1371 pages",
+     "authorityFor": "GPIO functions, absolute maximum, 100 mA total, 5 V tolerance, E9",
+     "opened": true
+    },
+    {
+     "label": "pico-sdk boards/pico2_w.h",
+     "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico2_w.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "default buses, CYW43 pins, flash 4 MB, no PICO_DEFAULT_LED_PIN",
+     "opened": true
+    },
+    {
+     "label": "MicroPython rp2 RPI_PICO2_W pins.csv (secondary)",
+     "url": "https://github.com/micropython/micropython/blob/master/ports/rp2/boards/RPI_PICO2_W/pins.csv",
+     "kind": "code",
+     "format": "CSV",
+     "authorityFor": "LED = EXT_GPIO0",
+     "opened": true
+    },
+    {
+     "label": "arduino-pico rpipico2w pins_arduino.h (community, secondary)",
+     "url": "https://github.com/earlephilhower/arduino-pico/blob/master/variants/rpipico2w/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "LED_BUILTIN 64",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico2_w.h defines RASPBERRYPI_PICO2_W; PICO_RP2350A 1; UART0 TX 0 / RX 1; I2C0 SDA 4 / SCL 5; SPI0 SCK 18, TX 19, RX 16, CSN 17; flash 4 MB; CYW43_WL_GPIO_LED_PIN 0, SMPS_PIN 1, VBUS_PIN 2; PICO_VSYS_PIN 29; CYW43_DEFAULT_PIN_WL_REG_ON 23, DATA_OUT/IN and HOST_WAKE 24, CLOCK 29, CS 25; PICO_RP2350_A2_SUPPORTED 1. No PICO_DEFAULT_LED_PIN.",
+   "positionsFrom": "drawing (no CAD of its own). Use datasheet Figure 3 (dimensions: rows 17.78 apart, holes 11.4 apart and 2.0 from the short edges, SWD middle pad 7.3759 from the right edge and 19.8 above the bottom edge, USB overhang 1.3) and Appendix B component locations. Both are vector drawings: rasterise to identify parts, then measure with pymupdf get_drawings, scaling by the 21 mm board width (check: SW1 measured at (-3.50, 13.50) mm, matching both the Pico 2 and Pico W STEP). Parts the docs say share the W layout (J1, SW1, D1, D2, SH1 12 x 10 x 1.7) can take PicoW.stp values (inferred; state this in the model note). Do not use the Pico 2 STEP the datasheet links: it is the non-wireless board.",
+   "size": "51 x 21 x 1 mm PCB (Pico 2 W datasheet s.2 Mechanical specification); USB overhang 1.3 mm typ (Figure 3)",
+   "headers": "Same as Pico W: two 20-pin castellated plus through-hole rows at x = +/-8.89 mm, 2.54 mm pitch, pin 1 top-left by the USB, pin 40 top-right. SWD J2 ('NF' in the schematic) is three through-hole pads at 2.54 mm pitch in mid-board below the RP2350. The 'with headers' variant adds male-down strips and a JST SH 3-pin connector there.",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "RP2350A (U1; schematic shows RP2350A0A2, production moving to A4)",
+     "shapeKind": "qfn-chip",
+     "source": "RP-008306-DS schematic; PCN 32"
+    },
+    {
+     "name": "Wi-Fi 4 / Bluetooth 5.2 radio under shield",
+     "partNumber": "Infineon CYW43439KUBG (U4) under shield SHJJ-031306 (SH1)",
+     "shapeKind": "rf-shield-can",
+     "source": "RP-008306-DS schematic; datasheet s.3.8"
+    },
+    {
+     "name": "PCB antenna (licensed Abracon/ProAnt Niche)",
+     "partNumber": "none (PCB trace)",
+     "shapeKind": "pcb-trace-antenna",
+     "source": "datasheet s.1.1, s.2.2.1"
+    },
+    {
+     "name": "QSPI flash 4 MB",
+     "partNumber": "Winbond W25Q32RVXHJQ (U3)",
+     "shapeKind": "dfn-chip-small",
+     "source": "RP-008306-DS schematic"
+    },
+    {
+     "name": "Buck-boost SMPS",
+     "partNumber": "Richtek RT6154AGQW (U2)",
+     "shapeKind": "dfn-chip-small",
+     "source": "RP-008306-DS schematic; datasheet s.3.4"
+    },
+    {
+     "name": "12 MHz crystal",
+     "partNumber": "Abracon ABM8-272-T3 (X1)",
+     "shapeKind": "crystal-smd-3225",
+     "source": "RP-008306-DS schematic"
+    },
+    {
+     "name": "Micro-USB B socket",
+     "partNumber": "EDAC 690-005-298-486 (J1)",
+     "shapeKind": "micro-usb-b-socket",
+     "source": "RP-008306-DS schematic"
+    },
+    {
+     "name": "BOOTSEL button",
+     "partNumber": "Toneparts TP-1221U-K9K5325 (SW1)",
+     "shapeKind": "tactile-button",
+     "source": "RP-008306-DS schematic"
+    },
+    {
+     "name": "User LED (on WL_GPIO0)",
+     "partNumber": "Green LED (D2)",
+     "shapeKind": "led-smd-0603",
+     "source": "RP-008306-DS schematic; datasheet s.2.1"
+    },
+    {
+     "name": "VBUS-VSYS Schottky",
+     "partNumber": "MBR120VLSFT1G (D1)",
+     "shapeKind": "diode-sod-123fl",
+     "source": "datasheet Figure 8 powerchain"
+    },
+    {
+     "name": "N-MOSFET (ADC3 leakage block)",
+     "partNumber": "Diodes DMG1012T (Q1)",
+     "shapeKind": "mosfet-sot-523",
+     "source": "RP-008306-DS schematic note"
+    },
+    {
+     "name": "SWD pads",
+     "partNumber": "J2 (NF)",
+     "shapeKind": "swd-through-hole-pads-3",
+     "source": "RP-008306-DS; datasheet Fig 3"
+    }
+   ],
+   "traps": [
+    "The LED is WL_GPIO0 on the CYW43439, not GP25; pico2_w.h defines no PICO_DEFAULT_LED_PIN (datasheet s.2.1).",
+    "GP23/24/25/29 are wireless pins. VSYS on ADC3 can be read only between wireless SPI transfers (datasheet s.2.1, s.3.4, s.3.8).",
+    "The maximum operating temperature is 70 C (datasheet s.2.3), although the Pico 2 series brief says 85 C.",
+    "The datasheet's 'STEP 3D' link points to the Pico 2 (non-wireless) STEP. Using it would model the wrong board (datasheet s.1.1).",
+    "On A2-stepping boards, erratum E9 applies as on Pico 2 (RP2350 Datasheet App. D.5.1; PCN 32).",
+    "5 V tolerance only while powered and not on GP26-29. Unpowered limit: the datasheet says 'up to 3.3 V', the RP2350 datasheet says 3.63 V (Pico 2 W datasheet s.3.2; RP2350 Table 1680).",
+    "Antenna keep-out 14 x 9 mm at the bottom edge (datasheet s.2.2.1)."
+   ],
+   "revisionsAndConflicts": [
+    "Flash part: datasheet s.1 says 'flash memory (Winbond W25Q16JV)' (a 16 Mbit / 2 MB part); schematic says W25Q32RVXHJQ '32MBit (4MiB) Flash'; datasheet s.3.1 says 4 MB. The 19 Nov 2026 release note 'Correct the size listed for the QSPI flash' did not fix s.1.",
+    "Operating temperature: datasheet 70 C max vs Pico 2 series product brief -20 to +85 C.",
+    "Production lifetime: datasheet Appendix A 'until at least January 2028' vs product brief 'Raspberry Pi Pico 2 ... January 2040' (series brief).",
+    "Timers: '1 x timer with 4 alarms' here vs '2 x Timer with 4 alarms' in the Pico 2 datasheet (same RP2350A).",
+    "Schematic (Jul 2024) and photos show RP2350A0A2; PCN 32 moves production to A4 from July 2025.",
+    "Datasheet s.1.1 says the layout is available openly (except the antenna), but only the schematic is published; no STEP, layout or Fritzing file is on PIP."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "No STEP or layout of its own. Part positions must be measured from the datasheet vector drawings, or borrowed from the Pico W STEP on the strength of the docs' 'same layout' statement. The owner should accept that the model note states this lower accuracy."
+   ]
+  }
+ ],
+ "openQuestions": [
+  "One page per board (Pico, Pico W, Pico 2, Pico 2 W), with H / WH / 'with headers' as variant notes? <- recommended: W boards change four internal GPIOs, the LED, SWD position, parts and temperature limit, and the schema holds one model and one pin set per file.",
+  "Model the bare castellated board or the pre-soldered-header variant? <- recommended bare board: STEP files exist for bare Pico, Pico W and Pico 2; the header variant becomes a note (Pico 2 H STEP exists if the owner prefers headers for Pico 2).",
+  "Pico 2 W geometry: accept positions measured from Raspberry Pi's vector drawings plus Pico W STEP values for shared parts, stated in the model note? <- recommended yes; it is the only primary geometry that exists.",
+  "RP2350 stepping: describe the current A4 board and show erratum E9 as a 'Careful' watch-out for A2 boards? <- recommended; buyers still receive older stock.",
+  "Arduino numbering: Raspberry Pi publishes no Arduino core. Use pico-sdk GPIO numbers as 'code' and cite the community arduino-pico core only for LED_BUILTIN = 64 on W boards (marked secondary), or leave Arduino out? <- recommended cite as secondary, because the numbers otherwise equal the GPIO numbers.",
+  "Show the Cortex-M33 / RISC-V dual-architecture of RP2350 as armCortex = true with a RISC-V note? <- recommended; it boots Arm by default per the datasheet's 'Dual Cortex-M33 or Hazard3' wording."
+ ]
+}
