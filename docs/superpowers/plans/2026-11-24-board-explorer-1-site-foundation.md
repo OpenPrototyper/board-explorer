@@ -665,7 +665,7 @@ describe('layoutPoster', () => {
 - Consumes: tasks 2 to 5.
 - Produces, in the rendered page (later tasks and plan 2 rely on these hooks):
   - Stage root: `<figure class="stage" id="stage" data-board="<id>">`.
-  - Every pad, pill and pin-list row: class `pn`, attribute `data-pin="<pin id>"`. Pads have class `pad` and `aria-hidden="true"` (pointer targets only). Pills have class `pill`, `role="button"`, `aria-label="<name>, <category label>"`, and `tabindex="-1"` except the first pill of the first header, which has `tabindex="0"`: the drawing is one tab stop (task 9 adds the arrow keys).
+  - Every pad, pill and pin-list row: class `pn`, attribute `data-pin="<pin id>"`. Pads have class `pad` and `aria-hidden="true"` (pointer targets only). Pills have class `pill`, `role="button"`, `aria-label="<name>, <category label>"`, followed by `", Careful"` or `", Do not use"` when the pin has that warning (a screen reader must hear the warning the ring and dashes show), and `tabindex="-1"` except the first pill of the first header, which has `tabindex="0"`: the drawing is one tab stop (task 9 adds the arrow keys).
   - Pin-list rows: `id="pin-<pin id>"`. A row shows the position number, the name pill, the tags from `pinTags`, then for each bus `"<role> (<signal>)"` (or the role alone), then the note.
   - Components: `Stage.astro` props `{ board: Board; heading?: string; openHref?: string }`; `PinoutPoster.astro` props `{ board: Board }`. The home page reuses `Stage.astro` in task 12.
   - Key buttons: `<button class="kbtn" data-focus="<focus id>" aria-pressed="false">`. Watch-out buttons: `<button class="kbtn" data-focus="watch:<id>" data-reveal aria-pressed="false">Show on board</button>`, only for watch-outs with pins.
