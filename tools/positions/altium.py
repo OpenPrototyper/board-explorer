@@ -6,7 +6,8 @@ Parts from the Components6 stream (designator, position in mil, rotation, layer 
 BOTTOM); value is the library reference. The outline is the board shape in the Board6 stream
 (arcs as chords of 15 degrees). Pads are read from the Pads6 stream, positions as placed: a
 part's box is its pad area and its centre the middle of that box. Where Pads6 cannot be read,
-parts have no box and no pads; read header origins from the drill file with gerber.py.
+parts have no box and no pads; read header origins from the drill file with gerber.py. Pads
+outside the board's box are named in a warning, since that usually means Pads6 was misread.
 Holes: free pads and one-pad parts with a hole of at least 2 mm. Silk text is not read.
 """
 import os
@@ -110,6 +111,23 @@ def pads6(blob, warnings):
     return pads
 
 
+def pads_off_board(fr, pads, comps):
+    """A warning when pads lie outside the board's box: on a real board they almost never do, so
+    it usually means this file's Pads6 layout was misread."""
+    off = []
+    for p in pads:
+        if fr.off_board(p['X'], p['Y']):
+            c = p['component']
+            owner = 'free pad' if c == NO_COMPONENT else (
+                comps[c].get('SOURCEDESIGNATOR', '#%d' % c) if c < len(comps) else 'component #%d' % c)
+            off.append('%s pad %s' % (owner, p['name']))
+    if not off:
+        return None
+    return ('%d of %d pads lie outside the board box (%s): unless the board really has them there, Pads6 '
+            'was misread, so do not use these pads; read header origins from the drill file with gerber.py'
+            % (len(off), len(pads), frame.name_list(off)))
+
+
 def main():
     args = frame.arg_parser(__doc__.split('\n')[0]).parse_args()
     olefile = need_olefile()
@@ -133,6 +151,9 @@ def main():
         raise ValueError('no Components6/Data stream')
     blob = stream('Pads6/Data')
     pads = pads6(blob, warnings) if blob else None
+    off = pads_off_board(fr, pads or [], comps)
+    if off:
+        warnings.append(off)
     by_comp = {}
     holes = []
     for p in pads or []:

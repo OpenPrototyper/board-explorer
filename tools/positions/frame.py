@@ -27,6 +27,7 @@ EDGE_PAD_GAP = 0.25     # mm: a surface pad whose copper comes this close to the
 MOUNTING_HOLE_MIN = 2.0  # mm: a footprint that is only one hole at least this wide is a mounting hole
 ARC_STEP = 15.0          # degrees per chord when an arc becomes a polyline
 TEXT_CHAR_W = 0.8        # estimated character width as a fraction of text height
+OFF_BOARD_TOL = 0.5      # mm: a part centre or pad further than this outside the outline's box is suspect
 
 
 def to_site(top, u, v):
@@ -120,6 +121,12 @@ class Frame:
             p['pads'] = kept
         return p
 
+    def off_board(self, X, Y, tol=None):
+        """True when vendor point (X, Y) is outside the outline's box by more than tol."""
+        tol = OFF_BOARD_TOL if tol is None else tol
+        x0, y0, x1, y1 = self.bbox
+        return X < x0 - tol or X > x1 + tol or Y < y0 - tol or Y > y1 + tol
+
     def is_edge_pad(self, box):
         x0, y0, x1, y1 = self.bbox
         g = EDGE_PAD_GAP
@@ -144,6 +151,11 @@ def r3(v):
         return None
     v = round(float(v), 3)
     return 0.0 if v == 0 else v
+
+
+def name_list(names, most=10):
+    names = list(names)
+    return ', '.join(names[:most]) + (', ...' if len(names) > most else '')
 
 
 def natural_key(s):

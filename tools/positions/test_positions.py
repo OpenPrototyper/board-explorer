@@ -249,6 +249,30 @@ class TableTest(Close, unittest.TestCase):
         self.assertEqual({p['face'] for p in out['parts']}, {'top'})
         self.assertEqual(self.part(out, 'J2')['value'], '1X04')
 
+    def write(self, tmp, name, text):
+        path = os.path.join(tmp, name)
+        with open(path, 'w') as f:
+            f.write(text)
+        return path
+
+    def test_parts_off_the_board_are_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # Origin 100 mm off the corner (a table that does not count from the board's corner)
+            shifted = self.write(tmp, 'shifted.csv', 'ref,x,y\nJ1,104,10\nR1,115,15\n')
+            # KiCad's "negative X for bottom side": the bottom part's x is negated
+            negated = self.write(tmp, 'negated.csv', 'ref,x,y,layer\nJ1,4,10,top\nJ3,-25.5,12,bottom\n')
+            good = run_tool('table.py', os.path.join(FIX, 'tiny.csv'), '--board', 40, 20, '--top', 'left')
+            out1 = run_tool('table.py', shifted, '--board', 40, 20, '--top', 'left')
+            out2 = run_tool('table.py', negated, '--board', 40, 20, '--top', 'left')
+        self.assertEqual(good['warnings'], [])
+        self.assertEqual(len(out1['warnings']), 1, out1['warnings'])
+        self.assertIn('2 of 2 parts', out1['warnings'][0])
+        self.assertIn('J1, R1', out1['warnings'][0])
+        self.assertEqual(len(out2['warnings']), 1, out2['warnings'])
+        self.assertIn('1 of 2 parts', out2['warnings'][0])
+        self.assertIn('J3', out2['warnings'][0])
+        self.assertNotIn('J1', out2['warnings'][0])
+
     def test_y_down_mil_and_html(self):
         # Same board typed as pixel-style rows (y counted down from the top edge), in mil,
         # with pick-and-place header names, inside an HTML page.
@@ -326,7 +350,45 @@ class GerberTest(Close, unittest.TestCase):
             self.at(pad, u, 7.46)
 
 
+def pads6_record(name, comp, x_mil, y_mil, size_mil, hole_mil, layer=74):
+    """One Pads6 record laid out as altium.py reads it (type 2, six length-prefixed subrecords;
+    name in the first, layer, component, position, top size, hole, direction in the fifth).
+    It checks the reading and the warning, not Altium's real layout: the real-file test does that."""
+    import struct
+    s5 = bytearray(120)
+    s5[0] = layer
+    struct.pack_into('<H', s5, 7, comp)
+    struct.pack_into('<ii', s5, 13, int(x_mil * 10000), int(y_mil * 10000))
+    struct.pack_into('<ii', s5, 21, int(size_mil * 10000), int(size_mil * 10000))
+    struct.pack_into('<i', s5, 45, int(hole_mil * 10000))
+    struct.pack_into('<d', s5, 52, 0.0)
+    subs = [bytes([len(name)]) + name.encode('latin-1'), b'', b'', b'', bytes(s5), b'']
+    return b'\x02' + b''.join(struct.pack('<I', len(s)) + s for s in subs)
+
+
 class AltiumTest(Close, unittest.TestCase):
+    def test_pads_off_the_board_are_named(self):
+        altium = importlib.import_module('altium')  # olefile is only needed by main()
+        mil = 1 / 0.0254
+        blob = (pads6_record('1', 0, 37 * mil, 6.19 * mil, 67, 39) +    # on the 40 x 20 board
+                pads6_record('2', 0, 37 * mil, 13.81 * mil, 67, 39) +
+                pads6_record('7', 1, 3000, 400, 67, 39))                 # 76.2 mm: off the board
+        warnings = []
+        pads = altium.pads6(blob, warnings)
+        self.assertEqual(warnings, [])
+        self.assertEqual([p['name'] for p in pads], ['1', '2', '7'])
+        self.close(pads[0]['X'], 37)
+        self.close(pads[1]['Y'], 13.81)
+        self.close(pads[0]['hole'], 39 * 0.0254)
+        fr = frame.Frame('left', (0, 0, 40, 20))
+        comps = [{'SOURCEDESIGNATOR': 'J2'}, {'SOURCEDESIGNATOR': 'U9'}]
+        self.assertIsNone(altium.pads_off_board(fr, pads[:2], comps))
+        msg = altium.pads_off_board(fr, pads, comps)
+        self.assertIn('1 of 3 pads', msg)
+        self.assertIn('U9 pad 7', msg)
+        self.assertNotIn('J2', msg)
+
+
     @unittest.skipUnless(has_module('olefile') and os.environ.get('BX_ALTIUM_SAMPLE'),
                          'altium: needs olefile (uv run --with olefile) and BX_ALTIUM_SAMPLE=<file.PcbDoc>')
     def test_sample_reads(self):
@@ -515,6 +577,30 @@ class DxfTest(Close, unittest.TestCase):
             self.at(p, x, z)
             self.close(p['w'], w)
             self.close(p['d'], d)
+
+    @unittest.skipUnless(has_module('ezdxf'), 'dxf: ezdxf not importable; run under uv run --with ezdxf')
+    def test_faces_and_units(self):
+        import ezdxf
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'board.dxf')
+            doc = ezdxf.new()
+            doc.header['$INSUNITS'] = 14  # decimetres: the 40 x 20 mm board is 0.4 x 0.2
+            msp = doc.modelspace()
+            msp.add_lwpolyline([(0, 0), (0.4, 0), (0.4, 0.2), (0, 0.2)], close=True, dxfattribs={'layer': 'OUTLINE'})
+            msp.add_circle((0.04, 0.1), 0.01, dxfattribs={'layer': 'PLACEMENT_OUTLINE_TOP'})
+            msp.add_circle((0.255, 0.12), 0.007, dxfattribs={'layer': 'PLACEMENT_OUTLINE_BOTTOM'})
+            doc.saveas(path)
+            layers = 'PLACEMENT_OUTLINE_TOP,PLACEMENT_OUTLINE_BOTTOM'
+            out = run_tool('dxf.py', path, '--layers', layers, '--top', 'left')
+            forced = run_tool('dxf.py', path, '--layers', layers, '--top', 'left', '--face', 'top')
+        self.close(out['size']['x'], 40)
+        self.close(out['size']['z'], 20)
+        self.assertEqual(out['warnings'], [])
+        top, bottom = out['parts']
+        self.assertEqual((top['face'], bottom['face']), ('top', 'bottom'))
+        self.at(bottom, *LEFT['J3'][:2])
+        self.close(bottom['w'], 1.4)
+        self.assertEqual({p['face'] for p in forced['parts']}, {'top'})
 
     @unittest.skipUnless(has_module('ezdxf'), 'dxf: ezdxf not importable; run under uv run --with ezdxf')
     def test_strokes_solids_and_line_end_dots(self):

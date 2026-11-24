@@ -95,8 +95,13 @@ $ python3 -I tools/positions/kicad.py tools/positions/fixtures/tiny.kicad_pcb --
 file (`.mnt`, `.mnb`: `name x y rot value package`, no header). Columns are found by header
 name: `ref` or `designator`, `x`, `y`, `layer` or `side`, `rot` or `orient`, and optionally
 `value`, `package`, `w`, `h`. `--board <width> <height>` is the maker's view in the table's
-units (`--unit mm|mil|inch`, default mm). Positions count from the board's lower-left corner,
-or with `--y down` from its upper-left corner downward (pixel rows, KiCad, iBOM). A `layer` of
+units (`--unit mm|mil|inch`, default mm). Positions count from the board's lower-left corner
+with y up. Pick-and-place files are already y up, KiCad's `.pos` and CSV included (KiCad flips
+its y when it writes them), so leave `--y` alone for them: `--y down` would flip the board top
+to bottom. Use `--y down` only for readings counted downward from the upper-left corner:
+pixel rows, or coordinates read off KiCad's editor or an iBOM page. A part whose centre falls
+outside the `--board` box gets a warning: the table does not count from the board's corner,
+or its bottom-side x is negated (KiCad's "negative X for bottom side" option). A `layer` of
 top, bottom, F.Cu or B.Cu sets the face; files without one take `--face`. With `w` and `h`
 (sizes along the view's own x and y as you read them) you get `w`, `d` and `asSocket`;
 without them those are null. This is also the tool for readings typed from a drawing or a
@@ -146,8 +151,10 @@ Every closed polyline, circle, block insert and filled quad (SOLID) on `--layers
 part named `<layer>#<n>` with its box, and so does every closed shape drawn as separate strokes
 joined end to end (numbered after the others; a warning gives the count). Closed shapes under
 0.3 mm are the round ends of thick lines and are left out. Circles on the outline layer are
-holes. Units follow `$INSUNITS`; a drawing without one is read as millimetres and the warning
-says so.
+holes. Parts on a layer whose name contains "bot" (any case, as in `PLACEMENT_OUTLINE_BOTTOM`)
+are on the bottom, the rest on top; `--face top|bottom` sets every part's face instead.
+Positions are as the drawing shows them, from the top. Units follow `$INSUNITS`; a drawing
+without one is read as millimetres and the warning says so.
 
 ```
 $ uv run --with ezdxf python3 -I tools/positions/dxf.py board.dxf --list-layers
@@ -178,7 +185,9 @@ On the 1.6 mm tiny board, J3 hangs from the bottom face (-1.6) to 2 mm below it 
 position, layer, library reference as value, footprint as package), the outline from the
 board shape in Board6, and pads as placed from Pads6, which gives each part its box and its
 `pads`. If Pads6 cannot be read, a warning says so, parts have their origin and no box, and
-header origins come from the drill file with `gerber.py`. Silk text is not read.
+header origins come from the drill file with `gerber.py`. Pads more than 0.5 mm outside the
+board's box are named in a warning: that usually means this file's Pads6 layout was misread,
+so take header origins from `gerber.py` instead. Silk text is not read.
 
 ```
 $ uv run --with olefile python3 -I tools/positions/altium.py board.PcbDoc --top up

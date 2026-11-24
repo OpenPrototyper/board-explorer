@@ -2,15 +2,17 @@
 
 Usage: uv run --with ezdxf python3 -I tools/positions/dxf.py <file.dxf> --list-layers
        uv run --with ezdxf python3 -I tools/positions/dxf.py <file.dxf> --top <left|right|up|down>
-              [--outline-layer <name>] [--layers <a,b,...>]
+              [--outline-layer <name>] [--layers <a,b,...>] [--face top|bottom]
 
 --list-layers prints every layer with its entity count. Otherwise the outline comes from
 --outline-layer (default: the first layer whose name contains "outline" or "edge", any case);
 circles on that layer become holes. Every closed polyline, circle, block insert and filled
 quad (SOLID) on the --layers becomes a part named <layer>#<n> with its bounding box; so does
 every closed shape made of separate strokes joined end to end (numbered after the others).
-Shapes under 0.3 mm are the round ends of thick lines and are left out. Units follow
-$INSUNITS (unitless drawings are read as millimetres, with a warning).
+Shapes under 0.3 mm are the round ends of thick lines and are left out. A part is on the
+bottom when its layer's name contains "bot" (any case), otherwise on top; --face sets every
+part's face instead. Units follow $INSUNITS (unitless drawings are read as millimetres, with
+a warning).
 """
 import os
 import sys
@@ -20,8 +22,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import frame  # noqa: E402
 
 MIN_PART = 0.3  # mm: smaller closed shapes are the round ends of thick lines, not parts
-# $INSUNITS -> millimetres per unit
-INSUNITS = {1: 25.4, 2: 304.8, 4: 1.0, 5: 10.0, 6: 1000.0, 8: 25.4e-6, 9: 0.0254, 10: 914.4, 13: 1e-3, 14: 1e-4}
+# $INSUNITS -> millimetres per unit (DXF reference: 1 inch, 2 foot, 3 mile, 4 mm, 5 cm, 6 m, 7 km,
+# 8 microinch, 9 mil, 10 yard, 11 angstrom, 12 nanometre, 13 micron, 14 decimetre, 15 decametre,
+# 16 hectometre). 0 is unitless; larger codes are astronomical.
+INSUNITS = {1: 25.4, 2: 304.8, 3: 1609344.0, 4: 1.0, 5: 10.0, 6: 1000.0, 7: 1e6, 8: 25.4e-6, 9: 0.0254,
+            10: 914.4, 11: 1e-7, 12: 1e-6, 13: 1e-3, 14: 100.0, 15: 1e4, 16: 1e5}
 
 
 def need_ezdxf():
@@ -63,6 +68,8 @@ def main():
     ap.add_argument('--list-layers', action='store_true')
     ap.add_argument('--outline-layer')
     ap.add_argument('--layers', default='')
+    ap.add_argument('--face', choices=('top', 'bottom'),
+                    help='face of every part (default: bottom for layers whose name contains "bot")')
     args = ap.parse_args()
     ezdxf, bbox = need_ezdxf()
     warnings = []
@@ -110,6 +117,7 @@ def main():
         if layer not in counts:
             warnings.append('layer %r has no entities' % layer)
             continue
+        face = args.face or ('bottom' if 'bot' in layer.lower() else 'top')
         found, pieces, specks = [], [], 0
         for e in (e for e in msp if e.dxf.layer == layer):
             t = e.dxftype()
@@ -130,7 +138,7 @@ def main():
                 specks += 1
                 continue
             n += 1
-            parts.append(fr.part('%s#%d' % (layer, n), None, None, 'top', box=box, **extra))
+            parts.append(fr.part('%s#%d' % (layer, n), None, None, face, box=box, **extra))
         if loops:
             warnings.append('layer %r: %d parts are separate strokes joined end to end (numbered after the '
                             'closed shapes)' % (layer, len(loops)))

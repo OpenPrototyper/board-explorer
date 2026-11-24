@@ -8,8 +8,11 @@ Eagle centroid file with no header row (.mnt, .mnb: name x y rot value package, 
 Columns are found by their header names: ref or designator, x, y, layer or side, rot or orient,
 and optionally value, package or footprint, w and h. Positions count from the board's
 lower-left corner (--y up) or upper-left corner with y growing downward (--y down), in the
-vendor view; --board gives that view's width and height in the same units. w and h are sizes
-along the view's own x and y as placed; without them w, d and asSocket are null.
+vendor view; --board gives that view's width and height in the same units. Pick-and-place
+files, KiCad's .pos included, are y up already; --y down is for readings counted downward
+(pixel rows, coordinates read off KiCad's editor or an iBOM page). A part whose centre is
+outside the --board box is named in a warning. w and h are sizes along the view's own x and y
+as placed; without them w, d and asSocket are null.
 """
 import csv
 import html.parser
@@ -156,7 +159,7 @@ def main():
 
     headers, rows = read_rows(args.file)
     cols = columns(headers)
-    parts = []
+    parts, outside = [], []
     for n, row in enumerate(rows, 2):
         def cell(key):
             i = cols[key]
@@ -182,6 +185,12 @@ def main():
             w, h = number(cell('w'), unit, 'w'), number(cell('h'), unit, 'h')
             box = (X - w / 2, Y - h / 2, X + w / 2, Y + h / 2)
         parts.append(fr.part(ref, cell('value'), cell('package'), face, box=box, centre=(X, Y)))
+        if fr.off_board(X, Y):
+            outside.append(ref)
+    if outside:
+        warnings.append('%d of %d parts have their centre outside the --board box (%s): the table may not '
+                        'count from the board\'s corner, its bottom-side x may be negated, or --y or --board '
+                        'may be wrong' % (len(outside), len(parts), frame.name_list(outside)))
     frame.emit(frame.result(fr, None, [], parts, [], warnings))
 
 
