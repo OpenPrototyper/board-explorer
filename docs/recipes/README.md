@@ -186,6 +186,14 @@ opening) toward +x, 90 toward +z, 180 toward -x, 270 toward -z. Parts on the und
 `face: "bottom"`. A part that sticks out past the board's edge gets `overhang: true`. Use
 `box` only when nothing fits, and say why in the README.
 
+**Shape conventions** (how the 3D builders read `w`, `d`, `h` and `rot`; set `rot` so these
+hold): a socket's opening is its +x face; a radio `module`'s printed antenna is its +x end (the
+separate `can` shape covers the rest of the module); a chip's printed text runs along +x and its
+pin-1 mark is at the -x, +z corner; `chip-soic` and `chip-dip` legs are on the ±z sides, and a
+`chip-soic` under 4 mm long is drawn as a SOT-23 (3 legs) or SOT-23-5 (5 legs) by its width; a
+`diode`'s band is at +x; a `capacitor-can`'s minus mark is at -x; `capacitor` and `fuse` lie
+along their longer side whatever `w` and `d` say; `pad` and `antenna` ignore `h`.
+
 **Appearance.** Pick `mask` from this list, by the colour of the board as sold: green
 `#1F6B3A`, blue `#1B4F8F`, teal `#0E7C86`, black `#1B2333`, red `#A8322A`, purple `#4B2A7B`,
 white `#E6E8EC`, yellow `#C9A227`. `silk` is `#E9EDF5` on dark boards and `#14213D` on white
