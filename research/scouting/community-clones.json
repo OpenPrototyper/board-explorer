@@ -1,0 +1,1351 @@
+{
+ "group": "community-clones",
+ "docsPattern": "No maker documentation set exists for this category. The facts for every board come from four separate places, and each place always does the same job. (1) The origin design, where one exists. This is the schematic, and sometimes CAD, from whoever first made the board: the NodeMCU team on GitHub, Digistump's S3 files, DOIT's own GitHub account (SmartArduino), VCC-GND through a community-hosted copy, Nologo's product pages and AI-Thinker's module specs. Several of these makers have gone quiet, or their servers cannot be reached from the build machine, so their own pages are often available only as Wayback Machine copies. (2) The chip or module maker's datasheet (Espressif, AI-Thinker, ST, Microchip). It is the authority for pin functions, strapping pins and electrical limits. (3) The Arduino core's variant file and boards.txt entry. They give the number used in code, LED_BUILTIN and the default I2C, SPI and Serial pins. (4) Datasheets for the regulator and the USB-to-serial chip, which set the board-level limits. Geometry varies by board. Real CAD exists for NodeMCU DEVKIT V1.0 (Altium PcbDoc plus Gerbers, MIT) and for Digispark (Eagle XML, CC BY-SA 3.0). A maker dimension image exists for the ESP32-C3 SuperMini (Nologo) and the ESP-01S (AI-Thinker). Nothing dimensional exists for the DOIT ESP32 DevKit V1 or the Blue Pill. Printed (silkscreen) labels can only be sourced from CAD silk layers or maker renders. Seller listings, blog pinouts and community pinout images are never sources.",
+ "authorities": [
+  {
+   "factKind": "Number used in code, LED_BUILTIN, default I2C/SPI/Serial pins, A-number and touch-number mapping",
+   "source": "Arduino core variant file plus its boards.txt entry: espressif/arduino-esp32 (variants/<board>/pins_arduino.h), esp8266/Arduino (variants/nodemcu or generic plus generic/common.h), stm32duino/Arduino_Core_STM32 (variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.h/.cpp), digistump/DigistumpArduino (cores/tiny/core_pins.h). Read from raw.githubusercontent.com",
+   "format": "C header and boards.txt plain text",
+   "note": "These track master or main, so pin the citation to a commit. A variant can disagree with the board's own schematic (the SuperMini's I2C pins, for example). When it does, show both values as a conflict and say which one the code actually uses."
+  },
+  {
+   "factKind": "Header pin order, and what each header pin and on-board part connects to (LED pin and polarity, buttons, regulator part, USB-serial chip, pull-ups, dividers)",
+   "source": "The origin schematic: the NodeMCU repo PDF, the PDFs inside DOIT's esp32manual.rar, the VCC-GND schematic (STM32-base copy), Digistump's S3 schematic and Eagle .sch, Nologo's schematic image (archived), and page 12 of the AI-Thinker ESP-01S spec",
+   "format": "Altium-printed PDF (text extractable but not in pin order, so rasterise it to read the connector symbols); PNG/AVIF image; Eagle XML",
+   "note": "These schematics carry net names, not silkscreen text. Read connector pin order from the connector symbol (J1/J2, P3/P4, H1/H2, JP2/JP3)."
+  },
+  {
+   "factKind": "Electrical function of each chip pin: ADC channel, touch, DAC, PWM capability, strapping/boot pins, input-only pins, 5 V tolerance, pins wired to flash",
+   "source": "The chip or module maker's datasheet: Espressif ESP32 (v5.3), ESP32-WROOM-32 (v3.8), ESP32-C3 (v2.5) and ESP8266EX (v7.1) at documentation.espressif.com; ST DS5319 Rev 20; Microchip/Atmel 2586Q; AI-Thinker module specs",
+   "format": "PDF",
+   "note": "Several of these chips and modules are now NRND or EOL (ESP32-WROOM-32, ESP8266EX, ESP32-C3FN4). Record the status, because the board in hand may carry a successor part."
+  },
+  {
+   "factKind": "Chip absolute maximum ratings, recommended operating conditions and per-pin drive",
+   "source": "Chip datasheet tables: ESP32 Table 5-1 (p51), ESP32-C3 Table 5-1 (p55), ESP8266EX electrical table (p24, IMAX 12 mA), ST DS5319 Tables 6, 7 and 9 (p37-38), ATtiny85 section 21.1 (p161)",
+   "format": "PDF table",
+   "note": "These are chip limits, not board limits. Label every limits row with which of the two it is."
+  },
+  {
+   "factKind": "Board-level supply limits (VIN or 5V pin range, 3V3 output current)",
+   "source": "The regulator datasheet (onsemi NCP1117, onsemi MC78M00, Richtek RT9193) together with the origin maker's own statement where one exists (the NodeMCU schematic power page, the Digistump product page and quickref, the Nologo getting-started page)",
+   "format": "PDF, HTML",
+   "note": "Makers often quote the regulator's absolute maximum as the board's input range (Digistump's 35 V, NodeMCU's 20 V). Show it as a maximum, not a recommendation."
+  },
+  {
+   "factKind": "Board outline, mounting holes, header positions, part centres and rotations",
+   "source": "Maker CAD where it exists: the NodeMCU Altium PcbDoc and Gerber/Excellon files, the Digispark Eagle .brd. Failing that, a maker dimension image (Nologo SuperMini, AI-Thinker ESP-01S). Failing that, measuring an image.",
+   "format": "Altium binary (OLE compound file); Gerber RS-274X plus Excellon in a RAR; Eagle XML; PNG/AVIF render",
+   "note": "Altium: read Components6/Data and Board6/Data with olefile (records are |KEY=VALUE| text in mil). Excellon: INCH, 2:5 format, leading zeros kept. Eagle: layer 20 'Dimension' wires give the outline, and <elements> give part x, y and rot in mm."
+  },
+  {
+   "factKind": "Module footprint and height",
+   "source": "Module datasheet dimension figure: ESP32-WROOM-32 Fig. 7, p36 (18.00 x 25.50 x 3.10 mm); AI-Thinker ESP-12E (16 x 24 x 3 mm, 2 mm pad pitch); ESP-12F (24 x 16 x 3 mm); ESP-01/01S size lines",
+   "format": "PDF",
+   "note": ""
+  },
+  {
+   "factKind": "Printed silkscreen label of each pin",
+   "source": "CAD silk layers (Eagle text on layers 21, 22, 25 and 26; Gerber GTO/GBO) or the maker's own render (Nologo dimension image, AI-Thinker ESP-01S drawing)",
+   "format": "Eagle XML, Gerber, image",
+   "note": "No primary source gives the printed labels for the DOIT 30-pin board or the Blue Pill. They can only come from a photo, which is an open question for the owner."
+  },
+  {
+   "factKind": "Licence of design files",
+   "source": "The LICENSE file in the repository, or the text printed on the schematic or board file, plus the maker's policy page",
+   "format": "Text",
+   "note": "NodeMCU: MIT. Digispark: CC BY-SA 3.0 (names and logos reserved). DOIT, VCC-GND, Nologo: none stated. AI-Thinker, Espressif, ST, Microchip: all rights reserved."
+  },
+  {
+   "factKind": "Variation between factories, which feeds the community banner",
+   "source": "Two primary documents that disagree (DOIT's two schematics; the NodeMCU repo against AI-Thinker's NodeMCU-8266 v1.2; ESP-01 against ESP-01S; VCC-GND R10 against the STM32duino note), or a maker's own statement about variants (Digistump quickref on the LED moving from P0 to P1, and on 'rev3')",
+   "format": "PDF, HTML",
+   "note": "A banner may name a variation only when one of these exists. Otherwise it uses the generic wording."
+  }
+ ],
+ "procedure": [
+  "1. Pick the reference design before anything else. Look for the origin maker's repository or site: nodemcu/nodemcu-devkit-v1.0; DOIT's GitHub SmartArduino/ESPboard (esp32manual.rar); Digistump's S3 files; VCC-GND (archived thread plus the STM32-base copy of its schematic); nologo.tech (archived); the AI-Thinker spec PDFs on aithinker-static.oss-cn-shenzhen.aliyuncs.com (archived). Record which layout the page models and why.",
+  "2. If the maker's host is dead or unreachable, query https://archive.org/wayback/available?url=<host/path> and download with the raw form https://web.archive.org/web/<timestamp>id_/<original-url>. Bodies may come back gzip-compressed, so decompress them. Images fetched with 'im_' may arrive as AVIF; convert them with Pillow. Record the archived URL with its timestamp as the source and label it 'archived copy'. Hosts that failed from the build machine on 2026-11-24: digistump.com, vcc-gnd.com, nologo.tech, docs.ai-thinker.com, aithinker-static OSS, wch-ic.com, microne.com.cn and stm32duinoforum.com (TLS error).",
+  "3. Fetch the Arduino core files from raw.githubusercontent.com: the variant pins file, the matching boards.txt lines (grep the board id: esp32doit-devkit-v1, nologo_esp32c3_super_mini, nodemcuv2, generic, GenF1.menu.pnum.BLUEPILL_F103C8, digispark-tiny) and any included common file (esp8266 generic/common.h for SPI and A0; Digistump cores/tiny/core_pins.h for PIN_B0..B5). Extract LED_BUILTIN, TX/RX, SDA/SCL, SS/MOSI/MISO/SCK, the A-number and T-number maps, the flash size and the default board-menu options (CDC on boot, LED menu).",
+  "4. Get the origin schematic. Extract its text with 'uv run --with pypdf'. Altium PDFs list net labels but not in pin order, so rasterise the page with 'uv run --with pymupdf' and read each connector symbol pin by pin. Write the header table: position, net name, chip pin, on-board load (LED, pull-up, divider, button).",
+  "5. Cross-check step 3 against step 4. Do LED_BUILTIN and the schematic LED net agree, and what is the LED's polarity? Do the core's default I2C pins agree with the schematic's SDA/SCL labels? Is any core default pin wired to an on-board part or a strapping pin? Every mismatch becomes a conflicts entry.",
+  "6. Open the chip and module datasheets. For each header GPIO read the pin-function table (ADC channel, touch, DAC, 5 V tolerance, flash pin) and the strapping section. Copy the absolute-maximum, recommended-operating and drive-current rows with table and page numbers. Note the NRND/EOL status shown on page 1.",
+  "7. Board-level limits: open the regulator datasheet named on the schematic (NCP1117, RT9193, MC78M05, ME6211) for the maximum input, and the origin maker's statement of the supply range. Show both, labelled.",
+  "8. Geometry from CAD where it exists. Altium PcbDoc: 'uv run --with olefile', parse Components6/Data (SOURCEDESIGNATOR, PATTERN, X, Y, ROTATION, LAYER in mil) and Board6/Data (VX/VY outline vertices); ComponentBodies6 holds OVERALLHEIGHT per body. Gerber RAR: 'uv run --with libarchive-c' to list the archive and read members; take the outline from .GKO and the holes from the Excellon RoundHoles-Plated/NonPlated files (INCH, 2:5, leading zeros, so '-0136' = -1.36 in). Eagle .brd (XML): layer 20 wires give the outline, <elements> give x/y/rot in mm, texts on layers 25/26 give printed labels. Convert everything to mm from the board centre.",
+  "9. With no CAD, use the maker's dimension image (Nologo SuperMini: 18.00 x 22.52 mm, rows 15.24 mm apart; AI-Thinker ESP-01S drawing, spec p10). With no dimension image either (DOIT V1, Blue Pill), use the brief's image-measure method with the 2.54 mm header pitch as the ruler. Say in modelNote which image was used and that the board is measured, not drawn by the maker.",
+  "10. Module footprints: take the module's outline and height from its datasheet figure (WROOM-32 p36; ESP-12E p11) and place the module by measurement or CAD.",
+  "11. Licences: read the LICENSE file or the text printed on each design file. Record whether positions may be read from it and what credit is owed (MIT credit for NodeMCU; attribution and share-alike for Digispark). Copy no vendor image, render or file.",
+  "12. Conflicts: list every place where two primary documents disagree (sizes, supply current, LED pin, revision names, I2C pins), and which one the page follows.",
+  "13. Community banner: fill the category template. 'Community design. No single company makes this board, and boards sold under this name differ. This page follows <reference design> published by <publisher> [n]. Check these on the board in your hand: <items>.' Each item must be backed either by two primary documents showing different values or by a maker statement that variants exist. Never list a seller-reported difference that has no source.",
+  "14. Set checkedOn, and write modelNote stating: which reference design was modelled, whether positions come from CAD, a drawing or a measured image, the assumed board thickness (no source states it), and that clones may differ."
+ ],
+ "licence": "This category has no single licence. NodeMCU DEVKIT V1.0 is under the MIT licence: \"Copyright (c) 2014 NODE MCU TEAM, Vowstar\" (https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/LICENSE). Positions may be read from its CAD; keep the credit. The Digispark design (schematic, layout, concept) is under CC BY-SA 3.0 Unported. That text is printed on the Eagle .brd (layer 49), on the schematic PDF and on the policy page (https://web.archive.org/web/20231220004445/http://digistump.com/wiki/digispark/policy). Digistump reserves the Digispark and Digistump names and logos, and its wiki text is CC BY-NC-SA 3.0. Positions read from the .brd need attribution and raise the same share-alike question as Arduino's files. DOIT's schematics (esp32manual.rar), the VCC-GND Blue Pill schematic and Nologo's pages carry no licence statement, so read facts only and link. AI-Thinker specs say \"Copyright © 2019 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved\". Espressif, ST (DS5319), Microchip (2586Q), onsemi, Richtek and Silicon Labs datasheets are copyright of their makers with no open licence; facts and links only. Code: arduino-esp32 and esp8266/Arduino are LGPL-2.1 (LICENSE.md / LICENSE). The STM32duino variant files are BSD-3-Clause, per their header. The Digistump core headers are LGPL-2.1.",
+ "pitfalls": [
+  "One name, several boards. 'ESP32 DevKit V1' covers DOIT's 30-pin (two 1x15) board and a 2x20-position board. DOIT's own archive holds a schematic for each. 'NodeMCU' covers the official DEVKIT V0.9 and V1.0, AI-Thinker's NodeMCU-8266 v1.2 (CH340G plus an RGB LED) and the 'LoLin v3', which has no primary source at all. Always name the exact reference design on the page.",
+  "The origin makers' sites are dead or unreachable from the build machine (digistump.com, vcc-gnd.com, nologo.tech, docs.ai-thinker.com and its OSS bucket). Use Wayback 'id_' URLs and label them archived. Do not fall back to blog copies.",
+  "Wayback raw bodies can arrive gzip-compressed even when the content type says text/html. Archived images can come back as AVIF. An archived link that looks like a PDF can be a 382-byte redirect stub (the stm32duino wiki copy of the VCC-GND schematic is one). Check the magic bytes (%PDF, PK, Rar!).",
+  "st.com hangs for the generic 'Mozilla/5.0 (doc-check)' user agent. A 'Mozilla/5.0 (X11; Linux x86_64) doc-check' UA plus Accept and Accept-Language headers works. silabs.com returns 403 to the generic UA and 200 to the X11 one.",
+  "The Fedora 7z cannot open RAR (NodeMCU Gerbers, DOIT's esp32manual.rar). Use 'uv run --with libarchive-c', since the system has libarchive.so.13.",
+  "Altium-printed PDFs (NodeMCU, DOIT, VCC-GND) extract net labels out of pin order. Header order must be read from the rasterised connector symbol.",
+  "Variant files can contradict the schematics. On the SuperMini the core puts SDA on GPIO8 and SCL on GPIO9, while Nologo's schematic labels SDA on GPIO4 and SCL on GPIO5, and GPIO8 is also the LED and a strapping pin. The ESP-01 generic variant defaults LED_BUILTIN to 1 while boards.txt's LED menu defaults to 2.",
+  "Printed labels are not vendor pin names: D0-D10 on NodeMCU (D0 = GPIO16), D23/RX2/VP on DOIT, P0-P5 on Digispark, C13/B10/R/3.3/G on Blue Pill. Only CAD silk layers or maker renders source them; for DOIT and Blue Pill, no primary source does.",
+  "Chips and modules are NRND or EOL: ESP32-WROOM-32 (NRND, datasheet v3.8), ESP8266EX (NRND, v7.1), ESP32-C3FN4 (EOL, C3 datasheet v2.5). Boards bought today may carry successor parts. Say so without inventing which.",
+  "Board thickness is stated in no source opened. Assume 1.6 mm and say so in modelNote. The Digispark plugs straight into a USB-A port, so its thickness matters, yet it is still unstated.",
+  "Makers quote regulator absolute maximums as board input ranges (Digispark VIN 7-35 V; NodeMCU 'Max Supply Voltage: 20V'). Show these as maximums, with the regulator datasheet beside them.",
+  "Blogs, pinout sites (mischianti, circuitstate, randomnerdtutorials, espboards.dev, cirkitdesigner) and seller listings are what search returns first for every board here. None of them is a source.",
+  "Community wikis (the STM32duino wiki, STM32-base) are the only place some Blue Pill facts exist: board size, printed labels, regulator variation. They are not maker documents, so the owner must decide whether they may be cited."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "shielded-module-pcb-antenna",
+   "description": "Metal-can Wi-Fi module on a small PCB with a printed antenna at one end, soldered by castellated edge pads",
+   "usedBy": [
+    "ESP32 DevKit V1 (ESP32-WROOM-32)",
+    "NodeMCU (ESP-12E)"
+   ],
+   "typicalSizeMm": "ESP32-WROOM-32 18.00 x 25.50 x 3.10 (Espressif WROOM-32 datasheet v3.8, Fig. 7, p36); ESP-12E 16 x 24 x 3, 2 mm pad pitch (AI-Thinker ESP-12E datasheet, p9/p11); ESP-12F 24 x 16 x 3 (AI-Thinker ESP-12F spec)"
+  },
+  {
+   "kind": "micro-usb-socket",
+   "description": "Micro-B USB receptacle, SMT with 4 shell legs, at one short edge",
+   "usedBy": [
+    "ESP32 DevKit V1",
+    "NodeMCU",
+    "STM32 Blue Pill"
+   ],
+   "typicalSizeMm": "not stated. The NodeMCU Altium footprint USB_MICRO_5S_B has 2 shell-peg holes 4.85 mm apart (Excellon T2, Ø0.70 mm)"
+  },
+  {
+   "kind": "usb-c-socket",
+   "description": "16-pin USB Type-C receptacle overhanging one short edge",
+   "usedBy": [
+    "ESP32-C3 SuperMini"
+   ],
+   "typicalSizeMm": "not stated (Nologo schematic: 'SMD TYPE-C 16P'; the dimension render shows it overhanging the top edge)"
+  },
+  {
+   "kind": "usb-a-pcb-plug",
+   "description": "A narrowed board tongue whose 4 copper fingers form a USB-A plug",
+   "usedBy": [
+    "Digispark ATtiny85"
+   ],
+   "typicalSizeMm": "tongue 9.0 long x 12.03 wide (Digistump Eagle .brd, layer 20 outline: x 0-9, y 3.5-15.53); thickness not stated"
+  },
+  {
+   "kind": "male-pin-header-strip",
+   "description": "Single-row 2.54 mm pitch header, pins pointing down",
+   "usedBy": [
+    "ESP32 DevKit V1 (2x 1x15)",
+    "NodeMCU (2x 1x15)",
+    "STM32 Blue Pill (2x 1x20, plus 1x4 SWD)",
+    "ESP32-C3 SuperMini (2x 1x8)",
+    "Digispark (1x6 plus 1x3)"
+   ],
+   "typicalSizeMm": "pitch 2.54. NodeMCU Altium body OVERALLHEIGHT 335 mil = 8.5 mm; header holes Ø0.889 mm (NodeMCU Excellon T4)"
+  },
+  {
+   "kind": "2x4-pin-header",
+   "description": "Double-row 2.54 mm male header at one end of the module",
+   "usedBy": [
+    "ESP-01 / ESP-01S"
+   ],
+   "typicalSizeMm": "module height including the header is 11.0 (ESP-01 spec V1.2) or 11.2 (ESP-01S spec V1.1)"
+  },
+  {
+   "kind": "2x3-pin-header-with-jumpers",
+   "description": "BOOT0/BOOT1 selection header with two jumper caps",
+   "usedBy": [
+    "STM32 Blue Pill (P1 'Header 3X2')"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "castellated-edge-pads",
+   "description": "Half-hole plated pads on the board edge; can be soldered flat or fitted with headers",
+   "usedBy": [
+    "ESP32-C3 SuperMini (H1/H2, 8 each)",
+    "ESP-12E module edges on NodeMCU"
+   ],
+   "typicalSizeMm": "SuperMini rows 15.24 apart, pitch 2.54 (Nologo dimension image)"
+  },
+  {
+   "kind": "qfn-chip",
+   "description": "Square no-lead package",
+   "usedBy": [
+    "ESP32-C3 SuperMini (ESP32-C3FN4, mounted at 45 degrees)",
+    "ESP-01/01S (ESP8266EX)",
+    "ESP32 DevKit V1 and NodeMCU (CP2102 USB-UART)"
+   ],
+   "typicalSizeMm": "ESP32-C3 QFN32 5 x 5 (ESP32-C3 datasheet v2.5, p1); ESP8266EX QFN32 5 x 5 (ESP8266EX datasheet v7.1, p7); CP2102 QFN28 5 x 5 (Silicon Labs CP2102/9 Rev 1.8, p1)"
+  },
+  {
+   "kind": "lqfp-chip",
+   "description": "Quad flat package with gull-wing leads",
+   "usedBy": [
+    "STM32 Blue Pill (STM32F103C8T6)"
+   ],
+   "typicalSizeMm": "LQFP48 7 x 7 body (ST DS5319 Rev 20, p1)"
+  },
+  {
+   "kind": "soic-8-chip",
+   "description": "8-lead small-outline package",
+   "usedBy": [
+    "Digispark (ATtiny85-20SU, Eagle package SO08-EIAJ / Microchip 8S2)",
+    "ESP-01S (SPI flash, labelled 'SO8W' in the AI-Thinker drawing)"
+   ],
+   "typicalSizeMm": "not extracted; body dimensions are in the Microchip 2586Q 8S2 package drawing"
+  },
+  {
+   "kind": "sop-16-chip",
+   "description": "16-lead USB-serial chip",
+   "usedBy": [
+    "NodeMCU variants with CH340G (AI-Thinker NodeMCU-8266 v1.2; LoLin v3, unsourced)"
+   ],
+   "typicalSizeMm": "not stated (WCH datasheet unreachable from the build machine)"
+  },
+  {
+   "kind": "sot-223-regulator",
+   "description": "3-pin power package with a large tab",
+   "usedBy": [
+    "NodeMCU (NCP1117ST33T3G)",
+    "ESP32 DevKit V1 (NCP1117 per DOIT schematic; package not named there)"
+   ],
+   "typicalSizeMm": "not extracted (outline in the onsemi NCP1117 datasheet, Rev 31)"
+  },
+  {
+   "kind": "sot-23-5-regulator",
+   "description": "Small 5-pin LDO",
+   "usedBy": [
+    "STM32 Blue Pill (RT9193-33)",
+    "ESP32-C3 SuperMini (ME6211C33)"
+   ],
+   "typicalSizeMm": "not extracted (Richtek DS9193-18 lists SOT-23-5)"
+  },
+  {
+   "kind": "dpak-regulator",
+   "description": "TO-252 power package with tab",
+   "usedBy": [
+    "Digispark (MC78M05BDTRKG)"
+   ],
+   "typicalSizeMm": "not extracted (onsemi MC78M00 datasheet, DPAK-3)"
+  },
+  {
+   "kind": "tactile-button-smd",
+   "description": "Small SMT push button (RST/EN, BOOT/FLASH)",
+   "usedBy": [
+    "NodeMCU (2x C&K PTS820)",
+    "ESP32 DevKit V1 (EN, BOOT)",
+    "STM32 Blue Pill (RESET)",
+    "ESP32-C3 SuperMini (BOOT, RST)"
+   ],
+   "typicalSizeMm": "SuperMini 3 x 4 x 2 ('SMD KEY 3*4*2' in Nologo schematic); others not stated"
+  },
+  {
+   "kind": "led-0603",
+   "description": "Chip LED, power or user",
+   "usedBy": [
+    "NodeMCU (LED1 0603 blue)",
+    "Digispark (PWR and LED, LED-0603)",
+    "ESP32-C3 SuperMini (red PWR and blue IO8, 0603)",
+    "ESP32 DevKit V1 (red PWR, blue GPIO2; package not stated)",
+    "STM32 Blue Pill (D1 PWR, D2 PC13; package not stated)",
+    "ESP-01S (blue)"
+   ],
+   "typicalSizeMm": "1.6 x 0.8 x 0.6 (NodeMCU README BOM, LED1)"
+  },
+  {
+   "kind": "crystal-smd",
+   "description": "Quartz crystal",
+   "usedBy": [
+    "ESP32-C3 SuperMini (40 MHz, SMD 3225)",
+    "STM32 Blue Pill (8 MHz Y2 and 32.768 kHz Y3)",
+    "ESP-01S (26 MHz)"
+   ],
+   "typicalSizeMm": "SuperMini 3.2 x 2.5 ('SMD 3325 40M' in Nologo schematic, i.e. the 3225 size); others not stated"
+  },
+  {
+   "kind": "chip-antenna",
+   "description": "Ceramic chip antenna at one short edge",
+   "usedBy": [
+    "ESP32-C3 SuperMini (A1)"
+   ],
+   "typicalSizeMm": "not stated (shown in the Nologo render along the bottom edge)"
+  },
+  {
+   "kind": "pcb-trace-antenna-area",
+   "description": "Meander antenna etched on the board, with no parts on it",
+   "usedBy": [
+    "ESP-01 / ESP-01S"
+   ],
+   "typicalSizeMm": "not stated (visible in the AI-Thinker ESP-01S drawing, spec p10)"
+  },
+  {
+   "kind": "tantalum-capacitor",
+   "description": "Molded SMT capacitor",
+   "usedBy": [
+    "NodeMCU (C2 100 uF, case B)"
+   ],
+   "typicalSizeMm": "3.5 x 2.8 (case B 3528; NodeMCU README BOM and Altium footprint description)"
+  },
+  {
+   "kind": "sot-23-transistor",
+   "description": "Small 3-pin transistor, used for the auto-reset/auto-program circuit",
+   "usedBy": [
+    "NodeMCU (VT1/VT2 S8050)",
+    "ESP32 DevKit V1 (VT1/VT2 S8050)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "sod-diode",
+   "description": "Small two-terminal diode (Schottky or Zener)",
+   "usedBy": [
+    "NodeMCU (D1 SOD-323)",
+    "Digispark (D3 MBR0520LT SOD-123; D1/D2 3.6 V Zener SOD-323)",
+    "ESP32-C3 SuperMini (BAT60J SOD-323)",
+    "ESP32 DevKit V1 (SS14; package not stated)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "mounting-hole",
+   "description": "Unplated hole",
+   "usedBy": [
+    "NodeMCU (4 holes)"
+   ],
+   "typicalSizeMm": "Ø2.921 (NodeMCU Excellon NonPlated T5)"
+  }
+ ],
+ "boards": [
+  {
+   "name": "ESP32 DevKit V1 (30-pin, \"DOIT\")",
+   "variantToModel": "Model DOIT's 30-pin layout: two 1x15 headers, ESP32-WROOM-32 module, CP2102, NCP1117, SS14 diode, S8050 auto-reset, EN and BOOT buttons, red power LED, blue LED on GPIO2. It is drawn in 'esp32_Schematic Prints.pdf' (2017-02-14, DOIT title block) inside DOIT's own esp32manual.rar. It is the only first-party document for the board, and it matches the arduino-esp32 'DOIT ESP32 DEVKIT V1' variant. The same RAR also holds 'ESP32V2.pdf' ('ESP32-Bit.SchDoc', 2017-12-16), a 2x20-position layout with flash pins on the headers. That is a different board and should not be merged into this one.",
+   "sources": [
+    {
+     "label": "DOIT esp32manual.rar (two schematics plus Espressif CN TRM), raw file",
+     "url": "https://raw.githubusercontent.com/SmartArduino/ESPboard/master/esp32manual.rar",
+     "kind": "schematic",
+     "format": "RAR (open with libarchive) containing Altium-printed PDFs",
+     "authorityFor": "Header J1/J2 order (J1: VIN, GND, GPIO13, 12, 14, 27, 26, 25, 33, 32, 35, 34, VN, VP, EN; J2: 3V3, GND, GPIO15, 2, 4, RX2/16, TX2/17, 5, 18, 19, 21, RX0, TX0, 22, 23, pin 1 at the USB end), on-board parts and wiring, blue LED on GPIO2 via 1k (lit when high)",
+     "opened": true
+    },
+    {
+     "label": "DOIT (SmartArduino) ESPboard repository",
+     "url": "https://github.com/SmartArduino/ESPboard",
+     "kind": "repository",
+     "format": "GitHub HTML",
+     "authorityFor": "Provenance: DOIT's GitHub account hosting the schematic RAR",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variants/doitESP32devkitV1/pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/doitESP32devkitV1/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "LED_BUILTIN=2; TX=1, RX=3; SDA=21, SCL=22; SS=5, MOSI=23, MISO=19, SCK=18; A0, A3-A7, A10-A19 to GPIO map; T0-T9; DAC1=25, DAC2=26",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 boards.txt (esp32doit-devkit-v1 entry)",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "Board id, name 'DOIT ESP32 DEVKIT V1', flash 4MB, 240 MHz, variant doitESP32devkitV1",
+     "opened": true
+    },
+    {
+     "label": "ESP32-WROOM-32 Datasheet v3.8 (NRND)",
+     "url": "https://documentation.espressif.com/esp32-wroom-32_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 46 pages",
+     "authorityFor": "Module pin definitions (p9-10, GPIO6-11 wired to flash), boot configuration, module dimensions 18.00 x 25.50 x 3.10 mm (Fig. 7, p36)",
+     "opened": true
+    },
+    {
+     "label": "ESP32 Series Datasheet v5.3",
+     "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 78 pages",
+     "authorityFor": "Absolute maximum ratings (Table 5-1, p51, cumulative IO output 1200 mA), IO drive (p52), ADC, touch and DAC functions, strapping pins, input-only GPIO34-39",
+     "opened": true
+    },
+    {
+     "label": "Silicon Labs CP2102/9 datasheet Rev 1.8",
+     "url": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf",
+     "kind": "datasheet",
+     "format": "PDF (needs a browser-like UA)",
+     "authorityFor": "USB-UART part, QFN28 5x5 mm",
+     "opened": true
+    },
+    {
+     "label": "onsemi NCP1117 datasheet Rev 31",
+     "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Regulator input absolute maximum 20 V, 1 A",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/doitESP32devkitV1/pins_arduino.h holds LED_BUILTIN 2, the Serial pins (1/3), I2C (21/22), SPI (5/23/19/18), the A-number and T-number maps and DAC1/2. The number used in code is the GPIO number. A1/A2 (GPIO37/38) are absent because those pins are not broken out. Board entry: esp32doit-devkit-v1 in boards.txt.",
+   "positionsFrom": "none (image-measure). DOIT publishes no CAD or dimension drawing, and DOIT's current site (doit.am) no longer lists the board. Only the module outline is sourced (WROOM-32 datasheet, p36). Measure the board outline, header rows, USB, buttons, LEDs, CP2102 and regulator from a straight-on image using the 2.54 mm header pitch, and say in modelNote that no first-party image exists.",
+   "size": "not stated by DOIT. The ESP32-WROOM-32 module is 18.00 x 25.50 x 3.10 mm (Espressif). The board outline and row spacing must be measured.",
+   "headers": "2 headers, 1x15 each, 2.54 mm pitch, male pins down, along the two long edges. J1 runs VIN to EN and J2 runs 3V3 to GPIO23; in both, pin 1 (VIN, 3V3) is at the USB end (DOIT schematic). No primary source gives the row spacing or which side J1 sits on, so read them from an image.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi + Bluetooth module",
+     "partNumber": "ESP32-WROOM-32 (schematic symbol 'ESP32', 38 pads)",
+     "shapeKind": "shielded-module-pcb-antenna",
+     "source": "DOIT schematic; Espressif ESP32-WROOM-32 datasheet v3.8"
+    },
+    {
+     "name": "USB-to-UART bridge",
+     "partNumber": "CP2102",
+     "shapeKind": "qfn-chip",
+     "source": "DOIT schematic; Silicon Labs CP2102/9 Rev 1.8"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "NCP1117 (package not stated)",
+     "shapeKind": "sot-223-regulator",
+     "source": "DOIT schematic; onsemi NCP1117"
+    },
+    {
+     "name": "USB input diode",
+     "partNumber": "SS14",
+     "shapeKind": "sod-diode",
+     "source": "DOIT schematic"
+    },
+    {
+     "name": "Auto-reset transistors",
+     "partNumber": "S8050 x2",
+     "shapeKind": "sot-23-transistor",
+     "source": "DOIT schematic"
+    },
+    {
+     "name": "EN and BOOT (FLASH, GPIO0) buttons",
+     "partNumber": "not stated",
+     "shapeKind": "tactile-button-smd",
+     "source": "DOIT schematic"
+    },
+    {
+     "name": "Power LED (red) and user LED (blue, GPIO2)",
+     "partNumber": "not stated",
+     "shapeKind": "led-0603",
+     "source": "DOIT schematic"
+    },
+    {
+     "name": "Micro-USB socket",
+     "partNumber": "USB_Micro",
+     "shapeKind": "micro-usb-socket",
+     "source": "DOIT schematic"
+    }
+   ],
+   "traps": [
+    "The name 'ESP32 DevKit V1' also covers DOIT's 2x20-position layout, which DOIT's own RAR contains as 'ESP32V2.pdf'. Check the pin count before trusting the page.",
+    "Printed labels (D23, RX2, TX0, VP, VN) differ from GPIO names. Code uses the GPIO number (variant file). No primary source gives the silkscreen text.",
+    "GPIO34, 35, 36 (VP) and 39 (VN) are input only, with no pull-ups (ESP32 datasheet).",
+    "Strapping pins on the headers are GPIO0 (BOOT button), GPIO2 (blue LED), GPIO5, GPIO12 and GPIO15 (ESP32 datasheet, strapping section). Pulling GPIO12 high at reset changes the flash voltage.",
+    "The blue LED sits on GPIO2, which is also a strapping pin and a touch/ADC2 pin (DOIT schematic; variant LED_BUILTIN=2).",
+    "ADC2 pins (GPIO0, 2, 4, 12-15, 25-27) cannot be read while Wi-Fi is on. Source: ESP-IDF ADC documentation, already collected for the DevKitC in research/board-sources.json.",
+    "VIN reaches the regulator through an SS14 diode from USB. NCP1117's absolute-maximum input is 20 V, but DOIT states no input range.",
+    "ESP32-WROOM-32 is NRND (datasheet v3.8), so boards sold today may carry a different module."
+   ],
+   "revisionsAndConflicts": [
+    "DOIT's archive holds two different ESP32 schematics (30-pin with 1x15 headers; 'ESP32-Bit' with 1x20 headers), and neither is titled 'DEVKIT V1'. The 30-pin drawing reuses an ESP-12E title block dated 2014-04-13, version V0.",
+    "The variant defines A0, A3-A7 and A10-A19 but not A1/A2. This is consistent with GPIO37/38 not being on the headers.",
+    "The ESP32-WROOM-32 datasheet says flash pins GPIO6-11 are not for other uses. The 30-pin board does not expose them, while the 2x20 'ESP32-Bit' layout does (SD2, SD3, CMD, CLK, SD0, SD1)."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "No dimension drawing, CAD or first-party photo exists, so the outline and part positions must be measured from an image the owner supplies or approves.",
+    "Printed silkscreen labels have no primary source."
+   ]
+  },
+  {
+   "name": "NodeMCU ESP8266 (ESP-12E, v2 \"Amica\" and v3 \"LoLin\")",
+   "variantToModel": "Model the official NodeMCU DEVKIT V1.0 (ESP-12E, CP2102, NCP1117, 25.40 x 48.26 mm) from nodemcu/nodemcu-devkit-v1.0. It is the only layout with a complete primary record: schematic, Altium PCB, Gerbers, pin map and BOM, under MIT. The 'v2' boards follow this layout, though 'v2' is seller naming that the repository does not use; it names the boards DEVKIT V0.9 and V1.0. The 'v3 LoLin' layout (CH340G, wider board, VU/GND in place of the RSV pins) has no primary source. Treat it as a variation described in text, not a second model, unless the owner accepts secondary sources.",
+   "sources": [
+    {
+     "label": "nodemcu/nodemcu-devkit-v1.0 repository (README with BOM)",
+     "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0",
+     "kind": "repository",
+     "format": "GitHub; README.md lists designators and values",
+     "authorityFor": "Design identity (ESP-12E, 4 MB flash), BOM values, file list",
+     "opened": true
+    },
+    {
+     "label": "NODEMCU_DEVKIT_V1.0.PDF schematic (9 pages)",
+     "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/NODEMCU_DEVKIT_V1.0.PDF",
+     "kind": "schematic",
+     "format": "Altium-printed PDF",
+     "authorityFor": "ESP-12 core and boot note (GPIO15 low, GPIO2 high, GPIO0 selects flash mode); CP2102 and S8050 auto-program; power NCP1117ST33T3G ('Working Output 3.3V 800mA, Max Supply Voltage 20V'); IO connector J1/J2; KEY/LED page (LED1 blue on GPIO16 via 470R; RST and FLASH keys); ADC divider R13 220k / R14 100k",
+     "opened": true
+    },
+    {
+     "label": "NODEMCU_DEVKIT_V1.0.PcbDoc (Altium PCB)",
+     "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/NODEMCU_DEVKIT_V1.0.PcbDoc",
+     "kind": "cad",
+     "format": "Altium binary (OLE); read with olefile",
+     "authorityFor": "Outline 1000 x 1900 mil with 90 mil corner arcs (Board6); every part's designator, footprint, X/Y (mil), rotation and layer (Components6), e.g. U1 ESP_12_E_L, U2 CP2102, U4 SOT-223, U3 USB_MICRO_5S_B, S1/S2 PTS820, J1/J2 on BOTTOM; body heights (ComponentBodies6 OVERALLHEIGHT)",
+     "opened": true
+    },
+    {
+     "label": "NODEMCU_DEVKIT_V1.0_GERBER_V4.rar",
+     "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/NODEMCU_DEVKIT_V1.0_GERBER_V4.rar",
+     "kind": "cad",
+     "format": "RAR of Gerber RS-274X plus Excellon (INCH 2:5 LZ)",
+     "authorityFor": "Outline (.GKO) x +/-12.70 mm, y +11.43 to -36.83 mm; header holes Ø0.889 at x +/-11.43 mm, 15 per row from y +5.08 to -30.48 mm (centred on the board); 4 NPTH Ø2.921 at (+/-10.414, +9.144 / -34.544) mm, i.e. +/-21.84 mm from centre; USB shell pegs Ø0.699 at (+/-2.426, -32.258)",
+     "opened": true
+    },
+    {
+     "label": "NODEMCU_DEVKIT_V1.0_PINMAP.png",
+     "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/Documents/NODEMCU_DEVKIT_V1.0_PINMAP.png",
+     "kind": "pinout",
+     "format": "PNG",
+     "authorityFor": "Printed header order. Left: A0, RSV, RSV, SD3, SD2, SD1, CMD, SD0, CLK, GND, 3V3, EN, RST, GND, Vin. Right: D0-D4, 3V3, GND, D5-D10, GND, 3V3. Note that D0 (GPIO16) has no interrupt, PWM, I2C or OneWire",
+     "opened": true
+    },
+    {
+     "label": "LICENSE (MIT)",
+     "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/LICENSE",
+     "kind": "other",
+     "format": "text",
+     "authorityFor": "Licence of the design files",
+     "opened": true
+    },
+    {
+     "label": "nodemcu/nodemcu-devkit (DEVKIT V0.9, 'This is history')",
+     "url": "https://github.com/nodemcu/nodemcu-devkit",
+     "kind": "repository",
+     "format": "GitHub",
+     "authorityFor": "The earlier V0.9 (ESP-12) board, for the revision note",
+     "opened": true
+    },
+    {
+     "label": "esp8266/Arduino variants/nodemcu/pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/nodemcu/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "D0-D10 to GPIO map (D0=16, D1=5, D2=4, D3=0, D4=2, D5=14, D6=12, D7=13, D8=15, D9=3, D10=1); SDA=4, SCL=5; LED_BUILTIN 2, LED_BUILTIN_AUX 16",
+     "opened": true
+    },
+    {
+     "label": "esp8266/Arduino variants/generic/common.h",
+     "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/generic/common.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "SPI SS=15, MOSI=13, MISO=12, SCK=14; A0=17; PWM on all pins except the flash pins",
+     "opened": true
+    },
+    {
+     "label": "esp8266/Arduino boards.txt (nodemcuv2)",
+     "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "'NodeMCU 1.0 (ESP-12E Module)', 4MB flash options, LED menu 2/16",
+     "opened": true
+    },
+    {
+     "label": "ESP8266 Arduino Core docs, Boards",
+     "url": "https://arduino-esp8266.readthedocs.io/en/latest/boards.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "NodeMCU 1.0 description (CP2102, NCP1117, blue LED GPIO16, 220k/100k ADC divider, ESP-12E LED on GPIO2); boot-mode table for GPIO0/2/15",
+     "opened": true
+    },
+    {
+     "label": "ESP8266EX Datasheet v7.1 (NRND)",
+     "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 31 pages",
+     "authorityFor": "TOUT ADC 0-1.0 V (p22), IMAX 12 mA (p24), strapping list (p28), QFN32 5x5",
+     "opened": true
+    },
+    {
+     "label": "AI-Thinker ESP-12E datasheet (archived copy)",
+     "url": "https://web.archive.org/web/20251206202942id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp12e_datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 18 pages",
+     "authorityFor": "Module 16 x 24 x 3 mm, 2 mm pad pitch, 4 MB flash (p9, p11)",
+     "opened": true
+    },
+    {
+     "label": "AI-Thinker ESP-12F spec (archived copy)",
+     "url": "https://web.archive.org/web/20251206134747id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp-12f_product_specification_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 15 pages",
+     "authorityFor": "ESP-12F 24 x 16 x 3 mm; peak 500 mA (p6); the successor module found on newer boards",
+     "opened": true
+    },
+    {
+     "label": "AI-Thinker NodeMCU-8266 V1.2 (CH340) schematic, 2020 (archived copy)",
+     "url": "https://web.archive.org/web/20260206133907id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp8266/boards/nodemcu-8266_v1.2_ch340%E4%B8%B2%E5%8F%A3%E8%8A%AF%E7%89%87_%E5%BC%80%E5%8F%91%E6%9D%BF%E5%8E%9F%E7%90%86%E5%9B%BE.pdf",
+     "kind": "schematic",
+     "format": "Altium-printed PDF",
+     "authorityFor": "Primary evidence that a module maker sells a 'NodeMCU' with a CH340G (12 MHz crystal) and an RGB5050 LED on GPIO2/4/5, i.e. a sourced variation for the banner",
+     "opened": true
+    },
+    {
+     "label": "AI-Thinker ESP8266 docs index (archived copy)",
+     "url": "https://web.archive.org/web/20251206143735id_/https://docs.ai-thinker.com/en/esp8266/",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Where AI-Thinker's ESP-12E/12F/NodeMCU documents live (aithinker-static OSS bucket)",
+     "opened": true
+    },
+    {
+     "label": "Silicon Labs CP2102/9 datasheet Rev 1.8",
+     "url": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "USB-UART QFN28 5x5; VREGIN 4.0-5.25 V",
+     "opened": true
+    },
+    {
+     "label": "onsemi NCP1117 datasheet Rev 31",
+     "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Input absolute maximum 20 V (p2), matching the schematic's 'Max Supply Voltage 20V'",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/nodemcu/pins_arduino.h gives the D-number to GPIO map, SDA/SCL and LED_BUILTIN/LED_BUILTIN_AUX. https://raw.githubusercontent.com/esp8266/Arduino/master/variants/generic/common.h, which it includes, gives the SPI pins and A0. Board entry: nodemcuv2 in boards.txt.",
+   "positionsFrom": "cad. Read Components6/Data and Board6/Data of NODEMCU_DEVKIT_V1.0.PcbDoc with olefile (mil, ORIGIN 3079.96/3523.33, board centre at X 3079.96, Y 3023.33 mil). Read exact hole positions from the Excellon files in GERBER_V4.rar (centre the outline: y +11.43 to -36.83 mm, so the centre is y -12.70 mm). Heights come from ComponentBodies6 OVERALLHEIGHT (header pins 335 mil).",
+   "size": "25.40 x 48.26 mm, corner radius 2.29 mm (Gerber .GKO and Altium Board6, 1000 x 1900 mil). Thickness not stated.",
+   "headers": "2 headers, 1x15 each (THT_Male_P_1x15), 2.54 mm pitch, male pins down (placed on the bottom layer), along the long edges. Rows are 22.86 mm apart (x = +/-11.43 mm) and centred lengthwise (+/-17.78 mm). Plus 4 corner mounting holes Ø2.92.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi module",
+     "partNumber": "AI-Thinker ESP-12E (ESP8266EX, 4 MB)",
+     "shapeKind": "shielded-module-pcb-antenna",
+     "source": "Schematic p2; Altium U1 ESP_12_E_L; AI-Thinker ESP-12E datasheet"
+    },
+    {
+     "name": "USB-to-UART bridge",
+     "partNumber": "CP2102",
+     "shapeKind": "qfn-chip",
+     "source": "Schematic p3; Altium U2"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "NCP1117ST33T3G",
+     "shapeKind": "sot-223-regulator",
+     "source": "Schematic p4; Altium U4 SOT-223"
+    },
+    {
+     "name": "Micro-USB socket",
+     "partNumber": "USB_Micro_5S_B",
+     "shapeKind": "micro-usb-socket",
+     "source": "Altium U3"
+    },
+    {
+     "name": "RST and FLASH buttons",
+     "partNumber": "C&K PTS820 (SMT_SW_PTS_820)",
+     "shapeKind": "tactile-button-smd",
+     "source": "Altium S1/S2; schematic p6"
+    },
+    {
+     "name": "User LED (blue, GPIO16)",
+     "partNumber": "LED1 0603",
+     "shapeKind": "led-0603",
+     "source": "Schematic p6; README BOM"
+    },
+    {
+     "name": "Auto-program transistors",
+     "partNumber": "S8050 x2",
+     "shapeKind": "sot-23-transistor",
+     "source": "Schematic p3; Altium VT1/VT2"
+    },
+    {
+     "name": "Bulk capacitor",
+     "partNumber": "C2 100 uF TAJB107M006RNJ (case B)",
+     "shapeKind": "tantalum-capacitor",
+     "source": "Schematic p2; README BOM"
+    },
+    {
+     "name": "Input Schottky",
+     "partNumber": "D1 1N5819/SS14 class, SOD-323 footprint",
+     "shapeKind": "sod-diode",
+     "source": "Schematic p4; Altium D1"
+    }
+   ],
+   "traps": [
+    "The board prints D-numbers that are not GPIO numbers (D4 = GPIO2, D0 = GPIO16). The variant file and the official pin map give the mapping.",
+    "A0 on the board goes through a 220k/100k divider, so the board pin accepts about 0-3.2 V while the chip's TOUT accepts 0-1.0 V (schematic p7; ESP8266EX datasheet p22). Never quote the chip range for the board pin.",
+    "GPIO0 (D3), GPIO2 (D4) and GPIO15 (D8) are boot strapping pins: GPIO15 must be low and GPIO2 high at boot (schematic p2 note; Arduino docs boot table).",
+    "D0/GPIO16 has no PWM, I2C or interrupt (official pin map note). It is the deep-sleep wake pin and drives the board LED.",
+    "The SD0-SD3, CMD and CLK pins go to the module's flash. The official pin map labels them MOSI, CS, MISO and SCLK, which invites misuse; mark them do-not-use.",
+    "There are two LEDs: the board LED on GPIO16 and the module LED on GPIO2. The core's LED_BUILTIN is 2, and a boards.txt menu offers 16.",
+    "Pin drive is IMAX 12 mA (ESP8266EX datasheet p24), lower than on many boards beginners know."
+   ],
+   "revisionsAndConflicts": [
+    "The repository calls the boards DEVKIT V0.9 (ESP-12, nodemcu-devkit) and V1.0 (ESP-12E). The names 'v1/v2/v3' are seller usage with no primary definition.",
+    "The repo holds several Gerber sets (at least V1, V3 and V4); V4 was used here. Schematic pages are dated a mix of 0.9 and 1.0 (2014-11-20 to 2015-01-28).",
+    "AI-Thinker's own 'NodeMCU-8266 V1.2' (2020) uses a CH340G and an RGB LED on GPIO2/4/5 instead of the CP2102 and blue GPIO16 LED. Same name, different board.",
+    "LoLin 'v3' (CH340G, wider, VU and GND where the RSV pins were) has no primary source; WEMOS documents nothing for it.",
+    "ESP-12E is no longer listed by AI-Thinker; its successor ESP-12F (24 x 16 x 3 mm) appears on newer boards. ESP8266EX is NRND (v7.1)."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "The LoLin v3 layout cannot be sourced. The owner must decide whether to skip it, show it as text only, or allow secondary sources.",
+    "docs.ai-thinker.com and its OSS bucket do not answer from the build machine, so AI-Thinker documents are cited as Wayback copies."
+   ]
+  },
+  {
+   "name": "STM32 Blue Pill (STM32F103C8T6)",
+   "variantToModel": "Model the VCC-GND (源地工作室, www.vcc-gnd.com) 'STM32F103C8T6核心板' dated 2016-01-26: RT9193-33 regulator, R10 4.7k on the USB D+ line, LED D2 on PC13, BOOT 2x3 jumper header, 1x4 SWD header, two 1x20 headers. Its schematic is the one the STM32duino wiki called the original and the one STM32-base hosts. VCC-GND's own resource post is archived, but its attachments (PCB and dimension-drawing RARs) are not.",
+   "sources": [
+    {
+     "label": "VCC-GND STM32F103C8T6 core board schematic (copy hosted by STM32-base)",
+     "url": "https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F103C8T6-Blue_Pill.pdf",
+     "kind": "schematic",
+     "format": "Altium-printed PDF, 1 page, VCC-GND title block, 2016/1/26",
+     "authorityFor": "Header P3 pins 1-20 (VBAT, PC13, PC14, PC15, PA0-PA7, PB0, PB1, PB10, PB11, NRST, 3V3, GND, GND); P4 pins 20 down to 1 (PB12-PB15, PA8-PA12, PA15, PB3-PB9, 5V, GND, 3V3); P1 BOOT0/BOOT1 3x2; P2 SWD (3V3, SWDIO, SWCLK, GND); RT9193-33; R10 4.7k from PA12 to 5V; D2 LED on PC13 via 510R from 3V3 (lit when low); 8 MHz and 32.768 kHz crystals",
+     "opened": true
+    },
+    {
+     "label": "VCC-GND resource thread for the STM32F103C8T6 board (archived 2016)",
+     "url": "https://web.archive.org/web/20160608083647/http://www.vcc-gnd.com/read.php?tid=369&fid=6",
+     "kind": "product-page",
+     "format": "HTML (Chinese)",
+     "authorityFor": "Maker provenance; lists the PCB and dimension-drawing RAR attachments (aid 448/449), which are not archived",
+     "opened": true
+    },
+    {
+     "label": "STM32duino wiki, Blue Pill (archived 2019)",
+     "url": "https://web.archive.org/web/20190527040051/http://wiki.stm32duino.com:80/index.php?title=Blue_Pill",
+     "kind": "reference",
+     "format": "HTML (community wiki)",
+     "authorityFor": "Dimensions 53.0 x 22.5 mm; regulator RT9193-33 (300 mA); PC13 LED lights when low; R10 should be 1.5k (ships 10k or 4.7k); no diode between USB 5V and VIN; analog supply tied to digital supply",
+     "opened": true
+    },
+    {
+     "label": "STM32-base, Blue Pill board page",
+     "url": "https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html",
+     "kind": "reference",
+     "format": "HTML (community project)",
+     "authorityFor": "Printed header labels (VB, C13, A0, B10, R, 3.3, G), size 23 x 53 mm, a sample with TX6211B regulator, warnings (5V pins tied to USB 5V, wrong D+ resistor)",
+     "opened": true
+    },
+    {
+     "label": "STM32duino variant_PILL_F103Cx.h",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.h",
+     "kind": "code",
+     "format": "C header (BSD-3-Clause)",
+     "authorityFor": "Pin numbers (PB9=0 ... PC15=19, PA0-PB1 = A0-A9, PB10=30, PB11=31, PB2=32, PA13=33, PA14=34); LED_BUILTIN PC13 for BLUEPILL; SPI PA4/PA7/PA6/PA5; I2C SDA PB7, SCL PB6; Serial PA10/PA9",
+     "opened": true
+    },
+    {
+     "label": "STM32duino variant_PILL_F103Cx.cpp",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.cpp",
+     "kind": "code",
+     "format": "C++",
+     "authorityFor": "Digital pin to port map array",
+     "opened": true
+    },
+    {
+     "label": "STM32duino boards.txt (GenF1.menu.pnum.BLUEPILL_F103C8)",
+     "url": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "Board 'BluePill F103C8', 64 KB flash / 20 KB RAM limits; separate BLUEPILL_F103C6 and _CB entries",
+     "opened": true
+    },
+    {
+     "label": "ST DS5319 Rev 20 (July 2025) STM32F103x8/xB datasheet",
+     "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 114 pages (needs a browser-like UA and Accept headers)",
+     "authorityFor": "Table 5 pin definitions with the FT (5 V tolerant) column (p28-33); note 5 on PC13-15 (3 mA sink, 2 MHz, 30 pF; p33); Table 6 voltage and Table 7 current absolute maximums, 25 mA per pin (p37); Table 9 operating conditions (p38); LQFP48 7 x 7 mm",
+     "opened": true
+    },
+    {
+     "label": "ST STM32F103C8 product page",
+     "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Chip identity and document index",
+     "opened": true
+    },
+    {
+     "label": "Richtek RT9193 datasheet DS9193-18",
+     "url": "https://www.richtek.com/assets/product_file/RT9193/DS9193-18.pdf",
+     "kind": "datasheet",
+     "format": "PDF (redirects to richtek.com/content/dam/...)",
+     "authorityFor": "300 mA LDO, input absolute maximum 6 V, SOT-23-5",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.h defines the pin numbers, LED_BUILTIN (PC13 when ARDUINO_BLUEPILL_F103C8, otherwise PB12 for Black Pill), the default SPI, I2C and Serial pins, and NUM_ANALOG_INPUTS 10. The .cpp beside it holds the pin array. boards.txt: GenF1.menu.pnum.BLUEPILL_F103C8, variant_h=variant_PILL_F103Cx.h. In code, use the PA0-style names.",
+   "positionsFrom": "none (image-measure). VCC-GND's PCB and dimension drawings were RAR attachments that the Wayback Machine did not keep. Measure from a straight-on image using the 2.54 mm header pitch. The only first-party-adjacent images are STM32-base photos, which are community content, so the owner must approve their use.",
+   "size": "53.0 x 22.5 mm (STM32duino wiki, archived) against 23 x 53 mm (STM32-base). No maker figure. Thickness not stated.",
+   "headers": "2 headers, 1x20 each (P3, P4), 2.54 mm pitch, male pins down, along the long edges. A 1x4 SWD header (P2) sits at the short edge opposite the USB. A 2x3 BOOT0/BOOT1 jumper header (P1) sits on top. Row spacing not stated by any primary source.",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "STM32F103C8T6",
+     "shapeKind": "lqfp-chip",
+     "source": "VCC-GND schematic U2; ST DS5319"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "RT9193-33",
+     "shapeKind": "sot-23-5-regulator",
+     "source": "VCC-GND schematic U1; Richtek DS9193-18"
+    },
+    {
+     "name": "Main crystal",
+     "partNumber": "8 MHz (Y2)",
+     "shapeKind": "crystal-smd",
+     "source": "VCC-GND schematic"
+    },
+    {
+     "name": "RTC crystal",
+     "partNumber": "32.768 kHz (Y3)",
+     "shapeKind": "crystal-smd",
+     "source": "VCC-GND schematic"
+    },
+    {
+     "name": "Micro-USB socket",
+     "partNumber": "USB-micro (U3)",
+     "shapeKind": "micro-usb-socket",
+     "source": "VCC-GND schematic"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "not stated",
+     "shapeKind": "tactile-button-smd",
+     "source": "VCC-GND schematic"
+    },
+    {
+     "name": "BOOT jumpers",
+     "partNumber": "Header 3X2 (P1)",
+     "shapeKind": "2x3-pin-header-with-jumpers",
+     "source": "VCC-GND schematic"
+    },
+    {
+     "name": "SWD header",
+     "partNumber": "P2, 1x4",
+     "shapeKind": "male-pin-header-strip",
+     "source": "VCC-GND schematic"
+    },
+    {
+     "name": "Power LED and PC13 LED",
+     "partNumber": "D1, D2 (510R 0603 resistors)",
+     "shapeKind": "led-0603",
+     "source": "VCC-GND schematic"
+    }
+   ],
+   "traps": [
+    "The PC13 LED lights when the pin is LOW. PC13-PC15 can sink only about 3 mA, at no more than 2 MHz (DS5319 Table 5 note 5, p33).",
+    "The USB D+ pull-up R10 is 4.7k to 5V on the VCC-GND schematic, where USB needs 1.5k to 3.3V. Native USB may fail on some computers (STM32duino wiki).",
+    "The 5V pins connect straight to USB 5V with no diode. Do not power from USB and an external 5V supply at the same time (STM32duino wiki; STM32-base).",
+    "RT9193 is a 300 mA part with a 6 V absolute-maximum input (Richtek). Never feed more than 6 V into the 5V pin.",
+    "Only pins marked FT in DS5319 Table 5 are 5 V tolerant. The PA0-PA7 and PB0-PB1 analog-capable pins are not.",
+    "PA11/PA12 are the USB data lines. PA13/PA14 (SWD) are on the SWD header, not the long headers. PB2 is BOOT1 and reachable only through the jumper.",
+    "The board ships with no USB bootloader. Upload with an ST-Link through SWD, or over serial on PA9/PA10 with BOOT0=1.",
+    "The core offers BluePill F103C6 (32 KB) and F103CB (128 KB) entries, so the chip on a given board may differ."
+   ],
+   "revisionsAndConflicts": [
+    "Board size: 53.0 x 22.5 mm (STM32duino wiki) against 23 x 53 mm (STM32-base).",
+    "R10 is 4.7k in the VCC-GND schematic. The STM32duino wiki says boards ship with 10k or 4.7k and that 1.5k is correct.",
+    "Regulator: RT9193-33 (VCC-GND schematic, STM32duino wiki) against TX6211B on STM32-base's sample.",
+    "The core variant is shared with the Black Pill F103 (LED PB12); the Blue Pill LED is selected only by ARDUINO_BLUEPILL_F103C8/CB.",
+    "Clone microcontrollers on Blue Pills are widely reported, but no primary source documents them. Do not state this as fact."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "No dimension drawing or CAD can be retrieved; the outline and parts must be measured from an image the owner approves.",
+    "Printed labels and board size exist only on community sites (STM32-base, the STM32duino wiki). The owner must decide whether those may be cited."
+   ]
+  },
+  {
+   "name": "ESP32-C3 SuperMini",
+   "variantToModel": "Model the Nologo (WMNologo) 'ESP32C3 SuperMini'. It is the only maker that publishes a schematic, a dimension drawing and a spec list for the board. arduino-esp32 carries a dedicated variant under the same name ('Nologo ESP32C3 Super Mini'). Its parts: ESP32-C3FN4 (built-in 4 MB flash), ME6211C33, BAT60J, 40 MHz crystal, chip antenna, USB-C, BOOT and RST buttons, red PWR LED, blue LED on GPIO8; board 18.00 x 22.52 mm.",
+   "sources": [
+    {
+     "label": "Nologo ESP32C3SuperMini Getting Started (EN, archived 2026-06-23)",
+     "url": "https://web.archive.org/web/20260623152026/https://www.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Specs (ESP32C3FN4, 4 MB flash, 22.52 x 18 mm, 11 GPIO, blue LED GPIO8); external power 3.3-6 V on the 5V pin and never together with USB; download-mode procedure; 'press Reset after upload'; 'set USB CDC On Boot = Enabled'",
+     "opened": true
+    },
+    {
+     "label": "Nologo dimension drawing (archived image)",
+     "url": "https://web.archive.org/web/20260623152026im_/https://www.nologo.tech/assets/img/esp32/esp32c3supermini/dimension.png",
+     "kind": "dimensions",
+     "format": "Top-view render served as AVIF (1983 x 1670)",
+     "authorityFor": "18.00 mm wide, 22.52 mm long, header rows 15.24 mm apart; printed labels 5V, G, 3.3, 0-10, 20, 21, BOOT, RST, PWR, IO8; placement of USB-C, buttons, QFN32 at 45 degrees, SOT23-5, crystal, chip antenna (for measuring only, never to copy)",
+     "opened": true
+    },
+    {
+     "label": "Nologo schematic (archived image)",
+     "url": "https://web.archive.org/web/20260623152026im_/https://www.nologo.tech/assets/img/esp32/esp32c3supermini/esp32c3schematicdiagram.png",
+     "kind": "schematic",
+     "format": "AVIF image (2754 x 1660)",
+     "authorityFor": "H2: VBUS, GND, 3.3V, GPIO4/ADC1/SDA, GPIO3, GPIO2, GPIO1/U1RXD, GPIO0/U1TXD; H1: GPIO5/ADC2/SCL, GPIO6, GPIO7, GPIO8/PWM, GPIO9/BOOT, GPIO10, GPIO20, GPIO21. TYPE-C 16P, BAT60J, ME6211C33, 40 MHz 3225 crystal, K1 BOOT, K2 RST (3x4x2), CD2 blue LED from 3.3V via 5.1k to GPIO8 (lit when low), GPIO8 10k pull-up",
+     "opened": true
+    },
+    {
+     "label": "Nologo ESP32C3SuperMini Pin Usage (EN, archived)",
+     "url": "https://web.archive.org/web/20260813062906/https://www.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMiniFoot.html",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Usable pins GPIO0-10, 20, 21; Nologo tells users to select 'ESP32C3 Dev Module'; USB serial enabled by default",
+     "opened": true
+    },
+    {
+     "label": "Nologo getting-started page (CN, archived 2024)",
+     "url": "https://web.archive.org/web/20241130151120/https://www.nologo.tech/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Earlier copy, for checking revisions",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variants/nologo_esp32c3_super_mini/pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/nologo_esp32c3_super_mini/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "LED_BUILTIN=8; TX=21, RX=20; SDA=8, SCL=9; SS=7, MOSI=6, MISO=5, SCK=4; A0-A5 = GPIO0-5",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 variants/esp32c3/pins_arduino.h (the 'ESP32C3 Dev Module' Nologo recommends)",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32c3/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Same bus pins, but LED_BUILTIN is an RGB-LED alias (SOC_GPIO_PIN_COUNT + 8, used with rgbLedWrite), not a plain GPIO8 LED",
+     "opened": true
+    },
+    {
+     "label": "arduino-esp32 boards.txt (nologo_esp32c3_super_mini and esp32c3 entries)",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "Nologo entry: cdc_on_boot=1 by default, 4MB, 160 MHz. ESP32C3 Dev Module: cdc_on_boot=0 by default",
+     "opened": true
+    },
+    {
+     "label": "ESP32-C3 Series Datasheet v2.5",
+     "url": "https://documentation.espressif.com/esp32-c3_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 78 pages",
+     "authorityFor": "ESP32-C3FN4 marked EOL (p1); QFN32 5x5; strapping GPIO2, 8, 9 (p23, p30-31); GPIO18/19 USB; ADC2 is 1 channel (GPIO5) and not factory-calibrated (p50); pin drive (p17); absolute maximums Table 5-1 (p55)",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/nologo_esp32c3_super_mini/pins_arduino.h gives LED_BUILTIN 8, TX 21 / RX 20, SDA 8 / SCL 9, SPI 7/6/5/4 and A0-A5 = GPIO0-5. Board entry: nologo_esp32c3_super_mini in boards.txt (USB CDC on boot enabled). The number used in code is the GPIO number.",
+   "positionsFrom": "drawing. Nologo's dimension image gives the outline (18.00 x 22.52 mm) and the row spacing (15.24 mm), and is a straight-on render, so measure part centres from it with the 2.54 mm pitch as the ruler. Fetch with the Wayback 'im_' URL and convert the AVIF with Pillow. Read positions only; never copy the render.",
+   "size": "18.00 x 22.52 mm (Nologo dimension drawing; the spec list says 22.52 x 18 mm). Thickness not stated.",
+   "headers": "2 rows of 8, 2.54 mm pitch, 15.24 mm apart, castellated through-hole pads along the long edges. USB-C at the top edge. H2 (right in the top view): 5V, G, 3.3, 4, 3, 2, 1, 0. H1 (left): 5-10, 20, 21. Shown as pads; pins are often fitted later.",
+   "mainParts": [
+    {
+     "name": "SoC with in-package flash",
+     "partNumber": "ESP32-C3FN4",
+     "shapeKind": "qfn-chip",
+     "source": "Nologo spec list; Nologo render ('QFN32 5x5'); Espressif ESP32-C3 datasheet v2.5"
+    },
+    {
+     "name": "3.3 V LDO",
+     "partNumber": "ME6211C33 (SOT-23-5)",
+     "shapeKind": "sot-23-5-regulator",
+     "source": "Nologo schematic PU1"
+    },
+    {
+     "name": "VBUS Schottky",
+     "partNumber": "BAT60J (SOD-323)",
+     "shapeKind": "sod-diode",
+     "source": "Nologo schematic PD1"
+    },
+    {
+     "name": "USB-C socket",
+     "partNumber": "TYPE-C 16P",
+     "shapeKind": "usb-c-socket",
+     "source": "Nologo schematic USB1"
+    },
+    {
+     "name": "Crystal",
+     "partNumber": "40 MHz, SMD 3225",
+     "shapeKind": "crystal-smd",
+     "source": "Nologo schematic CY1"
+    },
+    {
+     "name": "Antenna",
+     "partNumber": "A1 (Wi-Fi chip antenna)",
+     "shapeKind": "chip-antenna",
+     "source": "Nologo schematic; render"
+    },
+    {
+     "name": "BOOT and RST buttons",
+     "partNumber": "SMD KEY 3x4x2 (K1, K2)",
+     "shapeKind": "tactile-button-smd",
+     "source": "Nologo schematic"
+    },
+    {
+     "name": "PWR LED (red) and user LED (blue, GPIO8)",
+     "partNumber": "LED R 0603, LED B 0603",
+     "shapeKind": "led-0603",
+     "source": "Nologo schematic CD1/CD2"
+    }
+   ],
+   "traps": [
+    "The blue LED is on GPIO8. GPIO8 is a strapping pin (ESP32-C3 datasheet) and the core's default SDA. Using I2C on the defaults lights the LED, and holding GPIO8 low at reset can block download mode.",
+    "GPIO9 is the BOOT button, a strapping pin and the core's default SCL.",
+    "GPIO2 is a strapping pin. GPIO18/19 are the USB data lines and are not on the headers.",
+    "Only GPIO0-4 are ADC1. GPIO5 is ADC2, which is not factory-calibrated (datasheet p50), yet the core still maps it to A5.",
+    "If you pick 'ESP32C3 Dev Module' as Nologo suggests, USB CDC on boot is off by default, so Serial prints nothing. LED_BUILTIN is also an RGB-LED alias there. The 'Nologo ESP32C3 Super Mini' entry avoids both problems.",
+    "The 5V pin takes 3.3-6 V (ME6211 limit). Do not connect USB and an external supply at the same time (Nologo).",
+    "After upload, press RST before the sketch runs (Nologo Q2). Download mode is BOOT held while pressing RST."
+   ],
+   "revisionsAndConflicts": [
+    "I2C: the Nologo schematic labels GPIO4 as SDA and GPIO5 as SCL, while both arduino-esp32 variants set SDA=8 and SCL=9.",
+    "LED polarity: the schematic wires CD2 from 3.3V through 5.1k to GPIO8, so it lights when low. Nologo's own blink example comments 'HIGH turns the LED on'.",
+    "The ESP32-C3FN4 named in Nologo's spec is EOL per Espressif datasheet v2.5, so later boards may carry another C3 variant.",
+    "Nologo's pages are dated (archived 2024-11 and 2026-06); the live site does not answer from the build machine."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "nologo.tech is reachable only through Wayback copies, so cite archived URLs.",
+    "Part heights and thickness are not stated; use the generic shapes and say so."
+   ]
+  },
+  {
+   "name": "ESP-01 and ESP-01S (ESP8266)",
+   "variantToModel": "Model the AI-Thinker ESP-01S. Its specification (V1.1, revised 2025-08-02 to correct the size) contains the pin table, the module schematic and a dimension drawing: blue LED on GPIO2, pull-ups on EN, RST and IO0, 24.6 x 14.4 x 11.2 mm. AI-Thinker's ESP-01 sheet (V1.2, 2017) is two pages with no pin table or schematic, so the original ESP-01's differences (LED position, missing pull-ups) cannot be sourced from a primary document. Mention it in text and conflicts only.",
+   "sources": [
+    {
+     "label": "AI-Thinker ESP-01S specification V1.1 (Chinese, archived copy)",
+     "url": "https://web.archive.org/web/20251231113237id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Specification/ESP-01S_specification.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 16 pages",
+     "authorityFor": "Size 24.6 x 14.4 x 11.2 mm incl. header (p7); supply 3.0-3.6 V, more than 500 mA (p7, p8, p13); dimension drawing and header labels (p10); pin table 1 GND, 2 IO2, 3 IO0, 4 RXD, 5 TXD, 6 EN, 7 RST, 8 VCC plus boot-mode table (p11); schematic with blue LED1 on IO2 via R4 from 3V3 (lit when low) and pull-ups R1 RST, R2 EN, R3 IO0, pull-down R5 IO15 (p12); revision history (p3)",
+     "opened": true
+    },
+    {
+     "label": "AI-Thinker ESP-01 product specification V1.2 (English, archived copy)",
+     "url": "https://web.archive.org/web/20260111124204id_/http://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp-01_product_specification_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 2 pages",
+     "authorityFor": "ESP-01: DIP-8, 24.7 x 14.4 x 11.0 mm, 8 Mbit flash, 3.0-3.6 V, more than 300 mA, peak 300 mA, -20 to 85 C",
+     "opened": true
+    },
+    {
+     "label": "AI-Thinker ESP8266 docs index (archived copy)",
+     "url": "https://web.archive.org/web/20251206143735id_/https://docs.ai-thinker.com/en/esp8266/",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Current document locations for ESP-01/01S",
+     "opened": true
+    },
+    {
+     "label": "esp8266/Arduino variants/generic/pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/generic/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "SDA=4, SCL=5 (not on the ESP-01 header); LED_BUILTIN 1 if not overridden",
+     "opened": true
+    },
+    {
+     "label": "esp8266/Arduino variants/generic/common.h",
+     "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/generic/common.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Flash-pin exclusion, PWM capability, Serial definitions",
+     "opened": true
+    },
+    {
+     "label": "esp8266/Arduino boards.txt (generic)",
+     "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "'Generic ESP8266 Module'; LED menu 2 (default) / 0 / 1; flash-size menu (1M options); reset-method and flash-mode menus",
+     "opened": true
+    },
+    {
+     "label": "ESP8266 Arduino Core docs, Boards (Generic ESP8266 Module)",
+     "url": "https://arduino-esp8266.readthedocs.io/en/latest/boards.html",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "Modules lack regulator, USB and boot resistors; power 3.3 V at 250 mA or more; minimal wiring table; boot-mode table",
+     "opened": true
+    },
+    {
+     "label": "ESP8266EX Datasheet v7.1 (NRND)",
+     "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Chip limits (IMAX 12 mA, p24), strapping (p28), QFN32 5x5",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/generic/pins_arduino.h, including https://raw.githubusercontent.com/esp8266/Arduino/master/variants/generic/common.h. Code uses GPIO numbers: IO0=0, IO2=2, TX=1, RX=3. boards.txt 'generic' sets LED_BUILTIN through the LED menu (default 2, which suits the ESP-01S).",
+   "positionsFrom": "drawing: the ESP-01S spec p10 dimension drawing and top view (antenna, QFN, SO8W flash, crystal, LED, 2x4 header), measured with the 2.54 mm pitch. Read numbers only; do not copy the drawing.",
+   "size": "24.6 x 14.4 x 11.2 mm incl. header (ESP-01S spec V1.1) against 24.7 x 14.4 x 11.0 mm (ESP-01 spec V1.2). Board thickness not stated.",
+   "headers": "1 header, 2x4 male, 2.54 mm pitch, pins down, at the end opposite the antenna. Pins are numbered round the U: row A 1 GND, 2 IO2, 3 IO0, 4 RXD; row B 5 TXD, 6 EN, 7 RST, 8 VCC (ESP-01S spec p11; header labels on p10).",
+   "mainParts": [
+    {
+     "name": "Wi-Fi SoC",
+     "partNumber": "ESP8266EX",
+     "shapeKind": "qfn-chip",
+     "source": "ESP-01S spec p12 schematic U1"
+    },
+    {
+     "name": "SPI flash, 8 Mbit",
+     "partNumber": "not stated ('SO8W' in the drawing)",
+     "shapeKind": "soic-8-chip",
+     "source": "ESP-01S spec p7 and p10"
+    },
+    {
+     "name": "Crystal",
+     "partNumber": "26 MHz (Y1)",
+     "shapeKind": "crystal-smd",
+     "source": "ESP-01S spec p12"
+    },
+    {
+     "name": "User LED (blue, IO2)",
+     "partNumber": "LED1",
+     "shapeKind": "led-0603",
+     "source": "ESP-01S spec p12"
+    },
+    {
+     "name": "PCB antenna",
+     "partNumber": "AN1",
+     "shapeKind": "pcb-trace-antenna-area",
+     "source": "ESP-01S spec p10 and p12"
+    },
+    {
+     "name": "Header",
+     "partNumber": "2x4",
+     "shapeKind": "2x4-pin-header",
+     "source": "ESP-01S spec p10-11"
+    }
+   ],
+   "traps": [
+    "3.3 V only. There is no regulator or USB, and the supply must handle bursts of 500 mA (ESP-01S spec) or more than 300 mA (ESP-01 spec). Many USB-serial adapters cannot supply this (Arduino docs).",
+    "Flashing needs a 3.3 V USB-serial adapter and IO0 held low at reset. IO0 and IO2 must be high for a normal boot (boot table, spec p11).",
+    "The 2x4 header straddles nothing on a breadboard. The page should say this is not a breadboard board.",
+    "Only IO0, IO2, TX and RX are on the header, and two of those are the serial port.",
+    "The blue LED on the ESP-01S is on GPIO2 and lights when low. The core's 'generic' variant file alone would set LED_BUILTIN to 1. The boards.txt LED menu default (2) is right for the -01S.",
+    "ESP8266 pins drive at most 12 mA (ESP8266EX datasheet)."
+   ],
+   "revisionsAndConflicts": [
+    "Size: 24.7 x 14.4 x 11.0 mm (ESP-01 V1.2, 2017) against 24.6 x 14.4 x 11.2 mm (ESP-01S V1.1). Its revision table says V1.1 (2025-08-02) 'corrected the size description'.",
+    "Supply current: more than 300 mA (ESP-01) against more than 500 mA (ESP-01S).",
+    "The original ESP-01's LED pin and pull-up arrangement differ from the -01S, but AI-Thinker's surviving ESP-01 sheet does not document them, so the difference cannot be cited.",
+    "ESP8266EX is NRND (datasheet v7.1)."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "AI-Thinker's live documentation host does not answer from the build machine; all AI-Thinker citations are Wayback copies.",
+    "The owner must decide whether ESP-01 and ESP-01S share one page or the page covers only the ESP-01S."
+   ]
+  },
+  {
+   "name": "Digispark ATtiny85",
+   "variantToModel": "Model Digistump's own production design: DIGISPARK_PRODUCTION_REV3.brd/.sch from Digistump's 'Eagle Files' zip on Digistump's S3 bucket, linked from the archived product page. It is complete CAD under CC BY-SA 3.0: ATtiny85 SOIC-8, MC78M05 DPAK, MBR0520 Schottky, two 3.6 V USB Zeners, 66.5R and 1K5 USB resistors, PWR LED, user LED, 1x6 and 1x3 headers, USB-A PCB plug; 26.5 x 19.0 mm. Note that Digistump itself says it never sold a 'rev3', even though this file and its silkscreen say rev3.",
+   "sources": [
+    {
+     "label": "Digistump product page: Digispark USB Development Board (archived 2024-02-21)",
+     "url": "https://web.archive.org/web/20240221090917/http://digistump.com/products/1",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "Specs: USB or external power, 5 V or 7-35 V (12 V or less recommended); on-board 500 mA 5 V regulator; 6 I/O; 8 KB flash (about 6 KB after bootloader); PWM on 3 pins; hardware licence CC-BY-SA 3.0; links to the schematic and Eagle files; headers ship unsoldered",
+     "opened": true
+    },
+    {
+     "label": "Digispark schematic PDF",
+     "url": "https://s3.amazonaws.com/digistump-resources/files/97a1bb28_DigisparkSchematic.pdf",
+     "kind": "schematic",
+     "format": "PDF, 1 page (title DIGISPARK_PRODUCTION_REV3.sch, 2013-03-29)",
+     "authorityFor": "Wiring: ATTINY85, 3.6 V Zeners, 66.5R x2, 1K5, MC78M05BDTRKG, MBR0520LT, 4.7 uF, JP2 (3-pin), JP3 (6-pin); CC BY-SA 3.0 notice",
+     "opened": true
+    },
+    {
+     "label": "Digispark Eagle sources (zip)",
+     "url": "https://s3.amazonaws.com/digistump-resources/files/3a5187f5_digispark_sources.zip",
+     "kind": "cad",
+     "format": "ZIP containing Eagle XML DIGISPARK_PRODUCTION_REV3.brd and .sch",
+     "authorityFor": "Outline (layer 20): body x 9-26.5, y 0-19 mm plus USB tongue x 0-9, y 3.5-15.53 mm. Part positions in mm: X1 USB-A-PCB (5, 9.5); IC1 SO08-EIAJ (17.484, 15.61, R270); V1 DPAK (15.678, 7.956, R90); D3 SOD123 (23.434, 1.316); D1/D2 SOD-323; LED/PWR LED-0603; C2 0805; JP3 1X06 (24.75, 4.25, R90); JP2 1X03 (17, 1.75, R180). Printed labels P0-P5, 5V, GND, VIN; licence text on layer 49",
+     "opened": true
+    },
+    {
+     "label": "Digistump wiki: Quick Reference (archived 2024-02-25)",
+     "url": "https://web.archive.org/web/20240225173937/https://digistump.com/wiki/digispark/quickref",
+     "kind": "reference",
+     "format": "HTML",
+     "authorityFor": "20 mA per pin; I2C SDA P0, SCL P2; USB on P3/P4; PWM on P0, P1, P4; LED on P1 (Rev2 or higher) or P0 (no rev label); 'All Rev3 Digisparks are counterfeit'; VIN 7-12 V (6-32 may work); 5V pin 4.5-5.5 V; P3 1.5k pull-up; P5 limited (about 3.6 V); analog channels P2=A1, P3=A3, P4=A2, P5=A0",
+     "opened": true
+    },
+    {
+     "label": "Digistump wiki: Pin Usage Guide (archived 2024-02-29)",
+     "url": "https://web.archive.org/web/20240229061148/http://digistump.com/wiki/digispark/tutorials/pinguide",
+     "kind": "pinout",
+     "format": "HTML table",
+     "authorityFor": "Per pin: output voltage, analog number, PWM frequency (504 Hz / 1007 Hz), USB role and Zener, test LED (Rev 1 P0; Rev 2/4 P1), I2C, SPI (DI/DO naming note)",
+     "opened": true
+    },
+    {
+     "label": "Digistump wiki: Digispark licence terms (archived 2023-12-20)",
+     "url": "https://web.archive.org/web/20231220004445/http://digistump.com/wiki/digispark/policy",
+     "kind": "other",
+     "format": "HTML",
+     "authorityFor": "Design CC BY-SA 3.0; name and logo restrictions",
+     "opened": true
+    },
+    {
+     "label": "Digistump wiki: Getting started index (archived 2024-02-29)",
+     "url": "https://web.archive.org/web/20240229063806/http://digistump.com/wiki/digispark",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "Index of Digistump tutorials; wiki content licence CC BY-NC-SA 3.0",
+     "opened": true
+    },
+    {
+     "label": "DigistumpArduino cores/tiny/core_pins.h",
+     "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/master/digistump-avr/cores/tiny/core_pins.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "ATtinyX5: PIN_B0..PIN_B5 = 0..5 (B5 = RESET); timer outputs OC0A=B0, OC0B=B1, OC1A=B1, OC1B=B4; INT0 = B2",
+     "opened": true
+    },
+    {
+     "label": "DigistumpArduino variants/digispark/pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/master/digistump-avr/variants/digispark/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Port and pin-change macros for ATtinyX5",
+     "opened": true
+    },
+    {
+     "label": "DigistumpArduino boards.txt (digispark-tiny)",
+     "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/master/digistump-avr/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "'Digispark (Default - 16.5mhz)', upload.maximum_size=6012, f_cpu 16500000, micronucleus uploader",
+     "opened": true
+    },
+    {
+     "label": "Digistump board-manager index (GitHub copy)",
+     "url": "https://raw.githubusercontent.com/digistump/arduino-boards-index/master/package_digistump_index.json",
+     "kind": "code",
+     "format": "JSON",
+     "authorityFor": "Package download URLs (GitHub releases 1.6.7), which still resolve while digistump.com does not",
+     "opened": true
+    },
+    {
+     "label": "micronucleus bootloader repository",
+     "url": "https://github.com/micronucleus/micronucleus",
+     "kind": "repository",
+     "format": "GitHub",
+     "authorityFor": "The USB bootloader used on the board",
+     "opened": true
+    },
+    {
+     "label": "Atmel/Microchip ATtiny25/45/85 datasheet 2586Q-08/2013",
+     "url": "https://ww1.microchip.com/downloads/en/devicedoc/atmel-2586-avr-8-bit-microcontroller-attiny25-attiny45-attiny85_datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 234 pages",
+     "authorityFor": "Absolute maximums (section 21.1, p161): 6.0 V, 40 mA per I/O, 200 mA on VCC/GND; operating voltage (p1); 8S2 package",
+     "opened": true
+    },
+    {
+     "label": "onsemi MC78M00 datasheet Rev 29",
+     "url": "https://www.onsemi.com/download/data-sheet/pdf/mc78m00-d.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "MC78M05BDTRKG: 500 mA, DPAK-3, input absolute maximum (behind the 35 V figure)",
+     "opened": true
+    },
+    {
+     "label": "DigistumpArduino repository",
+     "url": "https://github.com/digistump/DigistumpArduino",
+     "kind": "repository",
+     "format": "GitHub",
+     "authorityFor": "Core source; contains no hardware files",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/digistump/DigistumpArduino/master/digistump-avr/cores/tiny/core_pins.h: the __AVR_ATtinyX5__ block defines PIN_B0..PIN_B5 = 0..5, so code pin N = PBN = printed PN. The analog channel numbers differ from the pin numbers (Digistump quickref). Board entry: digispark-tiny in https://raw.githubusercontent.com/digistump/DigistumpArduino/master/digistump-avr/boards.txt.",
+   "positionsFrom": "cad. Parse DIGISPARK_PRODUCTION_REV3.brd (Eagle XML) inside the zip: layer 20 wires give the outline polygon, <elements> give each part's x/y/rot in mm, and the texts on layers 25/26 give the printed labels. Subtract the board centre. CC BY-SA 3.0 applies, so credit Digistump.",
+   "size": "26.5 x 19.0 mm overall (Eagle layer 20): main body 17.5 x 19.0 mm plus a USB-A tongue 9.0 x 12.03 mm. Outline is a polygon, not a rectangle. Thickness not stated.",
+   "headers": "2 headers, both 2.54 mm and shipped loose: JP3 1x6 (P0-P5) along the edge opposite the USB plug, and JP2 1x3 (5V, GND, VIN) along one long edge. Model as male-down.",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "ATtiny85 (Eagle SO08-EIAJ; Microchip 8S2)",
+     "shapeKind": "soic-8-chip",
+     "source": "Eagle .brd IC1; Microchip 2586Q"
+    },
+    {
+     "name": "5 V regulator",
+     "partNumber": "MC78M05BDTRKG",
+     "shapeKind": "dpak-regulator",
+     "source": "Eagle .brd V1; onsemi MC78M00"
+    },
+    {
+     "name": "Reverse/OR diode",
+     "partNumber": "MBR0520LT (SOD-123)",
+     "shapeKind": "sod-diode",
+     "source": "Eagle .brd D3"
+    },
+    {
+     "name": "USB clamp Zeners",
+     "partNumber": "3.6 V Zener x2 (SOD-323)",
+     "shapeKind": "sod-diode",
+     "source": "Eagle .brd D1/D2"
+    },
+    {
+     "name": "USB-A plug",
+     "partNumber": "USB-A-PCB (board edge fingers)",
+     "shapeKind": "usb-a-pcb-plug",
+     "source": "Eagle .brd X1"
+    },
+    {
+     "name": "Power and user LEDs",
+     "partNumber": "LED-0603 x2 (PWR, LED)",
+     "shapeKind": "led-0603",
+     "source": "Eagle .brd"
+    },
+    {
+     "name": "Headers",
+     "partNumber": "1X06 (JP3), 1X03 (JP2)",
+     "shapeKind": "male-pin-header-strip",
+     "source": "Eagle .brd"
+    }
+   ],
+   "traps": [
+    "P3 and P4 are the USB data lines, with 3.6 V Zeners and series resistors, and P3 has a 1.5k pull-up. Circuits on them can stop the board enumerating or uploading (quickref, pin guide).",
+    "P5 is the ATtiny85 RESET pin and gives only about 3 to 3.6 V (pin guide, quickref).",
+    "The LED pin depends on the revision: P1 on Rev2/Rev4, P0 on boards with no rev label (quickref, pin guide).",
+    "The analog channel is not the pin number: P2 = A1, P3 = A3, P4 = A2, P5 = A0 (quickref).",
+    "Sketch space is 6012 bytes (boards.txt), with 8 KB flash total.",
+    "The usual board-manager URL lives on digistump.com, which does not answer. The GitHub copy of package_digistump_index.json still resolves and points at GitHub releases.",
+    "Per-pin current: Digistump says 20 mA; the chip's absolute maximum is 40 mA per pin and 200 mA total (datasheet p161). Show both, labelled."
+   ],
+   "revisionsAndConflicts": [
+    "Revision name: Digistump's own Eagle files, schematic title and silkscreen say 'rev3', while Digistump's quickref says 'All Rev3 Digisparks are counterfeit! (we never made a rev3)', and the pin guide speaks of Rev 1, 2 and 4.",
+    "VIN range: product page '7-35v (12v or less recommended)' against quickref 'VIN pin takes 7-12v (6-32 may work...)'.",
+    "Per-pin current: 20 mA (quickref) against 40 mA absolute maximum (ATtiny85 datasheet).",
+    "digistump.com is unreachable. Product and wiki pages are cited as Wayback copies; the S3 schematic and Eagle zip are still live."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "digistump.com is down, so Digistump's prose sources are Wayback copies (the S3 files are live).",
+    "The owner must accept CC BY-SA 3.0 attribution (and decide on share-alike) before positions from the .brd are used."
+   ]
+  }
+ ],
+ "openQuestions": [
+  "Can a Wayback copy of a maker's own page or file count as a primary source, labelled 'archived copy, <date>'? Recommendation: yes. Digistump, VCC-GND, Nologo and AI-Thinker can only be reached that way from the build machine.",
+  "Can community wikis (the STM32duino wiki, STM32-base) be cited for facts no maker documents, such as Blue Pill size, printed labels and regulator variation? The spec says primary only. Recommendation: allow them under the 'reference' kind and mark them community, because otherwise the Blue Pill page has no board size.",
+  "Which layout should a shared name model? Recommendation: model only the documented layout (NodeMCU DEVKIT V1.0; DOIT 30-pin; Nologo SuperMini; ESP-01S). Describe LoLin v3, DOIT's 2x20 board and the original ESP-01 in text and conflicts, not as models.",
+  "Which image should be measured for boards with no drawing (DOIT V1, Blue Pill)? No first-party image exists. Options: the owner photographs a board in hand, or an approved community photo is used.",
+  "Licences: is CC BY-SA 3.0 attribution (Digispark) acceptable, and does share-alike reach the board JSON, as already asked for the Arduino Uno? MIT credit is owed for NodeMCU positions.",
+  "Community banner wording. Proposed: 'Community design. No single company makes this board, and boards sold under this name differ. This page follows <reference design> published by <publisher> [n]. Check these on the board in your hand: <items>.' Each item must be backed by two primary documents that differ, or by a maker statement that variants exist; otherwise use the generic sentence only. Owner to approve the wording and the rule.",
+  "Header style for boards sold with loose headers or castellated pads (SuperMini, Digispark): model male-down pins, or bare castellated or through-hole pads?",
+  "ESP-01 and ESP-01S: one page (modelled as 01S, with 01 differences in text) or two pages?"
+ ]
+}
