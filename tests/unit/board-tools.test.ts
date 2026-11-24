@@ -1,0 +1,79 @@
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+
+const run = (...args: string[]) => {
+  const r = spawnSync('node', ['tools/board-validate.mjs', ...args], { encoding: 'utf8' });
+  return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') };
+};
+
+const tmp = mkdtempSync(join(tmpdir(), 'bx-'));
+afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+/** A copy of the ESP32 board in a temp folder named like the id, with board.json passed through `edit`. */
+function copy(name: string, edit: (b: any) => void, readme?: string): string {
+  const dir = join(tmp, name, 'esp32-devkitc-v4');
+  cpSync('boards/esp32-devkitc-v4', dir, { recursive: true });
+  const b = JSON.parse(readFileSync(join(dir, 'board.json'), 'utf8'));
+  edit(b);
+  writeFileSync(join(dir, 'board.json'), JSON.stringify(b, null, 2));
+  if (readme !== undefined) writeFileSync(join(dir, 'README.md'), readme);
+  return dir;
+}
+
+describe('board:validate', () => {
+  it('passes for the ESP32 board and prints a summary', () => {
+    const r = run('esp32-devkitc-v4');
+    expect(r.code, r.out).toBe(0);
+    expect(r.out).toMatch(/pins \d+, headers \d+, parts \d+, shapes \d+, sources \d+, watch-outs \d+, limit rows \d+/);
+  });
+
+  it('fails when a pin shares with a part that does not exist', () => {
+    const dir = copy('shared', (b) => (b.headers[0].pins[0].sharedWith = ['no-such-part']));
+    const r = run('esp32-devkitc-v4', '--dir', dir);
+    expect(r.code).not.toBe(0);
+    expect(r.out).toContain('no-such-part');
+  });
+
+  it('fails on a dash used as punctuation and on an exclamation mark', () => {
+    const dir = copy('text', (b) => (b.summary = 'A board — with a dash! And 3.0–3.6 V is fine.'));
+    const r = run('esp32-devkitc-v4', '--dir', dir);
+    expect(r.code).not.toBe(0);
+    expect(r.out).toContain('em dash');
+    expect(r.out).toContain('exclamation');
+  });
+
+  it('allows ranges and a source in research.json given as an array', () => {
+    const dir = copy('ok', (b) => (b.summary = b.summary + ' Range 3.0–3.6 V.'));
+    const rs = JSON.parse(readFileSync(join(dir, 'research.json'), 'utf8'));
+    rs.sources = Object.entries(rs.sources).map(([key, v]: [string, any]) => ({ key, ...v }));
+    writeFileSync(join(dir, 'research.json'), JSON.stringify(rs));
+    const r = run('esp32-devkitc-v4', '--dir', dir);
+    expect(r.code, r.out).toBe(0);
+  });
+
+  it('fails when research.json or README.md is missing, or a source is not researched', () => {
+    const dir = copy('missing', () => {});
+    rmSync(join(dir, 'research.json'));
+    rmSync(join(dir, 'README.md'));
+    const r = run('esp32-devkitc-v4', '--dir', dir);
+    expect(r.code).not.toBe(0);
+    expect(r.out).toContain('research.json is missing');
+    expect(r.out).toContain('README.md is missing');
+    const dir2 = copy('nosrc', () => {});
+    const rs = JSON.parse(readFileSync(join(dir2, 'research.json'), 'utf8'));
+    delete rs.sources[Object.keys(rs.sources)[0]];
+    writeFileSync(join(dir2, 'research.json'), JSON.stringify(rs));
+    const r2 = run('esp32-devkitc-v4', '--dir', dir2);
+    expect(r2.code).not.toBe(0);
+    expect(r2.out).toContain('not in research.json');
+  });
+
+  it('fails when a box shape has no explaining line in the README', () => {
+    const dir = copy('box', (b) => b.parts[0].shapes?.push({ kind: 'box', x: 0, z: 0, w: 1, d: 1, h: 1 }), '# Notes\nNothing here.\n');
+    const r = run('esp32-devkitc-v4', '--dir', dir);
+    expect(r.code).not.toBe(0);
+    expect(r.out).toContain('"box"');
+  });
+});
