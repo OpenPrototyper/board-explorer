@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test';
+
+test('theme follows the device, switches, and is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Switch to light' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.getByRole('button', { name: 'Switch to dark' })).toBeVisible();
+});
+
+test('a corrupt stored theme falls back to the device setting', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('bx-theme', 'banana'));
+  await page.emulateMedia({ colorScheme: 'light' });
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  expect(errors).toEqual([]);
+});
+
+test('header links and wordmark are present', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Board Explorer' })).toBeVisible();
+  for (const name of ['Boards', 'Families', 'Colour key', 'Add a board']) {
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name })).toBeVisible();
+  }
+});
