@@ -3,13 +3,15 @@ import type { Card } from '../../lib/catalog';
 
 interface Props {
   card: Card;
+  level?: 'h2' | 'h3';
 }
-const { card } = Astro.props;
+const { card, level = 'h3' } = Astro.props;
+const Heading = level;
 ---
 <li class="card" data-card data-id={card.id} data-search={card.search} data-filters={card.filters.join(' ')} style={`--accent:${card.mask}`}>
   <span class="chip" aria-hidden="true"></span>
   <div class="body">
-    <h3><a href={`/boards/${card.id}/`}>{card.name}</a></h3>
+    <Heading><a href={`/boards/${card.id}/`}>{card.name}</a></Heading>
     <p>{card.line}</p>
   </div>
 </li>
@@ -40,6 +42,7 @@ const { card } = Astro.props;
     padding: 14px 16px 16px;
   }
 
+  h2,
   h3 {
     margin: 0 0 4px;
     font-size: 20px;
@@ -47,6 +50,7 @@ const { card } = Astro.props;
     overflow-wrap: anywhere;
   }
 
+  h2 a,
   h3 a {
     display: inline-flex;
     align-items: center;

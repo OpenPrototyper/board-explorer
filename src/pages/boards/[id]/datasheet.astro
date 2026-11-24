@@ -71,10 +71,10 @@ const cell = (v: string | undefined) => v ?? '';
     {sheet.limitTables.length === 0 && <p class="small">No limits are recorded for this board yet.</p>}
     {sheet.limitTables.map((t, i) => (
       <div class="block">
-        <h3>{num.limits}.{i + 1} {t.title}</h3>
+        <h3 id={`limit-${i}`}>{num.limits}.{i + 1} {t.title}</h3>
         {t.lead && <p class:list={['lead-in', { warn: i === 0 && t.title.startsWith('Absolute') }]}><Rich text={t.lead} sourceKeys={sourceKeys} /></p>}
-        <div class="scroll">
-          <table>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby={`limit-${i}`}>
+          <table aria-labelledby={`limit-${i}`}>
             <thead>
               <tr>
                 <th scope="col">Parameter</th>
@@ -86,10 +86,10 @@ const cell = (v: string | undefined) => v ?? '';
             <tbody>
               {t.rows.map((r) => (
                 <tr>
-                  <td>
+                  <th scope="row" class="param">
                     {r.parameter}
                     {r.note && <span class="row-note"><Rich text={r.note} sourceKeys={sourceKeys} /></span>}
-                  </td>
+                  </th>
                   {t.columns.map((c) => <td class="num">{cell(r[c === 'MIN' ? 'min' : c === 'TYP' ? 'typ' : 'max'])}</td>)}
                   <td>{r.unit}</td>
                   <td><Rich text={cites(r.src)} sourceKeys={sourceKeys} /></td>
@@ -108,9 +108,9 @@ const cell = (v: string | undefined) => v ?? '';
     <p class="small"><Rich text={board.pinIntro} sourceKeys={sourceKeys} /> Type: P power, G ground, I input, O output, I/O input or output.</p>
     {sheet.headers.map((h, i) => (
       <div class="block">
-        <h3>{num.pins}.{i + 1} Header {h.label}</h3>
-        <div class="scroll">
-          <table class="pintable">
+        <h3 id={`header-${i}`}>{num.pins}.{i + 1} Header {h.label}</h3>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby={`header-${i}`}>
+          <table class="pintable" aria-labelledby={`header-${i}`}>
             <thead>
               <tr>
                 <th scope="col">No.</th><th scope="col">Label</th><th scope="col">GPIO</th><th scope="col">Type</th><th scope="col">Functions</th><th scope="col">Notes</th>
@@ -136,9 +136,9 @@ const cell = (v: string | undefined) => v ?? '';
 
   {hasParts && (
     <section id="parts" class="sec">
-      <h2>{num.parts} Parts on the board</h2>
-      <div class="scroll block">
-        <table class="parttable">
+      <h2 id="parts-title">{num.parts} Parts on the board</h2>
+      <div class="scroll block" tabindex="0" role="region" aria-labelledby="parts-title">
+        <table class="parttable" aria-labelledby="parts-title">
           <thead>
             <tr><th scope="col">Part</th><th scope="col">Part number</th><th scope="col">What it does</th><th scope="col">Source</th></tr>
           </thead>
