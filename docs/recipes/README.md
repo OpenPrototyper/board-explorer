@@ -135,6 +135,33 @@ with the matching shape (`jst`, `fpc`, ...) at the same place, and that part lis
 switches, 16 LEDs, a 5 by 5 LED matrix, a bank of buttons) is one part with one shape per item.
 A part that matters on its own (the power LED, the reset button) is its own part.
 
+**Settled after the first pilots** (coordinator, 2026-11-24; these apply to every recipe):
+
+- **Numbering.** A header's pins are numbered as the board file numbers its pads (pad 1 is pin
+  1). Where a datasheet numbers the same header the other way, follow the board file and add a
+  "Where sources disagree" entry.
+- **The same chip pin on two headers** (ICSP pads that repeat D11 to D13, SDA and SCL that
+  repeat A4 and A5) is one pin entry per header position, each with the same `code`, and a note
+  "Same pin as <other name>."
+- **`analog` or `digital`.** A pin whose name in the maker's pin table is an analog name (A0,
+  VP) is `analog`. A general pin that can also read analog (GP26, even if printed "GP26_A0") is
+  `digital` with an `analog-in` tag.
+- **`interrupt`.** Tag it only when the maker's code or documents single out some pins as able to
+  interrupt. When every pin can (RP2040, Raspberry Pi, ESP32), tag none and say so once in
+  `pinIntro`.
+- **Pins a chip samples at reset** are Careful only when the board maker's documents or schematic
+  show that it matters on this board. Otherwise the fact goes in `alsoWorthKnowing`.
+- **Board thickness** that no source states is 1.6 mm, labelled as an estimate.
+- **A 3D file's part position** may be the part's placement origin, not its centre: take the
+  centre of the part's body (its bounding box), and say which you used.
+- **`printed`** comes only from a picture or silk layer of this board. If none can be read, leave
+  it out.
+- **A header the documents give no pin order for** (a 2x2 PoE header for an add-on board) is
+  drawn as a part, not a header, and its signals are named in the part's text.
+- **A metal cover or shield that no board file names** but the maker's own photos show is a part
+  with the `can` shape over the area the board file outlines (or the photo shows), its height a
+  labelled estimate.
+
 **Turns.** `rot` takes right angles only. A part fitted at another angle (a chip at 45 degrees)
 is drawn square to the board, and the README says so.
 
