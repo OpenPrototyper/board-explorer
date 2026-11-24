@@ -20,3 +20,11 @@ export function formatText(text: string, sourceKeys: string[]): Seg[] {
   if (last < text.length) segs.push({ t: 'text', v: text.slice(last) });
   return segs;
 }
+
+/** '2026-11-24' -> '24 November 2026'. */
+export function longDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${iso}T00:00:00Z`));
+}
+
+export const isPdf = (url: string): boolean => new URL(url).pathname.toLowerCase().endsWith('.pdf');

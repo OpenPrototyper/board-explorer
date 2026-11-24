@@ -1,0 +1,56 @@
+import type { Board, LimitRow, Pin } from '../schema/board';
+import { BUS_LABEL } from './key';
+import { longDate } from './text';
+
+export { longDate };
+
+export interface SheetPinRow { no: number; name: string; code: string; type: string; functions: string; note: string }
+export interface Sheet {
+  titleFacts: [string, string][];
+  headers: { label: string; rows: SheetPinRow[] }[];
+  limitTables: { title: string; lead: string; columns: ('MIN' | 'TYP' | 'MAX')[]; rows: LimitRow[]; note?: string }[];
+  parts: { name: string; partNumber: string; summary: string; src: string[] }[];
+}
+
+/** Warning, then the pin's buses, then "Input only". Citations stay as {keys}; the page renders them. */
+function pinNote(pin: Pin): string {
+  const level = pin.warning?.level;
+  const bits: string[] = [];
+  if (level === 'do-not-use') bits.push('Do not use');
+  else if (level === 'careful') bits.push(pin.warning!.text);
+  for (const b of pin.buses ?? []) bits.push(`${b.default ? 'Default ' : ''}${BUS_LABEL[b.bus]} ${b.signal ?? b.role}`);
+  if (pin.tags?.some((t) => t.id === 'input-only')) bits.push('Input only');
+  return bits.reduce((out, bit) => (out === '' ? bit : `${out}${out.endsWith('.') ? ' ' : '. '}${bit}`), '');
+}
+
+export function sheetModel(board: Board, makerName: string): Sheet {
+  const l = board.limits;
+  const tables: Sheet['limitTables'] = [
+    { title: 'Absolute maximum ratings', lead: 'Go past these and the board can be damaged for good.', columns: ['MIN', 'MAX'], rows: l.absoluteMax },
+    { title: 'Recommended operating conditions', lead: 'Stay inside these for a board that behaves.', columns: ['MIN', 'TYP', 'MAX'], rows: l.recommended },
+    { title: 'What a pin can drive', lead: l.driveNote ?? '', columns: ['TYP'], rows: l.drive },
+  ].filter((t) => t.rows.length > 0) as Sheet['limitTables'];
+  if (l.note && tables.length > 0) tables[tables.length - 1].note = l.note;
+
+  return {
+    titleFacts: [
+      ['Maker', makerName],
+      ...(board.variant ? [['Variant', board.variant] as [string, string]] : []),
+      ['Checked against sources', longDate(board.checkedOn)],
+    ],
+    headers: board.headers.map((h) => ({
+      label: h.label,
+      rows: h.pins.map((pin, i) => ({
+        no: i + 1,
+        name: pin.name,
+        // The number is what you type in code; a pin to avoid must not look like one to type.
+        code: pin.warning?.level === 'do-not-use' ? '' : (pin.code ?? ''),
+        type: pin.type ?? '',
+        functions: (pin.functions ?? []).join(', '),
+        note: pinNote(pin),
+      })),
+    })),
+    limitTables: tables,
+    parts: board.parts.map((p) => ({ name: p.name, partNumber: p.partNumber ?? '', summary: p.summary, src: p.src })),
+  };
+}

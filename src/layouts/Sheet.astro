@@ -1,0 +1,30 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/sheet.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  backHref: string;
+}
+const { title, description, backHref } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body class="sheet">
+    <div class="page">
+      <header class="top">
+        <a class="brand" href="/">Board Explorer</a>
+        <a class="back" href={backHref}>Back to the visual page</a>
+      </header>
+      <main><slot /></main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+import Sheet from '../../../layouts/Sheet.astro';
+import Rich from '../../../components/Rich.astro';
+import type { Board } from '../../../schema/board';
+import { validateBoard } from '../../../schema/validate';
+import { sheetModel } from '../../../lib/datasheet';
+import { isPdf, longDate } from '../../../lib/text';
+
+export async function getStaticPaths() {
+  const boards = await getCollection('boards');
+  return boards.map((entry) => ({ params: { id: entry.id }, props: { board: entry.data } }));
+}
+
+interface Props {
+  board: Board;
+}
+const { board } = Astro.props;
+
+const families = await getCollection('families');
+const makers = await getCollection('makers');
+const issues = validateBoard(board, { families: families.map((f) => f.id), makers: makers.map((m) => m.id) });
+if (issues.length > 0) {
+  throw new Error(
+    `Board data has ${issues.length} problem(s):\n${issues.map((i) => `${i.board}: ${i.path}: ${i.message}`).join('\n')}`,
+  );
+}
+
+const maker = makers.find((m) => m.id === board.maker)!.data;
+const sheet = sheetModel(board, maker.name);
+const sourceKeys = board.sources.map((s) => s.key);
+const cites = (src: string[]) => src.map((k) => `{${k}}`).join(' ');
+
+// Section numbers: the conflicts section drops out when empty, and the numbers after it shift.
+const hasConflicts = board.conflicts.length > 0;
+const hasParts = sheet.parts.length > 0;
+let n = 0;
+const num = { features: ++n, limits: ++n, pins: ++n, parts: hasParts ? ++n : 0, conflicts: hasConflicts ? ++n : 0, sources: ++n };
+const cell = (v: string | undefined) => v ?? '';
+---
+<Sheet title={`${board.name} generated datasheet`} backHref="../">
+  <section class="title">
+    <div class="intro">
+      <p class="eyebrow">Generated datasheet</p>
+      <h1>{board.name}</h1>
+      <p class="lead"><Rich text={board.summary} sourceKeys={sourceKeys} /></p>
+    </div>
+    <dl class="facts">
+      {sheet.titleFacts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+    </dl>
+  </section>
+
+  <nav class="toc" aria-label="On this sheet">
+    <a href="#features">{num.features} Features</a>
+    <a href="#limits">{num.limits} Limits</a>
+    <a href="#pins">{num.pins} Pin functions</a>
+    {hasParts && <a href="#parts">{num.parts} Parts on the board</a>}
+    {hasConflicts && <a href="#conflicts">{num.conflicts} Where sources disagree</a>}
+    <a href="#sources">{num.sources} Sources</a>
+  </nav>
+
+  <section id="features" class="first">
+    <h2>{num.features} Features</h2>
+    <ul class="features">
+      {board.features.map((f) => <li><Rich text={f} sourceKeys={sourceKeys} /></li>)}
+    </ul>
+  </section>
+
+  <section id="limits" class="sec">
+    <h2>{num.limits} Limits</h2>
+    {sheet.limitTables.length === 0 && <p class="small">No limits are recorded for this board yet.</p>}
+    {sheet.limitTables.map((t, i) => (
+      <div class="block">
+        <h3>{num.limits}.{i + 1} {t.title}</h3>
+        {t.lead && <p class:list={['lead-in', { warn: i === 0 && t.title.startsWith('Absolute') }]}><Rich text={t.lead} sourceKeys={sourceKeys} /></p>}
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                {t.columns.map((c) => <th scope="col" class="num">{c}</th>)}
+                <th scope="col">Unit</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {t.rows.map((r) => (
+                <tr>
+                  <td>
+                    {r.parameter}
+                    {r.note && <span class="row-note"><Rich text={r.note} sourceKeys={sourceKeys} /></span>}
+                  </td>
+                  {t.columns.map((c) => <td class="num">{cell(r[c === 'MIN' ? 'min' : c === 'TYP' ? 'typ' : 'max'])}</td>)}
+                  <td>{r.unit}</td>
+                  <td><Rich text={cites(r.src)} sourceKeys={sourceKeys} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {t.note && <p class="small note"><strong>Note.</strong> <Rich text={t.note} sourceKeys={sourceKeys} /></p>}
+      </div>
+    ))}
+  </section>
+
+  <section id="pins" class="sec">
+    <h2>{num.pins} Pin functions</h2>
+    <p class="small"><Rich text={board.pinIntro} sourceKeys={sourceKeys} /> Type: P power, G ground, I input, O output, I/O input or output.</p>
+    {sheet.headers.map((h, i) => (
+      <div class="block">
+        <h3>{num.pins}.{i + 1} Header {h.label}</h3>
+        <div class="scroll">
+          <table class="pintable">
+            <thead>
+              <tr>
+                <th scope="col">No.</th><th scope="col">Label</th><th scope="col">GPIO</th><th scope="col">Type</th><th scope="col">Functions</th><th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {h.rows.map((r) => (
+                <tr>
+                  <td>{r.no}</td>
+                  <th scope="row" class="label">{r.name}</th>
+                  <td>{r.code}</td>
+                  <td>{r.type}</td>
+                  <td>{r.functions}</td>
+                  <td class="muted"><Rich text={r.note} sourceKeys={sourceKeys} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  {hasParts && (
+    <section id="parts" class="sec">
+      <h2>{num.parts} Parts on the board</h2>
+      <div class="scroll block">
+        <table class="parttable">
+          <thead>
+            <tr><th scope="col">Part</th><th scope="col">Part number</th><th scope="col">What it does</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            {sheet.parts.map((p) => (
+              <tr>
+                <th scope="row" class="part">{p.name}</th>
+                <td>{p.partNumber}</td>
+                <td><Rich text={p.summary} sourceKeys={sourceKeys} /></td>
+                <td><Rich text={cites(p.src)} sourceKeys={sourceKeys} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {hasConflicts && (
+    <section id="conflicts" class="sec">
+      <h2>{num.conflicts} Where sources disagree</h2>
+      <ul class="conflicts">
+        {board.conflicts.map((c) => (
+          <li><strong>{c.topic}.</strong> <Rich text={c.text} sourceKeys={sourceKeys} /></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section id="sources" class="sec">
+    <h2>{num.sources} Sources</h2>
+    <ol class="sources">
+      {board.sources.map((s, i) => (
+        <li id={`source-${i + 1}`}>{s.publisher}. <a href={s.url}>{s.label}</a>{isPdf(s.url) && ' (PDF)'}.</li>
+      ))}
+    </ol>
+    <p class="small">Checked against these documents on {longDate(board.checkedOn)}. <Rich text={board.modelNote} sourceKeys={sourceKeys} /></p>
+  </section>
+</Sheet>

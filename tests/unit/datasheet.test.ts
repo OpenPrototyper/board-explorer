@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import mini from '../fixtures/mini-board.json';
+import type { Board } from '../../src/schema/board';
+import { longDate, sheetModel } from '../../src/lib/datasheet';
+import { loadBoards } from './helpers';
+
+const esp = loadBoards().find((b) => b.id === 'esp32-devkitc-v4')!;
+
+describe('sheetModel', () => {
+  const s = sheetModel(esp, 'Espressif');
+  it('builds the title facts', () => {
+    expect(s.titleFacts).toEqual([['Maker', 'Espressif'], ['Variant', 'ESP32-DevKitC-32E'], ['Checked against sources', '24 November 2026']]);
+  });
+  it('builds one pin table per header', () => {
+    expect(s.headers.map((h) => [h.label, h.rows.length])).toEqual([['J2', 19], ['J3', 19]]);
+    expect(s.headers[0].rows[4]).toEqual({ no: 5, name: 'IO34', code: '34', type: 'I', functions: 'ADC1_CH6', note: 'Input only' });
+    expect(s.headers[0].rows[15].note).toBe('Do not use');
+    expect(s.headers[1].rows[1].note).toBe('Default SPI MOSI');
+  });
+  it('builds three limit tables with the right columns', () => {
+    expect(s.limitTables.map((t) => [t.title, t.columns])).toEqual([
+      ['Absolute maximum ratings', ['MIN', 'MAX']],
+      ['Recommended operating conditions', ['MIN', 'TYP', 'MAX']],
+      ['What a pin can drive', ['TYP']],
+    ]);
+  });
+  it('leaves out empty tables and absent facts', () => {
+    const m = sheetModel(mini as unknown as Board, 'Acme');
+    expect(m.limitTables).toEqual([]);
+    expect(m.titleFacts.map((f) => f[0])).toEqual(['Maker', 'Checked against sources']);
+  });
+});
+
+describe('longDate', () => {
+  it('writes the date in words', () => {
+    expect(longDate('2026-11-24')).toBe('24 November 2026');
+    expect(longDate('2027-01-03')).toBe('3 January 2027');
+  });
+});
