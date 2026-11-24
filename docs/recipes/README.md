@@ -211,18 +211,25 @@ both exist.
 1. Get the outline, mounting holes and header positions from the best source the category
    recipe names: a board file, then a dimensioned drawing, then measuring a straight-on
    picture using the header pads as a ruler.
-2. Run the matching tool. Each prints part centres, footprint sizes, turn and face in site
-   coordinates, plus the outline and holes:
-   - `tools/positions/eagle.py <file.brd> --top <left|right|up|down>`
-   - `tools/positions/kicad.py <file.kicad_pcb> --top <...>`
-   - `tools/positions/dxf.py <file.dxf> --top <...>`
-   - `tools/positions/table.py <placement.csv> --top <...>` for a pick-and-place table
-   - `tools/positions/step.py <file.step> --top <...>` for a 3D model (one box per solid)
-   - `tools/positions/altium.py <file.PcbDoc> --top <...>`
-   - `tools/positions/ibom.py <ibom.html> --top <...>` for a KiCad interactive BOM page
-   - `tools/positions/gerber.py --outline <layer.gbr> --drill <holes.txt> --top <...>` for
-     boards published as fabrication files
+2. Run the matching tool from the repository root. Each prints part centres, footprint sizes,
+   turn and face in site coordinates, plus the outline and holes. `tools/positions/README.md`
+   has a worked example for each.
+   - `python3 -I tools/positions/eagle.py <file.brd> --top <left|right|up|down>`
+   - `python3 -I tools/positions/kicad.py <file.kicad_pcb> --top <...>`
+   - `uv run --with ezdxf python3 -I tools/positions/dxf.py <file.dxf> --top <...>`
+   - `python3 -I tools/positions/table.py <placement.csv> --board <w> <h> --top <...>` for a
+     pick-and-place table (these are already y up, KiCad's `.pos` included)
+   - `uv run --python 3.11 --with cadquery-ocp==7.7.2 python3 -I tools/positions/step.py <file.step> --top <...> [--up y]`
+     for a 3D model (one box per solid)
+   - `uv run --with olefile python3 -I tools/positions/altium.py <file.PcbDoc> --top <...>`
+   - `python3 -I tools/positions/ibom.py <ibom.html> --top <...>` for a KiCad interactive BOM page
+   - `python3 -I tools/positions/gerber.py --outline <layer.gbr> --drill <holes.txt> --top <...>`
+     for boards published as fabrication files
    `--top` names the edge of the maker's view that becomes the top of the flat drawing.
+   **Never copy a position from a research map** (`research/scouting/*.json`): those were read
+   by throwaway scripts, and at least one of them mirrored bottom parts. Read every position
+   with a tool. Read the tool's `warnings` too: a part or pad outside the board means the frame
+   or the file was misread.
    **No file a tool can read** (only a dimensioned drawing or a picture): still do not convert
    by hand. Type your readings into a CSV in the drawing's own frame (`ref,x,y,w,h,layer`, in
    millimetres from the drawing's origin, `w` and `h` along the drawing's own axes) and run
