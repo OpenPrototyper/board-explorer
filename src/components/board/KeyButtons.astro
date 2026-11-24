@@ -18,9 +18,9 @@ const buttons = focusIds(board)
     return { id, label: warning.label, swatch: warning.id === 'careful' ? 'sw-careful' : 'sw-dnu' };
   });
 ---
-<div class="key" role="group" aria-label="Light up pins by what they do">
+<div class="key js-only" role="group" aria-label="Light up pins by what they do">
   {buttons.map((b) => (
-    <button type="button" class="kbtn" data-focus={b.id} aria-pressed="false">
+    <button type="button" class="kbtn js-only" data-focus={b.id} aria-pressed="false">
       <span class:list={['sw', b.swatch]} aria-hidden="true"></span>
       {b.id === 'careful' && (
         <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.8 15 14H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8 6.2v3.6M8 11.7v.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>

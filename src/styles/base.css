@@ -352,12 +352,11 @@ code {
   visibility: visible;
 }
 
-.js-only {
-  display: none;
-}
-
-html.js .js-only {
-  display: revert;
+/* Controls that need JavaScript. The inline head script adds `js` to <html>;
+   without it they are hidden. !important beats any component's own display,
+   and with JavaScript on nothing is overridden, so each keeps its own layout. */
+html:not(.js) .js-only {
+  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
