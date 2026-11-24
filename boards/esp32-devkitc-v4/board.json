@@ -1,0 +1,289 @@
+{
+  "id": "esp32-devkitc-v4",
+  "name": "ESP32-DevKitC V4",
+  "maker": "espressif",
+  "families": ["esp32"],
+  "kind": "mcu",
+  "variant": "ESP32-DevKitC-32E",
+  "summary": "A board that fits a breadboard, built around an ESP32 module. Wi-Fi and Bluetooth are on board, and one Micro-USB cable both powers it and uploads your code.",
+  "aliases": ["ESP32 DevKitC", "ESP32-DevKitC-32E", "ESP32 dev board", "ESP32-WROOM-32E board"],
+  "facts": [
+    { "label": "3.3 V logic", "src": ["wroom-32e-datasheet", "esp-faq-hardware"] },
+    { "label": "Wi-Fi and Bluetooth", "src": ["wroom-32e-datasheet"] },
+    { "label": "4 MB flash", "src": ["devkitc-user-guide"] },
+    { "label": "Micro-USB", "src": ["devkitc-user-guide"] },
+    { "label": "38 pins", "src": ["devkitc-user-guide"] }
+  ],
+  "cardFacts": ["3.3 V logic", "Wi-Fi and Bluetooth", "Fits a breadboard"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": ["wifi", "bluetooth"],
+    "shape": ["breadboard"],
+    "core": "Xtensa LX6",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B2333", "silk": "#E9EDF5", "pad": "#C3CBD8" },
+  "size": { "x": 48.26, "z": 27.94, "t": 1.6 },
+  "outline": { "type": "rounded-rect", "radius": 1 },
+  "headers": [
+    {
+      "id": "j2",
+      "label": "J2",
+      "title": "Left side, header J2",
+      "axis": "x",
+      "origin": { "x": -22.88, "z": 12.7 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        { "id": "3v3", "name": "3V3", "type": "P", "category": "power", "functions": ["3.3 V supply"], "note": "3.3 V out, or 3.3 V in.", "src": ["devkitc-user-guide", "devkitc-v4-schematic"] },
+        { "id": "en", "name": "EN", "type": "I", "category": "control", "functions": ["CHIP_PU", "reset"], "note": "Reset. Pull low to restart.", "sharedWith": ["en"], "src": ["devkitc-user-guide", "devkitc-v4-schematic"] },
+        { "id": "vp", "name": "VP", "code": "36", "type": "I", "category": "analog", "tags": [{ "id": "input-only" }], "functions": ["ADC1_CH0"], "note": "GPIO36", "src": ["devkitc-user-guide", "idf-gpio"] },
+        { "id": "vn", "name": "VN", "code": "39", "type": "I", "category": "analog", "tags": [{ "id": "input-only" }], "functions": ["ADC1_CH3"], "note": "GPIO39", "src": ["devkitc-user-guide", "idf-gpio"] },
+        { "id": "io34", "name": "IO34", "printed": "34", "code": "34", "type": "I", "category": "analog", "tags": [{ "id": "input-only" }], "functions": ["ADC1_CH6"], "src": ["devkitc-user-guide", "idf-gpio"] },
+        { "id": "io35", "name": "IO35", "printed": "35", "code": "35", "type": "I", "category": "analog", "tags": [{ "id": "input-only" }], "functions": ["ADC1_CH7"], "src": ["devkitc-user-guide", "idf-gpio"] },
+        { "id": "io32", "name": "IO32", "printed": "32", "code": "32", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in" }, { "id": "touch" }], "functions": ["ADC1_CH4", "TOUCH_CH9"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
+        { "id": "io33", "name": "IO33", "printed": "33", "code": "33", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in" }, { "id": "touch" }], "functions": ["ADC1_CH5", "TOUCH_CH8"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
+        { "id": "io25", "name": "IO25", "printed": "25", "code": "25", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in", "limited": true }, { "id": "dac" }], "functions": ["ADC2_CH8", "DAC_1"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
+        { "id": "io26", "name": "IO26", "printed": "26", "code": "26", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in", "limited": true }, { "id": "dac" }], "functions": ["ADC2_CH9", "DAC_2"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
+        { "id": "io27", "name": "IO27", "printed": "27", "code": "27", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }], "functions": ["ADC2_CH7", "TOUCH_CH7"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
+        { "id": "io14", "name": "IO14", "printed": "14", "code": "14", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }], "functions": ["ADC2_CH6", "TOUCH_CH6", "MTMS"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
+        {
+          "id": "io12", "name": "IO12", "printed": "12", "code": "12", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["ADC2_CH5", "TOUCH_CH5", "MTDI"],
+          "warning": { "level": "careful", "text": "Read at reset. Must be low at reset. {esp32-datasheet} {esptool-boot-mode}" },
+          "note": "Read at reset. Keep it low while the board powers up.",
+          "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet", "esptool-boot-mode"]
+        },
+        { "id": "gnd-j2", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["devkitc-user-guide"] },
+        { "id": "io13", "name": "IO13", "printed": "13", "code": "13", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }], "functions": ["ADC2_CH4", "TOUCH_CH4", "MTCK"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
+        { "id": "d2", "name": "D2", "code": "9", "type": "I/O", "category": "digital", "functions": ["Reserved for flash"], "warning": { "level": "do-not-use", "text": "Leave it unconnected. On this module it is not connected to the chip at all. {devkitc-user-guide} {wroom-32e-datasheet}" }, "note": "GPIO9. Reserved for flash memory.", "src": ["devkitc-user-guide", "wroom-32e-datasheet"] },
+        { "id": "d3", "name": "D3", "code": "10", "type": "I/O", "category": "digital", "functions": ["Reserved for flash"], "warning": { "level": "do-not-use", "text": "Leave it unconnected. On this module it is not connected to the chip at all. {devkitc-user-guide} {wroom-32e-datasheet}" }, "note": "GPIO10. Reserved for flash memory.", "src": ["devkitc-user-guide", "wroom-32e-datasheet"] },
+        { "id": "cmd", "name": "CMD", "code": "11", "type": "I/O", "category": "digital", "functions": ["Reserved for flash"], "warning": { "level": "do-not-use", "text": "Leave it unconnected. On this module it is not connected to the chip at all. {devkitc-user-guide} {wroom-32e-datasheet}" }, "note": "GPIO11. Reserved for flash memory.", "src": ["devkitc-user-guide", "wroom-32e-datasheet"] },
+        { "id": "5v", "name": "5V", "type": "P", "category": "power", "functions": ["5 V supply"], "note": "5 V from USB, or 5 V in.", "src": ["devkitc-user-guide", "devkitc-v4-schematic"] }
+      ]
+    },
+    {
+      "id": "j3",
+      "label": "J3",
+      "title": "Right side, header J3",
+      "axis": "x",
+      "origin": { "x": -22.88, "z": -12.7 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        { "id": "gnd-j3-1", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["devkitc-user-guide"] },
+        { "id": "io23", "name": "IO23", "printed": "23", "code": "23", "type": "I/O", "category": "digital", "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }], "src": ["devkitc-user-guide", "arduino-pins"] },
+        { "id": "io22", "name": "IO22", "printed": "22", "code": "22", "type": "I/O", "category": "digital", "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }], "src": ["devkitc-user-guide", "arduino-pins"] },
+        { "id": "tx", "name": "TX", "code": "1", "type": "I/O", "category": "bus", "buses": [{ "bus": "serial", "role": "Transmit" }], "functions": ["U0TXD"], "note": "GPIO1. Shared with USB.", "sharedWith": ["usb-bridge"], "src": ["devkitc-user-guide", "devkitc-v4-schematic", "arduino-pins"] },
+        { "id": "rx", "name": "RX", "code": "3", "type": "I/O", "category": "bus", "buses": [{ "bus": "serial", "role": "Receive" }], "functions": ["U0RXD"], "note": "GPIO3. Shared with USB.", "sharedWith": ["usb-bridge"], "src": ["devkitc-user-guide", "devkitc-v4-schematic", "arduino-pins"] },
+        { "id": "io21", "name": "IO21", "printed": "21", "code": "21", "type": "I/O", "category": "digital", "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }], "src": ["devkitc-user-guide", "arduino-pins"] },
+        { "id": "gnd-j3-7", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["devkitc-user-guide"] },
+        { "id": "io19", "name": "IO19", "printed": "19", "code": "19", "type": "I/O", "category": "digital", "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }], "src": ["devkitc-user-guide", "arduino-pins"] },
+        { "id": "io18", "name": "IO18", "printed": "18", "code": "18", "type": "I/O", "category": "digital", "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }], "src": ["devkitc-user-guide", "arduino-pins"] },
+        {
+          "id": "io5", "name": "IO5", "printed": "5", "code": "5", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Chip select", "signal": "SS", "default": true }],
+          "warning": { "level": "careful", "text": "Read at reset. {esp32-datasheet}" },
+          "note": "Read at reset.",
+          "src": ["devkitc-user-guide", "arduino-pins", "esp32-datasheet"]
+        },
+        { "id": "io17", "name": "IO17", "printed": "17", "code": "17", "type": "I/O", "category": "digital", "note": "Free on this board. Taken on WROVER versions.", "src": ["devkitc-user-guide", "wroom-32e-datasheet"] },
+        { "id": "io16", "name": "IO16", "printed": "16", "code": "16", "type": "I/O", "category": "digital", "note": "Free on this board. Taken on WROVER versions.", "src": ["devkitc-user-guide", "wroom-32e-datasheet"] },
+        { "id": "io4", "name": "IO4", "printed": "4", "code": "4", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }], "functions": ["ADC2_CH0", "TOUCH_CH0"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
+        {
+          "id": "io0", "name": "IO0", "printed": "0", "code": "0", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["ADC2_CH1", "TOUCH_CH1", "Boot"],
+          "warning": { "level": "careful", "text": "Read at reset. {esp32-datasheet}" },
+          "note": "Wired to the Boot button. Read at reset.",
+          "sharedWith": ["boot"],
+          "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet", "devkitc-v4-schematic"]
+        },
+        {
+          "id": "io2", "name": "IO2", "printed": "2", "code": "2", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["ADC2_CH2", "TOUCH_CH2"],
+          "warning": { "level": "careful", "text": "Read at reset. {esp32-datasheet}" },
+          "note": "Read at reset.",
+          "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"]
+        },
+        {
+          "id": "io15", "name": "IO15", "printed": "15", "code": "15", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["ADC2_CH3", "TOUCH_CH3", "MTDO"],
+          "warning": { "level": "careful", "text": "Read at reset. {esp32-datasheet}" },
+          "note": "Read at reset.",
+          "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"]
+        },
+        { "id": "d1", "name": "D1", "code": "8", "type": "I/O", "category": "digital", "functions": ["Reserved for flash"], "warning": { "level": "do-not-use", "text": "Leave it unconnected. On this module it is not connected to the chip at all. {devkitc-user-guide} {wroom-32e-datasheet}" }, "note": "GPIO8. Reserved for flash memory.", "src": ["devkitc-user-guide", "wroom-32e-datasheet"] },
+        { "id": "d0", "name": "D0", "code": "7", "type": "I/O", "category": "digital", "functions": ["Reserved for flash"], "warning": { "level": "do-not-use", "text": "Leave it unconnected. On this module it is not connected to the chip at all. {devkitc-user-guide} {wroom-32e-datasheet}" }, "note": "GPIO7. Reserved for flash memory.", "src": ["devkitc-user-guide", "wroom-32e-datasheet"] },
+        { "id": "clk", "name": "CLK", "code": "6", "type": "I/O", "category": "digital", "functions": ["Reserved for flash"], "warning": { "level": "do-not-use", "text": "Leave it unconnected. On this module it is not connected to the chip at all. {devkitc-user-guide} {wroom-32e-datasheet}" }, "note": "GPIO6. Reserved for flash memory.", "src": ["devkitc-user-guide", "wroom-32e-datasheet"] }
+      ]
+    }
+  ],
+  "tagFootnote": "Analog in* cannot be used while Wi-Fi is on. {idf-gpio}",
+  "pinIntro": "Names follow Espressif's pin table, counted from the antenna end. The board itself prints only the number for most pins (IO34 is printed as 34), and that number is what you type in code. I2C and SPI pins are the Arduino core's defaults, and you can move them in code. Touch pins can sense a finger. DAC pins can output a set voltage. {devkitc-user-guide} {devkitc-v4-dimensions} {arduino-pins}",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Pins take 3.6 V at most. A 5 V signal from an Uno or a 5 V sensor needs a level shifter (a small adapter that drops 5 V signals to 3.3 V) before it reaches a pin. {esp-faq-hardware}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "one-supply",
+      "title": "Power it one way at a time",
+      "text": "USB, the 5V pin, or the 3V3 pin. Two at once can damage the board or your supply. {devkitc-user-guide}",
+      "badge": "power",
+      "pins": ["3v3", "5v"]
+    },
+    {
+      "id": "flash-pins",
+      "title": "Six pins are set aside for flash memory",
+      "text": "D0, D1, D2, D3, CMD and CLK are reserved for the module's flash memory, where your code is stored. Espressif says to leave them alone {devkitc-user-guide}, and on this module they are not connected to the chip at all {wroom-32e-datasheet}.",
+      "badge": "do-not-use",
+      "pins": ["d2", "d3", "cmd", "d1", "d0", "clk"]
+    },
+    {
+      "id": "read-at-reset",
+      "title": "Five pins are read at reset",
+      "text": "IO0, IO2, IO5, IO12 and IO15 tell the chip how to start. A button, LED or sensor that holds one at the wrong level can stop it booting. IO12 must be low at that moment. {esp32-datasheet} {esptool-boot-mode}",
+      "badge": "careful",
+      "pins": ["io12", "io5", "io0", "io2", "io15"]
+    },
+    {
+      "id": "wifi-analog",
+      "title": "Wi-Fi switches off ten analog inputs",
+      "text": "Pins marked Analog in* cannot be used while Wi-Fi is on. VP, VN and IO32 to IO35 keep working, but VP, VN, IO34 and IO35 are inputs only. {idf-gpio}",
+      "badge": "analog",
+      "pins": ["io25", "io26", "io27", "io14", "io12", "io13", "io4", "io0", "io2", "io15"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Supply at the 3V3 pin", "min": "−0.3", "max": "3.6", "unit": "V", "src": ["wroom-32e-datasheet"] },
+      { "parameter": "Voltage on any signal pin", "max": "3.6", "unit": "V", "src": ["esp-faq-hardware"] },
+      { "parameter": "Current out of all signal pins together", "max": "1200", "unit": "mA", "src": ["esp32-datasheet"] }
+    ],
+    "recommended": [
+      { "parameter": "Supply at the 3V3 pin", "min": "3.0", "typ": "3.3", "max": "3.6", "unit": "V", "src": ["wroom-32e-datasheet"] },
+      { "parameter": "Current your supply must be able to give", "min": "0.5", "unit": "A", "src": ["wroom-32e-datasheet"] },
+      { "parameter": "Air temperature around the module", "min": "−40", "max": "85", "unit": "°C", "src": ["wroom-32e-datasheet", "devkitc-user-guide"], "note": "For the 85 °C version of the module. A 105 °C version also exists, and the user guide does not say which one this board carries." }
+    ],
+    "drive": [
+      { "parameter": "Current a pin can supply when high", "typ": "40", "unit": "mA", "src": ["esp32-datasheet"] },
+      { "parameter": "The same, for IO16 and IO17", "typ": "20", "unit": "mA", "src": ["esp32-datasheet"] },
+      { "parameter": "Current a pin can sink when low", "typ": "28", "unit": "mA", "src": ["esp32-datasheet"] },
+      { "parameter": "Internal pull-up or pull-down resistor", "typ": "45", "unit": "kΩ", "src": ["esp32-datasheet"] }
+    ],
+    "driveNote": "Typical values at the strongest drive setting. Espressif publishes no maximum current per pin, and the default setting is weaker, about 20 mA. {esp32-datasheet}",
+    "note": "Power the board one way only: Micro-USB, the 5V pin, or the 3V3 pin. Two at once can damage the board or the supply. {devkitc-user-guide}"
+  },
+  "features": [
+    "Dual-core Xtensa LX6 processor, up to 240 MHz {wroom-32e-datasheet}",
+    "520 KB SRAM and 4 MB flash {esp32-datasheet} {devkitc-user-guide}",
+    "Wi-Fi 802.11 b/g/n at 2.4 GHz, Bluetooth 4.2 and Bluetooth LE {wroom-32e-datasheet}",
+    "38 header pins: two rows of 19, 2.54 mm pitch, rows 25.40 mm apart {devkitc-user-guide} {devkitc-v4-dimensions}",
+    "Micro-USB for power and upload, through a CP2102N bridge at up to 3 Mbps {devkitc-user-guide} {devkitc-v4-schematic}",
+    "AMS1117-3.3 regulator makes 3.3 V from the 5 V supply {devkitc-v4-schematic}",
+    "Boot and EN buttons, 5 V power LED {devkitc-user-guide}",
+    "Circuit board 48.26 × 27.94 mm, with the antenna overhanging one end {devkitc-v4-dimensions}"
+  ],
+  "parts": [
+    {
+      "id": "module",
+      "name": "ESP32-WROOM-32E module",
+      "partNumber": "ESP32-WROOM-32E",
+      "summary": "The part with the metal can. Under the can are the ESP32 chip and its flash memory, where your code is stored. The antenna is the zigzag trace on the bare end. {wroom-32e-datasheet}",
+      "shapes": [
+        { "kind": "module", "x": -17.42, "z": -0.05, "w": 25.5, "d": 18.0, "h": 0.8, "overhang": true },
+        { "kind": "can", "x": -14.52, "z": -0.05, "w": 17.6, "d": 15.8, "h": 3.1, "label": "ESP32-WROOM-32E" }
+      ],
+      "src": ["devkitc-user-guide", "wroom-32e-datasheet"]
+    },
+    {
+      "id": "usb-bridge",
+      "name": "USB-to-UART bridge",
+      "partNumber": "CP2102N",
+      "summary": "A CP2102N chip. It turns USB into the serial link the ESP32 uses for uploads and messages, at up to 3 Mbps. {devkitc-user-guide} {devkitc-v4-schematic}",
+      "pins": ["tx", "rx"],
+      "shapes": [{ "kind": "chip", "x": 11.89, "z": -0.07, "w": 5.0, "d": 5.0, "h": 0.9, "label": "USB bridge" }],
+      "src": ["devkitc-user-guide", "devkitc-v4-schematic"]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "AMS1117-3.3",
+      "summary": "An AMS1117-3.3. It makes 3.3 V for the module from the 5 V that USB supplies. {devkitc-v4-schematic}",
+      "shapes": [{ "kind": "regulator", "x": 4.95, "z": -0.13, "w": 6.5, "d": 7.0, "h": 1.8, "label": "Regulator" }],
+      "src": ["devkitc-v4-schematic"]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB port",
+      "summary": "Power in, and the data link to your computer.",
+      "shapes": [{ "kind": "usb-micro", "x": 21.73, "z": 0, "w": 6.66, "d": 7.38, "h": 2.6, "label": "USB", "overhang": true }],
+      "src": ["devkitc-user-guide"]
+    },
+    {
+      "id": "boot",
+      "name": "Boot button",
+      "summary": "Hold it and tap EN, and the board waits for new code over USB.",
+      "pins": ["io0"],
+      "shapes": [{ "kind": "button", "x": 20.25, "z": -8.06, "w": 4.1, "d": 3.0, "h": 2.0, "label": "Boot" }],
+      "src": ["devkitc-user-guide", "devkitc-v4-schematic"]
+    },
+    {
+      "id": "en",
+      "name": "EN button",
+      "summary": "Reset. Restarts your code from the beginning.",
+      "pins": ["en"],
+      "shapes": [{ "kind": "button", "x": 20.25, "z": 7.94, "w": 4.1, "d": 3.0, "h": 2.0, "label": "EN" }],
+      "src": ["devkitc-user-guide", "devkitc-v4-schematic"]
+    },
+    {
+      "id": "power-led",
+      "name": "5V power LED",
+      "summary": "Lights when USB or a 5 V supply is connected.",
+      "shapes": [{ "kind": "led", "x": 11.01, "z": 7.7, "w": 1.6, "d": 0.8, "h": 0.6 }],
+      "src": ["devkitc-user-guide", "devkitc-v4-schematic"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Flash pins",
+      "text": "The user guide lists D0 to D3, CMD and CLK as GPIO6 to GPIO11 and says to avoid them {devkitc-user-guide}. The module datasheet says GPIO6 to GPIO11 are not brought out of the ESP32-WROOM-32E at all {wroom-32e-datasheet}. Either way, leave those six pins unconnected."
+    },
+    {
+      "topic": "IO16 and IO17",
+      "text": "The user guide says they are free on boards with this module {devkitc-user-guide}. The GPIO reference says they are usually taken by flash or extra memory {idf-gpio}. This variant has no extra memory, so both are usable."
+    },
+    {
+      "topic": "Analog inputs with Wi-Fi",
+      "text": "The GPIO reference says the ADC2 pins cannot be used while Wi-Fi is on {idf-gpio}. The ADC driver page says a reading may fail rather than being forbidden {idf-adc-oneshot}. Plan on the ADC1 pins when Wi-Fi is in use."
+    },
+    {
+      "topic": "Board size",
+      "text": "The dimensions drawing gives 48.26 × 27.94 mm {devkitc-v4-dimensions}. The layout print rounds it to 48.2 × 27.9 mm. This sheet uses the drawing."
+    }
+  ],
+  "sources": [
+    { "key": "devkitc-user-guide", "label": "ESP32-DevKitC V4 user guide", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html", "kind": "user-guide" },
+    { "key": "esp32-datasheet", "label": "ESP32 Series Datasheet, version 5.3", "publisher": "Espressif Systems", "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf", "kind": "datasheet" },
+    { "key": "wroom-32e-datasheet", "label": "ESP32-WROOM-32E and ESP32-WROOM-32UE Datasheet, version 2.1", "publisher": "Espressif Systems", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf", "kind": "datasheet" },
+    { "key": "devkitc-v4-schematic", "label": "ESP32-DevKitC V4 schematic", "publisher": "Espressif Systems", "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf", "kind": "schematic" },
+    { "key": "devkitc-v4-dimensions", "label": "ESP32-DevKitC V4 dimensions drawing", "publisher": "Espressif Systems", "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf", "kind": "dimensions" },
+    { "key": "idf-gpio", "label": "ESP-IDF Programming Guide, GPIO and RTC GPIO", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html", "kind": "reference" },
+    { "key": "esp-faq-hardware", "label": "ESP-FAQ, hardware design", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html", "kind": "reference" },
+    { "key": "idf-adc-oneshot", "label": "ESP-IDF Programming Guide, ADC oneshot mode driver", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_oneshot.html", "kind": "reference" },
+    { "key": "esptool-boot-mode", "label": "esptool documentation, boot mode selection", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html", "kind": "reference" },
+    { "key": "arduino-pins", "label": "Arduino core for ESP32, pins_arduino.h for the esp32 variant", "publisher": "Espressif Systems", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h", "kind": "code" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "The drawing is measured from Espressif's dimension drawing and layout. Part positions are good to about half a millimetre."
+}
