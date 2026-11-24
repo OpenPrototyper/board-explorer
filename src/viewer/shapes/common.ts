@@ -97,18 +97,30 @@ export function labelTexture(text: string, widthMm: number, heightMm: number, co
   return tex;
 }
 
+/** Ink for printing on metal: the colour key's dark label ink (global constraints). Silk white vanishes on metal. */
+export const DARK_INK = '#0B1322';
+
 /**
- * Prints `label` in the board's silk colour flat on a top face at height y, centred over an area w by d whose
- * middle is at x: a band as wide as the area and about a line of text deep for each line. The text runs along
- * +x, its top toward -z. Does nothing without a label or a canvas. The label's material is its own (named
- * "label") and owns its texture, so whoever disposes of the part must free both.
+ * The ink a label is printed in, chosen by the surface under it: dark ink on metal (a can, a lid), where real
+ * parts are laser-marked dark, and the board's silk colour on anything else (dark bodies, glass).
  */
-export function printLabel(g: THREE.Group, label: string | undefined, w: number, d: number, y: number, m: Materials, x = 0) {
+export function inkFor(surface: THREE.MeshStandardMaterial, m: Materials): string {
+  return surface.metalness >= 0.5 ? DARK_INK : `#${m.silk.color.getHexString()}`;
+}
+
+/**
+ * Prints `label` flat on the top face of `surface` at height y, centred over an area w by d whose middle is at
+ * x, in the ink that surface calls for (`inkFor`): a band as wide as the area and about a line of text deep for
+ * each line. The text runs along +x, its top toward -z. Does nothing without a label or a canvas. The label's
+ * material is its own (named "label") and owns its texture, so whoever disposes of the part must free both.
+ */
+export function printLabel(g: THREE.Group, label: string | undefined, surface: THREE.MeshStandardMaterial, w: number, d: number,
+  y: number, m: Materials, x = 0) {
   if (!label) return;
   const lines = label.split('\n').length;
   const bw = w * 0.9;
   const bd = Math.min(d * 0.9, lines * Math.min(d * 0.32, 2.4));
-  const map = labelTexture(label, bw, bd, `#${m.silk.color.getHexString()}`);
+  const map = labelTexture(label, bw, bd, inkFor(surface, m));
   if (!map) return;
   const mat = new THREE.MeshStandardMaterial({ name: 'label', map, transparent: true, depthWrite: false, roughness: 0.8, metalness: 0 });
   g.add(at(new THREE.PlaneGeometry(bw, bd).rotateX(-Math.PI / 2), mat, x, y + PROUD, 0));

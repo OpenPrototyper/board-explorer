@@ -39,7 +39,8 @@ const TO_MINUS_Z = Math.PI / 2;
 const chip: Builder = ({ w, d, h, label }, m) => {
   const g = new THREE.Group();
   const min = Math.min(w, d);
-  g.add(at(slab(w, d, h, min * 0.03, Math.min(h * 0.1, 0.05), SEG), m.chipBody));
+  const body = m.chipBody;
+  g.add(at(slab(w, d, h, min * 0.03, Math.min(h * 0.1, 0.05), SEG), body));
   // Each pad is a thin tinned strip on the side face, standing a hair proud of it, about 0.5 mm apart.
   const ph = Math.min(h * 0.25, 0.2);
   const t = 0.08;
@@ -54,7 +55,7 @@ const chip: Builder = ({ w, d, h, label }, m) => {
   }
   g.add(legs(pads, m.padTin));
   pinOne(g, m, w, d, h);
-  printLabel(g, label, w, d, h, m);
+  printLabel(g, label, body, w, d, h, m);
   return g;
 };
 
@@ -66,7 +67,8 @@ const chipLeaded: Builder = ({ w, d, h, label }, m) => {
   const bw = w - 2 * reach;
   const bd = d - 2 * reach;
   const y0 = h * 0.08;
-  g.add(at(slab(bw, bd, h - y0, min * 0.02, Math.min(h * 0.08, 0.05), SEG), m.chipBody, 0, y0));
+  const body = m.chipBody;
+  g.add(at(slab(bw, bd, h - y0, min * 0.02, Math.min(h * 0.08, 0.05), SEG), body, 0, y0));
   const top = y0 + (h - y0) * 0.45;
   const thick = Math.min(0.15, h * 0.1);
   const geos: THREE.BufferGeometry[] = [];
@@ -81,7 +83,7 @@ const chipLeaded: Builder = ({ w, d, h, label }, m) => {
   side(bw, (p, leg) => leg.rotateY(TO_MINUS_Z).translate(p, 0, -bd / 2));
   g.add(legs(geos, m.padTin));
   pinOne(g, m, bw, bd, h);
-  printLabel(g, label, bw, bd, h, m);
+  printLabel(g, label, body, bw, bd, h, m);
   return g;
 };
 
@@ -95,7 +97,8 @@ const chipSoic: Builder = ({ w, d, h, label }, m) => {
   const reach = Math.min(clamp(d * 0.18, 0.25, 1.05), d * 0.3);
   const bd = d - 2 * reach;
   const y0 = h * 0.1;
-  g.add(at(slab(w, bd, h - y0, Math.min(w, bd) * 0.03, Math.min(h * 0.08, 0.05), SEG), m.chipBody, 0, y0));
+  const body = m.chipBody;
+  g.add(at(slab(w, bd, h - y0, Math.min(w, bd) * 0.03, Math.min(h * 0.08, 0.05), SEG), body, 0, y0));
   const sot = w < 4;
   const pitch = sot ? 0.95 : 1.27;
   const wide = Math.min(0.42, pitch * 0.45);
@@ -112,7 +115,7 @@ const chipSoic: Builder = ({ w, d, h, label }, m) => {
     ...minusZ.map((x) => gullLeg(reach, top, thick, wide).rotateY(TO_MINUS_Z).translate(x, 0, -bd / 2)),
   ], m.padTin));
   if (!sot) pinOne(g, m, w, bd, h);
-  printLabel(g, label, w, bd, h, m);
+  printLabel(g, label, body, w, bd, h, m);
   return g;
 };
 
@@ -127,8 +130,9 @@ const chipDip: Builder = ({ w, d, h, label }, m) => {
   const yb = h * 0.4;
   const bw = w * 0.96;
   const bd = d * 0.62;
+  const body = m.chipBody;
   g.add(at(slab(w, d, hs, min * 0.02, Math.min(hs * 0.1, 0.1), SEG), m.plasticBlack));
-  g.add(at(slab(bw, bd, h - yb, min * 0.02, Math.min(h * 0.05, 0.1), SEG), m.chipBody, 0, yb));
+  g.add(at(slab(bw, bd, h - yb, min * 0.02, Math.min(h * 0.05, 0.1), SEG), body, 0, yb));
   const n = Math.max(2, Math.round(w / 2.54));
   const step = Math.min(2.54, (bw * 0.9) / (n - 1));
   const lw = Math.min(0.5, step * 0.4);
@@ -140,7 +144,7 @@ const chipDip: Builder = ({ w, d, h, label }, m) => {
   g.add(many(() => box(lw * 1.8, lt * 2.4, PROUD), places, m.metalDark));
   const notch = Math.min(bd * 0.16, 1.2);
   g.add(at(new THREE.CircleGeometry(notch, 8, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2), m.chipMark, -bw / 2, h + PROUD, 0));
-  printLabel(g, label, bw, bd, h, m);
+  printLabel(g, label, body, bw, bd, h, m);
   return g;
 };
 
@@ -152,37 +156,61 @@ const chipLid: Builder = ({ w, d, h, label }, m) => {
   g.add(at(slab(w, d, hs, min * 0.02, 0, SEG), m.chipBody));
   const e = min * 0.08;
   const e2 = min * 0.14;
-  g.add(at(slab(w - 2 * e, d - 2 * e, (h - hs) * 0.3, min * 0.03, 0, SEG), m.metal, 0, hs));
-  g.add(at(slab(w - 2 * e2, d - 2 * e2, h - hs, min * 0.04, Math.min((h - hs) * 0.1, 0.08), SEG), m.metal, 0, hs));
+  const lid = m.metal;
+  g.add(at(slab(w - 2 * e, d - 2 * e, (h - hs) * 0.3, min * 0.03, 0, SEG), lid, 0, hs));
+  g.add(at(slab(w - 2 * e2, d - 2 * e2, h - hs, min * 0.04, Math.min((h - hs) * 0.1, 0.08), SEG), lid, 0, hs));
   // A gold triangle in the substrate's pin-1 corner. The shape's y becomes -z when it is laid flat.
   const s = e * 0.85;
   const x0 = -w / 2 + e * 0.1;
   const z0 = d / 2 - e * 0.1;
   const tri = new THREE.Shape([new THREE.Vector2(x0, -z0), new THREE.Vector2(x0 + s, -z0), new THREE.Vector2(x0, -z0 + s)]);
   g.add(at(new THREE.ShapeGeometry(tri).rotateX(-Math.PI / 2), m.padGold, 0, hs + PROUD));
-  printLabel(g, label, w - 2 * e2, d - 2 * e2, h, m);
+  printLabel(g, label, lid, w - 2 * e2, d - 2 * e2, h, m);
   return g;
 };
 
 /**
- * A radio module's own small board, in its dark colour, with castellated gold pads 1.27 mm apart along its two
- * long sides. Its metal can is a second shape (`can`) on top of it.
+ * A printed antenna's meander, t thick, filling nine tenths of an area w by d centred on the origin and standing
+ * on y = 0: runs along z stepping along x, each joined to the next at alternate ends.
+ */
+function meander(w: number, d: number, t: number): THREE.BufferGeometry {
+  const lw = clamp(Math.min(w, d) * 0.06, 0.15, 0.6);
+  const runs = clamp(2 * Math.round(w / (lw * 6)), 2, 16);
+  const x0 = -w * 0.45 + lw / 2;
+  const step = (w * 0.9 - lw) / (runs - 1);
+  const len = d * 0.9;
+  return mergeGeometries([
+    ...range(runs).map((i) => box(lw, len, t).translate(x0 + i * step, 0, 0)),
+    ...range(runs - 1).map((i) => box(step + lw, lw, t).translate(x0 + (i + 0.5) * step, 0, (i % 2 ? -1 : 1) * (len / 2 - lw / 2))),
+  ]);
+}
+
+/** Share of a radio module's length, at its +x end, taken by its own printed antenna. */
+const MODULE_ANTENNA = 0.25;
+
+/**
+ * A radio module's own small board (ESP32-WROOM and the like), in its dark colour. Data turns it with `rot` so
+ * its antenna end is +x. That last quarter of its length carries the module's own printed antenna, a gold
+ * meander on its top face; the rest has castellated gold pads 1.27 mm apart down both sides (±z) and across the
+ * -x end. Its metal can is a second shape (`can`) over the -x three quarters, so the antenna stays in view.
  */
 const radioModule: Builder = ({ w, d, h, label }, m) => {
   const g = new THREE.Group();
-  g.add(at(slab(w, d, h, Math.min(w, d) * 0.02, 0, SEG), m.chipBody));
-  const alongZ = d > w;
-  const long = alongZ ? d : w;
-  const across = alongZ ? w : d;
-  const n = clamp(Math.floor((long * 0.9) / 1.27), 1, 40);
+  const body = m.chipBody;
+  g.add(at(slab(w, d, h, Math.min(w, d) * 0.02, 0, SEG), body));
+  const aw = w * MODULE_ANTENNA;
+  const rest = w - aw;
+  const cx = -w / 2 + rest / 2;
   const pw = 1.27 * 0.55;
-  const pd = Math.min(0.9, across * 0.12);
-  const places = [-1, 1].flatMap((s) => row(n, 1.27).map((p): Place => {
-    const out = s * (across / 2 - pd / 2 + PROUD);
-    return alongZ ? [out, 0, p] : [p, 0, out];
-  }));
-  g.add(many(() => (alongZ ? box(pd, pw, h + PROUD) : box(pw, pd, h + PROUD)), places, m.padGold));
-  printLabel(g, label, w, d, h, m);
+  const pd = Math.min(0.9, d * 0.12, rest * 0.12);
+  const along = clamp(Math.floor((rest * 0.88) / 1.27), 1, 40);
+  const across = clamp(Math.floor((d * 0.7) / 1.27), 1, 40);
+  const sides = [-1, 1].flatMap((s) => row(along, 1.27).map((x): Place => [cx + x, 0, s * (d / 2 - pd / 2 + PROUD)]));
+  const end = row(across, 1.27).map((z): Place => [-w / 2 + pd / 2 - PROUD, 0, z]);
+  g.add(many(() => box(pw, pd, h + PROUD), sides, m.padGold));
+  g.add(many(() => box(pd, pw, h + PROUD), end, m.padGold));
+  g.add(at(meander(aw * 0.92, d * 0.9, 0.035), m.padGold, w / 2 - aw / 2, h));
+  printLabel(g, label, body, rest, d, h, m, cx);
   return g;
 };
 
@@ -190,33 +218,24 @@ const radioModule: Builder = ({ w, d, h, label }, m) => {
 const can: Builder = ({ w, d, h, label }, m) => {
   const g = new THREE.Group();
   const min = Math.min(w, d);
-  g.add(at(slab(w, d, h, min * 0.03, Math.min(h * 0.15, 0.08), SEG), m.metal));
+  const shield = m.metal;
+  g.add(at(slab(w, d, h, min * 0.03, Math.min(h * 0.15, 0.08), SEG), shield));
   // The seam where the lid's skirt meets the frame, a little above the board.
   const seam = Math.min(h * 0.25, 0.5);
   const t = Math.min(h * 0.04, 0.08);
   g.add(at(box(w + 2 * PROUD, d + 2 * PROUD, t), m.metalDark, 0, seam));
-  printLabel(g, label, w, d, h, m);
+  printLabel(g, label, shield, w, d, h, m);
   return g;
 };
 
 /**
- * Printed antenna: a meander of flat copper lying on the board face in the board's pad finish, its runs along
- * z, stepping along x. It has no height to speak of, whatever h it is given.
+ * Antenna printed on the main board: a meander of flat copper lying on the board face in the board's pad
+ * finish. It has no height to speak of, whatever h it is given. (A radio module's own antenna is part of
+ * `module`, since a shape has no height to stand on another.)
  */
 const antenna: Builder = ({ w, d, h }, m) => {
   const g = new THREE.Group();
-  const t = clamp(h, 0.02, 0.035);
-  const lw = clamp(Math.min(w, d) * 0.06, 0.15, 0.6);
-  const runs = clamp(2 * Math.round(w / (lw * 6)), 2, 16);
-  const x0 = -w * 0.45 + lw / 2;
-  const step = (w * 0.9 - lw) / (runs - 1);
-  const len = d * 0.9;
-  const geos = [
-    ...range(runs).map((i) => box(lw, len, t).translate(x0 + i * step, 0, 0)),
-    // Each run joins the next at alternate ends.
-    ...range(runs - 1).map((i) => box(step + lw, lw, t).translate(x0 + (i + 0.5) * step, 0, (i % 2 ? -1 : 1) * (len / 2 - lw / 2))),
-  ];
-  g.add(new THREE.Mesh(mergeGeometries(geos), m.pad));
+  g.add(new THREE.Mesh(meander(w, d, clamp(h, 0.02, 0.035)), m.pad));
   return g;
 };
 
@@ -231,14 +250,15 @@ const regulator: Builder = ({ w, d, h, label }, m) => {
   const bw = w - front - back;
   const cx = (back - front) / 2;
   const y0 = h * 0.1;
-  g.add(at(slab(bw, d, h - y0, Math.min(bw, d) * 0.03, Math.min(h * 0.08, 0.06), SEG), m.chipBody, cx, y0));
+  const body = m.chipBody;
+  g.add(at(slab(bw, d, h - y0, Math.min(bw, d) * 0.03, Math.min(h * 0.08, 0.06), SEG), body, cx, y0));
   const top = y0 + (h - y0) * 0.35;
   const thick = Math.min(0.25, h * 0.1);
   g.add(legs([
     ...row(3, d * 0.33).map((z) => gullLeg(front, top, thick, Math.min(d * 0.12, 0.9)).translate(cx + bw / 2, 0, z)),
     gullLeg(back, top, thick, d * 0.5).rotateY(Math.PI).translate(cx - bw / 2, 0, 0),
   ], m.padTin));
-  printLabel(g, label, bw, d, h, m, cx);
+  printLabel(g, label, body, bw, d, h, m, cx);
   return g;
 };
 

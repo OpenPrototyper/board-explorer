@@ -106,7 +106,7 @@ const plainBox: Builder = ({ w, d, h, label }, m) => {
   const g = new THREE.Group();
   const min = Math.min(w, d, h);
   g.add(at(slab(w, d, h, min * 0.08, min * 0.04, SEG), m.chipBody));
-  printLabel(g, label, w, d, h, m);
+  printLabel(g, label, m.chipBody, w, d, h, m);
   return g;
 };
 

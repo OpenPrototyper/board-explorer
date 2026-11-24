@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { SHAPE_KINDS, type ShapeKind } from '../../src/schema/board';
 import { makeMaterials } from '../../src/viewer/materials';
 import { BUILDERS } from '../../src/viewer/shapes';
-import { labelTexture } from '../../src/viewer/shapes/common';
+import { DARK_INK, labelTexture } from '../../src/viewer/shapes/common';
 
 /** Sockets: a shell with its opening on the +x face. */
 export const SOCKET_KINDS = [
@@ -155,6 +155,21 @@ describe('shape builders', () => {
     expect(side!.point.x).toBeLessThan(SIZES.w * 0.2);
   });
 
+  it.each([SIZES, { w: 25.5, d: 18, h: 0.8 }])('module carries its own printed antenna on the +x quarter of its top (%o)', (s) => {
+    const parts = meshesOf(BUILDERS.module(s, mats)).map((mesh) => ({ mesh, b: new THREE.Box3().setFromObject(mesh) }));
+    const onTop = parts.filter(({ b }) => b.min.y >= s.h - 1e-6);
+    expect(onTop).toHaveLength(1);
+    const antenna = onTop[0]!.b;
+    expect(antenna.max.y - antenna.min.y).toBeLessThan(0.05);
+    expect(antenna.min.x).toBeGreaterThan(s.w / 2 - s.w * 0.3);
+    expect(antenna.max.x).toBeLessThanOrEqual(s.w / 2);
+    expect(antenna.max.z - antenna.min.z).toBeGreaterThan(s.d * 0.6);
+    // The castellated pads stay off the antenna end, which the can leaves uncovered.
+    const pads = parts.filter(({ mesh, b }) => mesh.material === mats.padGold && b.min.y < s.h - 1e-6);
+    expect(pads.length).toBeGreaterThan(0);
+    for (const { b } of pads) expect(b.max.x).toBeLessThan(s.w / 4);
+  });
+
   it('switch has a slot along x for its slider', () => {
     const g = BUILDERS.switch(SIZES, mats);
     const top = meshesOf(g).map((mesh) => new THREE.Box3().setFromObject(mesh)).sort((a, b) => b.max.y - a.max.y)[0]!;
@@ -196,19 +211,22 @@ describe('shape builders', () => {
 /** Just enough of a browser canvas for the label helper to draw on. */
 function fakeDocument() {
   const drawn: string[] = [];
+  const inks: string[] = [];
   const ctx = {
     font: '', fillStyle: '', textAlign: '', textBaseline: '',
     clearRect() {}, save() {}, restore() {}, translate() {},
-    fillText(t: string) { drawn.push(t); },
+    fillText(t: string) { drawn.push(t); inks.push(this.fillStyle); },
     measureText(t: string) { return { width: t.length * (Number(/(\d+(\.\d+)?)px/.exec(this.font)?.[1]) || 10) * 0.6 }; },
   };
-  return { drawn, document: { createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) } };
+  return { drawn, inks, document: { createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) } };
 }
 
 /** Kinds that print their `label` on a flat top. */
 const LABELLED = [
   'chip', 'chip-leaded', 'chip-soic', 'chip-dip', 'chip-lid', 'module', 'can', 'regulator', 'display', 'box',
 ] as const satisfies readonly ShapeKind[];
+/** Kinds whose label lies on metal, and so is printed in dark ink rather than the silk colour. */
+const ON_METAL: readonly ShapeKind[] = ['can', 'chip-lid'];
 
 describe('printed labels', () => {
   afterEach(() => { vi.unstubAllGlobals(); });
@@ -249,5 +267,12 @@ describe('printed labels', () => {
     expect(b.max.z).toBeLessThanOrEqual(SIZES.d / 2);
     // Its material is the label's own, named so the viewer can dispose of it and its texture.
     expect((labels[0]!.material as THREE.Material).name).toBe('label');
+  });
+
+  it.each(LABELLED)('%s prints in dark ink on metal and in the silk colour on anything else', (kind) => {
+    const fake = fakeDocument();
+    vi.stubGlobal('document', fake.document);
+    BUILDERS[kind]({ ...SIZES, label: 'ESP32' }, mats);
+    expect(fake.inks).toEqual([ON_METAL.includes(kind) ? DARK_INK : `#${mats.silk.color.getHexString()}`]);
   });
 });

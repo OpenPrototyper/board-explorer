@@ -123,7 +123,7 @@ const display: Builder = ({ w, d, h, label }, m) => {
   const e = min * 0.03;
   g.add(at(slab(w, d, hf, min * 0.02, 0, SEG), m.metalDark));
   g.add(at(slab(w - 2 * e, d - 2 * e, h - hf, min * 0.01, Math.min((h - hf) * 0.2, 0.05), SEG), m.glass, 0, hf));
-  printLabel(g, label, w - 2 * e, d - 2 * e, h, m);
+  printLabel(g, label, m.glass, w - 2 * e, d - 2 * e, h, m);
   return g;
 };
 
