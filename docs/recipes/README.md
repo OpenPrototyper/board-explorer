@@ -165,6 +165,9 @@ both exist.
    - `tools/positions/dxf.py <file.dxf> --top <...>`
    - `tools/positions/table.py <placement.csv> --top <...>` for a pick-and-place table
    - `tools/positions/step.py <file.step> --top <...>` for a 3D model (one box per solid)
+   - `tools/positions/altium.py <file.PcbDoc> --top <...>`
+   - `tools/positions/gerber.py --outline <layer.gbr> --drill <holes.txt> --top <...>` for
+     boards published as fabrication files
    `--top` names the edge of the maker's view that becomes the top of the flat drawing.
 3. A footprint size from a board file is the pad area, not the body. Use the part maker's
    datasheet for body size and height where the category recipe allows it; otherwise

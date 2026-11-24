@@ -1,0 +1,2090 @@
+{
+ "group": "arduino-modern",
+ "docsPattern": "Every current Arduino board has a hardware page at https://docs.arduino.cc/hardware/<slug>/. The page is rendered in the browser, so fetching the HTML returns an empty shell. The real data is in https://docs.arduino.cc/page-data/hardware/<slug>/page-data.json. In that file, result.data.techspecs.fields.content holds the Tech Specs as YAML, result.data.product.childMdx.frontmatter holds the SKUs and status (for example \"end-of-life\"), result.data.downloads.edges and result.data.interactive.edges list the files with content-hashed /static/<hash>/<file> URLs, and result.pageContext.directory gives the folder in the source repository. Four documents have stable SKU-named URLs: /resources/datasheets/<SKU>-datasheet.pdf, /resources/schematics/<SKU>-schematics.pdf, /resources/pinouts/<SKU>-full-pinout.pdf and /resources/pinouts/<SKU>-pinout.png. The site is built from github.com/arduino/docs-content. Under content/<directory>/ you find tech-specs.yml, datasheet/en-datasheet.md (older boards: datasheet/datasheet.md), the mechanical drawing in datasheet/assets/, and downloads/ with the same zips. The datasheet PDF is generated from that markdown, so its footer shows the generation date and not the content revision. Each board offers <SKU>-cad-files.zip, and the format depends on the board's age. Boards from 2023 on (Uno R4, Nano ESP32, Rev2 Nanos) use Altium; most of them also include STEP, Gerbers, NC drill files and a BOM. Older boards (MKR WiFi 1010, Nano 33 BLE Rev1, Nano Every V3) use Eagle 9 XML. The Nano Every's current V4.0 files are manufacturing output only: a centroid file, DXF, Gerbers and a BOM. Some boards also have a separate <SKU>-step.zip and an <SKU>-altium.zip. Pin numbering is defined in the Arduino core for the board, in variants/<VARIANT>/pins_arduino.h plus variant.cpp, with the variant name in boards.txt. Retired boards such as the Pro Mini live under /retired/boards/<slug>/ and link to legacy arduino.cc/en/uploads files. Chip-level limits come from the chip maker's datasheets, never from the Arduino pages.",
+ "authorities": [
+  {
+   "factKind": "Identity: name, SKUs (with and without headers), status (end-of-life), MCU, clock, memory, nominal VIN, per-pin current, rounded board size",
+   "source": "Tech Specs YAML: page-data.json result.data.techspecs.fields.content, same text as docs-content content/<directory>/tech-specs.yml",
+   "format": "YAML inside JSON; raw YAML on GitHub",
+   "note": "The board sizes here are rounded and include the USB overhang (Nano family 18 x 45) or contain typos (Uno R4 68.85 mm instead of 68.58). Use them only for the card fact and record the conflict with the CAD size."
+  },
+  {
+   "factKind": "Recommended operating conditions, board topology part list (designator to part number), header pin tables in header order, power-tree notes, revision history",
+   "source": "Board datasheet (user manual): https://docs.arduino.cc/resources/datasheets/<SKU>-datasheet.pdf; markdown source docs-content content/<directory>/datasheet/en-datasheet.md or datasheet.md",
+   "format": "PDF generated from Markdown; the markdown is the easier text source",
+   "note": "Most datasheets have no absolute-maximum table. Nano and MKR ratings list only temperature and give power as TBC. Pin tables contain copy-paste errors, so always cross-check them against the core and the pinout PDF."
+  },
+  {
+   "factKind": "Printed labels, MCU port/GPIO name per header pin, alternate functions (ADC channel, timer, SERCOM), default bus markers, per-pin current notes, LED and strapping warnings",
+   "source": "Full pinout PDF: https://docs.arduino.cc/resources/pinouts/<SKU>-full-pinout.pdf",
+   "format": "PDF, 2 to 4 pages, text extractable with pypdf (characters sometimes spaced out)",
+   "note": "The footer carries a 'Last update' date and a CC BY-SA 4.0 notice. Page 2 or 3 is the 'Advanced' page with internal parts."
+  },
+  {
+   "factKind": "Netlist and connections of on-board parts (which MCU pin drives the LED, sensors, bridge)",
+   "source": "Schematic PDF: https://docs.arduino.cc/resources/schematics/<SKU>-schematics.pdf (Altium boards also put 'Schematic <SKU>.PDF' inside cad-files.zip)",
+   "format": "PDF",
+   "note": "Part numbers are often vector strokes rather than text (the MKR schematic has none in its text layer). Use the BOM or the datasheet topology table for part numbers."
+  },
+  {
+   "factKind": "Board outline, mounting holes, header pin and pad positions, part centres and rotations",
+   "source": "cad-files.zip (and step.zip) listed in page-data.json downloads; stable copy at https://raw.githubusercontent.com/arduino/docs-content/main/content/<directory>/downloads/<file>",
+   "format": "Altium PcbDoc (OLE, readable with olefile), STEP AP214 (mm), Gerber RS-274X (mm) plus Excellon drill (inch 2:5), Eagle 9 XML .brd, Eagle centroid .mnt/.mnb",
+   "note": "Origin is the board's lower-left corner, CAD y points up. Convert to board-centre coordinates before writing the data file."
+  },
+  {
+   "factKind": "Dimension drawing (outline, hole radius and spacing, header height)",
+   "source": "Mechanical drawing image in docs-content content/<directory>/datasheet/assets/ (also embedded in the datasheet PDF section 'Mechanical Information')",
+   "format": "PNG, or SVG with text as paths (render with pymupdf)",
+   "note": "Use it to check the CAD numbers. The Uno R4 WiFi and Minima use the same drawing file."
+  },
+  {
+   "factKind": "Part numbers and package sizes",
+   "source": "BOM inside cad-files.zip: Uno R4 CSV ('Manufacturing files/BOM/Bill of Materials-...csv'), Nano 33 BLE Rev2 xlsx, Nano Every CSV",
+   "format": "CSV / XLSX",
+   "note": "The descriptions sometimes state sizes (ESP32-S3-MINI-1 15.4x20.5x2.4 mm, LQFP64 10x10 mm, inductor 4.5x4.5x1.8 mm, 0603 LED 1.6x0.8x0.6 mm)."
+  },
+  {
+   "factKind": "Number used in code, default I2C/SPI/Serial pins, LED_BUILTIN, PWM-capable pins, internal pins",
+   "source": "Arduino core variant files: ArduinoCore-renesas, espressif/arduino-esp32, ArduinoCore-mbed, ArduinoCore-megaavr, ArduinoCore-samd, ArduinoCore-avr (variants/<V>/pins_arduino.h plus variant.cpp/.c/.h, and boards.txt)",
+   "format": "C/C++ source on raw.githubusercontent.com",
+   "note": "For the Nano ESP32 the variant is in espressif/arduino-esp32. Arduino's fork arduino/arduino-esp32 master has no arduino_nano_nora variant."
+  },
+  {
+   "factKind": "Chip absolute maximum ratings, I/O drive, strapping or boot pins",
+   "source": "Chip maker datasheets: Renesas RA4M1, Espressif ESP32-S3 and ESP32-S3-MINI-1, u-blox NORA-W10, NINA-B3, NINA-W10, Microchip ATmega4809, SAMD21, ATmega328P, MIC5205, TI BQ24195L",
+   "format": "PDF",
+   "note": "Nordic's nRF52840 product spec returned HTTP 403 to scripted fetches on nordicsemi.com; the u-blox NINA-B3 datasheet is the reachable module-level source."
+  },
+  {
+   "factKind": "Licence of design files and pinouts",
+   "source": "License.txt inside each cad-files.zip; footer of each full-pinout PDF; docs-content LICENSE.md",
+   "format": "text",
+   "note": "CC BY-SA 4.0 for Arduino; CC BY-SA 3.0 for the SparkFun Pro Mini Eagle files"
+  },
+  {
+   "factKind": "Pro Mini facts (retired board)",
+   "source": "Arduino retired page source content.md in docs-content; SparkFun product pages DEV-11113/DEV-11114, SparkFun graphical datasheets, SparkFun GitHub repo Arduino_Pro_Mini_328 (Eagle v14)",
+   "format": "Markdown, HTML, PDF, Eagle 6.5 XML",
+   "note": "The Arduino-hosted Eagle zip and schematic are the same files as SparkFun's v14 (identical byte sizes: 101870 and 60536)."
+  }
+ ],
+ "procedure": [
+  "1. Get the SKU and file list. Fetch https://docs.arduino.cc/page-data/hardware/<slug>/page-data.json with Python urllib (UA 'Mozilla/5.0 (doc-check)'). Record frontmatter.sku (several SKUs = with/without headers, CN/IN variants) and frontmatter.status ('end-of-life' marks a retired revision). Copy techspecs.fields.content (YAML) into the research notes. Copy every downloads/interactive edge (base name plus https://docs.arduino.cc + publicURL), and pageContext.directory.",
+  "2. Download into a new empty folder: https://docs.arduino.cc/resources/datasheets/<SKU>-datasheet.pdf, /resources/schematics/<SKU>-schematics.pdf, /resources/pinouts/<SKU>-full-pinout.pdf, the cad-files.zip, step.zip and altium.zip URLs from step 1, and the datasheet markdown https://raw.githubusercontent.com/arduino/docs-content/main/content/<directory>/datasheet/en-datasheet.md (fall back to datasheet/datasheet.md). For the source revision use the last row of the markdown 'Revision History' table, not the PDF footer 'Modified' date (that is just the generation date). Dates in that table mix dd/mm/yyyy and mm/dd/yyyy.",
+  "3. List each zip without extracting executables. Read License.txt (CC BY-SA 4.0 text). Classify the CAD: (a) Altium plus STEP plus Gerber/NC drill plus BOM: Uno R4 WiFi, Uno R4 Minima, Nano 33 BLE Rev2. (b) Altium plus separate STEP: Nano ESP32. (c) Altium only: Nano 33 BLE Sense Rev2. (d) Eagle 9 XML: MKR WiFi 1010 V2.0, Nano 33 BLE/Sense Rev1 V4.0, Nano Every V3.0, the last one inside the zip misleadingly named ABX00028-altium.zip. (e) Manufacturing output only: Nano Every V4.0 (.mnt/.mnb centroid, .dxf, Gerbers, BOM CSV).",
+  "4. Board outline and holes. Altium with Gerbers: parse the Gerber mechanical layers ('%MOMM', '%FSLAX44Y44') and take the layer whose extents equal the drawing (PCB.GM4 on the Uno R4: 0..68.58 x 0..53.34 mm). Parse 'NC Drill/*-RoundHoles.TXT' (Excellon, 'INCH,LZ', FILE_FORMAT=2:5: pad the digits to 7 and divide by 1e5 for inches). On the Uno R4 Minima, tool T04 (0.85 mm) gives the 32 header holes, T05 the 6 ICSP holes and T08 (3.2 mm) the 4 mounting holes. Altium without Gerbers: open the PcbDoc with olefile; Board6/Data VXn/VYn give the outline in mil. Eagle: wires on layer 20 = outline; plain/hole elements = mounting holes.",
+  "5. Part centres. STEP (Open CASCADE AP214, mm, board top surface at z=0): each designator (J1, U1, M1, JANALOG...) is a PRODUCT whose own NEXT_ASSEMBLY_USAGE_OCCURRENCE transform is identity. The real placement is the ITEM_DEFINED_TRANSFORMATION on its first child, so resolve child placements. Altium PcbDoc: stream Components6/Data, pipe-separated records with SOURCEDESIGNATOR, PATTERN, X/Y in mil, ROTATION, LAYER (TOP/BOTTOM). The component origin there is pin 1 for headers. Eagle .brd: drawing/board/elements/element gives name, package, x, y (mm) and rot, where a leading 'M' (MR90) means bottom side. Nano Every V4.0: the .mnt (top) and .mnb (bottom) lines read 'name x y rot value-package' in mm.",
+  "6. Convert every CAD coordinate to the data file frame: x' = x - W/2 and z' = -(y - H/2), where W and H are the outline sizes from step 4. Check the sign convention against the existing Uno R3 data file before writing. Take part footprints from the BOM description or the IPC package name (QFN50P700X700X90 = 7.00 x 7.00 x 0.90 mm). Take heights from the STEP body or the part datasheet. Mark connectors that overhang the edge (barrel jack centre at x = -1.96 mm on the Uno R4) with overhang: true.",
+  "7. Header order and printed labels. Start from the datasheet pin table, which numbers the pins along each connector. Check every row against the full pinout PDF (printed label plus MCU port/GPIO) and against the core (pin number). Where the datasheet and the pinout disagree, the pinout and the core win; record the disagreement as a conflict.",
+  "8. Code numbers and default buses. Open the variant file for the board (exact URLs in each board entry). Extract: D/A number to MCU port (variant.cpp table), PIN_WIRE_SDA/SCL (and Wire1), PIN_SPI_*, SS, Serial vs Serial1 pins, LED_BUILTIN, LEDR/G/B, PWM pins (digitalPinHasPWM or PIN_ATTR_PWM), and internal pins (sensor power, bridge UART). Read boards.txt for the variant name, F_CPU and upload.maximum_size.",
+  "9. Limits. Recommended rows come from the datasheet 'Recommended Operating Conditions' (VIN, VUSB, temperature). For the per-pin and total current, cite both the tech-specs YAML and the pinout PDF footer note; they disagree on several boards, so record the conflict. Take absolute maximums from the chip maker datasheet (RA4M1, ESP32-S3, ATmega4809, SAMD21, ATmega328P; NINA-B3 for the nRF52840 boards). Never invent an absolute-max row from an Arduino page.",
+  "10. Parts list. Use the datasheet 'Board Topology' table for designators and descriptions. Fill in part numbers from the BOM (Uno R4 CSV, Nano 33 BLE Rev2 xlsx, Nano Every CSV) or the Eagle element values. For each part, record which MCU pins it uses from the schematic and pinout page 2 or 3 (for example: the Nano 33 BLE sensors are on Wire1 P0.14/P0.15 and powered by P0.22; the Nano ESP32 RGB LED is on GPIO46/0/45).",
+  "11. Revisions. If the hardware index has an end-of-life page for the same board name (nano-33-ble vs nano-33-ble-rev2), open both. Compare the tech-specs and the datasheet revision history, and record the part changes as conflicts or watch-outs, not as silent replacements.",
+  "12. Licence and attribution. Record License.txt (CC BY-SA 4.0), the pinout footer licence and, for the Pro Mini, the Eagle frame text (CC BY-SA 3.0). Never copy a vendor file into the site; only coordinates read from it, with the source link.",
+  "13. Every URL goes into the data file's sources. For downloads, cite the /static/<hash>/ URL actually used and note in the research notes that it changes when Arduino updates the file. The raw.githubusercontent.com docs-content path, or the docs hardware page, is the stable parent."
+ ],
+ "licence": "Arduino design files: every cad-files.zip opened (ABX00087, ABX00080, ABX00083, ABX00071, ABX00069, ABX00028, ABX00023) contains License.txt reading \"This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License\" (CC BY-SA 4.0). The Nano 33 BLE/Sense Rev1 zip (ABX00030/ABX00031, identical file) and all *-altium.zip files contain no licence file. Every full-pinout PDF footer says \"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License\". The documentation repository's licence file, https://raw.githubusercontent.com/arduino/docs-content/main/LICENSE.md, says \"Creative Commons Attribution 4.0 International Licence\" in its first line but links to by-sa/4.0 and reproduces the BY-SA 4.0 text, so treat it as BY-SA 4.0. Pro Mini: the Eagle v14 board (both the arduino.cc and the SparkFun copy) carries the frame text \"Released under the Creative Commons Attribution Share-Alike 3.0 License\". The SparkFun repo README (https://raw.githubusercontent.com/sparkfun/Arduino_Pro_Mini_328/master/README.md) says \"The hardware is released under Creative Commons Share-alike 3.0\". Core source: ArduinoCore-avr pins_arduino.h carries an LGPL 2.1 header; the other cores' headers were not checked. Consequence: positions read from these files may be used with attribution, and the board data files that use them follow share-alike (BY-SA 4.0, or BY-SA 3.0-compatible for the Pro Mini). Only facts and links go on the site.",
+ "pitfalls": [
+  "docs.arduino.cc hardware and retired pages return an empty shell to scripted fetches. Use /page-data/.../page-data.json, or the docs-content Markdown on raw.githubusercontent.com.",
+  "Download URLs under /static/<hash>/ change whenever Arduino re-uploads a file. Record the stable parent (the hardware page or the docs-content raw path, verified working for ABX00087-step.zip).",
+  "Datasheet PDFs are regenerated from Markdown with today's date in the footer ('Modified: 19/11/2026'). Cite the revision-history row instead, and watch the mixed date formats (for example '10/29/2025' next to '20/10/2026').",
+  "Tech Specs sizes are not CAD sizes: Nano family 18 x 45 mm vs 17.78 x 43.18 mm PCB; Uno R4 'Width 68.85 mm' vs 68.58 mm in the drawing, Gerber and Altium.",
+  "Datasheet pin tables have copy-paste errors. Examples: Nano ESP32 D0/RX described as 'Digital pin 1' and D13 typed 'NC'. Nano Every reference list cites SAMD21, NINA-W10, ATECC608A and LSM6DSL, none of which are on the board. MKR text says the 5V pin does not supply voltage while its own pin table says '+5V Power Out'. Sense Rev2 lists 'APDS-9660'. Always cross-check with the pinout PDF and the core.",
+  "'Recommended Operating Conditions' on Nano/MKR datasheets contain only a temperature row, with power consumption 'TBC'. There is no absolute-maximum table on any board in this category, so take absolute maximums from the chip datasheet.",
+  "Per-pin current disagrees between sources: Nano 33 BLE tech specs 10 mA vs pinout 15 mA out / 5 mA in / 25 mA total; Nano Every 20 mA vs '40mA, 20mA recommended'. Show both values.",
+  "File naming lies: ABX00028-altium.zip contains Eagle V3.0 files while the cad-files zip is V4.0. The ABX00030/31 Altium download is a .gpg encrypted file that cannot be opened.",
+  "STEP traps: the designator's own transform is identity, so read the child's placement. Some designators share one placement (Nano ESP32 M1/U1/E1/X1 all at 28.82, 14.08). A header's 3D-body origin is not pin 1, so take header pin positions from the drill file, the Altium component record or the drawing.",
+  "The Uno BOM lists JANALOG as one 14-way part and JDIGITAL as one 18-way part. Physically they are 8+6 and 10+8 female strips, and the digital row has the 4.06 mm (0.16 in) Uno gap between the 10- and 8-pin strips (drill file: x 41.66 to 45.72 mm).",
+  "Rev1 vs Rev2 Nano 33 BLE boards share a name and the same core variant but have different ICs. Rev1 (end-of-life): LSM9DS1, HTS221, MPM3610. Rev2: BMI270 + BMM150, HS3003, MP2322.",
+  "Nordic's site (nordicsemi.com, docs.nordicsemi.com, infocenter) returns HTTP 403 to scripted downloads. Microchip URLs under aemDocuments sometimes 403 while the /downloads/en/DeviceDoc/ form works.",
+  "Arduino's own fork arduino/arduino-esp32 does not contain the Nano ESP32 variant. Use espressif/arduino-esp32 variants/arduino_nano_nora."
+ ],
+ "shapeKinds": [
+  {
+   "kind": "usb-c-socket",
+   "description": "Mid-mount/SMD USB-C receptacle (Hirose CX90B-16P) at a short board edge",
+   "usedBy": [
+    "Uno R4 WiFi",
+    "Uno R4 Minima",
+    "Nano ESP32"
+   ],
+   "typicalSizeMm": "not stated in any opened Arduino document; read the body from the STEP (product 'CX90B-16P_3D')"
+  },
+  {
+   "kind": "micro-usb-socket",
+   "description": "Micro-B (AB) receptacle, Hirose ZX62-AB-5PA, at the short edge",
+   "usedBy": [
+    "Nano 33 BLE Rev2",
+    "Nano 33 BLE Sense Rev2",
+    "Nano Every",
+    "MKR WiFi 1010"
+   ],
+   "typicalSizeMm": "not stated; footprint from the Eagle package ZX62-AB-5PA or the Rev2 STEP"
+  },
+  {
+   "kind": "barrel-jack",
+   "description": "2.1 x 5.5 mm DC jack (4UCON 19TW-746), overhanging the left edge",
+   "usedBy": [
+    "Uno R4 WiFi",
+    "Uno R4 Minima"
+   ],
+   "typicalSizeMm": "plug size 2.1 x 5.5 mm (Uno R4 BOM CSV); body size not stated; STEP centre x = -1.96 mm, so it overhangs the edge"
+  },
+  {
+   "kind": "female-header-strip",
+   "description": "Uno-style female strips 1x8, 1x6, 1x10, 1x8 at 2.54 mm pitch, facing up",
+   "usedBy": [
+    "Uno R4 WiFi",
+    "Uno R4 Minima"
+   ],
+   "typicalSizeMm": "8.5 mm above the board (Uno R4 mechanical drawing); pitch 2.54 mm (BOM)"
+  },
+  {
+   "kind": "male-header-strip",
+   "description": "Straight 2.54 mm male pins pointing down (Nano 'with headers' SKUs, MKR 1x14), or a short vertical 1x3 (Uno R4 WiFi JOFF)",
+   "usedBy": [
+    "Nano ESP32 (ABX00092)",
+    "Nano 33 BLE Rev2 (ABX00072)",
+    "Nano 33 BLE Sense Rev2 (ABX00070)",
+    "Nano Every (ABX00033)",
+    "MKR WiFi 1010",
+    "Uno R4 WiFi (JOFF 1x3)"
+   ],
+   "typicalSizeMm": "pitch 2.54 mm; pin length not stated in opened documents"
+  },
+  {
+   "kind": "castellated-edge-pads",
+   "description": "1x15 half-hole pads along both long edges of a Nano (also plated through)",
+   "usedBy": [
+    "Nano ESP32",
+    "Nano 33 BLE Rev2",
+    "Nano 33 BLE Sense Rev2",
+    "Nano Every"
+   ],
+   "typicalSizeMm": "pitch 2.54 mm; rows 15.24 mm apart; board 43.18 x 17.78 mm (Arduino outline drawings)"
+  },
+  {
+   "kind": "bare-through-hole-row",
+   "description": "Plated holes with no header fitted (the Pro Mini ships without headers)",
+   "usedBy": [
+    "Arduino Pro Mini"
+   ],
+   "typicalSizeMm": "pitch 2.54 mm; long rows 15.24 mm apart (Eagle v14)"
+  },
+  {
+   "kind": "header-2x3",
+   "description": "2x3 2.54 mm male header (ICSP for the RA4M1; ESP32-S3 programming header J6); on the Nanos/MKR only unpopulated 2x3 test pads",
+   "usedBy": [
+    "Uno R4 WiFi",
+    "Uno R4 Minima"
+   ],
+   "typicalSizeMm": "pitch 2.54 mm (BOM 'PH2-06-UA ... 0.100\"'); height not stated"
+  },
+  {
+   "kind": "header-2x5-1.27",
+   "description": "2x5 1.27 mm SWD/JTAG male header",
+   "usedBy": [
+    "Uno R4 Minima"
+   ],
+   "typicalSizeMm": "pitch 1.27 mm, height 6.3 mm (BOM 'HPH2-A-10-SGA ... 1,27 ... H6,3')"
+  },
+  {
+   "kind": "jst-sh-socket",
+   "description": "JST SH 1 mm side-entry socket: Qwiic 4-pin (SM04B-SRSS-TB) or ESLOV 5-pin (SM05B-SRSS-TB)",
+   "usedBy": [
+    "Uno R4 WiFi",
+    "MKR WiFi 1010"
+   ],
+   "typicalSizeMm": "pitch 1 mm (BOM); body not stated"
+  },
+  {
+   "kind": "jst-ph-battery-connector",
+   "description": "JST PH 2-pin LiPo connector (S2B-PH-SM4-TB)",
+   "usedBy": [
+    "MKR WiFi 1010"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "radio-module-pcb-antenna",
+   "description": "Shielded can module with printed antenna at one end: ESP32-S3-MINI-1-N8, u-blox NORA-W106-10B, NINA-B306, NINA-W102",
+   "usedBy": [
+    "Uno R4 WiFi",
+    "Nano ESP32",
+    "Nano 33 BLE Rev2",
+    "Nano 33 BLE Sense Rev2",
+    "MKR WiFi 1010"
+   ],
+   "typicalSizeMm": "ESP32-S3-MINI-1-N8 15.4 x 20.5 x 2.4 mm (Uno R4 WiFi BOM CSV); others in the u-blox datasheets"
+  },
+  {
+   "kind": "led-matrix-12x8",
+   "description": "96 discrete red 0603 LEDs in a 12x8 grid",
+   "usedBy": [
+    "Uno R4 WiFi"
+   ],
+   "typicalSizeMm": "each LED 1.6 x 0.8 x 0.6 mm (BOM 'XHY-STB0603SR'); grid positions from the STEP designators 1..96"
+  },
+  {
+   "kind": "lqfp-chip",
+   "description": "Quad flat pack with gull-wing leads",
+   "usedBy": [
+    "Uno R4 WiFi (RA4M1 LQFP64)",
+    "Uno R4 Minima (RA4M1 LQFP64)"
+   ],
+   "typicalSizeMm": "10 x 10 mm body (BOM 'LQFP64 10x10mm'); height not stated"
+  },
+  {
+   "kind": "tqfp-chip",
+   "description": "Thin quad flat pack",
+   "usedBy": [
+    "Nano Every (ATmega4809 TQFP48, rotated 135 deg)",
+    "Arduino Pro Mini (ATmega328P TQFP32, rotated 315 deg)"
+   ],
+   "typicalSizeMm": "not stated in board documents; see the chip datasheet"
+  },
+  {
+   "kind": "qfn-chip",
+   "description": "Leadless square or rectangular IC (MCU, charger, buck converter, USB bridge)",
+   "usedBy": [
+    "MKR WiFi 1010 (SAMD21G18A, BQ24195L)",
+    "Nano Every (ATSAMD11D14A HVQFN24)",
+    "Nano ESP32 / Nano 33 Rev2 (MP2322GQH)",
+    "Uno R4 (ISL854102 DFN12)"
+   ],
+   "typicalSizeMm": "SAMD21 7.00 x 7.00 x 0.90 mm (IPC name QFN50P700X700X90 in the MKR Eagle file); ISL854102 3 x 4 mm (BOM); MP2322 1.5 x 2.0 x 0.9 mm (Altium pattern QFN50P150X200X90-8L)"
+  },
+  {
+   "kind": "power-module",
+   "description": "Encapsulated buck module (MPS MPM3610)",
+   "usedBy": [
+    "Nano Every",
+    "Nano 33 BLE Rev1 (end-of-life)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "lga-sensor",
+   "description": "Small land-grid-array sensor package (IMU, magnetometer, pressure, humidity, MEMS microphone, gesture/light module)",
+   "usedBy": [
+    "Nano 33 BLE Rev2 (BMI270, BMM150)",
+    "Nano 33 BLE Sense Rev2 (BMI270, BMM150, LPS22HB, HS3003, MP34DT06JTR, APDS-9960)"
+   ],
+   "typicalSizeMm": "not stated in board documents; sensor datasheets were not opened"
+  },
+  {
+   "kind": "sot-23-5-regulator",
+   "description": "Small 5-lead linear regulator",
+   "usedBy": [
+    "Nano Every (AP2112K-3.3)",
+    "MKR WiFi 1010 (2x AP2112K-3.3)",
+    "Arduino Pro Mini (MIC5205)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "tactile-button-smd",
+   "description": "Reset push button: a 6x6 mm SMD button on the Uno R4 (TE 1571636-3); a small side/top button on the Nanos and MKR (C&K PTS820 or IT-1185AP1C)",
+   "usedBy": [
+    "Uno R4 WiFi",
+    "Uno R4 Minima",
+    "Nano family",
+    "MKR WiFi 1010",
+    "Arduino Pro Mini"
+   ],
+   "typicalSizeMm": "6 x 6 mm on the Uno R4 (BOM 'PUSHBUTTON SMD 6x6'); others not stated"
+  },
+  {
+   "kind": "led-0603",
+   "description": "Single SMD indicator LED (power, TX/RX, LED_BUILTIN)",
+   "usedBy": [
+    "all boards"
+   ],
+   "typicalSizeMm": "1.6 x 0.8 x 0.6 mm (Uno R4 WiFi BOM)"
+  },
+  {
+   "kind": "rgb-led",
+   "description": "Common-anode RGB LED in one SMD package",
+   "usedBy": [
+    "Nano ESP32 (DL1)",
+    "Nano 33 BLE Rev2 / Sense Rev2 (DL3)",
+    "MKR WiFi 1010 (DL4, driven by the NINA module)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "crystal-smd",
+   "description": "32.768 kHz crystal (ABS07) or ceramic resonator",
+   "usedBy": [
+    "MKR WiFi 1010 (Y1)",
+    "Arduino Pro Mini (Q1 resonator 8/16 MHz)",
+    "Nano ESP32 (Y1)"
+   ],
+   "typicalSizeMm": "not stated"
+  },
+  {
+   "kind": "shielded-inductor",
+   "description": "Square power inductor of the buck converter",
+   "usedBy": [
+    "Uno R4 WiFi",
+    "Uno R4 Minima"
+   ],
+   "typicalSizeMm": "4.5 x 4.5 x 1.8 mm (BOM 'PMF42-103MN')"
+  }
+ ],
+ "boards": [
+  {
+   "name": "Arduino UNO R4 WiFi",
+   "variantToModel": "SKU ABX00087 (Altium project 'UNO R4 WiFi', files dated 2023-08-30; the datasheet revision history ends with rev 10, 06/11/2026). This is the only hardware revision on the docs page (revision: null, no previous documentation).",
+   "sources": [
+    {
+     "label": "UNO R4 WiFi hardware page",
+     "url": "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+     "kind": "product-page",
+     "format": "HTML shell (rendered in the browser)",
+     "authorityFor": "Stable parent link for all downloads",
+     "opened": true
+    },
+    {
+     "label": "UNO R4 WiFi page data (Tech Specs YAML and download list)",
+     "url": "https://docs.arduino.cc/page-data/hardware/uno-r4-wifi/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "SKU, MCU, memory, VIN 6-24 V, 8 mA per I/O pin, rounded dimensions (68.85 typo), download URLs",
+     "opened": true
+    },
+    {
+     "label": "tech-specs.yml (docs-content)",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/uno/boards/uno-r4-wifi/tech-specs.yml",
+     "kind": "product-page",
+     "format": "YAML",
+     "authorityFor": "Same Tech Specs as raw text",
+     "opened": true
+    },
+    {
+     "label": "UNO R4 WiFi datasheet ABX00087",
+     "url": "https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Recommended VIN/VUSB/temperature, board topology, JANALOG (14) and JDIGITAL (18) pin tables, Qwiic on Wire1, pin current 8 mA, power tree",
+     "opened": true
+    },
+    {
+     "label": "Datasheet Markdown source",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/uno/boards/uno-r4-wifi/datasheet/en-datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "Text of the datasheet tables and revision history",
+     "opened": true
+    },
+    {
+     "label": "Mechanical drawing (shared with the Minima)",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/uno/boards/uno-r4-wifi/datasheet/assets/mechanicalDrawingWiFi.png",
+     "kind": "dimensions",
+     "format": "PNG",
+     "authorityFor": "68.58 x 53.34 mm, 4x R1.6 holes, 2x 3.6 mm x 45 deg chamfers, header height 8.5 mm",
+     "opened": true
+    },
+    {
+     "label": "Schematic ABX00087",
+     "url": "https://docs.arduino.cc/resources/schematics/ABX00087-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "Connections incl. LED matrix, ESP32-S3 bridge, level shifter",
+     "opened": true
+    },
+    {
+     "label": "Full pinout ABX00087 (last update 23 Apr 2025)",
+     "url": "https://docs.arduino.cc/resources/pinouts/ABX00087-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF, 4 pages",
+     "authorityFor": "Printed labels, RA4M1 port names, alternate functions, BOOT/OFF/VRTC, ESP header pins, 'ESP32-S3 not 5V tolerant' warning",
+     "opened": true
+    },
+    {
+     "label": "CAD files ABX00087 (Altium, STEP, Gerber, NC drill, BOM CSV, schematic PDF, License.txt)",
+     "url": "https://docs.arduino.cc/static/41d76ccb600d3cb1ec1e98a28d24f111/ABX00087-cad-files.zip",
+     "kind": "other",
+     "format": "ZIP: PcbDoc/SchDoc, PCB(ABX00087).step, Gerber, Excellon, CSV",
+     "authorityFor": "Positions, outline, holes, part numbers",
+     "opened": true
+    },
+    {
+     "label": "STEP model ABX00087 (UNO_R4_WIFI.step)",
+     "url": "https://docs.arduino.cc/static/8264f116b1204c583327ae83b5b429f5/ABX00087-step.zip",
+     "kind": "other",
+     "format": "STEP AP214 (mm) in ZIP",
+     "authorityFor": "3D part placements by designator",
+     "opened": true
+    },
+    {
+     "label": "STEP model, stable docs-content copy",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/uno/boards/uno-r4-wifi/downloads/ABX00087-step.zip",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "Same file at a stable URL",
+     "opened": true
+    },
+    {
+     "label": "Altium files ABX00087",
+     "url": "https://docs.arduino.cc/static/05255b8d9f8b14a77a17eda2f53a7998/ABX00087-altium.zip",
+     "kind": "other",
+     "format": "ZIP: PcbDoc, SchDoc (TOP, LEDMATRIX)",
+     "authorityFor": "Duplicate of the Altium sources in cad-files",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-renesas UNOWIFIR4 pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/UNOWIFIR4/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Pin numbers, Wire (18/19) and Wire1 (27/26 Qwiic), SPI 10-13, CAN TX 10 / RX 13, 3 UARTs, DAC = A0",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-renesas UNOWIFIR4 variant.cpp",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/UNOWIFIR4/variant.cpp",
+     "kind": "code",
+     "format": "C++",
+     "authorityFor": "Arduino pin to RA4M1 port map, PWM '~' pins, internal pins 20-38 (LED matrix, ESP UART)",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-renesas boards.txt",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "unor4wifi.build.variant=UNOWIFIR4",
+     "opened": true
+    },
+    {
+     "label": "Renesas RA4M1 Group datasheet",
+     "url": "https://www.renesas.com/en/document/dst/ra4m1-group-datasheet",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "MCU absolute maximum ratings and I/O drive",
+     "opened": true
+    },
+    {
+     "label": "Renesas RA4M1 User's Manual: Hardware",
+     "url": "https://www.renesas.com/en/document/mah/renesas-ra4m1-group-users-manual-hardware",
+     "kind": "reference",
+     "format": "PDF",
+     "authorityFor": "Port functions, DAC, OPAMP, CAN",
+     "opened": true
+    },
+    {
+     "label": "ESP32-S3-MINI-1 datasheet",
+     "url": "https://documentation.espressif.com/esp32-s3-mini-1_mini-1u_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF (redirected from espressif.com/sites/default/files/documentation/...)",
+     "authorityFor": "Radio module size, ratings, strapping pins",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/UNOWIFIR4/pins_arduino.h holds the D0-D15/A0-A5 numbers (A0=14..A5=19), LED_BUILTIN 13, Wire SDA 18 / SCL 19, Wire1 SDA 27 / SCL 26 (Qwiic, 3.3 V), SPI MOSI 11 / MISO 12 / SCK 13 / CS 10, CAN0 TX 10 / RX 13, UART1 22/23 (to the ESP32-S3 USB bridge), UART2 D1/D0, UART3 24/25 (ESP), DAC = A0. https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/UNOWIFIR4/variant.cpp maps each pin to a RA4M1 port (D0 P301 ... A5 P100) and marks PWM pins D3, D5, D6, D9, D10, D11 with '~'.",
+   "positionsFrom": "cad. Outline: Gerber 'Manufacturing files/Gerber/PCB.GM4' (0..68.58 x 0..53.34 mm, origin lower-left). Header, ICSP and mounting-hole centres: Excellon 'NC Drill/PCB-RoundHoles.TXT' (INCH, 2:5). Part centres: 'Additional files/PCB(ABX00087).step' or ABX00087-step.zip; resolve the designator's child placement. Verified values: J1 USB-C (3.89, 37.87), J5 jack (-1.96, 8.56), M1 ESP32-S3 (13.63, 21.50), U1 RA4M1 (40.75, 25.85), J3 ICSP (67.44, 24.13), J6 (14.99, 39.42), J2 Qwiic (64.32, 14.35), JOFF (22.86, 2.54), PB1 (6.35, 49.40), LED matrix designators '1'..'96'. Alternative: Altium PCB.PcbDoc read with olefile (Components6/Data X/Y in mil). Check against the mechanical drawing.",
+   "size": "68.58 x 53.34 mm (mechanical drawing, Gerber GM4, Altium Board6 outline); Tech Specs says 68.85 x 53.34 (digit swap). Thickness not stated in the drawing; the Altium layer stack sums to about 1.59 mm.",
+   "headers": "JDIGITAL: female 1x10 + 1x8, 2.54 mm pitch, along the top edge (CAD y = 50.8), with the 4.06 mm Uno gap between D7 and D8. The datasheet numbers it as one 18-pin connector: SCL, SDA, AREF, GND, D13..D8, then D7..D0. JANALOG: female 1x8 power + 1x6 analog along the bottom edge (y = 2.54), numbered 1-14: BOOT, IOREF, RESET, +3V3, +5V, GND, GND, VIN, A0..A5. All female, facing up, 8.5 mm tall. Also: J3 ICSP 2x3 male at the right edge; J6 2x3 ESP32-S3 header beside the USB-C; JOFF 1x3 male (OFF, GND, VRTC) on the bottom edge left of the power strip; J2 Qwiic 4-pin JST SH. USB-C J1 and barrel jack J5 are on the left short edge.",
+   "mainParts": [
+    {
+     "name": "Main microcontroller",
+     "partNumber": "R7FA4M1AB3CFM#AA0 (Renesas RA4M1, LQFP64)",
+     "shapeKind": "lqfp-chip",
+     "source": "BOM CSV in ABX00087-cad-files.zip; datasheet topology U1"
+    },
+    {
+     "name": "Wi-Fi/Bluetooth module and USB bridge",
+     "partNumber": "ESP32-S3-MINI-1-N8",
+     "shapeKind": "radio-module-pcb-antenna",
+     "source": "BOM CSV (15.4x20.5x2.4 mm); datasheet M1"
+    },
+    {
+     "name": "12x8 red LED matrix",
+     "partNumber": "96x XHY-STB0603SR",
+     "shapeKind": "led-matrix-12x8",
+     "source": "BOM CSV; datasheet U_LEDMATRIX"
+    },
+    {
+     "name": "USB-C connector",
+     "partNumber": "Hirose CX90B-16P",
+     "shapeKind": "usb-c-socket",
+     "source": "BOM J1"
+    },
+    {
+     "name": "DC barrel jack",
+     "partNumber": "4UCON 19TW-746",
+     "shapeKind": "barrel-jack",
+     "source": "BOM J5"
+    },
+    {
+     "name": "Power and analog header",
+     "partNumber": "4UCON 20TW-995 (JANALOG)",
+     "shapeKind": "female-header-strip",
+     "source": "BOM"
+    },
+    {
+     "name": "Digital header",
+     "partNumber": "4UCON 20TW-994 (JDIGITAL)",
+     "shapeKind": "female-header-strip",
+     "source": "BOM"
+    },
+    {
+     "name": "ICSP header and ESP header",
+     "partNumber": "Adam Tech PH2-06-UA (J3, J6)",
+     "shapeKind": "header-2x3",
+     "source": "BOM"
+    },
+    {
+     "name": "OFF/VRTC header",
+     "partNumber": "4UCON 21TW-204 (JOFF)",
+     "shapeKind": "male-header-strip",
+     "source": "BOM"
+    },
+    {
+     "name": "Qwiic connector",
+     "partNumber": "JST SM04B-SRSS-TB(LF)(SN)",
+     "shapeKind": "jst-sh-socket",
+     "source": "BOM J2"
+    },
+    {
+     "name": "Buck converter",
+     "partNumber": "ISL854102FRZ-T (DFN12 3x4)",
+     "shapeKind": "qfn-chip",
+     "source": "BOM U3"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "SGM2205-3.3XKC3G/TR",
+     "shapeKind": "sot-23-5-regulator",
+     "source": "BOM U5 (package not stated; check the SGM datasheet)"
+    },
+    {
+     "name": "5 V to 3.3 V level translator",
+     "partNumber": "TXB0108DQSR",
+     "shapeKind": "qfn-chip",
+     "source": "BOM U4"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "TE 1571636-3",
+     "shapeKind": "tactile-button-smd",
+     "source": "BOM PB1"
+    },
+    {
+     "name": "Buck inductor",
+     "partNumber": "PMF42-103MN",
+     "shapeKind": "shielded-inductor",
+     "source": "BOM L3"
+    },
+    {
+     "name": "TX, RX, power, SCK LEDs",
+     "partNumber": "KPT-1608YC / HSMG-C190",
+     "shapeKind": "led-0603",
+     "source": "BOM DL1-DL4"
+    }
+   ],
+   "traps": [
+    "Two logic levels on one board: the RA4M1 headers are 5 V, the ESP32-S3 side (J6, Qwiic) is 3.3 V and not 5 V tolerant (datasheet 'Pin Voltage' note; pinout PDF warning).",
+    "Only 8 mA per I/O pin, far less than the Uno R3's 20 mA (tech specs; datasheet 'Pin Current').",
+    "'Serial' goes to the USB port through the ESP32-S3 bridge (UART1 on internal pins 22/23); D0/D1 are Serial1 (pins_arduino.h UART2).",
+    "The Qwiic connector is a second I2C bus, Wire1 on pins 26/27 at 3.3 V, not the A4/A5 Wire bus (datasheet: 'The Qwiic I2C bus object is Wire1').",
+    "Pin 1 of the power header is BOOT, not NC as on the Uno R3 (datasheet analog table).",
+    "CAN uses D10 (TX) and D13 (RX) and needs an external transceiver (pins_arduino.h PIN_CAN0_TX 10 / RX 13).",
+    "A0 is the 12-bit DAC; A1-A3 are op-amp +/-/out (datasheet analog table).",
+    "The LED matrix is driven by RA4M1 pins not on any header (variant.cpp pins 28-38); do not show it as user pins.",
+    "VIN range is 6-24 V, not the R3's 7-12 V (datasheet Recommended Operating Conditions)."
+   ],
+   "revisionsAndConflicts": [
+    "Board width: Tech Specs 68.85 mm vs 68.58 mm in the mechanical drawing, Gerber outline and Altium board.",
+    "There is no absolute-maximum table; the datasheet only gives recommended VIN 6/7/24 V and VUSB 4.8/5.0/5.5 V. Take chip limits from Renesas.",
+    "The pinout PDF for ABX00087 has no per-pin current note, while the Minima pinout states '8mA per pin, 60mA overall'.",
+    "The datasheet revision history uses mixed date formats ('10/29/2025 Mechanical drawing update' next to '20/10/2026').",
+    "The datasheet tables name JANALOG/JDIGITAL as 14- and 18-pin connectors, while the STEP holds separate 1x8, 1x6, 1x10 and 1x8 bodies."
+   ],
+   "difficulty": "large",
+   "blockers": [
+    "None for sources. Schema decisions needed: how to draw 96 matrix LEDs, and filters.logic takes one value although the board mixes 5 V and 3.3 V.",
+    "The RA4M1 per-pin absolute maximum must be read from the Renesas datasheet (large PDF); it was confirmed reachable but not extracted."
+   ]
+  },
+  {
+   "name": "Arduino UNO R4 Minima",
+   "variantToModel": "SKU ABX00080 (Altium project UNO_R4_MINIMA, files dated 2023-08-30; datasheet revision 6, 20/10/2026). One hardware revision.",
+   "sources": [
+    {
+     "label": "UNO R4 Minima hardware page",
+     "url": "https://docs.arduino.cc/hardware/uno-r4-minima/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Stable parent link",
+     "opened": true
+    },
+    {
+     "label": "UNO R4 Minima page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/uno-r4-minima/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs (VIN 6-24 V, 8 mA per pin, 68.85 x 53.34 typo), download URLs",
+     "opened": true
+    },
+    {
+     "label": "tech-specs.yml",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/uno/boards/uno-r4-minima/tech-specs.yml",
+     "kind": "product-page",
+     "format": "YAML",
+     "authorityFor": "Tech Specs raw",
+     "opened": true
+    },
+    {
+     "label": "Datasheet ABX00080",
+     "url": "https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Recommended conditions, topology (U1, U2, J1 ICSP, J2 SWD, J3 USB-C, J4 jack), pin tables",
+     "opened": true
+    },
+    {
+     "label": "Datasheet Markdown",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/uno/boards/uno-r4-minima/datasheet/en-datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "Text tables, revision history",
+     "opened": true
+    },
+    {
+     "label": "Mechanical drawing",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/uno/boards/uno-r4-minima/datasheet/assets/mechanicalDrawingwMinima.png",
+     "kind": "dimensions",
+     "format": "PNG (same byte size as the WiFi drawing: 31025)",
+     "authorityFor": "Outline, holes, header height",
+     "opened": true
+    },
+    {
+     "label": "Schematic ABX00080",
+     "url": "https://docs.arduino.cc/resources/schematics/ABX00080-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "Connections",
+     "opened": true
+    },
+    {
+     "label": "Full pinout ABX00080 (last update 27 Nov 2023)",
+     "url": "https://docs.arduino.cc/resources/pinouts/ABX00080-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF, 4 pages",
+     "authorityFor": "Labels, ports, 'MAXIMUM current per pin 8mA, overall 60mA'",
+     "opened": true
+    },
+    {
+     "label": "CAD files ABX00080",
+     "url": "https://docs.arduino.cc/static/ae97aad5c05de6a565c7f93a28c04717/ABX00080-cad-files.zip",
+     "kind": "other",
+     "format": "ZIP: Altium, PCB(ABX00080).step, Gerber, Excellon, BOM CSV, License.txt",
+     "authorityFor": "Positions, outline, holes, part numbers",
+     "opened": true
+    },
+    {
+     "label": "Altium files ABX00080",
+     "url": "https://docs.arduino.cc/static/f5cfab1e8fc5465a3c1f0468d22a13de/ABX00080-altium.zip",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "Duplicate Altium sources",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-renesas MINIMA pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/MINIMA/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Pin numbers, buses, CAN TX 4 / RX 5, LED_TX 21 / LED_RX 22, one UART on D0/D1",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-renesas MINIMA variant.cpp",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/MINIMA/variant.cpp",
+     "kind": "code",
+     "format": "C++",
+     "authorityFor": "Pin to RA4M1 port map (differs from the WiFi), SWD pins",
+     "opened": true
+    },
+    {
+     "label": "Renesas RA4M1 Group datasheet",
+     "url": "https://www.renesas.com/en/document/dst/ra4m1-group-datasheet",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Chip limits",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/MINIMA/pins_arduino.h has A0=14..A5=19, LED 13, Wire SDA 18 / SCL 19 (one Wire only), SPI 11/12/13/10, UART1 TX 1 / RX 0 (Serial1; Serial is native USB), CAN0 TX 4 / RX 5, LED_TX 21 / LED_RX 22. https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/MINIMA/variant.cpp maps pins to RA4M1 ports (for example D10 = P112, D13 = P111; these differ from the WiFi) and marks PWM pins '~'.",
+   "positionsFrom": "cad. Gerber PCB.GM4 outline 0..68.58 x 0..53.34 mm. Excellon 'NC Drill/PCB-RoundHoles.TXT', verified: T04 header holes at y = 50.8 (x 18.80..41.66 and 45.72..63.50) and y = 2.54 (x 27.94..45.72 and 50.80..63.50); T05 ICSP at x 63.63/66.17, y 25.40/27.94/30.48; T08 3.2 mm mounting holes at (13.97, 2.54), (15.24, 50.80), (66.04, 7.62), (66.04, 35.56). STEP 'Additional files/PCB(ABX00080).step' gives part centres: J3 USB-C (3.89, 37.87), J4 jack (-1.96, 8.36), U1 (33.50, 43.50), U2 (9.74, 19.78), J1 ICSP (67.44, 24.13), J2 SWD (55.78, 43.06), PB1 (6.35, 49.40). Origin lower-left.",
+   "size": "68.58 x 53.34 mm (Gerber GM4 extents, mechanical drawing); Tech Specs 68.85 x 53.34. Thickness not stated.",
+   "headers": "Same Uno layout as the WiFi: JDIGITAL female 1x10 + 1x8 on the top edge (0.16 in gap), JANALOG female 1x8 power + 1x6 analog on the bottom edge, 2.54 mm pitch, facing up. J1 ICSP 2x3 male at the right edge; J2 SWD/JTAG 2x5 1.27 mm male; USB-C J3 and barrel jack J4 on the left edge. There is no Qwiic, ESP header or JOFF.",
+   "mainParts": [
+    {
+     "name": "Main microcontroller",
+     "partNumber": "R7FA4M1AB3CFM#AA0 (LQFP64 10x10)",
+     "shapeKind": "lqfp-chip",
+     "source": "BOM CSV U1"
+    },
+    {
+     "name": "USB-C connector",
+     "partNumber": "Hirose CX90B-16P",
+     "shapeKind": "usb-c-socket",
+     "source": "BOM J3"
+    },
+    {
+     "name": "DC barrel jack",
+     "partNumber": "4UCON 19TW-746",
+     "shapeKind": "barrel-jack",
+     "source": "BOM J4"
+    },
+    {
+     "name": "Headers",
+     "partNumber": "4UCON 20TW-995 / 20TW-994",
+     "shapeKind": "female-header-strip",
+     "source": "BOM JANALOG/JDIGITAL"
+    },
+    {
+     "name": "ICSP header",
+     "partNumber": "Adam Tech PH2-06-UA",
+     "shapeKind": "header-2x3",
+     "source": "BOM J1"
+    },
+    {
+     "name": "SWD/JTAG connector",
+     "partNumber": "Adam Tech HPH2-A-10-SGA",
+     "shapeKind": "header-2x5-1.27",
+     "source": "BOM J2"
+    },
+    {
+     "name": "Buck converter",
+     "partNumber": "ISL854102FRZ-T",
+     "shapeKind": "qfn-chip",
+     "source": "BOM U2"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "TE 1571636-3",
+     "shapeKind": "tactile-button-smd",
+     "source": "BOM PB1"
+    },
+    {
+     "name": "Buck inductor",
+     "partNumber": "PMF42-103MN",
+     "shapeKind": "shielded-inductor",
+     "source": "BOM L3"
+    },
+    {
+     "name": "LEDs",
+     "partNumber": "KPT-1608YC, HSMG-C190",
+     "shapeKind": "led-0603",
+     "source": "BOM DL1-DL4"
+    }
+   ],
+   "traps": [
+    "Do not copy the WiFi pin table: the RA4M1 port behind each Arduino pin differs (D10 = P112 on the Minima, P103 on the WiFi; CAN on D4/D5 here, D10/D13 on the WiFi). Compare the two variant.cpp files.",
+    "Only 8 mA per pin and 60 mA in total (pinout PDF).",
+    "Serial is native USB; D0/D1 are Serial1.",
+    "Power header pin 1 is BOOT (datasheet analog table).",
+    "The SWD connector is 1.27 mm pitch, not 2.54 mm.",
+    "VIN 6-24 V (datasheet)."
+   ],
+   "revisionsAndConflicts": [
+    "Width: Tech Specs 68.85 mm vs 68.58 mm (drawing, Gerber).",
+    "Datasheet revision 3 (28/03/2024) 'Update Rated Current'; the current tech specs and pinout both say 8 mA.",
+    "The WiFi and Minima mechanical drawings are the same file (identical byte size), so the drawing shows only shared features."
+   ],
+   "difficulty": "medium",
+   "blockers": []
+  },
+  {
+   "name": "Arduino Nano ESP32",
+   "variantToModel": "SKU ABX00083 (no headers, castellated); ABX00092 is the same PCB with headers. One hardware revision. The pinout PDF notes that some first-batch boards have a different RGB LED with green and blue swapped.",
+   "sources": [
+    {
+     "label": "Nano ESP32 hardware page",
+     "url": "https://docs.arduino.cc/hardware/nano-esp32/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Stable parent",
+     "opened": true
+    },
+    {
+     "label": "Nano ESP32 page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/nano-esp32/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: NORA-W106-10B, 16 MB flash, 8 MB PSRAM, VIN 6-21 V, source 40 mA / sink 28 mA, '18 x 45 mm', downloads",
+     "opened": true
+    },
+    {
+     "label": "tech-specs.yml",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-esp32/tech-specs.yml",
+     "kind": "product-page",
+     "format": "YAML",
+     "authorityFor": "Tech Specs raw",
+     "opened": true
+    },
+    {
+     "label": "Datasheet ABX00083",
+     "url": "https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Recommended VIN 6/7/21 V, VUSB, ambient -40..105 C, topology, JP1/JP2 pin tables, no 5 V pin (VBUS only)",
+     "opened": true
+    },
+    {
+     "label": "Datasheet Markdown",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-esp32/datasheet/en-datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "Text tables",
+     "opened": true
+    },
+    {
+     "label": "Top-side measurement drawing",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-esp32/datasheet/assets/top-measurements.svg",
+     "kind": "dimensions",
+     "format": "SVG (text drawn as paths; render with pymupdf)",
+     "authorityFor": "43.18 x 17.78 mm, holes R0.83 at 40.64 x 15.24 mm spacing",
+     "opened": true
+    },
+    {
+     "label": "Schematic ABX00083",
+     "url": "https://docs.arduino.cc/resources/schematics/ABX00083-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "Connections",
+     "opened": true
+    },
+    {
+     "label": "Full pinout ABX00083",
+     "url": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF, 4 pages",
+     "authorityFor": "GPIO per pin, B0 = GPIO46 and B1 = GPIO0 shared with the red and green LEDs, D1/TX0 499 ohm series resistor, first-batch LED swap",
+     "opened": true
+    },
+    {
+     "label": "CAD files ABX00083 (Altium PcbDoc/SchDoc, License.txt)",
+     "url": "https://docs.arduino.cc/static/7ad906834db029723652f0e885968d73/ABX00083-cad-files.zip",
+     "kind": "other",
+     "format": "ZIP, Altium (no Gerber, no BOM)",
+     "authorityFor": "Outline (Board6: 43.18 x 17.78 mm), component records",
+     "opened": true
+    },
+    {
+     "label": "STEP ABX00083 (NANO_ESP32.step)",
+     "url": "https://docs.arduino.cc/static/8faa0166a45c4e7beaf93bec9e63e6f0/ABX00083-step.zip",
+     "kind": "other",
+     "format": "STEP AP214 in ZIP",
+     "authorityFor": "Part placements and heights",
+     "opened": true
+    },
+    {
+     "label": "Altium files ABX00083",
+     "url": "https://docs.arduino.cc/static/0d8b87d226fade55709774baa95fd698/ABX00083-altium.zip",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "Duplicate Altium",
+     "opened": true
+    },
+    {
+     "label": "espressif/arduino-esp32 arduino_nano_nora pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/arduino_nano_nora/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Both numbering schemes (Arduino pin and GPIO), SDA = A4, SCL = A5, SPI D10-D13, LED pins, I2S pins",
+     "opened": true
+    },
+    {
+     "label": "espressif/arduino-esp32 arduino_nano_nora variant.cpp",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/arduino_nano_nora/variant.cpp",
+     "kind": "code",
+     "format": "C++",
+     "authorityFor": "Board init",
+     "opened": true
+    },
+    {
+     "label": "espressif/arduino-esp32 boards.txt (nano_nora.*)",
+     "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/boards.txt",
+     "kind": "code",
+     "format": "text (3.4 MB)",
+     "authorityFor": "'PinNumbers' menu: By Arduino pin (default) vs By GPIO number (legacy); 16 MB flash, OPI PSRAM",
+     "opened": true
+    },
+    {
+     "label": "u-blox NORA-W10 datasheet",
+     "url": "https://content.u-blox.com/sites/default/files/documents/NORA-W10_DataSheet_UBX-21036702.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Module size, ratings",
+     "opened": true
+    },
+    {
+     "label": "Espressif ESP32-S3 datasheet",
+     "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Strapping pins (GPIO0, GPIO45, GPIO46), drive strength, absolute max",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/arduino_nano_nora/pins_arduino.h has two numbering schemes. The default (BOARD_HAS_PIN_REMAP) is Arduino numbering: D0-D13 = 0-13, LED_RED 14, LED_GREEN 15, LED_BLUE 16, A0-A7 = 17-24. The 'By GPIO number' option uses D0 = GPIO44, D1 = 43, D2 = 5 ... D13 = 48, A0 = GPIO1 ... A7 = 14, LED_RED = 46, LED_GREEN = 0, LED_BLUE = 45. Defaults: SDA = A4, SCL = A5, SS/MOSI/MISO/SCK = D10/D11/D12/D13, LED_BUILTIN = D13. The menu is in boards.txt nano_nora.menu.PinNumbers. Arduino's fork arduino/arduino-esp32 has no such variant.",
+   "positionsFrom": "cad. NANO_ESP32.step (ABX00083-step.zip): J1 USB-C (3.64, 8.89), M1 NORA-W106 (28.82, 14.08), U2 MP2322 (13.37, 5.49), U3 flash (17.99, 11.31), PB1 (10.79, 8.89), DL1 RGB (10.79, 12.44), DL2/DL3 (1.40, 3.05)/(1.40, 14.73). The STEP header placements JP1 (30.34, 1.27) and JP2 (12.69, 16.51) are body origins, not pin 1. Take castellated pad positions from the Nano standard (rows at y = 1.27 and 16.51, x = 3.81..39.37 at 2.54) as confirmed by the drawing, or from PCB.PcbDoc Components6 via olefile. Outline from the drawing SVG or Altium Board6/Data.",
+   "size": "43.18 x 17.78 mm (top-measurements.svg; Altium Board6 outline). Tech Specs '18 x 45 mm' includes rounding and the USB-C overhang. Thickness not stated (Altium stack about 1.59 mm).",
+   "headers": "Two 1x15 rows along the long edges, 2.54 mm pitch, rows 15.24 mm apart; castellated half-holes plus through-holes. ABX00083 has no pins; ABX00092 has male pins pointing down. JP1 ('analog'): D13/SCK, +3V3, B0, A0-A7, VBUS, B1, GND, VIN. JP2 ('digital'): D12 ... D2, GND, RST, D0/RX, D1/TX. USB-C at one short end. No ICSP or debug header.",
+   "mainParts": [
+    {
+     "name": "Wi-Fi/BLE module with ESP32-S3",
+     "partNumber": "u-blox NORA-W106-10B",
+     "shapeKind": "radio-module-pcb-antenna",
+     "source": "Datasheet topology M1; Tech Specs"
+    },
+    {
+     "name": "USB-C connector",
+     "partNumber": "Hirose CX90B-16P",
+     "shapeKind": "usb-c-socket",
+     "source": "Datasheet topology J1"
+    },
+    {
+     "name": "Step-down converter",
+     "partNumber": "MPS MP2322GQH",
+     "shapeKind": "qfn-chip",
+     "source": "Datasheet topology U2"
+    },
+    {
+     "name": "External flash 16 MB",
+     "partNumber": "GD25B128EWIGR",
+     "shapeKind": "qfn-chip",
+     "source": "Datasheet topology U3 (package not stated)"
+    },
+    {
+     "name": "RGB LED",
+     "partNumber": "not stated",
+     "shapeKind": "rgb-led",
+     "source": "Datasheet DL1; pinout PDF"
+    },
+    {
+     "name": "SCK and power LEDs",
+     "partNumber": "not stated",
+     "shapeKind": "led-0603",
+     "source": "Datasheet DL2, DL3"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "not stated",
+     "shapeKind": "tactile-button-smd",
+     "source": "STEP PB1"
+    },
+    {
+     "name": "Edge connectors",
+     "partNumber": "JP1, JP2 1x15",
+     "shapeKind": "castellated-edge-pads",
+     "source": "Datasheet topology"
+    }
+   ],
+   "traps": [
+    "Pin numbers depend on an IDE menu: 'By Arduino pin (default)' vs 'By GPIO number (legacy)'. Code examples using GPIO numbers break with the default setting (boards.txt; pins_arduino.h).",
+    "B0 (JP1 pin 3) is GPIO46 and B1 (JP1 pin 13) is GPIO0. Both are ESP32-S3 strapping pins and are also wired to the red and green LEDs (pinout PDF). Mark them Careful.",
+    "D1/TX0 has a 499 ohm series resistor, so current is limited (pinout PDF warning).",
+    "There is no 5 V pin. VBUS gives 5 V only when USB powers the board (datasheet 'VBUS').",
+    "3.3 V logic, not 5 V tolerant (datasheet 'Pin Voltage').",
+    "D13 is both SCK and LED_BUILTIN.",
+    "Only 5 PWM outputs at once although every pin can do PWM (Tech Specs)."
+   ],
+   "revisionsAndConflicts": [
+    "Datasheet pin table errors: JP1 pin 1 'D13 / SCK' typed 'NC'; JP2 pin 14 'D0/RX' described as 'Digital pin 1' and pin 15 'D1/TX' as 'Digital pin 0'; datasheet says BOOT0/BOOT1 where the pinout and silkscreen say B0/B1; datasheet 'VBUS' vs pinout 'VUSB'.",
+    "Size: Tech Specs 18 x 45 mm vs 43.18 x 17.78 mm drawing.",
+    "The pinout PDF shows two 'Last update' dates (14 Jul 2023 and 5 Dec 2023) on different pages.",
+    "First production batch: RGB LED with green and blue swapped (pinout PDF).",
+    "STEP designators M1, U1, E1 and X1 all resolve to the same placement (28.82, 14.08)."
+   ],
+   "difficulty": "medium",
+   "blockers": []
+  },
+  {
+   "name": "Arduino Nano 33 BLE (Rev2)",
+   "variantToModel": "SKU ABX00071 (no headers; ABX00072 with headers), docs page nano-33-ble-rev2, CAD dated 2024-02-28. The original Nano 33 BLE (ABX00030/ABX00034) is marked end-of-life on https://docs.arduino.cc/hardware/nano-33-ble/; record it as an alias with conflicts. Rev2 is the one on sale and has a STEP.",
+   "sources": [
+    {
+     "label": "Nano 33 BLE Rev2 hardware page",
+     "url": "https://docs.arduino.cc/hardware/nano-33-ble-rev2/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Stable parent",
+     "opened": true
+    },
+    {
+     "label": "Nano 33 BLE Rev2 page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/nano-33-ble-rev2/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: BMI270 + BMM150, VIN 5-18 V, 10 mA per pin, 'PWM: all digital pins (4 at once)', 18 x 45 mm",
+     "opened": true
+    },
+    {
+     "label": "tech-specs.yml",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-rev2/tech-specs.yml",
+     "kind": "product-page",
+     "format": "YAML",
+     "authorityFor": "Tech Specs raw",
+     "opened": true
+    },
+    {
+     "label": "Datasheet ABX00071 (revision 3)",
+     "url": "https://docs.arduino.cc/resources/datasheets/ABX00071-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF, 16 pages",
+     "authorityFor": "Topology (U1 NINA-B306, U2 BMI270, U7 BMM150, U6 MP2322GQH, PB1, jumpers SJ1-SJ5), 30-pin header table, SWD pads, VUSB jumper, 3.3 V-only note, A4/A5 pull-ups",
+     "opened": true
+    },
+    {
+     "label": "Datasheet Markdown",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-rev2/datasheet/datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "Text tables",
+     "opened": true
+    },
+    {
+     "label": "Outline drawing",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-rev2/datasheet/assets/Outline.png",
+     "kind": "dimensions",
+     "format": "PNG",
+     "authorityFor": "43.18 x 17.78 mm, holes R0.83 at 40.64 x 15.24, header span 38.47 mm",
+     "opened": true
+    },
+    {
+     "label": "Schematic ABX00071",
+     "url": "https://docs.arduino.cc/resources/schematics/ABX00071-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "Connections",
+     "opened": true
+    },
+    {
+     "label": "Full pinout ABX00071 (last update 23 Nov 2023)",
+     "url": "https://docs.arduino.cc/resources/pinouts/ABX00071-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF, 4 pages",
+     "authorityFor": "nRF port per pin (D0/TX = P1.03, D1/RX = P1.10), 15 mA out / 5 mA in / 25 mA total, sensors on SDA1/SCL1 P0.14/P0.15 powered by P0.22, LED_BUILTIN via MOSFET on P0.13",
+     "opened": true
+    },
+    {
+     "label": "CAD files ABX00071 (Altium, NANO33BLE.step, Gerber, NC drill, BOM xlsx, schematic PDF, License.txt)",
+     "url": "https://docs.arduino.cc/static/a6f262bc4e1cf01f704513b233faf5b3/ABX00071-cad-files.zip",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "Positions, outline, castellated pad holes, part numbers",
+     "opened": true
+    },
+    {
+     "label": "Altium files ABX00071",
+     "url": "https://docs.arduino.cc/static/dcfc480891a942938d780432e9ae58d6/ABX00071-altium.zip",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "Duplicate Altium",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-mbed ARDUINO_NANO33BLE pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "A0-A7 = 14-21, LED 13, LEDR/G/B 22-24, LED_PWR 25, SERIAL RX 1 / TX 0, SPI 10-13, Wire 18/19, Wire1 30/31, sensor and pull-up enable pins",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-mbed ARDUINO_NANO33BLE variant.cpp",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/variant.cpp",
+     "kind": "code",
+     "format": "C++",
+     "authorityFor": "Pin to nRF52840 port map (D0 = P1_3 'D0/TX', D1 = P1_10 'D1/RX', ...)",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-mbed boards.txt",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "nano33ble.build.variant=ARDUINO_NANO33BLE (same for BLE, Sense, Rev1 and Rev2)",
+     "opened": true
+    },
+    {
+     "label": "u-blox NINA-B3 datasheet",
+     "url": "https://content.u-blox.com/sites/default/files/NINA-B3_DataSheet_UBX-17052099.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Module (nRF52840) electrical limits and size",
+     "opened": true
+    },
+    {
+     "label": "Original Nano 33 BLE page (end-of-life)",
+     "url": "https://docs.arduino.cc/hardware/nano-33-ble/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Rev1 facts for conflicts (LSM9DS1)",
+     "opened": true
+    },
+    {
+     "label": "Original Nano 33 BLE / Sense Eagle files V4.0",
+     "url": "https://docs.arduino.cc/static/722e62484d39226aa5502d1beff58779/ABX00030-cad-files.zip",
+     "kind": "other",
+     "format": "Eagle 9.6.2 XML .brd/.sch",
+     "authorityFor": "Rev1 layout (shared by BLE and Sense)",
+     "opened": true
+    },
+    {
+     "label": "Original Nano 33 BLE full pinout",
+     "url": "https://docs.arduino.cc/resources/pinouts/ABX00030-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF",
+     "authorityFor": "Rev1 'VIN 5-21 V' note",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/pins_arduino.h has D0-D13 = 0-13, A0-A7 = 14-21, LED_BUILTIN 13, LEDR 22 / LEDG 23 / LEDB 24, LED_PWR 25, PIN_SERIAL_TX 0 / RX 1, SPI MOSI 11 / MISO 12 / SCK 13 / SS 10, Wire SDA 18 / SCL 19, Wire1 SDA1 30 / SCL1 31 (internal sensors), PIN_ENABLE_I2C_PULLUP 32, PIN_ENABLE_SENSORS_3V3 33. https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/variant.cpp maps them to nRF52840 ports (D0 P1.03, D1 P1.10, D2 P1.11 ... D13 P0.13; A0 P0.04 ... A7 P0.03).",
+   "positionsFrom": "cad. 'Additional files/NANO33BLE.step': J1 micro-USB (1.28, 8.89), U1 NINA-B306 (35.55, 8.89), U2 BMI270 (18.18, 8.89), U7 BMM150 (22.25, 11.50), U6 MP2322 (13.99, 4.89), PB1 (11.10, 8.89), DL1/DL2/DL3. Castellated pad holes from 'Manufacturing files/NC Drill/NANO33BLE.TXT'; outline from Gerber NANO33BLE.GKO/GM layers. Check against Outline.png (43.18 x 17.78). Origin lower-left.",
+   "size": "43.18 x 17.78 mm (datasheet Outline.png; Altium outline). Tech Specs 18 x 45 mm. Thickness not stated.",
+   "headers": "Two 1x15 castellated/through-hole rows on the long edges, 2.54 mm pitch, 15.24 mm apart (ABX00071 bare; ABX00072 with male headers pointing down). Datasheet numbers them 1-30: pin 1 = D13, 2 = +3V3, 3 = AREF, 4-11 = A0-A7, 12 = VUSB (NC unless jumper), 13 = RST, 14 = GND, 15 = VIN, 16 = TX, 17 = RX, 18 = RST, 19 = GND, 20-30 = D2-D12. 3x2 SWD test pads (100 mil, pin 4 missing) on the bottom under the module. Micro-USB at one short end.",
+   "mainParts": [
+    {
+     "name": "Bluetooth LE module with nRF52840",
+     "partNumber": "u-blox NINA-B306",
+     "shapeKind": "radio-module-pcb-antenna",
+     "source": "Datasheet topology U1"
+    },
+    {
+     "name": "6-axis IMU",
+     "partNumber": "Bosch BMI270",
+     "shapeKind": "lga-sensor",
+     "source": "Datasheet U2"
+    },
+    {
+     "name": "Magnetometer",
+     "partNumber": "Bosch BMM150",
+     "shapeKind": "lga-sensor",
+     "source": "Datasheet U7"
+    },
+    {
+     "name": "Step-down converter",
+     "partNumber": "MPS MP2322GQH",
+     "shapeKind": "qfn-chip",
+     "source": "Datasheet U6"
+    },
+    {
+     "name": "Micro-USB connector",
+     "partNumber": "Hirose ZX62-AB-5PA (from Rev1 Eagle; Rev2 BOM xlsx not opened)",
+     "shapeKind": "micro-usb-socket",
+     "source": "Eagle V4.0 J1; STEP J1"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "IT-1185AP1C-160G-GTR",
+     "shapeKind": "tactile-button-smd",
+     "source": "Datasheet PB1"
+    },
+    {
+     "name": "LED L, power LED, RGB LED",
+     "partNumber": "not stated for Rev2 (Rev1 Eagle: SMLP34RGB2W for DL3)",
+     "shapeKind": "rgb-led",
+     "source": "Datasheet DL1; pinout"
+    },
+    {
+     "name": "Edge connectors",
+     "partNumber": "2x 1x15",
+     "shapeKind": "castellated-edge-pads",
+     "source": "Datasheet 4.2"
+    }
+   ],
+   "traps": [
+    "D0 and D1 are the reverse of the Uno: in code D0 is TX (P1.03) and D1 is RX (P1.10). Arduino's pinout labels them '~D0/TX' and '~D1/RX', and the core sets PIN_SERIAL_TX 0 / RX 1. The datasheet table just says TX (pin 16) and RX (pin 17).",
+    "3.3 V only, not 5 V tolerant; the '5V' position (pin 12) is VUSB and is not connected unless the VUSB jumper is closed (datasheet section 1 and pin table).",
+    "A4/A5 have pull-ups and are used as I2C, so do not recommend them as analog inputs (datasheet 2.2).",
+    "The on-board sensors are on the second I2C bus (Wire1, P0.14/P0.15) and powered from P0.22 (pinout page 3).",
+    "LED_BUILTIN (D13) is also SCK and is switched through MOSFET Q1 (pinout page 3).",
+    "When powered from USB, VIN sits behind a Schottky diode and a 4.5 V-minimum regulator, so USB must give 4.8-4.96 V (datasheet power tree note)."
+   ],
+   "revisionsAndConflicts": [
+    "Per-pin current: Tech Specs 10 mA vs pinout PDF 15 mA out / 5 mA in / 25 mA total.",
+    "PWM: Tech Specs 'all digital pins (4 at once)'; datasheet marks D3, D5, D6, D9, D10 as PWM; the pinout puts '~' on every D pin; the Sense Rev2 Tech Specs say '5'.",
+    "Size: Tech Specs 18 x 45 vs drawing 43.18 x 17.78 mm.",
+    "Rev1 (ABX00030, end-of-life) vs Rev2: IMU LSM9DS1 replaced by BMI270 + BMM150, and the regulator changed from MPM3610 to MP2322 (Sense Rev2 revision history). The Rev1 datasheet topology already lists 'MP2322GQH', but its Eagle V4.0 board has IC1 MPM3610.",
+    "VIN: Tech Specs 5-18 V; Rev1 pinout 'VIN 5-21 V'.",
+    "Recommended Operating Conditions give only temperature; power consumption is 'TBC'."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "The nRF52840 product spec on nordicsemi.com returned HTTP 403 to scripted fetches; use the NINA-B3 datasheet for limits or fetch the Nordic spec by hand."
+   ]
+  },
+  {
+   "name": "Arduino Nano 33 BLE Sense (Rev2)",
+   "variantToModel": "SKU ABX00069 (no headers; ABX00070 with headers), docs page nano-33-ble-sense-rev2, Altium files dated 2022-09-08. The original Sense (ABX00031/ABX00035) is end-of-life; record it as an alias. Rev2 has the same PCB layout as the Nano 33 BLE Rev2 (U2, U7 and U6 coordinates agree within 0.05 mm) with the extra sensors fitted.",
+   "sources": [
+    {
+     "label": "Nano 33 BLE Sense Rev2 hardware page",
+     "url": "https://docs.arduino.cc/hardware/nano-33-ble-sense-rev2/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Stable parent",
+     "opened": true
+    },
+    {
+     "label": "Nano 33 BLE Sense Rev2 page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/nano-33-ble-sense-rev2/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: sensors list, VIN 5-18 V, 10 mA per pin, PWM 5, 18 x 45",
+     "opened": true
+    },
+    {
+     "label": "tech-specs.yml",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/tech-specs.yml",
+     "kind": "product-page",
+     "format": "YAML",
+     "authorityFor": "Tech Specs raw",
+     "opened": true
+    },
+    {
+     "label": "Datasheet ABX00069",
+     "url": "https://docs.arduino.cc/resources/datasheets/ABX00069-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Topology (U1, U2 BMI270, U3 MP34DT06JTR, U5 APDS, U6 MP2322GQH, U7 BMM150, U8 HS3003, U9 LPS22HBTR), header table, revision history with the Rev2 changes",
+     "opened": true
+    },
+    {
+     "label": "Datasheet Markdown",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/datasheet/datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "Text tables",
+     "opened": true
+    },
+    {
+     "label": "Outline drawing",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/datasheet/assets/outline.png",
+     "kind": "dimensions",
+     "format": "PNG",
+     "authorityFor": "Outline and holes",
+     "opened": true
+    },
+    {
+     "label": "Schematic ABX00069",
+     "url": "https://docs.arduino.cc/resources/schematics/ABX00069-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "Sensor connections",
+     "opened": true
+    },
+    {
+     "label": "Full pinout ABX00069 (last update 22 Dec 2022)",
+     "url": "https://docs.arduino.cc/resources/pinouts/ABX00069-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF, 4 pages",
+     "authorityFor": "Ports, current notes, sensor buses",
+     "opened": true
+    },
+    {
+     "label": "CAD files ABX00069 (Altium PcbDoc/SchDoc, License.txt)",
+     "url": "https://docs.arduino.cc/static/97cc3394843ae71ee7a3dd1dc8c7ec8c/ABX00069-cad-files.zip",
+     "kind": "other",
+     "format": "ZIP, Altium only (no STEP, no Gerber, no BOM)",
+     "authorityFor": "Component positions (Components6/Data), outline (Board6/Data)",
+     "opened": true
+    },
+    {
+     "label": "Altium files ABX00069",
+     "url": "https://docs.arduino.cc/static/505dd72b2343c79c2d0442e0b7469f3c/ABX00069-altium.zip",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "Duplicate Altium",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-mbed ARDUINO_NANO33BLE pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Same variant as the BLE; PIN_INT_APDS 26, PDM PWR/CLK/DIN 27-29 (microphone)",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-mbed ARDUINO_NANO33BLE variant.cpp",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/variant.cpp",
+     "kind": "code",
+     "format": "C++",
+     "authorityFor": "Port map incl. INT APDS P0.19, PDM P0.17/P0.26/P0.25",
+     "opened": true
+    },
+    {
+     "label": "u-blox NINA-B3 datasheet",
+     "url": "https://content.u-blox.com/sites/default/files/NINA-B3_DataSheet_UBX-17052099.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Module limits",
+     "opened": true
+    },
+    {
+     "label": "Original Nano 33 BLE Sense page (end-of-life)",
+     "url": "https://docs.arduino.cc/hardware/nano-33-ble-sense/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Rev1 facts (LSM9DS1, HTS221)",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "Same files as the Nano 33 BLE: https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/pins_arduino.h and variant.cpp. Sense-only internal pins: PIN_INT_APDS 26 (P0.19), PIN_PDM_PWR 27 (P0.17), PIN_PDM_CLK 28 (P0.26), PIN_PDM_DIN 29 (P0.25), Wire1 30/31 (P0.14/P0.15), PIN_ENABLE_SENSORS_3V3 33 (P0.22).",
+   "positionsFrom": "cad (Altium only). Read ABX00069-cad-files.zip NANO33BLE_SENSE.PcbDoc with olefile. Components6/Data gives designator, X/Y in mil, ROTATION and TOP/BOTTOM, with pin 1 as the header origin: JP2 (150, 50) mil and JP3 (1550, 650) mil; U1 (1399.7, 350); U2 (715.6, 350); U3 mic (1024.8, 369.3); U5 APDS (877.5, 350); U7 (877.5, 452.8); U8 HS3003 (723.5, 484.3); U9 LPS22 (764.8, 200.8); U6 (550.8, 192.7); J1 (50.4, 350); PB1 (437.0, 350). Board6/Data outline is 1700 x 700 mil = 43.18 x 17.78 mm. Part heights are mostly empty in the records; use the BLE Rev2 STEP for the shared parts and the sensor datasheets for the rest.",
+   "size": "43.18 x 17.78 mm (Altium Board6 outline; datasheet outline). Tech Specs 18 x 45 mm.",
+   "headers": "Same as the Nano 33 BLE Rev2: two 1x15 castellated/through-hole rows, 2.54 pitch, 15.24 mm apart (ABX00069 bare, ABX00070 with male headers). The Altium footprint is named 'PINHD-1X14_5VF' although there are 15 positions, so count pads, not the name. SWD test pads TP_3V3/TP_GND/TP_RESETN/TP_SWCLK/TP_SWDIO on the bottom.",
+   "mainParts": [
+    {
+     "name": "Bluetooth LE module",
+     "partNumber": "u-blox NINA-B306",
+     "shapeKind": "radio-module-pcb-antenna",
+     "source": "Datasheet U1"
+    },
+    {
+     "name": "6-axis IMU",
+     "partNumber": "Bosch BMI270",
+     "shapeKind": "lga-sensor",
+     "source": "Datasheet U2"
+    },
+    {
+     "name": "Magnetometer",
+     "partNumber": "Bosch BMM150",
+     "shapeKind": "lga-sensor",
+     "source": "Datasheet U7"
+    },
+    {
+     "name": "Microphone",
+     "partNumber": "ST MP34DT06JTR",
+     "shapeKind": "lga-sensor",
+     "source": "Datasheet U3"
+    },
+    {
+     "name": "Gesture, light, proximity sensor",
+     "partNumber": "Broadcom APDS-9960 (datasheet typo 'APDS-9660')",
+     "shapeKind": "lga-sensor",
+     "source": "Tech Specs; datasheet U5"
+    },
+    {
+     "name": "Pressure sensor",
+     "partNumber": "ST LPS22HBTR",
+     "shapeKind": "lga-sensor",
+     "source": "Datasheet U9"
+    },
+    {
+     "name": "Temperature and humidity sensor",
+     "partNumber": "Renesas HS3003",
+     "shapeKind": "lga-sensor",
+     "source": "Datasheet U8"
+    },
+    {
+     "name": "Step-down converter",
+     "partNumber": "MPS MP2322GQH",
+     "shapeKind": "qfn-chip",
+     "source": "Datasheet U6"
+    },
+    {
+     "name": "Micro-USB connector",
+     "partNumber": "ZX62-AB-5PA (Altium pattern name)",
+     "shapeKind": "micro-usb-socket",
+     "source": "PcbDoc J1"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "IT-1185AP1C-160G-GTR",
+     "shapeKind": "tactile-button-smd",
+     "source": "Datasheet PB1"
+    },
+    {
+     "name": "RGB LED",
+     "partNumber": "SMLP34RGB2W (Altium pattern)",
+     "shapeKind": "rgb-led",
+     "source": "PcbDoc DL3"
+    }
+   ],
+   "traps": [
+    "Everything in the Nano 33 BLE traps applies: D0 = TX and D1 = RX, 3.3 V only, VUSB jumper, A4/A5 used as I2C, LED_BUILTIN on SCK.",
+    "Sensors are powered from a GPIO (P0.22, PIN_ENABLE_SENSORS_3V3). Code that turns it off kills all sensors (pinout page 3).",
+    "The microphone uses PDM on internal pins, not the headers.",
+    "Rev1 tutorials name the LSM9DS1 and HTS221, which are not on Rev2 (revision history)."
+   ],
+   "revisionsAndConflicts": [
+    "Revision history row 3 (10/11/2022): 'LSM9DS1 -> BMI270+Bmm150, HTS221 -> HS3003, MPM3610 -> MP2322, PCB modification'.",
+    "PWM: Tech Specs '5' vs BLE Rev2 Tech Specs 'all digital pins (4 at once)' for the same MCU and core.",
+    "Datasheet topology 'APDS-9660' vs Tech Specs 'APDS9960'.",
+    "Per-pin current: Tech Specs 10 mA vs pinout 15 mA out / 5 mA in.",
+    "There is no STEP for this SKU, although the BLE Rev2 STEP covers the shared parts."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "No STEP or Gerber: positions must come from the PcbDoc via olefile (a working method was verified), and sensor heights from the sensor datasheets (not opened).",
+    "Nordic nRF52840 spec: HTTP 403 to scripted fetch."
+   ]
+  },
+  {
+   "name": "Arduino Nano Every",
+   "variantToModel": "SKU ABX00028 (no headers; ABX00033 with headers; -3P/-6P are multipacks). The current published design is V4.0: the schematic PDF is byte-identical to NANOEveryV4.0_sch.pdf in the cad-files zip. Model V4.0 using its centroid file; the Eagle source exists only for V3.0.",
+   "sources": [
+    {
+     "label": "Nano Every hardware page",
+     "url": "https://docs.arduino.cc/hardware/nano-every/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Stable parent",
+     "opened": true
+    },
+    {
+     "label": "Nano Every page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/nano-every/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: ATmega4809 '20 MHz', 48 KB flash / 6 KB SRAM, VIN 7-21 V, 20 mA per pin, PWM 5",
+     "opened": true
+    },
+    {
+     "label": "tech-specs.yml",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-every/tech-specs.yml",
+     "kind": "product-page",
+     "format": "YAML",
+     "authorityFor": "Tech Specs raw",
+     "opened": true
+    },
+    {
+     "label": "Datasheet ABX00028",
+     "url": "https://docs.arduino.cc/resources/datasheets/ABX00028-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Topology (U1 ATMEGA4809, U2 AP2112K-3.3, U3 ATSAMD11, IC1 MPM3610, J1, PB1), 30-pin header table, MPM3610 550 mA (200 mA recommended)",
+     "opened": true
+    },
+    {
+     "label": "Datasheet Markdown",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-every/datasheet/datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "Text tables",
+     "opened": true
+    },
+    {
+     "label": "Outline drawing",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-every/datasheet/assets/outline.png",
+     "kind": "dimensions",
+     "format": "PNG",
+     "authorityFor": "Outline and holes (imperial)",
+     "opened": true
+    },
+    {
+     "label": "Schematic ABX00028 (V4.0)",
+     "url": "https://docs.arduino.cc/resources/schematics/ABX00028-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "Connections",
+     "opened": true
+    },
+    {
+     "label": "Full pinout ABX00028 (last update 15/12/2021)",
+     "url": "https://docs.arduino.cc/resources/pinouts/ABX00028-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF, 3 pages",
+     "authorityFor": "Ports per pin (A4 = PA2/PF2, A5 = PA3/PF3), '40mA, 20mA recommended', 200 mA package, 100 mA per port group, VIN 7-21 V",
+     "opened": true
+    },
+    {
+     "label": "CAD files ABX00028 (V4.0 manufacturing: .mnt/.mnb centroid, .dxf, Gerbers, BOM CSV, placement PDF, License.txt)",
+     "url": "https://docs.arduino.cc/static/b6cae0194b509dca4ae8a20b1f40d979/ABX00028-cad-files.zip",
+     "kind": "other",
+     "format": "ZIP",
+     "authorityFor": "V4.0 part positions (mm), BOM part numbers",
+     "opened": true
+    },
+    {
+     "label": "'Altium' zip ABX00028, which actually holds Eagle V3.0 .brd/.sch",
+     "url": "https://docs.arduino.cc/static/1b9b90b2c37938e5c124a96b65ab1dd5/ABX00028-altium.zip",
+     "kind": "other",
+     "format": "Eagle 9.4.2 XML",
+     "authorityFor": "Outline (43.18 x 17.78), holes, pad geometry (V3.0)",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-megaavr nona4809 pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/variants/nona4809/pins_arduino.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "Pin to port map, PWM 3/5/6/9/10, SPI SS = D8, SDA 22 / SCL 23, Serial1 on 0/1, Serial on 24/25 (USB bridge)",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-megaavr nona4809 variant.c",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/variants/nona4809/variant.c",
+     "kind": "code",
+     "format": "C",
+     "authorityFor": "Timer/PWM setup",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-megaavr boards.txt",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "nona4809 F_CPU 16 MHz, 'ATMEGA328' emulation menu",
+     "opened": true
+    },
+    {
+     "label": "Microchip ATmega4808/4809 datasheet",
+     "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega4808-09-DataSheet-DS40002173C.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Chip absolute max, I/O drive",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/variants/nona4809/pins_arduino.h has D0 = PC5 (USART1 RX), D1 = PC4, D2 = PA0, D3 = PF5, D4 = PC6, D5 = PB2, D6 = PF4, D7 = PA1, D8 = PE3, D9 = PB0, D10 = PB1, D11 = PE0, D12 = PE1, D13 = PE2. A0-A7 = 14-21 (PD3, PD2, PD1, PD0, PF2, PF3, PD4, PD5). SDA = 22 (PA2), SCL = 23 (PA3). SPI MOSI 11 / MISO 12 / SCK 13 / SS 8. LED_BUILTIN 13. digitalPinHasPWM = 3, 5, 6, 9, 10. boards.txt: nona4809.build.f_cpu=16000000L.",
+   "positionsFrom": "cad. V4.0 'NANOEveryV4.0_Documentation/NANOEveryV4.0.mnt' (top) and '.mnb' (bottom), lines 'name x y rot value-package' in mm from the lower-left corner: U1 ATmega4809 (31.72, 8.89, 135 deg), U3 ATSAMD11 (20.55, 9.20), IC1 MPM3610 (15.65, 5.38), U2 (19.76, 4.85, 90 deg), J1 micro-USB (2.97, 8.89, 270 deg), PB1 (11.09, 8.89, 90 deg), DL1-DL4, Q1/Q2; bottom J2 2x3 test pads (40.54, 8.89). Outline, mounting holes (1.27/41.91 x 1.27/16.51, drill 1.651) and castellated pad rows from the V3.0 Eagle .brd (layer 20, plain holes, JP2/JP3 centred at x = 21.59) or the V4.0 .dxf. The .mnt has no heights.",
+   "size": "43.18 x 17.78 mm (Eagle V3.0 layer 20); Tech Specs 18 x 45 mm. Thickness not stated.",
+   "headers": "Two 1x15 castellated rows (BOM 'PINHD-1X15-CASTELLATED' JP2/JP3, marked DNM), 2.54 mm pitch, rows 15.24 mm apart; ABX00033 adds male headers pointing down. Order per the datasheet: pin 1 D13, +3V3, AREF, A0-A7, +5V, RST, GND, VIN; TX, RX, RST, GND, D2-D12. Bottom 2x3 test pads J2 (DNP). Micro-USB at one short end.",
+   "mainParts": [
+    {
+     "name": "Main microcontroller",
+     "partNumber": "Microchip ATmega4809 (TQFP48)",
+     "shapeKind": "tqfp-chip",
+     "source": "Datasheet U1; .mnt 'ATMEGA4809-TQFP48'"
+    },
+    {
+     "name": "USB-serial bridge MCU",
+     "partNumber": "Microchip ATSAMD11D14A (HVQFN24)",
+     "shapeKind": "qfn-chip",
+     "source": ".mnt U3; datasheet U3"
+    },
+    {
+     "name": "Step-down power module",
+     "partNumber": "MPS MPM3610",
+     "shapeKind": "power-module",
+     "source": ".mnt IC1; datasheet IC1"
+    },
+    {
+     "name": "3.3 V regulator",
+     "partNumber": "Diodes AP2112K-3.3 (SOT-25)",
+     "shapeKind": "sot-23-5-regulator",
+     "source": ".mnt U2"
+    },
+    {
+     "name": "Micro-USB connector",
+     "partNumber": "Hirose ZX62-AB-5PA(31)",
+     "shapeKind": "micro-usb-socket",
+     "source": "BOM CSV J1"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "C&K PTS820 (.mnt) / T-1185AP1C-160G-GTR (datasheet)",
+     "shapeKind": "tactile-button-smd",
+     "source": ".mnt PB1; datasheet PB1"
+    },
+    {
+     "name": "LEDs",
+     "partNumber": "0603 yellow/green (LEDC1608X80N)",
+     "shapeKind": "led-0603",
+     "source": ".mnt DL1-DL4"
+    },
+    {
+     "name": "Edge connectors",
+     "partNumber": "2x 1x15 castellated",
+     "shapeKind": "castellated-edge-pads",
+     "source": "BOM CSV"
+    }
+   ],
+   "traps": [
+    "Header pins A4 and A5 are each wired to two MCU pins: A4 = PA2 (SDA) and PF2 (AIN12); A5 = PA3 (SCL) and PF3. Code uses SDA = 22 and SCL = 23, not 18/19 (pinout 'PA2/PF2'; pins_arduino.h).",
+    "The default SPI SS is D8, not D10 (PIN_SPI_SS 8).",
+    "The datasheet and Tech Specs say 20 MHz, but the Arduino core runs it at 16 MHz (boards.txt).",
+    "Only 5 PWM pins (3, 5, 6, 9, 10); D11 has no PWM here, unlike the Nano.",
+    "'Serial' is USB through the SAMD11 bridge (USART3 on internal pins 24/25); D0/D1 are Serial1.",
+    "5 V logic: 40 mA absolute maximum per pin, 20 mA recommended, 100 mA per port group, 200 mA per package (pinout PDF)."
+   ],
+   "revisionsAndConflicts": [
+    "Two CAD revisions: the Eagle source is only V3.0 (inside the zip named 'altium'); the published schematic and manufacturing files are V4.0. J1 sits at x = 1.28 in V3.0 and x = 2.97 in V4.0 (footprint or origin change).",
+    "Clock: 20 MHz (datasheet, Tech Specs) vs 16 MHz (core boards.txt).",
+    "Per-pin current: Tech Specs 20 mA vs pinout '40mA, 20mA recommended'.",
+    "Reset button part: datasheet T-1185AP1C vs centroid PTS820.",
+    "The datasheet's reference-documentation list cites SAMD21, NINA-W10, ATECC608A and LSM6DSL, none of which are on this board; the bottom topology lists 'J2 Bridge?'.",
+    "Size: Tech Specs 18 x 45 vs 43.18 x 17.78 mm."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "No 3D source: part heights are not in the centroid file. Use package names and datasheets."
+   ]
+  },
+  {
+   "name": "Arduino MKR WiFi 1010",
+   "variantToModel": "SKU ABX00023, PCB revision V2.0 (Eagle file name MKRWiFi1010V2.0). This is the only revision documented; datasheet revision 6.",
+   "sources": [
+    {
+     "label": "MKR WiFi 1010 hardware page",
+     "url": "https://docs.arduino.cc/hardware/mkr-wifi-1010/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Stable parent",
+     "opened": true
+    },
+    {
+     "label": "MKR WiFi 1010 page data",
+     "url": "https://docs.arduino.cc/page-data/hardware/mkr-wifi-1010/page-data.json",
+     "kind": "product-page",
+     "format": "JSON",
+     "authorityFor": "Tech Specs: SAMD21G18A, NINA-W102, ATECC508A, 'VIN nominal 5-7 V', 7 mA per pin, LiPo 1024 mAh minimum, 25 x 61.5 mm, weight 32 g",
+     "opened": true
+    },
+    {
+     "label": "tech-specs.yml",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/mkr/01.boards/mkr-wifi-1010/tech-specs.yml",
+     "kind": "product-page",
+     "format": "YAML",
+     "authorityFor": "Tech Specs raw",
+     "opened": true
+    },
+    {
+     "label": "Datasheet ABX00023",
+     "url": "https://docs.arduino.cc/resources/datasheets/ABX00023-datasheet.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "VIN/VUSB max 5.5 V, battery charger notes, 3.3 V-only note, header table (28 rows), outline and mounting-hole images",
+     "opened": true
+    },
+    {
+     "label": "Datasheet Markdown",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/mkr/01.boards/mkr-wifi-1010/datasheet/datasheet.md",
+     "kind": "datasheet",
+     "format": "Markdown",
+     "authorityFor": "Text tables",
+     "opened": true
+    },
+    {
+     "label": "Board outline drawing",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/mkr/01.boards/mkr-wifi-1010/datasheet/assets/mkrwifif1010_outline.png",
+     "kind": "dimensions",
+     "format": "PNG",
+     "authorityFor": "Outline",
+     "opened": true
+    },
+    {
+     "label": "Mounting holes drawing",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/mkr/01.boards/mkr-wifi-1010/datasheet/assets/mkrwifif1010_mountingHoles.png",
+     "kind": "dimensions",
+     "format": "PNG",
+     "authorityFor": "Hole positions",
+     "opened": true
+    },
+    {
+     "label": "Schematic ABX00023",
+     "url": "https://docs.arduino.cc/resources/schematics/ABX00023-schematics.pdf",
+     "kind": "schematic",
+     "format": "PDF (part numbers not in the text layer)",
+     "authorityFor": "Connections",
+     "opened": true
+    },
+    {
+     "label": "Full pinout ABX00023",
+     "url": "https://docs.arduino.cc/resources/pinouts/ABX00023-full-pinout.pdf",
+     "kind": "pinout",
+     "format": "PDF, 3 pages",
+     "authorityFor": "SAMD21 ports and SERCOMs, '7mA per pin', '46mA source / 65mA sink per pin group'",
+     "opened": true
+    },
+    {
+     "label": "CAD files ABX00023 (Eagle V2.0 .brd/.sch, License.txt)",
+     "url": "https://docs.arduino.cc/static/696878518f486c07e1a416ecd44c3729/ABX00023-cad-files.zip",
+     "kind": "other",
+     "format": "Eagle 9.3.0 XML",
+     "authorityFor": "Outline 61.5 x 25.0 mm, holes, part positions and packages",
+     "opened": true
+    },
+    {
+     "label": "Altium files ABX00023",
+     "url": "https://docs.arduino.cc/static/a5b75c4df38c7980149affd7828d2891/ABX00023-altium.zip",
+     "kind": "other",
+     "format": "Altium V2.0 PcbDoc/SchDoc",
+     "authorityFor": "Alternative position source",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-samd mkrwifi1010 variant.h",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-samd/master/variants/mkrwifi1010/variant.h",
+     "kind": "code",
+     "format": "C header",
+     "authorityFor": "A0 = 15 ... A6 = 21, LED 6, SPI 8/9/10 with SS 4, Wire 11/12, Serial1 RX 13 / TX 14, SPI1 to NINA, ADC_BATTERY 32",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-samd mkrwifi1010 variant.cpp",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-samd/master/variants/mkrwifi1010/variant.cpp",
+     "kind": "code",
+     "format": "C++",
+     "authorityFor": "Pin to SAMD21 port, PWM/timer and interrupt per pin",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-samd boards.txt",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-samd/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "mkrwifi1010.build.variant=mkrwifi1010",
+     "opened": true
+    },
+    {
+     "label": "Microchip SAM D21/DA1 datasheet",
+     "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Chip limits",
+     "opened": true
+    },
+    {
+     "label": "u-blox NINA-W10 datasheet",
+     "url": "https://content.u-blox.com/sites/default/files/NINA-W10_DataSheet_UBX-17065507.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Radio module size and limits",
+     "opened": true
+    },
+    {
+     "label": "TI BQ24195L datasheet",
+     "url": "https://www.ti.com/lit/ds/symlink/bq24195l.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Charger limits",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-samd/master/variants/mkrwifi1010/variant.h has D0-D14 = 0-14, A0 = 15 ... A6 = 21, LED_BUILTIN 6, SPI MOSI 8 / SCK 9 / MISO 10 / SS 4, Wire SDA 11 / SCL 12, Serial1 RX 13 / TX 14, DAC on A0, SPI1 26-29 and NINA_GPIO0 30 / NINA_RESETN 31 / NINA_ACK 35 (internal), ADC_BATTERY 32. https://raw.githubusercontent.com/arduino/ArduinoCore-samd/master/variants/mkrwifi1010/variant.cpp gives the PORT/pin, PWM and EXTINT for each.",
+   "positionsFrom": "cad. Eagle XML ABX00023-cad-files.zip MKRWiFi1010V2.0.brd. Outline layer 20: 0..61.5 x 0..25.0 mm. 4 mounting holes drill 2.25 mm at (2.25, 2.25), (59.25, 2.25), (59.25, 22.75), (2.25, 22.75). Elements: J3 1x14 (22.13, 2.34), J5 1x14 (55.15, 22.66, R180), J1 micro-USB (1.10, 12.50, R270), U1 SAMD21 (26.20, 12.50), U2 NINA-W102 (50.95, 12.50, R180), U4 ECC508 (32.46, 14.43), U5 BQ24195L (7.90, 4.65), U3/U6 AP2112K (35.60, 6.60)/(21.30, 6.60), J7 JST PH battery (15.40, 4.95), J4 SH-5 (9.50, 22.20, R180), Y1 (31.23, 6.64), DL4 RGB (40.40, 12.50), PB1 (18.10, 12.50). Pad positions come from the library package of each element.",
+   "size": "61.5 x 25.0 mm (Eagle outline; Tech Specs agree). Thickness not stated. Tech Specs weight '32 g' looks implausible for this size.",
+   "headers": "Two 1x14 rows of pin headers, 2.54 mm pitch, along the long edges (J3 at y = 2.34, J5 at y = 22.66, so 20.32 mm apart). The datasheet says 'assembled with pin headers' and miscounts them as 'two 28 pin connectors'; direction (male, down) should be confirmed from the product photo. Plus J7 JST PH 2-pin LiPo connector, J4 JST SH 5-pin (ESLOV I2C), J2 2x3 SMT pads (DNP), micro-USB J1 at the short end.",
+   "mainParts": [
+    {
+     "name": "Main microcontroller",
+     "partNumber": "Microchip ATSAMD21G18A (QFN48 7x7)",
+     "shapeKind": "qfn-chip",
+     "source": "Eagle U1 'D21G18', package QFN50P700X700X90; Tech Specs"
+    },
+    {
+     "name": "Wi-Fi/BLE module",
+     "partNumber": "u-blox NINA-W102",
+     "shapeKind": "radio-module-pcb-antenna",
+     "source": "Eagle U2; Tech Specs"
+    },
+    {
+     "name": "Crypto chip",
+     "partNumber": "Microchip ATECC508A",
+     "shapeKind": "qfn-chip",
+     "source": "Eagle U4 'ECC508' (UDFN8); Tech Specs"
+    },
+    {
+     "name": "LiPo charger and power path",
+     "partNumber": "TI BQ24195L",
+     "shapeKind": "qfn-chip",
+     "source": "Eagle U5; datasheet"
+    },
+    {
+     "name": "3.3 V regulators",
+     "partNumber": "Diodes AP2112K-3.3 (x2)",
+     "shapeKind": "sot-23-5-regulator",
+     "source": "Eagle U3, U6"
+    },
+    {
+     "name": "Micro-USB connector",
+     "partNumber": "Hirose ZX62-AB-5PA",
+     "shapeKind": "micro-usb-socket",
+     "source": "Eagle J1"
+    },
+    {
+     "name": "Battery connector",
+     "partNumber": "JST S2B-PH-SM4-TB",
+     "shapeKind": "jst-ph-battery-connector",
+     "source": "Eagle J7"
+    },
+    {
+     "name": "ESLOV connector",
+     "partNumber": "JST SM05B-SRSS-TB",
+     "shapeKind": "jst-sh-socket",
+     "source": "Eagle J4"
+    },
+    {
+     "name": "32.768 kHz crystal",
+     "partNumber": "ABS07",
+     "shapeKind": "crystal-smd",
+     "source": "Eagle Y1"
+    },
+    {
+     "name": "RGB LED (driven by the NINA module)",
+     "partNumber": "RGBLED",
+     "shapeKind": "rgb-led",
+     "source": "Eagle DL4"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "C&K PTS820",
+     "shapeKind": "tactile-button-smd",
+     "source": "Eagle PB1"
+    },
+    {
+     "name": "Pin headers",
+     "partNumber": "2x 1x14 (1X14_SMD_TH)",
+     "shapeKind": "male-header-strip",
+     "source": "Eagle J3, J5"
+    }
+   ],
+   "traps": [
+    "VIN must not exceed 5.5 V (datasheet). The Tech Specs '5-7 V nominal' would damage it, so show Do not exceed.",
+    "3.3 V only, not 5 V tolerant (datasheet note).",
+    "A0 is pin 15 in code, not 14, because D0-D14 come first (variant.h).",
+    "The SPI default SS is D4; I2C is on D11/D12; Serial1 is on D13 (RX) / D14 (TX).",
+    "LED_BUILTIN is D6.",
+    "Only 7 mA per pin (pinout, Tech Specs).",
+    "The RGB LED belongs to the NINA module and is controlled via the WiFiNINA library, not by digitalWrite on core pins.",
+    "The charger needs a LiPo of at least 1024 mAh because the minimum charge current is 512 mA (datasheet note; Tech Specs)."
+   ],
+   "revisionsAndConflicts": [
+    "VIN: Tech Specs 'Input Voltage (nominal) 5-7V' vs datasheet VIN max 5.5 V.",
+    "The datasheet says 'the 5V pin does NOT supply voltage but is rather connected, through a jumper, to the USB power input' (text apparently copied from the Nano 33 BLE), while its own header table lists pin 28 '+5V Power Out'.",
+    "Datasheet 'two 28 pin connectors' vs CAD two 1x14 headers.",
+    "Tech Specs weight 32 g is suspicious.",
+    "Tech Specs spells PWM as 'PMW Pins: 13 (0 - 8, 10, 12, A3, A4)'; cross-check with the PIN_ATTR_PWM entries in variant.cpp.",
+    "Datasheet revision 5 (25/04/2024) 'Updated Wi-Fi module information'."
+   ],
+   "difficulty": "medium",
+   "blockers": [
+    "No STEP: heights from the part datasheets; pad positions need the Eagle library packages."
+   ]
+  },
+  {
+   "name": "Arduino Pro Mini (retired; SparkFun)",
+   "variantToModel": "SparkFun DEV-11113, 5 V / 16 MHz, PCB v14 (Eagle files dated 2014). Arduino's SKU E000025 is retired and Arduino states the board was designed and made by SparkFun. The 3.3 V / 8 MHz DEV-11114 uses the same PCB with a different regulator and resonator (SparkFun README). The data file holds one logic level, so whether to add a second file is an open question.",
+   "sources": [
+    {
+     "label": "Arduino Pro Mini retired page",
+     "url": "https://docs.arduino.cc/retired/boards/arduino-pro-mini/",
+     "kind": "product-page",
+     "format": "HTML shell",
+     "authorityFor": "Stable parent",
+     "opened": true
+    },
+    {
+     "label": "Retired page data",
+     "url": "https://docs.arduino.cc/page-data/retired/boards/arduino-pro-mini/page-data.json",
+     "kind": "product-page",
+     "format": "JSON (compiled MDX)",
+     "authorityFor": "Same content, hard to read",
+     "opened": true
+    },
+    {
+     "label": "Retired page Markdown source (content.md)",
+     "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/retired/01.boards/arduino-pro-mini/content.md",
+     "kind": "product-page",
+     "format": "Markdown",
+     "authorityFor": "Spec table (5-12 V / 3.35-12 V supply, 40 mA per pin, 2 KB bootloader), pin functions, 0.7 x 1.3 in, auto-reset",
+     "opened": true
+    },
+    {
+     "label": "Arduino-hosted Eagle files (identical to SparkFun v14)",
+     "url": "https://www.arduino.cc/en/uploads/Main/arduino-pro-mini-reference-design.zip",
+     "kind": "other",
+     "format": "Eagle 6.5 XML .brd/.sch",
+     "authorityFor": "Outline, holes, part positions",
+     "opened": true
+    },
+    {
+     "label": "Arduino-hosted schematic (identical to SparkFun v14)",
+     "url": "https://www.arduino.cc/en/uploads/Main/Arduino-Pro-Mini-schematic.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "Connections",
+     "opened": true
+    },
+    {
+     "label": "Arduino Pro Mini getting started (legacy)",
+     "url": "https://docs.arduino.cc/retired/getting-started-guides/ArduinoProMini",
+     "kind": "user-guide",
+     "format": "HTML shell (redirect target of arduino.cc/en/Guide/ArduinoProMini)",
+     "authorityFor": "FTDI connection",
+     "opened": true
+    },
+    {
+     "label": "SparkFun DEV-11113 product page",
+     "url": "https://www.sparkfun.com/arduino-pro-mini-328-5v-16mhz.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "0.8 mm PCB, max 150 mA output, 'DC input 5V up to 12V', 0.7 x 1.3 in (18 x 33 mm)",
+     "opened": true
+    },
+    {
+     "label": "SparkFun DEV-11114 product page (3.3 V/8 MHz)",
+     "url": "https://www.sparkfun.com/arduino-pro-mini-328-3-3v-8mhz.html",
+     "kind": "product-page",
+     "format": "HTML",
+     "authorityFor": "3.3 V version facts",
+     "opened": true
+    },
+    {
+     "label": "SparkFun graphical datasheet 16 MHz v2",
+     "url": "https://cdn.sparkfun.com/assets/d/5/2/f/0/ProMini16MHzv2.pdf",
+     "kind": "pinout",
+     "format": "PDF, 1 page",
+     "authorityFor": "Pin order on each edge, FTDI header order, port/ADC/PWM per pin, 'Raw: 5V-16V (6V-12V recommended)', 150 mA, chip limits",
+     "opened": true
+    },
+    {
+     "label": "SparkFun graphical datasheet 8 MHz v2",
+     "url": "https://cdn.sparkfun.com/assets/c/6/2/2/1/ProMini8MHzv2.pdf",
+     "kind": "pinout",
+     "format": "PDF",
+     "authorityFor": "3.3 V version",
+     "opened": true
+    },
+    {
+     "label": "SparkFun schematic v14",
+     "url": "https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/Arduino-Pro-Mini-v14.pdf",
+     "kind": "schematic",
+     "format": "PDF",
+     "authorityFor": "Connections",
+     "opened": true
+    },
+    {
+     "label": "SparkFun Eagle files v14",
+     "url": "https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/Arduino-Pro-Mini-v14.zip",
+     "kind": "other",
+     "format": "Eagle 6.5 XML",
+     "authorityFor": "Positions (same file as the Arduino-hosted zip)",
+     "opened": true
+    },
+    {
+     "label": "SparkFun GitHub repo Arduino_Pro_Mini_328",
+     "url": "https://github.com/sparkfun/Arduino_Pro_Mini_328",
+     "kind": "repository",
+     "format": "Git (Hardware/, Documentation/ SVG+PDF, Production/)",
+     "authorityFor": "Design files and licence (README: CC BY-SA 3.0)",
+     "opened": true
+    },
+    {
+     "label": "SparkFun hookup guide",
+     "url": "https://learn.sparkfun.com/tutorials/using-the-arduino-pro-mini-33v/all",
+     "kind": "user-guide",
+     "format": "HTML",
+     "authorityFor": "FTDI wiring, RAW vs VCC",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-avr eightanaloginputs pins_arduino.h",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/eightanaloginputs/pins_arduino.h",
+     "kind": "code",
+     "format": "C header (includes ../standard/pins_arduino.h, sets 8 analog inputs)",
+     "authorityFor": "Pin numbers, buses (as Uno)",
+     "opened": true
+    },
+    {
+     "label": "ArduinoCore-avr boards.txt (pro.*)",
+     "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+     "kind": "code",
+     "format": "text",
+     "authorityFor": "'Arduino Pro or Pro Mini', variant eightanaloginputs, 16 MHz/5 V and 8 MHz/3.3 V menu, max sketch 30720 B",
+     "opened": true
+    },
+    {
+     "label": "Microchip ATmega328P datasheet",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Chip absolute max (VCC 6 V, 40 mA per pin)",
+     "opened": true
+    },
+    {
+     "label": "Microchip MIC5205 datasheet",
+     "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MIC5205-150mA-Low-Noise-LDO-Regulator-DS20005785B.pdf",
+     "kind": "datasheet",
+     "format": "PDF",
+     "authorityFor": "Regulator input and current limits",
+     "opened": true
+    }
+   ],
+   "pinDefinitions": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/eightanaloginputs/pins_arduino.h includes https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h and raises NUM_ANALOG_INPUTS to 8. That gives D0-D13, A0-A7 = 14-21, SDA = A4 (18), SCL = A5 (19), SS 10 / MOSI 11 / MISO 12 / SCK 13, LED 13, PWM 3, 5, 6, 9, 10, 11. The board entry is boards.txt 'pro.*' (pro.build.variant=eightanaloginputs; cpu menu 16MHzatmega328 / 8MHzatmega328).",
+   "positionsFrom": "cad. Eagle 6.5 XML Arduino-Pro-Mini.brd (in either zip). Outline layer 20: 0..17.78 x 0..33.02 mm. Elements: JP7 1x12 (1.27, 1.27, MR90) and JP6 1x12 (16.51, 29.21, MR270) as the two long rows; JP1 FTDI 1x6 (15.24, 31.75, MR0) along the short edge; JP2 (13.59, 17.91) and JP3 (13.59, 7.49) interior 1x2 pairs; U1 ATmega328 TQFP32 (8.89, 13.97, R315); U2 MIC5205 (8.89, 24.18); Q1 resonator (4.24, 19.02); S1 reset (9.02, 2.67); LED1 red (8.92, 21.87); D3 green (13.72, 1.73). 'M' in the rotation means the element is mirrored to the bottom layer. Pad offsets come from each package in the file's libraries. No STEP or drawing exists.",
+   "size": "17.78 x 33.02 mm (Eagle outline; Arduino '0.7 x 1.3 in'; SparkFun '18x33mm'); thickness 0.8 mm (SparkFun '0.8mm Thin PCB').",
+   "headers": "No headers fitted (Arduino: 'comes without pre-mounted headers'). Plated holes: two 1x12 rows along the long edges, 2.54 mm pitch, 15.24 mm apart. Per SparkFun: one row RAW, GND, RST, VCC, A3, A2, A1, A0, 13, 12, 11, 10; the other TXO (D1), RXI (D0), RST, GND, 2-9. A 1x6 FTDI row on one short edge: BLK/GND, GND, VCC, RXI, TXO, GRN/DTR. Two interior 1x2 pairs (A4/A5 and A6/A7).",
+   "mainParts": [
+    {
+     "name": "Microcontroller",
+     "partNumber": "Microchip ATmega328P (TQFP32)",
+     "shapeKind": "tqfp-chip",
+     "source": "Eagle U1; Arduino page"
+    },
+    {
+     "name": "Voltage regulator (5.0 V on DEV-11113, 3.3 V on DEV-11114)",
+     "partNumber": "Microchip MIC5205",
+     "shapeKind": "sot-23-5-regulator",
+     "source": "Eagle U2 'MIC5205' SOT23-5"
+    },
+    {
+     "name": "Ceramic resonator 16 MHz (8 MHz on 3.3 V)",
+     "partNumber": "8/16/20MHz RESONATOR-SMD",
+     "shapeKind": "crystal-smd",
+     "source": "Eagle Q1"
+    },
+    {
+     "name": "Reset button",
+     "partNumber": "TACTILE-SWITCH-SMD",
+     "shapeKind": "tactile-button-smd",
+     "source": "Eagle S1"
+    },
+    {
+     "name": "Power LED (red) and D13 LED (green)",
+     "partNumber": "0603 LEDs",
+     "shapeKind": "led-0603",
+     "source": "Eagle LED1, D3; SparkFun graphical datasheet"
+    },
+    {
+     "name": "Header holes and FTDI row",
+     "partNumber": "JP6, JP7 1x12; JP1 1x6; JP2, JP3 1x2",
+     "shapeKind": "bare-through-hole-row",
+     "source": "Eagle"
+    }
+   ],
+   "traps": [
+    "There is no USB on the board. Programming needs a USB-serial adapter of the same voltage on the FTDI row; GRN/DTR resets the chip through a 100 nF capacitor (Arduino page).",
+    "Unregulated power goes to RAW only. VCC is the regulated rail, and the chip's absolute maximum VCC is 6 V (SparkFun graphical datasheet).",
+    "A4/A5 (I2C) and A6/A7 are on interior holes, not the edge rows. A6/A7 are analog-input only.",
+    "Picking the wrong board option in the IDE (5 V 16 MHz vs 3.3 V 8 MHz) makes serial and timing wrong (boards.txt cpu menu).",
+    "The regulator gives at most 150 mA (SparkFun).",
+    "40 mA per pin is the chip's absolute maximum; 20 mA is the recommended value (SparkFun graphical datasheet).",
+    "Many clones copy the name with different layouts. Only SparkFun v14 is sourced."
+   ],
+   "revisionsAndConflicts": [
+    "RAW input: Arduino 'up to 12VDC' and table '5 - 12 V (5V model) / 3.35-12 V (3.3V model)'; SparkFun product page 'DC input 5V up to 12V'; SparkFun graphical datasheet 'Raw: 5V-16V (6V-12V recommended)'.",
+    "Bootloader: Arduino page text '0.5kB' vs its own table '2 KB' vs boards.txt maximum sketch 30720 B (2 KB reserved).",
+    "Analog inputs: Arduino text '8 analog inputs ... two (inputs 4 and 5) on holes in the interior' vs its table 'Analog Input Pins 6'; SparkFun says 8 and shows A4-A7 on two interior pairs.",
+    "Per-pin current: Arduino '40 mA' vs SparkFun 'Recommended current per pin: 20mA'.",
+    "The Arduino-hosted Eagle zip and schematic are byte-identical to SparkFun's v14 files."
+   ],
+   "difficulty": "small",
+   "blockers": [
+    "Schema header styles are only male-down, female-up and castellated; a board with bare holes needs a new style or an owner decision to show it with male headers fitted.",
+    "Variant decision: one data file per logic level (5 V/16 MHz and 3.3 V/8 MHz) or one file with the other as an alias."
+   ]
+  }
+ ],
+ "openQuestions": [
+  "Nano 33 BLE and Nano 33 BLE Sense: model the Rev2 boards on sale (ABX00071 / ABX00069) and list the end-of-life Rev1 as an alias with conflicts? Recommended: Rev2, because Rev1 is marked end-of-life and Rev2 has the better CAD.",
+  "Nano family: draw the bare castellated SKU (ABX00083, ABX00071, ABX00069, ABX00028) or the with-headers SKU (ABX00092, ABX00072, ABX00070, ABX00033) with male pins pointing down? Beginners mostly buy the header version for breadboards.",
+  "Pro Mini: needs a header style for bare plated holes (or a decision to show male headers fitted), and one data file per voltage (5 V/16 MHz vs 3.3 V/8 MHz) or one file with an alias.",
+  "Uno R4 WiFi: draw the 12x8 LED matrix as 96 LEDs (positions are in the STEP) or as one matrix shape? And filters.logic allows one value although the ESP32-S3 side is 3.3 V.",
+  "filters.shape: MKR boards fit none of breadboard / uno-shield / hat-40. Add an 'mkr' shape, or treat the MKR as breadboard (its rows are 20.32 mm apart)?",
+  "Licence: board data that uses positions read from Arduino CAD (CC BY-SA 4.0) and SparkFun Eagle (CC BY-SA 3.0) must be share-alike with attribution. Confirm this matches the CC BY-SA 4.0 data licence proposed in the spec.",
+  "Should the recipe keep the small helper scripts used in this scouting (STEP placement resolver, Altium Components6 reader via olefile, Eagle .brd reader, Excellon reader) in the repository's research tooling, so every builder reads CAD the same way? They are currently only in the session scratchpad: /tmp/claude-1001/-home-alex-Documents-coding-projects-schematic-visuals/549a958d-86f7-4478-aecd-26ed982c2886/scratchpad/wf-scout/arduino-modern/scripts/"
+ ]
+}
