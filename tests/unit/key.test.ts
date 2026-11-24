@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KEY, WARNINGS, categoryLabel } from '../../src/lib/key';
+import { KEY, WARNINGS, TAG_LABEL, BUS_LABEL, categoryLabel } from '../../src/lib/key';
 
 describe('colour key', () => {
   it('has the five colours in order with the approved values', () => {
@@ -17,5 +17,13 @@ describe('colour key', () => {
   it('labels every category', () => {
     expect(categoryLabel('analog')).toBe('Analog in');
     expect(categoryLabel('control')).toBe('Control');
+  });
+});
+
+describe('label additions', () => {
+  it('labels the new category, bus and tag', () => {
+    expect(categoryLabel('nc')).toBe('Not connected');
+    expect(BUS_LABEL.debug).toBe('Debug');
+    expect(TAG_LABEL['5v-tolerant']).toBe('5 V tolerant');
   });
 });
