@@ -70,10 +70,13 @@ describe('board:validate', () => {
     expect(r2.out).toContain('not in research.json');
   });
 
-  it('fails when a box shape has no explaining line in the README', () => {
-    const dir = copy('box', (b) => b.parts[0].shapes?.push({ kind: 'box', x: 0, z: 0, w: 1, d: 1, h: 1 }), '# Notes\nNothing here.\n');
-    const r = run('esp32-devkitc-v4', '--dir', dir);
+  it('fails when a box shape has no README line naming its part and the word box', () => {
+    const edit = (b: any) => b.parts[0].shapes.push({ kind: 'box', x: 0, z: 0, w: 1, d: 1, h: 1 });
+    const id = JSON.parse(readFileSync('boards/esp32-devkitc-v4/board.json', 'utf8')).parts[0].id;
+    const r = run('esp32-devkitc-v4', '--dir', copy('box', edit, `# Notes\nA box somewhere else.\n${id} has no such word.\n`));
     expect(r.code).not.toBe(0);
-    expect(r.out).toContain('"box"');
+    expect(r.out).toContain(`part "${id}" has a box shape`);
+    const ok = run('esp32-devkitc-v4', '--dir', copy('box-ok', edit, `# Notes\nThe ${id} is drawn as a box because no shape fits.\n`));
+    expect(ok.code, ok.out).toBe(0);
   });
 });

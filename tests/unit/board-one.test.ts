@@ -4,6 +4,7 @@ import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { layoutPoster } from '../../src/lib/poster';
 import { validateBoard } from '../../src/schema/validate';
+import { drawingIssues } from './drawing-issues';
 import { ctx, loadBoardFrom } from './helpers';
 
 const id = process.env.BOARD_ID;
@@ -26,11 +27,6 @@ function sourceKeys(research: any): string[] {
   if (s && typeof s === 'object') return Object.keys(s);
   return [];
 }
-
-const EPS = 1e-9;
-type R = { x: number; y: number; w: number; h: number };
-const inside = (r: R, W: number, H: number) => r.x >= -EPS && r.y >= -EPS && r.x + r.w <= W + EPS && r.y + r.h <= H + EPS;
-const overlap = (a: R, b: R) => a.x < b.x + b.w - EPS && b.x < a.x + a.w - EPS && a.y < b.y + b.h - EPS && b.y < a.y + a.h - EPS;
 
 describe.skipIf(!id)(`board ${id}`, () => {
   it('is complete, valid and follows the recipe rules', () => {
@@ -56,13 +52,12 @@ describe.skipIf(!id)(`board ${id}`, () => {
     let readme = '';
     if (!existsSync(file('README.md'))) problems.push(`README.md is missing beside board.json in ${rel}`);
     else readme = readFileSync(file('README.md'), 'utf8');
-    const hasBoxLine = readme.split('\n').some((l) => /\bbox\b/i.test(l));
-    if (existsSync(file('README.md')) && !hasBoxLine)
+    if (existsSync(file('README.md'))) {
+      const lines = readme.split('\n');
       for (const p of board.parts)
-        (p.shapes ?? []).forEach((s, i) => {
-          if (s.kind === 'box')
-            problems.push(`part "${p.id}" shape ${i} is a box, but README.md has no line saying why (a line with the word "box")`);
-        });
+        if ((p.shapes ?? []).some((s) => s.kind === 'box') && !lines.some((l) => /\bbox\b/i.test(l) && l.includes(p.id)))
+          problems.push(`part "${p.id}" has a box shape, but README.md has no line with the word "box" and "${p.id}" saying why`);
+    }
 
     for (const { path, text } of textFields(board)) {
       if (text.includes('—')) problems.push(`${path}: em dash in "${text}"`);
@@ -71,19 +66,7 @@ describe.skipIf(!id)(`board ${id}`, () => {
     }
 
     try {
-      const poster = layoutPoster(board);
-      const { width: W, height: H } = poster;
-      const pills = [...poster.pills, ...poster.callouts.flatMap((c) => c.pills)];
-      const box = (what: string, r: R) => {
-        if (!inside(r, W, H)) problems.push(`flat drawing: "${what}" lies outside the drawing`);
-      };
-      pills.forEach((p) => box(`pill ${p.pinId}`, p));
-      poster.callouts.forEach((c) => box(`callout ${c.headerId}`, c));
-      poster.marks.forEach((m) => box(`mark ${m.headerId}`, m));
-      for (let i = 0; i < pills.length; i++)
-        for (let j = i + 1; j < pills.length; j++)
-          if (overlap(pills[i], pills[j]))
-            problems.push(`flat drawing: pills of "${pills[i].pinId}" and "${pills[j].pinId}" overlap`);
+      problems.push(...drawingIssues(layoutPoster(board)));
     } catch (e) {
       problems.push(`flat drawing: ${(e as Error).message}`);
     }
