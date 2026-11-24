@@ -434,7 +434,7 @@ Required values:
 - Pin ids: lowercase name; the three grounds are `gnd-j2`, `gnd-j3-1`, `gnd-j3-7`. Categories: `3V3`, `5V` power; grounds ground; `EN` control; `VP`, `VN`, `IO34`, `IO35` analog with tag `input-only`; `TX`, `RX` bus (serial); `D0` to `D3`, `CMD`, `CLK` digital with warning `do-not-use`; everything else digital. ADC1 pins `IO32`, `IO33` carry tag `analog-in`; nine ADC2 pins (`IO4`, `IO2`, `IO15`, `IO13`, `IO12`, `IO14`, `IO27`, `IO25`, `IO26`) carry `analog-in` with `limited: true`. `IO0` is the tenth ADC2 pin but carries no `analog-in` tag: Espressif states "ESP32-DevKitC: GPIO0 cannot be used in oneshot mode, because the DevKit has used it for auto-flash" (source `idf-adc-oneshot`, Hardware Limitations). Its `note` says in plain words that its analog input cannot be used on this board and cites `{idf-adc-oneshot}`; `ADC2_CH1` stays in its `functions`, and `idf-adc-oneshot` is in its `src`. Strapping pins `IO0`, `IO2`, `IO5`, `IO12`, `IO15` carry warning `careful`. Default buses from the Arduino core (fact E13), each as `{ bus, role, signal, default: true }`: `IO21` i2c "Data" SDA, `IO22` i2c "Clock" SCL, `IO23` spi "Data out" MOSI, `IO19` spi "Data in" MISO, `IO18` spi "Clock" SCK, `IO5` spi "Chip select" SS. `TX` and `RX` are `{ bus: 'serial', role: 'Transmit' | 'Receive' }` with no `default`. `printed` is the bare number for `IOn` pins (`IO34` prints `34`); `code` is the GPIO number. `type` and `functions` are the ones in the mockup datasheet's pin tables (for `IO34`: type `I`, functions `['ADC1_CH6']`; the flash pins have `['Reserved for flash']`).
 - `tagFootnote`: "Analog in* cannot be used while Wi-Fi is on. {idf-gpio}".
 - Watch-outs, ids and pins: `signals-3v3` (badge `note`, badgeLabel "Every signal pin", no pins), `one-supply` (badge `power`, pins `3v3`, `5v`), `flash-pins` (badge `do-not-use`, the six flash pins), `read-at-reset` (badge `careful`, the five strapping pins), `wifi-analog` (badge `analog`, the nine ADC2 pins that carry `analog-in`, so not `io0`; title "Wi-Fi switches off nine analog inputs"). Text as in the mockup apart from that count, with citations as `{key}`.
-- Sources: the registry's keys for this board, in this order: `devkitc-user-guide`, `esp32-datasheet`, `wroom-32e-datasheet`, `devkitc-v4-schematic`, `devkitc-v4-dimensions`, `idf-gpio`, `esp-faq-hardware`, `idf-adc-oneshot`, `esptool-boot-mode`, `arduino-pins`. Shorten labels to what a reader needs ("ESP32-DevKitC V4 user guide"). For `arduino-pins` link the GitHub page, not the raw file.
+- Sources: the registry's keys for this board, in this order: `devkitc-user-guide`, `esp32-datasheet`, `wroom-32e-datasheet`, `devkitc-v4-schematic`, `devkitc-v4-dimensions`, `idf-gpio`, `esp-faq-hardware`, `idf-adc-oneshot`, `esptool-boot-mode`, `arduino-pins`, `devkitc-v4-pcb-layout`, `idf-sd-pullup` (twelve sources). `devkitc-v4-pcb-layout` is cited where the board-size conflict quotes the layout print's 48.2 × 27.9 mm; `idf-sd-pullup` is cited wherever the text says IO12 must be low at reset. Shorten labels to what a reader needs ("ESP32-DevKitC V4 user guide"). For `arduino-pins` link the GitHub page, not the raw file.
 - Conflicts: the four in the mockup datasheet (flash pins, IO16 and IO17, analog inputs with Wi-Fi, board size).
 - `checkedOn` `2026-11-24`. `modelNote`: "The drawing is measured from Espressif's dimension drawing and layout. Part positions are good to about half a millimetre."
 - Parts with shapes: `module` (ESP32-WROOM-32E module board 18.0 wide by 25.5 long, its antenna end overhanging the board's negative-x end by 6.04 mm, `overhang: true`), `can` (the metal can on the module), `usb-bridge` (CP2102N, 5 by 5), `regulator` (AMS1117-3.3), `usb` (Micro-USB socket at the positive-x end, `overhang: true`), `boot`, `en` (buttons), `power-led`. Shape `kind` values: `module`, `can`, `chip`, `regulator`, `usb-micro`, `button`, `led`. `sharedWith`: `TX`, `RX` list `usb-bridge`; `IO0` lists `boot`; `EN` pin lists `en`.
@@ -696,7 +696,7 @@ test('board page shows the approved content', async ({ page }) => {
   await expect(page.locator('#pin-io12')).toContainText('Careful');
   await expect(page.locator('#pin-io12')).toContainText('Analog in*');
   await expect(page.locator('#pin-io23')).toContainText('SPI');
-  await expect(page.locator('ol li[id^="source-"]')).toHaveCount(10);
+  await expect(page.locator('ol li[id^="source-"]')).toHaveCount(12);
   await expect(page.locator('main')).not.toContainText(/undefined|NaN|\{[a-z-]+\}/);
 });
 
@@ -711,7 +711,7 @@ test('citations point at numbered sources', async ({ page }) => {
 test('source links are https and open the vendor document', async ({ page }) => {
   await page.goto(url);
   const hrefs = await page.locator('ol li[id^="source-"] a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
-  expect(hrefs).toHaveLength(10);
+  expect(hrefs).toHaveLength(12);
   expect(hrefs.every((h) => h.startsWith('https://'))).toBe(true);
 });
 ```
