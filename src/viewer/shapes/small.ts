@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { ShapeKind } from '../../schema/board';
 import { box, cylinder, slab } from '../geometry';
 import type { Materials } from '../materials';
+import { at, PROUD } from './common';
 import type { Builder } from './index';
 
 /*
@@ -12,14 +13,6 @@ import type { Builder } from './index';
 type Size = Parameters<Builder>[0];
 
 const SEG = 2;
-/** Marks printed or pressed into a top face stand this far proud of it, enough to never flicker. */
-const PROUD = 0.02;
-
-function at(geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(x, y, z);
-  return mesh;
-}
 
 /** A flat disc on a top face at height y, facing up. */
 function topDisc(r: number, mat: THREE.Material, y: number, start = 0, length = Math.PI * 2): THREE.Mesh {

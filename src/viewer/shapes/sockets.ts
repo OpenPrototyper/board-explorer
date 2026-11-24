@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { ShapeKind } from '../../schema/board';
 import { box, roundedRect, slab, tube } from '../geometry';
 import type { Materials } from '../materials';
+import { at, PROUD } from './common';
 import type { Builder } from './index';
 
 /*
@@ -18,20 +19,17 @@ import type { Builder } from './index';
 type Pt = [number, number];
 type Place = [number, number, number];
 
-/** Marks and contacts stand this far proud of the face they sit on, enough to never flicker. */
-const PROUD = 0.02;
 /** Thickness of the dark liner inside a shell. */
 const LINER = 0.04;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
 /** Sheet-metal wall of a shell whose opening is about d by h. */
 const wall = (d: number, h: number) => clamp(0.09 * Math.min(d, h), 0.15, 0.4);
-
-function at(geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(x, y, z);
-  return mesh;
-}
+/**
+ * What is left inside walls of thickness t across `size`. The wall has a fixed minimum, so on a shell under
+ * half a millimetre it would leave nothing; the opening then keeps at least 0.3 of the size instead.
+ */
+const within = (size: number, t: number) => Math.max(size - 2 * t, size * 0.3);
 
 /** Copies of one small geometry at each place, merged into a single mesh (one draw call). */
 function many(make: () => THREE.BufferGeometry, places: Place[], mat: THREE.Material): THREE.Mesh {
@@ -131,8 +129,8 @@ function topMark(g: THREE.Group, mat: THREE.Material, w: number, d: number, x: n
 const usbC: Builder = ({ w, d, h }, m) => {
   const g = new THREE.Group();
   const t = wall(d, h);
-  const ow = d - 2 * t;
-  const oh = Math.min(h - 2 * t, d * 0.3);
+  const ow = within(d, t);
+  const oh = Math.min(within(h, t), d * 0.3);
   const cy = h / 2;
   const back = shell(g, rounded(d, h, Math.min(h / 2, oh / 2 + t), cy), rounded(ow, oh, oh / 2, cy), m.metal, m.plasticBlack, -w / 2, w / 2, 0.45);
   tongue(g, m, m.plasticBlack, back, w / 2 - w * 0.12, ow - oh * 0.6, oh * 0.27, cy, 12);
@@ -143,8 +141,8 @@ const usbC: Builder = ({ w, d, h }, m) => {
 const usbMicro: Builder = ({ w, d, h }, m) => {
   const g = new THREE.Group();
   const t = wall(d, h);
-  const ow = d - 2 * t;
-  const oh = Math.min(h - 2 * t, ow * 0.27);
+  const ow = within(d, t);
+  const oh = Math.min(within(h, t), ow * 0.27);
   const y0 = (h - oh) / 2;
   const back = shell(g, profile(d, h, 0, MICRO_USB), profile(ow, oh, y0, MICRO_USB), m.metal, m.plasticBlack, -w / 2, w / 2, 0.5);
   const thick = oh * 0.22;
@@ -156,8 +154,8 @@ const usbMicro: Builder = ({ w, d, h }, m) => {
 const usbMini: Builder = ({ w, d, h }, m) => {
   const g = new THREE.Group();
   const t = wall(d, h);
-  const ow = d - 2 * t;
-  const oh = Math.min(h - 2 * t, ow * 0.42);
+  const ow = within(d, t);
+  const oh = Math.min(within(h, t), ow * 0.42);
   const y0 = (h - oh) / 2;
   const back = shell(g, profile(d, h, 0, MINI_USB), profile(ow, oh, y0, MINI_USB), m.metal, m.plasticBlack, -w / 2, w / 2, 0.5);
   tongue(g, m, m.plasticBlack, back, w / 2 - w * 0.1, ow * 0.5, oh * 0.35, y0 + oh * 0.55, 5);
@@ -178,8 +176,8 @@ const usbB: Builder = ({ w, d, h }, m) => {
 /** One USB-A port of height ph, its bottom at y0: a wide flat slot with a white tongue in its upper half. */
 function usbAPort(g: THREE.Group, m: Materials, w: number, d: number, y0: number, ph: number) {
   const t = wall(d, ph);
-  const ow = d - 2 * t;
-  const oh = Math.min(ph - 2 * t, ow * 0.41);
+  const ow = within(d, t);
+  const oh = Math.min(within(ph, t), ow * 0.41);
   const cy = y0 + ph / 2;
   const back = shell(g, rounded(d, ph, t, cy), rounded(ow, oh, t * 0.5, cy), m.metal, m.plasticBlack, -w / 2, w / 2, 0.4);
   tongue(g, m, m.plasticWhite, back, w / 2 - w * 0.08, ow * 0.86, oh * 0.34, cy + oh * 0.22, 4);
@@ -224,8 +222,8 @@ function hdmiLike(shape: Pt[], ratio: number, thickness: number, slots: boolean)
   return ({ w, d, h }, m) => {
     const g = new THREE.Group();
     const t = wall(d, h);
-    const ow = d - 2 * t;
-    const oh = Math.min(h - 2 * t, ow * ratio);
+    const ow = within(d, t);
+    const oh = Math.min(within(h, t), ow * ratio);
     const y0 = (h - oh) / 2;
     const back = shell(g, profile(d, h, 0, shape), profile(ow, oh, y0, shape), m.metal, m.plasticBlack, -w / 2, w / 2, 0.4);
     tongue(g, m, m.plasticBlack, back, w / 2 - w * 0.1, ow * 0.76, oh * thickness, y0 + oh * 0.56, 10);
@@ -303,7 +301,7 @@ const jst: Builder = ({ w, d, h }, m) => {
   const g = new THREE.Group();
   const min = Math.min(d, h);
   const t = clamp(min * 0.12, 0.15, 0.6);
-  const ow = d - 2 * t;
+  const ow = within(d, t);
   const oh = h * 0.62;
   const cy = h * 0.5;
   const back = shell(g, rounded(d, h, min * 0.05, h / 2), rounded(ow, oh, oh * 0.08, cy), m.plasticWhite, m.plasticBlack, -w / 2, w / 2, 0.35);
@@ -372,8 +370,8 @@ const vga: Builder = ({ w, d, h }, m) => {
   const sh = Math.min(h * 0.66, d * 0.3);
   const tw = Math.min(d * 0.55, sh * 2.1);
   const t = wall(tw, sh);
-  const iw = tw - 2 * t;
-  const ih = sh - 2 * t;
+  const iw = within(tw, t);
+  const ih = within(sh, t);
   const insert = shell(g, profile(tw, sh, cy - sh / 2, D_SUB), profile(iw, ih, cy - ih / 2, D_SUB), m.metal, m.plasticBlack, face, w / 2, 0.6);
   // Three rows of five; the middle row sits half a step to one side, as on the real face.
   const q = (iw * 0.72) / 4.5;
