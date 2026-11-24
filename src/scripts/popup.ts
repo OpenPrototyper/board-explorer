@@ -1,0 +1,235 @@
+import type { PinPop } from '../lib/pins';
+
+interface Box { left: number; top: number; width: number; height: number }
+interface Size { width: number; height: number }
+
+const MARGIN = 8;
+const clamp = (n: number, lo: number, hi: number): number => Math.max(lo, Math.min(n, hi));
+
+/**
+ * Where a pop-up goes, in viewport coordinates: right of the target if it fits, then left, then below,
+ * then above. It is always clamped to lie inside the viewport with an 8 px margin.
+ */
+export function placePop(target: Box, pop: Size, view: Size, gap = 8): { left: number; top: number } {
+  const maxLeft = view.width - MARGIN - pop.width;
+  const maxTop = view.height - MARGIN - pop.height;
+  const across = clamp(target.top + target.height / 2 - pop.height / 2, MARGIN, maxTop);
+  const along = clamp(target.left + target.width / 2 - pop.width / 2, MARGIN, maxLeft);
+  const right = target.left + target.width + gap;
+  if (right <= maxLeft) return { left: right, top: across };
+  const left = target.left - gap - pop.width;
+  if (left >= MARGIN) return { left, top: across };
+  const below = target.top + target.height + gap;
+  if (below <= maxTop) return { left: along, top: below };
+  const above = target.top - gap - pop.height;
+  if (above >= MARGIN) return { left: along, top: above };
+  return { left: along, top: across };
+}
+
+/**
+ * The pin an arrow key moves to. `groups` holds the pin ids of each header in order.
+ * Up and down walk one header, left and right cross to the same position on the next one,
+ * Home and End jump to its ends. Anything else gives undefined.
+ */
+export function nextPin(groups: string[][], id: string, key: string): string | undefined {
+  const g = groups.findIndex((ids) => ids.includes(id));
+  if (g < 0) return undefined;
+  const ids = groups[g];
+  const i = ids.indexOf(id);
+  const across = (to: number): string => {
+    const other = groups[(to + groups.length) % groups.length];
+    return other[Math.min(i, other.length - 1)];
+  };
+  switch (key) {
+    case 'ArrowDown': return ids[Math.min(i + 1, ids.length - 1)];
+    case 'ArrowUp': return ids[Math.max(i - 1, 0)];
+    case 'ArrowRight': return across(g + 1);
+    case 'ArrowLeft': return across(g - 1);
+    case 'Home': return ids[0];
+    case 'End': return ids[ids.length - 1];
+    default: return undefined;
+  }
+}
+
+const TAG_CLASS = { analog: 'c-analog', bus: 'c-bus', careful: 'c-careful', note: 'c-note' } as const;
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+/** Fills the pop-up. `tone` is the pin's key class (c-power, c-dnu ...); `careful` adds the yellow ring. */
+export function fillPop(pop: HTMLElement, id: string, data: PinPop, tone: string, careful: boolean): void {
+  const dnu = tone === 'c-dnu';
+  const nodes: HTMLElement[] = [];
+
+  const head = el('div', 'pop-head');
+  const wrap = el('span', careful ? 'w-careful' : undefined);
+  wrap.append(el('span', `pill pop-pill ${tone}`, data.name));
+  head.append(wrap, el('span', 'pop-cat', data.category));
+  nodes.push(head);
+
+  const tags: { label: string; cls: string }[] = data.tags.map((t) => ({ label: t.label, cls: TAG_CLASS[t.tone] }));
+  if (dnu) tags.unshift({ label: 'Do not use', cls: 'c-dnu' });
+  if (tags.length > 0) {
+    const row = el('div', 'pop-tags');
+    for (const t of tags) row.append(el('span', `tag ${t.cls}`, t.label), ' ');
+    nodes.push(row);
+  }
+
+  // A "Do not use" number is not something to type, so only the other pins show their code.
+  if (data.code !== undefined && !dnu) nodes.push(el('p', 'pop-line', `In code: ${data.code}`));
+  if (data.printed !== undefined && data.printed !== data.name) {
+    nodes.push(el('p', 'pop-line', `Printed on the board as ${data.printed}`));
+  }
+  if (data.warning) nodes.push(el('p', 'pop-line pop-warn', data.warning));
+  if (data.note && data.note !== data.warning) nodes.push(el('p', 'pop-line', data.note));
+  if (data.shared.length > 0) nodes.push(el('p', 'pop-line', `Also wired to: ${data.shared.join(', ')}`));
+
+  const link = el('a', 'pop-link', 'See it in the list');
+  link.href = `#pin-${id}`;
+  nodes.push(link);
+
+  pop.replaceChildren(...nodes);
+}
+
+/** Shows the filled pop-up next to `anchor`, inside the viewport. */
+export function showPop(pop: HTMLElement, anchor: Element): void {
+  pop.hidden = false;
+  pop.style.left = '0px';
+  pop.style.top = '0px';
+  const view = { width: document.documentElement.clientWidth, height: window.innerHeight };
+  const r = anchor.getBoundingClientRect();
+  const at = placePop(
+    { left: r.left, top: r.top, width: r.width, height: r.height },
+    { width: pop.offsetWidth, height: pop.offsetHeight },
+    view,
+  );
+  pop.style.left = `${Math.round(at.left)}px`;
+  pop.style.top = `${Math.round(at.top)}px`;
+}
+
+const PIN = '.pn[data-pin]';
+
+export function initPopups(root: Document = document): void {
+  const stage = root.getElementById('stage');
+  const data = root.getElementById('bx-pins');
+  const pop = root.getElementById('bx-pop');
+  if (!stage || !data?.textContent || !pop) return;
+  const pins: Record<string, PinPop> = JSON.parse(data.textContent);
+  // A position fixed pop-up inside the stage would be placed against the stage, not the viewport.
+  root.body.append(pop);
+
+  const pills = [...stage.querySelectorAll<SVGElement>(`.pill${PIN}`)];
+  const sides = [...new Set(pills.map((p) => p.dataset.side ?? ''))];
+  const groups = sides.map((s) => pills.filter((p) => (p.dataset.side ?? '') === s).map((p) => p.dataset.pin!));
+  const pillOf = (id: string): SVGElement | undefined => pills.find((p) => p.dataset.pin === id);
+
+  let open: { id: string; anchor: Element } | null = null;
+  let timer: number | undefined;
+  let overPop = false;
+  let moving = false; // true while this script moves focus itself, so the focus handler stays out of it
+
+  const hide = (): void => {
+    clearTimeout(timer);
+    pop.hidden = true;
+    open?.anchor.closest('.pill')?.removeAttribute('aria-describedby');
+    open = null;
+  };
+  const hideSoon = (): void => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => { if (!overPop) hide(); }, 160);
+  };
+  const show = (anchor: Element): void => {
+    clearTimeout(timer);
+    const id = (anchor as HTMLElement | SVGElement).dataset.pin!;
+    const info = pins[id];
+    if (!info) return;
+    if (open?.id !== id || open.anchor !== anchor) {
+      open?.anchor.closest('.pill')?.removeAttribute('aria-describedby');
+      const tone = [...anchor.classList].find((c) => /^c-/.test(c)) ?? 'c-control';
+      fillPop(pop, id, info, tone, anchor.classList.contains('w-careful'));
+      open = { id, anchor };
+      anchor.closest('.pill')?.setAttribute('aria-describedby', 'bx-pop');
+    }
+    showPop(pop, anchor);
+  };
+  const pinAt = (t: EventTarget | null): Element | null => (t instanceof Element ? t.closest(PIN) : null);
+  const inStage = (e: Element | null): e is Element => !!e && stage.contains(e);
+
+  // Pointer: over a pin shows, leaving both the pin and the pop-up hides. Touch uses the click below.
+  stage.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const pin = pinAt(e.target);
+    if (pin) show(pin);
+  });
+  stage.addEventListener('pointerout', (e) => {
+    if (e.pointerType === 'touch') return;
+    if (!pinAt(e.target)) return;
+    const to = pinAt(e.relatedTarget);
+    if (to && stage.contains(to)) return; // moving to another pin: its pointerover takes over
+    if (e.relatedTarget instanceof Node && pop.contains(e.relatedTarget)) return;
+    hideSoon();
+  });
+  pop.addEventListener('pointerenter', () => { overPop = true; clearTimeout(timer); });
+  pop.addEventListener('pointerleave', (e) => {
+    overPop = false;
+    if (e.pointerType !== 'touch') hideSoon();
+  });
+  pop.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) hide(); });
+
+  // Touch: a tap on a pin, or just beside it, opens it. The pills are smaller than a finger.
+  stage.addEventListener('click', (e) => {
+    let pin = pinAt(e.target);
+    if (!pin && (e as PointerEvent).pointerType === 'touch') {
+      let best = 18; // px
+      for (const p of stage.querySelectorAll(PIN)) {
+        const r = p.getBoundingClientRect();
+        const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
+        if (d < best) { best = d; pin = p; }
+      }
+    }
+    if (inStage(pin)) show(pin);
+  });
+  root.addEventListener('pointerdown', (e) => {
+    if (pop.hidden) return;
+    const t = e.target as Node;
+    if (pop.contains(t) || inStage(pinAt(t))) return;
+    hide();
+  });
+
+  // Keyboard: the drawing is one tab stop, and the pill with focus is the one with tabindex 0.
+  stage.addEventListener('focusin', (e) => {
+    if (moving) return;
+    const pin = pinAt(e.target);
+    if (!pin || !pin.matches('.pill')) return;
+    for (const p of pills) p.setAttribute('tabindex', p === pin ? '0' : '-1');
+    show(pin);
+  });
+  stage.addEventListener('focusout', (e) => {
+    const to = e.relatedTarget as Node | null;
+    if (moving || overPop || (to && (stage.contains(to) || pop.contains(to)))) return;
+    hide();
+  });
+  stage.addEventListener('keydown', (e) => {
+    const pin = pinAt(e.target);
+    if (!pin || !pin.matches('.pill')) return;
+    const to = nextPin(groups, (pin as SVGElement).dataset.pin!, e.key);
+    if (to === undefined) return;
+    e.preventDefault();
+    pillOf(to)?.focus();
+  });
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || pop.hidden) return;
+    const id = open?.id;
+    hide();
+    const pill = id ? pillOf(id) : undefined;
+    if (pill && root.activeElement !== pill) {
+      moving = true;
+      pill.focus();
+      moving = false;
+    }
+  });
+}

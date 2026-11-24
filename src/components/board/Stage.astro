@@ -25,6 +25,7 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
     <PinoutPoster board={board} />
   </div>
   <KeyButtons board={board} />
+  <div id="bx-pop" class="pop js-only" role="dialog" aria-label="Pin details" hidden></div>
   <script type="application/json" id="bx-focus" is:inline set:html={json(focusMap(board))}></script>
   <script type="application/json" id="bx-pins" is:inline set:html={json(pinPops(board))}></script>
 </figure>
