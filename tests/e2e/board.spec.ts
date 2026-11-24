@@ -35,3 +35,27 @@ test('source links are https and open the vendor document', async ({ page }) => 
   expect(hrefs).toHaveLength(12);
   expect(hrefs.every((h) => h.startsWith('https://'))).toBe(true);
 });
+
+const lit = (page: import('@playwright/test').Page, sel: string) =>
+  page.locator(`${sel}:not([data-dim])`).count();
+
+test('colour key lights the right pins and toggles off', async ({ page }) => {
+  await page.goto(url);
+  const careful = page.locator('#stage .kbtn[data-focus="careful"]');
+  await careful.click();
+  await expect(careful).toHaveAttribute('aria-pressed', 'true');
+  expect(await lit(page, '#stage svg .pad.pn')).toBe(5);
+  expect(await lit(page, '[id^="pin-"].pn')).toBe(5);
+  await page.locator('#stage .kbtn[data-focus="analog"]').click();
+  expect(await lit(page, '#stage svg .pad.pn')).toBe(15);
+  await expect(careful).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('#stage .kbtn[data-focus="analog"]').click();
+  expect(await lit(page, '#stage svg .pad.pn')).toBe(38);
+});
+
+test('Show on board lights only the pins a warning is about and brings the stage into view', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.kbtn[data-focus="watch:wifi-analog"]').click();
+  expect(await lit(page, '#stage svg .pad.pn')).toBe(9);
+  await expect(page.locator('#stage')).toBeInViewport();
+});
