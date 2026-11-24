@@ -1,0 +1,423 @@
+{
+  "board": "esp32-devkitc-v4",
+  "checkedOn": "2026-11-24",
+  "about": "Research file for this board: every source and every fact on its page, with the quote that proves it. Copied from research/board-sources.json, where the first fact-check of 2026-11-24 recorded it (two independent readers). Facts E1 to E22 were confirmed twice; secondPassNotes holds what the second reader added or corrected.",
+  "sources": {
+    "devkitc-user-guide": {
+      "label": "ESP32-DevKitC V4 user guide (esp-dev-kits, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+      "kind": "user-guide",
+      "covers": "Board variants and ordering table, header J2/J3 pin tables, power options and warning, buttons, LED, USB-UART bridge speed, C15 note. Anchors: #ordering-information #header-block #power-supply-options #functional-description #note-on-c15",
+      "resolved": true,
+      "linkNote": "HTTP 200, 37.9 KB. Anchors present: ordering-information, header-block, j2, j3, power-supply-options, functional-description, note-on-c15."
+    },
+    "esp32-datasheet": {
+      "label": "ESP32 Series Datasheet v5.3 (2026.07), 78 pages",
+      "publisher": "Espressif Systems",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+      "kind": "datasheet",
+      "covers": "Chip-level authority: strapping pins (Section 3 Boot Configurations), electrical limits (Section 5), pin table, input-only pins, drive strength, ADC/DAC/touch pin mapping, SRAM size. Redirects (HTTP 200) to https://documentation.espressif.com/esp32_datasheet_en.pdf",
+      "resolved": true,
+      "linkNote": "HTTP 200 after redirect to https://documentation.espressif.com/esp32_datasheet_en.pdf. 78 pages, cover says Version 5.3, revision history top row 2026.07 v5.3. Printed page numbers equal PDF page numbers."
+    },
+    "wroom-32e-datasheet": {
+      "label": "ESP32-WROOM-32E & ESP32-WROOM-32UE Datasheet v2.1 (2026-08-05), 52 pages",
+      "publisher": "Espressif Systems",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
+      "kind": "datasheet",
+      "covers": "Module-level authority: CPU/radio features, module pin table (which chip pins are led out), Absolute Maximum Ratings and Recommended Operating Conditions for the module. Redirects (HTTP 200) to https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
+      "resolved": true,
+      "linkNote": "HTTP 200 after redirect to https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf. 52 pages, Version 2.1, revision history top row 2026-08-05 v2.1."
+    },
+    "devkitc-v4-schematic": {
+      "label": "ESP32_DevKitc_V4 schematic, Rev V4, dated Tuesday, February 25, 2020 (1 sheet)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf",
+      "kind": "schematic",
+      "covers": "Part numbers on the board (USB-UART bridge U1, regulator U2, diode D3, LED D1), header J2/J3 net order, auto-program circuit, which net the power LED sits on. Text is extractable; also checked visually.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1 sheet, title block 'ESP32_DevKitc_V4', Rev V4, 'Tuesday, February 25, 2020'. Text is extractable but comes out in drawing order, not pin order. Module drawn as 'D2 ESP-WROOM-32' with 'U3 ESP32_WROVER(NC)'."
+    },
+    "devkitc-v4-dimensions": {
+      "label": "ESP32-DevKitC V4 Dimensions drawing (1 page, Unit: mm)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+      "kind": "dimensions",
+      "covers": "Board outline, header row spacing, pin pitch, antenna overhang. Only 8 numbers are extractable as text; which number belongs to which feature was read from the rendered drawing.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1 page. Text layer is only the eight numbers plus 'Unit: mm'; feature assignment needs the rendered drawing."
+    },
+    "devkitc-v4-pcb-layout": {
+      "label": "ESP32-DevKitC V4 PCB Layout (6 pages)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_pcb_layout.pdf",
+      "kind": "other",
+      "covers": "Component placement and reference designators per layer; prints the outline as 48.2mm x 27.9mm (rounded). Not the authority for dimensions.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 6 pages. Prints '48.2mm' and '27.9mm' on every page; reference designators only otherwise."
+    },
+    "idf-gpio": {
+      "label": "ESP-IDF Programming Guide (latest, ESP32): GPIO & RTC GPIO",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html",
+      "kind": "reference",
+      "covers": "Per-GPIO table of ADC channel, RTC GPIO and restrictions; the notes on input-only pins, ADC2 with Wi-Fi, flash pins, JTAG pins, TXD/RXD. Anchor: #gpio-summary",
+      "resolved": true,
+      "linkNote": "HTTP 200. Anchor gpio-summary present. Table labels GPIO25 'ADC2_CH8, DAC0' and GPIO26 'ADC2_CH9, DAC1' as the first pass reported."
+    },
+    "idf-adc-oneshot": {
+      "label": "ESP-IDF Programming Guide (latest, ESP32): ADC Oneshot Mode Driver",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_oneshot.html",
+      "kind": "reference",
+      "covers": "ADC oneshot driver hardware limitations (ADC2 shared with Wi-Fi, GPIO0 on DevKitC). The candidate URL still returns HTTP 200 but only a 351-byte stub reading 'Page has moved here'; the content lives under /peripherals/adc/. Anchor: #hardware-limitations",
+      "resolved": true,
+      "deadUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc_oneshot.html",
+      "linkNote": "New URL .../peripherals/adc/adc_oneshot.html returns HTTP 200 (73 KB), anchor hardware-limitations present. Old URL .../peripherals/adc_oneshot.html still returns HTTP 200 but only a 351-byte 'Page has moved here' stub, as reported."
+    },
+    "arduino-pins": {
+      "label": "arduino-esp32 variants/esp32/pins_arduino.h (master)",
+      "publisher": "Espressif Systems (GitHub espressif/arduino-esp32)",
+      "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32/pins_arduino.h",
+      "kind": "code",
+      "covers": "Arduino default pin constants for the generic esp32 variant: TX/RX, SDA/SCL, SS/MOSI/MISO/SCK, A0..A19, T0..T9, DAC1/DAC2. 48 lines. Tracks master, so pin to a commit if a permanent link is needed.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 48 lines. Tracks master; pin to a commit for a permanent citation."
+    },
+    "esptool-boot-mode": {
+      "label": "esptool documentation (latest, ESP32): Boot Mode Selection",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html",
+      "kind": "reference",
+      "covers": "ADDED. Plain-language consequences of strapping pins GPIO0, GPIO2, GPIO12, GPIO15 at reset, including the boot failure when GPIO12 is high with 3.3 V flash; auto-reset circuit description. Anchors: #other-pins #gpio2 #gpio0",
+      "resolved": true,
+      "linkNote": "HTTP 200. Anchors gpio0, gpio2, other-pins present. Still refers to the datasheet section as 'Strapping Pins'."
+    },
+    "idf-sd-pullup": {
+      "label": "ESP-IDF Programming Guide (latest, ESP32): SD Pull-up Requirements",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sd_pullup_requirements.html",
+      "kind": "reference",
+      "covers": "ADDED. GPIO12 (MTDI) strapping requirement by flash voltage; lists ESP32-DevKitC v4 as affected. Anchor: #mtdi-strapping-pin",
+      "resolved": true,
+      "linkNote": "HTTP 200. Anchor mtdi-strapping-pin present. Its Modules list names ESP32-WROOM-32, -32D, -32U and SOLO-1 but not -32E; the board is covered by the Development Boards entry 'ESP32-DevKitC, including ESP32-DevKitC v4 and v2'."
+    },
+    "esp-faq-hardware": {
+      "label": "ESP-FAQ (latest): Hardware related > Hardware design",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html",
+      "kind": "reference",
+      "covers": "ADDED. The only Espressif statement found that gives a GPIO voltage tolerance in words (3.6 V). Anchor: #what-is-the-voltage-tolerance-of-gpios-of-esp-chips",
+      "resolved": true,
+      "linkNote": "HTTP 200. Anchor what-is-the-voltage-tolerance-of-gpios-of-esp-chips present."
+    },
+    "idf-dac": {
+      "label": "ESP-IDF Programming Guide (latest, ESP32): Digital To Analog Converter (DAC)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/dac.html",
+      "kind": "reference",
+      "covers": "ADDED. DAC channel to GPIO mapping and channel naming as used by ESP-IDF.",
+      "resolved": true,
+      "linkNote": "HTTP 200. Overview reads 'connected to GPIO25 (Channel 1) and GPIO26 (Channel 2)'."
+    }
+  },
+  "facts": [
+    {
+      "id": "E1",
+      "claim": "The ESP32-DevKitC-32E variant carries an ESP32-WROOM-32E module with 4 MB flash, no PSRAM, PCB on-board antenna.",
+      "value": "ESP32-DevKitC-32E: on-board module ESP32-WROOM-32E, flash 4 MB, PSRAM none (table shows a dash), PCB on-board antenna.",
+      "source": "devkitc-user-guide",
+      "locator": "Ordering Information table (#ordering-information), row 1",
+      "quote": "ESP32-DevKitC-32E | ESP32-WROOM-32E | 4 MB | — | PCB on-board antenna",
+      "note": "Cross-check in wroom-32e-datasheet Table 1 (p. 3): 'ESP32-WROOM-32E-N4 | 4 MB (Quad SPI) | — | –40 ~ 85'. The user guide does not name the exact module part number (N4 vs H4).",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide, section 'Ordering Information' (anchor #ordering-information present), row 1 reads: \"ESP32-DevKitC-32E | ESP32-WROOM-32E | 4 MB | — | PCB on-board antenna\". Cross-check wroom-32e-datasheet v2.1 p. 3 Table 1: \"ESP32-WROOM-32E-N4 4 MB (Quad SPI) — –40 ~ 85\". Guide does not say N4 vs H4."
+    },
+    {
+      "id": "E2",
+      "claim": "Header J2, pins 1 to 19 in order: 3V3, EN, VP (GPIO36), VN (GPIO39), IO34, IO35, IO32, IO33, IO25, IO26, IO27, IO14, IO12, GND, IO13, D2 (GPIO9), D3 (GPIO10), CMD (GPIO11), 5V.",
+      "value": "J2: 1 3V3; 2 EN; 3 VP (GPIO36); 4 VN (GPIO39); 5 IO34; 6 IO35; 7 IO32; 8 IO33; 9 IO25; 10 IO26; 11 IO27; 12 IO14; 13 IO12; 14 GND; 15 IO13; 16 D2 (GPIO9); 17 D3 (GPIO10); 18 CMD (GPIO11); 19 5V. Matches the claim exactly.",
+      "source": "devkitc-user-guide",
+      "locator": "Header Block > J2 table (#j2), rows 1-19",
+      "quote": "1 | 3V3 | P | 3.3 V power supply / 3 | VP | I | GPIO36, ADC1_CH0, S_VP / 16 | D2 | I/O | GPIO9, D2 / 18 | CMD | I/O | GPIO11, CMD / 19 | 5V | P | 5 V power supply",
+      "note": "Quote shows 5 of the 19 rows; all 19 were read. The V4 schematic connector J2 agrees net for net: VDD33, EN, SENSOR_VP, SENSOR_VN, IO34, IO35, IO32, IO33, IO25, IO26, IO27, IO14, IO12, GND, IO13, SD2, SD3, CMD, EXT_5V. Pin 2 EN type is input (CHIP_PU, Reset); pins 3-6 are type I (input only).",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide, Header Block > J2 (#j2). All 19 rows read in order: \"1 | 3V3 | P | 3.3 V power supply\", \"2 | EN | I | CHIP_PU, Reset\", \"3 | VP | I | GPIO36, ADC1_CH0, S_VP\", \"4 | VN | I | GPIO39, ADC1_CH3, S_VN\", 5 IO34, 6 IO35, 7 IO32, 8 IO33, 9 IO25, 10 IO26, 11 IO27, 12 IO14, 13 IO12, \"14 | GND | G | Ground\", 15 IO13, \"16 | D2 | I/O | GPIO9, D2 [2]\", \"17 | D3 | I/O | GPIO10, D3 [2]\", \"18 | CMD | I/O | GPIO11, CMD [2]\", \"19 | 5V | P | 5 V power supply\". Schematic J2 agrees on a visual read of the rendered sheet (VDD33 at pin 1, EXT_5V at pin 19); its extracted text is not in pin order, so it is a cross-check only."
+    },
+    {
+      "id": "E3",
+      "claim": "Header J3, pins 1 to 19 in order: GND, IO23, IO22, TX (GPIO1), RX (GPIO3), IO21, GND, IO19, IO18, IO5, IO17, IO16, IO4, IO0, IO2, IO15, D1 (GPIO8), D0 (GPIO7), CLK (GPIO6).",
+      "value": "J3: 1 GND; 2 IO23; 3 IO22; 4 TX (GPIO1, U0TXD); 5 RX (GPIO3, U0RXD); 6 IO21; 7 GND; 8 IO19; 9 IO18; 10 IO5; 11 IO17; 12 IO16; 13 IO4; 14 IO0; 15 IO2; 16 IO15; 17 D1 (GPIO8); 18 D0 (GPIO7); 19 CLK (GPIO6). Matches the claim exactly.",
+      "source": "devkitc-user-guide",
+      "locator": "Header Block > J3 table (#j3), rows 1-19",
+      "quote": "1 | GND | G | Ground / 4 | TX | I/O | GPIO1, U0TXD / 5 | RX | I/O | GPIO3, U0RXD / 17 | D1 | I/O | GPIO8, D1 / 18 | D0 | I/O | GPIO7, D0 / 19 | CLK | I/O | GPIO6, CLK",
+      "note": "Quote shows 6 of the 19 rows; all 19 were read. The V4 schematic connector J3 agrees: GND, IO23, IO22, TXD0, RXD0, IO21, GND, IO19, IO18, IO5, IO17, IO16, IO4, IO0, IO2, IO15, SD1, SD0, CLK.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide, Header Block > J3 (#j3). All 19 rows read in order: \"1 | GND | G | Ground\", 2 IO23, 3 IO22, \"4 | TX | I/O | GPIO1, U0TXD\", \"5 | RX | I/O | GPIO3, U0RXD\", 6 IO21, \"7 | GND | G | Ground\", 8 IO19, 9 IO18, 10 IO5, \"11 | IO17 | I/O | GPIO17 [3]\", \"12 | IO16 | I/O | GPIO16 [3]\", 13 IO4, \"14 | IO0 | I/O | GPIO0, ADC2_CH1, TOUCH_CH1, Boot\", 15 IO2, 16 IO15, \"17 | D1 | I/O | GPIO8, D1 [2]\", \"18 | D0 | I/O | GPIO7, D0 [2]\", \"19 | CLK | I/O | GPIO6, CLK [2]\"."
+    },
+    {
+      "id": "E4",
+      "claim": "Pins D0, D1, D2, D3, CMD and CLK (GPIO6 to GPIO11) are used internally for the SPI flash and should not be used.",
+      "value": "Confirmed: the six pins are used for the SPI flash and the user guide says to avoid them. Mapping per the header tables: CLK=GPIO6, D0=GPIO7, D1=GPIO8, D2=GPIO9, D3=GPIO10, CMD=GPIO11.",
+      "source": "devkitc-user-guide",
+      "locator": "Header Block, footnote [2] under the J2/J3 tables",
+      "quote": "The pins D0, D1, D2, D3, CMD and CLK are used internally for communication between ESP32 and SPI flash memory. [...] Avoid using these pins, as it may disrupt access to the SPI flash memory/SPI RAM.",
+      "note": "Important nuance for the -32E variant: wroom-32e-datasheet Table 3 note 2 (p. 12) says 'Pins GPIO6 to GPIO11 ... are connected to the SPI flash integrated on the module and are not led out', and module pads 17-22 are listed as NC. So on a DevKitC-32E these six header pins land on unconnected module pads. Safest page wording: 'do not use; reserved for flash'. idf-gpio agrees: 'SPI0/1: GPIO6-11 and GPIO16-17 are usually connected to the SPI flash and PSRAM integrated on the module and therefore should not be used for other purposes.'",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide footnote [2]: \"The pins D0, D1, D2, D3, CMD and CLK are used internally for communication between ESP32 and SPI flash memory. They are grouped on both sides near the USB connector. Avoid using these pins\". Module nuance also verified: wroom-32e-datasheet p. 11-12 Table 3 lists pads 17-22 as \"NC ... See note 2\"; note 2: \"Pins GPIO6 to GPIO11 ... are connected to the SPI flash integrated on the module and are not led out.\""
+    },
+    {
+      "id": "E5",
+      "claim": "GPIO34, GPIO35, GPIO36 and GPIO39 are input only and have no software-enabled pull-up or pull-down.",
+      "value": "GPIO34-39 are input only with no software-enabled pull-up or pull-down. On this board only GPIO34, GPIO35, GPIO36 (VP) and GPIO39 (VN) are on the headers.",
+      "source": "idf-gpio",
+      "locator": "GPIO Summary > Note, bullet 'GPI' (#gpio-summary)",
+      "quote": "GPI: GPIO34-39 can only be set as input mode and do not have software-enabled pullup or pulldown functions.",
+      "note": "esp32-datasheet Appendix A.1 note 2 (p. 61) is stronger: 'GPIO pins 34-39 are input-only. These pins do not feature an output driver or internal pull-up/pull-down circuitry.' The datasheet counts six input-only GPIOs (34-39); GPIO37 and GPIO38 are not led out on the WROOM-32E. Same idf-gpio note list also warns: 'Please do not use the interrupt of GPIO36 and GPIO39 when using ADC or Wi-Fi and Bluetooth with sleep mode enabled.'",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "idf-gpio, GPIO Summary note list: \"GPI: GPIO34-39 can only be set as input mode and do not have software-enabled pullup or pulldown functions.\" esp32-datasheet v5.3 p. 61, Table 6-1 note 2: \"GPIO pins 34-39 are input-only. These pins do not feature an output driver or internal pull-up/pull-down circuitry.\" User guide J2 rows 3-6 (VP, VN, IO34, IO35) are type I."
+    },
+    {
+      "id": "E6",
+      "claim": "The strapping pins of the ESP32 are GPIO0, GPIO2, GPIO5, GPIO12 (MTDI) and GPIO15 (MTDO). Report the exact section name in the ESP32 datasheet.",
+      "value": "Five strapping pins: GPIO0, GPIO2, GPIO5, MTDI (GPIO12), MTDO (GPIO15). Exact section name in datasheet v5.3: '3 Boot Configurations' (the revision history says it 'used to be named \"Strapping Pins\"'). Defaults from Table 3-1: GPIO0 pull-up (1), GPIO2 pull-down (0), MTDI pull-down (0), MTDO pull-up (1), GPIO5 pull-up (1).",
+      "source": "esp32-datasheet",
+      "locator": "Section 3 Boot Configurations, Table 3-1 'Default Configuration of Strapping Pins', p. 22; pin-name to GPIO mapping in Table 2-1 Pin Overview, p. 14 (MTDI pin 18 = GPIO12, MTDO pin 21 = GPIO15)",
+      "quote": "Table 3-1. Default Configuration of Strapping Pins: GPIO0 | Pull-up | 1 / GPIO2 | Pull-down | 0 / MTDI | Pull-down | 0 / MTDO | Pull-up | 1 / GPIO5 | Pull-up | 1",
+      "note": "The datasheet names two pins MTDI and MTDO, not GPIO12/GPIO15; the GPIO numbers come from Table 2-1 of the same datasheet. Features list (p. 4) says 'Five strapping GPIOs'. Espressif's own deep link to this section is esp32_datasheet_en.pdf#cd-pins-strap (used by idf-gpio). What each pin does: GPIO0+GPIO2 boot mode, MTDI flash voltage, MTDO U0TXD boot printing, MTDO+GPIO5 SDIO slave timing. Pins are 'freed up to be used as regular IO pins after reset'.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "esp32-datasheet v5.3 p. 22, heading \"3 Boot Configurations\", Table 3-1: \"GPIO0 Pull-up 1 / GPIO2 Pull-down 0 / MTDI Pull-down 0 / MTDO Pull-up 1 / GPIO5 Pull-up 1\". p. 14 Table 2-1: \"MTDI 18 I/O GPIO12, ...\" and \"MTDO 21 I/O GPIO15, ...\". p. 4: \"Five strapping GPIOs\". Revision history (p. 71): \"Section 3 Boot Configurations (used to be named as ”Strapping Pins”)\". Deep link #cd-pins-strap found in idf-gpio href."
+    },
+    {
+      "id": "E7",
+      "claim": "GPIO12 (MTDI) high at reset selects 1.8 V for the flash supply (VDD_SDIO), so on a 3.3 V flash module it must be low at reset or the board fails to boot. Report exactly what the datasheet says, including the default pull.",
+      "value": "Datasheet: MTDI = 0 (default) powers VDD_SDIO from VDD3P3_RTC (typically 3.3 V); MTDI = 1 powers VDD_SDIO from the internal 1.8 V LDO. Default configuration of MTDI is pull-down, bit value 0 (Table 3-1). The datasheet does NOT state the boot failure; that consequence is stated by esptool docs ('may prevent flashing and/or booting') and ESP-IDF docs ('must be pulled low at reset').",
+      "source": "esp32-datasheet",
+      "locator": "Section 3.2 Internal LDO (VDD_SDIO) Voltage Control, p. 24; default pull in Table 3-1, p. 22",
+      "quote": "MTDI = 0 (by default), VDD_SDIO pin is powered directly from VDD3P3_RTC. Typically this voltage is 3.3 V. [...] MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO.",
+      "note": "Consequence quotes. esptool-boot-mode, Other Pins table (#other-pins): '12 (MTDI) | If driven High, flash voltage (VDD_SDIO) is 1.8V not default 3.3V. Has internal pull-down, so unconnected = Low = 3.3V. May prevent flashing and/or booting if 3.3V flash is used and this pin is pulled high, causing the flash to brownout.' idf-sd-pullup (#mtdi-strapping-pin): 'On boards using the internal regulator and a 3.3 V flash chip, GPIO12 must be pulled low at reset.' Use 'may prevent flashing and/or booting' rather than 'fails to boot'. The WROOM-32E datasheet does not state its flash voltage in a sentence; idf-sd-pullup lists 'ESP32-DevKitC, including ESP32-DevKitC v4 and v2' under 'Conflicts Between Bootstrap and SDIO on DAT2'. The datasheet also notes the behaviour can be overridden by eFuses (EFUSE_SDIO_FORCE / EFUSE_SDIO_TIEH).",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "esp32-datasheet v5.3 p. 24, Section 3.2: \"MTDI = 0 (by default), VDD_SDIO pin is powered directly from VDD3P3_RTC. Typically this voltage is 3.3 V.\" and \"MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO.\" Datasheet does not state the boot failure. esptool-boot-mode #other-pins: \"May prevent flashing and/or booting if 3.3V flash is used and this pin is pulled high, causing the flash to brownout.\" idf-sd-pullup #mtdi-strapping-pin: \"On boards using the internal regulator and a 3.3 V flash chip, GPIO12 must be pulled low at reset.\" Board listed there as \"ESP32-DevKitC, including ESP32-DevKitC v4 and v2\"."
+    },
+    {
+      "id": "E8",
+      "claim": "ADC2 channels cannot be used while Wi-Fi is in use. Give the exact page URL and sentence. Also list which GPIOs are ADC1 and which are ADC2.",
+      "value": "Exact sentence: 'ADC2: ADC2 pins cannot be used when Wi-Fi is used.' Exact page: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html#gpio-summary (the GPIO page, not the ADC oneshot page). ADC1: GPIO36 (CH0), GPIO37 (CH1), GPIO38 (CH2), GPIO39 (CH3), GPIO32 (CH4), GPIO33 (CH5), GPIO34 (CH6), GPIO35 (CH7). ADC2: GPIO4 (CH0), GPIO0 (CH1), GPIO2 (CH2), GPIO15 (CH3), GPIO13 (CH4), GPIO12 (CH5), GPIO14 (CH6), GPIO27 (CH7), GPIO25 (CH8), GPIO26 (CH9).",
+      "source": "idf-gpio",
+      "locator": "GPIO Summary > Note, bullet 'ADC2'; channel mapping from the GPIO Summary table, column 'Analog Function'",
+      "quote": "ADC2: ADC2 pins cannot be used when Wi-Fi is used.",
+      "note": "The sentence continues: 'So, if you are having trouble getting the value from an ADC2 GPIO while using Wi-Fi, you may consider using an ADC1 GPIO instead, which should solve your problem.' The ADC oneshot page (new URL, #hardware-limitations) words it more softly: 'ADC2 is also used by Wi-Fi. adc_oneshot_read() has provided protection between the Wi-Fi driver and ADC oneshot mode driver.' The candidate adc_oneshot.html URL is now only a 'Page has moved' stub. On this board ADC1 pins on the headers are GPIO36, 39, 34, 35, 32, 33 (GPIO37/38 are not broken out). Channel mapping also matches the user guide J2/J3 tables and esp32-datasheet Table 4-6 (p. 46).",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "idf-gpio (#gpio-summary) note: \"ADC2: ADC2 pins cannot be used when Wi-Fi is used. So, if you are having trouble getting the value from an ADC2 GPIO while using Wi-Fi, you may consider using an ADC1 GPIO instead\". Table rows read: GPIO36 ADC1_CH0, 37 CH1, 38 CH2, 39 CH3, 32 CH4, 33 CH5, 34 CH6, 35 CH7; GPIO4 ADC2_CH0, 0 CH1, 2 CH2, 15 CH3, 13 CH4, 12 CH5, 14 CH6, 27 CH7, 25 CH8, 26 CH9. Old adc_oneshot.html URL confirmed to be a 351-byte \"Page has moved\" stub."
+    },
+    {
+      "id": "E9",
+      "claim": "There are three mutually exclusive ways to power the board: Micro-USB port, 5V and GND header pins, 3V3 and GND header pins.",
+      "value": "Three mutually exclusive options: Micro USB port (default power supply); 5V and GND header pins; 3V3 and GND header pins.",
+      "source": "devkitc-user-guide",
+      "locator": "Power Supply Options (#power-supply-options)",
+      "quote": "There are three mutually exclusive ways to provide power to the board: Micro USB port, default power supply / 5V and GND header pins / 3V3 and GND header pins",
+      "note": "The section carries a Warning that should appear next to this fact: 'The power supply must be provided using one and only one of the options above, otherwise the board and/or the power supply source can be damaged.' Schematic context: USB VBUS reaches the 5V header net (EXT_5V) through diode D3 BAT760-7, and EXT_5V feeds regulator U2.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide #power-supply-options: \"There are three mutually exclusive ways to provide power to the board: Micro USB port, default power supply / 5V and GND header pins / 3V3 and GND header pins\". Warning: \"The power supply must be provided using one and only one of the options above, otherwise the board and/or the power supply source can be damaged.\" Schematic (visual): VBUS -> D3 BAT760-7 -> EXT_5V -> U2."
+    },
+    {
+      "id": "E10",
+      "claim": "The USB-to-UART bridge supports transfer rates up to 3 Mbps. Also report the part number of the bridge chip as printed on the V4 schematic.",
+      "value": "Up to 3 Mbps (user guide). Bridge chip as printed on the V4 schematic: U1 = CP2102N-A02-GQFN28.",
+      "source": "devkitc-user-guide",
+      "locator": "Functional Description table, row 4 'USB-to-UART Bridge' (#functional-description); part number from devkitc-v4-schematic, block 'Micro USB 5V&USB-UART', U1",
+      "quote": "Single USB-to-UART bridge chip, providing transfer rates up to 3 Mbps.",
+      "note": "Schematic text reads exactly 'U1 CP2102N-A02-GQFN28' (confirmed in extracted text and visually). The user guide does not name the chip, and the schematic does not state a speed; the 3 Mbps figure is Espressif's statement, the bridge maker's datasheet was not opened. TXD0/RXD0 (GPIO1/GPIO3) connect to the bridge through R17/R18, 0R(5%).",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide Functional Description row 4: \"USB-to-UART Bridge | Single USB-to-UART bridge chip, providing transfer rates up to 3 Mbps.\" devkitc-v4-schematic extracted text and rendered sheet: \"U1 CP2102N-A02-GQFN28\"; \"R18 0R(5%)\", \"R17 0R(5%)\". The 3 Mbps figure rests on Espressif only: the Silicon Labs CP2102N datasheet returned HTTP 403 to a generic client and was not opened."
+    },
+    {
+      "id": "E11",
+      "claim": "Report the part number of the 3.3 V voltage regulator on the V4 schematic.",
+      "value": "U2 = AMS1117-3.3. Input VIN on net EXT_5V, output on net VDD33.",
+      "source": "devkitc-v4-schematic",
+      "locator": "Sheet 1 of 1, block 'Power Supply', reference U2",
+      "quote": "U2 AMS1117-3.3",
+      "note": "Pins drawn as GND/ADJ 1, VOUT 2, VIN 3, P_VOUT 4. Input capacitor C1 22uF/10V(20%), output capacitor C3 22uF/10V(20%). The schematic prints no manufacturer and no current rating; none should be quoted from this source.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-v4-schematic, block 'Power Supply', extracted text: \"U2 AMS1117-3.3\" with pins \"GND/ADJ 1 / VOUT 2 VIN 3 P_VOUT 4\"; \"C1 22uF/10V(20%)\", \"C3 22uF/10V(20%)\". Rendered sheet shows EXT_5V into VIN and VDD33 on the output. No manufacturer or current rating printed."
+    },
+    {
+      "id": "E12",
+      "claim": "Holding Boot and then pressing EN starts Firmware Download mode. EN is the reset button.",
+      "value": "Boot button: hold Boot, then press EN to enter Firmware Download mode. EN button: reset button.",
+      "source": "devkitc-user-guide",
+      "locator": "Functional Description table, row 5 'Boot Button' and row 7 'EN Button' (#functional-description)",
+      "quote": "Holding down Boot and then pressing EN initiates Firmware Download mode for downloading firmware through the serial port.",
+      "note": "Row 7 reads exactly: 'EN Button | Reset button.' Schematic: SW1 pulls IO0 to GND (Boot), SW2 pulls EN to GND. Normally unnecessary, since esptool auto-resets through DTR/RTS (Q1/Q2 'Auto program' circuit).",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide Functional Description row 5: \"Boot Button | Download button. Holding down Boot and then pressing EN initiates Firmware Download mode for downloading firmware through the serial port.\" Row 7: \"EN Button | Reset button.\" Schematic: SW1 on IO0, SW2 on EN; 'Auto program' truth table with Q1/Q2 SS8050-G."
+    },
+    {
+      "id": "E13",
+      "claim": "In the Arduino core for ESP32, the generic esp32 variant defaults are TX=1, RX=3, SDA=21, SCL=22, SS=5, MOSI=23, MISO=19, SCK=18.",
+      "value": "TX=1, RX=3, SDA=21, SCL=22, SS=5, MOSI=23, MISO=19, SCK=18.",
+      "source": "arduino-pins",
+      "locator": "variants/esp32/pins_arduino.h, lines 6-15",
+      "quote": "static const uint8_t TX = 1; / static const uint8_t RX = 3; / static const uint8_t SDA = 21; / static const uint8_t SCL = 22; / static const uint8_t SS = 5;",
+      "note": "Remaining lines read: line 13 'static const uint8_t MOSI = 23;', line 14 'static const uint8_t MISO = 19;', line 15 'static const uint8_t SCK = 18;'. This file defines no LED_BUILTIN. The URL tracks the master branch and can change; pin to a commit for a permanent citation.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "arduino-pins fetched this session, 48 lines. Line 6 \"static const uint8_t TX = 1;\", line 7 \"static const uint8_t RX = 3;\", line 9 \"static const uint8_t SDA = 21;\", line 10 \"static const uint8_t SCL = 22;\", line 12 \"static const uint8_t SS = 5;\", line 13 \"static const uint8_t MOSI = 23;\", line 14 \"static const uint8_t MISO = 19;\", line 15 \"static const uint8_t SCK = 18;\". No LED_BUILTIN in the file."
+    },
+    {
+      "id": "E14",
+      "claim": "ESP32-WROOM-32E: dual-core Xtensa LX6, up to 240 MHz clock; Wi-Fi 802.11 b/g/n at 2.4 GHz; Bluetooth v4.2 BR/EDR and Bluetooth LE.",
+      "value": "Xtensa dual-core 32-bit LX6, up to 240 MHz; Wi-Fi 802.11b/g/n, 2.4 GHz (operating channel centre frequency 2412 ~ 2484 MHz, 802.11n up to 150 Mbps); Bluetooth V4.2 BR/EDR and Bluetooth LE.",
+      "source": "wroom-32e-datasheet",
+      "locator": "Title page (p. 1) and Section 1.1 Features (p. 2)",
+      "quote": "Xtensa dual-core 32-bit LX6 microprocessor, up to 240 MHz / 802.11b/g/n / Bluetooth V4.2 BR/EDR and Bluetooth LE specification / 2.4 GHz Wi-Fi + Bluetooth® + Bluetooth LE module",
+      "note": "Quote joins four separate lines of the features list and title. Also on p. 2: 'Center frequency range of operating channel: 2412 ~ 2484 MHz'. Section 1.2 (p. 3): 'CPU clock frequency is adjustable from 80 MHz to 240 MHz'. Chip inside: ESP32-D0WD-V3 (or ESP32-D0WDR2-V3 on PSRAM variants).",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "wroom-32e-datasheet v2.1 p. 2 Features: \"ESP32-D0WD-V3 or ESP32-D0WDR2-V3 embedded, Xtensa dual-core 32-bit LX6 microprocessor, up to 240 MHz\"; \"802.11b/g/n\"; \"Center frequency range of operating channel: 2412 ~ 2484 MHz\"; \"Bluetooth V4.2 BR/EDR and Bluetooth LE specification\". p. 1: \"2.4 GHz Wi-Fi + Bluetooth® + Bluetooth LE module\". p. 3: \"CPU clock frequency is adjustable from 80 MHz to 240 MHz\"."
+    },
+    {
+      "id": "E15",
+      "claim": "The ESP32 chip has 520 KB of SRAM.",
+      "value": "520 KB of on-chip SRAM (plus 16 KB SRAM in RTC, and 448 KB ROM).",
+      "source": "esp32-datasheet",
+      "locator": "Section 4.1.2 Internal Memory, p. 26; also Features > CPU and Memory, p. 4 ('520 KB SRAM')",
+      "quote": "520 KB of on-chip SRAM for data and instructions",
+      "note": "wroom-32e-datasheet Section 1.1 (p. 2) repeats '520 KB SRAM'. The figure covers data and instructions together; it is not a statement of free heap available to a sketch.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "esp32-datasheet v5.3 p. 26, Section 4.1.2 Internal Memory: \"520 KB of on-chip SRAM for data and instructions\" (also \"448 KB of ROM for booting and core functions\"). p. 4 Features: \"520 KB SRAM\", \"16 KB SRAM in RTC\". Module datasheet p. 2 repeats \"520 KB SRAM\"."
+    },
+    {
+      "id": "E16",
+      "claim": "Module recommended operating supply voltage is 3.0 V to 3.6 V. Report the full Absolute Maximum Ratings and Recommended Operating Conditions rows (min, typ, max, unit) from the module datasheet.",
+      "value": "Table 13 Absolute Maximum Ratings (Min / Max / Unit): VDD33 Power supply voltage -0.3 / 3.6 / V; TSTORE Storage temperature -40 / 105 / °C. Table 14 Recommended Operating Conditions (Min / Typ / Max / Unit): VDD33 Power supply voltage 3.0 / 3.3 / 3.6 / V; IVDD Current delivered by external power supply 0.5 / — / — / A; T Operating ambient temperature -40 / — / 85 °C (85 °C version) or -40 / — / 105 °C (105 °C version).",
+      "source": "wroom-32e-datasheet",
+      "locator": "Section 6.1 Table 13 and Section 6.2 Table 14, p. 28 (tables also checked on the rendered page)",
+      "quote": "Table 14: VDD33 | Power supply voltage | 3.0 | 3.3 | 3.6 | V. Table 13: VDD33 | Power supply voltage | –0.3 | 3.6 | V",
+      "note": "Features (p. 2) also says 'Operating voltage/Power supply: 3.0 ~ 3.6 V'. Table 13 has no Typ column and only two rows; the module datasheet gives no cumulative IO current row (that is only in the chip datasheet). The chip datasheet Table 5-2 gives a different minimum, '2.3/3.0', because it covers chips without in-package flash; use the module value 3.0 V for this board.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "wroom-32e-datasheet v2.1 p. 28. Table 13: \"VDD33 Power supply voltage –0.3 3.6 V\" and \"TSTORE Storage temperature –40 105 °C\". Table 14: \"VDD33 Power supply voltage 3.0 3.3 3.6 V\"; \"IVDD Current delivered by external power supply 0.5 — — A\"; \"T Operating ambient temperature 85 °C version –40 — 85 °C / 105 °C version 105\". p. 2: \"Operating voltage/Power supply: 3.0 ~ 3.6 V\"."
+    },
+    {
+      "id": "E17",
+      "claim": "ESP32 GPIOs are 3.3 V only and not 5 V tolerant. Find the exact statement or electrical limit that supports this (for example a maximum input voltage). If no primary source states it, mark unsupported and report the closest stated limit.",
+      "value": "Espressif states the GPIO voltage tolerance is 3.6 V. Datasheet limit: VIH (high-level input voltage) max = VDD + 0.3 V, with supply pins rated absolute maximum 3.6 V. No Espressif ESP32 document opened uses the words '5 V tolerant'.",
+      "source": "esp-faq-hardware",
+      "locator": "FAQ entry 'What is the voltage tolerance of GPIOs of ESP chips?' (#what-is-the-voltage-tolerance-of-gpios-of-esp-chips)",
+      "quote": "The voltage tolerance of GPIO is 3.6 V. If the voltage exceeds 3.6 V, please add a voltage divider to protect GPIO pins from damage.",
+      "note": "Supporting electrical rows in esp32-datasheet: Table 5-3 DC Characteristics (p. 52) 'VIH | High-level input voltage | 0.75 × VDD | — | VDD + 0.3 | V'; Table 5-1 Absolute Maximum Ratings (p. 51) 'VDDA, VDD3P3, VDD3P3_RTC, VDD3P3_CPU, VDD_SDIO | Allowed input voltage | –0.3 | 3.6 | V'. Recommended page wording: 'GPIO voltage tolerance is 3.6 V (Espressif FAQ); 5 V signals need a divider or level shifter.' The phrase 'not 5 V tolerant' appears in the same FAQ only for ESP8266, so do not present it as a verbatim ESP32 quote. The datasheet has no absolute-maximum row for IO pin voltage.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "esp-faq-hardware, entry 'What is the voltage tolerance of GPIOs of ESP chips?' (anchor present): \"The voltage tolerance of GPIO is 3.6 V. If the voltage exceeds 3.6 V, please add a voltage divider to protect GPIO pins from damage.\" esp32-datasheet p. 52 Table 5-3: \"VIH High-level input voltage 0.75 × VDD — VDD + 0.3 V\"; p. 51 Table 5-1: supply pins \"Allowed input voltage –0.3 3.6 V\". The words '5 V tolerant' appear in the FAQ only as \"ESP8266 is not 5 V tolerant.\" The FAQ entry is worded for ESP chips in general, not ESP32 by name."
+    },
+    {
+      "id": "E18",
+      "claim": "Board dimensions in mm from the dimensions drawing (length x width, and header row spacing).",
+      "value": "PCB 48.26 mm long x 27.94 mm wide. Header row spacing (row centre to row centre) 25.40 mm. Pin pitch 2.54 mm. Module width 18.00 mm. RF antenna overhangs the PCB end by 6.04 mm (so about 54.30 mm overall, computed, not printed). 1.30 mm from pin-row centre to the long board edge; 1.29 mm from the last pin centre to the board end.",
+      "source": "devkitc-v4-dimensions",
+      "locator": "Single page drawing, 'Unit: mm'; numbers assigned to features by reading the rendered drawing",
+      "quote": "48.26 / 27.94 / 25.40 / 2.54 / Unit: mm",
+      "note": "The PDF's extractable text is only the eight numbers (48.26, 27.94, 1.29, 2.54, 18.00, 25.40, 6.04, 1.30) plus 'Unit: mm'; which number labels which feature is my reading of the rendered image, with the 1.30 and 1.29 assignments the least certain. The drawing gives no board thickness, no height and no tolerance. The 48.26 mm length excludes the antenna overhang and any Micro-USB connector overhang.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-v4-dimensions read as a rendered page. Text layer: \"48.26 27.94 1.29 2.54 18.00 25.40 6.04 1.30 Unit: mm\". On the drawing 48.26 spans the PCB end to end, 27.94 spans the PCB width, 25.40 spans the two pin-row centres, 18.00 spans the module, 6.04 is the 'RF Antenna' overhang, 2.54 is between adjacent pins, 1.30 is pin-row centre to side edge, 1.29 is last pin centre to the USB-end edge. Assignments match the first pass. See missed: 1.30 and 1.29 do not add up with the other numbers."
+    },
+    {
+      "id": "E19",
+      "claim": "GPIO16 and GPIO17 are usable on boards with ESP32-WROOM modules but reserved on boards with ESP32-WROVER modules.",
+      "value": "GPIO16 and GPIO17 are available only on boards with ESP32-WROOM and ESP32-SOLO-1 modules; on boards with ESP32-WROVER modules they are reserved for internal use. On the DevKitC-32E (WROOM-32E, no PSRAM) both are usable.",
+      "source": "devkitc-user-guide",
+      "locator": "Header Block, footnote [3] (attached to J3 pins 11 IO17 and 12 IO16)",
+      "quote": "The pins GPIO16 and GPIO17 are available for use only on the boards with the modules ESP32-WROOM and ESP32-SOLO-1. The boards with ESP32-WROVER modules have the pins reserved for internal use.",
+      "note": "wroom-32e-datasheet Table 3 note 3 (p. 12) adds a case the user guide does not mention: 'In module variants that have embedded QSPI PSRAM, i.e., that embed ESP32-D0WDR2-V3, IO16 is connected to the embedded PSRAM and can not be used for other functions.' That applies to -N4R2 style modules, not to the 4 MB / no PSRAM module on the DevKitC-32E. The generic idf-gpio table still tags GPIO16/17 as 'SPI0/1'.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide footnote [3] (on J3 rows 11 and 12): \"The pins GPIO16 and GPIO17 are available for use only on the boards with the modules ESP32-WROOM and ESP32-SOLO-1. The boards with ESP32-WROVER modules have the pins reserved for internal use.\" wroom-32e-datasheet p. 12 note 3: \"In module variants that have embedded QSPI PSRAM, i.e., that embed ESP32-D0WDR2-V3, IO16 is connected to the embedded PSRAM and can not be used for other functions.\""
+    },
+    {
+      "id": "E20",
+      "claim": "Touch channel mapping T0=GPIO4, T1=GPIO0, T2=GPIO2, T3=GPIO15, T4=GPIO13, T5=GPIO12, T6=GPIO14, T7=GPIO27, T8=GPIO33, T9=GPIO32; DAC channels on GPIO25 and GPIO26.",
+      "value": "T0=GPIO4, T1=GPIO0, T2=GPIO2, T3=GPIO15 (MTDO), T4=GPIO13 (MTCK), T5=GPIO12 (MTDI), T6=GPIO14 (MTMS), T7=GPIO27, T8=GPIO33 (32K_XN), T9=GPIO32 (32K_XP). DAC_1 on GPIO25, DAC_2 on GPIO26.",
+      "source": "esp32-datasheet",
+      "locator": "Table 4-5 Capacitive-Sensing GPIOs Available on ESP32, p. 45; Section 4.9.2 DAC > Pin Assignment, p. 44; Table 4-6 Peripheral Pin Configurations, p. 46",
+      "quote": "T0 | GPIO4 / T1 | GPIO0 / T2 | GPIO2 / T3 | MTDO / T4 | MTCK / T5 | MTDI / T6 | MTMS / T7 | GPIO27 / T8 | 32K_XN / T9 | 32K_XP ... The DAC can be configured by GPIO 25 and GPIO 26.",
+      "note": "The datasheet table uses pin names for six channels; the GPIO numbers come from the same datasheet's Table 2-1 and are confirmed directly by arduino-pins lines 34-46 ('static const uint8_t T3 = 15;' ... 'static const uint8_t T9 = 32;', 'static const uint8_t DAC1 = 25;', 'static const uint8_t DAC2 = 26;') and by the user guide J2/J3 tables (TOUCH_CH0..TOUCH_CH9, DAC_1, DAC_2). Same page of the datasheet warns: 'ESP32 Touch Sensor has not passed the Conducted Susceptibility (CS) test for now, and thus has limited application scenarios.' DAC channel naming differs between documents (see conflicts).",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "esp32-datasheet v5.3 p. 45 Table 4-5: \"T0 GPIO4 / T1 GPIO0 / T2 GPIO2 / T3 MTDO / T4 MTCK / T5 MTDI / T6 MTMS / T7 GPIO27 / T8 32K_XN / T9 32K_XP\". p. 44: \"The DAC can be configured by GPIO 25 and GPIO 26.\" p. 46 Table 4-6: \"DAC_1 GPIO25\", \"DAC_2 GPIO26\". GPIO numbers confirmed by arduino-pins lines 34-46: T0=4, T1=0, T2=2, T3=15, T4=13, T5=12, T6=14, T7=27, T8=33, T9=32, DAC1=25, DAC2=26."
+    },
+    {
+      "id": "E21",
+      "claim": "Report any per-pin or total GPIO current limits stated in the ESP32 datasheet or module datasheet (drive strength, cumulative IO output current), with min/typ/max and units.",
+      "value": "Total: Cumulative IO output current, min —, max 1200 mA (chip Table 5-1, absolute maximum). Per pin, at maximum drive strength (chip Table 5-3, min / typ / max): IOH source current 40 mA typ in VDD3P3_CPU and VDD3P3_RTC domains, 20 mA typ in VDD_SDIO domain; IOL sink current 28 mA typ; no min or max given. Drive strength settings: 0 about 5 mA, 1 about 10 mA, 2 about 20 mA, 3 about 40 mA; default 2. Internal pull-up/pull-down: 45 kΩ typ, about 75 µA.",
+      "source": "esp32-datasheet",
+      "locator": "Table 5-1 Absolute Maximum Ratings, p. 51; Table 5-3 DC Characteristics (3.3 V, 25 °C) with notes 2-3, p. 52; Appendix A.1 note 8, p. 62",
+      "quote": "Ioutput | Cumulative IO output current | — | 1200 | mA / IOH High-level source current ... VDD3P3_CPU power domain | — | 40 | — | mA / IOL Low-level sink current ... | — | 28 | — | mA",
+      "note": "There is NO stated per-pin maximum: 40 mA and 28 mA are typical values under test conditions (VDD = 3.3 V, VOH >= 2.64 V or VOL = 0.495 V, drive strength at maximum), not ratings. Do not label them 'max'. Table note 2: 'per-pin current sourced in the same domain is gradually reduced from around 40 mA to around 29 mA, VOH>=2.64 V, as the number of current-source pins increases'; note 3 gives 'around 30 mA to around 10 mA' for VDD_SDIO. Appendix A.1: 'The default value is 2.' so the default drive is about 20 mA. wroom-32e-datasheet Table 15 (p. 28-29) repeats the IOH/IOL typ values and has no cumulative-current row.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "esp32-datasheet v5.3 p. 51 Table 5-1: \"Ioutput Cumulative IO output current — 1200 mA\". p. 52 Table 5-3: IOH typ 40 mA (VDD3P3_CPU), 40 mA (VDD3P3_RTC), 20 mA (VDD_SDIO); \"IOL ... — 28 — mA\"; \"RPU ... — 45 — kΩ\", \"RPD ... — 45 — kΩ\". p. 62 note 8: \"0: ~5 mA / 1: ~10 mA / 2: ~20 mA / 3: ~40 mA. The default value is 2. The drive strength of the internal pull-up (wpu) and pull-down (wpd) is ~75 µA.\" 40 and 28 mA are Typ columns, Min and Max are dashes."
+    },
+    {
+      "id": "E22",
+      "claim": "The 5V Power On LED lights when USB or an external 5 V supply is connected.",
+      "value": "5V Power On LED turns on when USB or an external 5 V supply is connected.",
+      "source": "devkitc-user-guide",
+      "locator": "Functional Description table, row 1 '5V Power On LED' (#functional-description)",
+      "quote": "Turns on when the USB or an external 5V power supply is connected to the board.",
+      "note": "Schematic agrees: D1 'RED LED' with R2 2K(5%) runs from net EXT_5V to GND, and USB VBUS reaches EXT_5V through D3 BAT760-7. Because the LED is on the 5 V net ahead of the regulator, the schematic implies it indicates 5 V presence, not 3.3 V; whether it stays dark when powered only through the 3V3 pin is my inference from the schematic, not a stated fact.",
+      "firstPass": "confirmed",
+      "secondPass": "holds",
+      "secondPassEvidence": "devkitc-user-guide Functional Description row 1: \"5V Power On LED | Turns on when the USB or an external 5V power supply is connected to the board.\" Schematic (text and rendered sheet): \"D1 RED LED\", \"R2 2K(5%)\" in series from net EXT_5V to GND, ahead of U2. Behaviour when powered only from the 3V3 pin is not stated anywhere; it stays an inference."
+    }
+  ],
+  "conflictsBetweenSources": [
+    "Flash pins on the -32E board: devkitc-user-guide header tables (J2 16-18, J3 17-19) and devkitc-v4-schematic (module pads 17-22 = SD2, SD3, CMD, CLK, SD0, SD1) present D2/D3/CMD/CLK/D0/D1 as GPIO9/10/11/6/7/8, but wroom-32e-datasheet Table 3 (p. 11-12) lists module pads 17-22 as NC and says 'Pins GPIO6 to GPIO11 ... are connected to the SPI flash integrated on the module and are not led out.' On a DevKitC-32E those six header pins are therefore not connected to the chip.",
+    "Module named on the schematic: devkitc-v4-schematic (Rev V4, dated Tuesday, February 25, 2020) labels the fitted module 'D2 ESP-WROOM-32' with an alternative footprint 'U3 ESP32_WROVER(NC)', while devkitc-user-guide says the board carries ESP32-WROOM-32E. The schematic was not redrawn for the 32E module.",
+    "GPIO16/GPIO17 availability: devkitc-user-guide footnote [3] says they are 'available for use only on the boards with the modules ESP32-WROOM and ESP32-SOLO-1'; idf-gpio says 'GPIO6-11 and GPIO16-17 are usually connected to the SPI flash and PSRAM integrated on the module and therefore should not be used for other purposes'; wroom-32e-datasheet restricts only IO16 and only on PSRAM (ESP32-D0WDR2-V3) variants.",
+    "ADC2 with Wi-Fi wording: idf-gpio says 'ADC2 pins cannot be used when Wi-Fi is used', while idf-adc-oneshot says 'ADC2 is also used by Wi-Fi. adc_oneshot_read() has provided protection between the Wi-Fi driver and ADC oneshot mode driver' (the read can fail with ESP_ERR_TIMEOUT rather than being forbidden outright).",
+    "DAC channel naming: esp32-datasheet and devkitc-user-guide use DAC_1 (GPIO25) / DAC_2 (GPIO26); arduino-pins uses DAC1 = 25 / DAC2 = 26; idf-dac says 'GPIO25 (Channel 1) and GPIO26 (Channel 2)'; the idf-gpio table labels the same pins 'DAC0' and 'DAC1'. Same pins, numbering off by one.",
+    "Datasheet section name: esptool-boot-mode refers readers to 'the ESP32 Datasheet, section \"Strapping Pins\"', but esp32-datasheet v5.3 names the section '3 Boot Configurations' and its revision history says it 'used to be named \"Strapping Pins\"'. idf-gpio already uses 'Boot Configurations'.",
+    "Board outline: devkitc-v4-dimensions gives 48.26 x 27.94 mm; devkitc-v4-pcb-layout prints '48.2mm' and '27.9mm' (truncated). Use the dimensions drawing.",
+    "Minimum supply voltage: wroom-32e-datasheet Table 14 gives VDD33 min 3.0 V; esp32-datasheet Table 5-2 gives '2.3/3.0' for the chip (2.3 V applies only to chips with no in-package flash or PSRAM). Different scope rather than a true contradiction; the module figure applies to this board."
+  ],
+  "alsoWorthKnowing": [
+    "Powering from two sources at once can cause damage, not just misbehaviour. Source devkitc-user-guide, Power Supply Options: 'The power supply must be provided using one and only one of the options above, otherwise the board and/or the power supply source can be damaged.'",
+    "GPIO1 (TX) and GPIO3 (RX) are the upload and serial-monitor lines; wiring a peripheral to them can break flashing. Source idf-gpio, GPIO Summary note: 'TXD & RXD are usually used for flashing and debugging.' The V4 schematic ties TXD0/RXD0 to the CP2102N through R17/R18 0R(5%).",
+    "GPIO0 is wired to the Boot button and the auto-flash circuit on this board, so it is not a free analog or general pin. Source idf-adc-oneshot, Hardware Limitations: 'ESP32-DevKitC: GPIO0 cannot be used in oneshot mode, because the DevKit has used it for auto-flash.'",
+    "GPIO2 held high by an external circuit blocks entry to download mode (uploads fail). Source esptool-boot-mode, section GPIO2: 'GPIO2 must also be either left unconnected/floating, or driven Low, in order to enter the serial bootloader.'",
+    "The ADC does not measure the full 0 to 3.3 V range; even at maximum attenuation the calibrated range tops out near 2.45 V. Source esp32-datasheet, Table 4-4 ADC Calibration Results, p. 44: 'Atten = 3, effective measurement range of 150 ∼2450 mV' (total error –60 to 60 mV).",
+    "Some early V4 boards boot into download mode by themselves because of capacitor C15 on GPIO0. Source devkitc-user-guide, Note on C15: 'The component C15 may cause the following issues on earlier ESP32-DevKitC V4 boards: The board may boot into Download mode'. The guide says to remove the component if this happens; the V4 schematic marks C15 as 0.1uF/50V(10%)(NC)."
+  ],
+  "secondPassNotes": [
+    "No fact was refuted: all 22 values match the cited sources. The items below are omissions, loose quotes and caveats, not wrong values.",
+    "E18 dimension drawing is internally inconsistent: 25.40 + 2 x 1.30 = 28.00, not the printed 27.94 (the implied side margin is 1.27), and 18 x 2.54 + 1.29 leaves 1.25 at the antenna end. Use 48.26, 27.94, 25.40 and 2.54 for the model and treat 1.30 and 1.29 as approximate.",
+    "Pin 1 orientation was never recorded. The dimension drawing's silkscreen (GND, 23, 22, TX, RX, 21 ... D1, D0, CLK down the J3 side; 5V and CLK at the USB end) and user-guide footnote [2] ('grouped on both sides near the USB connector') put pin 1 of both J2 and J3 at the antenna end and pin 19 at the USB end. The drawing also shows the EN button on the J2 side and Boot on the J3 side. Read from the rendered drawing, so moderate confidence.",
+    "E7 gap: no opened Espressif document says in words that the ESP32-WROOM-32E flash runs at 3.3 V. Module datasheet Table 17 (p. 30) lists both 'Power supply voltage (1.8 V)' and '(3.3 V)' rows, and the idf-sd-pullup Modules list does not name the -32E. Support is the board-level entry 'ESP32-DevKitC, including ESP32-DevKitC v4 and v2' plus the MTDI = 0 default. Keep the wording 'may prevent flashing and/or booting'.",
+    "The module datasheet has its own Section 4 Boot Configurations (pp. 13-15) with Table 4 'Default Configuration of Strapping Pins' and Section 4.2 carrying the same MTDI text. The first pass did not cite it; it is a module-level source for E6 and E7. It contains a typo, 'EFUSE_SPI_TIEH = 1', where the chip datasheet says 'EFUSE_SDIO_TIEH = 1'.",
+    "E21 detail left out: the IO_MUX table (chip datasheet p. 69) puts GPIO16 and GPIO17 in the VDD_SDIO power domain, so the 20 mA typ source-current row applies to header pins IO16 and IO17, not 40 mA. Module datasheet Table 15 note 3 adds 'Pins occupied by flash and/or PSRAM in the VDD_SDIO power domain were excluded from the test.' The IO_MUX column header reads 'Drive Strength (2'd2: 20 mA)' and every listed pin shows 2'd2.",
+    "Loose quote in E6: the revision history reads 'used to be named as \"Strapping Pins\"' (pp. 71, 73, 75, 77), not 'used to be named \"Strapping Pins\"'.",
+    "E2 and E3 schematic cross-check: the claim 'agrees net for net' cannot be shown from the extracted text, which comes out in drawing order. A visual read of the rendered sheet agrees with the user guide but at low resolution. The user-guide tables are the evidence; the schematic is supporting only.",
+    "E10: the 3 Mbps figure still has no chip-maker source. The Silicon Labs CP2102N datasheet returned HTTP 403 to a generic client; a second attempt with a browser-style User-Agent was blocked by the permission system and I did not pursue it.",
+    "Variant detail not captured: the user-guide Overview says the board is available with 'male or female pin headers', which matters for a 3D model.",
+    "The same FAQ page has a plain-language pin summary under 'What should be noted when I configure the pins of ESP32?': 'GPIO6 ~ GPIO11 are saved for flash', 'GPIO1 and GPIO3 are the TX and RX pins for UART0', 'GPIO16 and GPIO17 are saved for PSRAM if there is any'. It is a second Espressif source for E4, E19 and the TX/RX extra finding.",
+    "Process note for later passes on this machine: pdftotext and pdftoppm are not installed, so the Read tool's pages parameter fails. Text came from pypdf run in a throwaway uv environment; the 1-page schematic and dimension PDFs were read whole with the Read tool. Chip datasheet pp. 14-15 are rotated tables and only extract in pypdf plain mode, not layout mode."
+  ]
+}
