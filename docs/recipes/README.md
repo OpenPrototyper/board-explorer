@@ -128,6 +128,13 @@ sold with them fitted, with bus kind `debug`. Where the maker gives no numbering
 number it in reading order on the maker's own picture (`order: "by-row"` for two rows) and say
 so in the README.
 
+**Sockets.** A header with style `socket` draws only its pins. The connector's body is a part
+with the matching shape (`jst`, `fpc`, ...) at the same place, and that part lists the pins.
+
+**Groups of identical parts.** A row or grid of identical items with one job (16 slide
+switches, 16 LEDs, a 5 by 5 LED matrix, a bank of buttons) is one part with one shape per item.
+A part that matters on its own (the power LED, the reset button) is its own part.
+
 **Turns.** `rot` takes right angles only. A part fitted at another angle (a chip at 45 degrees)
 is drawn square to the board, and the README says so.
 
@@ -185,13 +192,16 @@ both exist.
    - `tools/positions/table.py <placement.csv> --top <...>` for a pick-and-place table
    - `tools/positions/step.py <file.step> --top <...>` for a 3D model (one box per solid)
    - `tools/positions/altium.py <file.PcbDoc> --top <...>`
+   - `tools/positions/ibom.py <ibom.html> --top <...>` for a KiCad interactive BOM page
    - `tools/positions/gerber.py --outline <layer.gbr> --drill <holes.txt> --top <...>` for
      boards published as fabrication files
    `--top` names the edge of the maker's view that becomes the top of the flat drawing.
    **No file a tool can read** (only a dimensioned drawing or a picture): still do not convert
    by hand. Type your readings into a CSV in the drawing's own frame (`ref,x,y,w,h,layer`, in
    millimetres from the drawing's origin, `w` and `h` along the drawing's own axes) and run
-   `tools/positions/table.py <file.csv> --board <width> <height> --top <...>`. A position read
+   `tools/positions/table.py <file.csv> --board <width> <height> --top <...> --y up|down`
+   (`--y down` when your readings count downward from the drawing's top edge, as pixel rows do).
+   `--top` always names an edge as the drawing appears on screen. A position read
    from a picture is scaled by a known distance on it (the 2.54 mm header pitch is the usual
    ruler), and the README says "measured from <picture>" for it.
 3. A footprint size from a board file is the pad area, not the body. Body size and height come,
