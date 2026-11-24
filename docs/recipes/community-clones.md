@@ -256,3 +256,8 @@ The research map's kind is in brackets.
    out wider than tall; that is fine.
 6. Yes: the map's ESP32-Bit (40 positions) is the second DOIT layout meant. Name it and its pin
    count as the map records them.
+
+**Clarification of answer 5 (coordinator, 2026-11-24, after the NodeMCU pilot).** Answer 5
+applies only when "x along the main pin rows" and the top of the maker's picture cannot both
+hold. Otherwise README section 2 stands: the end at the top of the maker's own pin picture is
+the top of the flat drawing (NodeMCU: pin 1 at the top, USB at the bottom, `--top up`).
