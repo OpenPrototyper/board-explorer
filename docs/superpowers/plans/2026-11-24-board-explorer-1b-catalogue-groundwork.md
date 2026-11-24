@@ -355,3 +355,22 @@ test('no sideways scroll and no axe violations on the fixture board', async ({ p
 - [ ] **Step 1:** Extend plan 1's gates (axe in both themes, the five widths, console errors, 44 px targets) to `/boards/zz-test-everything/` and its datasheet.
 - [ ] **Step 2:** Run the whole suite: `npm test`, `npm run test:tools`, `npm run check`, `npm run build`, `npm run test:e2e`. Fix what fails.
 - [ ] **Step 3: Commit** `test: quality gates cover the catalogue additions`.
+
+---
+
+### Task 8: Checks that must hold before fifty boards (added after plan 1's final review)
+
+**Files:**
+- Modify: `src/schema/board.ts`, `src/schema/validate.ts`, `src/lib/text.ts`, `src/lib/datasheet.ts`, `tests/e2e/quality.spec.ts`
+- Test: `tests/unit/validate.test.ts`, `tests/unit/datasheet.test.ts`, `tests/unit/text.test.ts`
+
+**Interfaces and rules:**
+- `families` in the schema: `.min(1)`. A board with no family fails validation, not the build with a bare TypeError.
+- `validateBoard` checks citations in every field the pages render as rich text, including `parts[].facts[][1]` (fact values) and limit-row `note`. A mistyped key gives `unknown source key "<key>"` at the field's path, not an exception from `formatText`.
+- One citation grammar: `src/lib/text.ts` exports the citation regex (or a `citations(text)` helper) and `validate.ts` uses it, so `formatText` and `citedKeys` cannot drift. Unit test: the same strings give the same keys through both.
+- Limit tables show every column a row uses. `sheetModel` keeps the default columns (absolute maximum MIN and MAX; recommended MIN, TYP, MAX; drive TYP) and adds any of MIN, TYP, MAX that a row in that table fills, in that order. The ESP32 board's tables are unchanged (existing test).
+- Validator tests for the paths no test covers yet: polygon outline (a pin inside and one outside), a shape outside the outline, `overhang: true` exempting it, duplicate source ids, duplicate part ids.
+- `tests/e2e/quality.spec.ts` builds its page list from the board folders: every `boards/<id>/` gives `/boards/<id>/` and `/boards/<id>/datasheet/`, and the fixture boards (built under `BX_FIXTURE_BOARDS=1`) are added the same way. Every page gets the console-error, sideways-scroll and axe checks.
+
+- [ ] **Step 1:** failing tests for each rule. **Step 2:** run, expect FAIL. **Step 3:** implement. **Step 4:** `npm test`, `npm run check`, `npm run build`, `npm run test:e2e`. Expect PASS.
+- [ ] **Step 5: Commit** `feat: checks that hold for every board`.
