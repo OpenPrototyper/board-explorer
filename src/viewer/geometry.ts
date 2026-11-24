@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 
 /*
- * Shared geometry for the shape builders. Units are millimetres, y is up. Every solid helper stands on
- * y = 0 and is centred on its footprint: w along x, d along z, h up (handoff brief, section 5).
+ * Shared geometry for the shape builders. Units are millimetres, y is up. `slab`, `box` and `cylinder`
+ * stand on y = 0 and are centred on their footprint: w along x, d along z, h up (handoff brief, section 5).
+ * `tube` is centred along x and keeps its cross-section's own y, so the caller lifts it.
  */
 
 /** A w by d rectangle in the shape's own x-y plane, centred on the origin, corners rounded by r. */
@@ -61,12 +62,18 @@ export function box(w: number, d: number, h: number): THREE.BufferGeometry {
 /**
  * A hollow extrusion along x, from -length/2 to +length/2, for socket shells. Draw `outer` and `inner` as
  * seen from in front of the opening (from +x, looking toward -x): the shape's x runs along -z, its y is y.
- * The caller's shapes are left untouched.
+ * Either winding works: three.js only fixes a hole's winding when the outer runs counter-clockwise, so
+ * both are resampled here as outer counter-clockwise, hole clockwise. The caller's shapes are left untouched.
  */
 export function tube(outer: THREE.Shape, inner: THREE.Shape, length: number): THREE.BufferGeometry {
-  const shape = new THREE.Shape().copy(outer);
-  shape.holes.push(inner);
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: length, bevelEnabled: false, curveSegments: 6 });
+  const SEGMENTS = 6;
+  const wound = (s: THREE.Shape, clockwise: boolean) => {
+    const pts = s.getPoints(SEGMENTS);
+    return THREE.ShapeUtils.isClockWise(pts) === clockwise ? pts : pts.reverse();
+  };
+  const shape = new THREE.Shape(wound(outer, false));
+  shape.holes.push(new THREE.Path(wound(inner, true)));
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: length, bevelEnabled: false, curveSegments: SEGMENTS });
   // Extrusion runs along +z; a quarter turn about y sends +z to +x (and the shape's x to -z).
   geo.rotateY(Math.PI / 2);
   geo.translate(-length / 2, 0, 0);

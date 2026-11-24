@@ -61,6 +61,42 @@ describe('geometry helpers', () => {
       new THREE.Vector2(i === 1 || i === 2 ? x1 : x0, i >= 2 ? y1 : y0)));
     expectBounds(tube(rect(0, 0, 2, 1), rect(0.5, 0.25, 1.5, 0.75), 4), [-2, 0, -2], [2, 1, 0]);
   });
+
+  it('tube gives the same solid whichever way the caller winds its outer and hole', () => {
+    /** Signed volume of a closed mesh: positive when every face points outward. */
+    const signedVolume = (g: THREE.BufferGeometry) => {
+      const p = g.getAttribute('position');
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+      const tri = (i: number, j: number, k: number) => {
+        a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, j); c.fromBufferAttribute(p, k);
+        return a.dot(b.clone().cross(c)) / 6;
+      };
+      let v = 0;
+      const idx = g.getIndex();
+      if (idx) for (let i = 0; i < idx.count; i += 3) v += tri(idx.getX(i), idx.getX(i + 1), idx.getX(i + 2));
+      else for (let i = 0; i < p.count; i += 3) v += tri(i, i + 1, i + 2);
+      return v;
+    };
+    const wound = (s: THREE.Shape, clockwise: boolean) => {
+      const pts = s.getPoints(6);
+      if (THREE.ShapeUtils.isClockWise(pts) !== clockwise) pts.reverse();
+      return new THREE.Shape(pts);
+    };
+    for (const r of [0, 0.6]) {
+      const ccwOuter = roundedRect(9, 3, r);
+      const ccwHole = roundedRect(8, 2, r);
+      const want = signedVolume(tube(ccwOuter, wound(ccwHole, true), 7));
+      if (r === 0) expect(want).toBeCloseTo((9 * 3 - 8 * 2) * 7, 6);
+      for (const outerCw of [false, true]) for (const holeCw of [false, true]) {
+        const outer = wound(ccwOuter, outerCw);
+        const hole = wound(ccwHole, holeCw);
+        const before = outer.getPoints(6).map((q) => q.toArray());
+        expect(signedVolume(tube(outer, hole, 7))).toBeCloseTo(want, 6);
+        expect(outer.getPoints(6).map((q) => q.toArray())).toEqual(before);
+        expect(outer.holes).toHaveLength(0);
+      }
+    }
+  });
 });
 
 describe('placeShape', () => {
