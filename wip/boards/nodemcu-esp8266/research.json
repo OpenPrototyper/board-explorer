@@ -1,0 +1,1941 @@
+{
+  "board": "nodemcu-esp8266",
+  "checkedOn": "2026-11-24",
+  "about": "NodeMCU ESP8266, modelled as the NodeMCU team's open-hardware NODE MCU DEVKIT V1.0 (AI-Thinker ESP-12E module, CP2102 USB bridge, NCP1117 regulator, 25.40 x 48.26 mm, two 15-pin headers), the layout sellers call 'v2'; AI-Thinker's CH340G NodeMCU-8266 V1.2 and the unsourced 'v3 LoLin' are described, not modelled.",
+  "sources": {
+    "nodemcu-repo": {
+      "label": "nodemcu/nodemcu-devkit-v1.0 repository (README with 'Designator & Parameter' list and file list)",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0",
+      "kind": "repository",
+      "covers": "Design identity (DEVKIT V1.0, ESP-12-E, 4 MB flash), flashing advice (DIO, 32M), README part values (C2, D1, LED1, R10 not fitted, R13/R14 1%), the list of files in the repository (four Gerber sets, Documents folder).",
+      "resolved": true,
+      "linkNote": "HTTP 200 (256 KB HTML). README.md read raw (1,886 B). master is commit 7cb0a330a25fad85e701c768ef46064c17d54446 (2018-01-10, 'Add Designator & Parameter'); file list from the GitHub tree API at that commit."
+    },
+    "nodemcu-instruction": {
+      "label": "NODE MCU DEVKIT INSTRUCTION V1.0, 2015-1-28 (Documents/NODEMCU-DEVKIT-V1.0-INSTRUCTION-EN.pdf)",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/NODEMCU-DEVKIT-V1.0-INSTRUCTION-EN.pdf",
+      "kind": "user-guide",
+      "covers": "Page 1: the pin definition picture and its D0 note. Page 2: eight ATTENTION notes in Chinese (antenna clearance, USB reset when the port is closed, boot pin levels, recovery with FLASH held, sleep link, GPIO16 limits, no supply above 5 V and no 5 V signals on GPIO). Licence line.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 267,456 B, PDF 1.5, 2 pages, metadata title 'NODE MCU DEVKIT INSTRUCTION'. Not listed in the research map; found in the repository's Documents folder."
+    },
+    "nodemcu-schematic": {
+      "label": "NODEMCU_DEVKIT_V1.0.PDF schematic and BOM (9 sheets)",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/NODEMCU_DEVKIT_V1.0.PDF",
+      "kind": "schematic",
+      "covers": "Sheet 1 cover; 2 ESP-12 CORE (pull resistors, boot note); 3 USB TO UART (CP2102, R6, S8050 auto-program table, micro-USB); 4 POWER (NCP1117ST33T3G, D1, ratings note); 5 IO CONN (J1/J2 in pin order); 6 KEY (LED1, S1, S2, R9 to R12); 7 ADC (R13/R14); 8 pad map; 9 Bill of Materials (2015/5/14).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 863,930 B, PDF 1.3, 9 pages, created 2015-05-14 by Altium Designer. Identical bytes on master and at the commit. Net labels read from the rendered sheets; Altium's hidden PI/NL bookmarks used only as a cross-check."
+    },
+    "nodemcu-pcb": {
+      "label": "NODEMCU_DEVKIT_V1.0.PcbDoc (Altium PCB file)",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/NODEMCU_DEVKIT_V1.0.PcbDoc",
+      "kind": "other",
+      "covers": "Board outline (Board6), part placement and layer (Components6), pad nets (Pads6 with Nets6), copper tracks (Tracks6), silkscreen texts (Texts6: layer 33 top overlay, layer 34 bottom overlay), body heights (ComponentBodies6 OVERALLHEIGHT). The file the position tool reads.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 3,975,168 B, OLE compound file (magic D0 CF 11 E0). 34 components, 41 nets, 160 pads. Read with olefile; binary record layouts follow KiCad's Altium importer. Board centre (3079.9606, 3023.3268) mil."
+    },
+    "nodemcu-gerber-v4": {
+      "label": "NODEMCU_DEVKIT_V1.0_GERBER_V4.rar (Gerber RS-274X and Excellon)",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/NODEMCU_DEVKIT_V1.0_GERBER_V4.rar",
+      "kind": "other",
+      "covers": "Outline and mounting-hole circles (.GKO), plated holes (RoundHoles-Plated.TXT), the four mounting holes (RoundHoles-NonPlated.TXT), USB shell slots (SlotHoles-Plated.TXT), top and bottom silkscreen (.GTO, .GBO).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 234,168 B, RAR (magic 'Rar!'). 15 files listed and read with libarchive-c; nothing run. Gerbers are inch 2.5, Excellon INCH,LZ 2:5. Silkscreen rendered to PNG with gerbonara."
+    },
+    "nodemcu-pinmap": {
+      "label": "NODEMCU_DEVKIT_V1.0_PINMAP.png ('PIN DEFINITION')",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/NODEMCU_DEVKIT_V1.0_PINMAP.png",
+      "kind": "pinout",
+      "covers": "The maker's pin table: centre labels, GPIO and function boxes for every header position, colour legend, the D0 (GPIO16) note. Orientation of the maker's picture.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 73,596 B PNG, read on screen. The same picture is page 1 of nodemcu-instruction."
+    },
+    "nodemcu-pin-mapping-txt": {
+      "label": "Documents/新版本管脚对应关系.txt ('new version pin correspondence')",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/%E6%96%B0%E7%89%88%E6%9C%AC%E7%AE%A1%E8%84%9A%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB.txt",
+      "kind": "other",
+      "covers": "A D-number to GPIO list for the 'new version'; used only for a conflict entry.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 114 B text, 11 lines. Its sibling '旧版本管脚对应关系.txt' (old version, 158 B) lists the V0.9 mapping D0 to D12."
+    },
+    "nodemcu-photo": {
+      "label": "Documents/NodeMCU_DEVKIT_1.0.jpg (photo shown in the README)",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/NodeMCU_DEVKIT_1.0.jpg",
+      "kind": "other",
+      "covers": "Board colour and that the headers are fitted pins down (read from the picture only; not copied).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 99,927 B JPEG, viewed on screen."
+    },
+    "nodemcu-license": {
+      "label": "LICENSE (MIT) of nodemcu-devkit-v1.0",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/LICENSE",
+      "kind": "other",
+      "covers": "Licence of the design files.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,112 B text."
+    },
+    "nodemcu-devkit-v09": {
+      "label": "nodemcu/nodemcu-devkit repository (DEVKIT V0.9)",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit",
+      "kind": "repository",
+      "covers": "The earlier V0.9 board (ESP-12), the statement that it is history, and its file list: schematic (SchDoc, and a 3-page PDF print of the one-sheet schematic, the PCB and the BOM), PCB file, Gerber sets V1 to V5, pin-map picture and bill of materials.",
+      "resolved": true,
+      "linkNote": "HTTP 200 (216 KB HTML); README.md read raw (860 B), master commit b0f19d6d1c49b6db4aef56ddba789a7f92f6ecce (2017-08-18). File list from the GitHub tree API at b0f19d6 (42 entries, not truncated); Documents/NODEMCU_ESP12.PDF opened (736,807 B, Altium, created 2014-12-28): page 1 the whole schematic on one sheet under the heading 'NODE MCU ESP12' (title block VER 0.9, DATE 20/11/2014, NODE MCU TEAM, WWW.NODEMCU.COM), page 2 a PCB print (silk 'DEVKIT V0.9', '05/12/2014'), page 3 the Bill of Materials."
+    },
+    "nodemcu-v09-bom": {
+      "label": "Bill of Materials-NODEMCU_ESP12.xlsx (DEVKIT V0.9 parts list)",
+      "publisher": "NodeMCU Team",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit/b0f19d6d1c49b6db4aef56ddba789a7f92f6ecce/Documents/Bill%20of%20Materials-NODEMCU_ESP12.xlsx",
+      "kind": "other",
+      "covers": "The V0.9 board's parts, U2 CH340G USB bridge and U4 SPX3819M5-L-3-3 500 mA regulator among them. Context for the V1.0 conflicts only; V0.9 is not modelled.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 10,659 B, xlsx (magic PK), one sheet 'Bill of Materials-NODEMCU_ESP12', 23 rows; read with openpyxl, nothing run. Original repository https://github.com/nodemcu/nodemcu-devkit at master b0f19d6."
+    },
+    "arduino-nodemcu-pins": {
+      "label": "ESP8266 Arduino core, variants/nodemcu/pins_arduino.h",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/variants/nodemcu/pins_arduino.h",
+      "kind": "code",
+      "covers": "D0 to D10 as GPIO numbers, SDA/SCL, LED_BUILTIN and LED_BUILTIN_AUX. Includes ../generic/common.h.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,647 B, 54 lines, at commit 7d5a4cec8f4639177995bd15f583a922ecd2f793 (master, 2026-11-18)."
+    },
+    "arduino-generic-common": {
+      "label": "ESP8266 Arduino core, variants/generic/common.h",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/variants/generic/common.h",
+      "kind": "code",
+      "covers": "SPI pins, A0, interrupt and PWM pin macros, flash-interface pins, Serial port names.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 3,101 B, 85 lines, same commit."
+    },
+    "arduino-boards-txt": {
+      "label": "ESP8266 Arduino core, boards.txt (nodemcuv2 entry)",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/boards.txt",
+      "kind": "code",
+      "covers": "Board menu name 'NodeMCU 1.0 (ESP-12E Module)', variant, CPU frequency, flash size and mode, Builtin Led menu, upload reset method.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 600,638 B; nodemcuv2 lines 6095 to 6319, same commit."
+    },
+    "arduino-reference": {
+      "label": "ESP8266 Arduino Core documentation, Reference (Digital IO, Analog input, Analog output, Serial)",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://arduino-esp8266.readthedocs.io/en/latest/reference.html",
+      "kind": "reference",
+      "covers": "Pin numbers equal GPIO numbers, pull-up/pull-down modes, flash pins, interrupts on every GPIO except 16, ADC range warning, PWM on pins 0 to 16, Serial and Serial1 pins.",
+      "resolved": true,
+      "linkNote": "HTTP 200 (58 KB). Same text in doc/reference.rst at commit 7d5a4ce; line numbers in locators refer to that file."
+    },
+    "arduino-boards-doc": {
+      "label": "ESP8266 Arduino Core documentation, Boards (NodeMCU 1.0, boot modes)",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://arduino-esp8266.readthedocs.io/en/latest/boards.html",
+      "kind": "reference",
+      "covers": "The core's description of NodeMCU 1.0 and the GPIO15/GPIO0/GPIO2 boot-mode table. Cross-checks only, plus the one statement about an LED on the ESP-12E.",
+      "resolved": true,
+      "linkNote": "HTTP 200 (54.8 KB). Same text in doc/boards.rst at commit 7d5a4ce (NodeMCU 1.0 at lines 315 to 328, boot table at 142 to 157)."
+    },
+    "esp8266ex-datasheet": {
+      "label": "ESP8266EX Datasheet, Version 7.1",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf",
+      "kind": "datasheet",
+      "covers": "CPU, memory, Wi-Fi, package (Table 1-1, 3.1); pin functions (Table 2-1); boot pins note; GPIO pulls (4.1); ADC range (4.9); electrical characteristics incl. IMAX (Table 5-1); NRND status.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,244,466 B, 31 pages, cover 'NOT RECOMMENDED FOR NEW DESIGNS', revision 2025.11 v7.1. Printed page numbers are PDF page minus 5; locators give both."
+    },
+    "esp-12e-datasheet": {
+      "label": "ESP-12E WiFi Module datasheet, Version 1.0 (archived copy)",
+      "publisher": "Shenzhen Anxinke Technology (Ai-Thinker); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20251206202942id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp12e_datasheet.pdf",
+      "kind": "datasheet",
+      "covers": "Module pins (Table 3), boot modes (Table 4), size 16 x 24 x 3 mm and pin pitch (p9, Table 5 p11), 4 MB flash, PCB antenna, CPU clock, absolute maximum and recommended supply, logic levels (Tables 7 to 9, p14), module schematic (Figure 4, p18).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 736,709 B, PDF 1.7, 18 pages. Original URL https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp12e_datasheet.pdf (host does not answer; archived copy per recipe). Tables 1 and 7 to 9 are images: read rendered."
+    },
+    "esp-12f-spec": {
+      "label": "ESP-12F WiFi Module Datasheet V1 (archived copy)",
+      "publisher": "Shenzhen Ai-Thinker Technology; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20251206134747id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp-12f_product_specification_en.pdf",
+      "kind": "datasheet",
+      "covers": "The ESP-12F's size, supply and peak current, for 'also worth knowing' only; this page does not name it as a successor (recipe Pitfall 11).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,201,762 B, 15 pages, 'ESP-12F Datasheet Version V1', Copyright 2018. Original URL https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp-12f_product_specification_en.pdf."
+    },
+    "aithinker-esp8266-index": {
+      "label": "Ai-Thinker ESP8266 documentation index (archived copy)",
+      "publisher": "Ai-Thinker; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20251206143735id_/https://docs.ai-thinker.com/en/esp8266/",
+      "kind": "product-page",
+      "covers": "That Ai-Thinker publishes two boards named NodeMCU-8266: '(1.0)-CP2102' and '(1.2)-CH340', and the ESP-12E and ESP-12F datasheet links.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 250,828 B HTML. Original URL https://docs.ai-thinker.com/en/esp8266/."
+    },
+    "aithinker-nodemcu-v12": {
+      "label": "Ai-Thinker NodeMCU-8266 V1.2 (CH340) schematic, 2020/1/2 (archived copy)",
+      "publisher": "Ai-Thinker; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20260206133907id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp8266/boards/nodemcu-8266_v1.2_ch340%E4%B8%B2%E5%8F%A3%E8%8A%AF%E7%89%87_%E5%BC%80%E5%8F%91%E6%9D%BF%E5%8E%9F%E7%90%86%E5%9B%BE.pdf",
+      "kind": "schematic",
+      "covers": "A board sold as NodeMCU with the same header nets but a CH340G USB bridge and an RGB LED on GPIO2, GPIO4 and GPIO5. Variation only.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 291,187 B, 1 page, title block 'NodeMCU-8266 V1.2 2020/1/2 Ai-Thinker'. Original URL is the same path on aithinker-static.oss-cn-shenzhen.aliyuncs.com."
+    },
+    "aithinker-nodemcu-v10": {
+      "label": "Ai-Thinker NodeMCU-8266 (1.0)-CP2102 schematic (archived copy)",
+      "publisher": "Ai-Thinker; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20251206210841id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/nodemcu-8266_v1.0.pdf",
+      "kind": "schematic",
+      "covers": "An earlier print (BOM dated 2015/3/3) of the same NODE MCU DEVKIT V1.0 schematic, offered by Ai-Thinker. Cross-check only.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,315,830 B, 9 pages, created 2015-03-03. Original URL https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/nodemcu-8266_v1.0.pdf. Not in the research map."
+    },
+    "ncp1117-datasheet": {
+      "label": "NCP1117, NCP1117I, NCV1117 data sheet, Rev. 31 (August 2021)",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+      "kind": "datasheet",
+      "covers": "Regulator U4: 20 V input maximum, 3.3 V version regulation conditions, dropout, current limit, SOT-223 pinout, operating temperature.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,750,668 B, 20 pages, 'Rev. 31'."
+    },
+    "cp2102-datasheet": {
+      "label": "CP2102/9 Single-Chip USB-to-UART Bridge, Rev. 1.8",
+      "publisher": "Silicon Labs",
+      "url": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf",
+      "kind": "datasheet",
+      "covers": "U2: supply ranges (self-powered and bus-powered), QFN-28 5 x 5 mm package and height, baud range, temperature range.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 2,172,800 B, 26 pages, 'Rev. 1.8 1/17'. Fetched with the recipe's user agent for silabs.com. The repository's own copy (Documents/CP2102-9.pdf) is the older Rev. 1.6."
+    },
+    "spx3819-repo-copy": {
+      "label": "SPX3819 500 mA LDO data sheet, Rev E (copy in the repository's Documents folder)",
+      "publisher": "Sipex (file kept by the NodeMCU Team)",
+      "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/SPX3819M5-L-3-3.pdf",
+      "kind": "datasheet",
+      "covers": "Only that the repository holds a datasheet for a 500 mA regulator that no NodeMCU schematic, BOM or PCB names. Also worth knowing only.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 386,257 B, PDF 1.6, page 1 'Jun 5-07 Rev E SPX3819 500mA, Low Noise LDO Voltage Regulator'."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "This page models the NodeMCU team's open-hardware DEVKIT V1.0, built round an ESP-12-E module with 4 MB of flash. It is the layout the recipe names, and the team's own newer board: the earlier V0.9 is fully published too (F119), but its repository calls it history and points to V1.0 as the new board (F5).",
+      "value": "NodeMCU DEVKIT V1.0, ESP-12-E core, 32 Mbit (4 MB) flash. Why: recipe Boards table ('The NodeMCU team's DEVKIT V1.0 (the \"v2\" layout), from its published files'; 'Pilot: complete published files') and the V0.9 README's 'This is history' (F5)",
+      "source": "nodemcu-repo",
+      "locator": "README.md at 7cb0a33, line 1 (title) and line 10",
+      "quote": "NodeMCU DEVKIT V1.0 / It is an open hardware, with ESP-12-E core [32Mbits(4MBytes) flash version]."
+    },
+    {
+      "id": "F2",
+      "claim": "The schematic's cover names the board NODE MCU DEVKIT V1.0, version 1.0, dated 25/01/2015, by the NODE MCU TEAM.",
+      "value": "NODE MCU DEVKIT V1.0, VER 1.0, DATE 25/01/2015, ORGANIZATION NODE MCU TEAM",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 1 (cover), title and title block",
+      "quote": "NODE MCU DEVKIT V1.0 / WWW.NODEMCU.COM / DATE 25/01/2015 / ORGANIZATION / 1.0 / NODE MCU TEAM / VER"
+    },
+    {
+      "id": "F3",
+      "claim": "The board's top silkscreen prints NODEMCU, DEVKIT and the date 14/02/2015.",
+      "value": "Top overlay free texts 'NODEMCU', 'DEVKIT', '14/02/2015'",
+      "source": "nodemcu-pcb",
+      "locator": "Texts6, layer 33 (top overlay), free texts near the board centre; matches the rendered .GTO of nodemcu-gerber-v4",
+      "quote": "'NODEMCU' / 'DEVKIT' / '14/02/2015'"
+    },
+    {
+      "id": "F4",
+      "claim": "In the ESP8266 Arduino core the board is chosen as 'NodeMCU 1.0 (ESP-12E Module)', which uses the nodemcu pin variant.",
+      "value": "boards.txt id nodemcuv2, menu name 'NodeMCU 1.0 (ESP-12E Module)', build.variant nodemcu",
+      "source": "arduino-boards-txt",
+      "locator": "boards.txt lines 6095 and 6097",
+      "quote": "nodemcuv2.name=NodeMCU 1.0 (ESP-12E Module) / nodemcuv2.build.variant=nodemcu"
+    },
+    {
+      "id": "F5",
+      "claim": "The earlier NodeMCU DEVKIT V0.9 used an ESP-12 module; its repository calls it history and points to DEVKIT V1.0 as the new board.",
+      "value": "V0.9: ESP-12 core, 'This is history', successor NodeMCU-DEVKIT-V1.0",
+      "source": "nodemcu-devkit-v09",
+      "locator": "README.md, lines 1 to 12",
+      "quote": "This is history. / New board is NodeMCU-DEVKIT-V1.0, see also https://github.com/nodemcu/nodemcu-devkit-v1.0 / It is an open hardware, with ESP-12 core (4MBytes flash version)."
+    },
+    {
+      "id": "F6",
+      "claim": "The Wi-Fi module U1 is AI-Thinker's ESP-12E.",
+      "value": "U1, footprint ESP_12_E_L, part ESP_12_E, 'ESP-12 Wi-Fi Module by AI-Thinker'",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 9, Bill of Materials, row U1; sheet 2 symbol 'U1 ESP_12_E'",
+      "quote": "ESP_12_E_L ESP_12_E ESP_12_E U1 ESP-12 Wi-Fi Module by AI-Thinker 1"
+    },
+    {
+      "id": "F7",
+      "claim": "The ESP8266EX chip has a Tensilica L106 32-bit processor that runs at up to 160 MHz.",
+      "value": "Tensilica L106 32-bit RISC, maximum 160 MHz",
+      "source": "esp8266ex-datasheet",
+      "locator": "Section 3.1.1 CPU, PDF page 12 (printed page 7)",
+      "quote": "The ESP8266EX integrates a Tensilica L106 32-bit RISC processor, which achieves extra-low power consumption and reaches a maximum clock speed of 160 MHz."
+    },
+    {
+      "id": "F8",
+      "claim": "The ESP-12E runs its CPU at 80 MHz and can run at up to 160 MHz.",
+      "value": "80 MHz default, 160 MHz maximum",
+      "source": "esp-12e-datasheet",
+      "locator": "Section 4.1 MCU, page 11",
+      "quote": "The CPU clock speed is 80MHz. It can also reach a maximum value of 160MHz."
+    },
+    {
+      "id": "F9",
+      "claim": "The Arduino core's CPU Frequency menu for this board offers 80 MHz (listed first, the default) and 160 MHz.",
+      "value": "80 MHz (first entry), 160 MHz",
+      "source": "arduino-boards-txt",
+      "locator": "boards.txt lines 6110 to 6113",
+      "quote": "nodemcuv2.menu.xtal.80=80 MHz / nodemcuv2.menu.xtal.160=160 MHz"
+    },
+    {
+      "id": "F10",
+      "claim": "The ESP-12E carries 4 MB of SPI flash and a PCB antenna.",
+      "value": "4 MB SPI flash (SOP-210 mil), 3 dBi PCB antenna",
+      "source": "esp-12e-datasheet",
+      "locator": "Section 3 Packaging and Dimension, page 9",
+      "quote": "The type of flash integrated in this module is an SPI flash, the capacity of which is 4 MB, and the package size of which is SOP-210 mil. The antenna applied on this module is a 3DBi PCB-on-board antenna."
+    },
+    {
+      "id": "F11",
+      "claim": "The Arduino core treats the board as 4 MB of flash in DIO mode.",
+      "value": "Flash Size menu entries all 4MB (first: 4MB FS:2MB OTA:~1019KB); flash_mode dio",
+      "source": "arduino-boards-txt",
+      "locator": "boards.txt lines 6151 and 6154",
+      "quote": "nodemcuv2.build.flash_mode=dio / nodemcuv2.menu.eesz.4M2M=4MB (FS:2MB OTA:~1019KB)"
+    },
+    {
+      "id": "F12",
+      "claim": "About 50 kB of RAM is left for a program while the chip is connected to a Wi-Fi network.",
+      "value": "RAM < 50 kB, heap plus data around 50 kB in Station mode",
+      "source": "esp8266ex-datasheet",
+      "locator": "Section 3.1.2 Memory, PDF page 13 (printed page 8)",
+      "quote": "RAM size < 50 kB, that is, when ESP8266EX is working under the Station mode and connects to the router, the maximum programmable space accessible in Heap + Data section is around 50 kB."
+    },
+    {
+      "id": "F13",
+      "claim": "The ESP8266EX has 2.4 GHz Wi-Fi 802.11 b/g/n and comes in a 5 x 5 mm QFN32 package.",
+      "value": "802.11 b/g/n (HT20), 2.4 GHz to 2.5 GHz; QFN32 5 mm x 5 mm",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 1-1 Specifications, PDF page 7 (printed page 2)",
+      "quote": "Protocols 802.11 b/g/n (HT20) / Frequency Range 2.4 GHz ~ 2.5 GHz (2400 MHz ~ 2483.5 MHz) / Package Size QFN32-pin (5 mm x 5 mm)"
+    },
+    {
+      "id": "F14",
+      "claim": "The ESP8266EX works from 2.5 V to 3.6 V with 3.3 V typical, so the board's signal pins are 3.3 V logic.",
+      "value": "Working voltage 2.5 V min, 3.3 V typical, 3.6 V max",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 5-1 Electrical Characteristics, PDF page 24 (printed page 19)",
+      "quote": "Working Voltage Value - 2.5 3.3 3.6 V"
+    },
+    {
+      "id": "F15",
+      "claim": "Espressif marks the ESP8266EX as not recommended for new designs (NRND) from datasheet v7.1, November 2025.",
+      "value": "NRND, 2025.11 v7.1",
+      "source": "esp8266ex-datasheet",
+      "locator": "Cover (PDF page 1) and revision history (PDF page 3)",
+      "quote": "NOT RECOMMENDED FOR NEW DESIGNS / 2025.11 v7.1 Updated the product marketing status to Not Recommended for New Designs (NRND)."
+    },
+    {
+      "id": "F16",
+      "claim": "The USB-to-serial chip U2 is a Silicon Labs CP2102.",
+      "value": "U2 CP2102",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 3 USB TO UART, symbol U2; sheet 9 BOM row U2",
+      "quote": "U2 CP2102 / CP2102 CP2102 CP2102 U2 CP2102 1"
+    },
+    {
+      "id": "F17",
+      "claim": "The board measures 25.40 mm by 48.26 mm.",
+      "value": "1000 x 1900 mil = 25.40 x 48.26 mm",
+      "source": "nodemcu-pcb",
+      "locator": "Board6 outline vertices (X 2579.9606 to 3579.9606 mil, Y 2073.3268 to 3973.3268 mil) and the layer 71 mechanical text",
+      "quote": "VX0=2579.9606mil ... VX4=3579.9606mil ... VY2=3973.3268mil ... VY6=2073.3268mil / '2.5400x4.8260cm'"
+    },
+    {
+      "id": "F18",
+      "claim": "The maker's photo shows a black board with the two pin headers fitted, pins pointing down.",
+      "value": "Black solder mask; headers fitted, male pins down",
+      "source": "nodemcu-photo",
+      "locator": "The photo embedded at the top of README.md (seen on screen)",
+      "quote": "![DEVKIT](https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/Documents/NodeMCU_DEVKIT_1.0.jpg)"
+    },
+    {
+      "id": "F19",
+      "claim": "J1 is a 1x15 male header; reading the schematic symbol from pin 1: ADC_EX (A0), ADC, RESV (no net), GPIO10, GPIO9, SPI_INT, SPI_MOSI, SPI_MISO, SPI_CLK, GND, VDD3V3, EN, nRST, GND, VDD5V.",
+      "value": "J1: 1 ADC_EX (label A0); 2 ADC; 3 'RESV' text, no net; 4 GPIO10 (SD_D3, D12); 5 GPIO9 (SD_D2, D11); 6 SPI_INT (SD_D1); 7 SPI_MOSI (SD_CMD); 8 SPI_MISO (SD_D0); 9 SPI_CLK (SD_CLK); 10 GND; 11 VDD3V3; 12 EN; 13 nRST; 14 GND; 15 VDD5V",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 5 IO CONN, connector J1 THT_Male_P_1x15, read from the symbol rendered at 6x",
+      "quote": "ADC_EX A0 1 / ADC 2 / RESV 3 / SD_D3 GPIO10 D12 4 / SD_D2 GPIO9 D11 5 / SD_D1 SPI_INT 6 / SD_CMD SPI_MOSI 7 / SD_D0 SPI_MISO 8 / SD_CLK SPI_CLK 9 / GND 10 / VDD3V3 11 / EN 12 / nRST 13 / GND 14 / VDD5V 15"
+    },
+    {
+      "id": "F20",
+      "claim": "J2 is a 1x15 male header; reading the schematic symbol from pin 1: GPIO16 (D0), GPIO5 (D1), GPIO4 (D2), GPIO0 (D3), GPIO2 (D4), VDD3V3, GND, GPIO14 (D5), GPIO12 (D6), GPIO13 (D7), GPIO15 (D8), RXD0 (D9), TXD0 (D10), GND, VDD3V3.",
+      "value": "J2: 1 D0 GPIO16; 2 D1 GPIO5; 3 D2 GPIO4; 4 D3 GPIO0; 5 D4 GPIO2 (TXD1); 6 VDD3V3; 7 GND; 8 D5 GPIO14 (HSPICLK); 9 D6 GPIO12 (HSPIQ); 10 D7 GPIO13 (RXD2, HSPID); 11 D8 GPIO15 (TXD2, HSPICS); 12 D9 RXD0 (GPIO3); 13 D10 TXD0 (GPIO1); 14 GND; 15 VDD3V3",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 5 IO CONN, connector J2 THT_Male_P_1x15, read from the symbol rendered at 6x",
+      "quote": "1 D0 GPIO16 / 2 D1 GPIO5 / 3 D2 GPIO4 / 4 D3 GPIO0 / 5 D4 GPIO2 TXD1 / 6 VDD3V3 / 7 GND / 8 D5 GPIO14 HSPICLK / 9 D6 GPIO12 HSPIQ / 10 D7 GPIO13 RXD2 HSPID / 11 D8 GPIO15 TXD2 HSPICS / 12 D9 RXD0 GPIO3 / 13 D10 TXD0 GPIO1 / 14 GND / 15 VDD3V3"
+    },
+    {
+      "id": "F21",
+      "claim": "The PCB file's pad nets agree with the schematic for J1, and J1 pin 3 has no net.",
+      "value": "J1.1 ADC_EX, J1.2 ADC, J1.3 none, J1.4 GPIO10, J1.5 GPIO9, J1.6 SPI_INT, J1.7 SPI_MOSI, J1.8 SPI_MISO, J1.9 SPI_CLK, J1.10 GND, J1.11 VDD3V3, J1.12 EN, J1.13 NRST, J1.14 GND, J1.15 VDD5V",
+      "source": "nodemcu-pcb",
+      "locator": "Pads6 records of component J1, net index resolved through Nets6",
+      "quote": "J1.1 net=ADC_EX / J1.2 net=ADC / J1.3 net=None / J1.4 net=GPIO10 / J1.5 net=GPIO9 / J1.6 net=SPI_INT / J1.7 net=SPI_MOSI / J1.8 net=SPI_MISO / J1.9 net=SPI_CLK / J1.10 net=GND / J1.11 net=VDD3V3 / J1.12 net=EN / J1.13 net=NRST / J1.14 net=GND / J1.15 net=VDD5V"
+    },
+    {
+      "id": "F22",
+      "claim": "The PCB file's pad nets agree with the schematic for J2.",
+      "value": "J2.1 GPIO16, J2.2 GPIO5, J2.3 GPIO4, J2.4 GPIO0, J2.5 GPIO2, J2.6 VDD3V3, J2.7 GND, J2.8 GPIO14, J2.9 GPIO12, J2.10 GPIO13, J2.11 GPIO15, J2.12 RXD0, J2.13 TXD0, J2.14 GND, J2.15 VDD3V3",
+      "source": "nodemcu-pcb",
+      "locator": "Pads6 records of component J2, net index resolved through Nets6",
+      "quote": "J2.1 net=GPIO16 / J2.2 net=GPIO5 / J2.3 net=GPIO4 / J2.4 net=GPIO0 / J2.5 net=GPIO2 / J2.6 net=VDD3V3 / J2.7 net=GND / J2.8 net=GPIO14 / J2.9 net=GPIO12 / J2.10 net=GPIO13 / J2.11 net=GPIO15 / J2.12 net=RXD0 / J2.13 net=TXD0 / J2.14 net=GND / J2.15 net=VDD3V3"
+    },
+    {
+      "id": "F23",
+      "claim": "J1 pin 2, which the pin map calls RSV, is joined by a copper track to the ADC net, the chip's own ADC input (TOUT) between R13 and R14 and the module's ADC pad.",
+      "value": "Top-layer track on net ADC from J1 pin 2 (-11.430, +15.240 mm) to the R13/R14 node; same net reaches U1 pad 2 (ADC) at (-7.300, +13.733 mm)",
+      "source": "nodemcu-pcb",
+      "locator": "Tracks6, net ADC, layer 1 (top); Pads6 U1.2, R13.1, R14.2 (mm from board centre, file frame)",
+      "quote": "track ADC layer 1 (-11.430, 15.240) -> (-10.346, 14.156) / track ADC layer 1 (-10.346, 14.156) -> (-9.042, 14.156) / U1.2 net=ADC / R13.1 net=ADC / R14.2 net=ADC"
+    },
+    {
+      "id": "F24",
+      "claim": "The top silkscreen labels J1 from pin 1: A0, RSV, RSV, SD3, SD2, SD1, CMD, SD0, CLK, GND, 3V3, EN, RST, GND, Vin.",
+      "value": "A0, RSV, RSV, SD3, SD2, SD1, CMD, SD0, CLK, GND, 3V3, EN, RST, GND, Vin",
+      "source": "nodemcu-pcb",
+      "locator": "Texts6, layer 33 (top overlay), the 15 free texts at x = -9.525 mm, read from +17.1 to -18.8 mm; same letters in the rendered .GTO of nodemcu-gerber-v4",
+      "quote": "'A0' 'RSV' 'RSV' 'SD3' 'SD2' 'SD1' 'CMD' 'SD0' 'CLK' 'GND' '3V3' 'EN' 'RST' 'GND' 'Vin'"
+    },
+    {
+      "id": "F25",
+      "claim": "The top silkscreen labels J2 from pin 1: D0, D1, D2, D3, D4, 3V3, GND, D5, D6, D7, D8, RX, TX, GND, 3V3.",
+      "value": "D0, D1, D2, D3, D4, 3V3, GND, D5, D6, D7, D8, RX, TX, GND, 3V3",
+      "source": "nodemcu-pcb",
+      "locator": "Texts6, layer 33 (top overlay), the 15 free texts at x = +9.525 mm, read from +18.4 to -16.8 mm; same letters in the rendered .GTO of nodemcu-gerber-v4",
+      "quote": "'D0' 'D1' 'D2' 'D3' 'D4' '3V3' 'GND' 'D5' 'D6' 'D7' 'D8' 'RX' 'TX' 'GND' '3V3'"
+    },
+    {
+      "id": "F26",
+      "claim": "The bottom silkscreen labels J1 from pin 1: ADC, NC, NC, GPIO10, GPIO9, MOSI, CS, MISO, SCLK, GND, 3.3V, EN, RST, GND, Vin.",
+      "value": "ADC, NC, NC, GPIO10, GPIO9, MOSI, CS, MISO, SCLK, GND, 3.3V, EN, RST, GND, Vin",
+      "source": "nodemcu-pcb",
+      "locator": "Texts6, layer 34 (bottom overlay, mirrored), texts on the J1 side read from +17.2 to -18.3 mm; same in the rendered .GBO of nodemcu-gerber-v4",
+      "quote": "'ADC' 'NC' 'NC' 'GPIO10' 'GPIO9' 'MOSI' 'CS' 'MISO' 'SCLK' 'GND' '3.3V' 'EN' 'RST' 'GND' 'Vin'"
+    },
+    {
+      "id": "F27",
+      "claim": "The bottom silkscreen labels J2 from pin 1: GPIO16, GPIO5, GPIO4, GPIO0, GPIO2, 3.3V, GND, GPIO14, GPIO12, GPIO13, GPIO15, GPIO3, GPIO1, GND, 3.3V, with HSCLK, HMISO, HMOSI and HCS beside GPIO14, 12, 13 and 15.",
+      "value": "GPIO16, GPIO5, GPIO4, GPIO0, GPIO2, 3.3V, GND, GPIO14 (HSCLK), GPIO12 (HMISO), GPIO13 (HMOSI), GPIO15 (HCS), GPIO3, GPIO1, GND, 3.3V",
+      "source": "nodemcu-pcb",
+      "locator": "Texts6, layer 34 (bottom overlay, mirrored), texts at x = +9.525 mm and the four H-labels at x = +3.48 mm; same in the rendered .GBO",
+      "quote": "'GPIO16' 'GPIO5' 'GPIO4' 'GPIO0' 'GPIO2' '3.3V' 'GND' 'GPIO14' 'GPIO12' 'GPIO13' 'GPIO15' 'GPIO3' 'GPIO1' 'GND' '3.3V' / 'HSCLK' 'HMISO' 'HMOSI' 'HCS'"
+    },
+    {
+      "id": "F28",
+      "claim": "The maker's pin map names J1 from pin 1 with these function boxes: A0 (ADC0, TOUT), RSV (RESERVED), RSV (RESERVED), SD3 (GPIO10, SDD3), SD2 (GPIO9, SDD2), SD1 (MOSI, SDD1), CMD (CS, SDCMD), SD0 (MISO, SDD0), CLK (SCLK, SDCLK), GND, 3V3 (3.3V), EN, RST, GND, Vin (VIN 5V).",
+      "value": "A0 | ADC0 | TOUT; RSV | RESERVED; RSV | RESERVED; SD3 | GPIO10 | SDD3; SD2 | GPIO9 | SDD2; SD1 | MOSI | SDD1; CMD | CS | SDCMD; SD0 | MISO | SDD0; CLK | SCLK | SDCLK; GND; 3V3 | 3.3V; EN; RST; GND; Vin | VIN 5V",
+      "source": "nodemcu-pinmap",
+      "locator": "PIN DEFINITION picture, left column, top to bottom",
+      "quote": "TOUT ADC0 A0 / RESERVED RSV / RESERVED RSV / SDD3 GPIO10 SD3 / SDD2 GPIO9 SD2 / SDD1 MOSI SD1 / SDCMD CS CMD / SDD0 MISO SD0 / SDCLK SCLK CLK / GND GND / 3.3V 3V3 / EN EN / RST RST / GND GND / VIN 5V Vin"
+    },
+    {
+      "id": "F29",
+      "claim": "The maker's pin map names J2 from pin 1 with these function boxes: D0 (GPIO16, USER, WAKE), D1 (GPIO5), D2 (GPIO4), D3 (GPIO0, FLASH), D4 (GPIO2, TXD1), 3V3, GND, D5 (GPIO14, HSCLK), D6 (GPIO12, HMISO), D7 (GPIO13, RXD2, HMOSI), D8 (GPIO15, TXD2, HCS), D9 (GPIO3, RXD0), D10 (GPIO1, TXD0), GND, 3V3.",
+      "value": "D0 | GPIO16 | USER | WAKE; D1 | GPIO5; D2 | GPIO4; D3 | GPIO0 | FLASH; D4 | GPIO2 | TXD1; 3V3; GND; D5 | GPIO14 | HSCLK; D6 | GPIO12 | HMISO; D7 | GPIO13 | RXD2 | HMOSI; D8 | GPIO15 | TXD2 | HCS; D9 | GPIO3 | RXD0; D10 | GPIO1 | TXD0; GND; 3V3",
+      "source": "nodemcu-pinmap",
+      "locator": "PIN DEFINITION picture, right column, top to bottom",
+      "quote": "D0 GPIO16 USER WAKE / D1 GPIO5 / D2 GPIO4 / D3 GPIO0 FLASH / D4 GPIO2 TXD1 / 3V3 3.3V / GND GND / D5 GPIO14 HSCLK / D6 GPIO12 HMISO / D7 GPIO13 RXD2 HMOSI / D8 GPIO15 TXD2 HCS / D9 GPIO3 RXD0 / D10 GPIO1 TXD0 / GND GND / 3V3 3.3V"
+    },
+    {
+      "id": "F30",
+      "claim": "The maker states that D0 (GPIO16) can only read and write a level: no interrupt, PWM, I2C or OneWire.",
+      "value": "GPIO16: plain read/write only; no interrupt, PWM, I2C, OneWire",
+      "source": "nodemcu-pinmap",
+      "locator": "Note under the PIN DEFINITION picture",
+      "quote": "D0(GPIO16) can only be used as gpio read/write, no interrupt supported, no pwm/i2c/ow supported."
+    },
+    {
+      "id": "F31",
+      "claim": "In the Arduino core D0 to D10 are the GPIO numbers 16, 5, 4, 0, 2, 14, 12, 13, 15, 3 and 1.",
+      "value": "D0=16, D1=5, D2=4, D3=0, D4=2, D5=14, D6=12, D7=13, D8=15, D9=3, D10=1",
+      "source": "arduino-nodemcu-pins",
+      "locator": "pins_arduino.h lines 40 to 50",
+      "quote": "static const uint8_t D0   = 16; / D1   = 5; / D2   = 4; / D3   = 0; / D4   = 2; / D5   = 14; / D6   = 12; / D7   = 13; / D8   = 15; / D9   = 3; / D10  = 1;"
+    },
+    {
+      "id": "F32",
+      "claim": "A sketch numbers pins by their GPIO number, so digitalRead(2) reads GPIO2.",
+      "value": "Arduino pin number = ESP8266 GPIO number",
+      "source": "arduino-reference",
+      "locator": "Digital IO (doc/reference.rst lines 50 to 52)",
+      "quote": "Pin numbers in Arduino correspond directly to the ESP8266 GPIO pin numbers. pinMode, digitalRead, and digitalWrite functions work as usual, so to read GPIO2, call digitalRead(2)."
+    },
+    {
+      "id": "F33",
+      "claim": "The analog pin is A0, which the core defines as pin 17.",
+      "value": "A0 = PIN_A0 = 17; one analog input",
+      "source": "arduino-generic-common",
+      "locator": "common.h lines 31 and 52 to 56",
+      "quote": "#define NUM_ANALOG_INPUTS       1 / #define PIN_A0 (17) / static const uint8_t A0 = PIN_A0;"
+    },
+    {
+      "id": "F34",
+      "claim": "The six flash-interface pins are GPIO6 (SD_CLK), GPIO7 (SD_D0), GPIO8 (SD_D1), GPIO9 (SD_D2), GPIO10 (SD_D3) and GPIO11 (SD_CMD); on J1 they are SD3 = GPIO10, SD2 = GPIO9, SD1 = GPIO8, CMD = GPIO11, SD0 = GPIO7, CLK = GPIO6.",
+      "value": "SDIO_DATA_2 GPIO9; SDIO_DATA_3 GPIO10; SDIO_CMD GPIO11; SDIO_CLK GPIO6; SDIO_DATA_0 GPIO7; SDIO_DATA_1 GPIO8",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 2-1 Pin Definitions, pins 18 to 23, PDF page 10 (printed page 5); module pin names from nodemcu-schematic sheet 2 (SPI_INT/SD_D1, SPI_MOSI/SD_CMD, SPI_MISO/SD_D0, SPI_CLK/SD_CLK)",
+      "quote": "18 SDIO_DATA_2 I/O Connect to SD_D2 (Series R: 20 Ω); SPIHD; HSPIHD; GPIO9 / 19 SDIO_DATA_3 I/O Connect to SD_D3 (Series R: 200 Ω); SPIWP; HSPIWP; GPIO10 / 20 SDIO_CMD I/O Connect to SD_CMD (Series R: 200 Ω); SPI_CS0; GPIO11 / 21 SDIO_CLK I/O Connect to SD_CLK (Series R: 200 Ω); SPI_CLK; GPIO6 / 22 SDIO_DATA_0 I/O Connect to SD_D0 (Series R: 200 Ω); SPI_MISO; GPIO7 / 23 SDIO_DATA_1 I/O Connect to SD_D1 (Series R: 200 Ω); SPI_MOSI; GPIO8"
+    },
+    {
+      "id": "F35",
+      "claim": "Inside the ESP-12E those six lines run to the module's SPI flash chip: SD_CMD to /CS, SD_CLK to CLK, SD_D0 to DO, SD_D1 to DI, SD_D2 to /HOLD, SD_D3 to /WP.",
+      "value": "U3 SPI FLASH in the module: /CS=SD_CMD, CLK=SD_CLK, DO=SD_D0, DI=SD_D1, /HOLD=SD_D2, /WP=SD_D3",
+      "source": "esp-12e-datasheet",
+      "locator": "Figure 4 Schematics of Esp-12E WiFi Module, page 18 (rendered)",
+      "quote": "SPI FLASH U3 / SD_CMD 1 /CS / SD_CLK 6 CLK / SD_D2 7 /HOLD / SD_D1 5 DI / SD_D0 2 DO / SD_D3 3 /WP"
+    },
+    {
+      "id": "F36",
+      "claim": "The core warns that using GPIO6 to GPIO11 as ordinary pins will likely crash the program because they connect the flash chip.",
+      "value": "GPIO6-11: flash; use as IO likely crashes",
+      "source": "arduino-reference",
+      "locator": "Digital IO (doc/reference.rst lines 67 to 69)",
+      "quote": "Digital pins 6—11 are not shown on this diagram because they are used to connect flash memory chip on most modules. Trying to use these pins as IOs will likely cause the program to crash."
+    },
+    {
+      "id": "F37",
+      "claim": "The core's macros mark GPIO6 to GPIO11 as flash-interface pins and give PWM to every pin below 17 except those.",
+      "value": "isFlashInterfacePin: 6 to 11 (ESP8266); digitalPinHasPWM: p < 17 and not a flash pin",
+      "source": "arduino-generic-common",
+      "locator": "common.h lines 30 and 33 to 40",
+      "quote": "#define NUM_DIGITAL_PINS        17 / : ((p) >= 6 && (p) <= 11)) / #define digitalPinHasPWM(p)         (((p) < NUM_DIGITAL_PINS && !isFlashInterfacePin(p))? 1 : 0)"
+    },
+    {
+      "id": "F38",
+      "claim": "The default I2C pins in the Arduino core are SDA on GPIO4 (D2) and SCL on GPIO5 (D1).",
+      "value": "SDA 4, SCL 5",
+      "source": "arduino-nodemcu-pins",
+      "locator": "pins_arduino.h lines 29 to 33",
+      "quote": "#define PIN_WIRE_SDA (4) / #define PIN_WIRE_SCL (5)"
+    },
+    {
+      "id": "F39",
+      "claim": "The default SPI pins are SS on GPIO15 (D8), MOSI on GPIO13 (D7), MISO on GPIO12 (D6) and SCK on GPIO14 (D5).",
+      "value": "SS 15, MOSI 13, MISO 12, SCK 14",
+      "source": "arduino-generic-common",
+      "locator": "common.h lines 42 to 45",
+      "quote": "#define PIN_SPI_SS   (15) / #define PIN_SPI_MOSI (13) / #define PIN_SPI_MISO (12) / #define PIN_SPI_SCK  (14)"
+    },
+    {
+      "id": "F40",
+      "claim": "Serial uses GPIO1 as TX and GPIO3 as RX, and Serial.swap() moves it to GPIO15 (TX) and GPIO13 (RX).",
+      "value": "Serial: TX GPIO1, RX GPIO3; swapped: TX GPIO15, RX GPIO13",
+      "source": "arduino-reference",
+      "locator": "Serial (doc/reference.rst lines 195 to 198)",
+      "quote": "Serial uses UART0, which is mapped to pins GPIO1 (TX) and GPIO3 (RX). Serial may be remapped to GPIO15 (TX) and GPIO13 (RX) by calling Serial.swap() after Serial.begin."
+    },
+    {
+      "id": "F41",
+      "claim": "Serial1 can only send, on GPIO2 (D4).",
+      "value": "Serial1 TX GPIO2, no RX",
+      "source": "arduino-reference",
+      "locator": "Serial (doc/reference.rst lines 200 to 202)",
+      "quote": "Serial1 uses UART1, TX pin is GPIO2. UART1 can not be used to receive data because normally it's RX pin is occupied for flash chip connection."
+    },
+    {
+      "id": "F42",
+      "claim": "The core sets LED_BUILTIN to GPIO2 and LED_BUILTIN_AUX to GPIO16.",
+      "value": "LED_BUILTIN 2, LED_BUILTIN_AUX 16",
+      "source": "arduino-nodemcu-pins",
+      "locator": "pins_arduino.h lines 35 to 38",
+      "quote": "#define LED_BUILTIN 2 / #define LED_BUILTIN_AUX 16"
+    },
+    {
+      "id": "F43",
+      "claim": "The core's Builtin Led menu for this board offers 2 (listed first, the default) or 16.",
+      "value": "led menu: 2 (first), 16",
+      "source": "arduino-boards-txt",
+      "locator": "boards.txt lines 6183 to 6186",
+      "quote": "nodemcuv2.menu.led.2=2 / nodemcuv2.menu.led.2.build.led=-DLED_BUILTIN=2 / nodemcuv2.menu.led.16=16 / nodemcuv2.menu.led.16.build.led=-DLED_BUILTIN=16"
+    },
+    {
+      "id": "F44",
+      "claim": "In the Arduino core analogWrite() PWM works on pins 0 to 16, which includes GPIO16 (D0).",
+      "value": "Software PWM on pins 0 to 16, 1 kHz default",
+      "source": "arduino-reference",
+      "locator": "Analog output (doc/reference.rst lines 115 to 117 and 135)",
+      "quote": "analogWrite(pin, value) enables software PWM on the given pin. PWM may be used on pins 0 to 16. / PWM frequency is 1kHz by default."
+    },
+    {
+      "id": "F45",
+      "claim": "Interrupts can be attached to any GPIO except GPIO16 (D0).",
+      "value": "attachInterrupt on every GPIO except 16",
+      "source": "arduino-reference",
+      "locator": "Digital IO (doc/reference.rst lines 75 to 77)",
+      "quote": "Interrupts may be attached to any GPIO pin, except GPIO16."
+    },
+    {
+      "id": "F46",
+      "claim": "The core's interrupt macro agrees: only pins below 16 have an interrupt.",
+      "value": "EXTERNAL_NUM_INTERRUPTS 16; digitalPinToInterrupt(p) valid for p < 16",
+      "source": "arduino-generic-common",
+      "locator": "common.h lines 29 and 39",
+      "quote": "#define EXTERNAL_NUM_INTERRUPTS 16 / #define digitalPinToInterrupt(p)    (((p) < EXTERNAL_NUM_INTERRUPTS)? (p) : NOT_AN_INTERRUPT)"
+    },
+    {
+      "id": "F47",
+      "claim": "Pins 0 to 15 offer an internal pull-up; GPIO16 offers only an internal pull-down (INPUT_PULLDOWN_16).",
+      "value": "0-15: INPUT, OUTPUT, INPUT_PULLUP; 16: INPUT, OUTPUT, INPUT_PULLDOWN_16",
+      "source": "arduino-reference",
+      "locator": "Digital IO (doc/reference.rst lines 54 to 56)",
+      "quote": "Digital pins 0—15 can be INPUT, OUTPUT, or INPUT_PULLUP. Pin 16 can be INPUT, OUTPUT or INPUT_PULLDOWN_16. At startup, pins are configured as INPUT."
+    },
+    {
+      "id": "F48",
+      "claim": "On the chip, GPIO16 (XPD_DCDC) can have only an internal pull-down and every other GPIO only an internal pull-up.",
+      "value": "XPD_DCDC (GPIO16): pull-down only; others: pull-up only",
+      "source": "esp8266ex-datasheet",
+      "locator": "Section 4.1 GPIO, PDF page 18 (printed page 13)",
+      "quote": "Each GPIO PAD can be configured with internal pull-up or pull-down (XPD_DCDC can only be configured with internal pull-down, other GPIO PAD can only be configured with internal pull-up), or set to high impedance."
+    },
+    {
+      "id": "F49",
+      "claim": "At every boot, reset or wake-up GPIO15 must be low and GPIO2 high; GPIO0 high runs the program and GPIO0 low enters flash mode.",
+      "value": "GPIO15 low, GPIO2 high; GPIO0 high = run, low = flash",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 2 ESP-12 CORE, note 'MATTERS NEEDING ATTENTION'",
+      "quote": "MATTERS NEEDING ATTENTION / On every boot/reset/wakeup, / GPIO15 MUST keep LOW, GPIO2 MUST keep HIGH. / GPIO0 HIGH ->RUN MODE, LOW -> FLASH MODE."
+    },
+    {
+      "id": "F50",
+      "claim": "The board holds the boot pins with 12 kΩ resistors: R1 pulls GPIO0 up, R2 pulls GPIO2 up, R5 pulls GPIO15 down; R3 pulls EN up and R4 pulls nRST up.",
+      "value": "R1 GPIO0 to 3.3 V; R2 GPIO2 to 3.3 V; R3 EN to 3.3 V; R4 nRST to 3.3 V; R5 GPIO15 to GND; all 12 kΩ",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 2 ESP-12 CORE, resistor block (rendered); pad nets confirmed in nodemcu-pcb Pads6 (R1.1 VDD3V3/R1.2 GPIO0, R2 VDD3V3/GPIO2, R3 VDD3V3/EN, R4 VDD3V3/NRST, R5 GND/GPIO15)",
+      "quote": "VDD3V3 / R1 12k GPIO0 / R2 12k GPIO2 / R3 12k EN / R4 12k nRST / R5 12k GPIO15 / GND"
+    },
+    {
+      "id": "F51",
+      "claim": "Espressif names GPIO0, GPIO2 and MTDO (GPIO15) as the boot-mode pins, and says U0TXD (GPIO1, TX) must not be pulled low from outside while the chip powers up.",
+      "value": "Boot-mode pins GPIO0, GPIO2, MTDO (GPIO15); U0TXD not pulled low at power-up",
+      "source": "esp8266ex-datasheet",
+      "locator": "Note under Table 2-1, PDF page 11 (printed page 6)",
+      "quote": "GPIO2, GPIO0, and MTDO are used to select booting mode and the SDIO mode; / U0TXD should not be pulled externally to a low logic level during the powering-up."
+    },
+    {
+      "id": "F52",
+      "claim": "The maker says that if GPIO0 is low at power-up the board enters firmware-flashing mode and the user's program does not run; if the board does not work after power-up, check GPIO0 high, GPIO2 high, EN high, RST high, GPIO15 low.",
+      "value": "GPIO0 low at power-up = flashing mode; working levels GPIO0 H, GPIO2 H, EN H, RST H, GPIO15 L",
+      "source": "nodemcu-instruction",
+      "locator": "Page 2, ATTENTION item 4 (Chinese)",
+      "quote": "开发板的 GPIO0 上电时若电平为低，则开发板进入烧录固件模式，此时用户的程序将不会被执行。如果开发板上电后未能正常工作，请检查如下引脚的电平：GPIO0 高，GPIO2 高，EN 高，RST 高，GPIO15 低。"
+    },
+    {
+      "id": "F53",
+      "claim": "The ESP-12E datasheet gives the same boot table: GPIO15 low, GPIO0 low, GPIO2 high for UART download; GPIO15 low, GPIO0 high, GPIO2 high for flash boot.",
+      "value": "UART: GPIO15 L, GPIO0 L, GPIO2 H; Flash Boot: GPIO15 L, GPIO0 H, GPIO2 H",
+      "source": "esp-12e-datasheet",
+      "locator": "Table 4 Pin Mode, page 8",
+      "quote": "Mode GPIO15 GPIO0 GPIO2 UART Low Low High Flash Boot Low High High"
+    },
+    {
+      "id": "F54",
+      "claim": "The blue user LED, LED1, is wired from 3.3 V through R9 (470 Ω) to GPIO16, so it lights when GPIO16 is low.",
+      "value": "VDD3V3 - R9 470 Ω - LED1 anode; LED1 cathode - GPIO16 (active low)",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 6 KEY (rendered): LED symbol points from R9 down to the GPIO16 node; nodemcu-pcb pads LED1.1 NetLED1_1 = R9.1, LED1.2 = GPIO16, R9.2 = VDD3V3",
+      "quote": "VDD3V3 / R9 470 / LED1 BLUE / GPIO16 / This LED SHOULD BLUE or WHITE to make sure enough voltage drop"
+    },
+    {
+      "id": "F55",
+      "claim": "LED1 is a blue 0603 LED, 1.6 x 0.8 x 0.6 mm.",
+      "value": "BLUE, SMT_LED_0603, 1.6 x 0.8 x 0.6 mm, 35 to 65 mcd at 5 mA",
+      "source": "nodemcu-repo",
+      "locator": "README.md, 'Designator & Parameter' table, row LED1 (schematic sheet 9 BOM: 'BLUE SMT_LED_0603 LED1 SMT LED')",
+      "quote": "|LED1|1.6x0.8x0.6 Iv= 35~65mcd @IF=5mA ESD:1000V |"
+    },
+    {
+      "id": "F56",
+      "claim": "The FLASH button S2 connects GPIO0 to ground through R12 (470 Ω).",
+      "value": "S2 KEY_FLASH: GPIO0 - R12 470 Ω - S2 - GND",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 6 KEY; pads in nodemcu-pcb: R12.2 GPIO0, R12.1 = S2.1, S2.2 GND; top silk text 'FLASH'",
+      "quote": "GPIO0 / R12 470 / S2 / KEY_FLASH / GND"
+    },
+    {
+      "id": "F57",
+      "claim": "The RST button S1 connects nRST to ground through R11 (470 Ω).",
+      "value": "S1 KEY_RST/USER: nRST - R11 470 Ω - S1 - GND",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 6 KEY; pads in nodemcu-pcb: R11.2 NRST, R11.1 = S1.1, S1.2 GND; top silk text 'RST'",
+      "quote": "nRST / R11 470 / S1 / KEY_RST/USER / GND"
+    },
+    {
+      "id": "F58",
+      "claim": "R10, a 0 Ω link from GPIO16 to the RST button node, is not fitted; the schematic says to use it only for sleep mode.",
+      "value": "R10 0 Ω (NC), GPIO16 to S1/R11 node, 'Do not install'",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 6 KEY, R10 with callout; README 'Designator & Parameter' row 'R10(Do not install)'",
+      "quote": "R10 0(NC) / Use this resistor only in sleep mode"
+    },
+    {
+      "id": "F59",
+      "claim": "To wake from deep sleep GPIO16 must be connected to RST; GPIO16 then outputs low to reset the chip.",
+      "value": "Deep sleep: link GPIO16 to RST",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 2 ESP-12 CORE, note 'MATTERS NEEDING ATTENTION'",
+      "quote": "When you need to use the sleep mode,GPIO16 and RST should be connected, and GPIO16 will output LOW to reset the system at the time of wakeup."
+    },
+    {
+      "id": "F60",
+      "claim": "Espressif lists GPIO16's pin (XPD_DCDC) as the deep-sleep wake-up output, to be connected to the reset input.",
+      "value": "XPD_DCDC: deep-sleep wakeup (to EXT_RSTB); GPIO16",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 2-1, pin 8, PDF page 10 (printed page 5)",
+      "quote": "8 XPD_DCDC I/O Deep-sleep wakeup (need to be connected to EXT_RSTB); GPIO16"
+    },
+    {
+      "id": "F61",
+      "claim": "The maker's instruction says to use sleep, link RST to GPIO16 by hand or fit a 0 Ω resistor at R3, and not to use GPIO16 for anything else after that; it also says GPIO16 has no interrupt, PWM, I2C or One-wire and works only as plain input or output.",
+      "value": "Sleep: join RST and GPIO16 (instruction names R3); GPIO16 then unusable. GPIO16: no interrupt/PWM/I2C/One-wire",
+      "source": "nodemcu-instruction",
+      "locator": "Page 2, ATTENTION items 6 and 7 (Chinese; item 6 wraps after 'R3')",
+      "quote": "如果用户需要使用休眠功能，需要将 RST 与 GPIO16 直接连接。用户可自行连接这两个管脚，或在开发板 R3 位置焊接 0 欧姆的电阻。注意，使用休眠功能后，GPIO16 禁止使用。 / GPIO16 不支持中断、PWM、I2C 以及 One-wire 功能，只能作为普通输入/输出端口使用。"
+    },
+    {
+      "id": "F62",
+      "claim": "RX (GPIO3, D9) is driven by the CP2102's TXD through R6 (470 Ω), and TX (GPIO1, D10) goes straight to the CP2102's RXD.",
+      "value": "CP2102 pin 26 TXD - R6 470 Ω - RXD0 (GPIO3); CP2102 pin 25 RXD - TXD0 (GPIO1)",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 3 USB TO UART (rendered); pads in nodemcu-pcb: U2.26 NetR6_1 = R6.1, R6.2 RXD0, U2.25 TXD0",
+      "quote": "R6 470 RXD0 / TXD0 / RXD 25 / TXD 26"
+    },
+    {
+      "id": "F63",
+      "claim": "Two S8050 transistors let the CP2102's DTR and RTS lines pull RST and GPIO0, so uploads start without pressing buttons.",
+      "value": "DTR RTS -> RST GPIO0: 1 1 -> 1 1; 0 0 -> 1 1; 1 0 -> 0 1; 0 1 -> 1 0. VT1 to nRST, VT2 to GPIO0",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 3 USB TO UART, box 'AUTO PROGRAM CIRCUIT' and VT1/VT2 S8050",
+      "quote": "AUTO PROGRAM CIRCUIT / DTR RTS RST GPIO0 / 1 1 1 1 / 0 0 1 1 / 1 0 0 1 / 0 1 1 0 / VT1 S8050 / VT2 S8050"
+    },
+    {
+      "id": "F64",
+      "claim": "With the board plugged into a computer and its serial port closed, plugging or unplugging other USB devices on the computer resets the board; this does not happen on a plain USB charger or with the port open.",
+      "value": "USB-powered from a PC with the port closed: other USB plug events reset the board",
+      "source": "nodemcu-instruction",
+      "locator": "Page 2, ATTENTION item 3 (Chinese)",
+      "quote": "开发板的 USB 接口与计算机连接时，如果开发板的串口没有被打开，插拔计算机 USB 外设的操作会造成开发板复位。只有使用计算机供电且串口未被打开时会发生此问题，如果使用普通 USB 电源供电或计算机已经打开串口则不会发生此问题。"
+    },
+    {
+      "id": "F65",
+      "claim": "If an interrupted upload leaves the board unable to enter upload mode by itself, hold FLASH while plugging in the USB cable and upload again.",
+      "value": "Recovery: hold FLASH while connecting USB",
+      "source": "nodemcu-instruction",
+      "locator": "Page 2, ATTENTION item 5 (Chinese)",
+      "quote": "此时应当按住 FLASH 按键不放插入 USB 线缆，则可正常烧录固件。"
+    },
+    {
+      "id": "F66",
+      "claim": "A0 reaches the chip through a divider: R13 (220 kΩ, 1%) from the A0 pin to the ADC node and R14 (100 kΩ, 1%) from the ADC node to ground.",
+      "value": "ADC_EX (A0 pin) - R13 220 kΩ - ADC (TOUT) - R14 100 kΩ - GND",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 7 ADC (rendered); pads in nodemcu-pcb: R13.2 ADC_EX, R13.1 ADC, R14.2 ADC, R14.1 GND",
+      "quote": "ADC_EX / R13 220k(1%) / ADC / R14 100k(1%) / GND / Use 1% resistor here."
+    },
+    {
+      "id": "F67",
+      "claim": "The chip's ADC input (TOUT) takes 0 to 1.0 V and the ADC is 10-bit.",
+      "value": "TOUT 0 to 1.0 V; 10-bit SAR ADC",
+      "source": "esp8266ex-datasheet",
+      "locator": "Section 4.9 ADC and Table 4-9, PDF page 22 (printed page 17)",
+      "quote": "ESP8266EX is embedded with a 10-bit precision SAR ADC. / The input voltage range is 0 to 1.0 V when TOUT is connected to external circuit."
+    },
+    {
+      "id": "F68",
+      "claim": "With R13 and R14, the A0 pin covers about 0 to 3.2 V before the chip's ADC input reaches its 1.0 V limit.",
+      "value": "1.0 V x (220 kΩ + 100 kΩ) / 100 kΩ = 3.2 V (arithmetic on F66 and F67; no source prints 3.2 V)",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 7 ADC divider values, combined with esp8266ex-datasheet section 4.9 (F67)",
+      "quote": "R13 220k(1%) / R14 100k(1%)"
+    },
+    {
+      "id": "F69",
+      "claim": "The core warns that the bare ESP8266 ADC pin takes 0 to 1.0 V and that 3.3 V may harm the chip.",
+      "value": "Bare ADC 0 to 1.0 V; 3.3 V may harm the ESP8266",
+      "source": "arduino-reference",
+      "locator": "Analog input (doc/reference.rst lines 93 to 97)",
+      "quote": "To read external voltage applied to ADC pin, use analogRead(A0). Input voltage range of bare ESP8266 is 0 — 1.0V, however some boards may implement voltage dividers. To be on the safe side, <1.0V can be tested. If e.g. 0.5V delivers values around ~512, then maximum voltage is very likely to be 1.0V and 3.3V may harm the ESP8266."
+    },
+    {
+      "id": "F70",
+      "claim": "Calling analogRead() too often stops Wi-Fi working.",
+      "value": "Frequent analogRead() breaks Wi-Fi; results may be cached 5 ms",
+      "source": "arduino-reference",
+      "locator": "Analog input NOTE (doc/reference.rst lines 85 to 87)",
+      "quote": "Calling analogRead() too frequently causes WiFi to stop working."
+    },
+    {
+      "id": "F71",
+      "claim": "EN is the chip-enable input: high runs the chip, low switches it off.",
+      "value": "CHIP_EN: high on, low off",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 2-1, pin 7, PDF page 10 (printed page 5)",
+      "quote": "7 CHIP_EN I Chip Enable High: On, chip works properly Low: Off, small current consumed"
+    },
+    {
+      "id": "F72",
+      "claim": "RST is the chip's reset input and is active low.",
+      "value": "EXT_RSTB: external reset, active low",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 2-1, pin 32, PDF page 10 (printed page 5)",
+      "quote": "32 EXT_RSTB I External reset signal (Low voltage level: active)"
+    },
+    {
+      "id": "F73",
+      "claim": "USB 5 V passes the Schottky diode D1 to become the Vin net, which feeds the NCP1117 3.3 V regulator U4; the Vin pin is on the regulator side of the diode.",
+      "value": "VDDUSB - D1 (anode to cathode) - VDD5V (J1 pin 15 'Vin') - U4 VIN; U4 VOUT = VDD3V3",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 4 POWER (rendered); pads in nodemcu-pcb: D1.1 VDDUSB, D1.2 VDD5V, U4.3 VDD5V, U4.2 VDD3V3, U4.1 GND",
+      "quote": "VDDUSB / D1 / 1N5819/SS14/S4(SOD_323) / VDD5V / U4 NCP1117ST33T3G / VIN 3 / VOUT 2 / GND/ADJ 1 / VDD3V3"
+    },
+    {
+      "id": "F74",
+      "claim": "The schematic's power note rates the 3.3 V supply at 800 mA working output and gives a maximum supply voltage of 20 V.",
+      "value": "Working Output 3.3 V 800 mA; Working Current Limit 1000 mA; Max Current 1000 mA; Max Supply Voltage 20 V; Dropout 1.2 V at 800 mA",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 4 POWER, text block below the circuit",
+      "quote": "Working Output: 3.3V 800mA / Working Current Limit: 1000mA / Max Current: 1000mA / Max Supply Voltage: 20V / Voltage Dropout:1.2V@800mA"
+    },
+    {
+      "id": "F75",
+      "claim": "The bottom silkscreen prints 'Vin:5-12V DC' and '3V3:OUT@500mA'.",
+      "value": "Vin 5 V to 12 V DC; 3V3 output 500 mA",
+      "source": "nodemcu-pcb",
+      "locator": "Texts6, layer 34 (bottom overlay), two texts near the USB end; same in the rendered .GBO of nodemcu-gerber-v4",
+      "quote": "'Vin:5-12V DC' / '3V3:OUT@500mA'"
+    },
+    {
+      "id": "F76",
+      "claim": "The maker's instruction forbids a supply above 5 V and forbids connecting the GPIO directly to 5 V parts; a level shifter is needed, or irreversible damage may result.",
+      "value": "Supply no more than 5 V; no 5 V signals on GPIO",
+      "source": "nodemcu-instruction",
+      "locator": "Page 2, ATTENTION item 8 (Chinese; the second sentence wraps after '连')",
+      "quote": "不得对开发板输入超过 5V 以上的电源电压，也不得将开发板 GPIO 直接连接到 5V 电平的外设上。如果需要连接，需要电平转换电路，否则可能造成不可逆转的损坏。"
+    },
+    {
+      "id": "F77",
+      "claim": "The NCP1117's absolute maximum input voltage is 20 V, and above 12 V input its output must stay at or below 1.0 A.",
+      "value": "Vin maximum 20 V; output <= 1.0 A with Vin > 12 V",
+      "source": "ncp1117-datasheet",
+      "locator": "MAXIMUM RATINGS table and note 3, page 2",
+      "quote": "Input Voltage (Note 1) Vin 20 V / 3. The regulator output current must not exceed 1.0 A with Vin greater than 12 V."
+    },
+    {
+      "id": "F78",
+      "claim": "The 3.3 V NCP1117 is specified to regulate from 4.75 V to 10 V input at 0 to 800 mA, with at most 1.20 V dropout at 800 mA and a current limit of at least 1000 mA.",
+      "value": "3.3 V version: Vin 4.75 V to 10 V, Iout 0 to 800 mA; dropout max 1.20 V at 800 mA; current limit min 1000 mA",
+      "source": "ncp1117-datasheet",
+      "locator": "ELECTRICAL CHARACTERISTICS, page 3: Output Voltage 3.3 V row, Dropout Voltage, Output Current Limit",
+      "quote": "3.3 V (Vin = 5.3 V, Iout = 10 mA, TA = 25 °C) (Vin = 4.75 V to 10 V, Iout = 0 mA to 800 mA) / Dropout Voltage ... (Iout = 800 mA) ... 1.20 V / Output Current Limit (Vin−Vout = 5.0 V, TA = 25°C, Note 6) Iout 1000 1500 2200 mA"
+    },
+    {
+      "id": "F79",
+      "claim": "On this board the CP2102 runs from the 3.3 V rail (its VDD and REGIN pins are both on 3.3 V), the self-powered mode, which needs 3.0 V to 3.6 V.",
+      "value": "CP2102 self-powered 3.0 to 3.6 V; on NodeMCU U2 pins 6 (VDD) and 7 (REGIN) on VDD3V3, pin 8 VBUS on VDDUSB",
+      "source": "cp2102-datasheet",
+      "locator": "Page 1, Supply Voltage; board wiring from nodemcu-pcb pads U2.6 VDD3V3, U2.7 VDD3V3, U2.8 VDDUSB",
+      "quote": "Supply Voltage - Self-powered: 3.0 to 3.6 V - USB bus powered: 4.0 to 5.25 V"
+    },
+    {
+      "id": "F80",
+      "claim": "Each ESP8266EX pin can drive at most 12 mA.",
+      "value": "IMAX 12 mA",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 5-1 Electrical Characteristics, I/O, PDF page 24 (printed page 19)",
+      "quote": "IMAX - - - 12 mA"
+    },
+    {
+      "id": "F81",
+      "claim": "An input reads low below 0.25 x the I/O supply and high above 0.75 x the I/O supply, and an input must not go above 3.6 V.",
+      "value": "VIL -0.3 V to 0.25 VIO; VIH 0.75 VIO to 3.6 V; VOL max 0.1 VIO; VOH min 0.8 VIO",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 5-1 Electrical Characteristics, I/O, PDF page 24 (printed page 19)",
+      "quote": "VIL - –0.3 - 0.25 VIO / VIH 0.75 VIO 3.6 / VOL - - - 0.1 VIO / VOH 0.8 VIO -"
+    },
+    {
+      "id": "F82",
+      "claim": "The ESP-12E's recommended supply is 3.0 V to 3.6 V (3.3 V typical); its 'absolute maximum' table gives the supply as +3.0 to +3.6 V; its input-high limit is VDD + 0.3 V.",
+      "value": "Recommended VDD 3.0 / 3.3 / 3.6 V; absolute maximum row 'Supply Voltage +3.0 to +3.6 V'; VIH max VDD+0.3",
+      "source": "esp-12e-datasheet",
+      "locator": "Tables 7, 8 and 9, page 14 (images, read rendered)",
+      "quote": "Supply Voltage | IPC/JEDEC J-STD-020 | +3.0 to +3.6 | V / Supply voltage | VDD | 3.0 | 3.3 | 3.6 | V / Input logic level high | VIH | 0.75VDD | | VDD+0.3 | V"
+    },
+    {
+      "id": "F83",
+      "claim": "The ESP-12E module is 16 mm x 24 mm x 3 mm with 22 pads at 2 mm pitch.",
+      "value": "16 x 24 x 3 mm; pad 0.9 x 1.7 mm; pitch 2 mm; 22 pins",
+      "source": "esp-12e-datasheet",
+      "locator": "Table 5 Dimension of ESP-12E WiFi Module, page 11; '22 pin counts', page 7",
+      "quote": "Length Width Height PAD Size(Bottom) Pin Pitch 16 mm 24mm 3 mm 0.9 mm x 1.7 mm 2mm / There are altogether 22 pin counts"
+    },
+    {
+      "id": "F84",
+      "claim": "The CP2102 is a QFN-28 package, 5 x 5 mm and at most 1.00 mm tall.",
+      "value": "QFN-28, D = E = 5.00 mm, A 0.80 / 0.90 / 1.00 mm",
+      "source": "cp2102-datasheet",
+      "locator": "Table 10 QFN-28 Package Dimensions, page 13",
+      "quote": "A 0.80 0.90 1.00 / D 5.00 BSC. / E 5.00 BSC."
+    },
+    {
+      "id": "F85",
+      "claim": "The NCP1117 in SOT-223 has pin 1 adjust/ground, pin 2 output, pin 3 input, with the tab on the output.",
+      "value": "SOT-223: 1 Adjust/Ground, 2 Output, 3 Input, tab = pin 2",
+      "source": "ncp1117-datasheet",
+      "locator": "Page 1, package and pin list",
+      "quote": "Pin: 1. Adjust/Ground 2. Output 3. Input Heatsink tab is connected to Pin 2."
+    },
+    {
+      "id": "F86",
+      "claim": "The schematic's parts list names the micro-USB socket U3, the two PTS 820 tactile switches S1 and S2, the NCP1117ST33T3G regulator U4 (SOT-223), two S8050 transistors and the 100 µF tantalum C2.",
+      "value": "U3 USB_Micro_5S_B; S1 KEY_RST/USER and S2 KEY_FLASH, SMT_SW_PTS_820; U4 NCP1117ST33T3G SOT-223; VT1, VT2 S8050 SOT-23; C2 100uF TAJB107M006RNJ, tantalum case B",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 9, Bill of Materials (Creation Date 2015/5/14)",
+      "quote": "USB_MICRO _5S_B ... U3 USB micro female SMT with 4 fixed foot 1 / SMT_SW_PTS_820 ... S1 SMT Tactile ?Switch PTS 820 Series 1 / ... S2 SMT Tactile ?Switch PTS 820 Series 1 / SOT-223 NCP1117ST33T3G NCP1117 U4 / SMT_TRIODE_NPN ... VT1, VT2 Surface mount NPN transistor, package SOT-23 / 100uF TAJB107M006RNJ ... C2 Capacitor, SM Tantalum; Body 3.5 x 2.8 mm (LxW typ)"
+    },
+    {
+      "id": "F87",
+      "claim": "D1 is a Schottky diode named 1N5819/SS14/S4 in a SOD-323 footprint.",
+      "value": "D1 1N5819/SS14/S4 (SOD_323), footprint SMT_DIODE_SOD_323",
+      "source": "nodemcu-schematic",
+      "locator": "Sheet 4 POWER and sheet 9 BOM row D1; nodemcu-pcb Components6 D1 pattern SMT_DIODE_SOD_323",
+      "quote": "SMT_DIODE _SOD_323 1N5819/SS14/S 4(SOD_323) SMT_DIODE_S CHOTTKY_SOD _323 D1 Surface mount schottky diode SOD- 323(0805) Package"
+    },
+    {
+      "id": "F88",
+      "claim": "The README's part list gives C2 as 100 µF, 6.3 V, case B, and D1 as a 40 V, 1 A Schottky in SOD-123.",
+      "value": "C2 100uF ±10% 6.3V Case B 3528; D1 SOD-123 40V 1A VF 0.45V at 1A",
+      "source": "nodemcu-repo",
+      "locator": "README.md, 'Designator & Parameter' table, rows C2 and D1",
+      "quote": "|C2 |100uF(107) ±10% 6.3V Case B 3528| / |D1|SOD-123 40V,1A,VF=0.45V@1A|"
+    },
+    {
+      "id": "F89",
+      "claim": "In the PCB file the module, USB bridge, USB socket, regulator, buttons and LED sit on the top side, and both pin headers are placed on the bottom layer (pins pointing down).",
+      "value": "TOP: U1 (2765, 3642.752 mil, 0°), U2 (3126.96, 2454.33, 270°), U3 (3079.96, 2253.33, 180°), U4 (3130.96, 2857.33, 180°), S1 (2834.96, 2193.33, 270°), S2 (3324.96, 2193.33, 270°), LED1 (2918.96, 2546.33, 180°), D1 (2772.96, 2458.33, 270°), C2 (2790.96, 2857.33, 270°). BOTTOM: J1 (2629.96, 3723.33, 180°), J2 (3529.96, 3723.33, 180°)",
+      "source": "nodemcu-pcb",
+      "locator": "Components6/Data, fields SOURCEDESIGNATOR, PATTERN, X, Y, ROTATION, LAYER",
+      "quote": "SOURCEDESIGNATOR=U1 PATTERN=ESP_12_E_L X=2765mil Y=3642.752mil ROTATION= 0.00000000000000E+0000 LAYER=TOP / U3 PATTERN=USB_MICRO_5S_B X=3079.9606mil Y=2253.3268mil ROTATION= 1.80000000000000E+0002 LAYER=TOP / J1 PATTERN=THT_Male_P_1x15-2.54mm X=2629.9606mil Y=3723.3268mil ROTATION= 1.80000000000000E+0002 LAYER=BOTTOM / J2 X=3529.9606mil Y=3723.3268mil LAYER=BOTTOM"
+    },
+    {
+      "id": "F90",
+      "claim": "The PCB file gives body heights: headers 8.51 mm, module 2.75 mm, USB socket 2.67 mm, buttons 2.05 mm, tantalum capacitor 1.90 mm, regulator 1.65 mm, transistors 1.30 mm, diode 1.10 mm, CP2102 1.00 mm, LED 0.60 mm.",
+      "value": "J1/J2 335 mil (standoff -145 mil); U1 108.27 mil; U3 105.32 mil (standoff -24.61); S1/S2 80.71 mil (standoff -19.69); C2 74.80; U4 64.96; VT1/VT2 51.18; D1 43.31; U2 39.37; C7 31.1; LED1 23.62; 0402 parts 20.1 mil",
+      "source": "nodemcu-pcb",
+      "locator": "ComponentBodies6/Data, OVERALLHEIGHT and STANDOFFHEIGHT per component",
+      "quote": "J1 OVERALLHEIGHT 335mil STANDOFF -145mil / U1 OVERALLHEIGHT 108.2677mil / U3 OVERALLHEIGHT 105.315mil STANDOFF -24.6063mil / S1 OVERALLHEIGHT 80.7087mil / C2 OVERALLHEIGHT 74.8031mil / U4 OVERALLHEIGHT 64.9606mil / VT1 OVERALLHEIGHT 51.1811mil / D1 OVERALLHEIGHT 43.3071mil / U2 OVERALLHEIGHT 39.3701mil / LED1 OVERALLHEIGHT 23.622mil"
+    },
+    {
+      "id": "F91",
+      "claim": "The board outline is a 25.40 x 48.26 mm rectangle with 2.29 mm corner radii.",
+      "value": "Outline X ±12.70 mm, Y +11.43 to -36.83 mm in the Gerber frame; corner arcs radius 0.09 in = 2.286 mm",
+      "source": "nodemcu-gerber-v4",
+      "locator": "NODEMCU_DEVKIT_V1.0.GKO (format %FSLAX25Y25*%, %MOIN*%)",
+      "quote": "X-41000Y45000D02* G03* X-50000Y36000I0J-9000D01* ... X-50000Y-136000D02* Y36000D01* X-41000Y-145000D02* X41000D01* X50000Y-136000D02* Y36000D01*"
+    },
+    {
+      "id": "F92",
+      "claim": "Four unplated mounting holes, 2.92 mm across, sit at the corners, 20.83 mm apart across the board and 43.69 mm apart along it.",
+      "value": "Tool T5 0.115 in = 2.921 mm; holes at X ±0.41 in, Y +0.36 and -1.36 in = (±10.414, +9.144 / -34.544) mm Gerber frame = (±10.414, ±21.844) mm from the board centre",
+      "source": "nodemcu-gerber-v4",
+      "locator": "NODEMCU_DEVKIT_V1.0-RoundHoles-NonPlated.TXT (INCH,LZ, FILE_FORMAT=2:5); the same four circles are drawn in the .GKO",
+      "quote": "T5F00S00C0.11500 / T05 / X0041Y-0136 / X-0041 / Y0036 / X0041"
+    },
+    {
+      "id": "F93",
+      "claim": "The 30 header holes are 0.889 mm drills on two rows 22.86 mm apart at 2.54 mm pitch, the end pins 17.78 mm either side of the board centre.",
+      "value": "Tool T4 0.035 in = 0.889 mm; x ±11.43 mm; y +5.08 to -30.48 mm in the Gerber frame = ±17.78 mm from centre; 15 per row; pads 69 mil (1.753 mm) round (Pads6)",
+      "source": "nodemcu-gerber-v4",
+      "locator": "NODEMCU_DEVKIT_V1.0-RoundHoles-Plated.TXT, tool table and T04 block; pad size from nodemcu-pcb Pads6 'size 69.0x69.0 hole 35.0'",
+      "quote": "T4F00S00C0.03500 / T04 / X0045Y-012 / Y-011 / Y-01"
+    },
+    {
+      "id": "F94",
+      "claim": "Pin 1 of both headers is at the end away from the USB socket: J1 pin 1 at (-11.43, +17.78) mm and J2 pin 1 at (+11.43, +17.78) mm from the board centre, while the USB socket's signal pads are at y -19.56 mm.",
+      "value": "J1.1 (-11.430, +17.780); J1.15 (-11.430, -17.780); J2.1 (+11.430, +17.780); J2.15 (+11.430, -17.780); U3 pads y -19.558 (file frame, mm from centre, +y = module/antenna end)",
+      "source": "nodemcu-pcb",
+      "locator": "Pads6 positions converted to mm from the board centre (3079.9606, 3023.3268) mil",
+      "quote": "J1.1 X=2629.961 Y=3723.327 mil / J1.15 X=2629.961 Y=2323.327 / J2.1 X=3529.961 Y=3723.327 / U3.3 net=D_P X=3079.961 Y=2253.327"
+    },
+    {
+      "id": "F95",
+      "claim": "The micro-USB socket's two locating pegs are 0.70 mm holes 4.85 mm apart, 19.56 mm from the board centre; its shell legs are 0.70 mm plated slots 7.26 mm apart near the board end.",
+      "value": "T2 0.0275 in (0.699 mm) at (±2.426, -32.258) mm Gerber = (±2.426, -19.558) from centre; slots T3 0.02756 in at x ±3.632, y -34.70 to -35.10 mm Gerber = -22.00 to -22.40 from centre",
+      "source": "nodemcu-gerber-v4",
+      "locator": "RoundHoles-Plated.TXT tool T2 and SlotHoles-Plated.TXT",
+      "quote": "T2F00S00C0.02750 / T02 / X000955Y-0127 / X-000955 / T3F00S00C0.02756 / X00143Y-0136613G85Y-0138187 / X-00143Y-0136613G85Y-0138187"
+    },
+    {
+      "id": "F96",
+      "claim": "The Gerber files share the PCB file's origin, so the board centre sits 12.70 mm below the Gerber origin.",
+      "value": "Board6 ORIGIN (3079.9606, 3523.3268) mil; outline centre Y 3023.3268 mil, i.e. Gerber y = -12.70 mm",
+      "source": "nodemcu-pcb",
+      "locator": "Board6/Data ORIGINX, ORIGINY and outline vertices",
+      "quote": "'ORIGINX': '3079.9606mil', 'ORIGINY': '3523.3268mil'"
+    },
+    {
+      "id": "F97",
+      "claim": "The maker's pin map draws the board with pin 1 (A0 and D0) at the top and Vin and 3V3 at the bottom, A0's header on the left and D0's on the right; the USB socket is at the pin-15 end (F94), so it is at the bottom of the maker's view.",
+      "value": "Pin map: top = pin 1 end (antenna/module end); left column = J1 (A0...Vin); right column = J2 (D0...3V3)",
+      "source": "nodemcu-pinmap",
+      "locator": "PIN DEFINITION picture, whole drawing",
+      "quote": "A0 / RSV / RSV / ... / GND / Vin (left, top to bottom); D0 / D1 / ... / GND / 3V3 (right, top to bottom)"
+    },
+    {
+      "id": "F98",
+      "claim": "The maker asks for clear space around the antenna; anything close to it weakens Wi-Fi.",
+      "value": "Keep clearance near the antenna",
+      "source": "nodemcu-instruction",
+      "locator": "Page 2, ATTENTION item 2 (Chinese)",
+      "quote": "开发板天线附近请保持足够的净空区，否则会影响天线性能。"
+    },
+    {
+      "id": "F99",
+      "claim": "The core's own description of NodeMCU 1.0 lists a CP2102, an NCP1117, a blue LED on GPIO16 and a 220k/100k divider on the ADC input, and says the ESP-12E usually has an LED on GPIO2.",
+      "value": "CP2102; NCP1117; blue LED GPIO16; 220k/100k ADC divider; ESP-12E 'usually' LED on GPIO2",
+      "source": "arduino-boards-doc",
+      "locator": "NodeMCU 1.0 (ESP-12E Module) section (doc/boards.rst lines 315 to 328)",
+      "quote": "the board comes with a CP2102 onboard USB to serial adapter / The board also features a NCP1117 voltage regulator, a blue LED on GPIO16 and a 220k/100k Ohm voltage divider on the ADC input pin. The ESP-12E usually has a led connected on GPIO2."
+    },
+    {
+      "id": "F100",
+      "claim": "The core's NodeMCU 1.0 notes say flashing sometimes fails and is fixed by holding FLASH and RST, releasing FLASH, then RST.",
+      "value": "Hold FLASH + RST, release FLASH, release RST",
+      "source": "arduino-boards-doc",
+      "locator": "NodeMCU 1.0 (ESP-12E Module) section (doc/boards.rst line 322)",
+      "quote": "Sometimes flashing fails and you have to reset the board by holding down FLASH + RST, then releasing FLASH, then releasing RST."
+    },
+    {
+      "id": "F101",
+      "claim": "The core resets the board into upload mode by itself and resets it again after uploading.",
+      "value": "upload.resetmethod --before default_reset --after hard_reset",
+      "source": "arduino-boards-txt",
+      "locator": "boards.txt line 6150",
+      "quote": "nodemcuv2.upload.resetmethod=--before default_reset --after hard_reset"
+    },
+    {
+      "id": "F102",
+      "claim": "Ai-Thinker publishes two boards named NodeMCU-8266: version 1.0 with a CP2102 and version 1.2 with a CH340.",
+      "value": "'NodeMCU-8266 (1.0)-CP2102' and 'NodeMCU-8266 (1.2)-CH340'",
+      "source": "aithinker-esp8266-index",
+      "locator": "ESP8266 documentation table, development board rows",
+      "quote": "NodeMCU-8266 (1.0)-CP2102 / NodeMCU-8266 (1.2)-CH340"
+    },
+    {
+      "id": "F103",
+      "claim": "Ai-Thinker's NodeMCU-8266 V1.2 keeps the same header nets and the blue GPIO16 LED but uses a CH340G USB bridge with a 12 MHz crystal and adds an RGB LED driven from GPIO2, GPIO4 and GPIO5 through 470 Ω resistors.",
+      "value": "U3 CH340G, Y1 12MHz; U5 RGB5050 via R14/R15/R16 470R from GPIO2, GPIO4, GPIO5; LED1 BLUE on GPIO16 retained; J1/J2 as F19/F20 (J1 pin 2 = ADC)",
+      "source": "aithinker-nodemcu-v12",
+      "locator": "Single sheet (rendered): blocks USB TO UART, KEY/LED, 边框封装; title block",
+      "quote": "U3 CH340G / Y1 12MHz/10ppm / U5 RGB5050 / R15 470R R16 470R R14 470R GPIO2 GPIO4 GPIO5 / LED1 BLUE / V1.2 2020/1/2 Ai-Thinker NodeMCU-8266"
+    },
+    {
+      "id": "F104",
+      "claim": "Ai-Thinker's 'NodeMCU-8266 (1.0)-CP2102' file is an earlier print of the same NODE MCU DEVKIT V1.0 schematic.",
+      "value": "Same sheets and title blocks as nodemcu-schematic; BOM creation date 2015/3/3",
+      "source": "aithinker-nodemcu-v10",
+      "locator": "Sheet 1 title block; sheet 9 Bill of Materials header",
+      "quote": "NODE MCU DEVKIT V1.0 WWW.NODEMCU.COM DATE 25/01/2015 / Bill of Materials NODE MCU DEVKIT V1.0 ... Creation Date: 2015/3/3 16:07:47"
+    },
+    {
+      "id": "F105",
+      "claim": "The repository's 'new version' pin list maps D1 to GPIO4 and D2 to GPIO5, the reverse of the schematic, PCB, pin map and Arduino core.",
+      "value": "D1 GPIO4, D2 GPIO5 (other lines match: D0 GPIO16, D3 GPIO0, D4 GPIO2, D5 GPIO14, D6 GPIO12, D7 GPIO13, D8 GPIO15, D9 RXD0, D10 TXD0)",
+      "source": "nodemcu-pin-mapping-txt",
+      "locator": "Lines 2 and 3",
+      "quote": "D0 GPIO16 / D1 GPIO4 / D2 GPIO5 / D3 GPIO0"
+    },
+    {
+      "id": "F106",
+      "claim": "The repository holds four Gerber sets (V1 to V4) and a second PCB file named OFFSET.",
+      "value": "NODEMCU_DEVKIT_V1.0_GERBER_V1.rar, _V2.rar, _V3.rar, _V4.rar; NODEMCU_DEVKIT_V1.0_OFFSET.PcbDoc",
+      "source": "nodemcu-repo",
+      "locator": "Repository tree at commit 7cb0a33 (GitHub tree API)",
+      "quote": "NODEMCU_DEVKIT_V1.0_GERBER_V1.rar / NODEMCU_DEVKIT_V1.0_GERBER_V2.rar / NODEMCU_DEVKIT_V1.0_GERBER_V3.rar / NODEMCU_DEVKIT_V1.0_GERBER_V4.rar / NODEMCU_DEVKIT_V1.0_OFFSET.PcbDoc"
+    },
+    {
+      "id": "F107",
+      "claim": "The NodeMCU design files are released under the MIT licence by the NODE MCU TEAM.",
+      "value": "MIT, Copyright (c) 2014 NODE MCU TEAM, Vowstar",
+      "source": "nodemcu-license",
+      "locator": "LICENSE, lines 1 and 3",
+      "quote": "The MIT License (MIT) / Copyright (c) 2014 NODE MCU TEAM, Vowstar"
+    },
+    {
+      "id": "F108",
+      "claim": "The instruction sheet itself carries the MIT licence line.",
+      "value": "© NODE MCU TEAM, License: MIT License",
+      "source": "nodemcu-instruction",
+      "locator": "Page 1 header",
+      "quote": "© NODE MCU TEAM / License: MIT License"
+    },
+    {
+      "id": "F109",
+      "claim": "The README calls the board fully open source and designed in Altium Designer.",
+      "value": "Open hardware, Altium Designer, fully open-source",
+      "source": "nodemcu-repo",
+      "locator": "README.md, 'Pin map' section",
+      "quote": "It is designed by Altium Designer, and fully open–source. Now everyone can make their own NODEMCU."
+    },
+    {
+      "id": "F110",
+      "claim": "The Arduino core's pin files are licensed under the GNU Lesser General Public License 2.1 or later.",
+      "value": "LGPL-2.1-or-later",
+      "source": "arduino-nodemcu-pins",
+      "locator": "pins_arduino.h lines 8 to 11 (common.h carries the same header; repository LICENSE is LGPL 2.1)",
+      "quote": "This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version."
+    },
+    {
+      "id": "F111",
+      "claim": "Espressif's ESP8266EX datasheet is copyright Espressif, all rights reserved.",
+      "value": "Copyright © 2025 Espressif Systems (Shanghai); all rights reserved",
+      "source": "esp8266ex-datasheet",
+      "locator": "Disclaimer and Copyright Notice, PDF page 31",
+      "quote": "Copyright © 2025 Espressif Systems (Shanghai) Co / All rights reserved"
+    },
+    {
+      "id": "F112",
+      "claim": "Ai-Thinker's ESP-12E datasheet is copyright Ai-Thinker, all rights reserved.",
+      "value": "Copyright © 2015 AI-Thinker team. All rights reserved",
+      "source": "esp-12e-datasheet",
+      "locator": "Page 1, Disclaimer and Copyright Notice",
+      "quote": "Copyright © 2015 AI-Thinker team. All rights reserved."
+    },
+    {
+      "id": "F113",
+      "claim": "The CP2102 datasheet is copyright Silicon Laboratories.",
+      "value": "Copyright © 2017 by Silicon Laboratories",
+      "source": "cp2102-datasheet",
+      "locator": "Page 1 header",
+      "quote": "Rev. 1.8 1/17 Copyright © 2017 by Silicon Laboratories"
+    },
+    {
+      "id": "F114",
+      "claim": "The ESP-12E's ADC pin takes 0 to 1 V and its GPIO16 pin can wake the chip from deep sleep.",
+      "value": "Pin 2 ADC 0-1 V, 0-1024; pin 4 IO16 deep-sleep wake",
+      "source": "esp-12e-datasheet",
+      "locator": "Table 3 Pin Descriptions, page 7",
+      "quote": "2 ADC A/D Conversion result.Input voltage range 0-1v,scope:0-1024 / 4 IO16 GPIO16; can be used to wake up the chipset from deep sleep mode."
+    },
+    {
+      "id": "F115",
+      "claim": "The CP2102 is rated for -40 °C to +85 °C.",
+      "value": "-40 to +85 °C",
+      "source": "cp2102-datasheet",
+      "locator": "Page 1, 'Temperature Range'",
+      "quote": "Temperature Range: –40 to +85 °C"
+    },
+    {
+      "id": "F116",
+      "claim": "The NCP1117 (non-I version) is rated for 0 °C to +125 °C ambient, and its data sheet is copyright onsemi (Semiconductor Components Industries).",
+      "value": "NCP1117 TA 0 to +125 °C; © Semiconductor Components Industries, LLC, 2017",
+      "source": "ncp1117-datasheet",
+      "locator": "MAXIMUM RATINGS, page 2 (temperature); page 1 footer (copyright)",
+      "quote": "Operating Ambient Temperature Range NCP1117 NCP1117I NCV1117 TA 0 to +125 −40 to +125 −40 to +125 °C / © Semiconductor Components Industries, LLC, 2017"
+    },
+    {
+      "id": "F117",
+      "claim": "The ESP-12F datasheet gives a 3.0 V to 3.6 V supply that must deliver more than 500 mA, with a 500 mA peak in continuous transmit; its electrical table gives 2.7 V to 3.6 V.",
+      "value": "Power supply 3.0 V to 3.6 V, typical 3.3 V, current > 500 mA; peak 500 mA; electrical table VDD 2.7 / 3.3 / 3.6 V; size 24 x 16 x 3 (±0.2) mm",
+      "source": "esp-12f-spec",
+      "locator": "Table 1.1 Product Specification, page 6 (printed 5); Electrical Characteristics, page 9 (printed 8). Separator characters in the PDF text are garbled ('˖', 'ˈ')",
+      "quote": "Size 24*16*3(±0.2)mm / Continuous Transmission=>Average˖~71mAˈPeak˖ 500mA / Power Supply Voltage 3.0V ~ 3.6VˈTypical 3.3VˈCurrent >500mA / Supply voltage VDD 2.7 3.3 3.6 V"
+    },
+    {
+      "id": "F118",
+      "claim": "The repository's Documents folder holds a data sheet for the SPX3819, a 500 mA low-dropout regulator, which no V1.0 schematic, BOM or PCB names.",
+      "value": "SPX3819 500 mA LDO, Rev E (Jun 5-07); not on any V1.0 schematic, BOM or PCB",
+      "source": "spx3819-repo-copy",
+      "locator": "Page 1 header; absence checked in nodemcu-schematic sheets 4 and 9 and nodemcu-pcb Components6",
+      "quote": "Jun 5-07 Rev E SPX3819 500mA, Low Noise LDO Voltage Regulator"
+    },
+    {
+      "id": "F119",
+      "claim": "The NodeMCU team's earlier DEVKIT V0.9 (ESP-12) is fully published too: its repository holds the Altium schematic and PCB files, a PDF print of the schematic, PCB and parts list, five Gerber sets (V1 to V5), the pin-map picture and a bill of materials.",
+      "value": "NODEMCU_ESP12.SchDoc; NODEMCU_ESP12.PcbDoc; Documents/NODEMCU_ESP12.PDF (3 pages: the whole schematic on one sheet, a PCB print, the BOM; heading 'NODE MCU ESP12', title block VER 0.9, DATE 20/11/2014; created 2014-12-28); Gerbers/NODEMCU_ESP12_GERBER_V1.rar to V5.rar; Documents/NODEMCU-DEVKIT-INSTRUCTION-EN.png (README line 16 caption 'Pin map with ESP-12.', line 18 the picture link); Documents/Bill of Materials-NODEMCU_ESP12.xlsx",
+      "source": "nodemcu-devkit-v09",
+      "locator": "Repository tree at master b0f19d6d1c49b6db4aef56ddba789a7f92f6ecce (GitHub tree API, 42 entries, not truncated); README.md line 16 (caption) and line 18 (picture link) for the pin-map picture; Documents/NODEMCU_ESP12.PDF page 1 top-left heading and title block, page 2 PCB print silk, page 3 BOM header",
+      "quote": "NODEMCU_ESP12.SchDoc / NODEMCU_ESP12.PcbDoc / Documents/NODEMCU_ESP12.PDF / Gerbers/NODEMCU_ESP12_GERBER_V1.rar / Gerbers/NODEMCU_ESP12_GERBER_V2.rar / Gerbers/NODEMCU_ESP12_GERBER_V3.rar / Gerbers/NODEMCU_ESP12_GERBER_V4.rar / Gerbers/NODEMCU_ESP12_GERBER_V5.rar / Documents/NODEMCU-DEVKIT-INSTRUCTION-EN.png / Documents/Bill of Materials-NODEMCU_ESP12.xlsx / Pin map with ESP-12. / ![SCH](https://raw.githubusercontent.com/nodemcu/nodemcu-devkit/master/Documents/NODEMCU-DEVKIT-INSTRUCTION-EN.png) / NODE MCU ESP12 / VER / DATE / 0.9 / 20/11/2014 / NODE MCU TEAM / NODEMCU / DEVKIT V0.9 / 05/12/2014 / Bill of Materials NODE MCU ESP12 / Creation Date: 2014/12/28 15:13:54"
+    },
+    {
+      "id": "F120",
+      "claim": "The V0.9 board's parts list names a CH340G USB-to-serial bridge as U2 and an SPX3819M5-L-3-3 500 mA low-noise regulator as U4.",
+      "value": "V0.9: U2 CH340G (SOP-16); U4 SPX3819M5-L-3-3 (SOT23-5), 500 mA LDO. Context for the 3V3 current conflict and the SPX3819 sheet in the V1.0 Documents folder (F118); it does not show where the V1.0 silk's '3V3:OUT@500mA' comes from.",
+      "source": "nodemcu-v09-bom",
+      "locator": "Sheet 'Bill of Materials-NODEMCU_ESP12', columns Comment | Description | Designator | Footprint, rows 19 (U2) and 21 (U4)",
+      "quote": "CH340G | CH340G USB to serial (UART) bridge | U2 | SOP-16 / SPX3819M5-L-3-3 | 500mA, Low-Noise LDO Voltage Regulator | U4 | SOT23-5"
+    },
+    {
+      "id": "F121",
+      "claim": "Espressif gives the ESP8266EX chip a typical 170 mA while transmitting 802.11b at +17 dBm and 50 mA while receiving 802.11b, measured with a 3.0 V supply at 25 °C and, for transmitting, a 50% duty cycle.",
+      "value": "TX 802.11b, CCK 11 Mbps, +17 dBm: 170 mA typical; RX 802.11b, -80 dBm: 50 mA typical. The chip only, not the module or the board.",
+      "source": "esp8266ex-datasheet",
+      "locator": "Section 5.2 RF Power Consumption and Table 5-3 Power Consumption, PDF page 25 (printed page 20)",
+      "quote": "Unless otherwise specified, the power consumption measurements are taken with a 3.0 V supply at 25 °C of ambient temperature. All transmitters’ measurements are based on a 50% duty cycle. / TX802.11 b, CCK 11 Mbps, POUT = +17 dBm - 170 - mA / Rx802.11 b, 1024 bytes packet length, –80 dBm - 50 - mA"
+    },
+    {
+      "id": "F122",
+      "claim": "In the SOT-223 package (U4 on this board is the SOT-223 NCP1117ST33T3G, F86) the NCP1117 has a junction-to-ambient thermal resistance of 160 °C/W on a minimum-size pad, and its internal thermal shutdown limits the die to about 175 °C; onsemi says proper heatsinking is needed to keep that shutdown from acting.",
+      "value": "Case 318H (SOT-223): RθJA 160 °C/W (minimum-size pad), RθJC 15 °C/W; thermal shutdown about 175 °C die temperature. Bears on Vin, where the maker allows no more than 5 V (F76) and the silk says 5-12 V (F75); no source links the two.",
+      "source": "ncp1117-datasheet",
+      "locator": "MAXIMUM RATINGS table, Case 318H (SOT-223) rows, and note 2, PDF page 2",
+      "quote": "Case 318H (SOT−223) / Thermal Resistance, Junction−to−Ambient, Minimum Size Pad RθJA 160 °C/W / 2. Internal thermal shutdown protection limits the die temperature to approximately 175°C. Proper heatsinking is required to prevent activation."
+    },
+    {
+      "id": "F123",
+      "claim": "Espressif's pin table gives GPIO2 (D4 on this board) the role of UART transmit output during flash programming, so a part on D4 can see serial data while the board is being flashed.",
+      "value": "Pin 14 GPIO2: 'UART TX during flash programming; GPIO2'",
+      "source": "esp8266ex-datasheet",
+      "locator": "Table 2-1 ESP8266EX Pin Definitions (continued), pin 14, PDF page 10 (printed page 5)",
+      "quote": "14 GPIO2 I/O UART TX during flash programming; GPIO2"
+    },
+    {
+      "id": "F124",
+      "claim": "On Ai-Thinker's NodeMCU-8266 V1.2 the auto-program transistor VT1 (S8050, driven from DTR through R10 12 kΩ) pulls EN, which has C8 1 µF to ground, where the V1.0 transistors pull RST and GPIO0 (F63); its RGB LED U5 (RGB5050) takes green on pin 1 from GPIO2, red on pin 2 from GPIO4 and blue on pin 3 from GPIO5, each through 470 Ω, with pins 4 to 6 to ground.",
+      "value": "V1.2: VT1 S8050, base via R10 12k from DTR, collector to EN; C8 1uF from EN to GND; VT2 S8050, base via R11 12k from RTS, collector to GPIO0. U5 RGB5050: pin 1 G via R14 470R from GPIO2, pin 2 R via R15 470R from GPIO4, pin 3 B via R16 470R from GPIO5; pins 4, 5, 6 to GND.",
+      "source": "aithinker-nodemcu-v12",
+      "locator": "Single sheet, rendered at zoom 5: USB TO UART block (VT1, VT2, C8, R10, R11) and KEY/LED block (U5, R14 to R16); Altium net bookmarks NLEN at VT1 pin 3 and NLGPIO0 at VT2 pin 3 as a cross-check",
+      "quote": "EN / C8 1uF / VT1 S8050 / R10 12k / DTR / VT2 S8050 / R11 12k / RTS / GPIO0 // U5 RGB5050 / G 1 / R 2 / B 3 / GND 4 / GND 5 / GND 6 / R14 470R GPIO2 / R15 470R GPIO4 / R16 470R GPIO5"
+    },
+    {
+      "id": "F125",
+      "claim": "The maker warns that the board has sharp parts and says not to touch its bare metal parts with a finger, both to avoid pricking the finger and because touching the metal can damage the board with static.",
+      "value": "Do not touch the bare metal parts: they are sharp, and static from a finger can damage the board",
+      "source": "nodemcu-instruction",
+      "locator": "Page 2, ATTENTION item 1, sentences 2 to 4 (Chinese; two of them wrap across lines in the PDF and the quote joins them)",
+      "quote": "开发板上包含尖锐物体，使用时应当十分小心以避免意外伤害。禁止用手指直接触摸开发板裸露金属部分，防止意外扎伤手指。另外直接触摸金属部分可能导致静电损坏开发板。"
+    }
+  ],
+  "conflictsBetweenSources": [
+    "Supply voltage on Vin. nodemcu-instruction p2 item 8 (F76): no supply above 5 V; nodemcu-pinmap labels the pin 'VIN 5V' (F28); bottom silkscreen in nodemcu-pcb Texts6 layer 34 and the .GBO (F75): 'Vin:5-12V DC'; nodemcu-schematic sheet 4 (F74): 'Max Supply Voltage: 20V', which is the NCP1117's absolute maximum input (ncp1117-datasheet p2, F77); the NCP1117 3.3 V version is characterised for 4.75 V to 10 V (p3, F78). The page follows the maker's 5 V (README rule 3: the safer value wins, the narrower range) for the recommended Vin, shows 20 V only as the regulator's absolute maximum, and lists 5-12 V and 20 V here. Heat backs the 5 V choice: the SOT-223 NCP1117 has 160 °C/W junction to ambient on a minimum-size pad, and its thermal shutdown limits the die to about 175 °C (F122).",
+    "Current from the 3V3 pins. Bottom silkscreen (F75): '3V3:OUT@500mA'; nodemcu-schematic sheet 4 (F74): 'Working Output: 3.3V 800mA', 'Max Current: 1000mA'; ncp1117-datasheet p3 (F78): current limit at least 1000 mA. The page follows 500 mA (README rule 3: the lower current wins); the module and USB bridge draw from the same rail, and no source says how much is left for the user. Context only: V0.9's regulator was the 500 mA SPX3819 (F120), and the SPX3819 sheet in the V1.0 Documents folder (F118) is the same file as V0.9's (Git blob 209a92d4be in both trees); no source says the V1.0 silk's 500 mA comes from it. The ESP8266EX alone draws 170 mA typical while transmitting 802.11b (F121).",
+    "Labels of J2 pins 12 and 13. The board's top silkscreen (nodemcu-pcb Texts6 layer 33 and the .GTO, F25) prints 'RX' and 'TX'; nodemcu-pinmap (F29) and nodemcu-schematic sheet 5 (F20) call them D9 and D10. The page follows the CAD silk for printed (recipe table: CAD silk first, then the maker's render or pin map); the pin-map names D9/D10 and the core constants D9 = 3, D10 = 1 (F31) are still valid in code.",
+    "J1 pins 2 and 3. nodemcu-pinmap (F28) and the top silkscreen (F24) call both 'RSV' (RESERVED); the bottom silkscreen (F26) calls both 'NC'; nodemcu-schematic sheet 5 (F19) and the PCB pad nets and copper (F21, F23) wire pin 2 to the ADC net, the chip's TOUT input (0 to 1.0 V, F67), bypassing the 220k/100k divider, and leave pin 3 with no net. Ai-Thinker's V1.2 (aithinker-nodemcu-v12) wires pin 2 the same way. The page follows the schematic and copper for what the pin does (README rule 3, the board file of the revision modelled) and prints 'RSV' as the label.",
+    "PWM on D0 (GPIO16). nodemcu-pinmap note (F30) and nodemcu-instruction item 7 (F61): no PWM on GPIO16; arduino-reference (F44) and arduino-generic-common digitalPinHasPWM (F37): PWM on pins 0 to 16. The page follows the Arduino core (README rule 3: the maker's code beats a PDF or printed mark for PWM pins; recipe Step 7: code and buses follow the code). The recipe's per-board note ('D0/GPIO16: no PWM') says otherwise; see recipeGaps. Interrupts agree: none on GPIO16 in both (F30, F45, F46).",
+    "LED_BUILTIN. arduino-nodemcu-pins (F42) and the default of the boards.txt Builtin Led menu (F43) make LED_BUILTIN GPIO2 (D4); the board's own LED (nodemcu-schematic sheet 6, F54) is on GPIO16 (D0), which the core calls LED_BUILTIN_AUX and offers as menu value 16. The only source for an LED on GPIO2 is arduino-boards-doc (F99: 'The ESP-12E usually has a led connected on GPIO2'); Ai-Thinker's ESP-12E schematic (esp-12e-datasheet p18, Figure 4) shows no LED. code follows the core (LED_BUILTIN = 2); the page should not state as fact that every module has a GPIO2 LED.",
+    "D1/D2 to GPIO. nodemcu-pin-mapping-txt (F105, 'new version'): D1 = GPIO4, D2 = GPIO5. nodemcu-schematic sheet 5 (F20), PCB pad nets (F22), bottom silkscreen (F27), nodemcu-pinmap (F29) and arduino-nodemcu-pins (F31): D1 = GPIO5, D2 = GPIO4. The page follows the core (README rule 3), which agrees with the schematic and copper.",
+    "Sleep link resistor. nodemcu-instruction item 6 (F61) says to fit a 0 Ω resistor at R3; nodemcu-schematic sheet 6 (F58) names R10 '0(NC)' with 'Use this resistor only in sleep mode', and R3 is the 12 kΩ EN pull-up on sheet 2 (F50, PCB R3.2 = EN). The page follows the schematic (README rule 3: part designators from the schematic of the revision modelled) and says R10.",
+    "USB-to-serial chip and extra LED. nodemcu-schematic (F16): CP2102; Ai-Thinker's NodeMCU-8266 V1.2 (aithinker-nodemcu-v12, F103) sold under the same name: CH340G with a 12 MHz crystal, plus an RGB LED on GPIO2, GPIO4 (default SDA) and GPIO5 (default SCL). Ai-Thinker's index lists both (F102). The page models the CP2102 board (recipe Boards table) and makes these banner items. The V1.2 also differs in its auto-program circuit: VT1 pulls EN (with C8 1 µF to ground), not RST; and its RGB LED is green on GPIO2, red on GPIO4 and blue on GPIO5, each through 470 Ω (F124).",
+    "Flash pins in DIO mode. arduino-reference Digital IO (doc/reference.rst lines 71 to 73): 'Note that some boards and modules (ESP-12ED, NodeMCU 1.0) also break out pins 9 and 11. These may be used as IO if flash chip works in DIO mode'; nodemcu-schematic sheet 5 (F19) breaks out all six flash lines (GPIO10, 9, 8, 11, 7, 6), and the ESP-12E wires GPIO9 to the flash /HOLD and GPIO10 to /WP (F35); arduino-generic-common (F37) still treats 6 to 11 as flash pins with no PWM. The page follows the recipe (Careful list: SD0 to SD3, CMD, CLK do not use) and README section 4 (pins wired to the module's flash are do-not-use).",
+    "Supply minimum and RAM. esp8266ex-datasheet Table 5-1 (F14, v7.1, 2025): 2.5 V to 3.6 V; esp-12e-datasheet Tables 1 and 8 (F82, 2015): 3.0 V to 3.6 V; esp-12f-spec (F117): 3.0 V to 3.6 V and, in its own electrical table, 2.7 V to 3.6 V. The page follows 3.0 V to 3.6 V for the module supply (README rule 3: the narrower range). RAM: esp8266ex-datasheet (F12): about 50 kB; esp-12e-datasheet p11: 'RAM size < 36kB ... around 36kB'. The page follows the newer Espressif figure (README rule 3, anything else: the newer dated document).",
+    "D1's package. nodemcu-schematic sheets 4 and 9 and the PCB footprint (F87): '1N5819/SS14/S4(SOD_323)', footprint SMT_DIODE_SOD_323; README 'Designator & Parameter' (F88): 'SOD-123 40V,1A,VF=0.45V@1A'. The page follows the schematic and PCB (README rule 3: part numbers from the BOM or schematic beat prose).",
+    "Module height. esp-12e-datasheet Table 5 (F83): 3 mm; nodemcu-pcb ComponentBodies6 (F90): U1 108.27 mil = 2.75 mm. The recipe names the module datasheet for module footprint and height ('ESP-12E 16 x 24 x 3 mm'), so the page uses 3 mm.",
+    "Schematic dates and versions. nodemcu-schematic: cover 25/01/2015 ver 1.0; sheet 2 20/11/2014 ver 1.0; sheets 3, 5, 6, 7 20/11/2014 ver 0.9; sheet 4 28/01/2015 ver 1.0; BOM 2015/5/14. Silkscreen date 14/02/2015 (F3). Instruction V1.0 2015-1-28. Ai-Thinker's print of the same schematic has a BOM dated 2015/3/3 (F104). All describe the same V1.0 nets; nothing on the page changes.",
+    "Gerber sets. The research map says the repository holds 'at least V1, V3 and V4'; the tree (F106) holds V1, V2, V3 and V4 plus NODEMCU_DEVKIT_V1.0_OFFSET.PcbDoc. Only V4 was read (recipe Geometry: use V4); its outline, holes and silk agree with the PcbDoc.",
+    "Board names. The repository names the boards DEVKIT V0.9 and V1.0 (F1, F5); sellers' 'v1', 'v2' and 'v3' have no primary definition, and the research map's 'v3 LoLin' (CH340G, wider, VU and GND in place of the RSV pins) has no primary source. Per the recipe decisions it is described in text only and is not modelled; no fact about it is stated here. V0.9 is fully published as well (F119) and used a CH340G and an SPX3819 regulator (F120); its README calls it history (F5), so the page models V1.0 and names V0.9 in text only.",
+    "Research map against Ai-Thinker's V1.2. The map says V1.2 has an RGB LED 'instead of the CP2102 and blue GPIO16 LED'; the V1.2 schematic (F103) keeps LED1 BLUE on GPIO16 and adds the RGB LED. The page follows the schematic.",
+    "Research map against the CP2102 datasheet. The map cites 'VREGIN 4.0-5.25 V' (bus-powered); on this board the CP2102 is wired self-powered from 3.3 V (VDD and REGIN on VDD3V3), for which the datasheet gives 3.0 V to 3.6 V (F79). The page follows the board wiring."
+  ],
+  "alsoWorthKnowing": [
+    "Ai-Thinker's archived index (aithinker-esp8266-index, 2025-12-06) still lists the ESP-12E and its datasheet, so the research map's 'ESP-12E is no longer listed by AI-Thinker' is not borne out. The ESP-12F (esp-12f-spec p6) is 24 x 16 x 3 (±0.2) mm, 3.0 V to 3.6 V, average about 71 mA and peak 500 mA in continuous transmit; the page must not name it as a successor (recipe Pitfall 11).",
+    "The ESP8266EX datasheet's cover recommends an upgraded model for new designs; per recipe Pitfall 11 the page says only that the chip is NRND and must not name the suggested replacement.",
+    "esp8266ex-datasheet Table 4-7 (PDF page 21) lists four PWM interfaces of Espressif's own SDK (GPIO12, 15, 14, 4); the Arduino core's software PWM covers pins 0 to 16 (F44).",
+    "esp8266ex-datasheet UART note (PDF page 21, printed 16): at power-up UART0 prints boot messages at 74880 baud with a 26 MHz crystal (115200 with 40 MHz): 'if the frequency of the crystal oscillator is 26 MHz, then the baud rate for printing is 74880.'",
+    "The core says ESP.getVcc() needs the ADC pin kept unconnected (arduino-reference, Analog input); on this board the ADC pin is always tied to the R13/R14 divider (F66).",
+    "arduino-boards-doc 'Generic ESP8266 Module' says stable use of the ESP8266 needs a 3.3 V supply of at least 250 mA; the ESP-12F datasheet gives a 500 mA peak. No NodeMCU document states the board's current draw.",
+    "esp8266ex-datasheet Table 5-1 gives ESD ratings of 2 kV (HBM) and 0.5 kV (CDM).",
+    "Besides the pin labels, the top silkscreen prints only 'RST', 'FLASH', 'NODEMCU', 'DEVKIT', '14/02/2015' and a short code '6buE6ZSQ' (Texts6 layer 33). Part designators sit on mechanical layer 69 and part comments are hidden (Components6 COMMENTON=FALSE for every part), so no designator or part number is printed.",
+    "Part temperature ratings: CP2102 -40 to +85 °C (F115), NCP1117 0 to +125 °C (F116), ESP8266EX -40 to 125 °C (esp8266ex-datasheet Table 5-1), ESP-12F -20 to 85 °C (esp-12f-spec p6).",
+    "The bottom silkscreen artwork in the V4 .GBO also carries an open source hardware logo and 'WWW.NODEMCU.COM' (seen in the render; 'WWW.NODEMCU.COM' is a Texts6 layer 34 text).",
+    "The repository's Documents folder holds datasheets for CP2102 (Rev 1.6), NCP1117ST33T3G, SS14, PTS820, a TS-015 button and the SPX3819 500 mA regulator (spx3819-repo-copy). No schematic, BOM or PCB of V1.0 names the SPX3819 or TS-015; it may relate to the silkscreen's '3V3:OUT@500mA', but no source says so. The V0.9 parts list names the SPX3819 as that board's regulator U4 (F120), and both repositories hold the same SPX3819 file (Git blob 209a92d4be).",
+    "The PCB file marks 'ANTENNA AREA' and 'CUTOUT POLYGON' texts on mechanical layer 69 at the module's antenna end (Texts6), the keep-out the instruction's antenna note (F98) refers to.",
+    "The core's boot table (arduino-boards-doc, boot messages) reads GPIO15 0 V, GPIO0 0 V, GPIO2 3.3 V = UART bootloader; GPIO15 0 V, GPIO0 3.3 V, GPIO2 3.3 V = boot sketch; GPIO15 3.3 V = SDIO mode, and notes 'GPIO2 is used as TX output and the internal Pullup is enabled on boot.' Espressif's pin table agrees: GPIO2 is 'UART TX during flash programming' (F123), so a part on D4 can see serial data during an upload.",
+    "README flashing advice (nodemcu-repo): 'Please use DIO mode and 32M flash size option, and flash latest firmware to 0x00000. Before flashing firmware, please hold FLASH button, and press RST button once.'",
+    "The CP2102 supports 300 bps to 1 Mbps (cp2102-datasheet p1).",
+    "The old-version pin list in the repository (旧版本管脚对应关系.txt) is the V0.9 mapping D0 GPIO16, D1 GPIO1 TXD0, D2 GPIO3 RXD0, D3 GPIO12 ... D12 GPIO1 TXD0; it does not apply to V1.0."
+  ],
+  "leftOut": [
+    "Board thickness: no NodeMCU document states it. Board6 holds only Altium's default layer stack (12.6 mil core, total about 0.41 mm), which is not a board thickness. The recipe says assume 1.6 mm and say so.",
+    "Total current for all pins together: not specified by Espressif (esp8266ex-datasheet) or NodeMCU; only 12 mA per pin (F80). Limits row: 'Not specified by Espressif'.",
+    "Absolute maximum voltage on a GPIO pin: esp8266ex-datasheet has no absolute maximum ratings table, only VIH max 3.6 V (F81); esp-12e-datasheet Table 7 gives only the supply. Absolute-maximum row for pins: 'Not specified by Espressif'; the recommended row carries 3.6 V and the maker's 'no 5 V' (F76).",
+    "Board operating temperature: no NodeMCU statement; only part ratings (F115, F116).",
+    "Whether USB and Vin may be connected at the same time: no maker statement. The schematic shows only that D1 sits between USB 5 V and Vin (F73).",
+    "How much 3.3 V current is left for the user after the module and CP2102: not stated anywhere. Only the chip's own draw is stated: 170 mA typical while transmitting 802.11b (F121); no NodeMCU source gives the board's total or what is left for the user.",
+    "Board power consumption and deep-sleep current of the whole board: not stated by NodeMCU.",
+    "Whether the ESP-12E carries its own LED on GPIO2: no Ai-Thinker document shows one; only the core's documentation says 'usually' (F99).",
+    "I2C on GPIO16 in the Arduino core: no core file or document states it either way; only the maker's pin map says no I2C on D0 (F30).",
+    "The micro-USB socket's body outline and whether it passes the board edge: ComponentBodies6 stores outline vertices in binary and they were not decoded here; the board edge is at y -24.13 mm, the shell slots end at -22.40 mm (F95). Read it with the position tool.",
+    "The A0 range in words: no source prints '3.2 V'; F68 is arithmetic from the divider values (F66) and the TOUT range (F67), as the recipe's per-board note does.",
+    "Anything about the 'v3 LoLin' layout, the CH340G's own datasheet and the RGB LED's part data: not needed for the modelled board and not opened (the CH340G and RGB5050 are named only from aithinker-nodemcu-v12).",
+    "Mask colour in words: no document states it; only the maker's photo shows it (F18)."
+  ],
+  "notesForBuilder": [
+    "ORIENTATION: run `tools/positions/altium.py NODEMCU_DEVKIT_V1.0.PcbDoc --top up` (file https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/NODEMCU_DEVKIT_V1.0.PcbDoc, Altium binary OLE, mil). Reason: the USB is at the file's -y edge and the maker's pin map has pin 1 at the top and the pin-15/USB end at the bottom (F94, F97), which is the recipe's '--top up' case and README section 2. Answer 5 ('top ... nearer the USB plug') was given for boards where the axis and picture rules clash; here they do not, so it is not applied. If the coordinator reads Answer 5 as general, it would be --top down. The tools/positions/ folder does not exist in the repository yet.",
+    "Holes: `tools/positions/gerber.py --outline NODEMCU_DEVKIT_V1.0.GKO --drill NODEMCU_DEVKIT_V1.0-RoundHoles-NonPlated.TXT --top up` from NODEMCU_DEVKIT_V1.0_GERBER_V4.rar (unpack with libarchive-c). Use the NonPlated file: it holds exactly the four Ø2.921 mm mounting holes; the Plated file holds vias (T1), USB pegs (T2) and header holes (T4). Expected: board holes at (±10.414, ±21.844) mm from centre in the file frame (F92).",
+    "Anchors to check the tool against: outline 25.40 x 48.26 mm, r 2.286 (F17, F91); board centre (3079.9606, 3023.3268) mil, 12.70 mm below the Gerber origin (F96); header rows x ±11.43, end pins ±17.78 mm (F93); USB pegs ±2.426 mm at -19.558 mm (F95). All match the recipe's anchors.",
+    "Mirror check (README 2): with --top up, pin 1 of both headers is at -x (top); J1 (A0...Vin) must be on the left (+z) and J2 (D0...3V3) on the right (-z), as in the pin map and the top silkscreen render; the USB socket and the RST/FLASH buttons are at +x (bottom), RST on the J1 side, FLASH on the J2 side (S1 at file x -6.2 mm, S2 at +6.2 mm).",
+    "Headers J1 and J2 are on the BOTTOM layer in the file (F89): write style male-down without face, as the recipe says. Header height 335 mil = 8.51 mm (F90).",
+    "J1, pin 1 to 15 (name / printed / code / category / warning / facts): 1 A0 / A0 / A0 (= 17) / analog, tags analog-in / careful: through 220k/100k, takes about 0 to 3.2 V, never the chip's 1.0 V figure (F19 F24 F28 F33 F66 F67 F68). 2 RSV / RSV / no own number (analogRead(A0) reads this same node) / analog (it can only be the chip's ADC input) / do-not-use: wired straight to TOUT, 0 to 1.0 V, bypassing the divider; 3.3 V may harm the chip (F21 F23 F67 F69). 3 RSV / RSV / none / nc (F21). 4 GPIO10 / SD3 / 10 / digital / do-not-use: flash /WP (F34 F35 F36). 5 GPIO9 / SD2 / 9 / digital / do-not-use: flash /HOLD. 6 SD1 / SD1 / 8 / digital / do-not-use: flash DI. 7 CMD / CMD / 11 / digital / do-not-use: flash /CS. 8 SD0 / SD0 / 7 / digital / do-not-use: flash DO. 9 CLK / CLK / 6 / digital / do-not-use: flash CLK. 10 GND / ground. 11 3V3 / power (regulator output, 500 mA per silk, F75). 12 EN / control, 12k pull-up (F50 F71). 13 RST / control, 12k pull-up, RST button and auto-reset (F50 F57 F63 F72). 14 GND / ground. 15 Vin / power: USB 5 V after D1, regulator input, maker says no more than 5 V (F73 F76).",
+    "J2, pin 1 to 15: 1 GPIO16 / D0 / 16 / digital, tags pwm (core) / careful: blue LED1 lights when low; deep-sleep wake needs a link to RST (R10 not fitted); no interrupt; pull-down only (F20 F25 F44 F45 F47 F54 F58 F59). 2 GPIO5 / D1 / 5 / digital, buses I2C SCL (default) / tags pwm, interrupt (F31 F38). 3 GPIO4 / D2 / 4 / digital, buses I2C SDA (default) / tags pwm, interrupt. 4 GPIO0 / D3 / 0 / digital / careful: boot pin, FLASH button, 12k pull-up, low at reset enters flash mode (F49 F50 F56). 5 GPIO2 / D4 / 2 / digital / careful: boot pin, must be high at reset, 12k pull-up; LED_BUILTIN; Serial1 TX (F41 F42 F49). 6 3V3 / power. 7 GND. 8 GPIO14 / D5 / 14 / digital, SPI SCK default (F39). 9 GPIO12 / D6 / 12 / SPI MISO. 10 GPIO13 / D7 / 13 / SPI MOSI; Serial RX after swap. 11 GPIO15 / D8 / 15 / careful: boot pin, must be low at reset, 12k pull-down; SPI SS default (F39 F49 F50). 12 GPIO3 / RX (pin map D9) / 3 / digital with Serial RX default / careful: driven by the CP2102 through R6 470 Ω (F25 F40 F62). 13 GPIO1 / TX (pin map D10) / 1 / digital with Serial TX default / careful: wired to the CP2102 RXD; must not be pulled low at power-up (F51 F62). 14 GND. 15 3V3. Interrupt tag: every header GPIO except 16 and the flash pins (F45); pwm: 0 to 16 except 6 to 11 (F37 F44). None is 5v-tolerant (F76). D4 (GPIO2) is also a UART transmit output while the board is flashed (F123).",
+    "Pin naming: the recipe decision puts the printed name (D4) in printed and the GPIO number in code; the pin map gives a GPIO box for D0 to D10, SD3 and SD2 (F28 F29), so name = GPIOn there, printed = the top silkscreen text (F24 F25). For SD1, CMD, SD0, CLK the maker gives no GPIO name, so name = the pin-map label; code comes from the chip datasheet (F34). printed for J2 pins 12 and 13 is 'RX' and 'TX' (CAD silk), not D9/D10 (see conflicts).",
+    "Do not write 'A0 accepts 3.3 V': write about 3.2 V and say it comes from the divider. Do not quote the chip's 0 to 1.0 V for the A0 pin; it applies to J1 pin 2.",
+    "Limits table: absolute maximum: Vin 20 V labelled as the NCP1117's own maximum (F77) with a note that the maker allows only 5 V (F76); module supply row from esp-12e-datasheet Table 7 as printed; GPIO absolute maximum 'Not specified by Espressif'. Recommended: Vin up to 5 V (maker, F76), 3V3 supply 3.0 V to 3.6 V (F82), logic high up to 3.6 V (F81), A0 0 to about 3.2 V. Drive: 12 mA per pin (F80); total 'Not specified by Espressif'; 3V3 pin 500 mA (F75). Per recipe decisions, add that the board's parts may lower these.",
+    "Watch-out candidates, most damaging first: 1) 3.3 V logic, no 5 V on any pin (F76, F81); 2) Vin: no more than 5 V by the maker although the back says 5-12 V (F75 F76); 3) J1 pin 2 'RSV' goes straight to the 1.0 V ADC input, A0 takes about 3.2 V (F23 F66 to F69); 4) boot pins D3, D4, D8 and TX at power-up (F49 to F52); 5) SD3, SD2, SD1, CMD, SD0, CLK are the flash, do not use (F34 to F36); 6) D0/GPIO16: LED, no interrupt, sleep link (F30 F45 F54 F59). For 2), F122 gives a reason a beginner can see: the regulator's heat. Handling: the maker says not to touch the bare metal parts, which are sharp and can pass static to the board (F125).",
+    "provenanceNote items with two primary documents or a maker statement: USB chip CP2102 or CH340G, and an RGB LED on D1, D2 and D4 (F102 F103); the labels of the last two J2 pins (RX/TX on the CAD silk, D9/D10 on the pin map); Vin range (5 V instruction against 5-12 V silk). Banner source: 'This page follows NODE MCU DEVKIT V1.0 published by the NodeMCU Team {nodemcu-repo}.' The V1.2 also moves auto-program from RST to EN (F124).",
+    "Parts to draw: U1 ESP-12E as module plus can (16 x 24 x 3 mm, F83); U2 CP2102 chip (5 x 5, 1.0 mm, F84); U3 micro-USB (height 2.675 mm from F90; overhang to be read from the tool); U4 NCP1117 regulator (SOT-223, 1.65 mm); S1 RST and S2 FLASH buttons (PTS 820, 2.05 mm); LED1 blue 0603 (1.6 x 0.8 x 0.6, F55). D1 and C2 only if a watch-out names them; VT1/VT2 S8050 left out unless named. R13/R14 are passives: mention them in A0's text, do not draw.",
+    "sharedWith: GPIO16 -> LED1 (and R10 footprint); GPIO0 -> S2 FLASH and VT2; RST -> S1 and VT1; GPIO3 (RX) and GPIO1 (TX) -> U2 CP2102; A0 and J1 pin 2 -> R13/R14 divider; Vin -> D1 and U4; 3V3 -> U4 output.",
+    "Mask: black #1B2333 from the maker's photo only (F18); say so in the README. Silk #E9EDF5. Pads: header pads look tinned in the photo; no document states the finish.",
+    "Licences for the README: NodeMCU files MIT, 'Copyright (c) 2014 NODE MCU TEAM, Vowstar' (F107); Arduino core LGPL-2.1-or-later (F110); Espressif, Ai-Thinker, onsemi and Silicon Labs documents all rights reserved: link only (F111 to F113). Copy nothing.",
+    "Cite the NodeMCU files at commit 7cb0a330a25fad85e701c768ef46064c17d54446 and the core at 7d5a4cec8f4639177995bd15f583a922ecd2f793 (recipe Pitfall 13). For a person-readable link to a repository file the GitHub page https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/<path> exists (checked: HTTP 200 for NODEMCU_DEVKIT_V1.0.PDF).",
+    "ESP8266EX page numbers: the PDF has five front pages; locators give 'PDF page N (printed page N-5)'. The strapping statement is the note on PDF page 11, not page 28 (page 28 points to a separate 'ESP8266 Pin List' file).",
+    "Chinese quotes (instruction page 2) are exact; claims give the English meaning. Two items wrap across lines in the PDF; the quotes join them.",
+    "Aliases: 'NodeMCU 1.0' (core menu), 'NodeMCU DEVKIT V1.0', 'NodeMCU v2' (seller name, recipe), 'ESP-12E NodeMCU'. 'Amica' appears only in the research map's entry name; no opened source uses it."
+  ],
+  "secondPass": [
+    {
+      "id": "F1",
+      "verdict": "confirmed",
+      "note": "README.md lines 1 and 10 confirm DEVKIT V1.0, ESP-12-E, 32 Mbit (4 MB), but the README gives no reason for the choice and the 'only NodeMCU layout with a published schematic, PCB file, Gerbers, pin map and parts list' clause is false: the V0.9 repository (nodemcu-devkit-v09, tree at b0f19d6) publishes NODEMCU_ESP12.SchDoc, NODEMCU_ESP12.PcbDoc, Documents/NODEMCU_ESP12.PDF, Gerbers/NODEMCU_ESP12_GERBER_V1.rar to V5.rar, Documents/NODEMCU-DEVKIT-INSTRUCTION-EN.png and 'Bill of Materials-NODEMCU_ESP12.xlsx'. The recipe's reason is 'Pilot: complete published files' (community-clones.md, Boards); the V0.9 README says 'This is history. New board is NodeMCU-DEVKIT-V1.0' (F5). Reword the why to one of those.",
+      "fix": "Correction round 1: V1.0 README.md downloaded again at 7cb0a33 (1,886 B); line 1 'NodeMCU DEVKIT V1.0' and line 10 'It is an open hardware, with ESP-12-E core [32Mbits(4MBytes) flash version].' unchanged, so the quote stays. V0.9 tree listed again with the GitHub tree API at b0f19d6: it holds NODEMCU_ESP12.SchDoc, NODEMCU_ESP12.PcbDoc, Documents/NODEMCU_ESP12.PDF (opened: a 3-sheet schematic print titled 'NODE MCU ESP12'), Gerbers V1 to V5, NODEMCU-DEVKIT-INSTRUCTION-EN.png and the BOM, as the reader says. The false 'only NodeMCU layout with ...' clause is gone; the why now cites the recipe's Boards table and the V0.9 README's 'This is history' (F5), and V0.9's own files are new fact F119. Locator narrowed to lines 1 and 10.",
+      "recheck": "Round 1 recheck: V1.0 README.md fetched fresh at 7cb0a33 (1,886 B): line 1 'NodeMCU DEVKIT V1.0' and line 10 'It is an open hardware, with ESP-12-E core [32Mbits(4MBytes) flash version].', as quoted. The why holds: docs/recipes/community-clones.md line 18 (Boards) reads 'The NodeMCU team's DEVKIT V1.0 (the \"v2\" layout), from its published files' and 'Pilot: complete published files.'; V0.9 README.md at b0f19d6 line 4 'This is history.' and line 6 'New board is NodeMCU-DEVKIT-V1.0'. The false 'only NodeMCU layout' clause is gone. Nit outside the fact: the fix log above calls Documents/NODEMCU_ESP12.PDF 'a 3-sheet schematic print'; it is one schematic sheet, a PCB print and a BOM (see F119)."
+    },
+    {
+      "id": "F2",
+      "verdict": "confirmed",
+      "note": "Sheet 1 title block: 'NODE MCU DEVKIT V1.0', DATE 25/01/2015, VER 1.0, NODE MCU TEAM."
+    },
+    {
+      "id": "F3",
+      "verdict": "confirmed",
+      "note": "Texts6 layer 33, component-free texts 'NODEMCU' (-3.58, +8.05 mm), 'DEVKIT' (-4.12, +5.26), '14/02/2015' (-3.96, +3.76)."
+    },
+    {
+      "id": "F4",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 6095 and 6097 as quoted."
+    },
+    {
+      "id": "F5",
+      "verdict": "confirmed",
+      "note": "Quote is in README.md, but the ESP-12 sentence is line 14, not within 'lines 1 to 12': locator should be lines 4 to 14."
+    },
+    {
+      "id": "F6",
+      "verdict": "confirmed",
+      "note": "Sheet 9 BOM row U1 and sheet 2 symbol 'U1 ESP_12_E' as quoted."
+    },
+    {
+      "id": "F7",
+      "verdict": "confirmed",
+      "note": "Section 3.1.1 CPU, PDF page 12, as quoted."
+    },
+    {
+      "id": "F8",
+      "verdict": "confirmed",
+      "note": "Section 4.1 MCU, page 11: 'The CPU clock speed is 80MHz. It can also reach a maximum value of 160MHz.'"
+    },
+    {
+      "id": "F9",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 6110 to 6113."
+    },
+    {
+      "id": "F10",
+      "verdict": "confirmed",
+      "note": "Section 3, page 9, as quoted."
+    },
+    {
+      "id": "F11",
+      "verdict": "confirmed",
+      "note": "Lines 6151 and 6154 as quoted. The value's 'all 4MB' is loose: line 6311 adds 'nodemcuv2.menu.eesz.autoflash=Mapping defined by Hardware and Sketch'."
+    },
+    {
+      "id": "F12",
+      "verdict": "confirmed",
+      "note": "Section 3.1.2, PDF page 13, as quoted."
+    },
+    {
+      "id": "F13",
+      "verdict": "confirmed",
+      "note": "Table 1-1, PDF page 7 (printed 2), as quoted."
+    },
+    {
+      "id": "F14",
+      "verdict": "confirmed",
+      "note": "Table 5-1, PDF page 24 (printed 19): 'Working Voltage Value - 2.5 3.3 3.6 V'."
+    },
+    {
+      "id": "F15",
+      "verdict": "confirmed",
+      "note": "Cover PDF page 1 and revision history PDF page 3 as quoted."
+    },
+    {
+      "id": "F16",
+      "verdict": "confirmed",
+      "note": "Sheet 3 symbol U2 CP2102 and sheet 9 BOM row U2."
+    },
+    {
+      "id": "F17",
+      "verdict": "confirmed",
+      "note": "Board6 VX 2579.9606 to 3579.9606 mil, VY 2073.3268 to 3973.3268 mil (1000 x 1900 mil); layer 71 text '2.5400x4.8260cm'."
+    },
+    {
+      "id": "F18",
+      "verdict": "confirmed",
+      "note": "Photo shows a black board with both headers fitted, pins pointing down; the module is AI-Thinker 'ESP8266MOD'."
+    },
+    {
+      "id": "F19",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin on sheet 5 rendered at 6x: 1 ADC_EX (A0), 2 ADC, 3 'RESV' (red annotation text, no net label), 4 GPIO10 (SD_D3, D12), 5 GPIO9 (SD_D2, D11), 6 SPI_INT (SD_D1), 7 SPI_MOSI (SD_CMD), 8 SPI_MISO (SD_D0), 9 SPI_CLK (SD_CLK), 10 GND, 11 VDD3V3, 12 EN, 13 nRST, 14 GND, 15 VDD5V. Sheet 8 pad map lists no net for PAJ103."
+    },
+    {
+      "id": "F20",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin on sheet 5 rendered at 6x; all 15 positions match, including D9 RXD0 GPIO3 and D10 TXD0 GPIO1."
+    },
+    {
+      "id": "F21",
+      "verdict": "confirmed",
+      "note": "Pads6 decoded independently: J1.1 ADC_EX ... J1.3 no net ... J1.13 NRST, J1.15 VDD5V, all 69 mil pads, 35 mil holes."
+    },
+    {
+      "id": "F22",
+      "verdict": "confirmed",
+      "note": "Pads6 decoded independently: J2.1 GPIO16 to J2.15 VDD3V3 as listed."
+    },
+    {
+      "id": "F23",
+      "verdict": "confirmed",
+      "note": "Tracks6 layer 1, net ADC: (-11.430, 15.240) -> (-10.346, 14.156) -> (-9.042, 14.156) = R13.1; further ADC segments reach U1.2 at (-7.300, 13.733); R14.2 also on ADC."
+    },
+    {
+      "id": "F24",
+      "verdict": "confirmed",
+      "note": "Texts6 layer 33 at x = -9.525 mm, y +17.09 down to -18.82: A0, RSV, RSV, SD3, SD2, SD1, CMD, SD0, CLK, GND, 3V3, EN, RST, GND, Vin."
+    },
+    {
+      "id": "F25",
+      "verdict": "confirmed",
+      "note": "Texts6 layer 33 at x = +9.525 mm, y +18.44 down to -16.76: D0, D1, D2, D3, D4, 3V3, GND, D5, D6, D7, D8, RX, TX, GND, 3V3."
+    },
+    {
+      "id": "F26",
+      "verdict": "confirmed",
+      "note": "Texts6 layer 34 (mirrored) on the J1 side, y +17.20 down to -18.31: ADC, NC, NC, GPIO10, GPIO9, MOSI, CS, MISO, SCLK, GND, 3.3V, EN, RST, GND, Vin."
+    },
+    {
+      "id": "F27",
+      "verdict": "confirmed",
+      "note": "Texts6 layer 34 at x = +9.525 mm in the stated order; HSCLK, HMISO, HMOSI, HCS at x = +3.48 mm level with GPIO14, 12, 13, 15."
+    },
+    {
+      "id": "F28",
+      "verdict": "confirmed",
+      "note": "Pin map left column, top to bottom, checked box by box."
+    },
+    {
+      "id": "F29",
+      "verdict": "confirmed",
+      "note": "Pin map right column, top to bottom, checked box by box."
+    },
+    {
+      "id": "F30",
+      "verdict": "confirmed",
+      "note": "Note under the pin map picture, exact text."
+    },
+    {
+      "id": "F31",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 40 to 50."
+    },
+    {
+      "id": "F32",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 50 to 52."
+    },
+    {
+      "id": "F33",
+      "verdict": "confirmed",
+      "note": "common.h lines 31 and 52 to 56."
+    },
+    {
+      "id": "F34",
+      "verdict": "confirmed",
+      "note": "Table 2-1 pins 18 to 23, PDF page 10, as quoted; module pin names on schematic sheet 2 (pins 9 to 14) agree."
+    },
+    {
+      "id": "F35",
+      "verdict": "confirmed",
+      "note": "Figure 4, page 18, rendered: U3 pin 1 /CS = SD_CMD, 6 CLK = SD_CLK, 2 DO = SD_D0, 5 DI = SD_D1, 7 /HOLD = SD_D2, 3 /WP = SD_D3. The module schematic shows no LED."
+    },
+    {
+      "id": "F36",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 67 to 69."
+    },
+    {
+      "id": "F37",
+      "verdict": "confirmed",
+      "note": "common.h lines 30 and 33 to 40 (the ESP8285 branch of isFlashInterfacePin does not apply)."
+    },
+    {
+      "id": "F38",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 29 to 33."
+    },
+    {
+      "id": "F39",
+      "verdict": "confirmed",
+      "note": "common.h lines 42 to 45."
+    },
+    {
+      "id": "F40",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 195 to 198."
+    },
+    {
+      "id": "F41",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 200 to 202."
+    },
+    {
+      "id": "F42",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 35 to 38 (inside #ifndef LED_BUILTIN, so the menu value overrides it)."
+    },
+    {
+      "id": "F43",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 6183 to 6186."
+    },
+    {
+      "id": "F44",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 115 to 117; 'PWM frequency is 1kHz by default.' is line 134, not 135."
+    },
+    {
+      "id": "F45",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 75 to 77."
+    },
+    {
+      "id": "F46",
+      "verdict": "confirmed",
+      "note": "common.h lines 29 and 39."
+    },
+    {
+      "id": "F47",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 54 to 56."
+    },
+    {
+      "id": "F48",
+      "verdict": "confirmed",
+      "note": "Section 4.1, PDF page 18, as quoted."
+    },
+    {
+      "id": "F49",
+      "verdict": "confirmed",
+      "note": "Sheet 2 note, exact text."
+    },
+    {
+      "id": "F50",
+      "verdict": "confirmed",
+      "note": "Sheet 2 rendered: R1 to R4 from VDD3V3 to GPIO0, GPIO2, EN, nRST; R5 from GPIO15 to GND; all 12k. Pads6: R1.1/R2.1/R3.1/R4.1 VDD3V3, R5.1 GND."
+    },
+    {
+      "id": "F51",
+      "verdict": "confirmed",
+      "note": "Note on PDF page 11 (printed 6), as quoted."
+    },
+    {
+      "id": "F52",
+      "verdict": "confirmed",
+      "note": "Instruction page 2 item 4, exact text."
+    },
+    {
+      "id": "F53",
+      "verdict": "confirmed",
+      "note": "Table 4, page 8, as quoted."
+    },
+    {
+      "id": "F54",
+      "verdict": "confirmed",
+      "note": "Sheet 6 rendered: VDD3V3 - R9 470 - LED1 anode, cathode to GPIO16. Pads6: LED1.1 NetLED1_1 = R9.1, LED1.2 GPIO16, R9.2 VDD3V3."
+    },
+    {
+      "id": "F55",
+      "verdict": "confirmed",
+      "note": "README row LED1 as quoted; sheet 9 BOM 'BLUE SMT_LED_0603 LED1 SMT LED'."
+    },
+    {
+      "id": "F56",
+      "verdict": "confirmed",
+      "note": "Sheet 6 and Pads6 (R12.2 GPIO0, R12.1 = S2.1, S2.2 GND)."
+    },
+    {
+      "id": "F57",
+      "verdict": "confirmed",
+      "note": "Sheet 6 and Pads6 (R11.2 NRST, R11.1 = S1.1 = R10.1, S1.2 GND)."
+    },
+    {
+      "id": "F58",
+      "verdict": "confirmed",
+      "note": "Sheet 6: 'R10 0(NC)', 'Use this resistor only in sleep mode'; R10 joins GPIO16 to the S1/R11 node (Pads6 R10.2 GPIO16, R10.1 NetR10_1)."
+    },
+    {
+      "id": "F59",
+      "verdict": "confirmed",
+      "note": "Sheet 2 note, exact text."
+    },
+    {
+      "id": "F60",
+      "verdict": "confirmed",
+      "note": "Table 2-1 pin 8, PDF page 10."
+    },
+    {
+      "id": "F61",
+      "verdict": "confirmed",
+      "note": "Instruction page 2 items 6 and 7, exact text."
+    },
+    {
+      "id": "F62",
+      "verdict": "confirmed",
+      "note": "Sheet 3 rendered and Pads6: U2.26 NetR6_1 = R6.1, R6.2 RXD0, U2.25 TXD0."
+    },
+    {
+      "id": "F63",
+      "verdict": "confirmed",
+      "note": "Sheet 3: AUTO PROGRAM CIRCUIT table as quoted; VT1 collector nRST, VT2 collector GPIO0, bases via R7/R8 12k from DTR/RTS."
+    },
+    {
+      "id": "F64",
+      "verdict": "confirmed",
+      "note": "Instruction page 2 item 3, exact text."
+    },
+    {
+      "id": "F65",
+      "verdict": "confirmed",
+      "note": "Instruction page 2 item 5, exact text."
+    },
+    {
+      "id": "F66",
+      "verdict": "confirmed",
+      "note": "Sheet 7 rendered and Pads6 (R13.2 ADC_EX, R13.1 ADC, R14.2 ADC, R14.1 GND)."
+    },
+    {
+      "id": "F67",
+      "verdict": "confirmed",
+      "note": "Section 4.9 and Table 4-9, PDF page 22."
+    },
+    {
+      "id": "F68",
+      "verdict": "confirmed",
+      "note": "Arithmetic on F66 and F67 is right (1.0 V x 320k / 100k = 3.2 V); no source prints 3.2 V. The recipe's per-board note asks for this derived figure; the page must say it is calculated from the divider."
+    },
+    {
+      "id": "F69",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 93 to 97."
+    },
+    {
+      "id": "F70",
+      "verdict": "confirmed",
+      "note": "reference.rst lines 85 to 87."
+    },
+    {
+      "id": "F71",
+      "verdict": "confirmed",
+      "note": "Table 2-1 pin 7, PDF page 10."
+    },
+    {
+      "id": "F72",
+      "verdict": "confirmed",
+      "note": "Table 2-1 pin 32, PDF page 10."
+    },
+    {
+      "id": "F73",
+      "verdict": "confirmed",
+      "note": "Sheet 4 rendered: VDDUSB - D1 anode to cathode - VDD5V - U4 pin 3 VIN; Pads6 D1.1 VDDUSB, D1.2 VDD5V, U4.3 VDD5V, J1.15 VDD5V."
+    },
+    {
+      "id": "F74",
+      "verdict": "confirmed",
+      "note": "Sheet 4 text block, exact."
+    },
+    {
+      "id": "F75",
+      "verdict": "confirmed",
+      "note": "Texts6 layer 34 at y -16.26 and -17.63 mm, exact text."
+    },
+    {
+      "id": "F76",
+      "verdict": "confirmed",
+      "note": "Instruction page 2 item 8, exact text."
+    },
+    {
+      "id": "F77",
+      "verdict": "confirmed",
+      "note": "MAXIMUM RATINGS and note 3, page 2."
+    },
+    {
+      "id": "F78",
+      "verdict": "confirmed",
+      "note": "ELECTRICAL CHARACTERISTICS page 3: 3.3 V row (Vin 4.75 V to 10 V, 0 to 800 mA), dropout max 1.20 V at 800 mA, current limit min 1000 mA."
+    },
+    {
+      "id": "F79",
+      "verdict": "confirmed",
+      "note": "Page 1 'Self-powered: 3.0 to 3.6 V'; Pads6 U2.6 and U2.7 VDD3V3, U2.8 VDDUSB; sheet 3 agrees."
+    },
+    {
+      "id": "F80",
+      "verdict": "confirmed",
+      "note": "Table 5-1, PDF page 24: 'IMAX - - - 12 mA'."
+    },
+    {
+      "id": "F81",
+      "verdict": "confirmed",
+      "note": "Table 5-1 values as quoted. Wording: 3.6 V is the top of the VIH range in an Electrical Characteristics table, not a 'must not exceed' rating (no absolute-maximum table exists; leftOut agrees). Keep it in the recommended row."
+    },
+    {
+      "id": "F82",
+      "verdict": "confirmed",
+      "note": "Tables 7, 8 and 9, page 14, rendered."
+    },
+    {
+      "id": "F83",
+      "verdict": "confirmed",
+      "note": "Table 5 page 11 and '22 pin counts' page 7."
+    },
+    {
+      "id": "F84",
+      "verdict": "confirmed",
+      "note": "Table 10, page 13."
+    },
+    {
+      "id": "F85",
+      "verdict": "confirmed",
+      "note": "Page 1 pin list."
+    },
+    {
+      "id": "F86",
+      "verdict": "confirmed",
+      "note": "Sheet 9 BOM rows U3, S1, S2, U4, VT1/VT2, C2."
+    },
+    {
+      "id": "F87",
+      "verdict": "confirmed",
+      "note": "Sheet 4 label, BOM row D1 and Components6 pattern SMT_DIODE_SOD_323."
+    },
+    {
+      "id": "F88",
+      "verdict": "confirmed",
+      "note": "README rows C2 and D1."
+    },
+    {
+      "id": "F89",
+      "verdict": "confirmed",
+      "note": "Components6 X, Y, ROTATION, LAYER for every listed part as stated."
+    },
+    {
+      "id": "F90",
+      "verdict": "confirmed",
+      "note": "ComponentBodies6 mapped to designators: J1/J2 335 mil (standoff -145), U1 108.27, U3 105.315 (-24.61), S1/S2 80.71 (-19.69), C2 74.80, U4 64.96, VT1/VT2 51.18, D1 43.31, U2 39.37, C7 31.1, LED1 23.62, 0402 parts 20.1 mil."
+    },
+    {
+      "id": "F91",
+      "verdict": "confirmed",
+      "note": ".GKO: X +/-0.50000 in, Y +0.45 to -1.45 in, corner arcs radius 0.09 in."
+    },
+    {
+      "id": "F92",
+      "verdict": "confirmed",
+      "note": "RoundHoles-NonPlated.TXT: T5 0.115 in at X +/-0.41, Y +0.36 and -1.36 in."
+    },
+    {
+      "id": "F93",
+      "verdict": "confirmed",
+      "note": "RoundHoles-Plated.TXT T04: 30 holes 0.035 in at X +/-0.45 in, Y +0.2 to -1.2 in; Pads6 69 mil pads, 35 mil holes."
+    },
+    {
+      "id": "F94",
+      "verdict": "confirmed",
+      "note": "Pads6: J1.1 and J2.1 at Y 3723.327 mil (+17.78 mm), J1.15/J2.15 at 2323.327 (-17.78); U3 signal pads at Y 2253.327 (-19.558 mm)."
+    },
+    {
+      "id": "F95",
+      "verdict": "confirmed",
+      "note": "T02 X+/-0.0955 Y-1.27 in, 0.0275 in; slots T3 0.02756 in at X+/-0.143, Y -1.36613 to -1.38187 in; Pads6 U3.8/U3.9 hole 27.5 mil at +/-2.426 mm."
+    },
+    {
+      "id": "F96",
+      "verdict": "confirmed",
+      "note": "Board6 ORIGINX/ORIGINY as quoted; header holes at Gerber y +0.2 in = Pads6 Y 3723.33 - 3523.33 mil, so the frames share the origin."
+    },
+    {
+      "id": "F97",
+      "verdict": "confirmed",
+      "note": "Pin map: A0 to Vin on the left and D0 to 3V3 on the right, top to bottom, chamfered end at the top; this matches the PCB frame with +y up (J1 at x -11.43, pin 1 at +y, USB at -y). Answer 5 in community-clones.md, read literally ('the end of that axis nearer the USB plug'), would give --top down; notesForBuilder flags it and the coordinator should settle it before the mirror check."
+    },
+    {
+      "id": "F98",
+      "verdict": "confirmed",
+      "note": "Instruction page 2 item 2, exact text."
+    },
+    {
+      "id": "F99",
+      "verdict": "confirmed",
+      "note": "boards.rst lines 320, 322, 325 and 326."
+    },
+    {
+      "id": "F100",
+      "verdict": "confirmed",
+      "note": "boards.rst lines 322 to 323 (the sentence wraps)."
+    },
+    {
+      "id": "F101",
+      "verdict": "confirmed",
+      "note": "boards.txt line 6150."
+    },
+    {
+      "id": "F102",
+      "verdict": "confirmed",
+      "note": "Archived index HTML: 'NodeMCU-8266 (1.0)-CP2102' and 'NodeMCU-8266 (1.2)-CH340' rows, each linking a schematic PDF."
+    },
+    {
+      "id": "F103",
+      "verdict": "confirmed",
+      "note": "Rendered sheet: U3 CH340G, Y1 12MHz/10ppm, LED1 BLUE on GPIO16, J1/J2 as V1.0 (J1.2 on net ADC). RGB detail: GPIO2-R14-pin 1 (G), GPIO4-R15-pin 2 (R), GPIO5-R16-pin 3 (B), pins 4 to 6 to GND."
+    },
+    {
+      "id": "F104",
+      "verdict": "confirmed",
+      "note": "Sheet 1 title block and BOM 'Creation Date: 2015/3/3 16:07:47'; sheets 2 to 7 carry the same dates and nets."
+    },
+    {
+      "id": "F105",
+      "verdict": "confirmed",
+      "note": "File lines 2 and 3. The identical 114-byte file is also in the V0.9 repository (nodemcu-devkit Documents), so 'new version' may predate V1.0."
+    },
+    {
+      "id": "F106",
+      "verdict": "confirmed",
+      "note": "GitHub tree at 7cb0a33 lists GERBER_V1 to V4 .rar and NODEMCU_DEVKIT_V1.0_OFFSET.PcbDoc."
+    },
+    {
+      "id": "F107",
+      "verdict": "confirmed",
+      "note": "LICENSE lines 1 and 3 (line 3 continues ' <vowstar@nodemcu.com>')."
+    },
+    {
+      "id": "F108",
+      "verdict": "confirmed",
+      "note": "Instruction page 1 header."
+    },
+    {
+      "id": "F109",
+      "verdict": "confirmed",
+      "note": "README.md line 30."
+    },
+    {
+      "id": "F110",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 8 to 11; common.h has the same text."
+    },
+    {
+      "id": "F111",
+      "verdict": "confirmed",
+      "note": "PDF page 31: 'Copyright (c) 2025 Espressif Systems (Shanghai) Co., Ltd. All rights reserved.'"
+    },
+    {
+      "id": "F112",
+      "verdict": "confirmed",
+      "note": "Page 1 notice."
+    },
+    {
+      "id": "F113",
+      "verdict": "confirmed",
+      "note": "Page 1 header."
+    },
+    {
+      "id": "F114",
+      "verdict": "confirmed",
+      "note": "Table 3, page 7."
+    },
+    {
+      "id": "F115",
+      "verdict": "confirmed",
+      "note": "Page 1."
+    },
+    {
+      "id": "F116",
+      "verdict": "confirmed",
+      "note": "Page 2 MAXIMUM RATINGS (NCP1117 0 to +125) and page 1 footer."
+    },
+    {
+      "id": "F117",
+      "verdict": "confirmed",
+      "note": "Table 1.1 PDF page 6 (printed 5) and Electrical Characteristics PDF page 9 (printed 8)."
+    },
+    {
+      "id": "F118",
+      "verdict": "confirmed",
+      "note": "Page 1 header as quoted. The repository copy is an alldatasheet.com print (PDF metadata 'Provided By ALLDATASHEET.COM'), identical to the file in the V0.9 repository, whose BOM names SPX3819M5-L-3-3 as V0.9's U4 (see missing). Cite it for nothing but its presence."
+    },
+    {
+      "id": "F119",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): the claim holds. GitHub tree API at b0f19d6 (42 entries, truncated false) lists NODEMCU_ESP12.SchDoc, NODEMCU_ESP12.PcbDoc, Documents/NODEMCU_ESP12.PDF, Gerbers/NODEMCU_ESP12_GERBER_V1.rar to V5.rar, Documents/NODEMCU-DEVKIT-INSTRUCTION-EN.png and 'Documents/Bill of Materials-NODEMCU_ESP12.xlsx'. But the value and locator misdescribe the PDF (736,807 B, 3 pages, Altium, CreationDate 2014-12-28, rendered): page 1 is the whole schematic on ONE sheet (blocks ESP-12 CORE, KEY, USB TO UART, ADC, POWER, IO), page 2 is a PCB layout print (silk 'DEVKIT V0.9', '05/12/2014', '3.048x4.6793cm'), page 3 is the Bill of Materials. It is not 3 schematic sheets. 'NODE MCU ESP12' is the large heading at the top left of page 1 (and the BOM header on page 3), not the title block: the page-1 title block reads VER 0.9, DATE 20/11/2014, ORGANIZATION NODE MCU TEAM, WEBSITE WWW.NODEMCU.COM. Fix: value 'Documents/NODEMCU_ESP12.PDF (3 pages: 1-sheet schematic, PCB print, BOM; heading NODE MCU ESP12, created 2014-12-28)', locator 'page 1 top-left heading'. The same '3-sheet' and 'title block' wording is in sources.nodemcu-devkit-v09 covers and linkNote. Also: README line 16 is the caption 'Pin map with ESP-12.'; the picture link is line 18.",
+      "fix": "Correction round 2: Documents/NODEMCU_ESP12.PDF fetched fresh at b0f19d6 (736,807 B, %PDF-1.3, 3 pages, Creator Altium Designer, CreationDate D:20141228000000) and all three pages rendered. Page 1 is the whole schematic on one sheet (blocks ESP-12 CORE, KEY, USB TO UART, ADC, POWER, IO) with the large heading 'NODE MCU ESP12' at top left; its title block reads VER 0.9, DATE 20/11/2014, ORGANIZATION NODE MCU TEAM, WEBSITE WWW.NODEMCU.COM. Page 2 is a PCB print (silk 'NODEMCU', 'DEVKIT V0.9', '05/12/2014'; '3.048x4.6793cm' below it). Page 3 is the Bill of Materials ('Bill of Materials NODE MCU ESP12', 'Creation Date: 2014/12/28 15:13:54'). Value now says 3 pages (one-sheet schematic, PCB print, BOM), calls 'NODE MCU ESP12' the heading and gives the title block's VER and DATE; the claim says the PDF prints the schematic, PCB and parts list; locator names page 1 heading and title block, page 2 silk, page 3 BOM header; quote adds those strings. README.md fetched fresh (860 B): line 16 is the caption 'Pin map with ESP-12.', line 18 the picture link, both now in locator, value and quote. Tree API at b0f19d6 refetched: 42 entries, truncated false, all listed files present. sources.nodemcu-devkit-v09 covers and linkNote reworded the same way. The F1 round-1 fix log's 'a 3-sheet schematic print' is superseded by this entry.",
+      "recheck": "Round 2 recheck: fetched fresh at b0f19d6. Tree API: 42 entries, truncated false; NODEMCU_ESP12.SchDoc, NODEMCU_ESP12.PcbDoc, Documents/NODEMCU_ESP12.PDF, Gerbers/NODEMCU_ESP12_GERBER_V1.rar to V5.rar, Documents/NODEMCU-DEVKIT-INSTRUCTION-EN.png and 'Documents/Bill of Materials-NODEMCU_ESP12.xlsx' all listed. README.md (860 B): line 16 'Pin map with ESP-12.', line 18 '![SCH](https://raw.githubusercontent.com/nodemcu/nodemcu-devkit/master/Documents/NODEMCU-DEVKIT-INSTRUCTION-EN.png)', as quoted. Documents/NODEMCU_ESP12.PDF (736,807 B, 3 pages, Creator Altium Designer, CreationDate D:20141228000000), all pages rendered: page 1 is the whole schematic on one sheet with 'NODE MCU ESP12' as the large top-left heading and the title block VER 0.9, DATE 20/11/2014, ORGANIZATION NODE MCU TEAM, WEBSITE WWW.NODEMCU.COM; page 2 is a PCB print with silk 'NODEMCU', 'DEVKIT V0.9', '05/12/2014' (zoom 6); page 3 is the BOM, header 'Bill of Materials' / 'NODE MCU ESP12', 'Creation Date: 2014/12/28 15:13:54'. Claim, value, locator and every quoted string match. sources.nodemcu-devkit-v09 covers and linkNote now match too (repo page HTTP 200, 216,072 B; master b0f19d6 committed 2017-08-18)."
+    },
+    {
+      "id": "F120",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): BOM xlsx fetched fresh (10,659 B, zip listed, one sheet 'Bill of Materials-NODEMCU_ESP12', 23 rows, read with openpyxl). Row 19: 'CH340G | CH340G USB to serial (UART) bridge | U2 | SOP-16'; row 21: 'SPX3819M5-L-3-3 | 500mA, Low-Noise LDO Voltage Regulator | U4 | SOT23-5'. Columns, rows and quote match; the same rows are on page 3 of Documents/NODEMCU_ESP12.PDF. Context the conflict could use: the V0.9 schematic (PDF page 1, POWER block, at U4) prints 'Working Output: 3.3V 500mA', 'Supply Voltage Limit: 20V', 'Current Limit: 800mA'; it still does not say where the V1.0 silk's 500 mA comes from."
+    },
+    {
+      "id": "F121",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): ESP8266EX datasheet v7.1 fetched fresh (1,244,466 B, 31 pages). PDF page 25, footer 'Espressif / 20/26': section 5.2 sentence and Table 5-3 rows 'TX802.11 b, CCK 11 Mbps, POUT = +17 dBm - 170 - mA' and 'Rx802.11 b, 1024 bytes packet length, -80 dBm - 50 - mA' match the quote (ligatures normalised, checked by script). Claim and value say only what the table says; 'the chip only' is right, the table is for ESP8266EX."
+    },
+    {
+      "id": "F122",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): NCP1117 Rev. 31 fetched fresh (1,750,668 B, 20 pages); page 2 MAXIMUM RATINGS rendered at zoom 2.5. Case 318H (SOT-223): RθJA Minimum Size Pad 160 °C/W, RθJC 15 °C/W (DPAK rows are 67 and 6.0). Note 2: 'Internal thermal shutdown protection limits the die temperature to approximately 175°C. Proper heatsinking is required to prevent activation.' U4 = NCP1117ST33T3G SOT-223 is F86. The quote's table row is joined from its columns, as the render shows."
+    },
+    {
+      "id": "F123",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): same datasheet, PDF page 10 (footer 'Espressif / 5/26'), Table 2-1 continued from page 9: '14 GPIO2 I/O UART TX during flash programming; GPIO2', as quoted. D4 = GPIO2 is F20/F29. 'A part on D4 can see serial data while flashing' is the plain sense of a TX output and agrees with the core's 'GPIO2 is used as TX output' (alsoWorthKnowing)."
+    },
+    {
+      "id": "F124",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): V1.2 schematic fetched fresh from the archive URL (291,187 B, 1 page; title block 'V1.2 2020/1/2 Ai-Thinker'), USB TO UART and KEY/LED blocks rendered at zoom 5. VT1 S8050: base via R10 12k from DTR, collector to EN, emitter to RTS; C8 1uF from EN to GND; VT2 S8050: base via R11 12k from RTS, emitter to DTR, collector to GPIO0. U5 RGB5050: pin 1 G via R14 470R from GPIO2, pin 2 R via R15 470R from GPIO4, pin 3 B via R16 470R from GPIO5; pins 4, 5, 6 joined to GND. The Altium net bookmarks agree: EN = C8-1, J1-12, R3-2, U1-3, VT1-3; GPIO0 includes VT2-3; NetR10_1 = R10-1, VT1-1; NetR11_1 = R11-1, VT2-1; DTR = R10-2, U3-13, VT2-2; RTS = R11-2, U3-14, VT1-2; GPIO2/4/5 include R14-1/R15-1/R16-1; U5-4/5/6 on GND. Hidden text has NLEN after PIVT103 and NLGPIO0 after PIVT203, as the locator says."
+    },
+    {
+      "id": "F125",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): instruction PDF fetched fresh at 7cb0a33 (267,456 B, 2 pages). Page 2 ATTENTION item 1, sentences 2 to 4, match the quote once the line breaks after '避' and '导致' are joined (checked by script). They say the board has sharp objects, not to touch bare metal with a finger to avoid pricking it, and that touching the metal may cause static damage; the claim says that. Sentence 1 (disconnect all power before connecting hardware) and sentence 5 (minors under adult supervision) are not in the fact; neither is needed."
+    }
+  ],
+  "missing": []
+}
