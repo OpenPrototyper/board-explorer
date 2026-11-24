@@ -339,7 +339,7 @@ test('no sideways scroll and no axe violations on the fixture board', async ({ p
 
 - [ ] **Step 1: Write the failing test** `tests/unit/board-one.test.ts` (skipped when `BOARD_ID` is unset, so `npm test` is unaffected) and a second small test file that runs `tools/board-validate.mjs` as a child process against `boards/esp32-devkitc-v4` (expect exit 0 once task 6 adds that board's `research.json`) and against a temporary copy with a pin's `sharedWith` broken (expect non-zero and the message).
 - [ ] **Step 2: Run, expect FAIL.**
-- [ ] **Step 3: Implement.** Create `boards/esp32-devkitc-v4/research.json` from the `esp32-devkitc-v4` entry of `research/board-sources.json`, unchanged in content, so the worked example has all three files.
+- [ ] **Step 3: Implement.** `boards/esp32-devkitc-v4/research.json` already exists (its `sources` is an object keyed by source key; accept that and an array of objects with `key`).
 - [ ] **Step 4: Run** `npm test`, then `npm run board:check -- esp32-devkitc-v4` and open two of the screenshots. Expect PASS and a readable page.
 - [ ] **Step 5: Commit** `feat: commands that check one board`.
 
