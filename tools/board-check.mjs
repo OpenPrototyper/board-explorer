@@ -6,9 +6,16 @@ import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 
+// Same pattern as ID_PATTERN in src/schema/board.ts.
+const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
 const id = process.argv[2];
 if (!id || id.startsWith('--')) {
   console.error('usage: npm run board:check -- <id>');
+  process.exit(2);
+}
+if (!ID_PATTERN.test(id)) {
+  console.error(`"${id}" is not a board id: use lowercase letters, digits and single hyphens, as in esp32-devkitc-v4`);
   process.exit(2);
 }
 const run = (cmd, args) => spawnSync(cmd, args, { stdio: 'inherit' }).status === 0;

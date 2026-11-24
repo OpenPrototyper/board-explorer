@@ -79,4 +79,45 @@ describe('board:validate', () => {
     const ok = run('esp32-devkitc-v4', '--dir', copy('box-ok', edit, `# Notes\nThe ${id} is drawn as a box because no shape fits.\n`));
     expect(ok.code, ok.out).toBe(0);
   });
+
+  it('finds dashes and exclamation marks in pin text', () => {
+    const r1 = run('esp32-devkitc-v4', '--dir', copy('pin-dash', (b) => (b.headers[0].pins[0].note = 'Reads fine — mostly.')));
+    expect(r1.code).not.toBe(0);
+    expect(r1.out).toContain('em dash');
+    const r2 = run('esp32-devkitc-v4', '--dir', copy('pin-bang', (b) => (b.headers[0].pins[0].warning = { level: 'careful', text: 'Watch out!' })));
+    expect(r2.code).not.toBe(0);
+    expect(r2.out).toContain('exclamation');
+  });
+
+  it('refuses ids that are not board ids', () => {
+    for (const id of ['..', 'a/../b', 'Esp32', '-x']) {
+      for (const tool of ['board-validate', 'board-check']) {
+        const r = spawnSync('node', [`tools/${tool}.mjs`, id], { encoding: 'utf8' });
+        expect(r.status, `${tool} ${id}`).not.toBe(0);
+        expect(r.stderr).toContain('is not a board id');
+      }
+    }
+  });
+
+  it('reports a broken board.json as a problem line, not a crash', () => {
+    const dir = copy('broken', () => {});
+    writeFileSync(join(dir, 'board.json'), '{ "id": ');
+    const r = run('esp32-devkitc-v4', '--dir', dir);
+    expect(r.code).not.toBe(0);
+    expect(r.out).toContain('board.json cannot be read');
+    expect(r.out).toContain('board.json:');
+    const dir2 = copy('badschema', (b) => delete b.summary);
+    const r2 = run('esp32-devkitc-v4', '--dir', dir2);
+    expect(r2.code).not.toBe(0);
+    expect(r2.out).toContain('board.json cannot be read');
+  });
+
+  it('matches the part id in the box rule as a whole word', () => {
+    const edit = (b: any) => {
+      b.parts[0].id = 'j1';
+      b.parts[0].shapes.push({ kind: 'box', x: 0, z: 0, w: 1, d: 1, h: 1 });
+    };
+    const r = run('esp32-devkitc-v4', '--dir', copy('word', edit, 'The j10 is drawn as a box.\n'));
+    expect(r.out).toContain('part "j1" has a box shape');
+  });
 });

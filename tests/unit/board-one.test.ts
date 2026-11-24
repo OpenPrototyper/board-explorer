@@ -11,13 +11,19 @@ const id = process.env.BOARD_ID;
 const dir = resolve(process.env.BOARD_DIR ?? join('boards', id ?? ''));
 const rel = relative(process.cwd(), dir);
 
-const SKIP_KEYS = new Set(['id', 'key', 'url', 'src', 'pins', 'sharedWith', 'mask', 'silk', 'pad', 'checkedOn']);
-/** Every string in the board that a reader sees: not ids, urls, keys or colours. */
+const SKIP_KEYS = new Set(['id', 'key', 'url', 'src', 'mask', 'silk', 'pad', 'checkedOn']);
+/** Keys that hold arrays of ids when their items are strings (a pin's `sharedWith`, a part's `pins`). */
+const ID_LIST_KEYS = new Set(['pins', 'sharedWith']);
+/** Every string in the board that a reader sees: not ids, urls, keys or colours. Skips by shape, so pin text is scanned. */
 function textFields(v: unknown, path = ''): { path: string; text: string }[] {
   if (typeof v === 'string') return [{ path, text: v }];
   if (Array.isArray(v)) return v.flatMap((x, i) => textFields(x, `${path}[${i}]`));
   if (v && typeof v === 'object')
-    return Object.entries(v).flatMap(([k, x]) => (SKIP_KEYS.has(k) ? [] : textFields(x, path ? `${path}.${k}` : k)));
+    return Object.entries(v).flatMap(([k, x]) => {
+      if (SKIP_KEYS.has(k)) return [];
+      if (ID_LIST_KEYS.has(k) && Array.isArray(x) && x.every((i) => typeof i === 'string')) return [];
+      return textFields(x, path ? `${path}.${k}` : k);
+    });
   return [];
 }
 
@@ -33,7 +39,13 @@ describe.skipIf(!id)(`board ${id}`, () => {
     const problems: string[] = [];
     const file = (n: string) => join(dir, n);
     if (!existsSync(file('board.json'))) throw new Error(`${rel}/board.json is missing`);
-    const board = loadBoardFrom(rel);
+    let board: ReturnType<typeof loadBoardFrom>;
+    try {
+      board = loadBoardFrom(rel);
+    } catch (e) {
+      expect([(e as Error).message], 'board.json cannot be read').toEqual([]);
+      return;
+    }
     for (const i of validateBoard(board, { ...ctx(), folder: id })) problems.push(`${i.path}: ${i.message}`);
 
     let research: unknown;
@@ -55,7 +67,7 @@ describe.skipIf(!id)(`board ${id}`, () => {
     if (existsSync(file('README.md'))) {
       const lines = readme.split('\n');
       for (const p of board.parts)
-        if ((p.shapes ?? []).some((s) => s.kind === 'box') && !lines.some((l) => /\bbox\b/i.test(l) && l.includes(p.id)))
+        if ((p.shapes ?? []).some((s) => s.kind === 'box') && !lines.some((l) => /\bbox\b/i.test(l) && new RegExp(`(^|[^a-z0-9-])${p.id}($|[^a-z0-9-])`).test(l)))
           problems.push(`part "${p.id}" has a box shape, but README.md has no line with the word "box" and "${p.id}" saying why`);
     }
 
