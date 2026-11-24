@@ -1,0 +1,106 @@
+import type { Board, Header, Pin } from '../schema/board';
+import { BUS_LABEL, KEY, TAG_LABEL, categoryLabel } from './key';
+
+export interface PlacedPin { pin: Pin; header: Header; no: number; x: number; z: number }
+
+/** Every pin with its position on the board, in header order, then pin order. */
+export function placedPins(board: Board): PlacedPin[] {
+  return board.headers.flatMap((header) =>
+    header.pins.map((pin, i) => {
+      const along = i * header.pitch * header.step;
+      return {
+        pin,
+        header,
+        no: i + 1,
+        x: header.origin.x + (header.axis === 'x' ? along : 0),
+        z: header.origin.z + (header.axis === 'z' ? along : 0),
+      };
+    }),
+  );
+}
+
+export type FocusId = string;
+
+const allPins = (board: Board): Pin[] => board.headers.flatMap((h) => h.pins);
+
+function selects(pin: Pin, focus: FocusId, board: Board): boolean {
+  const level = pin.warning?.level;
+  if (focus === 'careful' || focus === 'do-not-use') return level === focus;
+  if (focus.startsWith('watch:')) {
+    const w = board.watchOuts.find((x) => x.id === focus.slice(6));
+    return w?.pins?.includes(pin.id) ?? false;
+  }
+  if (level === 'do-not-use') return false;
+  if (focus === 'analog') return pin.category === 'analog' || (pin.tags?.some((t) => t.id === 'analog-in') ?? false);
+  if (focus === 'bus') return pin.category === 'bus' || (pin.buses?.length ?? 0) > 0;
+  return pin.category === focus;
+}
+
+/** Pin ids a focus lights, in board order. */
+export function focusPins(board: Board, focus: FocusId): string[] {
+  return allPins(board).filter((p) => selects(p, focus, board)).map((p) => p.id);
+}
+
+/** Only the focuses that select at least one pin: key, then warnings, then watch-outs. */
+export function focusIds(board: Board): FocusId[] {
+  const all = [...KEY.map((k) => k.id as FocusId), 'careful', 'do-not-use', ...board.watchOuts.map((w) => `watch:${w.id}`)];
+  return all.filter((f) => focusPins(board, f).length > 0);
+}
+
+export function focusMap(board: Board): Record<FocusId, string[]> {
+  return Object.fromEntries(focusIds(board).map((f) => [f, focusPins(board, f)]));
+}
+
+export interface PinTag { label: string; tone: 'analog' | 'bus' | 'careful' | 'note' }
+
+/** Careful first, then buses, then tags; a limited tag's label ends with '*'. */
+export function pinTags(pin: Pin): PinTag[] {
+  const out: PinTag[] = [];
+  if (pin.warning?.level === 'careful') out.push({ label: 'Careful', tone: 'careful' });
+  for (const bus of new Set(pin.buses?.map((b) => b.bus))) out.push({ label: BUS_LABEL[bus], tone: 'bus' });
+  for (const t of pin.tags ?? []) {
+    out.push({ label: TAG_LABEL[t.id] + (t.limited ? '*' : ''), tone: t.id === 'analog-in' ? 'analog' : 'note' });
+  }
+  return out;
+}
+
+export interface PinPop {
+  name: string;
+  code?: string;
+  printed?: string;
+  category: string;
+  tags: PinTag[];
+  warning?: string;
+  note?: string;
+  shared: string[];
+}
+
+// Same grammar as formatText: {source-key} citations, and backticks around inline code.
+function plain(text: string): string {
+  return text
+    .replace(/\{[a-z0-9]+(?:-[a-z0-9]+)*\}/g, '')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([.,;:!?)])/g, '$1')
+    .trim();
+}
+
+/** Pop-up data for every pin, keyed by pin id, as plain strings. */
+export function pinPops(board: Board): Record<string, PinPop> {
+  const partNames = new Map(board.parts.map((p) => [p.id, p.name]));
+  const pops: Record<string, PinPop> = {};
+  for (const pin of allPins(board)) {
+    const shared = (pin.sharedWith ?? []).map((id) => {
+      const name = partNames.get(id);
+      if (name === undefined) throw new Error(`pin "${pin.id}" is shared with unknown part "${id}"`);
+      return name;
+    });
+    const pop: PinPop = { name: pin.name, category: categoryLabel(pin.category), tags: pinTags(pin), shared };
+    if (pin.code !== undefined) pop.code = pin.code;
+    if (pin.printed !== undefined) pop.printed = pin.printed;
+    if (pin.warning) pop.warning = plain(pin.warning.text);
+    if (pin.note !== undefined) pop.note = plain(pin.note);
+    pops[pin.id] = pop;
+  }
+  return pops;
+}
