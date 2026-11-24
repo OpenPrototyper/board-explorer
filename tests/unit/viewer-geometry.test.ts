@@ -29,6 +29,13 @@ describe('geometry helpers', () => {
     expectBounds(slab(4, 2, 3, 0.5, 0.2), [-2, 0, -1], [2, 3, 1]);
   });
 
+  it('a coarser slab keeps the same outside size with fewer triangles', () => {
+    const fine = slab(4, 2, 3, 0.5, 0.2);
+    const coarse = slab(4, 2, 3, 0.5, 0.2, 2);
+    expectBounds(coarse, [-2, 0, -1], [2, 3, 1]);
+    expect(coarse.getAttribute('position').count).toBeLessThan(fine.getAttribute('position').count / 2);
+  });
+
   it('box stands on y = 0, centred on its footprint', () => {
     expectBounds(box(4, 2, 3), [-2, 0, -1], [2, 3, 1]);
   });

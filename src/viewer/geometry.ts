@@ -35,9 +35,10 @@ export function roundedRect(w: number, d: number, r: number): THREE.Shape {
 
 /**
  * A block standing on y = 0: w along x, d along z, h up. `r` rounds the footprint's corners and `bevel`
- * softens every edge; neither changes the outside size.
+ * softens every edge; neither changes the outside size. `segments` sets how finely the corners are drawn
+ * (each quarter turn takes twice that many steps); small parts pass a low number to save triangles.
  */
-export function slab(w: number, d: number, h: number, r = 0, bevel = 0): THREE.BufferGeometry {
+export function slab(w: number, d: number, h: number, r = 0, bevel = 0, segments = 6): THREE.BufferGeometry {
   const b = Math.max(0, Math.min(bevel, w / 4, d / 4, h / 4));
   // The bevel grows the outline by b on every side, and grows a corner's radius by b too.
   const geo = new THREE.ExtrudeGeometry(roundedRect(w - 2 * b, d - 2 * b, Math.max(r - b, 0)), {
@@ -46,7 +47,7 @@ export function slab(w: number, d: number, h: number, r = 0, bevel = 0): THREE.B
     bevelThickness: b,
     bevelSize: b,
     bevelSegments: 2,
-    curveSegments: 6,
+    curveSegments: segments,
   });
   // ExtrudeGeometry extrudes along +z from -b to h - b; stand it up along +y and lift it onto y = 0.
   geo.rotateX(-Math.PI / 2);
