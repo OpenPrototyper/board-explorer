@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tang Nano 20K 3D Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one-screen app. The 3D bench fills the left; a 400px reading panel sits on the right and stacks under the bench on phones. */
+  --bg:#e9edeb;
+  --stage-a:#fbfcfb;
+  --stage-b:#cfd7d3;
+  --surface:#ffffff;
+  --ink:#14201e;
+  --muted:#586764;
+  --line:#d3dbd7;
+  --accent:#0a7a74;
+  --accent-ink:#ffffff;
+  --gold:#8f6410;
+  --gold-bg:#fbf3df;
+  --code-bg:#f0f4f2;
+  --chip:rgba(255,255,255,.92);
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1212; --stage-a:#34403f; --stage-b:#111818; --surface:#151c1c; --ink:#e6eeeb; --muted:#93a4a0;
+    --line:#2a3636; --accent:#45d1c5; --accent-ink:#04211f; --gold:#e6b655; --gold-bg:#2a2414; --code-bg:#0d1313;
+    --chip:rgba(21,28,28,.92);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1212; --stage-a:#34403f; --stage-b:#111818; --surface:#151c1c; --ink:#e6eeeb; --muted:#93a4a0;
+  --line:#2a3636; --accent:#45d1c5; --accent-ink:#04211f; --gold:#e6b655; --gold-bg:#2a2414; --code-bg:#0d1313;
+  --chip:rgba(21,28,28,.92);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 400px}
+
+/* ---------- 3D bench ---------- */
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(120% 95% at 50% 42%,var(--stage-a),var(--stage-b))}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl.over{cursor:pointer}
+#gl:active{cursor:grabbing}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;font:500 11px/1 var(--font-mono);padding:5px 7px;border-radius:3px;border:1px solid var(--line);background:var(--chip);color:var(--ink);white-space:nowrap;opacity:0;visibility:hidden;cursor:pointer}
+.lbl::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:13px;background:var(--ink);opacity:.5}
+.lbl.on{opacity:1;visibility:visible}
+.lbl:hover,.lbl.hot{border-color:var(--accent)}
+.lbl.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lbl.sel::after{background:var(--accent);opacity:1}
+.toolbar{position:absolute;left:16px;right:16px;top:14px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--chip);pointer-events:auto}
+.seg button{border:0;background:transparent;padding:7px 11px;font:500 12.5px/1.2 var(--font-body);cursor:pointer;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--code-bg)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.hint{position:absolute;left:16px;bottom:12px;right:16px;margin:0;font-size:12.5px;color:var(--muted);pointer-events:none}
+.tip{position:absolute;left:0;top:0;pointer-events:none;font:500 12px/1.3 var(--font-body);background:var(--ink);color:var(--surface);padding:5px 8px;border-radius:4px;white-space:nowrap;opacity:0;transform:translate(-999px,-999px)}
+.tip.on{opacity:1}
+.nogl{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
+.stage.failed .nogl{display:flex}
+.stage.failed .toolbar,.stage.failed .hint{display:none}
+
+/* ---------- reading panel ---------- */
+.panel{background:var(--surface);border-left:1px solid var(--line);overflow-y:auto;min-height:0;padding:22px 22px 28px}
+.eyebrow{margin:0 0 6px;font:500 11.5px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:34px;line-height:1.05;font-weight:700;letter-spacing:.005em}
+.detail h2{font-size:28px;line-height:1.1;font-weight:700}
+.partno{margin:6px 0 0;font:500 12.5px/1.4 var(--font-mono);color:var(--gold)}
+.lead{margin:12px 0 0;font-size:15.5px}
+.intro .lead{color:var(--muted)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:18px 0 4px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.specs div{background:var(--surface);padding:9px 11px}
+.specs dt{font:500 10.5px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.specs dd{margin:2px 0 0;font:600 15px/1.25 var(--font-display);font-variant-numeric:tabular-nums}
+.order{margin:18px 0 0;font-size:13px;color:var(--muted)}
+.grp{margin-top:18px}
+.grp h3{font:500 11.5px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.grp ul{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr) auto;column-gap:8px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:9px 4px;cursor:pointer}
+.item:hover,.item.hot{background:var(--code-bg)}
+.item .num{font:500 12px/1.4 var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.item .nm{font-weight:600}
+.item .sub{grid-column:2;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.item .tag{grid-column:3;grid-row:1;font:500 10.5px/1.3 var(--font-mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 5px}
+.about{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.about h3{font:600 15px/1.3 var(--font-display);color:var(--ink);margin-bottom:6px}
+.about p{margin:0 0 8px}
+.about ul{margin:0;padding-left:18px}
+a{color:var(--accent)}
+.back{border:1px solid var(--line);background:transparent;border-radius:5px;padding:6px 10px;font-size:13px;cursor:pointer;margin-bottom:16px}
+.back:hover{border-color:var(--accent)}
+.detail h3{font:600 16px/1.3 var(--font-display);margin:22px 0 8px}
+.detail p{margin:0 0 10px}
+.facts{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:5px;font-size:14px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font:500 10.5px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 8px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.sig{font-family:var(--font-mono);font-size:12.5px}
+tr.hot td{background:var(--code-bg)}
+.pin{display:inline-block;font:600 12px/1.3 var(--font-mono);color:var(--gold);background:var(--gold-bg);border-radius:3px;padding:2px 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pin.rail{color:var(--ink);background:var(--code-bg)}
+.note{color:var(--muted);font-size:12.5px}
+.jump{border:0;background:transparent;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:13px;text-align:left}
+code{font-family:var(--font-mono);font-size:.9em;background:var(--code-bg);padding:1px 4px;border-radius:3px}
+.code{position:relative;margin:10px 0 0}
+.code pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:12px 12px 12px;overflow-x:auto;font:400 12.5px/1.55 var(--font-mono)}
+.code button{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:3px 8px;font-size:11.5px;cursor:pointer}
+.try{margin:18px 0 0;border-left:3px solid var(--accent);background:var(--code-bg);padding:10px 12px;border-radius:0 6px 6px 0}
+.try strong{display:block;font:600 11.5px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.src{margin-top:18px;font-size:12.5px;color:var(--muted)}
+.src a{margin-right:10px;white-space:nowrap}
+.step{display:flex;gap:8px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.step button{flex:1 1 0;min-width:0;border:1px solid var(--line);background:transparent;border-radius:6px;padding:9px 10px;text-align:left;cursor:pointer}
+.step button:hover{border-color:var(--accent)}
+.step small{display:block;font:500 10.5px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.step span{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.step .next{text-align:right}
+
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:46% 54%}
+  .panel{border-left:0;border-top:1px solid var(--line);padding:18px 16px 24px}
+  h1{font-size:28px}
+  .detail h2{font-size:24px}
+  .toolbar{left:10px;right:10px;top:10px}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .lbl{transition:opacity .15s}
+  .tip{transition:opacity .1s}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage" id="stage">
+    <canvas id="gl" aria-label="3D model of the Tang Nano 20K board. Use the parts list to explore without the 3D view."></canvas>
+    <div class="labels" id="labels"></div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Camera view">
+        <button type="button" data-view="iso">3D</button>
+        <button type="button" data-view="top">Top</button>
+        <button type="button" data-view="bottom">Underside</button>
+      </div>
+      <div class="seg" role="group" aria-label="Display options">
+        <button type="button" id="btnLabels" aria-pressed="true">Labels</button>
+        <button type="button" id="btnSpin" aria-pressed="false">Spin</button>
+      </div>
+    </div>
+    <p class="hint">Drag to rotate. Scroll or pinch to zoom. Click a part to learn about it.</p>
+    <div class="tip" id="tip"></div>
+    <div class="nogl"><p>The 3D view needs WebGL, which this browser did not provide. The parts list still works.</p></div>
+  </main>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+/* =====================================================================
+   BOARD DATA
+   Everything specific to this board lives in this one object. The viewer
+   below is generic: give it another object with the same shape and it
+   draws and explains a different board.
+
+   Coordinates are millimetres from the board centre, seen from the top
+   with the USB port on the left:  x runs left to right, z runs from the
+   far edge toward you. Underside parts use the same x and z.
+   ===================================================================== */
+const BOARD = {
+  id: "tang-nano-20k",
+  name: "Tang Nano 20K",
+  maker: "Sipeed",
+  kind: "FPGA development board",
+  size: { x: 54.04, z: 22.55, t: 1.6 },
+  cornerRadius: 2.4,
+  specs: [
+    ["FPGA", "Gowin GW2AR-18"],
+    ["Logic", "20,736 LUT4"],
+    ["Board", "54.04 × 22.55 mm"],
+    ["Clock", "27 MHz on pin 4"]
+  ],
+  groups: [
+    { id: "prog",   label: "USB and programming" },
+    { id: "core",   label: "The FPGA" },
+    { id: "mem",    label: "Memory and storage" },
+    { id: "clock",  label: "Clocks" },
+    { id: "io",     label: "Lights and buttons" },
+    { id: "video",  label: "Display" },
+    { id: "audio",  label: "Audio" },
+    { id: "expand", label: "Headers and test points" },
+    { id: "power",  label: "Power" }
+  ],
+  silkTop: [
+    { t: "SiPEED",    x: -14.7, z: -7.5, h: 1.7 },
+    { t: "TANG NANO", x: 2.0,   z: -7.5, h: 1.7 },
+    { t: "20K",       x: 13.0,  z: -7.5, h: 1.7, bracket: true },
+    { t: "S2",   x: -20.6, z: -7.1,  h: 1.05, rot: -90 },
+    { t: "S1",   x: -20.6, z: 7.15,  h: 1.05, rot: -90 },
+    { t: "LED5", x: -8.75, z: 7.35,  h: 0.75, rot: -90 },
+    { t: "UPDATE", x: 13.55, z: -0.9, h: 0.9, rot: -90 },
+    { t: "1",    x: 15.5,  z: 1.85,  h: 1.5 }
+  ],
+  silkBottom: [
+    { t: "v3921", x: 8.3,   z: -6.5, h: 1.9 },
+    { t: "20K",   x: 18.4,  z: 0.2,  h: 1.6, rot: -90, bracket: true, gold: true },
+    { t: "SPK",   x: -8.05, z: -6.25, h: 1.0 }
+  ],
+  goldMarks: [  /* bare gold shapes drawn on both faces: connector shell tabs */
+    { x: 25.2, z: -7.2, w: 2.6, d: 1.3 }, { x: 19.15, z: -7.2, w: 2.9, d: 1.3 },
+    { x: 25.2, z: 7.2,  w: 2.6, d: 1.3 }, { x: 19.15, z: 7.2,  w: 2.9, d: 1.3 }
+  ],
+  headers: {
+    pitch: 2.54,
+    x0: -24.53,
+    rows: [
+      { id: "hdr-a", z: -10.16, pins: [
+        { n: "5V", rail: true },
+        { n: "GND", rail: true },
+        { n: 76, io: "IOT30B", sp: "GCLKC_1" },
+        { n: 80, io: "IOT27A", fn: "SDIO_D2", to: "sd" },
+        { n: 42, io: "IOB42B", fn: "LCD_R3", to: "lcd" },
+        { n: 41, io: "IOB43A", fn: "LCD_R4", to: "lcd" },
+        { n: 56, io: "IOR36A", fn: "I2S_BCLK", to: "amp" },
+        { n: 54, io: "IOR38A", fn: "I2S_DIN", to: "amp" },
+        { n: 51, io: "IOR45A", fn: "PA_EN", to: "amp" },
+        { n: 48, io: "IOR49B", fn: "LCD_DE", to: "lcd" },
+        { n: 55, io: "IOR36B", fn: "I2S_LRCK", to: "amp" },
+        { n: 49, io: "IOR49A", fn: "LCD_BL", to: "lcd" },
+        { n: 86, io: "IOT4A" },
+        { n: 79, io: "IOT27B", fn: "2812_DIN", to: "ws2812", sp: "GCLKC_0" },
+        { n: "GND", rail: true },
+        { n: "3V3", rail: true },
+        { n: 72, io: "IOT40B" },
+        { n: 71, io: "IOT44A" },
+        { n: 53, io: "IOR38B", fn: "EDID_CLK", to: "hdmi" },
+        { n: 52, io: "IOR39A", fn: "EDID_DAT", to: "hdmi" }
+      ] },
+      { id: "hdr-b", z: 10.16, pins: [
+        { n: 73, io: "IOT40A" },
+        { n: 74, io: "IOT34B" },
+        { n: 75, io: "IOT34A" },
+        { n: 85, io: "IOT4B", fn: "SDIO_D1", to: "sd" },
+        { n: 77, io: "IOT30A", fn: "LCD_CLK", to: "lcd", sp: "GCLKT_1" },
+        { n: 15, io: "IOL47A", fn: "LED0", to: "leds", sp: "LPLL2_T" },
+        { n: 16, io: "IOL47B", fn: "LED1", to: "leds", sp: "LPLL2_C" },
+        { n: 27, io: "IOB8A",  fn: "LCD_B7", to: "lcd" },
+        { n: 28, io: "IOB8B",  fn: "LCD_B6", to: "lcd" },
+        { n: 26, io: "IOB6B",  fn: "LCD_VS", to: "lcd" },
+        { n: 25, io: "IOB6A",  fn: "LCD_HS", to: "lcd" },
+        { n: 29, io: "IOB14A", fn: "LCD_B5", to: "lcd" },
+        { n: 30, io: "IOB14B", fn: "LCD_B4", to: "lcd" },
+        { n: 31, io: "IOB29A", fn: "LCD_B3", to: "lcd" },
+        { n: 17, io: "IOL49A", fn: "LED2", to: "leds" },
+        { n: 20, io: "IOL51B", fn: "LED5", to: "leds" },
+        { n: 19, io: "IOL51A", fn: "LED4", to: "leds" },
+        { n: 18, io: "IOL49B", fn: "LED3", to: "leds" },
+        { n: "3V3", rail: true },
+        { n: "GND", rail: true }
+      ] }
+    ]
+  },
+  sources: {
+    wiki:    ["Sipeed wiki: Tang Nano 20K", "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html"],
+    unbox:   ["Sipeed wiki: Unbox guide", "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/unbox.html"],
+    led:     ["Sipeed wiki: Blink an LED", "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html"],
+    update:  ["Sipeed wiki: Update the debugger", "https://wiki.sipeed.com/hardware/en/tang/common-doc/update_debugger.html"],
+    examples:["Sipeed example projects", "https://github.com/sipeed/TangNano-20K-example"],
+    litex:   ["LiteX platform file", "https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/sipeed_tang_nano_20k.py"],
+    sch:     ["Schematic download", "https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic"],
+    bom:     ["Interactive BOM download", "https://dl.sipeed.com/shareURL/TANG/Nano_20K/3_Bit_number_map"]
+  },
+
+  parts: [
+    /* ---------------- USB and programming ---------------- */
+    { id: "usbc", name: "USB-C port", part: "USB Type-C receptacle", group: "prog", side: "top", bothSides: true,
+      look: -1.05,
+      shapes: [{ kind: "usbc", x: -25.1, z: 0 }],
+      summary: "Power in, and your computer's only link to the board.",
+      body: [
+        "It supplies 5 V to everything on the board. Its data lines go to the BL616 debugger chip, and the FPGA itself has no USB connection.",
+        "Through this one cable you load bitstreams over JTAG and talk to your design over a serial port.",
+        "If your computer does not detect the board, Sipeed's advice is to plug straight into the computer instead of a hub and to try a better cable."
+      ],
+      src: ["wiki"] },
+
+    { id: "bl616", name: "BL616 debugger", part: "Bouffalo Lab BL616", group: "prog", side: "top",
+      shapes: [{ kind: "chip", x: -2.8, z: -0.6, w: 5, d: 5, h: 0.8, label: ["BL616"], pins: { type: "qfn", n: 10 } }],
+      summary: "A second chip that turns USB into JTAG, UART and SPI for the FPGA, so you need no external programmer.",
+      facts: [
+        ["JTAG", "loads bitstreams into the FPGA or the flash"],
+        ["USB to UART", "a serial port straight into your design"],
+        ["USB to SPI", "the BL616 acts as SPI slave to the FPGA"],
+        ["Clock control", "sets the MS5351 output frequencies"]
+      ],
+      pins: [["uart_tx, FPGA to computer", 69], ["uart_rx, computer to FPGA", 70]],
+      body: [
+        "Open the board's serial port at 115200 baud to reach the factory LiteX demo. Press `Ctrl+x`, then `Ctrl+c`, then Enter to drop into the BL616's own shell. There, `pll_clk` sets clocks and `choose uart` or `choose spi` picks how it talks to the FPGA.",
+        "If serial output is garbled or the baud rate looks four times off, Sipeed says to update the debugger firmware. See the UPDATE button."
+      ],
+      code: "IO_LOC \"clk\"     4;\nIO_LOC \"uart_tx\" 69;\nIO_LOC \"uart_rx\" 70;",
+      tryIt: "Connect the two with one line: `assign uart_tx = uart_rx;`. Whatever you type in a terminal echoes back at any baud rate, which proves the cable, driver and pins before you write a real UART core.",
+      src: ["wiki", "unbox", "examples"] },
+
+    { id: "update", name: "UPDATE button", part: "BL616 boot button", group: "prog", side: "top",
+      shapes: [{ kind: "tact", x: 11.0, z: -0.9, w: 2.3, d: 4.4 }],
+      summary: "Puts the debugger chip, not the FPGA, into firmware update mode.",
+      body: [
+        "Hold it while you plug in USB and the BL616 starts in DFU mode. Sipeed's guide then writes new debugger firmware with the BouffaloLab DevCube tool.",
+        "You need it only to fix debugger trouble such as a missing serial port or openFPGALoader failing. It does not reset or erase your FPGA design."
+      ],
+      src: ["update"] },
+
+    /* ---------------- The FPGA ---------------- */
+    { id: "fpga", name: "FPGA", part: "Gowin GW2AR-LV18QN88C8/I7", group: "core", side: "top",
+      shapes: [{ kind: "chip", x: -13.5, z: -0.75, w: 10, d: 10, h: 0.9, label: ["GW2AR-LV18", "QN88C8/I7"], labelRot: true, dot: true, pins: { type: "qfn", n: 22 } }],
+      summary: "The chip your Verilog configures. Everything else on the board exists to give it power, clocks, a bitstream and signals.",
+      facts: [
+        ["Logic cells", "20,736 LUT4"],
+        ["Flip-flops", "15,552"],
+        ["Block RAM", "828 Kbit in 46 blocks"],
+        ["Shadow SRAM", "41,472 bits"],
+        ["Multipliers", "48 of 18 × 18"],
+        ["PLLs", "2"],
+        ["I/O banks", "8"],
+        ["Package", "88-pin QFN"]
+      ],
+      body: [
+        "Every pin number on this page, such as pin 4 or pin 15, is one of this chip's 88 pins. That is the number you type into a `.cst` constraint file.",
+        "Its configuration is held in SRAM, so the chip is blank at power-on and reloads your bitstream from the flash chip each time.",
+        "In Gowin EDA choose device GW2AR-LV18QN88C8/I7, listed under GW2AR-18C."
+      ],
+      code: "IO_LOC \"clk\" 4;\nIO_LOC \"led\" 15;",
+      tryIt: "Blink LED0. Count 13,500,000 rising edges of the 27 MHz clock on pin 4, then flip pin 15. That is one toggle every half second.",
+      src: ["wiki", "led"] },
+
+    /* ---------------- Memory and storage ---------------- */
+    { id: "sdram", name: "SDRAM, inside the FPGA", part: "64 Mbit SDR SDRAM, 32-bit data", group: "mem", side: "top", target: "fpga",
+      summary: "8 MB of RAM sealed inside the FPGA package. You cannot see it and it has no pin numbers.",
+      body: [
+        "The memory die is packaged together with the FPGA. You reach it by giving your top-level ports fixed names, and the tools connect them internally.",
+        "The FPGA's own block RAM totals 828 Kbit, so this is roughly 80 times more. Use it for frame buffers, soft-CPU main memory or emulator ROMs."
+      ],
+      code: "O_sdram_clk      O_sdram_cke\nO_sdram_cs_n     O_sdram_ras_n\nO_sdram_cas_n    O_sdram_wen_n\nO_sdram_dqm[3:0]\nO_sdram_addr[10:0]\nO_sdram_ba[1:0]\nIO_sdram_dq[31:0]",
+      codeLabel: "Port names to use",
+      src: ["wiki", "litex"] },
+
+    { id: "flash", name: "SPI flash", part: "64 Mbit QSPI NOR flash", group: "mem", side: "top",
+      shapes: [{ kind: "chip", x: 5.85, z: 0.0, w: 6, d: 5, h: 0.75, label: ["64Mbit", "QSPI FLASH"], pins: { type: "son", n: 4 } }],
+      summary: "Keeps your bitstream when the power is off, so the design comes back by itself.",
+      pins: [["clk", 59], ["cs_n", 60], ["mosi", 61], ["miso", 62]],
+      body: [
+        "Programming tools offer two targets. Writing to SRAM loads the FPGA directly: quick, and gone when power drops. Writing to flash stores the bitstream here, and the FPGA reads it at every power-on.",
+        "After configuration the same four pins can serve your own design as ordinary SPI flash, if you turn on the MSPI dual-purpose pin option in the project settings. LiteX does this to hold its SoC firmware."
+      ],
+      code: "# load once, lost at power-off\nopenFPGALoader -b tangnano20k design.fs\n\n# write to flash, survives power-off\nopenFPGALoader -b tangnano20k -f design.fs",
+      src: ["wiki", "litex"] },
+
+    { id: "sd", name: "microSD slot", part: "TF card slot", group: "mem", side: "bottom",
+      shapes: [{ kind: "microsd", x: -20.6, z: 1.3, w: 12.0, d: 12.6 }],
+      summary: "Removable storage on the underside, wired to the FPGA for 4-bit SD mode.",
+      pins: [["sd_clk", 83], ["sd_cmd, MOSI in SPI mode", 82], ["sd_dat0, MISO in SPI mode", 84], ["sd_dat1", 85], ["sd_dat2", 80], ["sd_dat3, chip select in SPI mode", 81]],
+      body: [
+        "Simple designs talk to a card in SPI mode using only clk, cmd, dat0 and dat3. Sipeed's NESTang build loads game ROMs from here.",
+        "Pins 85 and 80 also come out on the headers, so leave those two header pins unconnected when you use all four data lines."
+      ],
+      tryIt: "A classic SPI exercise: clock the card at 400 kHz or slower, send CMD0 and look for the reply byte 0x01.",
+      src: ["examples", "litex"] },
+
+    /* ---------------- Clocks ---------------- */
+    { id: "osc27", name: "27 MHz clock", part: "27 MHz crystal oscillator", group: "clock", side: "bottom",
+      shapes: [{ kind: "can", x: -10.95, z: 7.1, w: 2.0, d: 1.6, h: 0.7 }],
+      summary: "The board's always-on reference clock, wired to FPGA pin 4.",
+      pins: [["clk", 4]],
+      body: [
+        "Every Sipeed example starts with this pin. One period is about 37 ns.",
+        "27 MHz is a video rate. Multiply it by 2.75 in one of the FPGA's two PLLs and you get 74.25 MHz, the pixel clock for 720p."
+      ],
+      code: "IO_LOC \"clk\" 4;",
+      tryIt: "Make a one-second tick with a 25-bit counter that wraps at 26,999,999.",
+      src: ["wiki", "led"] },
+
+    { id: "ms5351", name: "MS5351 clock generator", part: "MS5351, marked EX_PLL on Sipeed's diagram", group: "clock", side: "bottom",
+      shapes: [{ kind: "chip", x: -11.1, z: 1.5, w: 3, d: 3, h: 0.85, label: ["5351"], pins: { type: "gull", n: 5 } }],
+      summary: "Three extra clocks whose frequencies you set from a terminal, without rebuilding your design.",
+      pins: [["CLK0", 10], ["CLK1, set with O1", 11], ["CLK2, set with O2", 13]],
+      body: [
+        "The BL616 configures it. In the BL616 shell, `pll_clk O1=50M` sets CLK1 to 50 MHz, `pll_clk O1` turns it off again, and adding `-s` saves the setting across power cycles.",
+        "Reach for it when a design needs a rate that is awkward to derive from 27 MHz."
+      ],
+      code: "pll_clk O1=50M\npll_clk O2=100M -s",
+      codeLabel: "In the BL616 shell",
+      src: ["unbox"] },
+
+    /* ---------------- Lights and buttons ---------------- */
+    { id: "leds", name: "User LEDs", part: "6 LEDs, LED0 to LED5", group: "io", side: "top",
+      shapes: [{ kind: "ledrow", x: -13.86, z: 7.5, n: 6, pitch: 1.475 }],
+      summary: "Six LEDs along the edge beside S1. Each lights when the FPGA drives its pin low.",
+      pins: [["LED0", 15], ["LED1", 16], ["LED2", 17], ["LED3", 18], ["LED4", 19], ["LED5", 20]],
+      body: [
+        "They are active low: write 0 for on and 1 for off. Sipeed's blink example inverts its register for this reason, with `assign leds = ~leds_value;`.",
+        "The same six pins also reach the header, so an LED will flicker if you use its pin for something else.",
+        "With the factory firmware they chase from end to end at power-on, as they do in this model."
+      ],
+      code: "IO_LOC \"leds[0]\" 15;\nIO_LOC \"leds[1]\" 16;\nIO_LOC \"leds[2]\" 17;\nIO_LOC \"leds[3]\" 18;\nIO_LOC \"leds[4]\" 19;\nIO_LOC \"leds[5]\" 20;",
+      tryIt: "Rotate a single 0 through a 6-bit register every half second for a running light.",
+      src: ["wiki", "examples"] },
+
+    { id: "buttons", name: "Buttons S1 and S2", part: "2 user keys", group: "io", side: "top",
+      shapes: [
+        { kind: "button", x: -24.0, z: 7.15, tag: "S1" },
+        { kind: "button", x: -24.0, z: -7.1, tag: "S2" }
+      ],
+      summary: "Two push buttons either side of the USB port, free for your design.",
+      pins: [["S1", 88], ["S2", 87]],
+      body: [
+        "They read 1 while pressed. Sipeed's UART, HDMI and NES examples all use S1 as reset and invert it first, for example `wire rst_n = !rst;`.",
+        "Mechanical contacts bounce for a few milliseconds. Pass a button through a debounce counter before you count presses."
+      ],
+      code: "IO_LOC \"s1\" 88;\nIO_LOC \"s2\" 87;",
+      tryIt: "Count S2 presses on the LEDs. Without debouncing, one press will often count several times.",
+      src: ["examples", "litex"] },
+
+    { id: "ws2812", name: "RGB LED", part: "WS2812 addressable LED", group: "io", side: "top",
+      shapes: [{ kind: "ws", x: 11.0, z: -4.85 }],
+      summary: "One full-colour LED controlled over a single wire by pulse timing.",
+      pins: [["WS2812 data in", 79]],
+      body: [
+        "It takes 24 bits: green first, then red, then blue. A 1 and a 0 are both pulses about 1.25 µs long and differ only in how long the line stays high, so the driver is a small timing state machine.",
+        "The same data line is on header pin 79."
+      ],
+      code: "IO_LOC \"WS2812\" 79;",
+      tryIt: "Hold one colour first. Send the same 24 bits, then keep the line low for a few hundred microseconds so the LED latches them.",
+      src: ["wiki", "examples"] },
+
+    /* ---------------- Display ---------------- */
+    { id: "hdmi", name: "HDMI connector", part: "HDMI Type-A socket", group: "video", side: "top", bothSides: true,
+      look: 1.05,
+      shapes: [{ kind: "hdmi", x: 23.15, z: 0.2 }],
+      summary: "Video out, driven straight from FPGA pins. There is no HDMI transmitter chip in between.",
+      pins: [["TMDS clock + / −", "33 / 34"], ["TMDS data 0 + / −", "35 / 36"], ["TMDS data 1 + / −", "37 / 38"], ["TMDS data 2 + / −", "39 / 40"], ["EDID lines", "52, 53"]],
+      body: [
+        "Your design makes the sync signals and pixels, encodes each colour channel into 10-bit TMDS symbols and shifts them out at ten times the pixel clock. Sipeed's HDMI example does this with Gowin's DVI TX core and draws a 1280 × 720 test pattern.",
+        "Pins 33 to 40 are shared with the green and red data lines of the RGB LCD connector, so drive one display at a time."
+      ],
+      code: "IO_LOC \"tmds_clk_p\"  33,34;\nIO_LOC \"tmds_d_p[0]\" 35,36;\nIO_LOC \"tmds_d_p[1]\" 37,38;\nIO_LOC \"tmds_d_p[2]\" 39,40;",
+      src: ["examples", "litex"] },
+
+    { id: "lcd", name: "RGB LCD connector", part: "40-pin FPC connector", group: "video", side: "top",
+      shapes: [{ kind: "fpc", x: 4.2, z: 5.7, w: 24.0, d: 5.4 }],
+      summary: "For a parallel RGB565 panel: 16 colour bits plus clock and sync.",
+      pins: [["LCD_CLK", 77], ["LCD_DE", 48], ["LCD_HS", 25], ["LCD_VS", 26], ["LCD_R[4:0]", "38, 39, 40, 41, 42"], ["LCD_G[5:0]", "32, 33, 34, 35, 36, 37"], ["LCD_B[4:0]", "27, 28, 29, 30, 31"], ["Backlight enable", 49]],
+      body: [
+        "Unlike HDMI there is nothing to serialise. On every pixel clock you put 16 bits on the pins and hold DE high while the pixels are valid.",
+        "The green lines and three of the red lines share FPGA pins 33 to 40 with HDMI. Pin 1 of the connector is at the HDMI end, marked 1 on the board.",
+        "A small backlight driver on the underside, marked LCD BL on Sipeed's diagram, powers the panel's LEDs."
+      ],
+      src: ["wiki", "examples"] },
+
+    /* ---------------- Audio ---------------- */
+    { id: "amp", name: "Audio amplifier", part: "MAX98357A, marked PA DAC on Sipeed's diagram", group: "audio", side: "top",
+      shapes: [{ kind: "chip", x: -6.9, z: -4.8, w: 2.2, d: 2.2, h: 0.6, label: ["PA"], pins: { type: "qfn", n: 4 } }],
+      summary: "Digital audio in over I2S, speaker-level audio out. A DAC and a class-D amplifier in one chip.",
+      pins: [["HP_BCK, bit clock", 56], ["HP_WS, left/right clock", 55], ["HP_DIN, data", 54], ["PA_EN, enable", 51]],
+      body: [
+        "I2S is three wires: a bit clock, a word-select line that marks left and right samples, and serial data. PA_EN is active high. Sipeed's audio example simply ties it to 1.",
+        "All four signals are also on header row A."
+      ],
+      code: "IO_LOC \"HP_BCK\" 56;\nIO_LOC \"HP_WS\"  55;\nIO_LOC \"HP_DIN\" 54;\nIO_LOC \"PA_EN\"  51;",
+      tryIt: "A square wave is the audio hello world. Flip the sample between a positive and a negative value every few dozen samples to hear a tone.",
+      src: ["wiki", "examples"] },
+
+    { id: "spk", name: "Speaker pads", part: "SPK solder pads", group: "audio", side: "top", bothSides: true,
+      shapes: [
+        { kind: "pads", x: -8.05, z: -7.6, w: 1.9, d: 1.0, pts: [[-0.95, 0], [0.95, 0]] },
+        { kind: "pads", x: -8.05, z: -7.6, w: 1.9, d: 1.0, pts: [[-0.95, 0], [0.95, 0]], side: "bottom" }
+      ],
+      summary: "Two solder pads where a small speaker connects to the amplifier output.",
+      body: [
+        "They are marked SPK on the underside, and Sipeed's pin diagram names them SPEAKER_P and SPEAKER_N.",
+        "The MAX98357A drives a speaker across both pads, so wire the speaker between them and keep both away from ground."
+      ],
+      src: ["wiki"] },
+
+    /* ---------------- Headers and test points ---------------- */
+    { id: "hdr-a", name: "Header row A", part: "20 pins on the S2 side, 2.54 mm pitch", group: "expand", side: "top", bothSides: true, header: "hdr-a",
+      summary: "The row that starts with 5V and GND at the USB end.",
+      body: [
+        "Hover a gold pad to see its pin. The numbers are FPGA pin numbers and match the labels printed on the underside. All I/O here is 3.3 V.",
+        "Pins with nothing else attached on this row: 76, 86, 72 and 71. Use them first for your own wiring."
+      ],
+      note: "The LiteX platform file lists pins 75 and 76 the other way round from the board's printed labels and Sipeed's diagram. Confirm with a blink test before relying on either.",
+      src: ["wiki", "litex"] },
+
+    { id: "hdr-b", name: "Header row B", part: "20 pins on the S1 side, 2.54 mm pitch", group: "expand", side: "top", bothSides: true, header: "hdr-b",
+      summary: "The row that ends with 3V3 and GND at the HDMI end.",
+      body: [
+        "Pins with nothing else attached on this row: 73, 74 and 75.",
+        "Pins 17 to 20 double as LEDs and are also where Sipeed's game kit plugs in a controller adapter."
+      ],
+      note: "Sipeed's pin diagram draws pins 25 and 26 in the opposite order from the labels printed on the board. This page follows the printed labels.",
+      src: ["wiki", "examples"] },
+
+    { id: "jtag", name: "JTAG test points", part: "TMS, TCK, TDI, TDO pads", group: "expand", side: "top",
+      shapes: [
+        { kind: "pads", x: 5.725, z: -5.3, w: 0.9, d: 0.9, pts: [[-2.925, 0], [-1.025, 0], [0.925, 0], [2.925, 0]], tag: "JTAG" },
+        { kind: "pads", x: -19.1, z: 7.5, w: 0.8, d: 0.8, pts: [[0, -0.7], [0, 0.7]], tag: "RECONFIG" }
+      ],
+      summary: "Bare pads for attaching your own JTAG debugger. Most people never need them.",
+      facts: [["Order from the FPGA side", "TMS, TCK, TDI, TDO"]],
+      body: [
+        "The onboard BL616 already uses JTAG to load bitstreams. Sipeed reserved these four pads for people who want to connect a different debugger.",
+        "Two more pads sit next to S1: GND and RECONFIG_N, which is FPGA pin 9. Pulling RECONFIG_N low makes the FPGA reload its bitstream from flash."
+      ],
+      src: ["wiki"] },
+
+    /* ---------------- Power ---------------- */
+    { id: "power", name: "Power regulators", part: "2 DC/DC converters, 2 LDOs", group: "power", side: "bottom",
+      shapes: [
+        { kind: "chip", x: 9.8,  z: -4.0, w: 1.6, d: 2.9, h: 1.0, pins: { type: "gull", n: 3 }, tag: "DC/DC" },
+        { kind: "chip", x: 9.8,  z: -0.5, w: 1.6, d: 2.9, h: 1.0, pins: { type: "gull", n: 3 }, tag: "DC/DC" },
+        { kind: "chip", x: -4.25, z: -4.0, w: 1.6, d: 2.9, h: 1.0, pins: { type: "gull", n: 3 }, tag: "LDO" },
+        { kind: "chip", x: -5.2, z: 6.5,  w: 1.6, d: 2.9, h: 1.0, pins: { type: "gull", n: 3 }, tag: "LDO" },
+        { kind: "chip", x: 9.8,  z: 3.2,  w: 1.6, d: 2.9, h: 1.0, pins: { type: "gull", n: 3 }, tag: "LCD BL" }
+      ],
+      summary: "They turn the 5 V from USB into the lower voltages the chips run on.",
+      body: [
+        "A DC/DC converter switches rapidly through the small inductor beside it and wastes little power. An LDO is a simpler linear regulator, used where a rail needs less current or less noise.",
+        "The headers give you two rails for your own circuits: 5V straight from USB, and regulated 3V3. FPGA I/O on the headers is 3.3 V, so do not feed 5 V signals into the pins.",
+        "The fifth chip, marked LCD BL, is the LCD backlight driver."
+      ],
+      src: ["wiki", "sch"] }
+  ],
+
+  /* Unlabelled passives, for looks only. [side, kind, x, z, count, stepX, stepZ, turned] */
+  decor: [
+    ["top", "cap", -7.6, -2.6, 6, 0, 1.0, 0], ["top", "res", -6.4, -2.1, 3, 0, 2.0, 0],
+    ["top", "cap", -18.4, 5.3, 10, 1.0, 0, 1], ["top", "res", -18.0, -6.3, 7, 1.3, 0, 0],
+    ["top", "cap", -19.9, -3.5, 8, 0, 1.0, 0], ["top", "res", -4.8, -3.8, 4, 0.95, 0, 0],
+    ["top", "res", 3.2, -3.6, 5, 1.2, 0, 0], ["top", "cap", 12.9, -4.85, 1, 0, 0, 1],
+    ["top", "ind", 1.05, 0.9, 1, 0, 0, 1], ["top", "can", -0.15, -4.6, 1, 0, 0, 0],
+    ["top", "blk", 15.0, -3.5, 2, 0, 3.0, 1], ["top", "res", -17.6, 6.25, 6, 1.475, 0, 1],
+    ["bottom", "ind", 6.6, -3.7, 2, 0, 3.1, 1], ["bottom", "big", 4.3, -3.7, 2, 0, 3.1, 1],
+    ["bottom", "big", 12.4, -3.4, 2, 0, 3.4, 1], ["bottom", "blk", 13.4, -7.0, 1, 0, 0, 0],
+    ["bottom", "blk", -23.05, -6.2, 1, 0, 0, 0], ["bottom", "can", -11.2, -1.5, 1, 0, 0, 0],
+    ["bottom", "cap", -3.0, -6.2, 8, 1.1, 0, 1], ["bottom", "res", 0.0, 6.9, 10, 1.4, 0, 1],
+    ["bottom", "cap", -2.0, -1.0, 5, 1.05, 0, 1], ["bottom", "cap", -2.0, 0.4, 5, 1.05, 0, 1],
+    ["bottom", "cap", -2.0, 1.8, 5, 1.05, 0, 1], ["bottom", "res", 14.5, -1.5, 5, 0, 1.2, 0],
+    ["bottom", "res", 16.0, -4.0, 6, 1.1, 0, 1], ["bottom", "cap", -8.0, -6.0, 3, 0, 1.1, 0],
+    ["bottom", "res", -13.0, 4.2, 3, 0, 1.0, 0], ["bottom", "cap", 2.5, 4.4, 4, 1.2, 0, 1]
+  ]
+};
+</script>
+
+<script>
+/* =====================================================================
+   VIEWER
+   ===================================================================== */
+(function () {
+"use strict";
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const parts = BOARD.parts, byId = {};
+parts.forEach((p, i) => { byId[p.id] = p; p.index = i; });
+const rows = BOARD.headers.rows, rowById = {};
+rows.forEach(r => { rowById[r.id] = r; });
+const PITCH = BOARD.headers.pitch, X0 = BOARD.headers.x0;
+const pinHome = {};
+rows.forEach(r => r.pins.forEach((pin, i) => { if (typeof pin.n === "number") pinHome[pin.n] = { row: r.id, i: i }; }));
+const rowLetter = id => id.slice(-1).toUpperCase();
+
+const state = { sel: null, hover: null, pin: null, labels: true };
+const panel = $("#panel"), stage = $("#stage"), tip = $("#tip");
+let view3d = null;   // filled in when WebGL starts
+
+/* ---------------- panel ---------------- */
+function pinCell(v) {
+  if (typeof v === "number") return '<span class="pin">' + v + "</span>";
+  return String(v).split(/(\d+)/).map(t => /^\d+$/.test(t) ? '<span class="pin">' + t + "</span>" : esc(t)).join("");
+}
+function headerNote(v) {
+  if (typeof v !== "number" || !pinHome[v]) return "";
+  const h = pinHome[v];
+  return '<span class="note">also on header ' + rowLetter(h.row) + "</span>";
+}
+function srcLinks(keys) {
+  if (!keys || !keys.length) return "";
+  return '<p class="src">Sources: ' + keys.map(k => { const s = BOARD.sources[k]; return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>"; }).join("") + "</p>";
+}
+function listHTML() {
+  let h = '<header class="intro"><p class="eyebrow">' + esc(BOARD.maker) + " · " + esc(BOARD.kind) + "</p><h1>" + esc(BOARD.name) + "</h1>" +
+    '<p class="lead">Turn the board over, zoom in and click any part to see what it does, which FPGA pins it uses and something to try with it.</p></header>';
+  h += '<dl class="specs">' + BOARD.specs.map(s => "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>").join("") + "</dl>";
+  h += '<p class="order">The numbers are a suggested learning order. It starts where your code enters the board and follows the signals outward.</p>';
+  BOARD.groups.forEach(g => {
+    const ps = parts.filter(p => p.group === g.id);
+    if (!ps.length) return;
+    h += '<section class="grp"><h3>' + esc(g.label) + "</h3><ul>" + ps.map(p =>
+      '<li><button type="button" class="item" data-id="' + p.id + '"><span class="num">' + String(p.index + 1).padStart(2, "0") + '</span><span class="nm">' + esc(p.name) +
+      "</span>" + (p.side === "bottom" ? '<span class="tag">underside</span>' : "") + '<span class="sub">' + esc(p.part) + "</span></button></li>").join("") + "</ul></section>";
+  });
+  h += '<section class="about"><h3>About this model</h3>' +
+    "<p>Built by hand from Sipeed's published renders, pin diagram and board dimensions. Part positions are close but not CAD-exact, and the small unlabelled resistors and capacitors are indicative only.</p>" +
+    "<p>Pin numbers come from Sipeed's example constraint files and wiki, cross-checked against the LiteX platform file. For exact part numbers use Sipeed's schematic and interactive BOM.</p><ul>" +
+    Object.keys(BOARD.sources).map(k => '<li><a href="' + esc(BOARD.sources[k][1]) + '" target="_blank" rel="noopener">' + esc(BOARD.sources[k][0]) + "</a></li>").join("") + "</ul></section>";
+  return h;
+}
+function headerTable(p) {
+  const r = rowById[p.header];
+  let h = '<h3>Pins, from the USB end</h3><div class="tw"><table><thead><tr><th>Pin</th><th>I/O name</th><th>Also wired to</th></tr></thead><tbody>';
+  r.pins.forEach((pin, i) => {
+    const also = pin.fn ? '<button type="button" class="jump" data-id="' + pin.to + '">' + esc(pin.fn) + "</button>" : (pin.rail ? '<span class="note">power</span>' : '<span class="note">free</span>');
+    h += '<tr data-row="' + r.id + '" data-i="' + i + '"><td><span class="pin' + (pin.rail ? " rail" : "") + '">' + esc(pin.n) + '</span></td><td class="sig">' + esc(pin.io || "") +
+      (pin.sp ? ' <span class="note">' + esc(pin.sp) + "</span>" : "") + "</td><td>" + also + "</td></tr>";
+  });
+  return h + "</tbody></table></div>";
+}
+function detailHTML(p) {
+  const g = BOARD.groups.find(x => x.id === p.group);
+  const where = p.header ? "edge of the board" : (p.target ? "inside the FPGA" : (p.side === "bottom" ? "underside" : "top side"));
+  let h = '<div class="detail"><button type="button" class="back" data-id="">← All parts</button>' +
+    '<p class="eyebrow">' + esc(g.label) + " · " + where + "</p><h2>" + esc(p.name) + '</h2><p class="partno">' + esc(p.part) + '</p><p class="lead">' + rich(p.summary) + "</p>";
+  if (p.facts) h += '<dl class="facts">' + p.facts.map(f => "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>").join("") + "</dl>";
+  if (p.pins) {
+    h += '<h3>FPGA pins</h3><div class="tw"><table><thead><tr><th>Signal</th><th>Pin</th><th></th></tr></thead><tbody>' +
+      p.pins.map(x => '<tr><td class="sig">' + esc(x[0]) + "</td><td>" + pinCell(x[1]) + "</td><td>" + headerNote(x[1]) + "</td></tr>").join("") + "</tbody></table></div>";
+  }
+  if (p.header) h += headerTable(p);
+  h += "<h3>" + (p.header ? "Good to know" : "How it works") + "</h3>" + p.body.map(t => "<p>" + rich(t) + "</p>").join("");
+  if (p.note) h += '<p class="note">' + rich(p.note) + "</p>";
+  if (p.code) h += "<h3>" + esc(p.codeLabel || (p.code.indexOf("IO_LOC") === 0 ? "Constraint lines" : "Commands")) + '</h3><div class="code"><pre>' + esc(p.code) + '</pre><button type="button" class="copy">Copy</button></div>';
+  if (p.tryIt) h += '<div class="try"><strong>Try it</strong>' + rich(p.tryIt) + "</div>";
+  h += srcLinks(p.src);
+  const prev = parts[(p.index + parts.length - 1) % parts.length], next = parts[(p.index + 1) % parts.length];
+  h += '<nav class="step" aria-label="Step through parts"><button type="button" data-id="' + prev.id + '"><small>Previous</small><span>' + esc(prev.name) +
+    '</span></button><button type="button" class="next" data-id="' + next.id + '"><small>Next</small><span>' + esc(next.name) + "</span></button></nav></div>";
+  return h;
+}
+function renderPanel() {
+  panel.innerHTML = state.sel ? detailHTML(byId[state.sel]) : listHTML();
+  panel.scrollTop = 0;
+}
+panel.addEventListener("click", e => {
+  const copy = e.target.closest(".copy");
+  if (copy) {
+    const txt = copy.parentNode.querySelector("pre").textContent;
+    const done = ok => { copy.textContent = ok ? "Copied" : "Select and copy"; setTimeout(() => { copy.textContent = "Copy"; }, 1600); };
+    try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+    return;
+  }
+  const b = e.target.closest("[data-id]");
+  if (b) select(b.getAttribute("data-id") || null);
+});
+function panelHover(e, on) {
+  const it = e.target.closest(".item");
+  if (it) setHover(on ? it.getAttribute("data-id") : null);
+  const tr = e.target.closest("tr[data-row]");
+  if (tr) setPin(on ? { row: tr.getAttribute("data-row"), i: +tr.getAttribute("data-i") } : null);
+}
+panel.addEventListener("mouseover", e => panelHover(e, true));
+panel.addEventListener("mouseout", e => panelHover(e, false));
+panel.addEventListener("focusin", e => panelHover(e, true));
+panel.addEventListener("focusout", e => panelHover(e, false));
+
+/* ---------------- state changes ---------------- */
+function select(id, opts) {
+  if (id && !byId[id]) id = null;
+  if (id === state.sel && !(opts && opts.force)) { if (id && view3d) view3d.flyToPart(byId[id]); return; }
+  state.sel = id; state.pin = null;
+  renderPanel();
+  if (view3d) { view3d.refresh(); if (id) view3d.flyToPart(byId[id]); view3d.stopSpin(); }
+  try { const want = id ? "#" + id : ""; if (location.hash !== want) { if (id) location.hash = id; else history.replaceState(null, "", location.pathname + location.search); } } catch (e) {}
+}
+function setHover(id) {
+  if (state.hover === id) return;
+  state.hover = id;
+  panel.querySelectorAll(".item").forEach(n => n.classList.toggle("hot", n.getAttribute("data-id") === id));
+  if (view3d) view3d.refresh();
+}
+function setPin(pin) {
+  const same = (!pin && !state.pin) || (pin && state.pin && pin.row === state.pin.row && pin.i === state.pin.i);
+  if (same) return;
+  state.pin = pin;
+  panel.querySelectorAll("tr[data-row]").forEach(n => n.classList.toggle("hot", !!pin && n.getAttribute("data-row") === pin.row && +n.getAttribute("data-i") === pin.i));
+  if (view3d) view3d.refresh();
+}
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if ((id || null) !== state.sel) select(byId[id] ? id : null); });
+window.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input,textarea,select")) return;
+  if (e.key === "Escape" && state.sel) select(null);
+  else if (state.sel && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.altKey && !e.metaKey && !e.ctrlKey) {
+    const p = byId[state.sel], n = parts.length;
+    select(parts[(p.index + (e.key === "ArrowRight" ? 1 : n - 1)) % n].id);
+  }
+});
+
+/* ---------------- 3D ---------------- */
+function start3D() {
+  if (typeof THREE === "undefined" || !THREE.OrbitControls) throw new Error("three.js did not load");
+  const canvas = $("#gl"), labelsEl = $("#labels");
+  const W = BOARD.size.x, H = BOARD.size.z, T = BOARD.size.t;
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 1, 600);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.09;
+  controls.minDistance = 12; controls.maxDistance = 260;
+  controls.autoRotateSpeed = 0.9;
+
+  /* environment for metal reflections */
+  (function () {
+    const s = new THREE.Scene();
+    const c = document.createElement("canvas"); c.width = 8; c.height = 256;
+    const g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.35, "#c5ccd2"); gr.addColorStop(0.5, "#6f777e"); gr.addColorStop(0.65, "#aab1b7"); gr.addColorStop(1, "#eef1f3");
+    g.fillStyle = gr; g.fillRect(0, 0, 8, 256);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+    s.add(new THREE.Mesh(new THREE.SphereGeometry(200, 24, 16), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide })));
+    const lm = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    [[90, 80, 30, 70, 50], [-100, 40, -60, 50, 80], [20, -90, 70, 80, 40], [-40, 100, 90, 60, 30]].forEach(a => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(a[3], a[4]), lm); m.position.set(a[0], a[1], a[2]); m.lookAt(0, 0, 0); s.add(m);
+    });
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(s, 0.03, 1, 1000).texture;
+    pm.dispose();
+  })();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa7ad, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.05);
+  key.position.set(-28, 60, 38); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -36; key.shadow.camera.right = 36; key.shadow.camera.top = 22; key.shadow.camera.bottom = -22;
+  key.shadow.camera.near = 10; key.shadow.camera.far = 160; key.shadow.bias = -0.0006; key.shadow.radius = 3;
+  scene.add(key);
+  const under = new THREE.DirectionalLight(0xffffff, 0.75); under.position.set(24, -60, -30); scene.add(under);
+
+  const accent = new THREE.Color(0x0a7a74);
+  const board = new THREE.Group(); scene.add(board);
+
+  /* ----- shared materials (cloned per part so each part can light up) ----- */
+  const std = (o) => new THREE.MeshStandardMaterial(o);
+  const M = {
+    ic:     std({ color: 0x1b1c20, roughness: 0.6, metalness: 0.1 }),
+    dark:   std({ color: 0x101113, roughness: 0.75, metalness: 0.05 }),
+    metal:  std({ color: 0xd3d6da, roughness: 0.22, metalness: 1.0 }),
+    steel:  std({ color: 0xaeb3b9, roughness: 0.38, metalness: 1.0 }),
+    tin:    std({ color: 0xc9cdd1, roughness: 0.4, metalness: 0.9 }),
+    gold:   std({ color: 0xe0ac45, roughness: 0.3, metalness: 1.0 }),
+    cream:  std({ color: 0xe9e3d2, roughness: 0.65, metalness: 0.0 }),
+    white:  std({ color: 0xf1efe8, roughness: 0.5, metalness: 0.0 }),
+    grey:   std({ color: 0x5b5f66, roughness: 0.5, metalness: 0.4 })
+  };
+  const HIT = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false });
+  HIT.userData.fixed = true;
+
+  /* ----- geometry helpers ----- */
+  function rr(w, h, r) {
+    r = Math.max(0.01, Math.min(r, w / 2 - 0.005, h / 2 - 0.005));
+    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false);
+    s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false);
+    s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false);
+    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
+    return s;
+  }
+  function poly(pts) { const s = new THREE.Shape(); pts.forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1])); s.closePath(); return s; }
+  function shadowed(m) { m.castShadow = true; m.receiveShadow = true; return m; }
+  /* a block sitting on y = 0: w along x, h up, d along z, rounded plan corners */
+  function slab(w, h, d, r, mat, bev) {
+    bev = bev || 0;
+    const geo = new THREE.ExtrudeGeometry(rr(w - 2 * bev, d - 2 * bev, r), { depth: Math.max(h - 2 * bev, 0.01), bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev, bevelSegments: 2, curveSegments: 5 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, bev, 0);
+    return shadowed(new THREE.Mesh(geo, mat));
+  }
+  function box(w, h, d, mat, x, y, z) { const m = shadowed(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat)); m.position.set(x || 0, (y || 0) + h / 2, z || 0); return m; }
+  function tube(outer, inner, len) { const s = outer; s.holes.push(inner); return new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: false, curveSegments: 6 }); }
+  function canvasTex(w, h, draw) {
+    const c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h);
+    draw(c.getContext("2d"), c.width, c.height);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return t;
+  }
+  function topPlane(w, d, y, tex) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), std({ map: tex, transparent: true, roughness: 0.6, metalness: 0.05 }));
+    m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; return m;
+  }
+
+  /* ----- part builders: each returns a group standing on y = 0, centred on its footprint ----- */
+  const BUILD = {};
+  BUILD.chip = function (s) {
+    const g = new THREE.Group(), lift = 0.03;
+    const body = slab(s.w, s.h, s.d, 0.12, M.ic, 0.04); body.position.y = lift; g.add(body);
+    if (s.label || s.dot) {
+      const k = Math.min(64, 640 / Math.max(s.w, s.d));
+      const tex = canvasTex(s.w * k, s.d * k, (c, cw, ch) => {
+        c.clearRect(0, 0, cw, ch);
+        c.fillStyle = "rgba(196,201,208,0.82)"; c.textAlign = "center"; c.textBaseline = "middle";
+        if (s.dot) { c.beginPath(); c.arc(cw * 0.1, ch * 0.9, Math.min(cw, ch) * 0.035, 0, 7); c.fill(); }
+        if (s.label) {
+          c.save(); c.translate(cw / 2, ch / 2); if (s.labelRot) c.rotate(-Math.PI / 2);
+          const span = (s.labelRot ? ch : cw) * 0.8, n = s.label.length;
+          let px = (s.labelRot ? cw : ch) * 0.2;
+          c.font = "600 " + px + "px Arial, Helvetica, sans-serif";
+          const widest = Math.max.apply(null, s.label.map(t => c.measureText(t).width));
+          if (widest > span) px *= span / widest;
+          c.font = "600 " + px + "px Arial, Helvetica, sans-serif";
+          s.label.forEach((t, i) => c.fillText(t, 0, (i - (n - 1) / 2) * px * 1.25));
+          c.restore();
+        }
+      });
+      g.add(topPlane(s.w * 0.96, s.d * 0.96, lift + s.h + 0.008, tex));
+    }
+    const pn = s.pins;
+    if (pn && pn.type === "qfn") {
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.1, 0.5), M.tin, pn.n * 4), o = new THREE.Object3D();
+      let k = 0;
+      for (let side = 0; side < 4; side++) for (let i = 0; i < pn.n; i++) {
+        const along = (i - (pn.n - 1) / 2) * ((side % 2 ? s.d : s.w) - 1.3) / Math.max(pn.n - 1, 1);
+        if (side % 2 === 0) { o.position.set(along, 0.05, (side ? 1 : -1) * (s.d / 2 - 0.1)); o.rotation.y = 0; }
+        else { o.position.set((side === 1 ? 1 : -1) * (s.w / 2 - 0.1), 0.05, along); o.rotation.y = Math.PI / 2; }
+        o.updateMatrix(); im.setMatrixAt(k++, o.matrix);
+      }
+      g.add(im);
+    } else if (pn && pn.type === "son") {
+      for (let side = -1; side <= 1; side += 2) for (let i = 0; i < pn.n; i++)
+        g.add(box(0.42, 0.1, 0.5, M.tin, (i - (pn.n - 1) / 2) * 1.27, 0, side * (s.d / 2 - 0.1)));
+    } else if (pn && pn.type === "gull") {
+      const pitch = (s.d - 0.8) / Math.max(pn.n - 1, 1);
+      for (let side = -1; side <= 1; side += 2) for (let i = 0; i < pn.n; i++)
+        g.add(box(0.75, 0.16, Math.min(0.42, pitch * 0.6), M.tin, side * (s.w / 2 + 0.3), 0, (i - (pn.n - 1) / 2) * pitch));
+    }
+    return g;
+  };
+  BUILD.usbc = function () {
+    const g = new THREE.Group(), wd = 8.94, ht = 3.16, len = 7.35;
+    const geo = tube(rr(wd, ht, 1.25), rr(wd - 0.6, ht - 0.6, 0.98), len);
+    geo.rotateY(Math.PI / 2); geo.translate(-len / 2, ht / 2, 0);
+    g.add(shadowed(new THREE.Mesh(geo, M.metal)));
+    g.add(box(0.3, ht - 0.2, wd - 0.9, M.steel, len / 2 - 0.15, 0.1, 0));
+    g.add(box(len * 0.45, ht - 0.7, wd - 0.8, M.dark, len * 0.26, 0.35, 0));
+    g.add(box(4.4, 0.7, 6.7, M.dark, -0.9, ht / 2 - 0.35, 0));
+    g.add(box(3.0, 0.04, 5.6, M.gold, -1.3, ht / 2 + 0.35, 0));
+    return g;
+  };
+  BUILD.hdmi = function () {
+    const g = new THREE.Group(), len = 11.6;
+    const outer = poly([[-7.5, 5.55], [7.5, 5.55], [7.5, 1.9], [6.2, 0.6], [5.4, 0], [-5.4, 0], [-6.2, 0.6], [-7.5, 1.9]]);
+    const inner = poly([[-7.15, 5.2], [7.15, 5.2], [7.15, 2.05], [6.02, 0.9], [5.25, 0.35], [-5.25, 0.35], [-6.02, 0.9], [-7.15, 2.05]]);
+    const geo = tube(outer, inner, len);
+    geo.rotateY(-Math.PI / 2); geo.translate(len / 2, 0.02, 0);
+    g.add(shadowed(new THREE.Mesh(geo, M.metal)));
+    g.add(box(0.3, 4.9, 14.0, M.steel, -len / 2 + 0.15, 0.4, 0));
+    g.add(box(4.2, 4.4, 13.6, M.dark, -len / 2 + 2.2, 0.5, 0));
+    g.add(box(6.6, 0.95, 12.3, M.dark, 0.9, 2.45, 0));
+    g.add(box(4.6, 0.04, 10.8, M.gold, 1.6, 3.4, 0));
+    [-3.6, 3.6].forEach(z => { const slot = box(3.6, 0.03, 0.55, M.dark, 1.2, 5.56, z); slot.castShadow = false; g.add(slot); });
+    return g;
+  };
+  BUILD.button = function () {
+    const g = new THREE.Group();
+    g.add(slab(4.4, 1.3, 3.4, 0.3, M.metal, 0.06));
+    const cap = slab(2.6, 0.55, 1.5, 0.74, M.white, 0.06); cap.position.y = 1.3; g.add(cap);
+    return g;
+  };
+  BUILD.tact = function (s) {
+    const g = new THREE.Group();
+    g.add(slab(s.w, 1.25, s.d, 0.2, M.grey, 0.05));
+    g.add(box(s.w + 0.5, 0.15, 0.6, M.tin, 0, 0, -s.d / 2 + 0.2));
+    g.add(box(s.w + 0.5, 0.15, 0.6, M.tin, 0, 0, s.d / 2 - 0.2));
+    const pl = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.5, 24), M.dark)); pl.position.y = 1.5; g.add(pl);
+    return g;
+  };
+  const glow = [];   /* [{mat, kind, i}] animated emitters */
+  function glowMat(color) { const m = std({ color: 0xf4f1e6, roughness: 0.35, metalness: 0, emissive: color, emissiveIntensity: 0 }); m.userData.fixed = true; return m; }
+  BUILD.ledrow = function (s) {
+    const g = new THREE.Group();
+    for (let i = 0; i < s.n; i++) {
+      const x = (i - (s.n - 1) / 2) * s.pitch, m = glowMat(0xff8a1c);
+      glow.push({ mat: m, kind: "led", i: i });
+      g.add(box(0.8, 0.5, 1.0, m, x, 0, 0));
+      g.add(box(0.82, 0.32, 0.3, M.tin, x, 0, -0.65));
+      g.add(box(0.82, 0.32, 0.3, M.tin, x, 0, 0.65));
+    }
+    return g;
+  };
+  BUILD.ws = function () {
+    const g = new THREE.Group(), m = glowMat(0x33ccff);
+    glow.push({ mat: m, kind: "rgb" });
+    g.add(slab(2.0, 0.8, 2.0, 0.15, M.white, 0.05));
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.06, 24), m); lens.position.y = 0.83; g.add(lens);
+    return g;
+  };
+  BUILD.fpc = function (s) {
+    const g = new THREE.Group();
+    const body = slab(s.w, 1.9, s.d - 1.2, 0.2, M.cream, 0.05); body.position.z = 0.6; g.add(body);
+    const latch = slab(s.w - 1.4, 2.05, 1.3, 0.1, M.ic, 0.05); latch.position.z = -s.d / 2 + 0.65; g.add(latch);
+    g.add(box(s.w - 3.2, 0.45, 0.12, M.dark, 0, 0.75, s.d / 2 - 0.02));
+    [-1, 1].forEach(k => g.add(box(1.1, 0.8, 1.7, M.tin, k * (s.w / 2 + 0.1), 0, 1.0)));
+    const tex = canvasTex(800, 24, (c, cw, ch) => { c.clearRect(0, 0, cw, ch); c.fillStyle = "#c9cdd1"; for (let i = 0; i < 40; i++) c.fillRect(i * 20 + 5, 0, 10, ch); });
+    const tails = topPlane(20.0, 0.6, 0.02, tex); tails.material.metalness = 0.9; tails.material.roughness = 0.4; tails.position.z = -s.d / 2 - 0.2; g.add(tails);
+    return g;
+  };
+  BUILD.microsd = function (s) {
+    const g = new THREE.Group();
+    g.add(slab(s.w, 1.4, s.d, 0.35, M.steel, 0.05));
+    const tex = canvasTex(s.w * 40, s.d * 40, (c, cw, ch) => {
+      c.clearRect(0, 0, cw, ch); c.strokeStyle = "rgba(20,24,28,0.45)"; c.lineWidth = 5; c.lineJoin = "round";
+      c.strokeRect(cw * 0.1, ch * 0.1, cw * 0.72, ch * 0.8);
+      c.beginPath(); c.moveTo(cw * 0.1, ch * 0.42); c.lineTo(cw * 0.5, ch * 0.42); c.lineTo(cw * 0.58, ch * 0.3); c.lineTo(cw * 0.82, ch * 0.3); c.stroke();
+      c.fillStyle = "rgba(20,24,28,0.35)"; c.fillRect(cw * 0.2, ch * 0.62, cw * 0.22, ch * 0.12); c.fillRect(cw * 0.5, ch * 0.62, cw * 0.22, ch * 0.12);
+    });
+    g.add(topPlane(s.w * 0.98, s.d * 0.98, 1.41, tex));
+    g.add(box(0.2, 0.7, s.d - 2.6, M.dark, s.w / 2 - 0.06, 0.35, 0));
+    return g;
+  };
+  BUILD.can = function (s) {
+    const g = new THREE.Group();
+    g.add(slab(s.w, s.h, s.d, 0.25, M.metal, 0.06));
+    return g;
+  };
+  BUILD.pads = function (s) {
+    const g = new THREE.Group();
+    s.pts.forEach(p => { const m = slab(s.w, 0.035, s.d, Math.min(s.w, s.d) / 2, M.gold, 0); m.position.set(p[0], 0.006, p[1]); m.castShadow = false; g.add(m); });
+    return g;
+  };
+
+  /* ----- the bare PCB with printed faces ----- */
+  const S = 36;   /* texture pixels per mm */
+  const SILK = "#eceef0", GOLD = "#d6a544", SILK_FONT = '"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif';
+  function drawFace(c, side) {
+    const X = side === "top" ? x => (x + W / 2) * S : x => (W / 2 - x) * S, Y = z => (z + H / 2) * S;
+    c.fillStyle = "#17181c"; c.fillRect(0, 0, W * S, H * S);
+    /* faint copper routing so the mask does not look like flat plastic */
+    let seed = side === "top" ? 7 : 19; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    c.strokeStyle = "rgba(255,255,255,0.035)"; c.lineWidth = 0.16 * S; c.lineCap = "round"; c.lineJoin = "round";
+    for (let i = 0; i < 90; i++) {
+      let x = (rnd() - 0.5) * (W - 6), z = (rnd() - 0.5) * (H - 5);
+      c.beginPath(); c.moveTo(X(x), Y(z));
+      for (let k = 0; k < 3; k++) { const l = 1 + rnd() * 4, dir = Math.floor(rnd() * 8) * Math.PI / 4; x += Math.cos(dir) * l; z += Math.sin(dir) * l; c.lineTo(X(x), Y(z)); }
+      c.stroke();
+      c.fillStyle = "rgba(255,255,255,0.05)"; c.beginPath(); c.arc(X(x), Y(z), 0.22 * S, 0, 7); c.fill();
+    }
+    /* header pads */
+    rows.forEach(r => r.pins.forEach((pin, i) => {
+      const cx = X(X0 + i * PITCH), cy = Y(r.z);
+      c.fillStyle = GOLD; c.beginPath(); c.arc(cx, cy, 0.95 * S, 0, 7); c.fill();
+      c.fillStyle = "#08090a"; c.beginPath(); c.arc(cx, cy, 0.5 * S, 0, 7); c.fill();
+      if (side === "bottom") {
+        c.save(); c.translate(cx, Y(r.z + (r.z < 0 ? 1.5 : -1.5))); if (r.z > 0) c.rotate(Math.PI);
+        c.fillStyle = SILK; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "700 " + 1.28 * S + "px " + SILK_FONT;
+        c.fillText(String(pin.n), 0, 0); c.restore();
+      }
+    }));
+    BOARD.goldMarks.forEach(m => { c.fillStyle = GOLD; const w = m.w * S, d = m.d * S, r = d / 2, x = X(m.x) - w / 2, y = Y(m.z) - d / 2; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + d, r); c.arcTo(x + w, y + d, x, y + d, r); c.arcTo(x, y + d, x, y, r); c.arcTo(x, y, x + w, y, r); c.fill(); });
+    (side === "top" ? BOARD.silkTop : BOARD.silkBottom).forEach(it => {
+      c.save(); c.translate(X(it.x), Y(it.z)); if (it.rot) c.rotate(it.rot * Math.PI / 180);
+      const px = it.h * S * 1.36; c.font = "700 " + px + "px " + SILK_FONT; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillStyle = c.strokeStyle = it.gold ? GOLD : SILK; c.fillText(it.t, 0, px * 0.05);
+      if (it.bracket) {
+        const hw = c.measureText(it.t).width / 2 + 0.55 * S, hh = it.h * S * 0.82, a = 0.6 * S; c.lineWidth = 0.22 * S; c.lineCap = "butt"; c.lineJoin = "miter";
+        [-1, 1].forEach(k => { c.beginPath(); c.moveTo(k * (hw - a), -hh); c.lineTo(k * hw, -hh); c.lineTo(k * hw, hh); c.lineTo(k * (hw - a), hh); c.stroke(); });
+      }
+      c.restore();
+    });
+  }
+  const faceTex = {};
+  function makeFace(side) {
+    const tex = canvasTex(W * S, H * S, c => drawFace(c, side)); faceTex[side] = tex;
+    const geo = new THREE.ShapeGeometry(rr(W, H, BOARD.cornerRadius), 8), pos = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i);
+      if (side === "top") uv.setXY(i, (x + W / 2) / W, (H / 2 + y) / H); else uv.setXY(i, (W / 2 - x) / W, (H / 2 - y) / H);
+    }
+    geo.rotateX(side === "top" ? -Math.PI / 2 : Math.PI / 2);
+    const m = new THREE.Mesh(geo, std({ map: tex, roughness: 0.5, metalness: 0.2 }));
+    m.position.y = (side === "top" ? 1 : -1) * (T / 2 + 0.004); m.receiveShadow = true;
+    return m;
+  }
+  const pcbGeo = new THREE.ExtrudeGeometry(rr(W, H, BOARD.cornerRadius), { depth: T, bevelEnabled: false, curveSegments: 8 });
+  pcbGeo.rotateX(-Math.PI / 2); pcbGeo.translate(0, -T / 2, 0);
+  const pcb = shadowed(new THREE.Mesh(pcbGeo, std({ color: 0x23241f, roughness: 0.8, metalness: 0 })));
+  board.add(pcb, makeFace("top"), makeFace("bottom"));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+    ["top", "bottom"].forEach(side => { const t = faceTex[side]; drawFace(t.image.getContext("2d"), side); t.needsUpdate = true; });
+  });
+
+  /* ----- build every part ----- */
+  function ownMaterials(root) {
+    const map = new Map(), out = [];
+    root.traverse(o => {
+      if (!o.isMesh || o.material.userData.fixed) return;
+      if (!map.has(o.material)) { const c = o.material.clone(); c.emissive = accent.clone(); c.emissiveIntensity = 0; map.set(o.material, c); out.push(c); }
+      o.material = map.get(o.material);
+    });
+    return out;
+  }
+  const pickRoots = [pcb];
+  parts.forEach(p => {
+    if (p.target) return;
+    const G = new THREE.Group(); G.userData.partId = p.id; p.subs = [];
+    if (p.header) {
+      const r = rowById[p.header];
+      const m = new THREE.Mesh(new THREE.BoxGeometry(19 * PITCH + 2.3, T + 0.3, 2.3), HIT);
+      m.position.set(X0 + 9.5 * PITCH, 0, r.z); m.userData.side = "both"; G.add(m); p.subs.push(m);
+    } else p.shapes.forEach(s => {
+      const side = s.side || p.side, inner = BUILD[s.kind](s), holder = new THREE.Group();
+      /* small parts get a generous invisible click target (measured before the part is placed) */
+      const b = new THREE.Box3().setFromObject(inner), sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+      holder.add(inner);
+      holder.position.set(s.x, (side === "bottom" ? -1 : 1) * T / 2, s.z);
+      if (side === "bottom") holder.rotation.z = Math.PI;
+      holder.userData.side = side; holder.userData.tag = s.tag || null;
+      if (Math.min(sz.x, sz.z) < 3.2) { const hit = new THREE.Mesh(new THREE.BoxGeometry(sz.x + 1.0, sz.y + 0.8, sz.z + 1.0), HIT); hit.position.copy(c); holder.add(hit); }
+      G.add(holder); p.subs.push(holder);
+    });
+    p.mats = ownMaterials(G); p.obj = G;
+    board.add(G); pickRoots.push(G);
+  });
+  parts.forEach(p => { if (p.target) { p.obj = byId[p.target].obj; p.subs = byId[p.target].subs; p.mats = byId[p.target].mats; } });
+
+  /* ----- unlabelled passives ----- */
+  (function () {
+    const kinds = {
+      cap: { body: 0x8d7759, size: [1.0, 0.5, 0.5], ends: true }, res: { body: 0x17181b, size: [1.0, 0.35, 0.5], ends: true },
+      big: { body: 0x8d7759, size: [2.0, 0.9, 1.25], ends: true }, ind: { body: 0x3a3d42, size: [2.4, 1.2, 2.0], ends: true },
+      blk: { body: 0x18191c, size: [2.2, 0.9, 1.1], ends: false }, can: { body: 0xd3d6da, size: [2.0, 0.65, 1.6], ends: false, metal: true }
+    };
+    const items = [];
+    BOARD.decor.forEach(d => { for (let i = 0; i < d[4]; i++) items.push({ side: d[0], k: d[1], x: d[2] + i * d[5], z: d[3] + i * d[6], turn: d[7] }); });
+    const unit = new THREE.BoxGeometry(1, 1, 1), o = new THREE.Object3D();
+    const place = (im, idx, it, sx, sy, sz) => {
+      const dir = it.side === "bottom" ? -1 : 1;
+      o.position.set(it.x, dir * (T / 2 + sy / 2 + 0.01), it.z); o.rotation.set(0, it.turn ? Math.PI / 2 : 0, 0); o.scale.set(sx, sy, sz); o.updateMatrix(); im.setMatrixAt(idx, o.matrix);
+    };
+    Object.keys(kinds).forEach(k => {
+      const list = items.filter(it => it.k === k); if (!list.length) return;
+      const def = kinds[k], sz = def.size;
+      const body = shadowed(new THREE.InstancedMesh(unit, def.metal ? M.metal : std({ color: def.body, roughness: 0.7, metalness: 0.05 }), list.length));
+      list.forEach((it, i) => place(body, i, it, def.ends ? sz[0] * 0.56 : sz[0], sz[1], sz[2] * 1.02));
+      board.add(body);
+      if (def.ends) { const ends = shadowed(new THREE.InstancedMesh(unit, M.tin, list.length)); list.forEach((it, i) => place(ends, i, it, sz[0], sz[1] * 0.92, sz[2])); board.add(ends); }
+    });
+  })();
+
+  /* ----- header pin rings, shown when a pin is in focus ----- */
+  const ringMat = new THREE.MeshBasicMaterial({ color: accent, side: THREE.DoubleSide });
+  const rings = {};
+  rows.forEach(r => {
+    rings[r.id] = r.pins.map((pin, i) => {
+      const g = new THREE.Group(), geo = new THREE.RingGeometry(0.5, 1.12, 28);
+      [1, -1].forEach(k => { const m = new THREE.Mesh(geo, ringMat); m.rotation.x = -Math.PI / 2; m.position.y = k * (T / 2 + 0.03); g.add(m); });
+      g.position.set(X0 + i * PITCH, 0, r.z); g.visible = false; board.add(g); return g;
+    });
+  });
+
+  /* ----- selection outlines ----- */
+  const outlineMat = new THREE.LineBasicMaterial({ color: accent, depthTest: false, transparent: true });
+  const outlines = new THREE.Group(); outlines.renderOrder = 10; board.add(outlines);
+  board.updateMatrixWorld(true);
+  function subBox(sub) { return new THREE.Box3().setFromObject(sub); }
+  function partBox(p, side) {
+    const b = new THREE.Box3();
+    p.subs.forEach(s => { if (!side || s.userData.side === side || s.userData.side === "both") b.union(subBox(s)); });
+    if (b.isEmpty()) p.subs.forEach(s => b.union(subBox(s)));
+    return b;
+  }
+
+  /* ----- floating labels ----- */
+  const labels = [];
+  function addLabel(text, p, box, side, order) {
+    const c = box.getCenter(new THREE.Vector3());
+    const a = { top: null, bottom: null };
+    if (side !== "bottom") a.top = new THREE.Vector3(c.x, Math.max(box.max.y, T / 2) + 0.3, c.z);
+    if (side !== "top") a.bottom = new THREE.Vector3(c.x, Math.min(box.min.y, -T / 2) - 0.3, c.z);
+    const el = document.createElement("button"); el.type = "button"; el.className = "lbl"; el.textContent = text; el.tabIndex = -1;
+    el.addEventListener("click", () => select(p.id));
+    el.addEventListener("mouseenter", () => setHover(p.id)); el.addEventListener("mouseleave", () => setHover(null));
+    labelsEl.appendChild(el);
+    labels.push({ el: el, part: p, a: a, w: 0, h: 0, order: order });
+  }
+  parts.forEach(p => {
+    if (p.target) return;
+    const tagged = p.subs.filter(s => s.userData.tag);
+    if (tagged.length) tagged.forEach(s => addLabel(s.userData.tag, p, subBox(s), s.userData.side, p.index));
+    else if (p.bothSides) addLabel(p.name, p, partBox(p), "both", p.index);
+    else addLabel(p.name, p, partBox(p), p.side, p.index);
+  });
+  function measureLabels() { labels.forEach(l => { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }); }
+  const v3 = new THREE.Vector3();
+  function layoutLabels() {
+    const w = stage.clientWidth, h = stage.clientHeight, side = camera.position.y >= 0 ? "top" : "bottom";
+    const placed = [];
+    const rank = l => (l.part.id === state.sel ? -200 : 0) + (l.part.id === state.hover ? -100 : 0) + l.order;
+    labels.slice().sort((x, y) => rank(x) - rank(y)).forEach(l => {
+      const a = l.a[side]; let show = state.labels && !!a;
+      let x = 0, y = 0;
+      if (show) {
+        v3.copy(a).project(camera);
+        x = (v3.x * 0.5 + 0.5) * w - l.w / 2; y = (-v3.y * 0.5 + 0.5) * h - l.h - 13;
+        if (v3.z > 1 || x < 4 || y < 50 || x + l.w > w - 4 || y + l.h > h - 4) show = false;
+        else if (placed.some(r => x < r[2] + 5 && x + l.w + 5 > r[0] && y < r[3] + 4 && y + l.h + 4 > r[1])) show = false;
+      }
+      if (show) { placed.push([x, y, x + l.w, y + l.h]); l.el.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)"; }
+      l.el.classList.toggle("on", show);
+      l.el.classList.toggle("sel", l.part.id === state.sel || (state.sel && byId[state.sel].target === l.part.id));
+      l.el.classList.toggle("hot", l.part.id === state.hover);
+    });
+  }
+
+  /* ----- highlight state ----- */
+  function resolve(id) { const p = id && byId[id]; return p ? (p.target ? byId[p.target] : p) : null; }
+  function refresh() {
+    const sel = resolve(state.sel), hov = resolve(state.hover);
+    parts.forEach(p => { if (p.target || !p.mats) return; const k = p === sel ? 0.42 : (p === hov ? 0.22 : 0); p.mats.forEach(m => { m.emissiveIntensity = k; }); });
+    while (outlines.children.length) { const old = outlines.children[0]; outlines.remove(old); old.geometry.dispose(); }
+    if (sel) sel.subs.forEach(s => { const b = subBox(s).expandByScalar(0.35); const hlp = new THREE.Box3Helper(b, accent); hlp.material = outlineMat; hlp.renderOrder = 10; outlines.add(hlp); });
+    const on = {};
+    const mark = (row, i) => { on[row + ":" + i] = true; };
+    const selPart = state.sel && byId[state.sel];
+    if (selPart && selPart.pins) selPart.pins.forEach(x => { String(x[1]).split(/\D+/).forEach(t => { const h = pinHome[+t]; if (t && h) mark(h.row, h.i); }); });
+    if (state.pin) mark(state.pin.row, state.pin.i);
+    rows.forEach(r => rings[r.id].forEach((g, i) => { g.visible = !!on[r.id + ":" + i]; }));
+  }
+
+  /* ----- camera moves ----- */
+  let fly = null, overview = 90;
+  const sphNow = () => new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+  function fitOverview() { const asp = camera.aspect; overview = Math.max(64, 70 / (0.573 * asp)); }
+  function flyTo(target, radius, phi, theta, ms) {
+    const from = sphNow(); let dth = theta - from.theta;
+    dth = ((dth + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    fly = { t0: performance.now(), ms: reduceMotion ? 0 : (ms || 800), ft: controls.target.clone(), tt: target.clone(), fr: from.radius, tr: radius, fp: from.phi, tp: phi, fth: from.theta, dth: dth };
+  }
+  function flyToPart(p0) {
+    const p = p0.target ? byId[p0.target] : p0;
+    const cur = sphNow(), below = cur.phi > Math.PI / 2;
+    const wantBelow = p.bothSides || p.header ? below : p.side === "bottom";
+    const box = partBox(p, p.bothSides || p.header ? null : p.side), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+    const rad = Math.max(sz.x, sz.z, 4);
+    let phi = cur.phi, theta = cur.theta;
+    if (wantBelow !== below) { phi = Math.PI - phi; theta += Math.PI; }
+    let tilt = wantBelow ? Math.PI - phi : phi; tilt = Math.min(Math.max(tilt, 0.5), 0.95); phi = wantBelow ? Math.PI - tilt : tilt;
+    if (typeof p.look === "number") theta = wantBelow ? Math.PI - p.look : p.look;
+    const dist = Math.min(Math.max(rad * 3.0 + 30, 38, rad * 1.5 / (0.573 * camera.aspect) + 10), overview);
+    c.y = 0;
+    flyTo(c, dist, phi, theta, 850);
+  }
+  const VIEWS = { iso: [0.92, -0.5], top: [0.02, 0], bottom: [Math.PI - 0.02, Math.PI] };
+  function goView(name) { const v = VIEWS[name]; flyTo(new THREE.Vector3(0.6, 0, 0), overview, v[0], v[1], 900); }
+  controls.addEventListener("start", () => { fly = null; stopSpin(); });
+
+  function setSpin(on) { controls.autoRotate = on; $("#btnSpin").setAttribute("aria-pressed", on ? "true" : "false"); }
+  function stopSpin() { if (controls.autoRotate) setSpin(false); }
+
+  /* ----- picking ----- */
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  function pick(ev) {
+    const r = canvas.getBoundingClientRect();
+    ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera);
+    const hits = ray.intersectObjects(pickRoots, true);
+    if (!hits.length) return null;
+    let o = hits[0].object;
+    while (o && !o.userData.partId) o = o.parent;
+    if (!o) return null;
+    const p = byId[o.userData.partId], out = { part: p, pin: null };
+    if (p.header) { const i = Math.round((hits[0].point.x - X0) / PITCH); if (i >= 0 && i < 20) out.pin = { row: p.header, i: i }; }
+    return out;
+  }
+  function pinText(pin) {
+    const d = rowById[pin.row].pins[pin.i];
+    if (d.rail) return d.n + " power pin";
+    return "Pin " + d.n + (d.fn ? " · also " + d.fn : " · free") + " · header " + rowLetter(pin.row);
+  }
+  let down = null, moveQueued = null;
+  canvas.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY }; hideTip(); });
+  canvas.addEventListener("pointerup", e => {
+    if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+    if (moved > 6) return;
+    const hit = pick(e); if (!hit) return;
+    select(hit.part.id);
+    if (hit.pin) setPin(hit.pin);
+  });
+  function hideTip() { tip.classList.remove("on"); }
+  canvas.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch" || e.buttons) return;
+    moveQueued = e;
+  });
+  canvas.addEventListener("pointerleave", () => { moveQueued = null; hideTip(); canvas.classList.remove("over"); setHover(null); if (!byId[state.sel] || !byId[state.sel].header) setPin(null); });
+  function handleMove(e) {
+    const hit = pick(e);
+    canvas.classList.toggle("over", !!hit);
+    setHover(hit ? hit.part.id : null);
+    if (hit && hit.pin) setPin(hit.pin); else if (state.pin && !(state.sel && byId[state.sel].header)) setPin(null);
+    if (!hit) return hideTip();
+    tip.textContent = hit.pin ? pinText(hit.pin) : hit.part.name;
+    const r = stage.getBoundingClientRect();
+    let x = e.clientX - r.left + 14, y = e.clientY - r.top + 16;
+    x = Math.min(x, r.width - tip.offsetWidth - 6);
+    tip.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)"; tip.classList.add("on");
+  }
+
+  /* ----- toolbar ----- */
+  stage.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { stopSpin(); goView(b.getAttribute("data-view")); }));
+  $("#btnLabels").addEventListener("click", function () { state.labels = !state.labels; this.setAttribute("aria-pressed", state.labels ? "true" : "false"); });
+  $("#btnSpin").addEventListener("click", () => setSpin(!controls.autoRotate));
+
+  /* ----- theme ----- */
+  function readTheme() {
+    const v = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    if (v) { try { accent.set(v); } catch (e) {} }
+    ringMat.color.copy(accent); outlineMat.color.copy(accent);
+    parts.forEach(p => { if (p.mats && !p.target) p.mats.forEach(m => m.emissive.copy(accent)); });
+  }
+  new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readTheme);
+
+  /* ----- size and loop ----- */
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fitOverview(); measureLabels();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  if (stage.clientWidth < 560) { state.labels = false; $("#btnLabels").setAttribute("aria-pressed", "false"); }
+  camera.position.setFromSpherical(new THREE.Spherical(overview, VIEWS.iso[0], VIEWS.iso[1])).add(new THREE.Vector3(0.6, 0, 0));
+  controls.target.set(0.6, 0, 0); controls.update();
+  readTheme(); refresh();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureLabels);
+  if (!reduceMotion && !state.sel) setSpin(true);
+
+  const hue = new THREE.Color();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    if (fly) {
+      const k = fly.ms ? Math.min(1, (now - fly.t0) / fly.ms) : 1, e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      const tgt = fly.ft.clone().lerp(fly.tt, e);
+      const s = new THREE.Spherical(fly.fr + (fly.tr - fly.fr) * e, Math.min(Math.max(fly.fp + (fly.tp - fly.fp) * e, 0.001), Math.PI - 0.001), fly.fth + fly.dth * e);
+      controls.target.copy(tgt); camera.position.setFromSpherical(s).add(tgt);
+      if (k >= 1) fly = null;
+    }
+    controls.update();
+    if (moveQueued) { const e = moveQueued; moveQueued = null; handleMove(e); }
+    const step = reduceMotion ? -1 : Math.floor(now / 320) % 6;
+    glow.forEach(gm => {
+      if (gm.kind === "led") gm.mat.emissiveIntensity = reduceMotion ? 0.25 : (gm.i === step ? 1.6 : 0.03);
+      else { hue.setHSL(reduceMotion ? 0.52 : (now / 9000) % 1, 0.9, 0.5); gm.mat.emissive.copy(hue); gm.mat.emissiveIntensity = 0.9; }
+    });
+    renderer.render(scene, camera);
+    layoutLabels();
+  }
+  requestAnimationFrame(frame);
+
+  return { refresh: refresh, flyToPart: flyToPart, stopSpin: stopSpin };
+}
+
+/* ---------------- boot ---------------- */
+const first = location.hash.slice(1);
+if (byId[first]) state.sel = first;
+renderPanel();
+try { view3d = start3D(); if (state.sel) { view3d.refresh(); view3d.flyToPart(byId[state.sel]); } }
+catch (err) { stage.classList.add("failed"); if (window.console) console.warn(err); }
+})();
+</script>
+</body>
+</html>
