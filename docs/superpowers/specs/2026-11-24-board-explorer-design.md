@@ -403,3 +403,171 @@ questions. The owner answered them on 2026-11-24.
    builder prepares that design. Until tested, the page shows both orders and says so.
 
 Still open for the owner: the calls in section 9, if any of them is wrong.
+
+## 18. The catalogue of 40 boards (added 2026-11-24, later the same day)
+
+### 18.1 What the owner decided after the first design
+
+- **Deploy.** The site goes to the owner's Vercel account (`aimarket`, Hobby plan) straight
+  from this folder, with no GitHub repository for now. First deploy when plan 1 is finished,
+  then again after every board. This replaces "everything stays local" in sections 5 and 8.
+  Until the owner says otherwise the whole site sits behind Vercel Authentication with the
+  "All Deployments" scope, so only the owner's Vercel login opens it.
+- **Forty boards.** The ranked list in `research/board-queue.json` is the queue. One commit
+  per board, one deploy per board.
+- **Templates first.** Boards are grouped into categories that share a maker's documents.
+  Each category gets a written, repeatable recipe before any of its boards is built.
+- **The gate.** No board beyond `esp32-devkitc-v4` is built until the recipes exist, the
+  owner has approved them, and the owner has switched the session's model to Opus.
+- **Community boards.** Clone designs with no single maker are included, with a highlighted
+  banner at the top of the page, and sources as on every other page.
+
+### 18.2 Categories
+
+A category is a group of boards whose facts come from the same place in the same form. Each
+has a recipe in `docs/recipes/<category>.md` and a research map in
+`research/scouting/<category>.json` (every source opened and confirmed on the day it was
+written). `docs/recipes/README.md` is the part every board shares.
+
+| Category | Boards come from | What they share |
+|---|---|---|
+| `arduino-classic` | Arduino: Uno R3, Nano, Mega 2560, Leonardo, Due | Docs page data, Eagle board file, AVR or SAM core |
+| `arduino-modern` | Arduino: Uno R4, Nano ESP32, Nano 33 BLE, Nano Every, MKR WiFi 1010, Pro Mini | Same docs pages, newer cores and CAD formats |
+| `espressif` | Espressif dev kits: DevKitC V4, S3, C3, C6 | User guide, schematic, dimension drawing, module datasheet |
+| `rpi-pico` | Raspberry Pi Pico, Pico W, Pico 2, Pico 2 W | Datasheet with drawing, design files, pico-sdk board headers |
+| `rpi-computers` | Raspberry Pi 5, 4 Model B, Zero 2 W | Mechanical drawings, DXF or STEP, the 40-pin header |
+| `strong-makers-a` | micro:bit V2; Teensy 4.0 and 4.1; Nucleo-64 F401RE and F446RE | One short recipe per maker |
+| `strong-makers-b` | Adafruit Feathers; Seeed XIAO; Sipeed Tang Nano 9K and 20K; Digilent Basys 3 | One short recipe per maker |
+| `partial-makers` | LOLIN D1 Mini, ESP32-CAM, Pro Micro, LILYGO T-Display, Heltec LoRa 32, WeAct Black Pill | Maker gives a schematic and pin map; the rest comes from the chip maker |
+| `community-clones` | ESP32 DevKit V1, NodeMCU, Blue Pill, ESP32-C3 SuperMini, ESP-01, Digispark | No single maker; chip maker's documents plus the open design they copy |
+
+### 18.3 One page per board a person would search by name
+
+A list entry that names two boards (Pico and Pico W, Teensy 4.0 and 4.1) becomes two pages.
+The second is a derived build: it starts from the first board's file, keeps what is the
+same, and re-checks every pin and part that differs against its own sources. A board is
+modelled as it is sold under the page's name: fitted headers are drawn, and a board sold
+with bare holes is drawn with bare holes. Footprints the maker leaves empty are left out.
+Where revisions differ, the page models the one on sale now, names it in `variant`, and
+records the others under "Where sources disagree".
+
+### 18.4 Additions to the board data format
+
+The format of section 12 grows so that every board on the list can be written down without
+bending the truth. All additions are optional; a board that does not need one leaves it out.
+
+**Headers**
+
+- `rows`: 1 or 2 (default 1). For 2: `rowPitch` (default: same as `pitch`), `rowStep` (+1 or
+  -1: which way the second row lies along the other axis) and `order`: `zigzag` (pin 2 sits
+  across from pin 1, the usual numbering) or `by-row` (the first half of the pins is row 1,
+  the second half row 2, as on a Pmod).
+- `style`, one of: `male-down`, `male-up`, `male-both` (pins stick out of both faces),
+  `female-up`, `female-side`, `castellated`, `holes` (plated holes, nothing fitted), `edge`
+  (card-edge contacts), `smt-pad` (flat signal pads), `socket` (pins inside a shrouded
+  wire-to-board connector).
+- `face`: `top` (default) or `bottom`.
+- A pin may carry `span` (default 1): how many pitch steps its contact covers. Only on
+  single-row headers. The micro:bit's large rings use it.
+- Position of a pin, counting from `origin` in the direction of `step`: on a single row,
+  `pitch` times (the spans of the pins before it, plus half of its own span minus a half).
+  On two rows with `zigzag`, pin number n (from 0) is at step `floor(n / 2)` in row
+  `n mod 2`; with `by-row` and k pins per row, at step `n mod k` in row `floor(n / k)`.
+
+**Pins**
+
+- `category` gains `nc`: a position that is not connected. Drawn and labelled like a control
+  pin, with the label "Not connected".
+- Bus kinds gain `can`, `i2s`, `usb` and `debug` (SWD or JTAG). They share the Bus colour
+  and are named on the label, like the others.
+- Tags gain `interrupt` and `5v-tolerant`.
+
+**Board**
+
+- `provenance`: `maker` (default) or `community`, with `provenanceNote` (required for
+  `community`): one or two sentences on what differs between factories.
+- `holes`: mounting holes as `{ x, z, d }`.
+- `filters.wireless` gains `lora` and `802154`; `filters.shape` gains `feather`, `nano` and
+  `pmod`.
+
+**Shapes**
+
+- `kind` must be one of the shape library's names (18.6). An unknown kind fails the build.
+- `face`: `top` (default) or `bottom`.
+- `w` is the size along x and `d` the size along z before turning. `rot` turns the shape
+  about the vertical axis in steps a builder can check: 0 points the shape's front (a
+  socket's opening, the end a cable enters) toward +x, 90 toward +z, 180 toward -x, 270
+  toward -z. Shapes without a front ignore it apart from swapping `w` and `d`.
+
+**Coordinates, for every board:** the origin is the centre of the outline's bounding box;
+x runs along the main pin rows; the -x end is the top of the flat drawing and +z is its left
+side. The top of the flat drawing matches the top of the maker's own pinout picture where
+one exists; otherwise the USB or power end is at the top.
+
+**More checks at build time:** every `sharedWith` and every part's `pins` resolve; a fact or
+card fact of the form "N pins" equals the number of pins on the headers; the folder name
+equals the board's `id`; `rows: 2` has an even number of pins; `span` appears only on single
+rows; a `community` board has a `provenanceNote`.
+
+### 18.5 The flat pinout for every header arrangement
+
+The flat drawing keeps the board to scale with every pad coloured. A header's name pills sit
+beside it, in line with the pads, when it is a single row along x with no other header
+between it and the board's edge. Every other header (two rows, a row across the board's end,
+an edge connector, an inner row, pads on the underside) is outlined and titled on the board
+and drawn again under it as a callout: a strip with that title and the pills in pin order,
+odd pins on the left and even pins on the right for two rows. The 3D view needs none of
+this: every pad is where it is on the board, and pointing at it shows the pop-up.
+
+### 18.6 The shape library
+
+Board files choose part shapes from this list and no other. The viewer has one builder per
+name; each is drawn from `w`, `d`, `h`, `rot` and `face`.
+
+- Sockets: `usb-micro`, `usb-mini`, `usb-b`, `usb-c`, `usb-a`, `usb-a-stack`, `barrel-jack`,
+  `hdmi`, `hdmi-mini`, `hdmi-micro`, `rj45`, `audio-jack`, `microsd`, `fpc` (flat-cable
+  connector), `jst` (small shrouded wire socket), `ufl`, `sma`, `vga`, `jumper` (two pins
+  with a shunt).
+- Chips and modules: `chip` (flat package, no visible legs), `chip-leaded` (legs on four
+  sides), `chip-soic` (legs on two sides, including small three- and five-leg parts),
+  `chip-dip` (through-hole chip in a socket), `chip-lid` (chip with a metal lid), `module`
+  (radio module's own small board), `can` (metal shield), `antenna` (printed antenna area),
+  `regulator` (three legs and a tab).
+- Small parts: `crystal` (metal can), `crystal-smd`, `capacitor-can` (upright cylinder),
+  `capacitor`, `inductor`, `diode`, `fuse`.
+- Things you touch, see or hear: `button`, `button-side`, `switch` (slide switch), `led`,
+  `led-rgb`, `display`, `seven-segment`, `speaker`, `microphone`, `camera`, `pad` (bare
+  touch or test pad).
+- `box`: a plain block for anything the list does not cover. The board's README must say
+  why it was needed.
+
+### 18.7 Community boards
+
+A board with `provenance: community` shows a highlighted banner under its title, with a
+warning icon and these words, followed by its `provenanceNote`: "Community design. No single
+maker stands behind this board. Factories copy it and change it, so the board in your hand
+may differ from this page. Every fact here still links to where it came from." Its card on
+the home and family pages carries the label "Community design", and so does its generated
+datasheet. A fact that varies between factories is given a Careful warning that says so.
+
+### 18.8 Recipes, tools and what "done" means for a board
+
+- A board is built by following `docs/recipes/README.md` and its category's recipe, starting
+  from that board's entry in the research map. Open questions the research raised are
+  answered in the recipe, so a builder does not have to decide them again.
+- Position tools under `tools/` read a maker's board file or drawing and print part centres,
+  footprint sizes and face in the site's coordinates, so nobody converts axes by hand.
+- `npm run board:check -- <id>` validates one board, builds its pages and saves screenshots
+  of both themes at desktop and phone width.
+- A board is done when: its data file passes validation; every fact was confirmed by a second
+  reader working from the sources alone; the checks above pass; its README records sources,
+  measurements, estimates and licence notes; and it is one commit. A board that cannot reach
+  that state is parked with a note in the queue and not published.
+
+### 18.9 Order of work
+
+1. Plan 1 (site foundation, with the ESP32-DevKitC V4) finishes and is deployed.
+2. Plan 1b: the additions in 18.4, 18.5 and 18.7, and the tools in 18.8.
+3. Plan 2: the 3D viewer with the whole shape library of 18.6.
+4. The gate of 18.1.
+5. Plan 3: one pilot board per recipe, then the rest of each category in parallel.
