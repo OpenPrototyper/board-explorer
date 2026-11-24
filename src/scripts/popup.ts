@@ -216,6 +216,17 @@ export function initPopups(root: Document = document): void {
   stage.addEventListener('keydown', (e) => {
     const pin = pinAt(e.target);
     if (!pin || !pin.matches('.pill')) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      // role=button: activating a pin goes to its row in "Every pin".
+      const row = root.getElementById(`pin-${(pin as SVGElement).dataset.pin}`);
+      if (!row) return;
+      e.preventDefault();
+      hide();
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      row.focus({ preventScroll: true });
+      return;
+    }
     const to = nextPin(groups, (pin as SVGElement).dataset.pin!, e.key);
     if (to === undefined) return;
     e.preventDefault();

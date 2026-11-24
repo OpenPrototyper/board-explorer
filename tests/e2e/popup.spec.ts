@@ -98,3 +98,16 @@ test('there is only one pop-up and it stays hidden without a pin', async ({ page
   await expect(page.locator('#bx-pop')).toHaveCount(1);
   await expect(page.locator('#bx-pop')).toBeHidden();
 });
+
+test('Enter on a pin goes to its row in the pin list', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('#stage svg .pill.pn[tabindex="0"]').focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#pin-vp')).toBeFocused();
+  await expect(page.locator('#pin-vp')).toBeInViewport();
+  await expect(page.locator('#bx-pop')).toBeHidden();
+});
