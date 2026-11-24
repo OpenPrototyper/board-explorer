@@ -1,0 +1,15 @@
+---
+import { formatText } from '../lib/text';
+
+interface Props {
+  text: string;
+  sourceKeys: string[];
+}
+const { text, sourceKeys } = Astro.props;
+const segs = formatText(text, sourceKeys);
+---
+{segs.map((s) =>
+  s.t === 'text' ? s.v
+  : s.t === 'code' ? <code>{s.v}</code>
+  : <a class="cite" href={`#source-${s.n}`} aria-label={`Source ${s.n}`}>[{s.n}]</a>
+)}
