@@ -5,7 +5,7 @@ const url = '/boards/esp32-devkitc-v4/';
 test('board page shows the approved content', async ({ page }) => {
   await page.goto(url);
   await expect(page.getByRole('heading', { level: 1, name: 'ESP32-DevKitC V4' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'View generated datasheet' })).toHaveAttribute('href', /datasheet\/$/);
+  await expect(page.getByRole('link', { name: 'View generated datasheet' })).toHaveAttribute('href', '/boards/esp32-devkitc-v4/datasheet/');
   for (const h of ['Watch out', 'Every pin', 'Parts on the board', 'Sources']) {
     await expect(page.getByRole('heading', { name: h, exact: true })).toBeVisible();
   }

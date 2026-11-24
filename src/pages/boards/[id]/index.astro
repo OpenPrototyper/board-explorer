@@ -48,7 +48,7 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
       {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} /></li>)}
     </ul>
     <div class="actions no-print">
-      <a class="btn" href="./datasheet/">View generated datasheet</a>
+      <a class="btn" href={`/boards/${board.id}/datasheet/`}>View generated datasheet</a>
       <button type="button" class="btn js-only" onclick="window.print()">Print this pinout</button>
     </div>
   </section>
