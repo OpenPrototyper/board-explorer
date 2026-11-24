@@ -425,9 +425,10 @@ Still open for the owner: the calls in section 9, if any of them is wrong.
 ### 18.2 Categories
 
 A category is a group of boards whose facts come from the same place in the same form. Each
-has a recipe in `docs/recipes/<category>.md` and a research map in
-`research/scouting/<category>.json` (every source opened and confirmed on the day it was
-written). `docs/recipes/README.md` is the part every board shares.
+has a research map in `research/scouting/<category>.json` (every source opened and confirmed
+on the day it was written) and a recipe in `docs/recipes/`. The two mixed categories have one
+recipe per maker; `research/board-queue.json` names the recipe for every board.
+`docs/recipes/README.md` is the part every board shares.
 
 | Category | Boards come from | What they share |
 |---|---|---|
