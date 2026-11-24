@@ -276,3 +276,10 @@ Record values in the drawing's frame until question 2 is answered.
    in `research.json` as the copy you read.
 8. Noted. Plan 1b lands the format and tools before any board page is written; research can
    start now.
+
+**After the Pi 4 pilot (coordinator, 2026-11-24).** The 2x2 PoE headers (Pi 4 J14, Pi 5) have no
+published pin order: they are parts, not headers (README section 4), drawn with the `box` shape
+and a labelled height estimate; the part's text names the four signals by schematic pin number
+and says the header is for a PoE HAT only. Read every product change notice in the board's PCN
+category, not only the ones the map lists (the Pi 4 has seven). A chip whose name appears only
+in a photo marking is left out unless a document ties it to the place.
