@@ -1,13 +1,26 @@
 import { z } from 'astro/zod';
 
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+export const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const id = z.string().regex(ID_PATTERN);
+
+export const SHAPE_KINDS = [
+  'usb-micro', 'usb-mini', 'usb-b', 'usb-c', 'usb-a', 'usb-a-stack', 'barrel-jack', 'hdmi', 'hdmi-mini', 'hdmi-micro',
+  'rj45', 'audio-jack', 'microsd', 'fpc', 'jst', 'ufl', 'sma', 'vga', 'jumper', 'chip', 'chip-leaded', 'chip-soic',
+  'chip-dip', 'chip-lid', 'module', 'can', 'antenna', 'regulator', 'crystal', 'crystal-smd', 'capacitor-can', 'capacitor',
+  'inductor', 'diode', 'fuse', 'button', 'button-side', 'switch', 'led', 'led-rgb', 'display', 'seven-segment', 'speaker',
+  'microphone', 'camera', 'pad', 'box',
+] as const;
+export const HEADER_STYLES = [
+  'male-down', 'male-up', 'male-both', 'female-up', 'female-side', 'castellated', 'holes', 'edge', 'smt-pad', 'socket',
+] as const;
+const face = z.enum(['top', 'bottom']);
 const colour = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 const srcKeys = z.array(z.string());
 
-const category = z.enum(['power', 'ground', 'digital', 'analog', 'bus', 'control']);
+const category = z.enum(['power', 'ground', 'digital', 'analog', 'bus', 'control', 'nc']);
 const warningLevel = z.enum(['careful', 'do-not-use']);
-const busKind = z.enum(['i2c', 'spi', 'serial']);
-const tagId = z.enum(['analog-in', 'touch', 'dac', 'input-only', 'pwm']);
+const busKind = z.enum(['i2c', 'spi', 'serial', 'can', 'i2s', 'usb', 'debug']);
+const tagId = z.enum(['analog-in', 'touch', 'dac', 'input-only', 'pwm', 'interrupt', '5v-tolerant']);
 const sourceKind = z.enum([
   'product-page', 'user-guide', 'datasheet', 'schematic', 'pinout',
   'dimensions', 'code', 'reference', 'repository', 'other',
@@ -27,6 +40,7 @@ const pin = z.object({
   printed: z.string().optional(),
   code: z.string().optional(),
   type: z.enum(['P', 'G', 'I', 'O', 'I/O']).optional(),
+  span: z.number().int().min(1).optional(),
   category,
   buses: z
     .array(z.object({ bus: busKind, role: z.string(), signal: z.string().optional(), default: z.boolean().optional() }))
@@ -47,12 +61,18 @@ const header = z.object({
   origin: z.object({ x: z.number(), z: z.number() }),
   pitch: z.number(),
   step: z.union([z.literal(1), z.literal(-1)]),
-  style: z.enum(['male-down', 'female-up', 'castellated']),
+  rows: z.union([z.literal(1), z.literal(2)]).optional(),
+  rowPitch: z.number().optional(),
+  rowStep: z.union([z.literal(1), z.literal(-1)]).optional(),
+  order: z.enum(['zigzag', 'by-row']).optional(),
+  face: face.optional(),
+  style: z.enum(HEADER_STYLES),
   pins: z.array(pin),
 });
 
 const shape = z.object({
-  kind: z.string(),
+  kind: z.enum(SHAPE_KINDS),
+  face: face.optional(),
   x: z.number(),
   z: z.number(),
   w: z.number(),
@@ -99,6 +119,8 @@ export const boardSchema = z.object({
   id,
   name: z.string(),
   maker: z.string(),
+  provenance: z.enum(['maker', 'community']).default('maker'),
+  provenanceNote: z.string().optional(),
   families: z.array(z.string()),
   kind: z.enum(['mcu', 'sbc', 'fpga']),
   variant: z.string().optional(),
@@ -108,8 +130,8 @@ export const boardSchema = z.object({
   cardFacts: z.tuple([z.string(), z.string(), z.string()]),
   filters: z.object({
     logic: z.enum(['3.3', '5']),
-    wireless: z.array(z.enum(['wifi', 'bluetooth'])),
-    shape: z.array(z.enum(['breadboard', 'uno-shield', 'hat-40'])),
+    wireless: z.array(z.enum(['wifi', 'bluetooth', 'lora', '802154'])),
+    shape: z.array(z.enum(['breadboard', 'uno-shield', 'hat-40', 'feather', 'nano', 'pmod'])),
     core: z.string(),
     armCortex: z.boolean(),
     linux: z.boolean(),
@@ -121,6 +143,7 @@ export const boardSchema = z.object({
     z.object({ type: z.literal('polygon'), points: z.array(z.tuple([z.number(), z.number()])) }),
   ]),
   headers: z.array(header),
+  holes: z.array(z.object({ x: z.number(), z: z.number(), d: z.number() })).optional(),
   tagFootnote: z.string().optional(),
   pinIntro: z.string(),
   watchOuts: z.array(watchOut),
@@ -152,3 +175,5 @@ export type Part = z.infer<typeof part>;
 export type WatchOut = z.infer<typeof watchOut>;
 export type LimitRow = z.infer<typeof limitRow>;
 export type Board = z.infer<typeof boardSchema>;
+export type ShapeKind = (typeof SHAPE_KINDS)[number];
+export type HeaderStyle = (typeof HEADER_STYLES)[number];

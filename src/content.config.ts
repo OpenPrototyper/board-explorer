@@ -1,9 +1,9 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { boardSchema } from './schema/board';
+import { boardSchema, ID_PATTERN } from './schema/board';
 
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const id = z.string().regex(ID_PATTERN);
 
 const boards = defineCollection({
   // One folder per board; the folder name is the entry id.

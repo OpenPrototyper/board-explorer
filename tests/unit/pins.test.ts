@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import mini from '../fixtures/mini-board.json';
 import type { Board } from '../../src/schema/board';
-import { focusIds, focusPins, pinPops, pinTags, placedPins } from '../../src/lib/pins';
+import { focusIds, focusPins, pinPops, pinPosition, pinTags, placedPins } from '../../src/lib/pins';
 import { loadBoards } from './helpers';
 
 const esp = loadBoards().find((b) => b.id === 'esp32-devkitc-v4')!;
@@ -56,5 +56,24 @@ describe('pins', () => {
     const b = structuredClone(mini) as unknown as Board;
     b.headers[0].pins[2].sharedWith = ['nope'];
     expect(() => pinPops(b)).toThrow(/d1.*nope/);
+  });
+});
+
+const H = (o: object) => ({ id: 'h', label: 'H', title: 'H', axis: 'x', origin: { x: 0, z: 0 }, pitch: 2, step: 1, style: 'male-up', pins: [], ...o }) as any;
+const pins = (n: number, f: (i: number) => object = () => ({})) => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, name: `P${i}`, category: 'digital', src: [], ...f(i) }));
+
+describe('pinPosition', () => {
+  it.each([
+    ['single row',            H({ pins: pins(3) }),                                             2, { x: 4, z: 0, row: 0 }],
+    ['single row, step -1',   H({ step: -1, pins: pins(3) }),                                   2, { x: -4, z: 0, row: 0 }],
+    ['along z',               H({ axis: 'z', pins: pins(3) }),                                  1, { x: 0, z: 2, row: 0 }],
+    ['zigzag, second pin',    H({ rows: 2, pins: pins(6) }),                                    1, { x: 0, z: 2, row: 1 }],
+    ['zigzag, last pin',      H({ rows: 2, rowStep: -1, rowPitch: 3, pins: pins(6) }),          5, { x: 4, z: -3, row: 1 }],
+    ['by-row, fourth pin',    H({ rows: 2, order: 'by-row', pins: pins(6) }),                   3, { x: 0, z: 2, row: 1 }],
+    ['two rows along z',      H({ axis: 'z', rows: 2, pins: pins(4) }),                         3, { x: 2, z: 2, row: 1 }],
+    ['after a span of four',  H({ pins: pins(3, (i) => (i === 0 ? { span: 4 } : {})) }),        1, { x: 8, z: 0, row: 0 }],
+    ['a span of four itself', H({ pins: pins(3, (i) => (i === 0 ? { span: 4 } : {})) }),        0, { x: 3, z: 0, row: 0 }],
+  ])('%s', (_name, header, index, want) => {
+    expect(pinPosition(header, index)).toMatchObject(want);
   });
 });

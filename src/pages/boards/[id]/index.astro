@@ -22,7 +22,7 @@ const { board } = Astro.props;
 
 const families = await getCollection('families');
 const makers = await getCollection('makers');
-const issues = validateBoard(board, { families: families.map((f) => f.id), makers: makers.map((m) => m.id) });
+const issues = validateBoard(board, { families: families.map((f) => f.id), makers: makers.map((m) => m.id), folder: Astro.params.id });
 if (issues.length > 0) {
   throw new Error(
     `Board data has ${issues.length} problem(s):\n${issues.map((i) => `${i.board}: ${i.path}: ${i.message}`).join('\n')}`,
