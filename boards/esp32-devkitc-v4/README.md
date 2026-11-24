@@ -81,11 +81,17 @@ capacitors. The brief asks only for the eight shapes above.
 
 ## Known but not shown on the page
 
+## IO0 is not tagged as an analog input
+
+GPIO0 is ADC2 channel 1 on the chip, so the approved mockup tagged IO0 Analog in* like the
+other ADC2 pins. It no longer carries that tag. Espressif's ADC oneshot driver page, section
+Hardware Limitations, says: "ESP32-DevKitC: GPIO0 cannot be used in oneshot mode, because the
+DevKit has used it for auto-flash" (source `idf-adc-oneshot`). The pin's note says so, and the
+Wi-Fi watch-out now lists nine pins instead of ten. `ADC2_CH1` stays in its functions, because
+that is what the chip's pin is.
+
 These are in the research file with sources but have no place in the approved copy:
 
-- On this board ESP-IDF's one-shot ADC driver cannot use GPIO0, "because the DevKit has used
-  it for auto-flash" (ADC oneshot driver page, Hardware Limitations). IO0 still carries the
-  Analog in* tag, as briefed.
 - Even at the highest attenuation the calibrated ADC range is about 150 to 2450 mV, not
   0 to 3.3 V (ESP32 datasheet, Table 4-4).
 - Some early V4 boards boot into download mode by themselves because of capacitor C15 on

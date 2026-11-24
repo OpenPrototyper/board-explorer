@@ -96,12 +96,12 @@
         { "id": "io4", "name": "IO4", "printed": "4", "code": "4", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }], "functions": ["ADC2_CH0", "TOUCH_CH0"], "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet"] },
         {
           "id": "io0", "name": "IO0", "printed": "0", "code": "0", "type": "I/O", "category": "digital",
-          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "tags": [{ "id": "touch" }],
           "functions": ["ADC2_CH1", "TOUCH_CH1", "Boot"],
           "warning": { "level": "careful", "text": "Read at reset. {esp32-datasheet}" },
-          "note": "Wired to the Boot button. Read at reset.",
+          "note": "Wired to the Boot button. Read at reset. Its analog input cannot be used on this board, because the board needs this pin for uploading code. {idf-adc-oneshot}",
           "sharedWith": ["boot"],
-          "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet", "devkitc-v4-schematic"]
+          "src": ["devkitc-user-guide", "idf-gpio", "esp32-datasheet", "devkitc-v4-schematic", "idf-adc-oneshot"]
         },
         {
           "id": "io2", "name": "IO2", "printed": "2", "code": "2", "type": "I/O", "category": "digital",
@@ -158,10 +158,10 @@
     },
     {
       "id": "wifi-analog",
-      "title": "Wi-Fi switches off ten analog inputs",
+      "title": "Wi-Fi switches off nine analog inputs",
       "text": "Pins marked Analog in* cannot be used while Wi-Fi is on. VP, VN and IO32 to IO35 keep working, but VP, VN, IO34 and IO35 are inputs only. {idf-gpio}",
       "badge": "analog",
-      "pins": ["io25", "io26", "io27", "io14", "io12", "io13", "io4", "io0", "io2", "io15"]
+      "pins": ["io25", "io26", "io27", "io14", "io12", "io13", "io4", "io2", "io15"]
     }
   ],
   "limits": {

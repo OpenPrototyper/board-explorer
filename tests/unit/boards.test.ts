@@ -26,11 +26,12 @@ describe('esp32-devkitc-v4', () => {
     expect(ids((p) => p.category === 'bus')).toEqual(['TX', 'RX']);
     expect(ids((p) => p.warning?.level === 'careful').sort()).toEqual(['IO0', 'IO12', 'IO15', 'IO2', 'IO5']);
     expect(ids((p) => p.warning?.level === 'do-not-use').sort()).toEqual(['CLK', 'CMD', 'D0', 'D1', 'D2', 'D3']);
-    expect(ids((p) => !!p.tags?.some((t) => t.id === 'analog-in' && t.limited))).toHaveLength(10);
+    expect(ids((p) => !!p.tags?.some((t) => t.id === 'analog-in' && t.limited))).toHaveLength(9);
+    expect(ids((p) => !!p.tags?.some((t) => t.id === 'analog-in'))).not.toContain('IO0');
   });
   it('has the five watch-outs with the right pin counts', () => {
     expect(esp.watchOuts.map((w) => [w.id, w.pins?.length ?? 0])).toEqual([
-      ['signals-3v3', 0], ['one-supply', 2], ['flash-pins', 6], ['read-at-reset', 5], ['wifi-analog', 10],
+      ['signals-3v3', 0], ['one-supply', 2], ['flash-pins', 6], ['read-at-reset', 5], ['wifi-analog', 9],
     ]);
   });
   it('places the headers from the dimension drawing', () => {
