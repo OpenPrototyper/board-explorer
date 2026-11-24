@@ -77,12 +77,16 @@ export interface PinPop {
 
 // Same grammar as formatText: {source-key} citations, and backticks around inline code.
 function plain(text: string): string {
-  return text
-    .replace(/\{[a-z0-9]+(?:-[a-z0-9]+)*\}/g, '')
-    .replace(/`([^`]*)`/g, '$1')
+  const code: string[] = [];
+  // Same left-to-right scan as formatText: a code span wins, a citation outside code is dropped.
+  const held = text.replace(/`([^`]*)`|\{[a-z0-9]+(?:-[a-z0-9]+)*\}/g, (_m, c: string | undefined) =>
+    c === undefined ? '' : `\uE000${code.push(c) - 1}\uE001`,
+  );
+  return held
     .replace(/\s{2,}/g, ' ')
     .replace(/\s+([.,;:!?)])/g, '$1')
-    .trim();
+    .trim()
+    .replace(/\uE000(\d+)\uE001/g, (_m, i: string) => code[Number(i)]);
 }
 
 /** Pop-up data for every pin, keyed by pin id, as plain strings. */

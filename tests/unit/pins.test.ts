@@ -47,6 +47,11 @@ describe('pins', () => {
     expect(pinPops(b).d1).toEqual({ name: 'D1', category: 'Digital', tags: [], shared: [] });
     expect(focusIds(b)).toEqual(['power', 'ground', 'digital']);
   });
+  it('keeps code spans intact in pop-up text', () => {
+    const b = structuredClone(mini) as unknown as Board;
+    b.headers[0].pins[2].note = 'Send `{ab}  x` {guide} now `{open .';
+    expect(pinPops(b).d1.note).toBe('Send {ab}  x now `{open.');
+  });
   it('throws for a sharedWith id that is not a part', () => {
     const b = structuredClone(mini) as unknown as Board;
     b.headers[0].pins[2].sharedWith = ['nope'];
