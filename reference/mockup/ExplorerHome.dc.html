@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Board Explorer home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sono:wght,MONO@200..800,0..1&family=Atkinson+Hyperlegible+Next:wght@400..800&family=Atkinson+Hyperlegible+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.bx{--bg:#0B1322;--soft:#111C31;--stage:#16233B;--ink:#E9EDF5;--ink2:#C9D3E6;--muted:#A3B3CD;--line:#2B3B5E;--brand:#F4EFB6;--btn:#F4EFB6;--on-btn:#0B1322;--link:#8CCBFF;--edge:rgba(233,237,245,.24);--pcb-edge:#6C7FA8;container-type:inline-size}
+.bx[data-theme="light"]{--bg:#FFFFFF;--soft:#F1F4F8;--stage:#E3E9F1;--ink:#14213D;--ink2:#33415C;--muted:#47546B;--line:#CBD3DF;--brand:#14213D;--btn:#14213D;--on-btn:#FFFFFF;--link:#1A4FB8;--edge:rgba(11,19,34,.22);--pcb-edge:#14213D}
+.bx *{box-sizing:border-box}
+.bx a{color:var(--link)}
+.bx :focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.bx ::placeholder{color:var(--muted);opacity:1}
+.bx h1,.bx h2,.bx h3,.bx .mark{font-family:Sono,'Trebuchet MS',sans-serif;font-variation-settings:'MONO' 0;color:var(--brand)}
+.pill{display:inline-block;border:1px solid var(--edge);border-radius:999px;font-family:'Atkinson Hyperlegible Mono',Consolas,monospace;font-weight:700;text-align:center;white-space:nowrap}
+.tag{display:inline-block;margin:2px 6px 2px 0;padding:0 9px;border:1px solid var(--edge);border-radius:999px;font-size:12.5px;font-weight:700;line-height:20px;white-space:nowrap}
+.kbtn{display:inline-flex;vertical-align:top;align-items:center;gap:6px;height:44px;margin:0 6px 6px 0;padding:0 16px;border:1px solid var(--edge);border-radius:22px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.kbtn[aria-pressed="true"]{box-shadow:0 0 0 2px var(--soft),0 0 0 4px var(--ink)}
+.c-power{background:#AA3A38;color:#FFFFFF}
+.c-ground{background:#8A96AB;color:#0B1322}
+.c-digital{background:#5E9F6D;color:#0B1322}
+.c-analog{background:#ED6300;color:#0B1322}
+.c-bus{background:#0956C8;color:#FFFFFF}
+.c-pwm{background:#BB76BF;color:#0B1322}
+.c-careful{background:#FFD43B;color:#0B1322}
+.c-plain{background:transparent;color:var(--ink);border-color:var(--ink)}
+.c-note{background:transparent;color:var(--ink2);border-color:var(--muted)}
+.c-dnu{background:transparent;color:var(--ink);border:2px dashed var(--ink)}
+.tag.c-dnu{line-height:18px}
+.stagebox{container-type:inline-size}
+.poster{display:flex;justify-content:center;gap:5px;width:max-content;margin:0 auto;zoom:1}
+@container (max-width:321px){.poster{zoom:.9}}
+@container (max-width:289px){.poster{zoom:.8}}
+@container (min-width:470px){.poster{zoom:1.25}}
+@container (min-width:600px){.poster{zoom:1.5}}
+.prow{display:flex;align-items:center;height:20px}
+.poster .pill{display:block;width:46px;height:17px;font-size:11.5px;line-height:15px}
+.poster .c-dnu{line-height:13px;text-decoration:line-through}
+.pn{transition:opacity .15s}
+.pn.w-careful .pill{box-shadow:0 0 0 2px #FFD43B,0 0 0 3px #0B1322}
+.pcb{fill:#1B2333;stroke:var(--pcb-edge);stroke-width:.8}
+.pad{stroke:#C3CBD8;stroke-width:.7}
+.p-power{fill:#AA3A38}.p-ground{fill:#8A96AB}.p-digital{fill:#5E9F6D}.p-analog{fill:#ED6300}.p-bus{fill:#0956C8}.p-plain{fill:#E9EDF5}
+.p-dnu{fill:#1B2333;stroke-dasharray:1.4 1.1}
+.pad.w-careful{stroke:#FFD43B;stroke-width:1.9}
+.silk{font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif;fill:#E9EDF5}
+.bx[data-layer="power"] .pn:not(.f-power),.bx[data-layer="ground"] .pn:not(.f-ground),.bx[data-layer="digital"] .pn:not(.f-digital),.bx[data-layer="analog"] .pn:not(.f-analog):not(.s-analog),.bx[data-layer="bus"] .pn:not(.f-bus):not(.s-bus),.bx[data-layer="careful"] .pn:not(.w-careful),.bx[data-layer="dnu"] .pn:not(.w-dnu){opacity:.14}
+@media (prefers-reduced-motion:reduce){.pn{transition:none}}
+/* ---- 3D stage: the board as CSS cuboids (every class starts with b3-) ---- */
+.b3-vbtn{background:var(--bg);color:var(--ink)}
+.b3-vbtn[aria-pressed="true"]{background:var(--btn);color:var(--on-btn)}
+.b3-scene{--pz:1;--s3:.58;--bs:var(--s3);--by:-10px;--h3:clamp(240px,88cqw,520px);--hh:var(--h3);--ease:cubic-bezier(.3,.9,.3,1);--sh:rgba(2,5,12,.6);--dot:rgba(233,237,245,.3);display:flex;align-items:center;justify-content:center;height:var(--hh);padding:10px 0 14px;border-radius:14px;background:var(--stage);overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:height .85s var(--ease)}
+.bx[data-theme="light"] .b3-scene{--sh:rgba(20,33,61,.34);--dot:rgba(20,33,61,.34)}
+.b3-scene.is-pinout{--bs:1;--by:0px;--hh:calc(464px*var(--pz) + 24px);cursor:default;touch-action:auto;-webkit-user-select:auto;user-select:auto}
+.b3-scene.is-drag{cursor:grabbing}
+/* 3D size follows the stage width: a length divided by a length through tan(atan2()), with .58 as the fallback */
+@supports (scale:tan(atan2(1px,1px))){.b3-scene{--s3:calc(tan(atan2(min(100cqw - 12px,600px),530px))/var(--pz))}}
+@container (max-width:321px){.b3-scene{--pz:.9}}
+@container (max-width:289px){.b3-scene{--pz:.8}}
+@container (min-width:470px){.b3-scene{--pz:1.25}}
+@container (min-width:600px){.b3-scene{--pz:1.5}}
+.b3-scene .poster{flex:0 0 auto;perspective:1500px}
+.b3-names{transition:opacity .35s ease .45s}
+.b3-scene:not(.is-names) .b3-names{opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s .15s}
+.b3-board{position:relative;flex:0 0 auto;width:220px;height:464px;transform-origin:50% 50% -24px;transition:transform .85s var(--ease)}
+.b3-scene.is-drag .b3-board{transition:none}
+.b3-board,.b3-sway,.b3-flip,.b3-parts,.b3-box,.b3-pins{transform-style:preserve-3d}
+.b3-sway,.b3-flip,.b3-parts,.b3-pins{position:absolute;inset:0}
+.b3-sway{animation:b3-sway 10s ease-in-out -5s infinite alternate}
+.b3-scene.is-calm .b3-sway{animation:none}
+@keyframes b3-sway{from{transform:rotateZ(-9deg)}to{transform:rotateZ(9deg)}}
+.b3-flip{transform-origin:50% 50% -27px;transition:transform .85s var(--ease)}
+.b3-scene.is-under .b3-flip{transform:rotateY(180deg)}
+.b3-flip>svg{position:absolute;left:0;top:0;transform:translateZ(0)}
+.b3-floor,.b3-shadow{position:absolute;transition:opacity .5s ease}
+.b3-floor{left:-170px;top:-48px;width:560px;height:560px;border-radius:50%;transform:translateZ(-112px);background:radial-gradient(circle,var(--dot) 1.3px,transparent 1.8px) 0 0/20px 20px;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 96%);mask-image:radial-gradient(closest-side,#000 45%,transparent 96%)}
+.b3-shadow{left:-4px;top:14px;width:228px;height:442px;border-radius:28px;transform:translateZ(-110px);background:var(--sh);filter:blur(15px)}
+.b3-scene.is-pinout .b3-floor,.b3-scene.is-pinout .b3-shadow{opacity:0}
+/* one cuboid: footprint --x --y --w --d on the board, base at --z, height --h */
+.b3-box{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--d);transform:translateZ(var(--z))}
+.b3-box>*,.b3-pins>*{position:absolute;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.b3-box>.t{inset:0;transform:translateZ(var(--h));background:var(--ct)}
+.b3-box>.u{inset:0;transform:rotateY(180deg);background:var(--ct)}
+.b3-box>.f,.b3-box>.k{left:0;width:100%;height:var(--h);background:linear-gradient(var(--up),rgba(4,8,16,.3),rgba(4,8,16,0) 80%),var(--cf);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.16)}
+.b3-box>.l,.b3-box>.r{top:0;width:var(--h);height:100%;background:linear-gradient(var(--up),rgba(4,8,16,.3),rgba(4,8,16,0) 80%),var(--cs);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.16)}
+.b3-box>.f{--up:to top;bottom:0;transform-origin:50% 100%;transform:rotateX(-90deg)}
+.b3-box>.k{--up:to bottom;top:0;transform-origin:50% 0;transform:rotateX(90deg)}
+.b3-box>.l{--up:to right;left:0;transform-origin:0 50%;transform:rotateY(-90deg)}
+.b3-box>.r{--up:to left;right:0;transform-origin:100% 50%;transform:rotateY(90deg)}
+/* soft contact shadow on the surface a part stands on */
+.b3-mod,.b3-can,.b3-chip,.b3-reg,.b3-led,.b3-btn,.b3-cap{box-shadow:0 0 7px 1.5px rgba(2,5,12,.6)}
+.b3-pcb{--x:0px;--y:12px;--w:220px;--d:428px;--z:-13px;--h:13px;--cf:#37445F;--cs:#4A5980;--ct:#1B2333}
+.b3-pcb>.u{border:1.6px solid var(--pcb-edge);border-radius:8px}
+.b3-pcb>.u>b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);color:#E9EDF5;font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif;font-size:13px;font-style:normal;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.b3-mod{--x:39px;--y:16px;--w:142px;--d:200px;--z:0px;--h:6px;--ct:#2A3550;--cf:#27314B;--cs:#3A4768}
+.b3-mod>.t{border-radius:3px;background:linear-gradient(#C9A227,#C9A227) 12.6px 9.6px/4.8px 32.4px no-repeat,linear-gradient(#C9A227,#C9A227) 12.6px 9.6px/116.8px 4.8px no-repeat,linear-gradient(#C9A227,#C9A227) 124.6px 9.6px/4.8px 32.4px no-repeat,linear-gradient(#C9A227,#C9A227) 40.6px 21.6px/4.8px 20.4px no-repeat,linear-gradient(#C9A227,#C9A227) 40.6px 21.6px/60.8px 4.8px no-repeat,linear-gradient(#C9A227,#C9A227) 96.6px 21.6px/4.8px 20.4px no-repeat,var(--ct)}
+.b3-can{--x:45px;--y:68px;--w:130px;--d:144px;--z:6px;--h:18px;--ct:#C3CBD8;--cf:#8590A6;--cs:#A1ABBE}
+.b3-can>.t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding-bottom:10px;border-radius:4px;background:linear-gradient(115deg,#D2D8E2,#C3CBD8 45%,#B3BCCB);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#0B1322;font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif;line-height:1;white-space:nowrap}
+.b3-can>.t>b{font-size:12.4px;font-weight:700}
+.b3-can>.t>span{font-size:10px}
+.b3-usb{--x:82px;--y:404px;--w:56px;--d:54px;--z:0px;--h:20px;--ct:#C3CBD8;--cf:#8590A6;--cs:#A1ABBE}
+.b3-usb>.t{display:flex;align-items:center;justify-content:center;padding-top:6px;border-radius:4px;background:linear-gradient(115deg,#D2D8E2,#C3CBD8 45%,#B3BCCB);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#0B1322;font-family:'Atkinson Hyperlegible Next',Verdana,sans-serif;font-size:10.8px;font-weight:700;line-height:1}
+.b3-usb>.f{background:linear-gradient(#0B1322,#0B1322) 50% 45%/40px 9px no-repeat,linear-gradient(to top,rgba(4,8,16,.3),rgba(4,8,16,0) 80%),var(--cf)}
+.b3-usb>.u{background:#8590A6}
+.b3-btn{--y:380px;--w:28px;--d:28px;--z:0px;--h:8px;--ct:#C3CBD8;--cf:#6B768C;--cs:#838EA4}
+.b3-btn>.t{border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.b3-cap{--y:389px;--w:10px;--d:10px;--z:8px;--h:4px;--ct:#0B1322;--cf:#1B2333;--cs:#2A3550}
+.b3-cap>.t{inset:-2px;border-radius:50%}
+.b3-chip{--x:88px;--y:256px;--w:44px;--d:44px;--z:0px;--h:7px;--ct:#080C13;--cf:#202838;--cs:#2E384C}
+.b3-chip>.t{border-radius:3px;background:radial-gradient(circle at 7px 7px,#3A465E 2px,transparent 2.6px),var(--ct);box-shadow:inset 0 0 0 1px #6C7FA8}
+.b3-reg{--x:148px;--y:224px;--w:28px;--d:52px;--z:0px;--h:12px;--ct:#080C13;--cf:#202838;--cs:#2E384C}
+.b3-reg>.t{border-radius:2px;box-shadow:inset 0 0 0 1px #6C7FA8}
+.b3-led{--x:42px;--y:306px;--w:8px;--d:14px;--z:0px;--h:4px;--ct:#FF5A4F;--cf:#9E2F2B;--cs:#B83833}
+.b3-led>.t{box-shadow:0 0 10px 4px rgba(255,90,79,.7)}
+.b3-scene{position:relative}
+.b3-hint{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--muted);pointer-events:none;transition:opacity .4s ease}
+.b3-scene.is-calm .b3-hint,.b3-scene.is-pinout .b3-hint{opacity:0}
+.b3-hdr{--y:36px;--w:20px;--d:380px;--z:-33px;--h:20px;--ct:#222A3A;--cf:#1A2130;--cs:#2C3549}
+.b3-hdr>.l,.b3-hdr>.r{background:repeating-linear-gradient(180deg,transparent 0 19px,rgba(4,8,16,.55) 19px 20px),linear-gradient(var(--up),rgba(4,8,16,.3),rgba(4,8,16,0) 80%),var(--cs)}
+.b3-btn.b3-L{--x:28px}.b3-btn.b3-R{--x:164px}.b3-cap.b3-L{--x:37px}.b3-cap.b3-R{--x:173px}.b3-hdr.b3-L{--x:0px}.b3-hdr.b3-R{--x:200px}
+/* underside of a strip: an svg with one coloured tile per pin */
+.b3-hdr>.u{width:100%;height:100%}
+/* header pins: faces that share a plane are drawn by one element with transparent gaps */
+.b3-pins{transform:translateZ(-77px)}
+.b3-pins>.xo,.b3-pins>.xi{top:43.5px;width:44px;height:365px;background:repeating-linear-gradient(180deg,#D9B84F 0 5px,transparent 5px 20px)}
+.b3-pins>.xo{transform-origin:0 50%;transform:rotateY(-90deg)}
+.b3-pins>.xi{transform-origin:100% 50%;transform:rotateY(90deg)}
+.b3-pins>.yk,.b3-pins>.yf{left:7.5px;width:205px;height:44px;background:linear-gradient(90deg,#B08E34 0 5px,transparent 5px calc(100% - 5px),#B08E34 calc(100% - 5px))}
+.b3-pins>.yk{transform-origin:50% 0;transform:rotateX(90deg)}
+.b3-pins>.yf{transform-origin:50% 100%;transform:rotateX(-90deg)}
+.b3-pins>.tip{top:43.5px;width:5px;height:365px;transform:rotateY(180deg);background:repeating-linear-gradient(180deg,#F1DB86 0 5px,transparent 5px 20px)}
+@media (prefers-reduced-motion:reduce){.b3-scene,.b3-board,.b3-flip,.b3-names,.b3-floor,.b3-shadow{transition:none!important}.b3-sway{animation:none}}
+</style>
+</helmet>
+<div class="bx" data-theme="{{ theme }}" data-layer="{{ layer }}" style="min-height: 100vh; background: var(--bg); color: var(--ink); font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif; font-size: 16px; line-height: 1.5">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 16px 48px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px 0">
+<a href="ExplorerHome.dc.html" class="mark" style="display: flex; align-items: center; gap: 10px; padding: 8px 0; text-decoration: none; font-size: 22px; font-weight: 700; color: var(--brand)">
+<svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><circle cx="6" cy="7" r="5" fill="#AA3A38" stroke="#C3CBD8" stroke-width="1"></circle><circle cx="17" cy="7" r="5" fill="#5E9F6D" stroke="#C3CBD8" stroke-width="1"></circle><circle cx="28" cy="7" r="5" fill="#0956C8" stroke="#C3CBD8" stroke-width="1"></circle></svg>
+<span>Board Explorer</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-weight: 700">
+<a href="#boards" style="padding: 11px 0; color: var(--ink); text-decoration: none">Boards</a>
+<a href="#families" style="padding: 11px 0; color: var(--ink); text-decoration: none">Families</a>
+<a href="#key" style="padding: 11px 0; color: var(--ink); text-decoration: none">Colour key</a>
+<a href="#sources" style="padding: 11px 0; color: var(--ink); text-decoration: none">Add a board</a>
+</nav>
+<button type="button" onClick="{{ toggleTheme }}" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--soft); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">
+<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path></svg>
+<span>{{ themeLabel }}</span>
+</button>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px; padding: 28px 0 56px">
+<div style="flex: 1 1 380px; min-width: 0; padding-top: 12px">
+<h1 style="margin: 0; font-size: clamp(42px, 6.4cqw, 80px); line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance">What's on your board?</h1>
+<p style="margin: 20px 0 0; max-width: 46ch; font-size: 19px; color: var(--ink2)">Pick your dev board and turn it around in 3D. Every chip, connector and pin is colour-coded and explained in plain words, with a link to the vendor document behind it.</p>
+<div role="search" style="margin-top: 26px; max-width: 540px">
+<label for="xq" style="display: block; margin-bottom: 8px; font-weight: 700">Type the name printed on your board</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<input id="xq" type="search" placeholder="ESP32, Uno, Pico, Tang Nano" style="flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 26px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: 17px">
+<button type="button" style="flex: 0 0 auto; height: 52px; padding: 0 24px; border: 0; border-radius: 26px; background: var(--btn); color: var(--on-btn); font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Find my board</button>
+</div>
+</div>
+<p style="margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 0 18px"><span style="padding: 10px 0; color: var(--muted)">Or open one:</span>
+<a href="ExplorerBoard.dc.html" style="padding: 10px 0; font-weight: 700">ESP32-DevKitC V4</a>
+<a href="#boards" style="padding: 10px 0; font-weight: 700">Arduino Uno R3</a>
+<a href="#boards" style="padding: 10px 0; font-weight: 700">Raspberry Pi Pico</a>
+<a href="#boards" style="padding: 10px 0; font-weight: 700">Tang Nano 20K</a>
+</p>
+</div>
+
+<figure class="stagebox" onPointerDown="{{ calm }}" onKeyDown="{{ calm }}" style="flex: 1 1 340px; min-width: 0; margin: 0; padding: 12px; border-radius: 22px; background: var(--soft)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 0 6px 6px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 700">ESP32-DevKitC V4</h2>
+<a href="ExplorerBoard.dc.html" style="padding: 10px 0; font-weight: 700">Open this board</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 10px">
+<div role="group" aria-label="View" style="display: flex; border: 1px solid var(--line); border-radius: 22px">
+<button type="button" class="b3-vbtn" aria-pressed="{{ is3d }}" onClick="{{ view3d }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 21px 0 0 21px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">3D</button>
+<button type="button" class="b3-vbtn" aria-pressed="{{ isPinout }}" onClick="{{ viewPinout }}" style="height: 44px; padding: 0 16px; border: 0; border-left: 1px solid var(--line); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Pinout</button>
+<button type="button" class="b3-vbtn" aria-pressed="{{ isUnder }}" onClick="{{ viewUnder }}" style="height: 44px; padding: 0 16px; border: 0; border-left: 1px solid var(--line); border-radius: 0 21px 21px 0; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Underside</button>
+</div>
+<button type="button" class="b3-vbtn" aria-pressed="{{ namesOn }}" onClick="{{ toggleNames }}" style="height: 46px; padding: 0 16px; border: 1px solid var(--line); border-radius: 23px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Pin names</button>
+</div>
+<div class="b3-scene {{ sceneCls }}" role="group" aria-label="{{ sceneLabel }}" tabindex="{{ sceneTab }}" onPointerDown="{{ dragStart }}" onPointerMove="{{ dragMove }}" onPointerUp="{{ dragEnd }}" onPointerCancel="{{ dragCancel }}" onLostPointerCapture="{{ dragEnd }}" onKeyDown="{{ turnKey }}">
+<span class="b3-hint" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><path d="M2.2 2.2v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>Drag to turn</span>
+<div class="poster">
+<div class="b3-names" style="width: 46px; padding-top: 36px">
+<sc-for list="{{ left }}" as="p" hint-placeholder-count="19">
+<div class="pn prow {{ p.cls }}"><span class="pill {{ p.c }}">{{ p.name }}</span></div>
+</sc-for>
+</div>
+<div class="b3-board" style="transform: translateY(var(--by)) scale3d(var(--bs), var(--bs), var(--bs)) rotateX({{ rx }}deg) rotateZ({{ rz }}deg)">
+<div class="b3-sway" ref="{{ swayRef }}" style="transform: rotateZ({{ hold }}deg)">
+<i class="b3-floor" aria-hidden="true"></i>
+<i class="b3-shadow" aria-hidden="true"></i>
+<div class="b3-flip">
+<svg viewBox="0 -6 110 232" role="img" aria-label="ESP32-DevKitC V4 from above, antenna up, with every pin coloured by what it does" style="display: block; flex: 0 0 auto; width: 220px; height: 464px">
+<rect class="pcb" x="0" y="0" width="110" height="214" rx="4"></rect>
+<rect x="19.5" y="2" width="71" height="100" rx="1.5" fill="#2A3550"></rect>
+<path d="M27 23V8H83V23M41 23V14H69V23" fill="none" stroke="#C9A227" stroke-width="2.4"></path>
+<rect x="22.5" y="28" width="65" height="72" rx="2" fill="#C3CBD8"></rect>
+<text x="55" y="60" text-anchor="middle" font-size="6.2" font-weight="700" font-family="'Atkinson Hyperlegible Next', Verdana, sans-serif" fill="#0B1322">ESP32-WROOM-32E</text>
+<text x="55" y="69" text-anchor="middle" font-size="5" font-family="'Atkinson Hyperlegible Next', Verdana, sans-serif" fill="#0B1322">the brain and the radio</text>
+<rect x="44" y="122" width="22" height="22" rx="1.5" fill="#080C13" stroke="#6C7FA8" stroke-width="0.5"></rect>
+<text class="silk" x="55" y="153" text-anchor="middle" font-size="5">USB bridge</text>
+<rect x="21" y="147" width="4" height="7" fill="#AA3A38"></rect>
+<rect x="14" y="184" width="14" height="14" rx="2" fill="#C3CBD8"></rect>
+<circle cx="21" cy="191" r="3.5" fill="#0B1322"></circle>
+<text class="silk" x="21" y="206" text-anchor="middle" font-size="5" font-weight="700">EN</text>
+<rect x="82" y="184" width="14" height="14" rx="2" fill="#C3CBD8"></rect>
+<circle cx="89" cy="191" r="3.5" fill="#0B1322"></circle>
+<text class="silk" x="89" y="206" text-anchor="middle" font-size="5" font-weight="700">BOOT</text>
+<rect x="41" y="196" width="28" height="27" rx="2" fill="#C3CBD8"></rect>
+<text x="55" y="212" text-anchor="middle" font-size="5.4" font-weight="700" font-family="'Atkinson Hyperlegible Next', Verdana, sans-serif" fill="#0B1322">USB</text>
+<text class="silk" x="81" y="139" text-anchor="middle" font-size="5">Regulator</text>
+<circle class="pn pad p-power f-power" cx="5" cy="17" r="3.2"></circle>
+<circle class="pn pad p-plain f-reset" cx="5" cy="27" r="3.2"></circle>
+<circle class="pn pad p-analog f-analog" cx="5" cy="37" r="3.2"></circle>
+<circle class="pn pad p-analog f-analog" cx="5" cy="47" r="3.2"></circle>
+<circle class="pn pad p-analog f-analog" cx="5" cy="57" r="3.2"></circle>
+<circle class="pn pad p-analog f-analog" cx="5" cy="67" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog" cx="5" cy="77" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog" cx="5" cy="87" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi" cx="5" cy="97" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi" cx="5" cy="107" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi" cx="5" cy="117" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi" cx="5" cy="127" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi w-careful" cx="5" cy="137" r="3.2"></circle>
+<circle class="pn pad p-ground f-ground" cx="5" cy="147" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi" cx="5" cy="157" r="3.2"></circle>
+<circle class="pn pad p-dnu w-dnu" cx="5" cy="167" r="3.2"></circle>
+<circle class="pn pad p-dnu w-dnu" cx="5" cy="177" r="3.2"></circle>
+<circle class="pn pad p-dnu w-dnu" cx="5" cy="187" r="3.2"></circle>
+<circle class="pn pad p-power f-power" cx="5" cy="197" r="3.2"></circle>
+<circle class="pn pad p-ground f-ground" cx="105" cy="17" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-bus" cx="105" cy="27" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-bus" cx="105" cy="37" r="3.2"></circle>
+<circle class="pn pad p-bus f-bus" cx="105" cy="47" r="3.2"></circle>
+<circle class="pn pad p-bus f-bus" cx="105" cy="57" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-bus" cx="105" cy="67" r="3.2"></circle>
+<circle class="pn pad p-ground f-ground" cx="105" cy="77" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-bus" cx="105" cy="87" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-bus" cx="105" cy="97" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-bus w-careful" cx="105" cy="107" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital" cx="105" cy="117" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital" cx="105" cy="127" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi" cx="105" cy="137" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi w-careful" cx="105" cy="147" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi w-careful" cx="105" cy="157" r="3.2"></circle>
+<circle class="pn pad p-digital f-digital s-analog w-wifi w-careful" cx="105" cy="167" r="3.2"></circle>
+<circle class="pn pad p-dnu w-dnu" cx="105" cy="177" r="3.2"></circle>
+<circle class="pn pad p-dnu w-dnu" cx="105" cy="187" r="3.2"></circle>
+<circle class="pn pad p-dnu w-dnu" cx="105" cy="197" r="3.2"></circle>
+</svg>
+<div class="b3-parts" aria-hidden="true">
+<div class="b3-box b3-pcb"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="u"><b>ESP32-DevKitC V4</b></i></div>
+<div class="b3-box b3-mod"><i class="t"></i><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-can"><span class="t"><b>ESP32-WROOM-32E</b><span>the brain and the radio</span></span><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-chip"><i class="t"></i><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-reg"><i class="t"></i><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-led"><i class="t"></i><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-btn b3-L"><i class="t"></i><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-cap b3-L"><i class="t"></i><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-btn b3-R"><i class="t"></i><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-cap b3-R"><i class="t"></i><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i></div>
+<div class="b3-box b3-usb"><span class="t">USB</span><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="u"></i></div>
+<div class="b3-box b3-hdr b3-L"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i>
+<svg class="u" viewBox="0 0 10 190" aria-hidden="true">
+<rect width="10" height="190" fill="#222A3A"></rect>
+<rect class="pn pad p-power f-power" x="1.3" y="1.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-plain f-reset" x="1.3" y="11.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-analog f-analog" x="1.3" y="21.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-analog f-analog" x="1.3" y="31.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-analog f-analog" x="1.3" y="41.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-analog f-analog" x="1.3" y="51.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog" x="1.3" y="61.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog" x="1.3" y="71.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi" x="1.3" y="81.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi" x="1.3" y="91.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi" x="1.3" y="101.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi" x="1.3" y="111.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi w-careful" x="1.3" y="121.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-ground f-ground" x="1.3" y="131.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi" x="1.3" y="141.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-dnu w-dnu" x="1.3" y="151.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-dnu w-dnu" x="1.3" y="161.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-dnu w-dnu" x="1.3" y="171.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-power f-power" x="1.3" y="181.3" width="7.4" height="7.4" rx="1.6"></rect>
+</svg>
+</div>
+<div class="b3-box b3-hdr b3-R"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i>
+<svg class="u" viewBox="0 0 10 190" aria-hidden="true">
+<rect width="10" height="190" fill="#222A3A"></rect>
+<rect class="pn pad p-ground f-ground" x="1.3" y="1.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-bus" x="1.3" y="11.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-bus" x="1.3" y="21.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-bus f-bus" x="1.3" y="31.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-bus f-bus" x="1.3" y="41.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-bus" x="1.3" y="51.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-ground f-ground" x="1.3" y="61.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-bus" x="1.3" y="71.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-bus" x="1.3" y="81.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-bus w-careful" x="1.3" y="91.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital" x="1.3" y="101.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital" x="1.3" y="111.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi" x="1.3" y="121.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi w-careful" x="1.3" y="131.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi w-careful" x="1.3" y="141.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-digital f-digital s-analog w-wifi w-careful" x="1.3" y="151.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-dnu w-dnu" x="1.3" y="161.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-dnu w-dnu" x="1.3" y="171.3" width="7.4" height="7.4" rx="1.6"></rect>
+<rect class="pn pad p-dnu w-dnu" x="1.3" y="181.3" width="7.4" height="7.4" rx="1.6"></rect>
+</svg>
+</div>
+<div class="b3-pins">
+<i class="xo" style="left: 7.5px"></i><i class="xi" style="left: -31.5px"></i><i class="xo" style="left: 207.5px"></i><i class="xi" style="left: 168.5px"></i>
+<i class="tip" style="left: 7.5px"></i><i class="tip" style="left: 207.5px"></i>
+<sc-for list="{{ pinRows }}" as="q" hint-placeholder-count="19">
+<i class="yk" style="top: {{ q.k }}px"></i><i class="yf" style="top: {{ q.f }}px"></i>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="b3-names" style="width: 46px; padding-top: 36px">
+<sc-for list="{{ right }}" as="p" hint-placeholder-count="19">
+<div class="pn prow {{ p.cls }}"><span class="pill {{ p.c }}">{{ p.name }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div role="group" aria-label="Light up pins by what they do" style="padding: 12px 6px 0">
+<button type="button" class="kbtn c-power" aria-pressed="{{ on_power }}" onClick="{{ pick_power }}">Power</button>
+<button type="button" class="kbtn c-ground" aria-pressed="{{ on_ground }}" onClick="{{ pick_ground }}">Ground</button>
+<button type="button" class="kbtn c-digital" aria-pressed="{{ on_digital }}" onClick="{{ pick_digital }}">Digital</button>
+<button type="button" class="kbtn c-analog" aria-pressed="{{ on_analog }}" onClick="{{ pick_analog }}">Analog in</button>
+<button type="button" class="kbtn c-bus" aria-pressed="{{ on_bus }}" onClick="{{ pick_bus }}">Bus</button>
+<button type="button" class="kbtn c-careful" aria-pressed="{{ on_careful }}" onClick="{{ pick_careful }}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.8 15 14H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8 6.2v3.6M8 11.7v.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Careful</button>
+<button type="button" class="kbtn c-dnu" aria-pressed="{{ on_dnu }}" onClick="{{ pick_dnu }}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Do not use</button>
+</div>
+<figcaption style="padding: 4px 6px 4px; font-size: 14.5px; color: var(--muted)"><sc-if value="{{ is3d }}" hint-placeholder-val="{{ true }}">Drag to turn the board. </sc-if><sc-if value="{{ isUnder }}" hint-placeholder-val="{{ false }}">Seen from below. Drag to turn. </sc-if>Tap a colour to light up those pins.</figcaption>
+</figure>
+</section>
+
+<section id="families">
+<h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em">Start with the family you know</h2>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px">
+<a href="#boards" style="display: block; padding: 16px 18px; border-radius: 18px; background: var(--soft); color: var(--ink); text-decoration: none"><span aria-hidden="true" style="display: block; width: 54px; height: 30px; margin-bottom: 10px; border-radius: 4px; background: #0E7C86; border-top: 4px dotted #C3CBD8; border-bottom: 4px dotted #C3CBD8"></span><strong style="display: block; font-size: 21px; font-weight: 800">Arduino</strong><span style="display: block; margin-top: 2px; font-size: 15px; color: var(--ink2)">The classic starter boards, from the 5 V Uno to the Nano and MKR lines.</span></a>
+<a href="ExplorerBoard.dc.html" style="display: block; padding: 16px 18px; border-radius: 18px; background: var(--soft); color: var(--ink); text-decoration: none"><span aria-hidden="true" style="display: block; width: 54px; height: 26px; margin-bottom: 14px; border-radius: 4px; background: #1B2333; box-shadow: 0 0 0 1px var(--pcb-edge); border-top: 4px dotted #C3CBD8; border-bottom: 4px dotted #C3CBD8"></span><strong style="display: block; font-size: 21px; font-weight: 800">ESP32</strong><span style="display: block; margin-top: 2px; font-size: 15px; color: var(--ink2)">Wi-Fi and Bluetooth built in. 3.3 V logic.</span></a>
+<a href="#boards" style="display: block; padding: 16px 18px; border-radius: 18px; background: var(--soft); color: var(--ink); text-decoration: none"><span aria-hidden="true" style="display: block; width: 54px; height: 24px; margin-bottom: 16px; border-radius: 4px; background: #1F7A45; border-top: 4px dotted #C3CBD8; border-bottom: 4px dotted #C3CBD8"></span><strong style="display: block; font-size: 21px; font-weight: 800">Raspberry Pi Pico</strong><span style="display: block; margin-top: 2px; font-size: 15px; color: var(--ink2)">Small, low-cost microcontroller boards built on the RP2040 and RP2350.</span></a>
+<a href="#boards" style="display: block; padding: 16px 18px; border-radius: 18px; background: var(--soft); color: var(--ink); text-decoration: none"><span aria-hidden="true" style="display: block; width: 54px; height: 36px; margin-bottom: 4px; border-radius: 4px; background: #1F7A45; border-top: 4px dotted #C3CBD8"></span><strong style="display: block; font-size: 21px; font-weight: 800">Raspberry Pi</strong><span style="display: block; margin-top: 2px; font-size: 15px; color: var(--ink2)">Full Linux computers with a 40-pin header.</span></a>
+<a href="#boards" style="display: block; padding: 16px 18px; border-radius: 18px; background: var(--soft); color: var(--ink); text-decoration: none"><span aria-hidden="true" style="display: block; width: 54px; height: 34px; margin-bottom: 6px; border-radius: 4px; background: #E9EDF5; border: 1px solid #8A96AB; border-top: 4px dotted #8A96AB; border-bottom: 4px dotted #8A96AB"></span><strong style="display: block; font-size: 21px; font-weight: 800">STM32</strong><span style="display: block; margin-top: 2px; font-size: 15px; color: var(--ink2)">ARM Cortex-M boards built on ST chips: Nucleo, Discovery, Blue Pill.</span></a>
+<a href="#boards" style="display: block; padding: 16px 18px; border-radius: 18px; background: var(--soft); color: var(--ink); text-decoration: none"><span aria-hidden="true" style="display: block; width: 54px; height: 24px; margin-bottom: 16px; border-radius: 4px; background: #1B2333; box-shadow: 0 0 0 1px var(--pcb-edge); border-top: 4px dotted #C3CBD8; border-bottom: 4px dotted #C3CBD8"></span><strong style="display: block; font-size: 21px; font-weight: 800">FPGA</strong><span style="display: block; margin-top: 2px; font-size: 15px; color: var(--ink2)">Boards where you design the chip's logic yourself.</span></a>
+<a href="#boards" style="display: block; padding: 16px 18px; border-radius: 18px; background: var(--soft); color: var(--ink); text-decoration: none"><span aria-hidden="true" style="display: block; width: 54px; height: 20px; margin-bottom: 20px; border-radius: 4px; background: #1F7A45; border-top: 4px dotted #C3CBD8; border-bottom: 4px dotted #C3CBD8"></span><strong style="display: block; font-size: 21px; font-weight: 800">Teensy</strong><span style="display: block; margin-top: 2px; font-size: 15px; color: var(--ink2)">Fast ARM boards that fit a breadboard.</span></a>
+</div>
+</section>
+
+<section id="boards" style="margin-top: 60px">
+<h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em">Or narrow it down</h2>
+<div role="group" aria-label="Filters" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 22px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Wi-Fi</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 22px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Bluetooth</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 22px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">5 V logic</button>
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 22px; background: var(--btn); color: var(--on-btn); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Fits a breadboard</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 22px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Runs Linux</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 22px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">ARM Cortex</button>
+<button type="button" style="height: 44px; padding: 0 18px; border: 2px solid var(--muted); border-radius: 22px; background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">More: maker, chip, shape</button>
+</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px">
+<a href="ExplorerBoard.dc.html" style="display: block; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none">
+<span style="display: flex; align-items: center; justify-content: center; height: 140px; background: var(--stage)"><span aria-hidden="true" style="width: 190px; height: 92px; border-radius: 6px; background: #1B2333; box-shadow: 0 0 0 1px var(--pcb-edge); border-top: 6px dotted #C3CBD8; border-bottom: 6px dotted #C3CBD8"></span></span>
+<span style="display: block; padding: 12px 16px 16px"><strong style="display: block; font-size: 19px; font-weight: 800">ESP32-DevKitC V4</strong><span style="display: block; font-size: 15px; color: var(--ink2)">Espressif. 3.3 V logic, Wi-Fi and Bluetooth.</span></span>
+</a>
+<a href="#boards" style="display: block; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none">
+<span style="display: flex; align-items: center; justify-content: center; height: 140px; background: var(--stage)"><span aria-hidden="true" style="width: 190px; height: 76px; border-radius: 6px; background: #1F7A45; border-top: 6px dotted #C3CBD8; border-bottom: 6px dotted #C3CBD8"></span></span>
+<span style="display: block; padding: 12px 16px 16px"><strong style="display: block; font-size: 19px; font-weight: 800">Raspberry Pi Pico</strong><span style="display: block; font-size: 15px; color: var(--ink2)">Raspberry Pi. 3.3 V logic, no wireless.</span></span>
+</a>
+<a href="#boards" style="display: block; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none">
+<span style="display: flex; align-items: center; justify-content: center; height: 140px; background: var(--stage)"><span aria-hidden="true" style="width: 190px; height: 78px; border-radius: 6px; background: #1B2333; box-shadow: 0 0 0 1px var(--pcb-edge); border-top: 6px dotted #C3CBD8; border-bottom: 6px dotted #C3CBD8"></span></span>
+<span style="display: block; padding: 12px 16px 16px"><strong style="display: block; font-size: 19px; font-weight: 800">Tang Nano 20K</strong><span style="display: block; font-size: 15px; color: var(--ink2)">Sipeed. FPGA, 3.3 V logic, HDMI out.</span></span>
+</a>
+<a href="#boards" style="display: block; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none">
+<span style="display: flex; align-items: center; justify-content: center; height: 140px; background: var(--stage)"><span aria-hidden="true" style="width: 190px; height: 58px; border-radius: 6px; background: #1F7A45; border-top: 6px dotted #C3CBD8; border-bottom: 6px dotted #C3CBD8"></span></span>
+<span style="display: block; padding: 12px 16px 16px"><strong style="display: block; font-size: 19px; font-weight: 800">Teensy 4.1</strong><span style="display: block; font-size: 15px; color: var(--ink2)">PJRC. 3.3 V logic, 600 MHz ARM Cortex-M7.</span></span>
+</a>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: var(--muted)">Placeholder pictures. On the live site each card is a render of the real 3D model.</p>
+</section>
+
+<section id="key" style="margin-top: 60px">
+<h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em">One colour key for every board</h2>
+<p style="margin: 8px 0 0; max-width: 64ch; color: var(--ink2)">Five colours, chosen so they stay apart for colour-blind readers too. Two warnings sit on top of them, and each warning also has its own shape.</p>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 14px 32px">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span class="pill c-power" style="flex: 0 0 108px; font-size: 14px; line-height: 26px">Power</span><span>Feeds the board, or feeds your parts from the board.</span></div>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span class="pill c-ground" style="flex: 0 0 108px; font-size: 14px; line-height: 26px">Ground</span><span>The return path. Every circuit you build needs one.</span></div>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span class="pill c-digital" style="flex: 0 0 108px; font-size: 14px; line-height: 26px">Digital</span><span>On or off. Read a button, switch an LED.</span></div>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span class="pill c-analog" style="flex: 0 0 108px; font-size: 14px; line-height: 26px">Analog in</span><span>Reads a voltage, like a knob or a light sensor.</span></div>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span class="pill c-bus" style="flex: 0 0 108px; font-size: 14px; line-height: 26px">Bus</span><span>Wires that carry data to other chips. The label says which: I2C, SPI or Serial.</span></div>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span class="pill c-careful" style="flex: 0 0 108px; font-size: 14px; line-height: 26px">Careful</span><span>A yellow ring. The pin works, but it has a job at power-up or a limit. Read its note first.</span></div>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span class="pill c-dnu" style="flex: 0 0 108px; font-size: 14px; line-height: 24px">Do not use</span><span>A dashed outline. Already taken by something on the board.</span></div>
+</div>
+</section>
+
+<section id="sources" style="margin-top: 60px; padding: 26px 24px 28px; border-radius: 22px; background: var(--soft)">
+<h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em">Every fact links to its source</h2>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px 32px">
+<p style="margin: 0"><strong style="display: block; font-size: 18px">Vendor documents first</strong><span style="color: var(--ink2)">Pin tables, schematics and example code from the company that made the board.</span></p>
+<p style="margin: 0"><strong style="display: block; font-size: 18px">Disagreements are shown</strong><span style="color: var(--ink2)">When two documents conflict, the page says so and shows both.</span></p>
+<p style="margin: 0"><strong style="display: block; font-size: 18px">Want it plain?</strong><span style="color: var(--ink2)">Every board also comes as a generated datasheet: black on white, tables only, ready to print.</span></p>
+</div>
+</section>
+
+<footer style="margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 15px; color: var(--ink2)">
+<p style="margin: 0; padding: 10px 0; max-width: 60ch">Board Explorer is free and open. Each board is one data file, so anyone can add theirs.</p>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0 24px">
+<a href="#sources" style="padding: 11px 0">Add a board</a>
+<a href="#sources" style="padding: 11px 0">How the models are made</a>
+<a href="#sources" style="padding: 11px 0">Source code</a>
+</nav>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":2530}}'>
+class Component extends DCLogic {
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.state && this.state.theme) this.setState({ theme: null });
+  }
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+  renderVals() {
+    const s = this.state || {};
+    const theme = s.theme || this.props.theme || 'dark';
+    const layer = s.layer || 'all';
+    const vals = {
+      theme,
+      layer,
+      themeLabel: theme === 'dark' ? 'Switch to light' : 'Switch to dark',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' })
+    };
+    ['power', 'ground', 'digital', 'analog', 'bus', 'careful', 'dnu'].forEach((id) => {
+      vals['on_' + id] = layer === id;
+      vals['pick_' + id] = () => this.setState({ ...(this._settle ? this._settle() : {}), layer: layer === id ? 'all' : id });
+    });
+    // ---- 3D stage: which view, the pose of the board, drag and arrow keys to turn it ----
+    const view = s.view || '3d';
+    const flat = view === 'pinout';
+    const names = s.names !== false;
+    const yaw = s.yaw == null ? -48 : s.yaw;
+    const pitch = s.pitch == null ? 56 : s.pitch;
+    const tilt = (v) => Math.max(38, Math.min(80, v));
+    const r2 = (v) => Math.round(v * 100) / 100;
+    const hold = r2(s.hold || 0);
+    // Stop the idle sway where it is, without a jump: read the angle the animation has reached,
+    // hold the sway layer at that angle (state.hold) and count it into the yaw. The pose below
+    // takes the same angle off again, so Pinout view still ends up exactly square.
+    const settle = () => {
+      if (this._calm) return {};
+      this._calm = true;
+      let a = 0;
+      try {
+        const m = /matrix(?:3d)?\(([^)]+)\)/.exec(getComputedStyle(this._sway || document.querySelector('#bx-stage .b3-sway')).transform);
+        if (m) { const v = m[1].split(',').map(Number); a = Math.atan2(v[1], v[0]) * 180 / Math.PI; }
+      } catch (e) {}
+      return { idle: false, hold: a, yaw: yaw + a };
+    };
+    this._settle = settle;
+    const go = (v) => () => this.setState({ ...settle(), view: v });
+    Object.assign(vals, {
+      is3d: view === '3d',
+      isPinout: flat,
+      isUnder: view === 'under',
+      namesOn: flat && names,
+      sceneCls: 'is-' + view + (flat && names ? ' is-names' : '') + (s.idle === false ? ' is-calm' : '') + (s.drag ? ' is-drag' : ''),
+      sceneLabel: flat ? 'Pinout: the board from above with a name beside every pin' : 'The board in 3D. Drag it, or use the arrow keys, to turn it.',
+      sceneTab: flat ? -1 : 0,
+      rx: flat ? 0 : r2(pitch),
+      rz: r2((flat ? Math.round(yaw / 360) * 360 : yaw) - hold),
+      hold,
+      pinRows: Array.from({ length: 19 }, (_, i) => ({ k: 43.5 + 20 * i, f: 4.5 + 20 * i })),
+      swayRef: this._swayRef || (this._swayRef = (el) => { this._sway = el; }),
+      view3d: go('3d'),
+      viewPinout: go('pinout'),
+      viewUnder: go('under'),
+      toggleNames: () => this.setState(flat ? { names: !names } : { ...settle(), view: 'pinout', names: true }),
+      calm: () => { const p = settle(); if (p.idle === false) this.setState(p); },
+      dragStart: (e) => {
+        if (flat || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        const p = settle();
+        this._drag = { id: e.pointerId, touch: e.pointerType === 'touch', x: e.clientX, y: e.clientY, yaw: p.yaw == null ? yaw : p.yaw, pitch };
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        this.setState({ ...p, drag: true });
+      },
+      dragMove: (e) => {
+        const d = this._drag;
+        if (!d || e.pointerId !== d.id) return;
+        // a finger only turns the board: up and down stays with the page scroll (touch-action: pan-y)
+        this._next = { yaw: d.yaw - (e.clientX - d.x) * 0.45, pitch: d.touch ? d.pitch : tilt(d.pitch - (e.clientY - d.y) * 0.35) };
+        if (!this._raf) this._raf = requestAnimationFrame(() => {
+          this._raf = 0;
+          const n = this._next;
+          this._next = null;
+          if (n) this.setState(n);
+        });
+      },
+      dragEnd: () => {
+        if (!this._drag) return;
+        this._drag = null;
+        const n = this._next;
+        this._next = null;
+        this.setState({ ...(n || {}), drag: false });
+      },
+      // the browser took the gesture (the page is scrolling): put the board back where it was
+      dragCancel: () => {
+        const d = this._drag;
+        if (!d) return;
+        this._drag = null;
+        this._next = null;
+        this.setState({ yaw: d.yaw, pitch: d.pitch, drag: false });
+      },
+      turnKey: (e) => {
+        const k = { ArrowLeft: [12, 0], ArrowRight: [-12, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key];
+        if (!k || flat) return;
+        e.preventDefault();
+        const p = settle();
+        this.setState({ ...p, yaw: (p.yaw == null ? yaw : p.yaw) + k[0], pitch: tilt(pitch + k[1]) });
+      }
+    });
+    const pin = (name, c, cls) => ({ name, c, cls });
+    const dig = 'f-digital', ana = 'f-digital s-analog', bus = 'f-digital s-bus';
+    vals.left = [
+      pin('3V3', 'c-power', 'f-power'), pin('EN', 'c-plain', 'f-reset'),
+      pin('VP', 'c-analog', 'f-analog'), pin('VN', 'c-analog', 'f-analog'),
+      pin('IO34', 'c-analog', 'f-analog'), pin('IO35', 'c-analog', 'f-analog'),
+      pin('IO32', 'c-digital', ana), pin('IO33', 'c-digital', ana),
+      pin('IO25', 'c-digital', ana), pin('IO26', 'c-digital', ana),
+      pin('IO27', 'c-digital', ana), pin('IO14', 'c-digital', ana),
+      pin('IO12', 'c-digital', ana + ' w-careful'), pin('GND', 'c-ground', 'f-ground'),
+      pin('IO13', 'c-digital', ana), pin('D2', 'c-dnu', 'w-dnu'),
+      pin('D3', 'c-dnu', 'w-dnu'), pin('CMD', 'c-dnu', 'w-dnu'), pin('5V', 'c-power', 'f-power')
+    ];
+    vals.right = [
+      pin('GND', 'c-ground', 'f-ground'), pin('IO23', 'c-digital', bus),
+      pin('IO22', 'c-digital', bus), pin('TX', 'c-bus', 'f-bus'),
+      pin('RX', 'c-bus', 'f-bus'), pin('IO21', 'c-digital', bus),
+      pin('GND', 'c-ground', 'f-ground'), pin('IO19', 'c-digital', bus),
+      pin('IO18', 'c-digital', bus), pin('IO5', 'c-digital', bus + ' w-careful'),
+      pin('IO17', 'c-digital', dig), pin('IO16', 'c-digital', dig),
+      pin('IO4', 'c-digital', ana), pin('IO0', 'c-digital', ana + ' w-careful'),
+      pin('IO2', 'c-digital', ana + ' w-careful'), pin('IO15', 'c-digital', ana + ' w-careful'),
+      pin('D1', 'c-dnu', 'w-dnu'), pin('D0', 'c-dnu', 'w-dnu'), pin('CLK', 'c-dnu', 'w-dnu')
+    ];
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

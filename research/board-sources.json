@@ -1,0 +1,1087 @@
+{
+  "about": "Verified sources and facts for Board Explorer boards. Every fact was checked against a primary source (the board or chip maker's own document or code) by one pass, then an independent second pass tried to refute it. \"source\" is a key into the same board's \"sources\". Re-check before publishing: vendor documents get revised.",
+  "checkedOn": "2026-11-24",
+  "boards": {
+    "esp32-devkitc-v4": {
+      "sources": {
+        "devkitc-user-guide": {
+          "label": "ESP32-DevKitC V4 user guide (esp-dev-kits, latest)",
+          "publisher": "Espressif Systems",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+          "kind": "user-guide",
+          "covers": "Board variants and ordering table, header J2/J3 pin tables, power options and warning, buttons, LED, USB-UART bridge speed, C15 note. Anchors: #ordering-information #header-block #power-supply-options #functional-description #note-on-c15",
+          "resolved": true,
+          "linkNote": "HTTP 200, 37.9 KB. Anchors present: ordering-information, header-block, j2, j3, power-supply-options, functional-description, note-on-c15."
+        },
+        "esp32-datasheet": {
+          "label": "ESP32 Series Datasheet v5.3 (2026.07), 78 pages",
+          "publisher": "Espressif Systems",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+          "kind": "datasheet",
+          "covers": "Chip-level authority: strapping pins (Section 3 Boot Configurations), electrical limits (Section 5), pin table, input-only pins, drive strength, ADC/DAC/touch pin mapping, SRAM size. Redirects (HTTP 200) to https://documentation.espressif.com/esp32_datasheet_en.pdf",
+          "resolved": true,
+          "linkNote": "HTTP 200 after redirect to https://documentation.espressif.com/esp32_datasheet_en.pdf. 78 pages, cover says Version 5.3, revision history top row 2026.07 v5.3. Printed page numbers equal PDF page numbers."
+        },
+        "wroom-32e-datasheet": {
+          "label": "ESP32-WROOM-32E & ESP32-WROOM-32UE Datasheet v2.1 (2026-08-05), 52 pages",
+          "publisher": "Espressif Systems",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
+          "kind": "datasheet",
+          "covers": "Module-level authority: CPU/radio features, module pin table (which chip pins are led out), Absolute Maximum Ratings and Recommended Operating Conditions for the module. Redirects (HTTP 200) to https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
+          "resolved": true,
+          "linkNote": "HTTP 200 after redirect to https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf. 52 pages, Version 2.1, revision history top row 2026-08-05 v2.1."
+        },
+        "devkitc-v4-schematic": {
+          "label": "ESP32_DevKitc_V4 schematic, Rev V4, dated Tuesday, February 25, 2020 (1 sheet)",
+          "publisher": "Espressif Systems",
+          "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf",
+          "kind": "schematic",
+          "covers": "Part numbers on the board (USB-UART bridge U1, regulator U2, diode D3, LED D1), header J2/J3 net order, auto-program circuit, which net the power LED sits on. Text is extractable; also checked visually.",
+          "resolved": true,
+          "linkNote": "HTTP 200, 1 sheet, title block 'ESP32_DevKitc_V4', Rev V4, 'Tuesday, February 25, 2020'. Text is extractable but comes out in drawing order, not pin order. Module drawn as 'D2 ESP-WROOM-32' with 'U3 ESP32_WROVER(NC)'."
+        },
+        "devkitc-v4-dimensions": {
+          "label": "ESP32-DevKitC V4 Dimensions drawing (1 page, Unit: mm)",
+          "publisher": "Espressif Systems",
+          "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+          "kind": "dimensions",
+          "covers": "Board outline, header row spacing, pin pitch, antenna overhang. Only 8 numbers are extractable as text; which number belongs to which feature was read from the rendered drawing.",
+          "resolved": true,
+          "linkNote": "HTTP 200, 1 page. Text layer is only the eight numbers plus 'Unit: mm'; feature assignment needs the rendered drawing."
+        },
+        "devkitc-v4-pcb-layout": {
+          "label": "ESP32-DevKitC V4 PCB Layout (6 pages)",
+          "publisher": "Espressif Systems",
+          "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_pcb_layout.pdf",
+          "kind": "other",
+          "covers": "Component placement and reference designators per layer; prints the outline as 48.2mm x 27.9mm (rounded). Not the authority for dimensions.",
+          "resolved": true,
+          "linkNote": "HTTP 200, 6 pages. Prints '48.2mm' and '27.9mm' on every page; reference designators only otherwise."
+        },
+        "idf-gpio": {
+          "label": "ESP-IDF Programming Guide (latest, ESP32): GPIO & RTC GPIO",
+          "publisher": "Espressif Systems",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html",
+          "kind": "reference",
+          "covers": "Per-GPIO table of ADC channel, RTC GPIO and restrictions; the notes on input-only pins, ADC2 with Wi-Fi, flash pins, JTAG pins, TXD/RXD. Anchor: #gpio-summary",
+          "resolved": true,
+          "linkNote": "HTTP 200. Anchor gpio-summary present. Table labels GPIO25 'ADC2_CH8, DAC0' and GPIO26 'ADC2_CH9, DAC1' as the first pass reported."
+        },
+        "idf-adc-oneshot": {
+          "label": "ESP-IDF Programming Guide (latest, ESP32): ADC Oneshot Mode Driver",
+          "publisher": "Espressif Systems",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_oneshot.html",
+          "kind": "reference",
+          "covers": "ADC oneshot driver hardware limitations (ADC2 shared with Wi-Fi, GPIO0 on DevKitC). The candidate URL still returns HTTP 200 but only a 351-byte stub reading 'Page has moved here'; the content lives under /peripherals/adc/. Anchor: #hardware-limitations",
+          "resolved": true,
+          "deadUrl": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc_oneshot.html",
+          "linkNote": "New URL .../peripherals/adc/adc_oneshot.html returns HTTP 200 (73 KB), anchor hardware-limitations present. Old URL .../peripherals/adc_oneshot.html still returns HTTP 200 but only a 351-byte 'Page has moved here' stub, as reported."
+        },
+        "arduino-pins": {
+          "label": "arduino-esp32 variants/esp32/pins_arduino.h (master)",
+          "publisher": "Espressif Systems (GitHub espressif/arduino-esp32)",
+          "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32/pins_arduino.h",
+          "kind": "code",
+          "covers": "Arduino default pin constants for the generic esp32 variant: TX/RX, SDA/SCL, SS/MOSI/MISO/SCK, A0..A19, T0..T9, DAC1/DAC2. 48 lines. Tracks master, so pin to a commit if a permanent link is needed.",
+          "resolved": true,
+          "linkNote": "HTTP 200, 48 lines. Tracks master; pin to a commit for a permanent citation."
+        },
+        "esptool-boot-mode": {
+          "label": "esptool documentation (latest, ESP32): Boot Mode Selection",
+          "publisher": "Espressif Systems",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html",
+          "kind": "reference",
+          "covers": "ADDED. Plain-language consequences of strapping pins GPIO0, GPIO2, GPIO12, GPIO15 at reset, including the boot failure when GPIO12 is high with 3.3 V flash; auto-reset circuit description. Anchors: #other-pins #gpio2 #gpio0",
+          "resolved": true,
+          "linkNote": "HTTP 200. Anchors gpio0, gpio2, other-pins present. Still refers to the datasheet section as 'Strapping Pins'."
+        },
+        "idf-sd-pullup": {
+          "label": "ESP-IDF Programming Guide (latest, ESP32): SD Pull-up Requirements",
+          "publisher": "Espressif Systems",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sd_pullup_requirements.html",
+          "kind": "reference",
+          "covers": "ADDED. GPIO12 (MTDI) strapping requirement by flash voltage; lists ESP32-DevKitC v4 as affected. Anchor: #mtdi-strapping-pin",
+          "resolved": true,
+          "linkNote": "HTTP 200. Anchor mtdi-strapping-pin present. Its Modules list names ESP32-WROOM-32, -32D, -32U and SOLO-1 but not -32E; the board is covered by the Development Boards entry 'ESP32-DevKitC, including ESP32-DevKitC v4 and v2'."
+        },
+        "esp-faq-hardware": {
+          "label": "ESP-FAQ (latest): Hardware related > Hardware design",
+          "publisher": "Espressif Systems",
+          "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html",
+          "kind": "reference",
+          "covers": "ADDED. The only Espressif statement found that gives a GPIO voltage tolerance in words (3.6 V). Anchor: #what-is-the-voltage-tolerance-of-gpios-of-esp-chips",
+          "resolved": true,
+          "linkNote": "HTTP 200. Anchor what-is-the-voltage-tolerance-of-gpios-of-esp-chips present."
+        },
+        "idf-dac": {
+          "label": "ESP-IDF Programming Guide (latest, ESP32): Digital To Analog Converter (DAC)",
+          "publisher": "Espressif Systems",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/dac.html",
+          "kind": "reference",
+          "covers": "ADDED. DAC channel to GPIO mapping and channel naming as used by ESP-IDF.",
+          "resolved": true,
+          "linkNote": "HTTP 200. Overview reads 'connected to GPIO25 (Channel 1) and GPIO26 (Channel 2)'."
+        }
+      },
+      "facts": [
+        {
+          "id": "E1",
+          "claim": "The ESP32-DevKitC-32E variant carries an ESP32-WROOM-32E module with 4 MB flash, no PSRAM, PCB on-board antenna.",
+          "value": "ESP32-DevKitC-32E: on-board module ESP32-WROOM-32E, flash 4 MB, PSRAM none (table shows a dash), PCB on-board antenna.",
+          "source": "devkitc-user-guide",
+          "locator": "Ordering Information table (#ordering-information), row 1",
+          "quote": "ESP32-DevKitC-32E | ESP32-WROOM-32E | 4 MB | — | PCB on-board antenna",
+          "note": "Cross-check in wroom-32e-datasheet Table 1 (p. 3): 'ESP32-WROOM-32E-N4 | 4 MB (Quad SPI) | — | –40 ~ 85'. The user guide does not name the exact module part number (N4 vs H4).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide, section 'Ordering Information' (anchor #ordering-information present), row 1 reads: \"ESP32-DevKitC-32E | ESP32-WROOM-32E | 4 MB | — | PCB on-board antenna\". Cross-check wroom-32e-datasheet v2.1 p. 3 Table 1: \"ESP32-WROOM-32E-N4 4 MB (Quad SPI) — –40 ~ 85\". Guide does not say N4 vs H4."
+        },
+        {
+          "id": "E2",
+          "claim": "Header J2, pins 1 to 19 in order: 3V3, EN, VP (GPIO36), VN (GPIO39), IO34, IO35, IO32, IO33, IO25, IO26, IO27, IO14, IO12, GND, IO13, D2 (GPIO9), D3 (GPIO10), CMD (GPIO11), 5V.",
+          "value": "J2: 1 3V3; 2 EN; 3 VP (GPIO36); 4 VN (GPIO39); 5 IO34; 6 IO35; 7 IO32; 8 IO33; 9 IO25; 10 IO26; 11 IO27; 12 IO14; 13 IO12; 14 GND; 15 IO13; 16 D2 (GPIO9); 17 D3 (GPIO10); 18 CMD (GPIO11); 19 5V. Matches the claim exactly.",
+          "source": "devkitc-user-guide",
+          "locator": "Header Block > J2 table (#j2), rows 1-19",
+          "quote": "1 | 3V3 | P | 3.3 V power supply / 3 | VP | I | GPIO36, ADC1_CH0, S_VP / 16 | D2 | I/O | GPIO9, D2 / 18 | CMD | I/O | GPIO11, CMD / 19 | 5V | P | 5 V power supply",
+          "note": "Quote shows 5 of the 19 rows; all 19 were read. The V4 schematic connector J2 agrees net for net: VDD33, EN, SENSOR_VP, SENSOR_VN, IO34, IO35, IO32, IO33, IO25, IO26, IO27, IO14, IO12, GND, IO13, SD2, SD3, CMD, EXT_5V. Pin 2 EN type is input (CHIP_PU, Reset); pins 3-6 are type I (input only).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide, Header Block > J2 (#j2). All 19 rows read in order: \"1 | 3V3 | P | 3.3 V power supply\", \"2 | EN | I | CHIP_PU, Reset\", \"3 | VP | I | GPIO36, ADC1_CH0, S_VP\", \"4 | VN | I | GPIO39, ADC1_CH3, S_VN\", 5 IO34, 6 IO35, 7 IO32, 8 IO33, 9 IO25, 10 IO26, 11 IO27, 12 IO14, 13 IO12, \"14 | GND | G | Ground\", 15 IO13, \"16 | D2 | I/O | GPIO9, D2 [2]\", \"17 | D3 | I/O | GPIO10, D3 [2]\", \"18 | CMD | I/O | GPIO11, CMD [2]\", \"19 | 5V | P | 5 V power supply\". Schematic J2 agrees on a visual read of the rendered sheet (VDD33 at pin 1, EXT_5V at pin 19); its extracted text is not in pin order, so it is a cross-check only."
+        },
+        {
+          "id": "E3",
+          "claim": "Header J3, pins 1 to 19 in order: GND, IO23, IO22, TX (GPIO1), RX (GPIO3), IO21, GND, IO19, IO18, IO5, IO17, IO16, IO4, IO0, IO2, IO15, D1 (GPIO8), D0 (GPIO7), CLK (GPIO6).",
+          "value": "J3: 1 GND; 2 IO23; 3 IO22; 4 TX (GPIO1, U0TXD); 5 RX (GPIO3, U0RXD); 6 IO21; 7 GND; 8 IO19; 9 IO18; 10 IO5; 11 IO17; 12 IO16; 13 IO4; 14 IO0; 15 IO2; 16 IO15; 17 D1 (GPIO8); 18 D0 (GPIO7); 19 CLK (GPIO6). Matches the claim exactly.",
+          "source": "devkitc-user-guide",
+          "locator": "Header Block > J3 table (#j3), rows 1-19",
+          "quote": "1 | GND | G | Ground / 4 | TX | I/O | GPIO1, U0TXD / 5 | RX | I/O | GPIO3, U0RXD / 17 | D1 | I/O | GPIO8, D1 / 18 | D0 | I/O | GPIO7, D0 / 19 | CLK | I/O | GPIO6, CLK",
+          "note": "Quote shows 6 of the 19 rows; all 19 were read. The V4 schematic connector J3 agrees: GND, IO23, IO22, TXD0, RXD0, IO21, GND, IO19, IO18, IO5, IO17, IO16, IO4, IO0, IO2, IO15, SD1, SD0, CLK.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide, Header Block > J3 (#j3). All 19 rows read in order: \"1 | GND | G | Ground\", 2 IO23, 3 IO22, \"4 | TX | I/O | GPIO1, U0TXD\", \"5 | RX | I/O | GPIO3, U0RXD\", 6 IO21, \"7 | GND | G | Ground\", 8 IO19, 9 IO18, 10 IO5, \"11 | IO17 | I/O | GPIO17 [3]\", \"12 | IO16 | I/O | GPIO16 [3]\", 13 IO4, \"14 | IO0 | I/O | GPIO0, ADC2_CH1, TOUCH_CH1, Boot\", 15 IO2, 16 IO15, \"17 | D1 | I/O | GPIO8, D1 [2]\", \"18 | D0 | I/O | GPIO7, D0 [2]\", \"19 | CLK | I/O | GPIO6, CLK [2]\"."
+        },
+        {
+          "id": "E4",
+          "claim": "Pins D0, D1, D2, D3, CMD and CLK (GPIO6 to GPIO11) are used internally for the SPI flash and should not be used.",
+          "value": "Confirmed: the six pins are used for the SPI flash and the user guide says to avoid them. Mapping per the header tables: CLK=GPIO6, D0=GPIO7, D1=GPIO8, D2=GPIO9, D3=GPIO10, CMD=GPIO11.",
+          "source": "devkitc-user-guide",
+          "locator": "Header Block, footnote [2] under the J2/J3 tables",
+          "quote": "The pins D0, D1, D2, D3, CMD and CLK are used internally for communication between ESP32 and SPI flash memory. [...] Avoid using these pins, as it may disrupt access to the SPI flash memory/SPI RAM.",
+          "note": "Important nuance for the -32E variant: wroom-32e-datasheet Table 3 note 2 (p. 12) says 'Pins GPIO6 to GPIO11 ... are connected to the SPI flash integrated on the module and are not led out', and module pads 17-22 are listed as NC. So on a DevKitC-32E these six header pins land on unconnected module pads. Safest page wording: 'do not use; reserved for flash'. idf-gpio agrees: 'SPI0/1: GPIO6-11 and GPIO16-17 are usually connected to the SPI flash and PSRAM integrated on the module and therefore should not be used for other purposes.'",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide footnote [2]: \"The pins D0, D1, D2, D3, CMD and CLK are used internally for communication between ESP32 and SPI flash memory. They are grouped on both sides near the USB connector. Avoid using these pins\". Module nuance also verified: wroom-32e-datasheet p. 11-12 Table 3 lists pads 17-22 as \"NC ... See note 2\"; note 2: \"Pins GPIO6 to GPIO11 ... are connected to the SPI flash integrated on the module and are not led out.\""
+        },
+        {
+          "id": "E5",
+          "claim": "GPIO34, GPIO35, GPIO36 and GPIO39 are input only and have no software-enabled pull-up or pull-down.",
+          "value": "GPIO34-39 are input only with no software-enabled pull-up or pull-down. On this board only GPIO34, GPIO35, GPIO36 (VP) and GPIO39 (VN) are on the headers.",
+          "source": "idf-gpio",
+          "locator": "GPIO Summary > Note, bullet 'GPI' (#gpio-summary)",
+          "quote": "GPI: GPIO34-39 can only be set as input mode and do not have software-enabled pullup or pulldown functions.",
+          "note": "esp32-datasheet Appendix A.1 note 2 (p. 61) is stronger: 'GPIO pins 34-39 are input-only. These pins do not feature an output driver or internal pull-up/pull-down circuitry.' The datasheet counts six input-only GPIOs (34-39); GPIO37 and GPIO38 are not led out on the WROOM-32E. Same idf-gpio note list also warns: 'Please do not use the interrupt of GPIO36 and GPIO39 when using ADC or Wi-Fi and Bluetooth with sleep mode enabled.'",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "idf-gpio, GPIO Summary note list: \"GPI: GPIO34-39 can only be set as input mode and do not have software-enabled pullup or pulldown functions.\" esp32-datasheet v5.3 p. 61, Table 6-1 note 2: \"GPIO pins 34-39 are input-only. These pins do not feature an output driver or internal pull-up/pull-down circuitry.\" User guide J2 rows 3-6 (VP, VN, IO34, IO35) are type I."
+        },
+        {
+          "id": "E6",
+          "claim": "The strapping pins of the ESP32 are GPIO0, GPIO2, GPIO5, GPIO12 (MTDI) and GPIO15 (MTDO). Report the exact section name in the ESP32 datasheet.",
+          "value": "Five strapping pins: GPIO0, GPIO2, GPIO5, MTDI (GPIO12), MTDO (GPIO15). Exact section name in datasheet v5.3: '3 Boot Configurations' (the revision history says it 'used to be named \"Strapping Pins\"'). Defaults from Table 3-1: GPIO0 pull-up (1), GPIO2 pull-down (0), MTDI pull-down (0), MTDO pull-up (1), GPIO5 pull-up (1).",
+          "source": "esp32-datasheet",
+          "locator": "Section 3 Boot Configurations, Table 3-1 'Default Configuration of Strapping Pins', p. 22; pin-name to GPIO mapping in Table 2-1 Pin Overview, p. 14 (MTDI pin 18 = GPIO12, MTDO pin 21 = GPIO15)",
+          "quote": "Table 3-1. Default Configuration of Strapping Pins: GPIO0 | Pull-up | 1 / GPIO2 | Pull-down | 0 / MTDI | Pull-down | 0 / MTDO | Pull-up | 1 / GPIO5 | Pull-up | 1",
+          "note": "The datasheet names two pins MTDI and MTDO, not GPIO12/GPIO15; the GPIO numbers come from Table 2-1 of the same datasheet. Features list (p. 4) says 'Five strapping GPIOs'. Espressif's own deep link to this section is esp32_datasheet_en.pdf#cd-pins-strap (used by idf-gpio). What each pin does: GPIO0+GPIO2 boot mode, MTDI flash voltage, MTDO U0TXD boot printing, MTDO+GPIO5 SDIO slave timing. Pins are 'freed up to be used as regular IO pins after reset'.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "esp32-datasheet v5.3 p. 22, heading \"3 Boot Configurations\", Table 3-1: \"GPIO0 Pull-up 1 / GPIO2 Pull-down 0 / MTDI Pull-down 0 / MTDO Pull-up 1 / GPIO5 Pull-up 1\". p. 14 Table 2-1: \"MTDI 18 I/O GPIO12, ...\" and \"MTDO 21 I/O GPIO15, ...\". p. 4: \"Five strapping GPIOs\". Revision history (p. 71): \"Section 3 Boot Configurations (used to be named as ”Strapping Pins”)\". Deep link #cd-pins-strap found in idf-gpio href."
+        },
+        {
+          "id": "E7",
+          "claim": "GPIO12 (MTDI) high at reset selects 1.8 V for the flash supply (VDD_SDIO), so on a 3.3 V flash module it must be low at reset or the board fails to boot. Report exactly what the datasheet says, including the default pull.",
+          "value": "Datasheet: MTDI = 0 (default) powers VDD_SDIO from VDD3P3_RTC (typically 3.3 V); MTDI = 1 powers VDD_SDIO from the internal 1.8 V LDO. Default configuration of MTDI is pull-down, bit value 0 (Table 3-1). The datasheet does NOT state the boot failure; that consequence is stated by esptool docs ('may prevent flashing and/or booting') and ESP-IDF docs ('must be pulled low at reset').",
+          "source": "esp32-datasheet",
+          "locator": "Section 3.2 Internal LDO (VDD_SDIO) Voltage Control, p. 24; default pull in Table 3-1, p. 22",
+          "quote": "MTDI = 0 (by default), VDD_SDIO pin is powered directly from VDD3P3_RTC. Typically this voltage is 3.3 V. [...] MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO.",
+          "note": "Consequence quotes. esptool-boot-mode, Other Pins table (#other-pins): '12 (MTDI) | If driven High, flash voltage (VDD_SDIO) is 1.8V not default 3.3V. Has internal pull-down, so unconnected = Low = 3.3V. May prevent flashing and/or booting if 3.3V flash is used and this pin is pulled high, causing the flash to brownout.' idf-sd-pullup (#mtdi-strapping-pin): 'On boards using the internal regulator and a 3.3 V flash chip, GPIO12 must be pulled low at reset.' Use 'may prevent flashing and/or booting' rather than 'fails to boot'. The WROOM-32E datasheet does not state its flash voltage in a sentence; idf-sd-pullup lists 'ESP32-DevKitC, including ESP32-DevKitC v4 and v2' under 'Conflicts Between Bootstrap and SDIO on DAT2'. The datasheet also notes the behaviour can be overridden by eFuses (EFUSE_SDIO_FORCE / EFUSE_SDIO_TIEH).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "esp32-datasheet v5.3 p. 24, Section 3.2: \"MTDI = 0 (by default), VDD_SDIO pin is powered directly from VDD3P3_RTC. Typically this voltage is 3.3 V.\" and \"MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO.\" Datasheet does not state the boot failure. esptool-boot-mode #other-pins: \"May prevent flashing and/or booting if 3.3V flash is used and this pin is pulled high, causing the flash to brownout.\" idf-sd-pullup #mtdi-strapping-pin: \"On boards using the internal regulator and a 3.3 V flash chip, GPIO12 must be pulled low at reset.\" Board listed there as \"ESP32-DevKitC, including ESP32-DevKitC v4 and v2\"."
+        },
+        {
+          "id": "E8",
+          "claim": "ADC2 channels cannot be used while Wi-Fi is in use. Give the exact page URL and sentence. Also list which GPIOs are ADC1 and which are ADC2.",
+          "value": "Exact sentence: 'ADC2: ADC2 pins cannot be used when Wi-Fi is used.' Exact page: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html#gpio-summary (the GPIO page, not the ADC oneshot page). ADC1: GPIO36 (CH0), GPIO37 (CH1), GPIO38 (CH2), GPIO39 (CH3), GPIO32 (CH4), GPIO33 (CH5), GPIO34 (CH6), GPIO35 (CH7). ADC2: GPIO4 (CH0), GPIO0 (CH1), GPIO2 (CH2), GPIO15 (CH3), GPIO13 (CH4), GPIO12 (CH5), GPIO14 (CH6), GPIO27 (CH7), GPIO25 (CH8), GPIO26 (CH9).",
+          "source": "idf-gpio",
+          "locator": "GPIO Summary > Note, bullet 'ADC2'; channel mapping from the GPIO Summary table, column 'Analog Function'",
+          "quote": "ADC2: ADC2 pins cannot be used when Wi-Fi is used.",
+          "note": "The sentence continues: 'So, if you are having trouble getting the value from an ADC2 GPIO while using Wi-Fi, you may consider using an ADC1 GPIO instead, which should solve your problem.' The ADC oneshot page (new URL, #hardware-limitations) words it more softly: 'ADC2 is also used by Wi-Fi. adc_oneshot_read() has provided protection between the Wi-Fi driver and ADC oneshot mode driver.' The candidate adc_oneshot.html URL is now only a 'Page has moved' stub. On this board ADC1 pins on the headers are GPIO36, 39, 34, 35, 32, 33 (GPIO37/38 are not broken out). Channel mapping also matches the user guide J2/J3 tables and esp32-datasheet Table 4-6 (p. 46).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "idf-gpio (#gpio-summary) note: \"ADC2: ADC2 pins cannot be used when Wi-Fi is used. So, if you are having trouble getting the value from an ADC2 GPIO while using Wi-Fi, you may consider using an ADC1 GPIO instead\". Table rows read: GPIO36 ADC1_CH0, 37 CH1, 38 CH2, 39 CH3, 32 CH4, 33 CH5, 34 CH6, 35 CH7; GPIO4 ADC2_CH0, 0 CH1, 2 CH2, 15 CH3, 13 CH4, 12 CH5, 14 CH6, 27 CH7, 25 CH8, 26 CH9. Old adc_oneshot.html URL confirmed to be a 351-byte \"Page has moved\" stub."
+        },
+        {
+          "id": "E9",
+          "claim": "There are three mutually exclusive ways to power the board: Micro-USB port, 5V and GND header pins, 3V3 and GND header pins.",
+          "value": "Three mutually exclusive options: Micro USB port (default power supply); 5V and GND header pins; 3V3 and GND header pins.",
+          "source": "devkitc-user-guide",
+          "locator": "Power Supply Options (#power-supply-options)",
+          "quote": "There are three mutually exclusive ways to provide power to the board: Micro USB port, default power supply / 5V and GND header pins / 3V3 and GND header pins",
+          "note": "The section carries a Warning that should appear next to this fact: 'The power supply must be provided using one and only one of the options above, otherwise the board and/or the power supply source can be damaged.' Schematic context: USB VBUS reaches the 5V header net (EXT_5V) through diode D3 BAT760-7, and EXT_5V feeds regulator U2.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide #power-supply-options: \"There are three mutually exclusive ways to provide power to the board: Micro USB port, default power supply / 5V and GND header pins / 3V3 and GND header pins\". Warning: \"The power supply must be provided using one and only one of the options above, otherwise the board and/or the power supply source can be damaged.\" Schematic (visual): VBUS -> D3 BAT760-7 -> EXT_5V -> U2."
+        },
+        {
+          "id": "E10",
+          "claim": "The USB-to-UART bridge supports transfer rates up to 3 Mbps. Also report the part number of the bridge chip as printed on the V4 schematic.",
+          "value": "Up to 3 Mbps (user guide). Bridge chip as printed on the V4 schematic: U1 = CP2102N-A02-GQFN28.",
+          "source": "devkitc-user-guide",
+          "locator": "Functional Description table, row 4 'USB-to-UART Bridge' (#functional-description); part number from devkitc-v4-schematic, block 'Micro USB 5V&USB-UART', U1",
+          "quote": "Single USB-to-UART bridge chip, providing transfer rates up to 3 Mbps.",
+          "note": "Schematic text reads exactly 'U1 CP2102N-A02-GQFN28' (confirmed in extracted text and visually). The user guide does not name the chip, and the schematic does not state a speed; the 3 Mbps figure is Espressif's statement, the bridge maker's datasheet was not opened. TXD0/RXD0 (GPIO1/GPIO3) connect to the bridge through R17/R18, 0R(5%).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide Functional Description row 4: \"USB-to-UART Bridge | Single USB-to-UART bridge chip, providing transfer rates up to 3 Mbps.\" devkitc-v4-schematic extracted text and rendered sheet: \"U1 CP2102N-A02-GQFN28\"; \"R18 0R(5%)\", \"R17 0R(5%)\". The 3 Mbps figure rests on Espressif only: the Silicon Labs CP2102N datasheet returned HTTP 403 to a generic client and was not opened."
+        },
+        {
+          "id": "E11",
+          "claim": "Report the part number of the 3.3 V voltage regulator on the V4 schematic.",
+          "value": "U2 = AMS1117-3.3. Input VIN on net EXT_5V, output on net VDD33.",
+          "source": "devkitc-v4-schematic",
+          "locator": "Sheet 1 of 1, block 'Power Supply', reference U2",
+          "quote": "U2 AMS1117-3.3",
+          "note": "Pins drawn as GND/ADJ 1, VOUT 2, VIN 3, P_VOUT 4. Input capacitor C1 22uF/10V(20%), output capacitor C3 22uF/10V(20%). The schematic prints no manufacturer and no current rating; none should be quoted from this source.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-v4-schematic, block 'Power Supply', extracted text: \"U2 AMS1117-3.3\" with pins \"GND/ADJ 1 / VOUT 2 VIN 3 P_VOUT 4\"; \"C1 22uF/10V(20%)\", \"C3 22uF/10V(20%)\". Rendered sheet shows EXT_5V into VIN and VDD33 on the output. No manufacturer or current rating printed."
+        },
+        {
+          "id": "E12",
+          "claim": "Holding Boot and then pressing EN starts Firmware Download mode. EN is the reset button.",
+          "value": "Boot button: hold Boot, then press EN to enter Firmware Download mode. EN button: reset button.",
+          "source": "devkitc-user-guide",
+          "locator": "Functional Description table, row 5 'Boot Button' and row 7 'EN Button' (#functional-description)",
+          "quote": "Holding down Boot and then pressing EN initiates Firmware Download mode for downloading firmware through the serial port.",
+          "note": "Row 7 reads exactly: 'EN Button | Reset button.' Schematic: SW1 pulls IO0 to GND (Boot), SW2 pulls EN to GND. Normally unnecessary, since esptool auto-resets through DTR/RTS (Q1/Q2 'Auto program' circuit).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide Functional Description row 5: \"Boot Button | Download button. Holding down Boot and then pressing EN initiates Firmware Download mode for downloading firmware through the serial port.\" Row 7: \"EN Button | Reset button.\" Schematic: SW1 on IO0, SW2 on EN; 'Auto program' truth table with Q1/Q2 SS8050-G."
+        },
+        {
+          "id": "E13",
+          "claim": "In the Arduino core for ESP32, the generic esp32 variant defaults are TX=1, RX=3, SDA=21, SCL=22, SS=5, MOSI=23, MISO=19, SCK=18.",
+          "value": "TX=1, RX=3, SDA=21, SCL=22, SS=5, MOSI=23, MISO=19, SCK=18.",
+          "source": "arduino-pins",
+          "locator": "variants/esp32/pins_arduino.h, lines 6-15",
+          "quote": "static const uint8_t TX = 1; / static const uint8_t RX = 3; / static const uint8_t SDA = 21; / static const uint8_t SCL = 22; / static const uint8_t SS = 5;",
+          "note": "Remaining lines read: line 13 'static const uint8_t MOSI = 23;', line 14 'static const uint8_t MISO = 19;', line 15 'static const uint8_t SCK = 18;'. This file defines no LED_BUILTIN. The URL tracks the master branch and can change; pin to a commit for a permanent citation.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "arduino-pins fetched this session, 48 lines. Line 6 \"static const uint8_t TX = 1;\", line 7 \"static const uint8_t RX = 3;\", line 9 \"static const uint8_t SDA = 21;\", line 10 \"static const uint8_t SCL = 22;\", line 12 \"static const uint8_t SS = 5;\", line 13 \"static const uint8_t MOSI = 23;\", line 14 \"static const uint8_t MISO = 19;\", line 15 \"static const uint8_t SCK = 18;\". No LED_BUILTIN in the file."
+        },
+        {
+          "id": "E14",
+          "claim": "ESP32-WROOM-32E: dual-core Xtensa LX6, up to 240 MHz clock; Wi-Fi 802.11 b/g/n at 2.4 GHz; Bluetooth v4.2 BR/EDR and Bluetooth LE.",
+          "value": "Xtensa dual-core 32-bit LX6, up to 240 MHz; Wi-Fi 802.11b/g/n, 2.4 GHz (operating channel centre frequency 2412 ~ 2484 MHz, 802.11n up to 150 Mbps); Bluetooth V4.2 BR/EDR and Bluetooth LE.",
+          "source": "wroom-32e-datasheet",
+          "locator": "Title page (p. 1) and Section 1.1 Features (p. 2)",
+          "quote": "Xtensa dual-core 32-bit LX6 microprocessor, up to 240 MHz / 802.11b/g/n / Bluetooth V4.2 BR/EDR and Bluetooth LE specification / 2.4 GHz Wi-Fi + Bluetooth® + Bluetooth LE module",
+          "note": "Quote joins four separate lines of the features list and title. Also on p. 2: 'Center frequency range of operating channel: 2412 ~ 2484 MHz'. Section 1.2 (p. 3): 'CPU clock frequency is adjustable from 80 MHz to 240 MHz'. Chip inside: ESP32-D0WD-V3 (or ESP32-D0WDR2-V3 on PSRAM variants).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "wroom-32e-datasheet v2.1 p. 2 Features: \"ESP32-D0WD-V3 or ESP32-D0WDR2-V3 embedded, Xtensa dual-core 32-bit LX6 microprocessor, up to 240 MHz\"; \"802.11b/g/n\"; \"Center frequency range of operating channel: 2412 ~ 2484 MHz\"; \"Bluetooth V4.2 BR/EDR and Bluetooth LE specification\". p. 1: \"2.4 GHz Wi-Fi + Bluetooth® + Bluetooth LE module\". p. 3: \"CPU clock frequency is adjustable from 80 MHz to 240 MHz\"."
+        },
+        {
+          "id": "E15",
+          "claim": "The ESP32 chip has 520 KB of SRAM.",
+          "value": "520 KB of on-chip SRAM (plus 16 KB SRAM in RTC, and 448 KB ROM).",
+          "source": "esp32-datasheet",
+          "locator": "Section 4.1.2 Internal Memory, p. 26; also Features > CPU and Memory, p. 4 ('520 KB SRAM')",
+          "quote": "520 KB of on-chip SRAM for data and instructions",
+          "note": "wroom-32e-datasheet Section 1.1 (p. 2) repeats '520 KB SRAM'. The figure covers data and instructions together; it is not a statement of free heap available to a sketch.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "esp32-datasheet v5.3 p. 26, Section 4.1.2 Internal Memory: \"520 KB of on-chip SRAM for data and instructions\" (also \"448 KB of ROM for booting and core functions\"). p. 4 Features: \"520 KB SRAM\", \"16 KB SRAM in RTC\". Module datasheet p. 2 repeats \"520 KB SRAM\"."
+        },
+        {
+          "id": "E16",
+          "claim": "Module recommended operating supply voltage is 3.0 V to 3.6 V. Report the full Absolute Maximum Ratings and Recommended Operating Conditions rows (min, typ, max, unit) from the module datasheet.",
+          "value": "Table 13 Absolute Maximum Ratings (Min / Max / Unit): VDD33 Power supply voltage -0.3 / 3.6 / V; TSTORE Storage temperature -40 / 105 / °C. Table 14 Recommended Operating Conditions (Min / Typ / Max / Unit): VDD33 Power supply voltage 3.0 / 3.3 / 3.6 / V; IVDD Current delivered by external power supply 0.5 / — / — / A; T Operating ambient temperature -40 / — / 85 °C (85 °C version) or -40 / — / 105 °C (105 °C version).",
+          "source": "wroom-32e-datasheet",
+          "locator": "Section 6.1 Table 13 and Section 6.2 Table 14, p. 28 (tables also checked on the rendered page)",
+          "quote": "Table 14: VDD33 | Power supply voltage | 3.0 | 3.3 | 3.6 | V. Table 13: VDD33 | Power supply voltage | –0.3 | 3.6 | V",
+          "note": "Features (p. 2) also says 'Operating voltage/Power supply: 3.0 ~ 3.6 V'. Table 13 has no Typ column and only two rows; the module datasheet gives no cumulative IO current row (that is only in the chip datasheet). The chip datasheet Table 5-2 gives a different minimum, '2.3/3.0', because it covers chips without in-package flash; use the module value 3.0 V for this board.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "wroom-32e-datasheet v2.1 p. 28. Table 13: \"VDD33 Power supply voltage –0.3 3.6 V\" and \"TSTORE Storage temperature –40 105 °C\". Table 14: \"VDD33 Power supply voltage 3.0 3.3 3.6 V\"; \"IVDD Current delivered by external power supply 0.5 — — A\"; \"T Operating ambient temperature 85 °C version –40 — 85 °C / 105 °C version 105\". p. 2: \"Operating voltage/Power supply: 3.0 ~ 3.6 V\"."
+        },
+        {
+          "id": "E17",
+          "claim": "ESP32 GPIOs are 3.3 V only and not 5 V tolerant. Find the exact statement or electrical limit that supports this (for example a maximum input voltage). If no primary source states it, mark unsupported and report the closest stated limit.",
+          "value": "Espressif states the GPIO voltage tolerance is 3.6 V. Datasheet limit: VIH (high-level input voltage) max = VDD + 0.3 V, with supply pins rated absolute maximum 3.6 V. No Espressif ESP32 document opened uses the words '5 V tolerant'.",
+          "source": "esp-faq-hardware",
+          "locator": "FAQ entry 'What is the voltage tolerance of GPIOs of ESP chips?' (#what-is-the-voltage-tolerance-of-gpios-of-esp-chips)",
+          "quote": "The voltage tolerance of GPIO is 3.6 V. If the voltage exceeds 3.6 V, please add a voltage divider to protect GPIO pins from damage.",
+          "note": "Supporting electrical rows in esp32-datasheet: Table 5-3 DC Characteristics (p. 52) 'VIH | High-level input voltage | 0.75 × VDD | — | VDD + 0.3 | V'; Table 5-1 Absolute Maximum Ratings (p. 51) 'VDDA, VDD3P3, VDD3P3_RTC, VDD3P3_CPU, VDD_SDIO | Allowed input voltage | –0.3 | 3.6 | V'. Recommended page wording: 'GPIO voltage tolerance is 3.6 V (Espressif FAQ); 5 V signals need a divider or level shifter.' The phrase 'not 5 V tolerant' appears in the same FAQ only for ESP8266, so do not present it as a verbatim ESP32 quote. The datasheet has no absolute-maximum row for IO pin voltage.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "esp-faq-hardware, entry 'What is the voltage tolerance of GPIOs of ESP chips?' (anchor present): \"The voltage tolerance of GPIO is 3.6 V. If the voltage exceeds 3.6 V, please add a voltage divider to protect GPIO pins from damage.\" esp32-datasheet p. 52 Table 5-3: \"VIH High-level input voltage 0.75 × VDD — VDD + 0.3 V\"; p. 51 Table 5-1: supply pins \"Allowed input voltage –0.3 3.6 V\". The words '5 V tolerant' appear in the FAQ only as \"ESP8266 is not 5 V tolerant.\" The FAQ entry is worded for ESP chips in general, not ESP32 by name."
+        },
+        {
+          "id": "E18",
+          "claim": "Board dimensions in mm from the dimensions drawing (length x width, and header row spacing).",
+          "value": "PCB 48.26 mm long x 27.94 mm wide. Header row spacing (row centre to row centre) 25.40 mm. Pin pitch 2.54 mm. Module width 18.00 mm. RF antenna overhangs the PCB end by 6.04 mm (so about 54.30 mm overall, computed, not printed). 1.30 mm from pin-row centre to the long board edge; 1.29 mm from the last pin centre to the board end.",
+          "source": "devkitc-v4-dimensions",
+          "locator": "Single page drawing, 'Unit: mm'; numbers assigned to features by reading the rendered drawing",
+          "quote": "48.26 / 27.94 / 25.40 / 2.54 / Unit: mm",
+          "note": "The PDF's extractable text is only the eight numbers (48.26, 27.94, 1.29, 2.54, 18.00, 25.40, 6.04, 1.30) plus 'Unit: mm'; which number labels which feature is my reading of the rendered image, with the 1.30 and 1.29 assignments the least certain. The drawing gives no board thickness, no height and no tolerance. The 48.26 mm length excludes the antenna overhang and any Micro-USB connector overhang.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-v4-dimensions read as a rendered page. Text layer: \"48.26 27.94 1.29 2.54 18.00 25.40 6.04 1.30 Unit: mm\". On the drawing 48.26 spans the PCB end to end, 27.94 spans the PCB width, 25.40 spans the two pin-row centres, 18.00 spans the module, 6.04 is the 'RF Antenna' overhang, 2.54 is between adjacent pins, 1.30 is pin-row centre to side edge, 1.29 is last pin centre to the USB-end edge. Assignments match the first pass. See missed: 1.30 and 1.29 do not add up with the other numbers."
+        },
+        {
+          "id": "E19",
+          "claim": "GPIO16 and GPIO17 are usable on boards with ESP32-WROOM modules but reserved on boards with ESP32-WROVER modules.",
+          "value": "GPIO16 and GPIO17 are available only on boards with ESP32-WROOM and ESP32-SOLO-1 modules; on boards with ESP32-WROVER modules they are reserved for internal use. On the DevKitC-32E (WROOM-32E, no PSRAM) both are usable.",
+          "source": "devkitc-user-guide",
+          "locator": "Header Block, footnote [3] (attached to J3 pins 11 IO17 and 12 IO16)",
+          "quote": "The pins GPIO16 and GPIO17 are available for use only on the boards with the modules ESP32-WROOM and ESP32-SOLO-1. The boards with ESP32-WROVER modules have the pins reserved for internal use.",
+          "note": "wroom-32e-datasheet Table 3 note 3 (p. 12) adds a case the user guide does not mention: 'In module variants that have embedded QSPI PSRAM, i.e., that embed ESP32-D0WDR2-V3, IO16 is connected to the embedded PSRAM and can not be used for other functions.' That applies to -N4R2 style modules, not to the 4 MB / no PSRAM module on the DevKitC-32E. The generic idf-gpio table still tags GPIO16/17 as 'SPI0/1'.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide footnote [3] (on J3 rows 11 and 12): \"The pins GPIO16 and GPIO17 are available for use only on the boards with the modules ESP32-WROOM and ESP32-SOLO-1. The boards with ESP32-WROVER modules have the pins reserved for internal use.\" wroom-32e-datasheet p. 12 note 3: \"In module variants that have embedded QSPI PSRAM, i.e., that embed ESP32-D0WDR2-V3, IO16 is connected to the embedded PSRAM and can not be used for other functions.\""
+        },
+        {
+          "id": "E20",
+          "claim": "Touch channel mapping T0=GPIO4, T1=GPIO0, T2=GPIO2, T3=GPIO15, T4=GPIO13, T5=GPIO12, T6=GPIO14, T7=GPIO27, T8=GPIO33, T9=GPIO32; DAC channels on GPIO25 and GPIO26.",
+          "value": "T0=GPIO4, T1=GPIO0, T2=GPIO2, T3=GPIO15 (MTDO), T4=GPIO13 (MTCK), T5=GPIO12 (MTDI), T6=GPIO14 (MTMS), T7=GPIO27, T8=GPIO33 (32K_XN), T9=GPIO32 (32K_XP). DAC_1 on GPIO25, DAC_2 on GPIO26.",
+          "source": "esp32-datasheet",
+          "locator": "Table 4-5 Capacitive-Sensing GPIOs Available on ESP32, p. 45; Section 4.9.2 DAC > Pin Assignment, p. 44; Table 4-6 Peripheral Pin Configurations, p. 46",
+          "quote": "T0 | GPIO4 / T1 | GPIO0 / T2 | GPIO2 / T3 | MTDO / T4 | MTCK / T5 | MTDI / T6 | MTMS / T7 | GPIO27 / T8 | 32K_XN / T9 | 32K_XP ... The DAC can be configured by GPIO 25 and GPIO 26.",
+          "note": "The datasheet table uses pin names for six channels; the GPIO numbers come from the same datasheet's Table 2-1 and are confirmed directly by arduino-pins lines 34-46 ('static const uint8_t T3 = 15;' ... 'static const uint8_t T9 = 32;', 'static const uint8_t DAC1 = 25;', 'static const uint8_t DAC2 = 26;') and by the user guide J2/J3 tables (TOUCH_CH0..TOUCH_CH9, DAC_1, DAC_2). Same page of the datasheet warns: 'ESP32 Touch Sensor has not passed the Conducted Susceptibility (CS) test for now, and thus has limited application scenarios.' DAC channel naming differs between documents (see conflicts).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "esp32-datasheet v5.3 p. 45 Table 4-5: \"T0 GPIO4 / T1 GPIO0 / T2 GPIO2 / T3 MTDO / T4 MTCK / T5 MTDI / T6 MTMS / T7 GPIO27 / T8 32K_XN / T9 32K_XP\". p. 44: \"The DAC can be configured by GPIO 25 and GPIO 26.\" p. 46 Table 4-6: \"DAC_1 GPIO25\", \"DAC_2 GPIO26\". GPIO numbers confirmed by arduino-pins lines 34-46: T0=4, T1=0, T2=2, T3=15, T4=13, T5=12, T6=14, T7=27, T8=33, T9=32, DAC1=25, DAC2=26."
+        },
+        {
+          "id": "E21",
+          "claim": "Report any per-pin or total GPIO current limits stated in the ESP32 datasheet or module datasheet (drive strength, cumulative IO output current), with min/typ/max and units.",
+          "value": "Total: Cumulative IO output current, min —, max 1200 mA (chip Table 5-1, absolute maximum). Per pin, at maximum drive strength (chip Table 5-3, min / typ / max): IOH source current 40 mA typ in VDD3P3_CPU and VDD3P3_RTC domains, 20 mA typ in VDD_SDIO domain; IOL sink current 28 mA typ; no min or max given. Drive strength settings: 0 about 5 mA, 1 about 10 mA, 2 about 20 mA, 3 about 40 mA; default 2. Internal pull-up/pull-down: 45 kΩ typ, about 75 µA.",
+          "source": "esp32-datasheet",
+          "locator": "Table 5-1 Absolute Maximum Ratings, p. 51; Table 5-3 DC Characteristics (3.3 V, 25 °C) with notes 2-3, p. 52; Appendix A.1 note 8, p. 62",
+          "quote": "Ioutput | Cumulative IO output current | — | 1200 | mA / IOH High-level source current ... VDD3P3_CPU power domain | — | 40 | — | mA / IOL Low-level sink current ... | — | 28 | — | mA",
+          "note": "There is NO stated per-pin maximum: 40 mA and 28 mA are typical values under test conditions (VDD = 3.3 V, VOH >= 2.64 V or VOL = 0.495 V, drive strength at maximum), not ratings. Do not label them 'max'. Table note 2: 'per-pin current sourced in the same domain is gradually reduced from around 40 mA to around 29 mA, VOH>=2.64 V, as the number of current-source pins increases'; note 3 gives 'around 30 mA to around 10 mA' for VDD_SDIO. Appendix A.1: 'The default value is 2.' so the default drive is about 20 mA. wroom-32e-datasheet Table 15 (p. 28-29) repeats the IOH/IOL typ values and has no cumulative-current row.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "esp32-datasheet v5.3 p. 51 Table 5-1: \"Ioutput Cumulative IO output current — 1200 mA\". p. 52 Table 5-3: IOH typ 40 mA (VDD3P3_CPU), 40 mA (VDD3P3_RTC), 20 mA (VDD_SDIO); \"IOL ... — 28 — mA\"; \"RPU ... — 45 — kΩ\", \"RPD ... — 45 — kΩ\". p. 62 note 8: \"0: ~5 mA / 1: ~10 mA / 2: ~20 mA / 3: ~40 mA. The default value is 2. The drive strength of the internal pull-up (wpu) and pull-down (wpd) is ~75 µA.\" 40 and 28 mA are Typ columns, Min and Max are dashes."
+        },
+        {
+          "id": "E22",
+          "claim": "The 5V Power On LED lights when USB or an external 5 V supply is connected.",
+          "value": "5V Power On LED turns on when USB or an external 5 V supply is connected.",
+          "source": "devkitc-user-guide",
+          "locator": "Functional Description table, row 1 '5V Power On LED' (#functional-description)",
+          "quote": "Turns on when the USB or an external 5V power supply is connected to the board.",
+          "note": "Schematic agrees: D1 'RED LED' with R2 2K(5%) runs from net EXT_5V to GND, and USB VBUS reaches EXT_5V through D3 BAT760-7. Because the LED is on the 5 V net ahead of the regulator, the schematic implies it indicates 5 V presence, not 3.3 V; whether it stays dark when powered only through the 3V3 pin is my inference from the schematic, not a stated fact.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "devkitc-user-guide Functional Description row 1: \"5V Power On LED | Turns on when the USB or an external 5V power supply is connected to the board.\" Schematic (text and rendered sheet): \"D1 RED LED\", \"R2 2K(5%)\" in series from net EXT_5V to GND, ahead of U2. Behaviour when powered only from the 3V3 pin is not stated anywhere; it stays an inference."
+        }
+      ],
+      "conflictsBetweenSources": [
+        "Flash pins on the -32E board: devkitc-user-guide header tables (J2 16-18, J3 17-19) and devkitc-v4-schematic (module pads 17-22 = SD2, SD3, CMD, CLK, SD0, SD1) present D2/D3/CMD/CLK/D0/D1 as GPIO9/10/11/6/7/8, but wroom-32e-datasheet Table 3 (p. 11-12) lists module pads 17-22 as NC and says 'Pins GPIO6 to GPIO11 ... are connected to the SPI flash integrated on the module and are not led out.' On a DevKitC-32E those six header pins are therefore not connected to the chip.",
+        "Module named on the schematic: devkitc-v4-schematic (Rev V4, dated Tuesday, February 25, 2020) labels the fitted module 'D2 ESP-WROOM-32' with an alternative footprint 'U3 ESP32_WROVER(NC)', while devkitc-user-guide says the board carries ESP32-WROOM-32E. The schematic was not redrawn for the 32E module.",
+        "GPIO16/GPIO17 availability: devkitc-user-guide footnote [3] says they are 'available for use only on the boards with the modules ESP32-WROOM and ESP32-SOLO-1'; idf-gpio says 'GPIO6-11 and GPIO16-17 are usually connected to the SPI flash and PSRAM integrated on the module and therefore should not be used for other purposes'; wroom-32e-datasheet restricts only IO16 and only on PSRAM (ESP32-D0WDR2-V3) variants.",
+        "ADC2 with Wi-Fi wording: idf-gpio says 'ADC2 pins cannot be used when Wi-Fi is used', while idf-adc-oneshot says 'ADC2 is also used by Wi-Fi. adc_oneshot_read() has provided protection between the Wi-Fi driver and ADC oneshot mode driver' (the read can fail with ESP_ERR_TIMEOUT rather than being forbidden outright).",
+        "DAC channel naming: esp32-datasheet and devkitc-user-guide use DAC_1 (GPIO25) / DAC_2 (GPIO26); arduino-pins uses DAC1 = 25 / DAC2 = 26; idf-dac says 'GPIO25 (Channel 1) and GPIO26 (Channel 2)'; the idf-gpio table labels the same pins 'DAC0' and 'DAC1'. Same pins, numbering off by one.",
+        "Datasheet section name: esptool-boot-mode refers readers to 'the ESP32 Datasheet, section \"Strapping Pins\"', but esp32-datasheet v5.3 names the section '3 Boot Configurations' and its revision history says it 'used to be named \"Strapping Pins\"'. idf-gpio already uses 'Boot Configurations'.",
+        "Board outline: devkitc-v4-dimensions gives 48.26 x 27.94 mm; devkitc-v4-pcb-layout prints '48.2mm' and '27.9mm' (truncated). Use the dimensions drawing.",
+        "Minimum supply voltage: wroom-32e-datasheet Table 14 gives VDD33 min 3.0 V; esp32-datasheet Table 5-2 gives '2.3/3.0' for the chip (2.3 V applies only to chips with no in-package flash or PSRAM). Different scope rather than a true contradiction; the module figure applies to this board."
+      ],
+      "alsoWorthKnowing": [
+        "Powering from two sources at once can cause damage, not just misbehaviour. Source devkitc-user-guide, Power Supply Options: 'The power supply must be provided using one and only one of the options above, otherwise the board and/or the power supply source can be damaged.'",
+        "GPIO1 (TX) and GPIO3 (RX) are the upload and serial-monitor lines; wiring a peripheral to them can break flashing. Source idf-gpio, GPIO Summary note: 'TXD & RXD are usually used for flashing and debugging.' The V4 schematic ties TXD0/RXD0 to the CP2102N through R17/R18 0R(5%).",
+        "GPIO0 is wired to the Boot button and the auto-flash circuit on this board, so it is not a free analog or general pin. Source idf-adc-oneshot, Hardware Limitations: 'ESP32-DevKitC: GPIO0 cannot be used in oneshot mode, because the DevKit has used it for auto-flash.'",
+        "GPIO2 held high by an external circuit blocks entry to download mode (uploads fail). Source esptool-boot-mode, section GPIO2: 'GPIO2 must also be either left unconnected/floating, or driven Low, in order to enter the serial bootloader.'",
+        "The ADC does not measure the full 0 to 3.3 V range; even at maximum attenuation the calibrated range tops out near 2.45 V. Source esp32-datasheet, Table 4-4 ADC Calibration Results, p. 44: 'Atten = 3, effective measurement range of 150 ∼2450 mV' (total error –60 to 60 mV).",
+        "Some early V4 boards boot into download mode by themselves because of capacitor C15 on GPIO0. Source devkitc-user-guide, Note on C15: 'The component C15 may cause the following issues on earlier ESP32-DevKitC V4 boards: The board may boot into Download mode'. The guide says to remove the component if this happens; the V4 schematic marks C15 as 0.1uF/50V(10%)(NC)."
+      ],
+      "secondPassNotes": [
+        "No fact was refuted: all 22 values match the cited sources. The items below are omissions, loose quotes and caveats, not wrong values.",
+        "E18 dimension drawing is internally inconsistent: 25.40 + 2 x 1.30 = 28.00, not the printed 27.94 (the implied side margin is 1.27), and 18 x 2.54 + 1.29 leaves 1.25 at the antenna end. Use 48.26, 27.94, 25.40 and 2.54 for the model and treat 1.30 and 1.29 as approximate.",
+        "Pin 1 orientation was never recorded. The dimension drawing's silkscreen (GND, 23, 22, TX, RX, 21 ... D1, D0, CLK down the J3 side; 5V and CLK at the USB end) and user-guide footnote [2] ('grouped on both sides near the USB connector') put pin 1 of both J2 and J3 at the antenna end and pin 19 at the USB end. The drawing also shows the EN button on the J2 side and Boot on the J3 side. Read from the rendered drawing, so moderate confidence.",
+        "E7 gap: no opened Espressif document says in words that the ESP32-WROOM-32E flash runs at 3.3 V. Module datasheet Table 17 (p. 30) lists both 'Power supply voltage (1.8 V)' and '(3.3 V)' rows, and the idf-sd-pullup Modules list does not name the -32E. Support is the board-level entry 'ESP32-DevKitC, including ESP32-DevKitC v4 and v2' plus the MTDI = 0 default. Keep the wording 'may prevent flashing and/or booting'.",
+        "The module datasheet has its own Section 4 Boot Configurations (pp. 13-15) with Table 4 'Default Configuration of Strapping Pins' and Section 4.2 carrying the same MTDI text. The first pass did not cite it; it is a module-level source for E6 and E7. It contains a typo, 'EFUSE_SPI_TIEH = 1', where the chip datasheet says 'EFUSE_SDIO_TIEH = 1'.",
+        "E21 detail left out: the IO_MUX table (chip datasheet p. 69) puts GPIO16 and GPIO17 in the VDD_SDIO power domain, so the 20 mA typ source-current row applies to header pins IO16 and IO17, not 40 mA. Module datasheet Table 15 note 3 adds 'Pins occupied by flash and/or PSRAM in the VDD_SDIO power domain were excluded from the test.' The IO_MUX column header reads 'Drive Strength (2'd2: 20 mA)' and every listed pin shows 2'd2.",
+        "Loose quote in E6: the revision history reads 'used to be named as \"Strapping Pins\"' (pp. 71, 73, 75, 77), not 'used to be named \"Strapping Pins\"'.",
+        "E2 and E3 schematic cross-check: the claim 'agrees net for net' cannot be shown from the extracted text, which comes out in drawing order. A visual read of the rendered sheet agrees with the user guide but at low resolution. The user-guide tables are the evidence; the schematic is supporting only.",
+        "E10: the 3 Mbps figure still has no chip-maker source. The Silicon Labs CP2102N datasheet returned HTTP 403 to a generic client; a second attempt with a browser-style User-Agent was blocked by the permission system and I did not pursue it.",
+        "Variant detail not captured: the user-guide Overview says the board is available with 'male or female pin headers', which matters for a 3D model.",
+        "The same FAQ page has a plain-language pin summary under 'What should be noted when I configure the pins of ESP32?': 'GPIO6 ~ GPIO11 are saved for flash', 'GPIO1 and GPIO3 are the TX and RX pins for UART0', 'GPIO16 and GPIO17 are saved for PSRAM if there is any'. It is a second Espressif source for E4, E19 and the TX/RX extra finding.",
+        "Process note for later passes on this machine: pdftotext and pdftoppm are not installed, so the Read tool's pages parameter fails. Text came from pypdf run in a throwaway uv environment; the 1-page schematic and dimension PDFs were read whole with the Read tool. Chip datasheet pp. 14-15 are rotated tables and only extract in pypdf plain mode, not layout mode."
+      ]
+    },
+    "arduino-uno-r3": {
+      "sources": {
+        "product-page": {
+          "label": "Arduino UNO R3 hardware page (Features and Tech Specs tabs)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+          "kind": "product-page",
+          "covers": "Board description, feature blurbs and the Tech Specs tab (SKU, I/O voltage, nominal input voltage, per-pin current, memory, clock, weight, dimensions); Tech Specs tab is client-rendered from /page-data/hardware/uno-rev3/page-data.json",
+          "resolved": true,
+          "linkNote": "HTTP 200. Features text is in the static HTML; the Tech Specs tab content is only in https://docs.arduino.cc/page-data/hardware/uno-rev3/page-data.json (HTTP 200)."
+        },
+        "uno-r3-datasheet": {
+          "label": "Arduino UNO R3 datasheet / user manual, SKU A000066 (revision 5, modified 19/11/2026)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+          "kind": "datasheet",
+          "covers": "SKU, memory sizes, VIN range table (7-12 V) and 20 V absolute-maximum note, board topology part list, header pin tables (JANALOG / JDIGITAL), temperature limits",
+          "resolved": true,
+          "linkNote": "HTTP 200, 14 pages, footer \"Modified: 19/11/2026\", revision history ends \"12/11/2026 5 Input voltage range updated\"."
+        },
+        "uno-r3-schematic": {
+          "label": "Arduino UNO Rev3 schematic PDF (A000066-schematics.pdf)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf",
+          "kind": "schematic",
+          "covers": "Part numbers printed as selectable text (NCP1117ST50T3G, ATMEGA328P-PU, ATMEGA16U2-MU(R), CSTCE16M0V53-R0, MF-MSMF050-2 500mA) and net names; the U2 3.3 V regulator label is not in the text layer",
+          "resolved": true,
+          "linkNote": "HTTP 200, 2 pages. Text layer has NCP1117ST50T3G, ATMEGA328P-PU, ATMEGA16U2-MU(R), CSTCE16M0V53-R0 16MHZ, MF-MSMF050-2 500mA. U2 and LP2985-33DBVR are vector strokes, confirmed by rendering the page."
+        },
+        "uno-r3-pinout": {
+          "label": "Arduino UNO R3 full pinout PDF (last update 12 Nov 2026)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+          "kind": "pinout",
+          "covers": "Per-pin current notes (20 mA I/O, 50 mA on +3.3V), VIN 7-12V note, pin labels (D0/RX, D1/TX, ~PWM, SDA/SCL, CIPO/COPI), port names, auto-reset jumper",
+          "resolved": true,
+          "linkNote": "HTTP 200, 5 pages, \"Last update: 12 Nov, 2026\", \"SKU code: A000066\"."
+        },
+        "atmega328p-automotive-datasheet": {
+          "label": "ATmega328P Automotive datasheet, Atmel 7810D-AVR-01/15",
+          "publisher": "Microchip (Atmel)",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf",
+          "kind": "datasheet",
+          "covers": "Chip absolute maximum ratings, per-port current sums, memory sizes, 10-bit ADC; note it is the automotive variant (TQFP/QFN only, 2.7-5.5 V), not the DIP part fitted on the UNO",
+          "resolved": true,
+          "linkNote": "HTTP 200, 294 pages, 7810D-AVR-01/15. Automotive variant (TQFP/QFN only); not the DIP part on the UNO."
+        },
+        "pins-arduino-h": {
+          "label": "ArduinoCore-avr variants/standard/pins_arduino.h (master)",
+          "publisher": "Arduino (GitHub)",
+          "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h",
+          "kind": "code",
+          "covers": "PWM-capable pins, SPI/I2C pin numbers, LED_BUILTIN, external interrupt pins, Arduino pin to AVR port/bit mapping, pin to timer mapping",
+          "resolved": true,
+          "linkNote": "HTTP 200. All cited line numbers match (35, 38-41, 48-49, 54, 56-61, 79, 150-171, 173-194)."
+        },
+        "analogwrite-ref": {
+          "label": "analogWrite() language reference (English)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
+          "kind": "reference",
+          "covers": "analogWrite() syntax, 0-255 duty range, pins 5 and 6 duty-cycle caveat; the English page no longer lists PWM pins or PWM frequencies per board (content served from /language-reference/page-data/en/functions/analog-io/analogWrite/page-data.json)",
+          "resolved": true,
+          "linkNote": "HTTP 200, but the HTML is a client-rendered shell with no article text; content is in /language-reference/page-data/en/functions/analog-io/analogWrite/page-data.json. No PWM frequency or per-board pin list on this page."
+        },
+        "store-page": {
+          "label": "Arduino Store product page: Arduino Uno Rev3 (Tech Specs table and Documentation section)",
+          "publisher": "Arduino",
+          "url": "https://store.arduino.cc/products/arduino-uno-rev3",
+          "kind": "product-page",
+          "covers": "The only current Arduino page stating 6-20 V input limit, 0.5 KB bootloader, 50 mA 3.3 V pin in a table, 2.1mm center-positive plug, the under-7V / over-12V warning, pin function prose, 10-bit analog inputs (first request returned HTTP 429, retry succeeded)",
+          "resolved": true,
+          "linkNote": "Loads in a browser (headless Chromium returned the full page). Every scripted request returned HTTP 429 with retry-after: 60: 7 attempts over about 6 minutes, including the .js and .json product endpoints and store-usa.arduino.cc. Automated link checks will likely flag it."
+        },
+        "cad-files": {
+          "label": "A000066-cad-files.zip (Eagle 9.3.1 sources UNO-TH_Rev3e.sch and UNO-TH_Rev3e.brd)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/static/6bb7a3ca51ebee82a252f60c0b418787/A000066-cad-files.zip",
+          "kind": "schematic",
+          "covers": "Authoritative part list with designators and values (U1, U2, U3, Y1, Y2, F1, D1, X1) and the netlist for header pin order",
+          "resolved": true,
+          "linkNote": "HTTP 200, zip with UNO-TH_Rev3e.sch and .brd (Eagle 9.3.1). The URL contains a content hash (/static/6bb7a3ca.../), so it will change when Arduino updates the file; the docs hardware page is the stable parent link."
+        },
+        "analogwrite-ref-de": {
+          "label": "analogWrite() language reference (German locale)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/language-reference/de/funktionen/analog-io/analogWrite/",
+          "kind": "reference",
+          "covers": "Per-board table of PWM pins and PWM frequency (490 Hz / 980 Hz for Uno), which the English page has dropped",
+          "resolved": true,
+          "linkNote": "HTTP 200, client-rendered shell; table is in /language-reference/page-data/de/funktionen/analog-io/analogWrite/page-data.json."
+        },
+        "secrets-of-arduino-pwm": {
+          "label": "Secrets of Arduino PWM (tutorial)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/",
+          "kind": "user-guide",
+          "covers": "English derivation of the exact PWM frequencies (976.5625 Hz fast PWM, 490.196 Hz phase-correct), timer modes and timer-output to Arduino-pin table",
+          "resolved": true,
+          "linkNote": "HTTP 200. Quotes confirmed via its page-data.json."
+        },
+        "analogread-ref": {
+          "label": "analogRead() language reference (English)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+          "kind": "reference",
+          "covers": "ADC resolution (10-bit, 0-1023) for the UNO and floating-input behaviour",
+          "resolved": true,
+          "linkNote": "HTTP 200, client-rendered shell; content in /language-reference/page-data/en/functions/analog-io/analogRead/page-data.json."
+        },
+        "atmega328p-datasheet": {
+          "label": "ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet Complete, DS40002061B (2020)",
+          "publisher": "Microchip",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+          "kind": "datasheet",
+          "covers": "Standard (non-automotive) ATmega328P including the 28-pin SPDIP package used on the UNO: 1.8-5.5 V operating range, absolute maximum ratings, 6-channel 10-bit ADC in SPDIP",
+          "resolved": true,
+          "linkNote": "HTTP 200, 653 pages, DS40002061B. Covers the 28-pin SPDIP part; p.2 and p.308 quotes confirmed."
+        },
+        "boards-txt": {
+          "label": "ArduinoCore-avr boards.txt (master), uno.* entries",
+          "publisher": "Arduino (GitHub)",
+          "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+          "kind": "code",
+          "covers": "Usable sketch size (32256 bytes, so 512 bytes reserved for the bootloader), RAM size 2048 bytes, F_CPU 16 MHz, variant name",
+          "resolved": true,
+          "linkNote": "HTTP 200. Line 89 uno.upload.maximum_size=32256, line 90 maximum_data_size=2048, line 103 uno.build.f_cpu=16000000L, line 106 variant=standard."
+        },
+        "wiring-c": {
+          "label": "ArduinoCore-avr cores/arduino/wiring.c (master)",
+          "publisher": "Arduino (GitHub)",
+          "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/wiring.c",
+          "kind": "code",
+          "covers": "Timer setup that determines PWM frequency: timer 0 fast PWM, timers 1 and 2 phase-correct PWM, prescale factor 64",
+          "resolved": true,
+          "linkNote": "HTTP 200. Timer 0 fast PWM (lines 250-252), timers 1 and 2 phase-correct (lines 284, 303-321), prescale 64."
+        },
+        "basics-of-pwm": {
+          "label": "Basics of PWM (Pulse Width Modulation)",
+          "publisher": "Arduino",
+          "url": "https://docs.arduino.cc/learn/microcontrollers/analog-output/",
+          "kind": "user-guide",
+          "covers": "General PWM explanation; gives the rounded figure 'about 500Hz' rather than 490/980 Hz",
+          "resolved": true,
+          "linkNote": "HTTP 200. \"with Arduino's PWM frequency at about 500Hz\" confirmed via page-data.json."
+        }
+      },
+      "facts": [
+        {
+          "id": "U1",
+          "claim": "The board is based on the ATmega328P and has 14 digital I/O pins of which 6 provide PWM, 6 analog inputs, a 16 MHz ceramic resonator, a USB connection, a power jack, an ICSP header and a reset button.",
+          "value": "ATmega328P; 14 digital I/O pins (6 PWM); 6 analog inputs; 16 MHz ceramic resonator; USB connection; power jack; ICSP header; reset button",
+          "source": "product-page",
+          "locator": "Features tab, first paragraph",
+          "quote": "It has 14 digital input/output pins (of which 6 can be used as PWM outputs), 6 analog inputs, a 16 MHz ceramic resonator, a USB connection, a power jack, an ICSP header and a reset button.",
+          "note": "Preceding sentence on the same page: \"Arduino UNO is a microcontroller board based on the ATmega328P.\" The store page names the resonator: \"a 16 MHz ceramic resonator (CSTCE16M0V53-R0)\" and the schematic prints \"CSTCE16M0V53-R0 16MHZ\". The datasheet PDF section 3.2 says \"up to 20 MHz\" (see conflicts).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Opened docs.arduino.cc/hardware/uno-rev3 (Features text is in the static HTML and in page-data.json): \"It has 14 digital input/output pins (of which 6 can be used as PWM outputs), 6 analog inputs, a 16 MHz ceramic resonator, a USB connection, a power jack, an ICSP header and a reset button.\" Preceding sentence: \"Arduino UNO is a microcontroller board based on the ATmega328P.\" Store page adds \"a 16 MHz ceramic resonator (CSTCE16M0V53-R0)\"; schematic PDF text layer has \"CSTCE16M0V53-R0 16MHZ\"; Eagle netlist puts Y2 on XTAL1/XTAL2 of ZU4 (ATMEGA328P-PU)."
+        },
+        {
+          "id": "U2",
+          "claim": "Operating voltage is 5 V. Recommended input voltage is 7 to 12 V. Input voltage limits are 6 to 20 V. Report exactly which document states each number.",
+          "value": "Operating voltage 5 V; recommended input 7-12 V; input limit 6-20 V. The 6-20 V limit is stated only on the store page.",
+          "source": "store-page",
+          "locator": "Tech Specs table",
+          "quote": "Operating Voltage | 5V ... Input Voltage (recommended) | 7-12V ... Input Voltage (limit) | 6-20V",
+          "note": "Which document states what. 5 V: store Tech Specs \"Operating Voltage | 5V\"; docs page Tech Specs tab calls it \"I/O Voltage: 5V\"; the datasheet PDF has no operating-voltage line. 7-12 V: store \"Input Voltage (recommended) | 7-12V\"; docs Tech Specs \"Input voltage (nominal): 7-12V\"; datasheet PDF section 2.2 \"VIN DC Barrel Jack Voltage Range 7 - 12 V\" (Min 7, Max 12); pinout PDF \"VIN 7-12V input to the board\". 6-20 V: ONLY the store page (table row above and \"The board can operate on an external supply from 6 to 20 volts.\"). The datasheet PDF mentions 20 V only as an absolute maximum (\"The VIN input voltage can get up to 20V, but this is its absolute maximum rating, and we do not recommend to work up to that value.\") and never mentions 6 V. Datasheet revision history: \"12/11/2026 5 Input voltage range updated\".",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Store Tech Specs table (read from a browser-rendered load): \"Operating Voltage | 5V\", \"Input Voltage (recommended) | 7-12V\", \"Input Voltage (limit) | 6-20V\"; prose \"The board can operate on an external supply from 6 to 20 volts.\" Datasheet PDF p.5 table 2.2: \"VIN DC Barrel Jack Voltage Range 7 - 12 V\" (layout text shows Min 7, Typ -, Max 12) and \"NOTE: The VIN input voltage can get up to 20V, but this is its absolute maximum rating\". Pinout PDF: \"VIN 7-12V input to the board\". Docs Tech Specs (page-data.json): \"I/O Voltage: 5V\", \"Input voltage (nominal): 7-12V\". Zero hits for 6-20 in the docs page-data, datasheet text and pinout text. Caveat: \"only on the store page\" is true for A000066 documents, but the same table row also exists on docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/ (see missed)."
+        },
+        {
+          "id": "U3",
+          "claim": "DC current per I/O pin is 20 mA. DC current for the 3.3 V pin is 50 mA.",
+          "value": "20 mA per I/O pin; 50 mA on the 3.3 V pin",
+          "source": "uno-r3-pinout",
+          "locator": "Page 1 of 5, notes box (repeated on pages 3, 4, 5)",
+          "quote": "MAXIMUM current per I/O pin is 20mA ... MAXIMUM current per +3.3V pin is 50mA",
+          "note": "Corroborated by store Tech Specs \"DC Current per I/O Pin | 20 mA\", \"DC Current for 3.3V Pin | 50 mA\" and docs Tech Specs tab \"DC Current per I/O Pin: 20 mA\". The docs Tech Specs tab and the datasheet PDF do not give the 50 mA figure. Store prose frames 20 mA as recommended and 40 mA as the damage limit: \"Each pin can provide or receive 20 mA as recommended operating condition\".",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Pinout PDF page 1 (repeated on pages 3, 4, 5): \"MAXIMUM current per I/O pin is 20mA\" and \"MAXIMUM current per +3.3V pin is 50mA\" (each wraps over two lines in the PDF). Store table: \"DC Current per I/O Pin | 20 mA\", \"DC Current for 3.3V Pin | 50 mA\"; store prose \"3V3. A 3.3 volt supply generated by the on-board regulator. Maximum current draw is 50 mA.\" Docs Tech Specs: \"DC Current per I/O Pin: 20 mA\". No 50 mA figure in the docs page-data or the datasheet text, as the first pass said."
+        },
+        {
+          "id": "U4",
+          "claim": "Flash memory 32 KB of which 0.5 KB is used by the bootloader; SRAM 2 KB; EEPROM 1 KB.",
+          "value": "32 KB flash (0.5 KB bootloader); 2 KB SRAM; 1 KB EEPROM",
+          "source": "store-page",
+          "locator": "Tech Specs table",
+          "quote": "Flash Memory | 32 KB (ATmega328P) of which 0.5 KB used by bootloader ... SRAM | 2 KB (ATmega328P) ... EEPROM | 1 KB (ATmega328P)",
+          "note": "The 0.5 KB bootloader figure appears only on the store page; it matches boards.txt line 89 \"uno.upload.maximum_size=32256\" (32768 - 32256 = 512 bytes). Sizes without the bootloader figure: docs Tech Specs tab \"ATmega328P: 2KB SRAM, 32KB FLASH, 1KB EEPROM\"; datasheet PDF p.2 \"32 kB Flash / 2 kB SRAM / 1 kB EEPROM\".",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Store Tech Specs: \"Flash Memory | 32 KB (ATmega328P) of which 0.5 KB used by bootloader\", \"SRAM | 2 KB (ATmega328P)\", \"EEPROM | 1 KB (ATmega328P)\"; store prose \"The ATmega328 has 32 KB (with 0.5 KB occupied by the bootloader). It also has 2 KB of SRAM and 1 KB of EEPROM\". boards.txt line 89 \"uno.upload.maximum_size=32256\" (32768 - 32256 = 512 bytes), line 90 \"uno.upload.maximum_data_size=2048\". Datasheet PDF p.2: \"32 kB Flash\", \"2 kB SRAM\", \"1 kB EEPROM\". Docs Tech Specs: \"ATmega328P: 2KB SRAM, 32KB FLASH, 1KB EEPROM\"."
+        },
+        {
+          "id": "U5",
+          "claim": "Board is 68.6 mm long and 53.4 mm wide and weighs 25 g.",
+          "value": "Length 68.6 mm; width 53.4 mm; weight 25 g",
+          "source": "product-page",
+          "locator": "Tech Specs tab > Dimensions",
+          "quote": "Weight: 25 g  Width: 53.4 mm  Length: 68.6 mm",
+          "note": "Same values in the store Tech Specs table (\"Length | 68.6 mm\", \"Width | 53.4 mm\", \"Weight | 25 g\"). The store listing header separately shows \"Weight 0.05 kg\" (listing metadata, not the board weight). The datasheet PDF mechanical drawing (p.11) is an image and was not readable as text.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Docs page-data.json techspecs block: \"Dimensions:\\n Weight: 25 g\\n Width: 53.4 mm\\n Length: 68.6 mm\". Store Tech Specs: \"Length | 68.6 mm\", \"Width | 53.4 mm\", \"Weight | 25 g\"; store header separately shows \"Weight 0.05 kg\". Independent check: the dimension layer of UNO-TH_Rev3e.brd in Arduino's CAD zip has a bounding box of 68.58 x 53.34 mm (2700 x 2100 mil), so 68.6 and 53.4 are rounded figures. The datasheet p.11 drawing (read visually) prints only mounting-hole dimensions, no overall length or width."
+        },
+        {
+          "id": "U6",
+          "claim": "PWM pins are 3, 5, 6, 9, 10, 11. UART is 0 (RX) and 1 (TX). SPI is 10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK). I2C is A4 (SDA) and A5 (SCL). The built-in LED is on pin 13. External interrupts are on pins 2 and 3.",
+          "value": "PWM 3, 5, 6, 9, 10, 11; UART 0 (RX), 1 (TX); SPI 10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK); I2C A4 (SDA), A5 (SCL); LED 13; external interrupts 2 and 3",
+          "source": "store-page",
+          "locator": "Documentation > Input and Output, list of specialized pin functions",
+          "quote": "Serial: 0 (RX) and 1 (TX). | External Interrupts: 2 and 3. | PWM: 3, 5, 6, 9, 10, and 11. | SPI: 10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK). | LED: 13. | TWI: A4 or SDA pin and A5 or SCL pin.",
+          "note": "Code confirmation in pins_arduino.h: line 35 digitalPinHasPWM lists 3, 5, 6, 9, 10, 11; lines 38-41 PIN_SPI_SS (10), MOSI (11), MISO (12), SCK (13); lines 48-49 PIN_WIRE_SDA (18), PIN_WIRE_SCL (19) with lines 60-61 PIN_A4 (18), PIN_A5 (19); line 54 \"#define LED_BUILTIN 13\"; line 79 digitalPinToInterrupt maps pin 2 to INT0 and pin 3 to INT1. UART pins are not named in pins_arduino.h; pinout PDF labels them \"D0/RX\" and \"D1/TX\". The pinout PDF uses the names CIPO/COPI for MISO/MOSI.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Store, Input and Output list: \"Serial: 0 (RX) and 1 (TX).\", \"External Interrupts: 2 and 3.\", \"PWM: 3, 5, 6, 9, 10, and 11.\", \"SPI: 10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK).\", \"LED: 13.\", \"TWI: A4 or SDA pin and A5 or SCL pin.\" pins_arduino.h: line 35 \"#define digitalPinHasPWM(p) ((p) == 3 || (p) == 5 || (p) == 6 || (p) == 9 || (p) == 10 || (p) == 11)\", lines 38-41 PIN_SPI_SS (10) MOSI (11) MISO (12) SCK (13), lines 48-49 PIN_WIRE_SDA (18) / SCL (19), line 54 \"#define LED_BUILTIN 13\", line 79 digitalPinToInterrupt (2 -> 0, 3 -> 1). Pinout PDF labels: \"D0/RX\", \"D1/TX\", \"~D3 ~D5 ~D6 ~D9 ~D10 ~D11\", \"D18/SDA\", \"D19/SCL\", SCK/CIPO/COPI/SS beside D13/D12/D11/D10."
+        },
+        {
+          "id": "U7",
+          "claim": "Port mapping: digital 0 to 7 are PD0 to PD7, digital 8 to 13 are PB0 to PB5, analog A0 to A5 are PC0 to PC5.",
+          "value": "D0-D7 = PD0-PD7; D8-D13 = PB0-PB5; A0-A5 (D14-D19) = PC0-PC5",
+          "source": "pins-arduino-h",
+          "locator": "Lines 150-171 (digital_pin_to_port_PGM) and 173-194 (digital_pin_to_bit_mask_PGM)",
+          "quote": "PD, /* 0 */ ... PB, /* 8 */ ... PC, /* 14 */   and   _BV(0), /* 0, port D */ ... _BV(0), /* 8, port B */ ... _BV(0), /* 14, port C */",
+          "note": "The port array has 8 PD entries (pins 0-7), 6 PB entries (8-13) and 6 PC entries (14-19); the bit-mask array runs _BV(0).._BV(7), _BV(0).._BV(5), _BV(0).._BV(5). Lines 56-61 define PIN_A0..PIN_A5 as 14..19. The Eagle netlist in the CAD files agrees (for example (RXD)PD0 = IO0, (SCK)PB5 = SCK, (ADC0)PC0 = AD0) and the pinout PDF prints the same port labels.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "pins_arduino.h lines 150-171 digital_pin_to_port_PGM: 8 entries PD starting \"PD, /* 0 */\", 6 entries PB starting \"PB, /* 8 */\", 6 entries PC starting \"PC, /* 14 */\"; lines 173-194 bit masks run _BV(0).._BV(7), _BV(0).._BV(5), _BV(0).._BV(5) with comments \"/* 0, port D */\", \"/* 8, port B */\", \"/* 14, port C */\". Lines 56-61 PIN_A0..PIN_A5 = 14..19. Pinout PDF label coordinates put PB5..PB0 beside D13..D8, PD7..PD0 beside D7..D0, PC0..PC5 beside A0..A5. Eagle netlist: (RXD)PD0 = IO0 ... (AIN1)PD7 = IO7, (ICP)PB0 = IO8, (SCK)PB5 = SCK, (ADC0)PC0 = AD0, (ADC5)PC5 = AD5/SCL."
+        },
+        {
+          "id": "U8",
+          "claim": "The USB-to-serial converter is an ATmega16U2.",
+          "value": "ATmega16U2 (schematic part ATMEGA16U2-MU(R))",
+          "source": "product-page",
+          "locator": "Tech Specs tab > Clock speed",
+          "quote": "USB-Serial Processor: ATmega16U2 16 MHz",
+          "note": "Store page: \"Instead, it features the Atmega16U2 (Atmega8U2 up to version R2) programmed as a USB-to-serial converter.\" Schematic PDF text and CAD part U3: \"ATMEGA16U2-MU(R)\". Datasheet PDF p.6: \"U3 ATMEGA16U2 Module\".",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Docs page-data.json techspecs: \"USB-Serial Processor: ATmega16U2 16 MHz\". Store: \"Instead, it features the Atmega16U2 (Atmega8U2 up to version R2) programmed as a USB-to-serial converter.\" Schematic PDF text layer: \"ATMEGA16U2-MU(R)\". CAD .sch line 33446: <part name=\"U3\" library=\"SmartPrj\" deviceset=\"ATMEGA16U2-\" device=\"MU\" value=\"ATMEGA16U2-MU(R)\"/>. Datasheet PDF p.6: \"U3 ATMEGA16U2 Module\"."
+        },
+        {
+          "id": "U9",
+          "claim": "On the schematic the 5 V regulator is an NCP1117ST50T3G and the 3.3 V regulator is an LP2985-33DBVR. Report the exact part numbers printed.",
+          "value": "U1 (5 V) = NCP1117ST50T3G; U2 (3.3 V) = LP2985-33DBVR",
+          "source": "cad-files",
+          "locator": "UNO-TH_Rev3e.sch, parts list, line 33429 (U1) and line 33476 (U2); same values in UNO-TH_Rev3e.brd",
+          "quote": "<part name=\"U2\" library=\"SmartPrj\" deviceset=\"LP2985-XXDBVR\" device=\"\" technology=\"33\" value=\"LP2985-33DBVR\"/>",
+          "note": "U1 line in the same file: <part name=\"U1\" library=\"linear\" deviceset=\"MC33269ST*\" device=\"\" technology=\"-3.3T3\" value=\"NCP1117ST50T3G\"/>. In the schematic PDF, \"NCP1117ST50T3G\" is selectable text next to U1. \"LP2985-33DBVR\" and \"U2\" are NOT in the PDF text layer: the Eagle source sets those two labels to font=\"vector\", so they are drawn as strokes. I could not render the PDF to an image in this session (pdftoppm is not installed and a browser-based render was blocked by the permission system), so the U2 label was verified from Arduino's Eagle source, not by eye on the PDF. Link this number to the CAD zip, or have someone eyeball the PDF. Netlist: U2 IN = +5V, OUT = +3V3; U1 IN = VIN, OUT = +5V. The datasheet PDF lists a different 5 V part (see conflicts). Local copy: /tmp/claude-1001/-home-alex-Documents-coding-projects-schematic-visuals/549a958d-86f7-4478-aecd-26ed982c2886/scratchpad/wf-sources/arduino-uno-r3/15/cad.zip",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "CAD zip UNO-TH_Rev3e.sch line 33476: <part name=\"U2\" library=\"SmartPrj\" deviceset=\"LP2985-XXDBVR\" device=\"\" technology=\"33\" value=\"LP2985-33DBVR\"/>; line 33429: <part name=\"U1\" library=\"linear\" deviceset=\"MC33269ST*\" device=\"\" technology=\"-3.3T3\" value=\"NCP1117ST50T3G\"/>. Netlist: U1 IN = VIN, OUT = +5V; U2 IN = +5V, OUT = +3V3. Schematic PDF: \"NCP1117ST50T3G\" is text-layer text beside \"U1\". The first pass could not see the U2 label in the PDF; I rasterised the PDF page's vector paths myself and read \"U2\" and \"LP2985-33DBVR\" drawn as stroke-font text on the regulator symbol (pins IN 1, GND 2, ON/OFF 3, NC/FB 4, OUT 5 to +3V3). The schematic PDF does print it. Render: /tmp/claude-1001/-home-alex-Documents-coding-projects-schematic-visuals/549a958d-86f7-4478-aecd-26ed982c2886/scratchpad/wf-render-skeptic-uno/u2.png"
+        },
+        {
+          "id": "U10",
+          "claim": "ATmega328P absolute maximum ratings: DC current per I/O pin 40.0 mA; DC current VCC and GND pins 200.0 mA. Also report the absolute maximum voltage on any pin and the operating voltage range.",
+          "value": "40.0 mA per I/O pin; 200.0 mA VCC and GND pins; any pin except RESET -0.5 V to VCC+0.5 V; RESET -0.5 V to +13.0 V; maximum operating voltage 6.0 V; operating range 2.7-5.5 V in this automotive datasheet (1.8-5.5 V in the standard datasheet that covers the UNO's DIP chip)",
+          "source": "atmega328p-automotive-datasheet",
+          "locator": "Section 28.1 Absolute Maximum Ratings, p.258; operating voltage on p.2 (Features)",
+          "quote": "DC current per I/O pin 40.0 mA | DC current VCC and GND pins 200.0 mA | Voltage on any pin except RESET with respect to ground –0.5 VCC + 0.5 V | Maximum operating voltage 6.0 V",
+          "note": "Also p.258: \"Voltage on RESET with respect to ground –0.5 +13.0 V\". Operating range p.2: \"2.7V to 5.5V for ATmega328P\" and \"0 to 16MHz at 4.5 to 5.5V\". Caution: this candidate document is the automotive variant and lists only \"32-lead TQFP, and 32-pad QFN/MLF\" packages. The UNO schematic fits ATMEGA328P-PU (28-pin DIP), covered by Microchip DS40002061B, which gives identical absolute maximums (p.308: \"DC Current per I/O Pin ... 40.0mA\", \"VCC and GND Pins ... 200.0mA\", \"-0.5V to VCC+0.5V\", \"6.0V\") but an operating voltage of \"1.8 - 5.5V\" (p.2).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Automotive datasheet 7810D p.258, 28.1 Absolute Maximum Ratings: \"DC current per I/O pin 40.0 mA\", \"DC current VCC and GND pins 200.0 mA\", \"Voltage on any pin except RESET with respect to ground -0.5 VCC + 0.5 V\", \"Voltage on RESET with respect to ground -0.5 +13.0 V\", \"Maximum operating voltage 6.0 V\"; p.2 \"2.7V to 5.5V for ATmega328P\", \"32-lead TQFP, and 32-pad QFN/MLF\". Standard datasheet DS40002061B p.308: \"DC Current per I/O Pin . . . 40.0mA\", \"VCC and GND Pins. . . 200.0mA\", \"-0.5V to VCC+0.5V\", \"Maximum Operating Voltage . . . 6.0V\"; p.2 \"Operating Voltage: 1.8 - 5.5V\" and \"28-pin SPDIP , 32-lead TQFP, 28-pad VQFN and 32-pad VQFN\"."
+        },
+        {
+          "id": "U11",
+          "claim": "Arduino states that with less than 7 V the 5 V pin may supply less than five volts and the board may be unstable, and with more than 12 V the regulator may overheat. Find where Arduino says this today (the datasheet PDF or docs page) or mark unsupported.",
+          "value": "Stated today only on the Arduino Store product page; not in the datasheet PDF, the pinout PDF or the docs.arduino.cc hardware page",
+          "source": "store-page",
+          "locator": "Documentation > Power, second paragraph",
+          "quote": "If supplied with less than 7V, however, the 5V pin may supply less than five volts and the board may become unstable. If using more than 12V, the voltage regulator may overheat and damage the board.",
+          "note": "Exact wording is \"may become unstable\" and \"may overheat and damage the board\". I searched the datasheet PDF text, the pinout PDF text and all content of the docs hardware page (page-data JSON) for \"unstable\" and \"overheat\": zero hits. The legacy URL https://www.arduino.cc/en/Main/ArduinoBoardUno now redirects to the docs hardware page, which does not carry this text. The datasheet's only related statement is the 20 V absolute-maximum note quoted under U2.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Store page, Power section (third paragraph, not second): \"If supplied with less than 7V, however, the 5V pin may supply less than five volts and the board may become unstable. If using more than 12V, the voltage regulator may overheat and damage the board.\" Zero hits for \"unstable\" or \"overheat\" in the datasheet PDF text, the pinout PDF text and the docs hardware page-data.json. https://www.arduino.cc/en/Main/ArduinoBoardUno redirects to https://docs.arduino.cc/hardware/uno-rev3. The identical sentence also exists on docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/ (see missed)."
+        },
+        {
+          "id": "U12",
+          "claim": "The SKU is A000066 and the ATmega328P is socketed so it can be replaced.",
+          "value": "SKU A000066; ATmega328P is replaceable because it is not soldered to the board (Arduino does not use the word 'socket')",
+          "source": "product-page",
+          "locator": "Features tab > Replaceable chip; SKU in Tech Specs tab > Board",
+          "quote": "The ATmega328P can easily be replaced, as it is not soldered to the board.",
+          "note": "SKU: docs Tech Specs tab \"SKU: A000066\"; datasheet PDF p.1 \"SKU: A000066\"; pinout PDF \"SKU code: A000066\"; store \"SKU A000066\". Also on the docs page: \"worst case scenario you can replace the chip for a few dollars and start over again.\" Schematic part is the DIP package \"ATMEGA328P-PU\". No Arduino document I opened uses the word \"socket\" or \"socketed\".",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Docs hardware page, Features > Replaceable chip: \"The ATmega328P can easily be replaced, as it is not soldered to the board.\" SKU: page-data techspecs \"SKU: A000066\"; datasheet PDF p.1 \"SKU: A000066\"; pinout PDF \"SKU code: A000066\"; store \"SKU A000066\". The word \"socket\" has zero hits in the store text, datasheet text, pinout text and docs page-data. CAD: ZU4 is package DIL28-3, value ATMEGA328P-PU."
+        },
+        {
+          "id": "U13",
+          "claim": "The power jack takes a 2.1 mm centre-positive plug.",
+          "value": "2.1 mm centre-positive plug (jack listed as 2.1x5.5mm in the datasheet)",
+          "source": "store-page",
+          "locator": "Documentation > Power, first paragraph",
+          "quote": "The adapter can be connected by plugging a 2.1mm center-positive plug into the board's power jack.",
+          "note": "\"center-positive\" is stated only on the store page. Datasheet PDF p.6 board topology: \"X1 Power jack 2.1x5.5mm\". CAD part X1 deviceset is \"POWERSUPPLY_DC21MM\"; netlist shows the jack feeds VIN through series diode D1 (X1 pin 2 = PWRIN, D1 A = PWRIN, C = VIN).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Store page, Power section (second paragraph, not first): \"The adapter can be connected by plugging a 2.1mm center-positive plug into the board's power jack.\" Datasheet PDF p.6: \"X1 Power jack 2.1x5.5mm\". CAD: X1 deviceset \"POWERSUPPLY_DC21MM\"; netlist X1 pin 2 = PWRIN, pins 1 and 3 = GND; D1 (M7) A = PWRIN, C = VIN. Board pad positions are consistent with centre-positive (PWRIN is on the rear on-axis pad), but that is my inference from footprint geometry, not an Arduino statement."
+        },
+        {
+          "id": "U14",
+          "claim": "Header pin order. Power header: (unconnected), IOREF, RESET, 3V3, 5V, GND, GND, VIN. Digital header starting from the end beside AREF: SCL, SDA, AREF, GND, 13, 12, 11, 10, 9, 8, then 7 to 0. Analog header: A0 to A5.",
+          "value": "Power: NC, IOREF, RESET, +3V3, +5V, GND, GND, VIN. Digital from the AREF end: SCL, SDA, AREF, GND, 13 (SCK), 12 (MISO), 11 (MOSI), 10 (SS), 9, 8, then 7 down to 0. Analog: A0, A1, A2, A3, A4/SDA, A5/SCL",
+          "source": "uno-r3-datasheet",
+          "locator": "Section 5 Connector Pinouts, tables 5.1 JANALOG and 5.2 JDIGITAL, p.10",
+          "quote": "1 NC NC Not connected / 2 IOREF IOREF Reference for digital logic V - connected to 5V / 16 AREF Digital Analog reference voltage / 18 A5/SD5 Digital Analog input 5/I2C Clock line (duplicated)",
+          "note": "JANALOG rows 1-8 are the power header (1 NC, 2 IOREF, 3 Reset, 4 +3V3, 5 +5V, 6 GND, 7 GND, 8 VIN) and rows 9-14 are A0..A5/SCL. JDIGITAL counts from D0: rows 1-10 = D0..D9, 11 SS, 12 MOSI, 13 MISO, 14 SCK, 15 GND, 16 AREF, 17 A4/SD4, 18 A5/SD5, so reading from row 18 down gives the claimed order. The table labels rows 17/18 \"A4/SD4\" and \"A5/SD5\" (typos for SDA/SCL). Eagle netlist agrees: POWER 2=+5V (IOREF) 3=RESET 4=+3V3 5=+5V 6=GND 7=GND 8=VIN, pin 1 unconnected; IOH 1=IO8 2=IO9 3=SS 4=MOSI 5=MISO 6=SCK 7=GND 8=AREF 9=AD4/SDA 10=AD5/SCL; IOL 1..8 = IO0..IO7; AD 1..6 = AD0..AD5/SCL.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Datasheet PDF p.10, 5.1 JANALOG: \"1 NC NC Not connected\", \"2 IOREF IOREF Reference for digital logic V - connected to 5V\", \"3 Reset Reset Reset\", \"4 +3V3 Power +3V3 Power Rail\", \"5 +5V\", \"6 GND\", \"7 GND\", \"8 VIN Power Voltage Input\", rows 9-14 A0..A5/SCL. 5.2 JDIGITAL rows 1-10 D0..D9, \"11 SS\", \"12 MOSI\", \"13 MISO\", \"14 SCK\", \"15 GND Power Ground\", \"16 AREF Digital Analog reference voltage\", \"17 A4/SD4\", \"18 A5/SD5 Digital Analog input 5/I2C Clock line (duplicated)\". Physical order checked two more ways: pinout PDF label coordinates top to bottom read NC, IOREF, RESET, +3V3, +5V, GND, GND, VIN, A0..A5 and D19/SCL, D18/SDA, AREF, GND, D13..D8, D7..D0; Eagle netlist POWER 2=+5V 3=RESET 4=+3V3 5=+5V 6=GND 7=GND 8=VIN (pin 1 no net), IOH 1..10 = IO8, IO9, SS, MOSI, MISO, SCK, GND, AREF, AD4/SDA, AD5/SCL, IOL 1..8 = IO0..IO7, AD 1..6 = AD0..AD5/SCL."
+        },
+        {
+          "id": "U15",
+          "claim": "PWM frequency is about 490 Hz on pins 3, 9, 10, 11 and about 980 Hz on pins 5 and 6.",
+          "value": "About 490 Hz on pins 3, 9, 10, 11 (exactly 490.196 Hz) and about 980 Hz on pins 5 and 6 (exactly 976.5625 Hz)",
+          "source": "analogwrite-ref-de",
+          "locator": "Beschreibung, board table, row 'Uno, Nano, Mini'",
+          "quote": "Uno, Nano, Mini | 3, 5, 6, 9, 10, 11 | 490 Hz (Pins 5 und 6: 980 Hz)",
+          "note": "The English analogWrite page given as the candidate source NO LONGER contains these numbers: the per-board table was replaced by \"Check your board pinout to know which are the officially supported PWM pins.\" Do not link the English page for this figure. English-language support: Secrets of Arduino PWM gives \"16 MHz / 64 / 256 = 976.5625Hz\" for fast PWM and \"16 MHz / 64 / 255 / 2 = 490.196Hz\" for phase-correct, and says \"Timer 0 is initialized to Fast PWM, while Timer 1 and Timer 2 is initialized to Phase Correct PWM\" with OC0A/OC0B on pins 6/5, OC1A/OC1B on 9/10, OC2A/OC2B on 11/3. wiring.c and pins_arduino.h (digital_pin_to_timer_PGM) show the same setup. The Portuguese locale page also states approximately 490 Hz, and 980 Hz on pins 5 and 6 of the Uno.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "German analogWrite page (content in its page-data.json), board table row: \"Uno, Nano, Mini | 3, 5, 6, 9, 10, 11 | 490 Hz (Pins 5 und 6: 980 Hz)\". English analogWrite page body has zero hits for 490 or 980 and says \"Check your board pinout to know which are the officially supported PWM pins.\" Secrets of Arduino PWM: \"Output A frequency: 16 MHz / 64 / 256 = 976.5625Hz\", \"Output A frequency: 16 MHz / 64 / 255 / 2 = 490.196Hz\", \"Timer 0 is initialized to Fast PWM, while Timer 1 and Timer 2 is initialized to Phase Correct PWM.\" wiring.c line 284 \"// timers 1 and 2 are used for phase-correct hardware pwm\", prescale 64 on all three. pins_arduino.h timer table: pin 3 TIMER2B, 5 TIMER0B, 6 TIMER0A, 9 TIMER1A, 10 TIMER1B, 11 TIMER2A. Portuguese page: \"aproximadamente 490 Hz. No Uno e placas similares, pinos 5 e 6 usam uma frequência de aproximadamente 980 Hz.\""
+        },
+        {
+          "id": "U16",
+          "claim": "ADC resolution of the analog inputs is 10 bits.",
+          "value": "10 bits (readings 0 to 1023)",
+          "source": "analogread-ref",
+          "locator": "Description, second sentence",
+          "quote": "An Arduino UNO, for example, contains a multichannel, 10-bit analog to digital converter (ADC).",
+          "note": "Store page: \"The Uno has 6 analog inputs, labeled A0 through A5, each of which provide 10 bits of resolution (i.e. 1024 different values).\" Standard chip datasheet DS40002061B p.2: \"6-channel 10-bit ADC in SPDIP Package\". The candidate automotive datasheet only says \"8-channel 10-bit ADC in TQFP and QFN/MLF package\".",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "English analogRead reference (page-data.json body), Description: \"An Arduino UNO, for example, contains a multichannel, 10-bit analog to digital converter (ADC). This means that it will map input voltages between 0 and the operating voltage (+5 VDC) into integer values between 0 and 1023.\" Store: \"The Uno has 6 analog inputs, labeled A0 through A5, each of which provide 10 bits of resolution (i.e. 1024 different values).\" DS40002061B p.2: \"6-channel 10-bit ADC in SPDIP Package\"."
+        }
+      ],
+      "conflictsBetweenSources": [
+        "Input voltage range. store-page says \"Input Voltage (limit) | 6-20V\" and \"The board can operate on an external supply from 6 to 20 volts.\" The datasheet PDF (revision 5, \"12/11/2026 5 Input voltage range updated\") gives \"VIN DC Barrel Jack Voltage Range 7 - 12 V\" as Min/Max and treats 20 V as \"its absolute maximum rating, and we do not recommend to work up to that value\"; the pinout PDF (updated 12 Nov 2026) says \"VIN 7-12V input to the board\"; the docs Tech Specs tab says \"Input voltage (nominal): 7-12V\". The 6 V lower limit exists only on the store page.",
+        "5 V regulator part number. Schematic PDF text and Eagle CAD source say U1 = \"NCP1117ST50T3G\". The datasheet PDF board topology table (p.6) says \"U1 SPX1117M3-L-5 Regulator\". The same datasheet table also disagrees with the schematic on other parts: \"U5 LMV358LIST-A.9 IC\" vs schematic \"LMV358IDGKR\"; \"F1 Chip Capacitor, High Density\" vs schematic F1 \"MF-MSMF050-2 500mA\" (a resettable fuse); \"D1 CGRA4007-G Rectifier\" vs schematic \"M7\".",
+        "Clock speed inside the datasheet PDF. Features (p.2) says \"AVR CPU at up to 16 MHz\"; section 3.2 (p.7) says \"The Main Processor is a ATmega328P running at up to 20 MHz.\" The docs Tech Specs tab says \"Main Processor: ATmega328P 16 MHz\" and boards.txt has \"uno.build.f_cpu=16000000L\". The board runs at 16 MHz.",
+        "ATmega328P operating voltage. The candidate Microchip document is the automotive datasheet 7810D, which says \"2.7V to 5.5V for ATmega328P\" and lists only \"32-lead TQFP, and 32-pad QFN/MLF\". The standard datasheet DS40002061B, which covers the 28-pin SPDIP part on the UNO (schematic: ATMEGA328P-PU), says \"1.8 - 5.5V\". Absolute maximum ratings are identical in both.",
+        "PWM frequency. The English analogWrite reference no longer states any frequency or per-board PWM pin list. The German locale page says \"490 Hz (Pins 5 und 6: 980 Hz)\"; Secrets of Arduino PWM gives 490.196 Hz and 976.5625 Hz; Basics of PWM says \"Arduino's PWM frequency at about 500Hz\".",
+        "Number of usable PWM pins. The English analogWrite reference says, with no board qualifier, \"Only 4 different pins can be used at the same time. Enabling PWM on more than 4 pins will abort the running sketch\". The UNO R3 hardware page says 14 digital pins \"of which 6 can be used as PWM outputs\" and pins_arduino.h enables PWM on 3, 5, 6, 9, 10, 11. The sentence appears to be a leftover for another board family and should not be applied to the UNO R3.",
+        "USB-serial chip name on the store page. The pin list says pins 0 and 1 \"are connected to the corresponding pins of the ATmega8U2 USB-to-TTL Serial chip\" (legacy text), while the same page says \"it features the Atmega16U2 (Atmega8U2 up to version R2)\" and the docs Tech Specs tab and schematic say ATmega16U2 for the R3.",
+        "SPI and I2C pin names. The pinout PDF labels the SPI data pins CIPO/COPI (\"CIPO/COPI have previously been referred to as MISO/MOSI\") while the datasheet PDF table, pins_arduino.h and the store page use MISO/MOSI. The datasheet JDIGITAL table labels the I2C header pins \"A4/SD4\" and \"A5/SD5\" where the pinout PDF prints \"D18/SDA\" and \"D19/SCL\".",
+        "Weight on the store page. The listing header shows \"Weight 0.05 kg\" while the Tech Specs table on the same page and the docs Tech Specs tab say 25 g. The 0.05 kg figure is listing metadata, not the bare board weight."
+      ],
+      "alsoWorthKnowing": [
+        "Do not feed power into the 5V or 3.3V pins. store-page (Documentation > Power): \"Supplying voltage via the 5V or 3.3V pins bypasses the regulator, and can damage your board. We don't advise it.\"",
+        "Current limits also apply per group of pins, not only per pin, which matters when driving many LEDs. atmega328p-automotive-datasheet (section 28.2 notes, p.258): \"2] The sum of all IOL, for ports B0 - B5, D5 - D7, XTAL1, XTAL2 should not exceed 100mA.\" and \"3] The sum of all IOL, for ports D0 - D4, should not exceed 100mA.\" Source current: \"2] The sum of all IOH, for ports B0 - B5, D5 - D7, XTAL1, XTAL2 should not exceed 150mA.\"",
+        "Pins 0 and 1 are shared with the on-board USB-serial chip, so anything wired to them sits on the same lines used for uploads and the Serial Monitor. store-page (Documentation > Input and Output): \"Serial: 0 (RX) and 1 (TX). Used to receive (RX) and transmit (TX) TTL serial data. These pins are connected to the corresponding pins of the ATmega8U2 USB-to-TTL Serial chip.\"",
+        "The SDA and SCL pins next to AREF are the same electrical pins as A4 and A5, so using I2C takes away those two analog inputs. uno-r3-datasheet (5.2 JDIGITAL, p.10): \"17 A4/SD4 Digital Analog input 4/I2C Data line (duplicated)\" and \"18 A5/SD5 Digital Analog input 5/I2C Clock line (duplicated)\". The CAD netlist confirms header IOH pins 9 and 10 are nets AD4/SDA and AD5/SCL.",
+        "The board resets every time a program on the computer opens the serial port. store-page (Automatic (Software) Reset): \"it resets each time a connection is made to it from software (via USB).\" The pinout PDF (page 5) notes the fix: \"Cut the solder jumper to disable auto-reset\".",
+        "USB power is limited by a 500 mA resettable fuse, so motors or LED strips powered through USB can trip it. store-page (Warnings): \"If more than 500 mA is applied to the USB port, the fuse will automatically break the connection until the short or overload is removed.\" The schematic prints the part as \"MF-MSMF050-2 500mA\"."
+      ],
+      "secondPassNotes": [
+        "U9: the schematic PDF does print the 3.3 V regulator label. The first pass could not render it and relied on the Eagle source. I rasterised the PDF's vector paths and read \"U2\" and \"LP2985-33DBVR\" as stroke-font text on the symbol, so the schematic PDF can be cited directly for both regulators.",
+        "\"Only on the store page\" is overstated for U2 (6-20 V), U4 (0.5 KB bootloader), U11 (under 7 V / over 12 V warning) and U13 (centre-positive). The same text and Tech Specs table are also on docs.arduino.cc at https://docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/ (title \"Arduino UNO Rev3 with Long Pins\", under Legacy Documentation): \"Input Voltage (limit) | 6-20V\", \"The board can operate on an external supply from 6 to 20 volts. If supplied with less than 7V, however, the 5V pin may supply less than five volts and the board may become unstable.\" It is a retired variant with a different SKU, but it is a second Arduino-hosted copy.",
+        "Store page availability: the first pass reported one 429 then success. In this session every scripted fetch failed with HTTP 429 (retry-after: 60) across 7 attempts; only a headless-browser load worked. Treat the store URL as browser-only when checking links.",
+        "Locator off-by-one on the store page. The centre-positive sentence (U13) is in the second paragraph of the Power section, not the first; the under 7 V / over 12 V sentence (U11) is in the third paragraph, not the second. Each is its own <p>.",
+        "U5: the datasheet p.11 mechanical drawing is readable by eye. It prints only mounting-hole dimensions (66.04 mm [2600 mil], 50.80 mm [2000 mil], 45.72 mm, 17.78 mm, 15.24 mm, 2.54 mm, 4 x 3.20 mm holes) and no overall length or width, so 66.04 mm must not be taken as the board length. The Eagle board outline is 68.58 x 53.34 mm (2700 x 2100 mil); 68.6 x 53.4 mm are rounded.",
+        "Extra finding on auto-reset is paraphrased more broadly than the source. The store sentence is scoped: \"When the Uno is connected to either a computer running Mac OS X or Linux, it resets each time a connection is made to it from software (via USB).\" The first pass wrote it as applying to any computer.",
+        "Extra finding on group current limits cites the automotive datasheet. The standard datasheet for the DIP part (DS40002061B) has the equivalent notes on p.323 (section 30, Table 30-1 notes) with slightly different groups: \"3] The sum of all IOL, for ports D0 - D4, RESET should not exceed 100mA.\" and \"2] The sum of all IOH, for ports B0 - B5, D5 - D7, ADC6, XTAL1, XTAL2 should not exceed 150mA.\" I found them only in the -40 to 105 C section; I did not locate them in the pages I extracted from the -40 to 85 C section (305-321).",
+        "The datasheet PDF board topology table (p.6) cannot source the 3.3 V regulator or the resonator: it lists no U2 and no Y2. Its only timing part is \"Y1 ECS-160-20-4X-DU Oscillator\", which is the crystal for the ATmega16U2 (schematic prints Y1 as \"16MHz\"), not the ATmega328P's ceramic resonator Y2.",
+        "The language-reference pages (analogWrite EN and DE, analogRead EN) return HTTP 200 but the HTML has no article text without JavaScript. The first pass noted this for analogWrite only; it applies to analogRead and the German page as well, so quote checks need the page-data.json URLs.",
+        "U14 pin order was confirmed beyond the datasheet table: pinout PDF label coordinates and .brd pad positions both give the same physical order, and show the 160 mil gap between D7 (IOL pin 8) and D8 (IOH pin 1). The datasheet treats JDIGITAL as one 18-pin connector and JANALOG as one 14-pin connector; the board has four separate headers (POWER 8, AD 6, IOL 8, IOH 10)."
+      ]
+    },
+    "tang-nano-20k": {
+      "sources": {
+        "wiki-main": {
+          "label": "Tang Nano 20K - Sipeed Wiki (board page)",
+          "publisher": "Sipeed",
+          "url": "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html",
+          "kind": "product-page",
+          "covers": "FPGA part number and LUT/FF counts, SDRAM and flash size, debugger chip, on-board peripheral list, board size, links to the hardware download folders",
+          "resolved": true,
+          "linkNote": "HTTP 200. Introduction sentence and Parameters table match the quotes. The page states no I/O voltage in text."
+        },
+        "wiki-unbox": {
+          "label": "Tang Nano 20K Unbox - Sipeed Wiki",
+          "publisher": "Sipeed",
+          "url": "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/unbox.html",
+          "kind": "user-guide",
+          "covers": "Factory LiteX firmware, 115200 baud serial console, BL616 terminal, MS5351 pll_clk command and its clock pins (10, 11, 13)",
+          "resolved": true,
+          "linkNote": "HTTP 200. \"Set baudrate 115200\", \"MS5351 can generate 3 clock output\", \"CLK0 clock is connected with the PIN10 of FPGA, and CLK1 ... PIN11 ..., CLK2 ... PIN13\"."
+        },
+        "wiki-led": {
+          "label": "Tang Nano 20K Blink led - Sipeed Wiki",
+          "publisher": "Sipeed",
+          "url": "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html",
+          "kind": "user-guide",
+          "covers": "Gowin IDE device selection (GW2AR-LV18QN88C8/I7, device GW2AR-18C), clock on pin 4, LED0 on pin 15, SRAM versus external-flash programming",
+          "resolved": true,
+          "linkNote": "HTTP 200. Quotes confirmed, including the copied Primer 20K wording and the schematic link that points to the Primer_20K folder."
+        },
+        "wiki-update-debugger": {
+          "label": "Update debugger - Sipeed Wiki",
+          "publisher": "Sipeed",
+          "url": "https://wiki.sipeed.com/hardware/en/tang/common-doc/update_debugger.html",
+          "kind": "user-guide",
+          "covers": "Debugger MCU model per Tang board (nano 20K = BL616), location of the UPDATE button, latest debugger firmware serial number",
+          "resolved": true,
+          "linkNote": "HTTP 200. Row \"nano 20K | BL616 | Click | 2025030317\" present."
+        },
+        "sipeed-wiki-repo": {
+          "label": "sipeed/sipeed_wiki (source of wiki.sipeed.com)",
+          "publisher": "Sipeed",
+          "url": "https://github.com/sipeed/sipeed_wiki",
+          "kind": "repository",
+          "covers": "Markdown source and image assets of the wiki pages; used to read exact wording (docs/hardware/en/tang/tang-nano-20k/*.md) and the schematic crops shown in the tutorials",
+          "resolved": true,
+          "linkNote": "HTTP 200. Raw file docs/hardware/en/tang/tang-nano-20k/nano-20k.md (8246 bytes) matches the rendered page."
+        },
+        "example-repo": {
+          "label": "sipeed/TangNano-20K-example (official example projects)",
+          "publisher": "Sipeed",
+          "url": "https://github.com/sipeed/TangNano-20K-example",
+          "kind": "repository",
+          "covers": "Sipeed's own constraint files: pin numbers and I/O standard (LVCMOS33, BANK_VCCIO=3.3) for clock, LEDs, keys, UART, HDMI, audio, WS2812; README usage warnings",
+          "resolved": true,
+          "linkNote": "HTTP 200. Read blink_led.cst/.sdc, blink_leds.cst, hdmi.cst, uart/src/top.cst, ws2812.cst, audio.cst and README.md from branch main; all quoted lines are present."
+        },
+        "litex-platform": {
+          "label": "litex-boards platform file sipeed_tang_nano_20k.py",
+          "publisher": "LiteX-Hub community (not Sipeed; author Icenowy Zheng)",
+          "url": "https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/sipeed_tang_nano_20k.py",
+          "kind": "code",
+          "covers": "Third-party cross-check of pin numbers only; it disagrees with Sipeed on two header positions and one I/O standard, so do not cite it as vendor evidence",
+          "resolved": true,
+          "linkNote": "The github.com blob URL returned HTTP 503 twice, then 200 on a third try; the raw.githubusercontent.com copy returned 200 first time. Content confirmed. It differs from Sipeed in more places than the first pass listed: also HDMI sda=53 / scl=52."
+        },
+        "dl-schematic-folder": {
+          "label": "Sipeed download station: TANG/Nano_20K/2_Schematic (folder)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic",
+          "kind": "schematic",
+          "covers": "Folder landing page. Returns HTTP 200 but is a JavaScript app with no content in the HTML; the file list is readable at https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/ (subfolders v3921_3922, v3923, archived)",
+          "resolved": true,
+          "linkNote": "HTTP 200, redirects to https://dl.sipeed.com/TANG/Nano_20K/2_Schematic/ (JavaScript shell). JSON listing at /fileList/ shows v3921_3922, v3923, archived, readme.txt. The v3921_3922 subfolder also holds a readme.txt the first pass did not cite."
+        },
+        "dl-bom-folder": {
+          "label": "Sipeed download station: TANG/Nano_20K/3_Bit_number_map (folder)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/shareURL/TANG/Nano_20K/3_Bit_number_map",
+          "kind": "other",
+          "covers": "Folder landing page (JavaScript app, HTTP 200). Holds an interactive BOM and assembly drawing per board revision; list readable at https://dl.sipeed.com/fileList/TANG/Nano_20K/3_Bit_number_map/ (v3850, v3920, v3921, v3923)",
+          "resolved": true,
+          "linkNote": "HTTP 200 (JavaScript shell). JSON listing shows v3850, v3920, v3921, v3923. Each of v3921 and v3923 also holds an Assembly PDF."
+        },
+        "schematic-3921": {
+          "label": "Tang_Nano_20K_3921_Schematics.pdf (rev 1.31, dated 2026-10-28, 7 sheets; covers board v3921 and v3922)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/v3921_3922/Tang_Nano_20K_3921_Schematics.pdf",
+          "kind": "schematic",
+          "covers": "Authority for wiring: every FPGA pin and net, oscillator, power rails and bank supplies, header pin order, part numbers of on-board chips",
+          "resolved": true,
+          "linkNote": "HTTP 200, 7 pages, title block \"Date: 2026-10-28\", \"Rev: 1.31\", PDF CreationDate D:2026:10:28. Rendered and read all sheets."
+        },
+        "schematic-3923": {
+          "label": "Tang_Nano_20K_3923_Schematics.pdf (rev 1.31, dated 2026-10-28, 6 sheets)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/v3923/Tang_Nano_20K_3923_Schematics.pdf",
+          "kind": "schematic",
+          "covers": "Newest board revision; the only Sipeed drawing that names the flash part (U2 = XT25F64FWOIGT); a few net names and passives differ from v3921",
+          "resolved": true,
+          "linkNote": "HTTP 200, 6 pages, \"Date: 2026-10-28\", \"Rev: 1.31\". U2 \"XT25F64FWOIGT\" confirmed. Also renames PIN71..74 to HSPI_D0..D3 and PIN53/52 to DCD_CLK/DCD_DAT."
+        },
+        "schematic-3921-note": {
+          "label": "Schematic_Update_Note.txt for v3921 (2026-10-28)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/v3921_3922/Schematic_Update_Note.txt",
+          "kind": "other",
+          "covers": "States that the v3921 schematic PDF was re-issued on 2026-10-28 with corrected net labels (LCD_INIT0..3, pin 13); connectivity unchanged",
+          "resolved": true,
+          "linkNote": "HTTP 200, 916 bytes. Content matches the first-pass summary."
+        },
+        "schematic-3923-note": {
+          "label": "Schematic_Update_Note.txt for v3923 (2026-10-28)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/v3923/Schematic_Update_Note.txt",
+          "kind": "other",
+          "covers": "States that the v3923 schematic PDF was re-issued with corrected microSD (SDIO) and PA_SD_EN net labels; gives the SDIO pin numbers 80 to 85",
+          "resolved": true,
+          "linkNote": "HTTP 200, 1475 bytes. Content matches. The note writes \"PIN51_PA_SD_EN\" while the PDF prints \"PIN51_PA_SD/EN\"."
+        },
+        "datasheet-v13": {
+          "label": "Sipeed Tang nano 20K Datasheet V1.3-en_US.pdf (9 pages, June 2023)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/1_Datasheet/Sipeed%20Tang%20nano%2020K%20Datasheet%20V1.3-en_US.pdf",
+          "kind": "datasheet",
+          "covers": "Summary specifications, length and width, USB power input, operating temperature, GPIO over-voltage warning, header I/O count",
+          "resolved": true,
+          "linkNote": "HTTP 200, 9 pages, \"V.13 Edited on June 08, 2023; Fixed the issue of pinout picture\". All quoted lines confirmed. Page 4 carries a photo of a v3921 board with readable bottom silkscreen."
+        },
+        "pin-diagram": {
+          "label": "Tang Nano 20K pin diagram image (tang_nano_20k_pinlabel.png)",
+          "publisher": "Sipeed",
+          "url": "https://wiki.sipeed.com/hardware/zh/tang/tang-nano-20k/assets/nano_20k/tang_nano_20k_pinlabel.png",
+          "kind": "pinout",
+          "covers": "Header pin order, FPGA pin number and bank of each header pin, bank voltage legend (the only place Sipeed states the header logic level), on-board function shared with each header pin",
+          "resolved": true,
+          "linkNote": "HTTP 200, PNG 800x661. Pin order, ball names and legend read as the first pass reported. It disagrees with the board's printed silkscreen on FPGA pins 25/26 (see missed)."
+        },
+        "dimension-drawing": {
+          "label": "Tang_Nano_20K_3921_Demension.pdf (dimension drawing)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/4_Dimensional_drawing/v3921/Tang_Nano_20K_3921_Demension.pdf",
+          "kind": "dimensions",
+          "covers": "Board outline 54.04 mm x 22.55 mm, header row spacing 20.32 mm, pin pitch 2.54 mm, JTAG test point positions (drawing is vector only, no selectable text)",
+          "resolved": true,
+          "linkNote": "HTTP 200, 1 page, no extractable text; rendered and read 54.04 mm, 22.55 mm, 20.32 mm, 2.54 mm and the JTAG test point callouts."
+        },
+        "gowin-ds226": {
+          "label": "DS226-2.1.2E GW2AR series of FPGA Products Data Sheet (01/12/2023)",
+          "publisher": "Gowin Semiconductor (copy hosted in Sipeed's 6_Chip_manual folder)",
+          "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/6_Chip_manual/DS226E-GW2AR%20series%20of%20FPGA%20Products.pdf",
+          "kind": "datasheet",
+          "covers": "Chip-level facts: LUT4/FF counts, embedded SDRAM size for the QN88 package, absolute maximum and recommended I/O voltages",
+          "resolved": true,
+          "linkNote": "HTTP 200, 65 pages, \"DS226-2.1.2E, 01/12/2023\". Tables 2-1, 2-2 and 4-1 confirmed by rendering the pages; plain text extraction scrambles the table columns."
+        },
+        "ibom-3921": {
+          "label": "Tang_Nano_20K_3921_ibom.html (Interactive BOM for KiCad, 2023-03-27)",
+          "publisher": "Sipeed",
+          "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/3_Bit_number_map/v3921/Tang_Nano_20K_3921_ibom.html",
+          "kind": "other",
+          "covers": "Part value and footprint per reference designator on the v3921 board (data is LZString-compressed inside the page; decoded to read it)",
+          "resolved": true,
+          "linkNote": "HTTP 200. Decoded the LZString data with my own decoder: title \"Tang_Nano_20K_3921\", date \"2023-03-27 13:50:21\", 231 footprints. Part values match. It carries no net data, but its bottom silkscreen artwork is readable and was not examined by the first pass."
+        }
+      },
+      "facts": [
+        {
+          "id": "T1",
+          "claim": "The FPGA is a Gowin GW2AR-18 (report the full part number given by Sipeed) with 20,736 LUT4.",
+          "value": "GW2AR-LV18QN88C8/I7 (Gowin GW2AR-18 in QN88 package), 20,736 LUT4 and 15,552 flip-flops",
+          "source": "wiki-main",
+          "locator": "Section 'Introduction', first sentence; repeated in 'Parameters' table, row 'FPGA Chip' (Logic units(LUT4) | 20736)",
+          "quote": "Tang Nano 20K is a development board, using the GW2AR-LV18QN88C8/I7 FPGA, containing 20736 LUT4 logic cells and 15552 Flip-Flops.",
+          "note": "Cross-checks opened this session: Gowin DS226-2.1.2E Table 2-1 'Device | GW2AR-18' / 'LUT4 | 20,736'; Sipeed datasheet V1.3 p.1 'FPGA CHIP: GW2AR-18 with 20,736 LUT4 Logical Units'; example .cst header '//Part Number: GW2AR-LV18QN88C8/I7'. The schematic and iBOM spell it with an extra hyphen: 'GW2AR-LV18-QN88C8/I7'. In Gowin IDE the device version to pick is GW2AR-18C (wiki-led).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Opened wiki-main (HTTP 200). Section 'Introduction': \"using the GW2AR-LV18QN88C8/I7 FPGA, containing 20736 LUT4 logic cells and 15552 Flip-Flops\". Parameters table rows \"Logic units(LUT4) | 20736\" and \"Flip-Flop(FF) | 15552\". Cross-checks opened: Gowin DS226-2.1.2E Table 2-1 (rendered page 4(54)) \"LUT4 | 20,736\", \"Flip-Flop (FF) | 15,552\"; datasheet V1.3 p.1 \"FPGA CHIP: GW2AR-18 with 20,736 LUT4 Logical Units\"; hdmi.cst \"//Part Number: GW2AR-LV18QN88C8/I7\"; schematic-3921 and iBOM IC1 \"GW2AR-LV18-QN88C8/I7\" (extra hyphen, as the first pass said)."
+        },
+        {
+          "id": "T2",
+          "claim": "The on-board oscillator is 27 MHz and is connected to FPGA pin 4.",
+          "value": "27 MHz oscillator (U3), output through a 22 ohm series resistor to FPGA pin 4 (IOL7A/LPLL1_T_in, net PIN04_SYS_CLK)",
+          "source": "schematic-3921",
+          "locator": "Sheet 2/7 (MAIN.kicad_sch): U3 at bottom centre, and IC1 pin 4 on the left edge of the FPGA symbol",
+          "quote": "U3 OSC_27MHz: OUT (pin 3) - R10 22R - PIN04_SYS_CLK; IC1 pin 4 IOL7A/LPLL1_T_in - PIN04_SYS_CLK",
+          "note": "Quote is a transcription of the drawing labels (read from the rendered sheet; the label strings are extractable text in the PDF). Text corroboration: wiki-main Introduction 'The 27MHz crystal generates the clock for HDMI display'; wiki-led Constraint section 'we can know the input pin of crystal oscillator is PIN04'; Sipeed example led/blink_led/src/blink_led.cst 'IO_LOC \"clk\" 4;' and blink_led.sdc 'create_clock -name clk_27M -period 37.037'. Caution if linking wiki-led: that page's text says 'crystal oscillator on the Primer 20K core board is 27MHZ' and its schematic link points to the Primer 20K folder (copied tutorial text).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Downloaded schematic-3921 and rendered sheet 2/7 (MAIN.kicad_sch). Drawing shows U3 \"OSC_27MHz\" pin 3 OUT -> R10 \"22R\" -> net \"PIN04_SYS_CLK\"; IC1 pin 4 is \"IOL7A/LPLL1_T_in\" on net \"PIN04_SYS_CLK\". Extracted text lines: \"U3 OSC_27MHz\", \"22RPIN04_SYS_CLK\", \"PIN04_SYS_CLK4 IOL7A/LPLL1_T_in\". Same wiring in schematic-3923 sheet 1/6. Sipeed code agrees: blink_led.cst `IO_LOC \"clk\" 4;` and blink_led.sdc `create_clock -name clk_27M -period 37.037`. iBOM: R10 = 22R, U3 = OSC_27MHz. The quote is a transcription of drawing labels, not a continuous sentence, as the first pass disclosed."
+        },
+        {
+          "id": "T3",
+          "claim": "The board has 64 Mbit of SDRAM and 64 Mbit of NOR flash. Report exactly what Sipeed states for each.",
+          "value": "SDRAM: '32bits SDR SDRAM | 64M bits' (inside the FPGA package, not a separate chip). Flash: 'Storage | 64Mbits Flash | To save bitstream'. Sipeed's datasheet words it '64Mbit SDRAM (SIP) + 64Mbit QSPI FLASH'.",
+          "source": "wiki-main",
+          "locator": "'Parameters' table: nested FPGA resource table row '32bits SDR SDRAM', and row 'Storage'",
+          "quote": "32bits SDR SDRAM | 64M bits  ...  Storage | 64Mbits Flash | To save bitstream",
+          "note": "Sizes confirmed. The word 'NOR' is not used on the wiki or in the Sipeed datasheet; they say 'Flash' / 'QSPI FLASH'. The v3923 schematic labels U2 'XT25F64FWOIGT' and Sipeed's 6_Chip_manual folder lists 'XTX_SPI_NOR_XT25F64F_Rev 1.0.pdf' (file name seen in the folder listing, PDF not opened), which is where 'NOR' comes from. The v3921 schematic and iBOM label U2 only '64Mbit Flash'. Gowin DS226 Table 2-2 confirms the SDRAM: 'QN88 | GW2AR-18 SDR SDRAM 32 bits 64M bits'.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "wiki-main Parameters table: \"32bits SDR SDRAM | 64M bits\" and \"Storage | 64Mbits Flash | To save bitstream\". Datasheet V1.3 p.1: \"64Mbit SDRAM (SIP) + 64Mbit QSPI FLASH\". DS226 Table 2-2 (rendered): \"QN88 | GW2AR-18 | SDR SDRAM | 32 bits | 64M bits\". Extra support for the word NOR, which the first pass did not open: Sipeed-hosted chip datasheet https://dl.sipeed.com/fileList/TANG/Nano_20K/6_Chip_manual/XTX_SPI_NOR_XT25F64F_Rev%201.0.pdf p.1 \"XT25F64F Quad IO Serial NOR Flash\", p.2 \"64M -bit Serial Flash\". That part is named only on schematic-3923 (U2 \"XT25F64FWOIGT\"); schematic-3921 and iBOM label U2 \"64Mbit Flash\"."
+        },
+        {
+          "id": "T4",
+          "claim": "The on-board debugger and USB bridge is a BL616.",
+          "value": "BL616 (Bouffalo Lab; schematic part BL616C-50-Q2I-QFN40). Provides JTAG, USB-to-UART, USB-to-SPI and controls the MS5351 clock generator.",
+          "source": "wiki-main",
+          "locator": "'Parameters' table, row 'Onboard debugger'",
+          "quote": "Onboard debugger | BL616 | · JTAG for FPGA · USB to UART for FPGA · USB to SPI for FPGA communication · Control MS5351 generate frequency",
+          "note": "Also: wiki-update-debugger 'Latest firmware' table row 'nano 20K | BL616 | ... | 2025030317'; schematic-3921 sheet 6 (USB_JTAG) U5 'BL616C-50-Q2I-QFN40' with a 40MHz crystal; datasheet V1.3 'Debugger Onboard BL616, provides USB to UART, I2C, SPI and JTAG'. FPGA UART to the BL616 is on pins 69 (TX) and 70 (RX). The small 'UPDATE' button next to the HDMI connector is the BL616 boot/DFU button (SW4, net BL616_BOOT), not a user button.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "wiki-main Parameters row: \"Onboard debugger | BL616 | · JTAG for FPGA · USB to UART for FPGA · USB to SPI for FPGA communication · Control MS5351 generate frequency\". schematic-3921 sheet 6/7 (USB_JTAG) U5 \"BL616C-50-Q2I-QFN40\", Y2 \"40MHz\", SW4 \"SW_Push\" on net \"BL616_BOOT\". wiki-update-debugger: row \"nano 20K | BL616 | Click | 2025030317\" and \"The Update Button behind the HDMI connector on the TOP side has the silkscreen UPDATE.\" UART direction confirmed: schematic \"PIN69_SYS_TX\" -> \"BL616_UART_RX\", uart/src/top.cst `IO_LOC \"uart_tx\" 69;` `IO_LOC \"uart_rx\" 70;`. iBOM places SW4 at x=164.7 mm next to the HDMI connector J3, matching the UPDATE location."
+        },
+        {
+          "id": "T5",
+          "claim": "Report the board dimensions if Sipeed states them anywhere. If not stated, mark unsupported.",
+          "value": "54.04 mm x 22.55 mm (length x width). Thickness is not stated; Sipeed refers to the 3D file.",
+          "source": "wiki-main",
+          "locator": "'Parameters' table, row 'Size'",
+          "quote": "Size | 22.55mm x 54.04mm | Visit 3D file for more information",
+          "note": "Same numbers in datasheet V1.3 p.8 'Dimension Information': 'Length | 54.04 mm', 'Width | 22.55mm', 'Thickness | Please check the 3D drawing'. The dimension drawing (dimension-drawing) shows 54.04 mm, 22.55 mm, 20.32 mm between the two header rows and 2.54 mm pin pitch. Schematic revision history: v3920 'Shorten PCB width to 888mil' (about 22.56 mm).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "wiki-main Parameters row: \"Size | 22.55mm x 54.04mm | Visit 3D file for more information\". Datasheet V1.3 p.8: \"Length 54.04 mm\", \"Width 22.55mm\", \"Thickness Please check the 3D drawing\". Rendered dimension drawing shows \"54.04 mm\", \"22.55 mm\", \"20.32 mm\", \"2.54 mm\". iBOM pad data agrees: J5 row y=88.22, J6 row y=108.54 (20.32 mm apart), pad pitch 2.54 mm. Schematic-3921 revision table: \"3920 2023/02/22 Shorten PCB width to 888mil\"."
+        },
+        {
+          "id": "T6",
+          "claim": "Report the I/O bank voltage (logic level) of the header pins as stated by Sipeed.",
+          "value": "3.3 V on every header I/O pin (legend lists banks 0, 1, 3, 5 and 6, all VIO = 3.3V). The pins are not 5 V tolerant.",
+          "source": "pin-diagram",
+          "locator": "Legend box at the bottom of the pin diagram image (shown under 'Pin diagram' on the wiki board page)",
+          "quote": "BANK0, VIO=3.3V   BANK1, VIO=3.3V   BANK6, VIO=3.3V   BANK5, VIO=3.3V   BANK3, VIO=3.3V",
+          "note": "Read from the image ('IO' is a subscript); the wiki page states this nowhere in text. Schematic-3921 agrees: VCCO_0, VCCO_1, VCCO_3 and VCCX/VCCO_2/6/7 tie to +3V3; VCCO_4 (pin 44) and VCCO_5 (pin 23) each come from their own ME6211C33 3.3 V regulator (sheet 5). Sipeed example hdmi.cst uses 'IO_TYPE=LVCMOS33 ... BANK_VCCIO=3.3'. Gowin DS226 Table 4-1 absolute maximum: 'I/O Voltage Applied -0.5V 3.75V'. Header also carries 5V (J5 pin 1) and 3V3 (J5 pin 16, J6 pin 19) power pins.",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "Viewed the pin diagram PNG (800x661, HTTP 200). Legend reads \"BANK0, VIO=3.3V\", \"BANK1, VIO=3.3V\", \"BANK6, VIO=3.3V\", \"BANK5, VIO=3.3V\", \"BANK3, VIO=3.3V\". Schematic-3921 sheet 2: pins 3/12/64 \"VCCX/VCCO_2/6/7\", pin 78 \"VCCO_0\", pin 67 \"VCCO_1\", pin 58 \"VCCO_3\" all on \"+3V3\"; sheet 5: U4 \"ME6211C33\" -> \"VCCO_4\", U11 \"ME6211C33\" -> \"VCCO_5\". DS226 Table 4-1: \"I/O Voltage Applied[1] -0.5V 3.75V\". Header power pins confirmed on the drawing: J5 pin 1 \"+5V\", J5 pin 16 \"+3V3\", J6 pin 19 \"+3V3\". The same legend is also printed in datasheet V1.3 p.7 (Pinout), so the wiki image is not the only place it appears."
+        },
+        {
+          "id": "T7",
+          "claim": "Report the on-board peripherals Sipeed lists (HDMI, RGB LED, LEDs, buttons, microSD, audio amplifier and so on) with any part numbers given.",
+          "value": "HDMI connector; 40-pin RGB LCD connector (FPC 0.5 mm, backlight driver LP3320); 6 LEDs (orange, active low, pins 15-20); 1 RGB LED WS2812 (WS2812B-2020, pin 79); 2 user keys S1/S2 (pins 88/87); 1 TF (microSD) slot; PCM audio amplifier MAX98357A (MAX98357AEWL+T) with 2-pin speaker connector; 64 Mbit flash (XT25F64FWOIGT on v3923); clock generator MS5351 (MS5351M, 25 MHz crystal); debugger BL616 (BL616C-50-Q2I-QFN40); 27 MHz oscillator; USB Type-C.",
+          "source": "wiki-main",
+          "locator": "'Parameters' table, rows 'Display interface' through 'Storage'",
+          "quote": "LED | 6 | Low voltage level enable; RGB LED | 1 | WS2812; User key | 2; TF Card Slot | 1; PCM Amplifier | 1 | MAX98357A，for audio driving",
+          "note": "Quote joins five consecutive table rows. Other rows: 'Display interface | · 40Pins RGB lcd connector · HDMI interface', 'Clock generator | MS5351 | Provide extra 3 clocks for FPGA'. Full part numbers come from schematic-3921 and ibom-3921 (U1 WS2812B-2020, IC3 MAX98357AEWL+T, U12 MS5351M, U5 BL616C-50-Q2I-QFN40, U6 LP3320, U7/U8 RCLAMP0524P HDMI ESD, U9/U10 MT3520B buck converters, U4/U11 ME6211C33, J7 Micro_SD_Card_Det). Datasheet V1.3 calls the LCD connector 'MIPI DPI FPC Connector' (parallel RGB, not MIPI DSI).",
+          "firstPass": "confirmed",
+          "secondPass": "holds",
+          "secondPassEvidence": "wiki-main Parameters rows: \"LED | 6 | Low voltage level enable\", \"RGB LED | 1 | WS2812\", \"User key | 2\", \"TF Card Slot | 1\", \"PCM Amplifier | 1 | MAX98357A，for audio driving\", \"Display interface | · 40Pins RGB lcd connector · HDMI interface\", \"Clock generator | MS5351\". Part numbers confirmed in schematic-3921 text and decoded iBOM: U1 \"WS2812B-2020\", IC3 \"MAX98357AEWL+T\", U12 \"MS5351M\", Y1 \"25MHz\", U5 \"BL616C-50-Q2I-QFN40\", U6 \"LP3320\", U7/U8 \"RCLAMP0524P\", U9/U10 \"MT3520B\", U4/U11 \"ME6211C33\", J7 \"Micro_SD_Card_Det\", J2 \"FPC-40-0.5mm\", J4 \"Conn_01x02_Male\", J1 \"USB_C_Receptacle_USB2.0\". Pins confirmed on the drawing: LEDs \"PIN15_SYS_LED0\"..\"PIN20_SYS_LED5\" through 510R to +3V3, \"PIN79_WS2812\", \"PIN88_MODE0_KEY1\", \"PIN87_MODE1_KEY2\". U2 \"XT25F64FWOIGT\" confirmed on schematic-3923."
+        }
+      ],
+      "conflictsBetweenSources": [
+        "MS5351 clock count: wiki-main says 'Provide extra 3 clocks for FPGA' and wiki-unbox says 'MS5351 can generate 3 clock output' (schematic-3921 agrees: CLK0/CLK1/CLK2 to FPGA pins 10/11/13), but datasheet-v13 page 1 says 'External PLL IC Provides 2-way Accurate Clock'.",
+        "FPGA part number spelling: wiki-main and Sipeed's example .cst files write 'GW2AR-LV18QN88C8/I7'; schematic-3921, schematic-3923 and ibom-3921 write 'GW2AR-LV18-QN88C8/I7' (extra hyphen); the function diagram image on the wiki page is captioned 'GA2AR-LV18' (typo); datasheet-v13 only says 'GW2AR-18'.",
+        "wiki-led describes the wrong board in two sentences: 'crystal oscillator on the Primer 20K core board is 27MHZ' and 'According to Schematic of core board' linking to https://dl.sipeed.com/fileList/TANG/Primer_20K/02_Schematic/. The values (27 MHz, pin 4) are correct for the Nano 20K per schematic-3921, but the link on that page is not the Nano 20K schematic.",
+        "Header pin order, litex-platform versus Sipeed: litex lists J5 pin 3 = FPGA 75 and J6 pin 3 = FPGA 76, and J6 pins 10/11 = FPGA 26/25. Sipeed's pin-diagram and schematic-3921 both show J5 pin 3 = 76, J6 pin 3 = 75, J6 pin 10 = 25, J6 pin 11 = 26. Use Sipeed's order.",
+        "I/O standard, litex-platform versus Sipeed: litex declares HDMI 'hdp' (pin 26) and 'cec' (pin 25) as LVCMOS18; Sipeed's pin-diagram marks those pins (IOB6B/IOB6A, BANK5) VIO=3.3V and schematic-3921 powers VCCO_5 from an ME6211C33 3.3 V regulator.",
+        "Bank labelling of header pins 41 and 42: pin-diagram colours IOB43A/IOB42B as BANK5 and its legend has no BANK4 entry; the FPGA symbol in schematic-3921 places pins 35-42 in BANK4 (supply VCCO_4). Both supplies are 3.3 V, so the logic level is unaffected.",
+        "Ball name of FPGA pin 31: pin-diagram labels it 'IOB29A'; the FPGA symbol in schematic-3921 labels pin 31 'IOB18A' (and pin 30 'IOR14B' where the diagram says 'IOB14B'). The pin numbers agree; only the ball names differ.",
+        "Flash part identity by revision: schematic-3921 and ibom-3921 label U2 only '64Mbit Flash'; schematic-3923 labels U2 'XT25F64FWOIGT'. Sipeed does not state which flash part is fitted on v3921/v3922 boards.",
+        "Audio wording: datasheet-v13 says 'Mono Audio CODEC & PA Onboard for Speaker'; wiki-main says 'PCM Amplifier | 1 | MAX98357A' and schematic-3921 sheet 3 shows only a MAX98357AEWL+T I2S amplifier (playback only, no codec or microphone input).",
+        "Net names differ between board revisions for the BL616 SPI link: schematic-3921 names pins 75/76/86 'PIN75_HSPI_DIR', 'PIN76_HSPI_DAT', 'PIN86_HSPI_CSN'; schematic-3923 names them 'PIN75_SPI_MISO', 'PIN76_SPI_MOSI', 'PIN86_SPI_DIR'. Both schematic PDFs were re-issued on 2026-10-28 with corrected net labels (see the two update notes), so copies downloaded before that date may show different labels.",
+        "Folder naming: the 3_Bit_number_map/v3923 folder contains a file named 'Tang_Nano_20K_3920_ibom.html' (file name says 3920 inside the v3923 folder; not opened). The wiki's rendered board photos are also named '3920' and show 'v3920' silkscreen, while the published current schematics are 3921 and 3923."
+      ],
+      "alsoWorthKnowing": [
+        "I/O pins are 3.3 V only and not 5 V tolerant, while the header carries a 5V pin (J5 pin 1, top right in the pin diagram) right next to I/O pins. [gowin-ds226, Table 4-1 Absolute Max. Ratings] \"I/O Voltage Applied -0.5V 3.75V\". [datasheet-v13, p.9 Precautions] \"Please do not let the actual working voltage of GPIO exceed the rated value, otherwise it will cause permanent damage to PCBA\". Power input per datasheet-v13 p.3: \"Via USB-C：5V±10% 0.5A\".",
+        "Most header pins are already wired to on-board parts, so they are not free. [datasheet-v13, p.2] says \"IO Fanout 2x20P 2.54mm DIP Pin Headers with 34 free IOs\", but [schematic-3921, sheet 2, J5/J6] header nets include \"PIN15_SYS_LED0\", \"PIN85_SDIO_D1\", \"PIN80_SDIO_D2\", \"PIN56_I2S_BCLK\", \"PIN51_PA_SD/EN\", \"PIN79_WS2812\", \"PIN53_EDID_CLK\", \"PIN27_LCD_B7\", and the pin-diagram 'Onboard component' column shows the same sharing. Pins 75, 76 and 86 also run to the BL616. In the v3921 schematic only pins 71, 72, 73 and 74 appear to have no on-board connection.",
+        "LEDs are active low and buttons are active high. [wiki-main, Parameters] \"LED | 6 | Low voltage level enable\" (schematic-3921 sheet 4: each LED goes to +3V3 through 510R, FPGA pins 15-20, so drive the pin low to light it). Buttons S1/S2 are FPGA pins 88/87, pulled to GND by 1K and connected to +3V3 through 330R when pressed; the same pins are the FPGA MODE0/MODE1 pins: nets \"PIN88_MODE0_KEY1\" and \"PIN87_MODE1_KEY2\". [example-repo, hdmi/src/hdmi.cst] `IO_PORT \"I_key\" IO_TYPE=LVCMOS33 PULL_MODE=DOWN SINGLE_RESISTOR=ON BANK_VCCIO=3.3;`",
+        "The HDMI port and the 40-pin RGB LCD connector share FPGA pins, so they cannot be used independently. [schematic-3921, sheet 7 DISPLAY] LCD connector nets \"PIN33_LCD_G6\", \"PIN34_LCD_G5\", \"PIN35_LCD_G4\", \"PIN36_LCD_G3\", \"PIN37_LCD_G2\", \"PIN38_LCD_R7\", \"PIN39_LCD_R6\", \"PIN40_LCD_R5\" are the HDMI pairs DVI_TXC_P/N, DVI_TX0_P/N, DVI_TX1_P/N, DVI_TX2_P/N. HDMI HPD is on \"PIN26_LCD_VS\" and CEC on \"PIN25_LCD_HS\"; LCD_INIT0..3 are on the LED pins 18, 19, 20, 17.",
+        "A design loaded to SRAM is lost at power-off; it must be written to the external flash to run at power-on, and the serial port must be closed while programming. [wiki-led, 'Burn into Flash'] \"Burnning into sram is used for verifying biststream, but can't store program. If we want to run application at startup, we need to burn into flash.\" [example-repo, README.md, section 'uart'] \"FPGA can not be burned when the serial port is opened.\"",
+        "The Gowin IDE project must use the exact device and the 'C' device version, or the build will not match the board. [wiki-led, 'New Project'] \"Select Device we choose GW2AR-LV18QN88C8/I7, use filter like below to help us choose device more easily. Note that the Device is GW2AR-18C.\" [datasheet-v13, p.3 Software Overview] \"Support Gowin IDE(Version>1.9.8)\"."
+      ],
+      "secondPassNotes": [
+        "DECISION NEEDED - header position of FPGA pins 25 and 26 is contradicted inside Sipeed's own documents, not only by LiteX. Schematics 3920, 3921 and 3923 (J6 pin 10 = \"PIN25_LCD_HS\", pin 11 = \"PIN26_LCD_VS\") and the current pin diagram put 25 before 26. Sipeed's PCB silkscreen prints \"26\" at J6 position 10 and \"25\" at position 11: (a) v3921 iBOM bottom silkscreen, rendered next to the pads, reads from pin 1: 73 74 75 85 77 15 16 27 28 26 25 29 30 31 17 20 19 18 3V3 GND; (b) the v3921 board photo in datasheet V1.3 p.4; (c) page 2 of https://dl.sipeed.com/fileList/TANG/Nano_20K/3_Bit_number_map/v3921/Tang_Nano_20K_3921-Assembly.pdf and of .../v3923/Tang_Nano_20K_3923-Assembly.pdf. LiteX's J6 order \"26 25\" matches the printed silkscreen. The first pass's instruction \"Use Sipeed's order\" is therefore not settled for these two pins; the documents cannot say which is electrically right. Flag J6 positions 10/11 as conflicting until checked with a continuity test on a real board.",
+        "History that explains the conflict: datasheet V1.1 pinout (https://dl.sipeed.com/fileList/TANG/Nano_20K/1_Datasheet/Sipeed%20Tang%20Nano%2020K%20Datasheet%20V1.1-en_US.pdf p.7) listed the left column as 72, 73, 74, 85, 77, 15, 16, 27, 28, 26, 25 and the right column pin 3 as 75. Datasheet V1.3 changelog says \"Fixed the issue of pinout picture\" and the picture now reads 73, 74, 75, ... 28, 25, 26 and right pin 3 = 76. https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/v3921_3922/readme.txt says \"A silkscreen labeling error on the bot side of the PCB was also corrected.\" for v3922, without naming the label. The first pass did not cite this readme.",
+        "On pins 75/76 the first pass is right and LiteX is wrong for current boards: v3921 silkscreen (iBOM, photo, assembly drawing) shows \"76\" at J5 position 3 and \"75\" at J6 position 3, matching the schematic and pin diagram. LiteX's order matches only the old v3920 silkscreen and the V1.1 pinout.",
+        "The board renders on the wiki page (tang_nano_20k_3920_top.png / _bot.png) show v3920 silkscreen with wrong numbers, which matters for a visual site: bottom render reads J6 positions 1-3 as 72, 73, 76 (schematic: 73, 74, 75), J5 position 3 as 75 (schematic: 76), J5 positions 17/18 as 75, 74 (schematic: 72, 71), and \"75\" appears twice. Schematic-3921 revision table: \"3921 2023/03/27 Fix some Silkscreen issuses\". Any 3D model or image taken from the v3920 render will print labels that contradict the pinout table. The first pass noted the v3920 naming but not that the printed numbers are wrong.",
+        "The file Tang_Nano_20K_3920_ibom.html inside 3_Bit_number_map/v3923 was not opened by the first pass. I decoded it: metadata title \"Tang_Nano_20K_3920\", date \"2023-02-24 18:22:54\", 230 footprints. It is a v3920 iBOM, so Sipeed publishes no v3923 iBOM; do not cite it as v3923 data.",
+        "LiteX differs from Sipeed in one more place the first pass did not list: HDMI DDC is declared `Subsignal(\"sda\", Pins(\"53\"))`, `Subsignal(\"scl\", Pins(\"52\"))`, while schematic-3921 has \"PIN53_EDID_CLK\" and \"PIN52_EDID_DAT\" and the pin diagram labels 53 EDID_CLK, 52 EDID_DAT. The source note 'two header positions and one I/O standard' undercounts.",
+        "The word NOR has a primary source the first pass listed but did not open: XTX_SPI_NOR_XT25F64F_Rev 1.0.pdf in Sipeed's 6_Chip_manual folder, p.1 \"Quad IO Serial NOR Flash\", p.2 \"64M -bit Serial Flash\", \"Rev 1.0 Dec 8, 2021\". It applies to the XT25F64FWOIGT named on schematic-3923. For v3921 the schematic still says only \"64Mbit Flash\"; the board photo in the pin diagram shows an XTX-marked chip but the marking is too low-resolution to quote.",
+        "Chip datasheet variant mismatch to keep in the source log: Sipeed's 6_Chip_manual folder holds \"MAX98357AETE+T_2021-01-06.PDF\" (TQFN ordering code), while the schematic and iBOM fit \"MAX98357AEWL+T\" with footprint \"BGA9C40P3X3_144X135X69\" (WLP). Same chip family, different package.",
+        "Net-name differences between revisions are wider than the first pass listed: schematic-3923 also renames \"PIN71_HSPI_DIN0\"..\"PIN74_HSPI_DIN3\" to \"PIN71_HSPI_D0\"..\"PIN74_HSPI_D3\" and \"PIN53_EDID_CLK\"/\"PIN52_EDID_DAT\" to \"PIN53_DCD_CLK\"/\"PIN52_DCD_DAT\". Connectivity on the header is the same.",
+        "Supply detail not mentioned by the first pass and relevant to a beginner page: the WS2812 (U1 VDD) and the MAX98357A (IC3 VDD) are powered from \"+5V\", not 3.3 V, on schematic-3921 sheets 4 and 3; their signal pins (79, and 51/54/55/56) are still 3.3 V FPGA I/O.",
+        "Datasheet V1.3 p.7 pinout is not identical to the wiki PNG: the PDF version adds 'Onboard component' labels HSPI_DIN2, HSPI_DIN3, HSPI_DIR (pins 73, 74, 75), HSPI_DAT (76), HSPI_CSN (86), HSPI_DIN1, HSPI_DIN0 (72, 71) that the wiki image omits. Pin order and legend are the same in both.",
+        "Additional Sipeed primary sources found and worth adding to the source list: v3921_3922/readme.txt; the two Assembly PDFs (v3921, v3923); archived schematics https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/archived/Tang_Nano_20K_3920_Schematics.pdf (Rev 1.1c, re-plotted 2026-10-28) and Tang_Nano_20K_3850_Schematics.pdf; datasheet V1.0 and V1.1 PDFs; 5_3D_file folder (v3850, v3920, v3921 only, no v3923). All returned HTTP 200 except the V1.1 PDF, which timed out once and succeeded on retry.",
+        "No fact was found wrong. All seven first-pass quotes were located verbatim or, for T2 and T6, as labels on a rendered drawing or image. No fact was marked unsupported by the first pass, so there was nothing to re-source."
+      ]
+    }
+  }
+}
