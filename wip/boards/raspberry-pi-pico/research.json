@@ -1,0 +1,2846 @@
+{
+  "board": "raspberry-pi-pico",
+  "checkedOn": "2026-11-24",
+  "about": "Research for the Raspberry Pi Pico, Rev3 bare board (castellated pins, no headers fitted) with the RP2040, as described by Raspberry Pi's Pico datasheet release 22; Pico H (headers fitted) is a variant note.",
+  "sources": {
+    "pico-product-brief": {
+      "label": "Raspberry Pi Pico product brief (RP-008308-DS)",
+      "publisher": "Raspberry Pi Ltd (published January 2021 by Raspberry Pi Trading Ltd)",
+      "url": "https://pip.raspberrypi.com/documents/RP-008308-DS",
+      "kind": "product-page",
+      "covers": "Stands in for the raspberrypi.com product page, which refuses scripted requests. Summary specification (form factor, CPU, memory, input power, operating temperature, production lifetime) and the physical-specification drawing.",
+      "resolved": true,
+      "linkNote": "HTTP 200, redirects to RP-008308-DS-1-pico-product-brief.pdf, 631,165 bytes, 6 pages, cover says 'Published in January 2021'. https://www.raspberrypi.com/products/raspberry-pi-pico/ returned HTTP 403 to a script today."
+    },
+    "pico-docs": {
+      "label": "Pico-series documentation source, about_pico.adoc (branch master)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc",
+      "kind": "user-guide",
+      "covers": "Model and variant names (Pico, Pico H), debug connector place and type (Table 3), board layout description, pin-function summary, resource links with PIP IDs, design-file grant for Pico and Pico H.",
+      "resolved": true,
+      "linkNote": "Blob page HTTP 200; raw file (raw.githubusercontent.com/raspberrypi/documentation/master/...) HTTP 200, 34,446 bytes, 571 lines. The develop branch blob is HTTP 404. Line numbers below are of the raw file; view them on GitHub with ?plain=1#L<n>."
+    },
+    "pico-datasheet": {
+      "label": "Raspberry Pi Pico Datasheet, release 22 (RP-008307-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008307-DS",
+      "kind": "datasheet",
+      "covers": "Identity and key features, design-file grant (1.1), mechanical drawing (Figure 3), pinout (Figure 2), pin numbering (Figure 4), photo of both sides (Figure 1), named pins and internal GPIOs (2.1), SMT footprint (Figure 5), recommended operating conditions (2.3), applications information (4.x), ordering (Appendix A), schematic (Appendix B), component locations (Appendix C), release history (Appendix D).",
+      "resolved": true,
+      "linkNote": "HTTP 200, redirects to RP-008307-DS-3-pico-datasheet.pdf, 18,120,505 bytes, 31 PDF pages. Colophon: Release 22, Build date 19/11/2026, build version d9d02bdfeecd. Printed page numbers are PDF page minus 1; locators below give the printed page. Figures are outlined vector art or photos: read from renders at 130 to 600 dpi."
+    },
+    "rp2040-datasheet": {
+      "label": "RP2040 Datasheet, release 13 (RP-008371-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008371-DS",
+      "kind": "datasheet",
+      "covers": "Chip authority: GPIO function table (1.4.3 Table 2), pin types and reset state (5.5.2 Tables 635 and 636), absolute maximum ratings (Table 643), IO characteristics and total GPIO current (Table 646), drive strength explanation (5.5.3.5), power supply ranges (Table 655), boot sequence (2.8.1), GPIO interrupts (2.19.3), PWM channel mapping (4.5.2), clock limits, package marking (5.1.3), errata RP2040-E5 and RP2040-E6 (Appendix B.5.4, B.4.1).",
+      "resolved": true,
+      "linkNote": "HTTP 200, redirects to RP-008371-DS-2-rp2040-datasheet.pdf, 6,780,766 bytes, 615 PDF pages, text layer present. Colophon: Release 13, Build date 19/11/2026. Printed page = PDF page minus 1; locators give the printed page."
+    },
+    "pico-design-files": {
+      "label": "Pico design files RPi-Pico-R3-PUBLIC-20200119 (RP-008379-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008379-DS",
+      "kind": "schematic",
+      "covers": "Bill of materials (part numbers for every fitted part), schematic PDF (same Rev 3 sheet as datasheet Appendix B), licence grant for the design files.",
+      "resolved": true,
+      "linkNote": "HTTP 200, redirects to RP-008379-DS-1-RPi-Pico-R3-PUBLIC-20200119.zip, 651,151 bytes. Contents listed before extracting: LICENSE.txt (679 B), RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf (1 page), RPI-PICO-R3-PUBLIC.DSN, RPI-PICO-R3a-PUBLIC.brd (Allegro, not opened), RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx (sheet BOM, 28 item rows)."
+    },
+    "pico-pinout": {
+      "label": "Raspberry Pi Pico R3 A4 pinout (RP-008309-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008309-DS",
+      "kind": "pinout",
+      "covers": "Visual cross-check of pin order, main functions and default buses; identical in content to datasheet Figure 2.",
+      "resolved": true,
+      "linkNote": "HTTP 200, redirects to RP-008309-DS-1-Pico-R3-A4-Pinout.pdf, 386,050 bytes, 1 page, vector art; the only text layer is the legend."
+    },
+    "pico-step": {
+      "label": "Raspberry Pi Pico STEP model, Pico-R3-step (RP-008311-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008311-DS",
+      "kind": "other",
+      "covers": "3D model for part centres, footprints and heights (the file the builder runs tools/positions/step.py on).",
+      "resolved": true,
+      "linkNote": "HTTP 200, redirects to RP-008311-DS-1-Pico-R3-step.zip, 266,009 bytes. Contents: Pico-R3.step (1,721,174 B) and __MACOSX/._Pico-R3.step. No licence file inside. STEP header: FILE_DESCRIPTION 'STEP AP203', FILE_NAME 'PICO.STEP' 2021-01-22, 'SolidWorks 2021'. Read with cadquery-ocp (STEPCAFControl_Reader) today."
+    },
+    "pico-fritzing": {
+      "label": "Raspberry Pi Pico Fritzing part, Pico-R3-Fritzing (RP-008310-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008310-DS",
+      "kind": "other",
+      "covers": "Machine-readable pin order cross-check only (descriptions contain typos).",
+      "resolved": true,
+      "linkNote": "HTTP 200, redirects to RP-008310-DS-1-Pico-R3-Fritzing.zip, 23,469 bytes: Pico-R3-Fritzing.fzpz, which holds part.rpi_pico-tht_1.fzp (43 connectors) and three SVGs. No licence text in the part."
+    },
+    "pico-sdk-board-header": {
+      "label": "pico-sdk board header boards/pico.h (branch master)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico.h",
+      "kind": "code",
+      "covers": "Default UART, I2C and SPI pins, LED pin, flash size, SMPS mode, VBUS and VSYS sense pins as the C/C++ SDK uses them.",
+      "resolved": true,
+      "linkNote": "Blob page HTTP 200; raw file HTTP 200, 2,298 bytes, 97 lines. Line 4: 'SPDX-License-Identifier: BSD-3-Clause'."
+    },
+    "pico-sdk-platform-defs": {
+      "label": "pico-sdk RP2040 platform defaults, hardware/platform_defs.h (branch master)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/rp2040/hardware_regs/include/hardware/platform_defs.h",
+      "kind": "code",
+      "covers": "The system clock the SDK sets by default on RP2040.",
+      "resolved": true,
+      "linkNote": "Blob page HTTP 200; raw file HTTP 200, 4,540 bytes."
+    },
+    "python-sdk-book": {
+      "label": "Raspberry Pi Pico-series Python SDK (RP-008355-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008355-DS",
+      "kind": "user-guide",
+      "covers": "Raspberry Pi's own MicroPython guide: pin numbers in MicroPython code, the LED name, and MicroPython's default UART, I2C and SPI pins.",
+      "resolved": true,
+      "linkNote": "HTTP 200, redirects to RP-008355-DS-1-raspberry-pi-pico-python-sdk.pdf, 2,281,173 bytes, 54 PDF pages, build-date 2024-12-04. Listed on PIP category 610."
+    },
+    "pip-category": {
+      "label": "Product Information Portal, category Raspberry Pi Pico (610)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/categories/610-raspberry-pi-pico",
+      "kind": "repository",
+      "covers": "Which documents exist for the Pico and their update dates; the order codes for the category.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 46,593 bytes. Lists 9 documents: pico-datasheet (updated 20 Nov 2026), pico-product-brief, Pico-R3-A4-Pinout, Pico-R3-Fritzing, Pico-R3-step, raspberry-pi-pico-c-sdk (10 Sep 2026), raspberry-pi-pico-python-sdk, RPi-Pico-R3-PUBLIC-20200119, VGA-KiCAD (22 Jul 2026); the rest updated 6 Oct 2025."
+    },
+    "docs-licence": {
+      "label": "Raspberry Pi documentation repository LICENSE.md",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/documentation/blob/master/LICENSE.md",
+      "kind": "other",
+      "covers": "Licence of the about_pico.adoc text.",
+      "resolved": true,
+      "linkNote": "Blob page HTTP 200; raw file HTTP 200, 18,771 bytes."
+    },
+    "pico-sdk-licence": {
+      "label": "pico-sdk LICENSE.TXT",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/LICENSE.TXT",
+      "kind": "other",
+      "covers": "Licence of the pico-sdk headers cited here.",
+      "resolved": true,
+      "linkNote": "Blob page HTTP 200; raw file HTTP 200, 1,489 bytes, 3-clause BSD text."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The board is the Raspberry Pi Pico, made by Raspberry Pi Ltd, built around the RP2040 microcontroller.",
+      "value": "Name: Raspberry Pi Pico. Maker: Raspberry Pi Ltd. Main chip: RP2040.",
+      "source": "pico-datasheet",
+      "locator": "p. 3, section 1 'About Raspberry Pi Pico', first sentence; colophon p. 1 (PDF page 2)",
+      "quote": "Raspberry Pi Pico is a microcontroller board based on the Raspberry Pi RP2040 microcontroller chip. / ©︎ 2022-2026 Raspberry Pi Ltd"
+    },
+    {
+      "id": "F2",
+      "claim": "The variant modelled is the Rev3 board, the one drawn and photographed throughout the datasheet.",
+      "value": "Rev3 (schematic title block: Ref RPI-PICO, Rev 3, Friday, January 15, 2021).",
+      "source": "pico-datasheet",
+      "locator": "p. 3 Figure 1 caption; p. 25 Appendix B Figure 19 caption and title block (read from 600 dpi render)",
+      "quote": "Figure 1. The Raspberry Pi Pico Rev3 board. / Figure 19. The Raspberry Pi Pico Rev3 board schematic. / Title Raspberry Pi Pico | Ref RPI-PICO | Rev 3 | Date: Friday, January 15, 2021"
+    },
+    {
+      "id": "F3",
+      "claim": "The bare Pico has no wireless and no pre-soldered headers; the Pico H is the same board with pins fitted.",
+      "value": "Pico: Wireless No, Headers No. Pico H: Wireless No, Headers Yes (presoldered).",
+      "source": "pico-docs",
+      "locator": "Table 'Raspberry Pi Pico variants' (pico1-variants), raw lines 80-92",
+      "quote": "|Raspberry Pi *Pico* |No |No / |Raspberry Pi *Pico H* |No |Yes (presoldered)"
+    },
+    {
+      "id": "F4",
+      "claim": "Pico and Pico H have identical hardware; they differ only in pre-soldered header pins and the style of the debug connector.",
+      "value": "Pico H = Pico + presoldered headers + keyed 3-pin JST-style debug connector.",
+      "source": "pico-docs",
+      "locator": "Section 'Non-wireless Raspberry Pi Pico boards', raw line 119; Table 3 (debug), raw lines 506-508",
+      "quote": "Both boards offer identical hardware capabilities, with the only physical differences being the presence of presoldered header pins on Raspberry Pi Pico H, and the style of the debug connector at the bottom of the boards. / |Raspberry Pi *Pico H* and *Pico 2 with headers* |Bottom edge of the board |Keyed three-pin connector (JST-style)"
+    },
+    {
+      "id": "F5",
+      "claim": "The documentation calls the first-generation board 'Pico 1' and lists Pico and Pico H with RP2040, 264 kB memory and 2 MB storage.",
+      "value": "Alias: Pico 1. Models rows: Raspberry Pi Pico H | RP2040 | 264 kB | 2 MB; Raspberry Pi Pico | RP2040 | 264 kB | 2 MB.",
+      "source": "pico-docs",
+      "locator": "raw line 5; Models table raw lines 62-70",
+      "quote": "* <<pico1>> (Pico 1) / | Raspberry Pi Pico H | RP2040 | 264 kB | 2 MB / | Raspberry Pi Pico | RP2040 | 264 kB | 2 MB"
+    },
+    {
+      "id": "F6",
+      "claim": "The Product Information Portal lists five order codes for the Raspberry Pi Pico category.",
+      "value": "SC0915, SC0916, SC0917, SC0932, SC1023 (the page does not say which code is which variant).",
+      "source": "pip-category",
+      "locator": "Category header under the title",
+      "quote": "Raspberry Pi Pico SC0915, SC0916, SC0917, SC0932, SC1023"
+    },
+    {
+      "id": "F7",
+      "claim": "The RP2040 has two Arm Cortex-M0+ cores running at up to 133 MHz.",
+      "value": "Dual-core Arm Cortex-M0+, up to 133 MHz.",
+      "source": "pico-datasheet",
+      "locator": "p. 3, RP2040 headline features",
+      "quote": "Dual-core cortex M0+ at up to 133 MHz"
+    },
+    {
+      "id": "F8",
+      "claim": "The RP2040 has 264 kB of SRAM.",
+      "value": "264 kB SRAM.",
+      "source": "pico-datasheet",
+      "locator": "p. 3, RP2040 headline features",
+      "quote": "264 kB multi-bank high performance SRAM"
+    },
+    {
+      "id": "F9",
+      "claim": "The board carries 2 MB of flash memory for programs.",
+      "value": "2 MB QSPI flash.",
+      "source": "pico-datasheet",
+      "locator": "p. 3 key features; p. 19 section 4.1",
+      "quote": "RP2040 microcontroller with 2 MB Flash / The on-board 2 MB QSPI Flash can be (re)programmed either using the Serial Wire Debug port or by the special USB Mass Storage Device mode."
+    },
+    {
+      "id": "F10",
+      "claim": "The C/C++ SDK configures the Pico with 2 MB of flash.",
+      "value": "PICO_FLASH_SIZE_BYTES = 2 MB.",
+      "source": "pico-sdk-board-header",
+      "locator": "pico.h lines 75-78",
+      "quote": "#define PICO_FLASH_SIZE_BYTES (2 * 1024 * 1024)"
+    },
+    {
+      "id": "F11",
+      "claim": "The GPIO pins work at 3.3 V; the level is fixed by the on-board 3.3 V supply.",
+      "value": "3.3 V logic, fixed.",
+      "source": "pico-datasheet",
+      "locator": "p. 19 section 4.2 General purpose I/O; p. 3 'NOTE Pico IO voltage is fixed at 3.3 V'",
+      "quote": "The Raspberry Pi Pico’s GPIO is powered from the on-board 3.3 V rail and is therefore fixed at 3.3 V."
+    },
+    {
+      "id": "F12",
+      "claim": "The board is 51 mm long and 21 mm wide, a single-sided PCB 1 mm thick, with the micro-USB port overhanging one short edge.",
+      "value": "51 x 21 mm, PCB 1 mm thick, parts on one side.",
+      "source": "pico-datasheet",
+      "locator": "p. 6 section 2 Mechanical specification, first sentence",
+      "quote": "The Raspberry Pi Pico is a single sided 51×21 mm 1 mm thick PCB with a micro-USB port overhanging the top edge and dual castellated/through-hole pins around the remaining edges."
+    },
+    {
+      "id": "F13",
+      "claim": "The board brings out 26 GPIO pins at 3.3 V; 23 are digital only and 3 can read analog voltages.",
+      "value": "26 GPIO: 23 digital-only, 3 ADC-capable.",
+      "source": "pico-datasheet",
+      "locator": "p. 3 key features",
+      "quote": "Exposes 26 multi-function 3.3 V General Purpose I/O (GPIO) / 23 GPIO are digital-only and 3 are ADC capable"
+    },
+    {
+      "id": "F14",
+      "claim": "The RP2040 offers 2 UARTs, 2 I2C, 2 SPI, 16 PWM channels, a 12-bit 500 ksps ADC and 8 PIO state machines.",
+      "value": "2 x UART, 2 x I2C, 2 x SPI, 16 x PWM channels, 1 timer with 4 alarms, 1 real time counter, 2 PIO blocks with 8 state machines, 12-bit 500 ksps ADC.",
+      "source": "pico-datasheet",
+      "locator": "p. 4, RP2040 headline features (continued)",
+      "quote": "12-bit 500 ksps Analogue to Digital Converter (ADC) / 2 × UART, 2 × I2C, 2 × SPI, 16 × PWM channels / 1 × Timer with 4 alarms, 1 × Real Time Counter / 2 × Programmable IO (PIO) blocks, 8 state machines total"
+    },
+    {
+      "id": "F15",
+      "claim": "Power, data and reprogramming go through a micro-USB B port; the RP2040 has USB 1.1 for device or host use.",
+      "value": "Micro-USB B; USB 1.1 device or host.",
+      "source": "pico-datasheet",
+      "locator": "p. 3 key features",
+      "quote": "Micro-USB B port for power and data (and for reprogramming the Flash) / On-board USB1.1 (device or host)"
+    },
+    {
+      "id": "F16",
+      "claim": "The board has a 3-pin Arm Serial Wire Debug (SWD) port.",
+      "value": "3-pin SWD.",
+      "source": "pico-datasheet",
+      "locator": "p. 3 key features",
+      "quote": "3-pin ARM Serial Wire Debug (SWD) port"
+    },
+    {
+      "id": "F17",
+      "claim": "The board has no wireless radio.",
+      "value": "Wireless: No.",
+      "source": "pico-docs",
+      "locator": "Table 'Raspberry Pi Pico variants', raw lines 86-88",
+      "quote": "|Raspberry Pi *Pico* |No |No"
+    },
+    {
+      "id": "F18",
+      "claim": "The product brief gives the summary specification: 21 x 51 mm, dual-core Cortex-M0+ at 133 MHz, 264 KB SRAM and 2 MB flash, 26 GPIO with 3 analog inputs, input power 1.8 to 5.5 V DC, -20 to +85 degC.",
+      "value": "Form factor 21 mm x 51 mm; CPU Dual-core Arm Cortex-M0+ @ 133MHz; Memory 264KB on-chip SRAM, 2MB on-board QSPI Flash; Interfacing 26 GPIO pins including 3 analogue inputs; Input power 1.8-5.5V DC; Operating temperature -20 degC to +85 degC.",
+      "source": "pico-product-brief",
+      "locator": "p. 3 'Specification'",
+      "quote": "Form factor: 21 mm × 51 mm / CPU: Dual-core Arm Cortex-M0+ @ 133MHz / Memory: 264KB on-chip SRAM; 2MB on-board QSPI Flash / Interfacing: 26 GPIO pins, including 3 analogue inputs / Input power: 1.8–5.5V DC / Operating temperature: -20°C to +85°C"
+    },
+    {
+      "id": "F19",
+      "claim": "The board as sold is green with gold-coloured castellated pads and white printing.",
+      "value": "Mask green; pads gold-coloured; silkscreen white.",
+      "source": "pico-datasheet",
+      "locator": "p. 3 Figure 1, both photos (embedded images 800 x 1600 px, viewed full size)",
+      "quote": "Figure 1. The Raspberry Pi Pico Rev3 board. (photo: green board, gold castellated pads, white legend 'Raspberry Pi Pico © 2020')"
+    },
+    {
+      "id": "F20",
+      "claim": "In MicroPython a pin is named by its GPIO number: GP2 is Pin(2) and GP26 is 26.",
+      "value": "code = GPIO number (GP2 -> 2, GP26 -> 26).",
+      "source": "python-sdk-book",
+      "locator": "p. 15 section 3.3 ADC (PDF page 16); p. 16 section 3.4 Interrupts (PDF page 17)",
+      "quote": "adc = machine.ADC(26) # Connect to GP26, which is channel 0 / p2 = Pin(2, Pin.IN, Pin.PULL_UP) ... It should print out something when GP2 has a falling edge."
+    },
+    {
+      "id": "F21",
+      "claim": "The C/C++ SDK also uses GPIO numbers: the LED, wired to GPIO25, is pin 25.",
+      "value": "PICO_DEFAULT_LED_PIN 25.",
+      "source": "pico-sdk-board-header",
+      "locator": "pico.h lines 33-36",
+      "quote": "#define PICO_DEFAULT_LED_PIN 25"
+    },
+    {
+      "id": "F22",
+      "claim": "The header's physical pin numbers are not the GPIO numbers; Figure 4 gives the physical numbering and Figure 2 the GPIO allocation.",
+      "value": "Physical pin numbers 1-40 (Figure 4) differ from GPIO numbers (Figure 2), e.g. pin 21 is GP16, pin 31 is GP26.",
+      "source": "pico-datasheet",
+      "locator": "p. 7 Note under Figure 4",
+      "quote": "The physical pin numbering is shown in Figure 4, for the pin allocation see Figure 2 or the full Raspberry Pi Pico schematics in Appendix B. Pico schematic."
+    },
+    {
+      "id": "F23",
+      "claim": "Pins 1 to 20 run down the left edge from the USB end and pins 21 to 40 run up the right edge, so pin 40 sits beside the USB port at top right.",
+      "value": "Left column top to bottom: 1..20. Right column top to bottom: 40..21. SWD pads at the bottom edge labelled D1, D2, D3 left to right.",
+      "source": "pico-datasheet",
+      "locator": "p. 7 Figure 4 (pin numbering), read from 130 and 400 dpi renders",
+      "quote": "Figure 4 labels, left column top to bottom: '1' '2' ... '20'; right column top to bottom: '40' '39' ... '21'; bottom edge: 'D1' 'D2' 'D3'; note 'TP1-6 ARE ON REVERSE SIDE'"
+    },
+    {
+      "id": "F24",
+      "claim": "Pin 1 (left row, counted down from the USB end) is GP0; the board prints 'GP0' on the underside; in code it is 0.",
+      "value": "pin 1 | name GP0 | printed GP0 | code 0",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '1' 'GP0' 'SPI0 RX' 'I2C0 SDA' 'UART0 TX'; Figure 1 underside: 'GP0'; Appendix B J0 pin 1: GPIO0; Figure 1 top side prints '1' beside this pin"
+    },
+    {
+      "id": "F25",
+      "claim": "Pin 2 (left row, counted down from the USB end) is GP1; the board prints 'GP1' on the underside; in code it is 1.",
+      "value": "pin 2 | name GP1 | printed GP1 | code 1",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '2' 'GP1' 'SPI0 CSn' 'I2C0 SCL' 'UART0 RX'; Figure 1 underside: 'GP1'; Appendix B J0 pin 2: GPIO1; Figure 1 top side prints '2' beside this pin"
+    },
+    {
+      "id": "F26",
+      "claim": "Pin 3 (left row, counted down from the USB end) is GND; the board prints 'GND' on the underside.",
+      "value": "pin 3 | name GND | printed GND | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '3' 'GND'; Figure 1 underside: 'GND'; Appendix B J0 pin 3: ground"
+    },
+    {
+      "id": "F27",
+      "claim": "Pin 4 (left row, counted down from the USB end) is GP2; the board prints 'GP2' on the underside; in code it is 2.",
+      "value": "pin 4 | name GP2 | printed GP2 | code 2",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '4' 'GP2' 'SPI0 SCK' 'I2C1 SDA'; Figure 1 underside: 'GP2'; Appendix B J0 pin 4: GPIO2"
+    },
+    {
+      "id": "F28",
+      "claim": "Pin 5 (left row, counted down from the USB end) is GP3; the board prints 'GP3' on the underside; in code it is 3.",
+      "value": "pin 5 | name GP3 | printed GP3 | code 3",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '5' 'GP3' 'SPI0 TX' 'I2C1 SCL'; Figure 1 underside: 'GP3'; Appendix B J0 pin 5: GPIO3"
+    },
+    {
+      "id": "F29",
+      "claim": "Pin 6 (left row, counted down from the USB end) is GP4; the board prints 'GP4' on the underside; in code it is 4.",
+      "value": "pin 6 | name GP4 | printed GP4 | code 4",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '6' 'GP4' 'SPI0 RX' 'I2C0 SDA' 'UART1 TX'; Figure 1 underside: 'GP4'; Appendix B J0 pin 6: GPIO4"
+    },
+    {
+      "id": "F30",
+      "claim": "Pin 7 (left row, counted down from the USB end) is GP5; the board prints 'GP5' on the underside; in code it is 5.",
+      "value": "pin 7 | name GP5 | printed GP5 | code 5",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '7' 'GP5' 'SPI0 CSn' 'I2C0 SCL' 'UART1 RX'; Figure 1 underside: 'GP5'; Appendix B J0 pin 7: GPIO5"
+    },
+    {
+      "id": "F31",
+      "claim": "Pin 8 (left row, counted down from the USB end) is GND; the board prints 'GND' on the underside.",
+      "value": "pin 8 | name GND | printed GND | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '8' 'GND'; Figure 1 underside: 'GND'; Appendix B J0 pin 8: ground"
+    },
+    {
+      "id": "F32",
+      "claim": "Pin 9 (left row, counted down from the USB end) is GP6; the board prints 'GP6' on the underside; in code it is 6.",
+      "value": "pin 9 | name GP6 | printed GP6 | code 6",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '9' 'GP6' 'SPI0 SCK' 'I2C1 SDA'; Figure 1 underside: 'GP6'; Appendix B J0 pin 9: GPIO6"
+    },
+    {
+      "id": "F33",
+      "claim": "Pin 10 (left row, counted down from the USB end) is GP7; the board prints 'GP7' on the underside; in code it is 7.",
+      "value": "pin 10 | name GP7 | printed GP7 | code 7",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '10' 'GP7' 'SPI0 TX' 'I2C1 SCL'; Figure 1 underside: 'GP7'; Appendix B J0 pin 10: GPIO7"
+    },
+    {
+      "id": "F34",
+      "claim": "Pin 11 (left row, counted down from the USB end) is GP8; the board prints 'GP8' on the underside; in code it is 8.",
+      "value": "pin 11 | name GP8 | printed GP8 | code 8",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '11' 'GP8' 'SPI1 RX' 'I2C0 SDA' 'UART1 TX'; Figure 1 underside: 'GP8'; Appendix B J0 pin 11: GPIO8"
+    },
+    {
+      "id": "F35",
+      "claim": "Pin 12 (left row, counted down from the USB end) is GP9; the board prints 'GP9' on the underside; in code it is 9.",
+      "value": "pin 12 | name GP9 | printed GP9 | code 9",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '12' 'GP9' 'SPI1 CSn' 'I2C0 SCL' 'UART1 RX'; Figure 1 underside: 'GP9'; Appendix B J0 pin 12: GPIO9"
+    },
+    {
+      "id": "F36",
+      "claim": "Pin 13 (left row, counted down from the USB end) is GND; the board prints 'GND' on the underside.",
+      "value": "pin 13 | name GND | printed GND | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '13' 'GND'; Figure 1 underside: 'GND'; Appendix B J0 pin 13: ground"
+    },
+    {
+      "id": "F37",
+      "claim": "Pin 14 (left row, counted down from the USB end) is GP10; the board prints 'GP10' on the underside; in code it is 10.",
+      "value": "pin 14 | name GP10 | printed GP10 | code 10",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '14' 'GP10' 'SPI1 SCK' 'I2C1 SDA'; Figure 1 underside: 'GP10'; Appendix B J0 pin 14: GPIO10"
+    },
+    {
+      "id": "F38",
+      "claim": "Pin 15 (left row, counted down from the USB end) is GP11; the board prints 'GP11' on the underside; in code it is 11.",
+      "value": "pin 15 | name GP11 | printed GP11 | code 11",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '15' 'GP11' 'SPI1 TX' 'I2C1 SCL'; Figure 1 underside: 'GP11'; Appendix B J0 pin 15: GPIO11"
+    },
+    {
+      "id": "F39",
+      "claim": "Pin 16 (left row, counted down from the USB end) is GP12; the board prints 'GP12' on the underside; in code it is 12.",
+      "value": "pin 16 | name GP12 | printed GP12 | code 12",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '16' 'GP12' 'SPI1 RX' 'I2C0 SDA' 'UART0 TX'; Figure 1 underside: 'GP12'; Appendix B J0 pin 16: GPIO12"
+    },
+    {
+      "id": "F40",
+      "claim": "Pin 17 (left row, counted down from the USB end) is GP13; the board prints 'GP13' on the underside; in code it is 13.",
+      "value": "pin 17 | name GP13 | printed GP13 | code 13",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '17' 'GP13' 'SPI1 CSn' 'I2C0 SCL' 'UART0 RX'; Figure 1 underside: 'GP13'; Appendix B J0 pin 17: GPIO13"
+    },
+    {
+      "id": "F41",
+      "claim": "Pin 18 (left row, counted down from the USB end) is GND; the board prints 'GND' on the underside.",
+      "value": "pin 18 | name GND | printed GND | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '18' 'GND'; Figure 1 underside: 'GND'; Appendix B J0 pin 18: ground"
+    },
+    {
+      "id": "F42",
+      "claim": "Pin 19 (left row, counted down from the USB end) is GP14; the board prints 'GP14' on the underside; in code it is 14.",
+      "value": "pin 19 | name GP14 | printed GP14 | code 14",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '19' 'GP14' 'SPI1 SCK' 'I2C1 SDA'; Figure 1 underside: 'GP14'; Appendix B J0 pin 19: GPIO14"
+    },
+    {
+      "id": "F43",
+      "claim": "Pin 20 (left row, counted down from the USB end) is GP15; the board prints 'GP15' on the underside; in code it is 15.",
+      "value": "pin 20 | name GP15 | printed GP15 | code 15",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '20' 'GP15' 'SPI1 TX' 'I2C1 SCL'; Figure 1 underside: 'GP15'; Appendix B J0 pin 20: GPIO15"
+    },
+    {
+      "id": "F44",
+      "claim": "Pin 21 (right row, counted up from the far end) is GP16; the board prints 'GP16' on the underside; in code it is 16.",
+      "value": "pin 21 | name GP16 | printed GP16 | code 16",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '21' 'GP16' 'SPI0 RX' 'I2C0 SDA' 'UART0 TX'; Figure 1 underside: 'GP16'; Appendix B J0 pin 21: GPIO16"
+    },
+    {
+      "id": "F45",
+      "claim": "Pin 22 (right row, counted up from the far end) is GP17; the board prints 'GP17' on the underside; in code it is 17.",
+      "value": "pin 22 | name GP17 | printed GP17 | code 17",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '22' 'GP17' 'SPI0 CSn' 'I2C0 SCL' 'UART0 RX'; Figure 1 underside: 'GP17'; Appendix B J0 pin 22: GPIO17"
+    },
+    {
+      "id": "F46",
+      "claim": "Pin 23 (right row, counted up from the far end) is GND; the board prints 'GND' on the underside.",
+      "value": "pin 23 | name GND | printed GND | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '23' 'GND'; Figure 1 underside: 'GND'; Appendix B J0 pin 23: ground"
+    },
+    {
+      "id": "F47",
+      "claim": "Pin 24 (right row, counted up from the far end) is GP18; the board prints 'GP18' on the underside; in code it is 18.",
+      "value": "pin 24 | name GP18 | printed GP18 | code 18",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '24' 'GP18' 'SPI0 SCK' 'I2C1 SDA'; Figure 1 underside: 'GP18'; Appendix B J0 pin 24: GPIO18"
+    },
+    {
+      "id": "F48",
+      "claim": "Pin 25 (right row, counted up from the far end) is GP19; the board prints 'GP19' on the underside; in code it is 19.",
+      "value": "pin 25 | name GP19 | printed GP19 | code 19",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '25' 'GP19' 'SPI0 TX' 'I2C1 SCL'; Figure 1 underside: 'GP19'; Appendix B J0 pin 25: GPIO19"
+    },
+    {
+      "id": "F49",
+      "claim": "Pin 26 (right row, counted up from the far end) is GP20; the board prints 'GP20' on the underside; in code it is 20.",
+      "value": "pin 26 | name GP20 | printed GP20 | code 20",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '26' 'GP20' 'I2C0 SDA'; Figure 1 underside: 'GP20'; Appendix B J0 pin 26: GPIO20"
+    },
+    {
+      "id": "F50",
+      "claim": "Pin 27 (right row, counted up from the far end) is GP21; the board prints 'GP21' on the underside; in code it is 21.",
+      "value": "pin 27 | name GP21 | printed GP21 | code 21",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '27' 'GP21' 'I2C0 SCL'; Figure 1 underside: 'GP21'; Appendix B J0 pin 27: GPIO21"
+    },
+    {
+      "id": "F51",
+      "claim": "Pin 28 (right row, counted up from the far end) is GND; the board prints 'GND' on the underside.",
+      "value": "pin 28 | name GND | printed GND | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '28' 'GND'; Figure 1 underside: 'GND'; Appendix B J0 pin 28: ground"
+    },
+    {
+      "id": "F52",
+      "claim": "Pin 29 (right row, counted up from the far end) is GP22; the board prints 'GP22' on the underside; in code it is 22.",
+      "value": "pin 29 | name GP22 | printed GP22 | code 22",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '29' 'GP22'; Figure 1 underside: 'GP22'; Appendix B J0 pin 29: GPIO22"
+    },
+    {
+      "id": "F53",
+      "claim": "Pin 30 (right row, counted up from the far end) is RUN; the board prints 'RUN' on the underside.",
+      "value": "pin 30 | name RUN | printed RUN | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '30' 'RUN'; Figure 1 underside: 'RUN'; Appendix B J0 pin 30: RUN"
+    },
+    {
+      "id": "F54",
+      "claim": "Pin 31 (right row, counted up from the far end) is GP26; the board prints 'GP26_A0' on the underside (differs from the pinout name 'GP26'); in code it is 26.",
+      "value": "pin 31 | name GP26 | printed GP26_A0 | code 26",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '31' 'GP26' 'ADC0' 'I2C1 SDA'; Figure 1 underside: 'GP26_A0'; Appendix B J0 pin 31: GPIO26_ADC0"
+    },
+    {
+      "id": "F55",
+      "claim": "Pin 32 (right row, counted up from the far end) is GP27; the board prints 'GP27_A1' on the underside (differs from the pinout name 'GP27'); in code it is 27.",
+      "value": "pin 32 | name GP27 | printed GP27_A1 | code 27",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '32' 'GP27' 'ADC1' 'I2C1 SCL'; Figure 1 underside: 'GP27_A1'; Appendix B J0 pin 32: GPIO27_ADC1"
+    },
+    {
+      "id": "F56",
+      "claim": "Pin 33 (right row, counted up from the far end) is AGND; the board prints 'AGND' on the underside.",
+      "value": "pin 33 | name AGND | printed AGND | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '33' 'GND' 'AGND'; Figure 1 underside: 'AGND'; Appendix B J0 pin 33: AGND"
+    },
+    {
+      "id": "F57",
+      "claim": "Pin 34 (right row, counted up from the far end) is GP28; the board prints 'GP28_A2' on the underside (differs from the pinout name 'GP28'); in code it is 28.",
+      "value": "pin 34 | name GP28 | printed GP28_A2 | code 28",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '34' 'GP28' 'ADC2'; Figure 1 underside: 'GP28_A2'; Appendix B J0 pin 34: GPIO28_ADC2"
+    },
+    {
+      "id": "F58",
+      "claim": "Pin 35 (right row, counted up from the far end) is ADC_VREF; the board prints 'ADC_VREF' on the underside.",
+      "value": "pin 35 | name ADC_VREF | printed ADC_VREF | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '35' 'ADC_VREF'; Figure 1 underside: 'ADC_VREF'; Appendix B J0 pin 35: ADC_VREF"
+    },
+    {
+      "id": "F59",
+      "claim": "Pin 36 (right row, counted up from the far end) is 3V3(OUT); the board prints '3V3' on the underside (differs from the pinout name '3V3(OUT)').",
+      "value": "pin 36 | name 3V3(OUT) | printed 3V3 | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '36' '3V3(OUT)'; Figure 1 underside: '3V3'; Appendix B J0 pin 36: 3V3"
+    },
+    {
+      "id": "F60",
+      "claim": "Pin 37 (right row, counted up from the far end) is 3V3_EN; the board prints '3V3_EN' on the underside.",
+      "value": "pin 37 | name 3V3_EN | printed 3V3_EN | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '37' '3V3_EN'; Figure 1 underside: '3V3_EN'; Appendix B J0 pin 37: 3V3_EN"
+    },
+    {
+      "id": "F61",
+      "claim": "Pin 38 (right row, counted up from the far end) is GND; the board prints 'GND' on the underside.",
+      "value": "pin 38 | name GND | printed GND | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '38' 'GND'; Figure 1 underside: 'GND'; Appendix B J0 pin 38: ground"
+    },
+    {
+      "id": "F62",
+      "claim": "Pin 39 (right row, counted up from the far end) is VSYS; the board prints 'VSYS' on the underside.",
+      "value": "pin 39 | name VSYS | printed VSYS | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '39' 'VSYS'; Figure 1 underside: 'VSYS'; Appendix B J0 pin 39: VSYS; Figure 1 top side prints '39' beside this pin"
+    },
+    {
+      "id": "F63",
+      "claim": "Pin 40 (right row, counted up from the far end) is VBUS; the board prints 'VBUS' on the underside.",
+      "value": "pin 40 | name VBUS | printed VBUS | no code number (not a GPIO)",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4) pinout, Figure 4 (p. 7) numbering, Figure 1 underside photo (p. 3), Appendix B J0 'CON_PICO_40W' (p. 25); figures read from renders",
+      "quote": "Figure 2: '40' 'VBUS'; Figure 1 underside: 'VBUS'; Appendix B J0 pin 40: VBUS"
+    },
+    {
+      "id": "F64",
+      "claim": "Debug pad 1 (D1, left of the three pads at the bottom edge seen from the top) is SWCLK.",
+      "value": "SWD pad D1 | name SWCLK | printed SWCLK (underside) | no code number",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4), the three pads under 'DEBUG'; Figure 4 (p. 7) pads D1, D2, D3; Figure 1 underside photo (p. 3); Appendix B J2 'CON_PICO_3W' (p. 25)",
+      "quote": "Figure 2: 'SWCLK' (left); Figure 4: 'D1' (left); Figure 1 underside: 'SWCLK' (right-hand pad, the photo is of the back); Appendix B J2: 'SWCLK D1 1'"
+    },
+    {
+      "id": "F65",
+      "claim": "Debug pad 2 (D2, middle) is GND.",
+      "value": "SWD pad D2 | name GND | printed GND (underside) | no code number",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4), the three pads under 'DEBUG'; Figure 4 (p. 7) pads D1, D2, D3; Figure 1 underside photo (p. 3); Appendix B J2 'CON_PICO_3W' (p. 25)",
+      "quote": "Figure 2: 'GND' (middle); Figure 4: 'D2'; Figure 1 underside: 'GND'; Appendix B J2: 'D2 2' to ground"
+    },
+    {
+      "id": "F66",
+      "claim": "Debug pad 3 (D3, right of the three pads seen from the top) is SWDIO.",
+      "value": "SWD pad D3 | name SWDIO | printed SWDIO (underside) | no code number",
+      "source": "pico-datasheet",
+      "locator": "Figure 2 (p. 4), the three pads under 'DEBUG'; Figure 4 (p. 7) pads D1, D2, D3; Figure 1 underside photo (p. 3); Appendix B J2 'CON_PICO_3W' (p. 25)",
+      "quote": "Figure 2: 'SWDIO' (right); Figure 4: 'D3' (right); Figure 1 underside: 'SWDIO' (left-hand pad, the photo is of the back); Appendix B J2: 'SWDIO D3 3'"
+    },
+    {
+      "id": "F67",
+      "claim": "The top side prints the pin numbers 1, 2 and 39 and the words LED, USB, BOOTSEL and DEBUG; all pin names are printed on the underside.",
+      "value": "Top print: '1', '2', '39', 'LED', 'USB', 'BOOTSEL', 'DEBUG' (with a small triangle beside the left debug pad), 'Raspberry Pi Pico © 2020'. No '40' is visible beside pin 40.",
+      "source": "pico-datasheet",
+      "locator": "p. 3 Figure 1, top photo (embedded image xref 1745, viewed at full size and cropped)",
+      "quote": "'1' '2' '39' 'LED' 'USB' 'BOOTSEL' 'DEBUG' 'Raspberry Pi Pico © 2020'"
+    },
+    {
+      "id": "F68",
+      "claim": "Raspberry Pi's Fritzing part lists the same 43 connectors in the same order (pins 1 to 40, then SWCLK, GND, SWDIO).",
+      "value": "connector0 'pin 1' GP0 ... connector39 'pin 40' VBUS; connector40 SWCLK, connector41 GND, connector42 SWDIO. Order matches Figures 2 and 4.",
+      "source": "pico-fritzing",
+      "locator": "part.rpi_pico-tht_1.fzp, connector ids 0-42",
+      "quote": "connector0 | pin 1 | GP0/UART0 TX/I2C0 SDA/SPI0 RX ... connector39 | pin 40 | VBUS / connector40 | pin 41 | DEGUG SWCLK / connector41 | pin 42 | DEBUG GND ground / connector42 | pin 43 | DEBUG SWDIO"
+    },
+    {
+      "id": "F69",
+      "claim": "Raspberry Pi's separate A4 pinout sheet shows the same 40 pins and 3 debug pads, with the same labels and default colours as datasheet Figure 2.",
+      "value": "Pins 1-40 and SWCLK, GND, SWDIO in the same order and with the same labels as Figure 2 (checked visually at 100 dpi); LED (GP25) above the USB end.",
+      "source": "pico-pinout",
+      "locator": "Single page 'Raspberry Pi Pico Pinout' (vector art; legend is the only text layer)",
+      "quote": "Raspberry Pi Pico Pinout / Power / Ground / UART / UART (default) / System Control / Debugging / ADC"
+    },
+    {
+      "id": "F70",
+      "claim": "GP0 (pin 1) has these functions in the RP2040 function table.",
+      "value": "GPIO0 F1-F9: SPI0 RX | UART0 TX | I2C0 SDA | PWM0 A | SIO | PIO0 | PIO1 | - | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 0 (p. 13; read from text and a 100 dpi render)",
+      "quote": "0 | SPI0 RX | UART0 TX | I2C0 SDA | PWM0 A | SIO | PIO0 | PIO1 | | USB OVCUR DET"
+    },
+    {
+      "id": "F71",
+      "claim": "GP1 (pin 2) has these functions in the RP2040 function table.",
+      "value": "GPIO1 F1-F9: SPI0 CSn | UART0 RX | I2C0 SCL | PWM0 B | SIO | PIO0 | PIO1 | - | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 1 (p. 13; read from text and a 100 dpi render)",
+      "quote": "1 | SPI0 CSn | UART0 RX | I2C0 SCL | PWM0 B | SIO | PIO0 | PIO1 | | USB VBUS DET"
+    },
+    {
+      "id": "F72",
+      "claim": "GP2 (pin 4) has these functions in the RP2040 function table.",
+      "value": "GPIO2 F1-F9: SPI0 SCK | UART0 CTS | I2C1 SDA | PWM1 A | SIO | PIO0 | PIO1 | - | USB VBUS EN",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 2 (p. 13; read from text and a 100 dpi render)",
+      "quote": "2 | SPI0 SCK | UART0 CTS | I2C1 SDA | PWM1 A | SIO | PIO0 | PIO1 | | USB VBUS EN"
+    },
+    {
+      "id": "F73",
+      "claim": "GP3 (pin 5) has these functions in the RP2040 function table.",
+      "value": "GPIO3 F1-F9: SPI0 TX | UART0 RTS | I2C1 SCL | PWM1 B | SIO | PIO0 | PIO1 | - | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 3 (p. 13; read from text and a 100 dpi render)",
+      "quote": "3 | SPI0 TX | UART0 RTS | I2C1 SCL | PWM1 B | SIO | PIO0 | PIO1 | | USB OVCUR DET"
+    },
+    {
+      "id": "F74",
+      "claim": "GP4 (pin 6) has these functions in the RP2040 function table.",
+      "value": "GPIO4 F1-F9: SPI0 RX | UART1 TX | I2C0 SDA | PWM2 A | SIO | PIO0 | PIO1 | - | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 4 (p. 13; read from text and a 100 dpi render)",
+      "quote": "4 | SPI0 RX | UART1 TX | I2C0 SDA | PWM2 A | SIO | PIO0 | PIO1 | | USB VBUS DET"
+    },
+    {
+      "id": "F75",
+      "claim": "GP5 (pin 7) has these functions in the RP2040 function table.",
+      "value": "GPIO5 F1-F9: SPI0 CSn | UART1 RX | I2C0 SCL | PWM2 B | SIO | PIO0 | PIO1 | - | USB VBUS EN",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 5 (p. 13; read from text and a 100 dpi render)",
+      "quote": "5 | SPI0 CSn | UART1 RX | I2C0 SCL | PWM2 B | SIO | PIO0 | PIO1 | | USB VBUS EN"
+    },
+    {
+      "id": "F76",
+      "claim": "GP6 (pin 9) has these functions in the RP2040 function table.",
+      "value": "GPIO6 F1-F9: SPI0 SCK | UART1 CTS | I2C1 SDA | PWM3 A | SIO | PIO0 | PIO1 | - | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 6 (p. 13; read from text and a 100 dpi render)",
+      "quote": "6 | SPI0 SCK | UART1 CTS | I2C1 SDA | PWM3 A | SIO | PIO0 | PIO1 | | USB OVCUR DET"
+    },
+    {
+      "id": "F77",
+      "claim": "GP7 (pin 10) has these functions in the RP2040 function table.",
+      "value": "GPIO7 F1-F9: SPI0 TX | UART1 RTS | I2C1 SCL | PWM3 B | SIO | PIO0 | PIO1 | - | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 7 (p. 13; read from text and a 100 dpi render)",
+      "quote": "7 | SPI0 TX | UART1 RTS | I2C1 SCL | PWM3 B | SIO | PIO0 | PIO1 | | USB VBUS DET"
+    },
+    {
+      "id": "F78",
+      "claim": "GP8 (pin 11) has these functions in the RP2040 function table.",
+      "value": "GPIO8 F1-F9: SPI1 RX | UART1 TX | I2C0 SDA | PWM4 A | SIO | PIO0 | PIO1 | - | USB VBUS EN",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 8 (p. 13; read from text and a 100 dpi render)",
+      "quote": "8 | SPI1 RX | UART1 TX | I2C0 SDA | PWM4 A | SIO | PIO0 | PIO1 | | USB VBUS EN"
+    },
+    {
+      "id": "F79",
+      "claim": "GP9 (pin 12) has these functions in the RP2040 function table.",
+      "value": "GPIO9 F1-F9: SPI1 CSn | UART1 RX | I2C0 SCL | PWM4 B | SIO | PIO0 | PIO1 | - | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 9 (p. 13; read from text and a 100 dpi render)",
+      "quote": "9 | SPI1 CSn | UART1 RX | I2C0 SCL | PWM4 B | SIO | PIO0 | PIO1 | | USB OVCUR DET"
+    },
+    {
+      "id": "F80",
+      "claim": "GP10 (pin 14) has these functions in the RP2040 function table.",
+      "value": "GPIO10 F1-F9: SPI1 SCK | UART1 CTS | I2C1 SDA | PWM5 A | SIO | PIO0 | PIO1 | - | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 10 (p. 13; read from text and a 100 dpi render)",
+      "quote": "10 | SPI1 SCK | UART1 CTS | I2C1 SDA | PWM5 A | SIO | PIO0 | PIO1 | | USB VBUS DET"
+    },
+    {
+      "id": "F81",
+      "claim": "GP11 (pin 15) has these functions in the RP2040 function table.",
+      "value": "GPIO11 F1-F9: SPI1 TX | UART1 RTS | I2C1 SCL | PWM5 B | SIO | PIO0 | PIO1 | - | USB VBUS EN",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 11 (p. 13; read from text and a 100 dpi render)",
+      "quote": "11 | SPI1 TX | UART1 RTS | I2C1 SCL | PWM5 B | SIO | PIO0 | PIO1 | | USB VBUS EN"
+    },
+    {
+      "id": "F82",
+      "claim": "GP12 (pin 16) has these functions in the RP2040 function table.",
+      "value": "GPIO12 F1-F9: SPI1 RX | UART0 TX | I2C0 SDA | PWM6 A | SIO | PIO0 | PIO1 | - | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 12 (p. 13; read from text and a 100 dpi render)",
+      "quote": "12 | SPI1 RX | UART0 TX | I2C0 SDA | PWM6 A | SIO | PIO0 | PIO1 | | USB OVCUR DET"
+    },
+    {
+      "id": "F83",
+      "claim": "GP13 (pin 17) has these functions in the RP2040 function table.",
+      "value": "GPIO13 F1-F9: SPI1 CSn | UART0 RX | I2C0 SCL | PWM6 B | SIO | PIO0 | PIO1 | - | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 13 (p. 13; read from text and a 100 dpi render)",
+      "quote": "13 | SPI1 CSn | UART0 RX | I2C0 SCL | PWM6 B | SIO | PIO0 | PIO1 | | USB VBUS DET"
+    },
+    {
+      "id": "F84",
+      "claim": "GP14 (pin 19) has these functions in the RP2040 function table.",
+      "value": "GPIO14 F1-F9: SPI1 SCK | UART0 CTS | I2C1 SDA | PWM7 A | SIO | PIO0 | PIO1 | - | USB VBUS EN",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 14 (p. 13; read from text and a 100 dpi render)",
+      "quote": "14 | SPI1 SCK | UART0 CTS | I2C1 SDA | PWM7 A | SIO | PIO0 | PIO1 | | USB VBUS EN"
+    },
+    {
+      "id": "F85",
+      "claim": "GP15 (pin 20) has these functions in the RP2040 function table.",
+      "value": "GPIO15 F1-F9: SPI1 TX | UART0 RTS | I2C1 SCL | PWM7 B | SIO | PIO0 | PIO1 | - | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 15 (p. 13; read from text and a 100 dpi render)",
+      "quote": "15 | SPI1 TX | UART0 RTS | I2C1 SCL | PWM7 B | SIO | PIO0 | PIO1 | | USB OVCUR DET"
+    },
+    {
+      "id": "F86",
+      "claim": "GP16 (pin 21) has these functions in the RP2040 function table.",
+      "value": "GPIO16 F1-F9: SPI0 RX | UART0 TX | I2C0 SDA | PWM0 A | SIO | PIO0 | PIO1 | - | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 16 (p. 13; read from text and a 100 dpi render)",
+      "quote": "16 | SPI0 RX | UART0 TX | I2C0 SDA | PWM0 A | SIO | PIO0 | PIO1 | | USB VBUS DET"
+    },
+    {
+      "id": "F87",
+      "claim": "GP17 (pin 22) has these functions in the RP2040 function table.",
+      "value": "GPIO17 F1-F9: SPI0 CSn | UART0 RX | I2C0 SCL | PWM0 B | SIO | PIO0 | PIO1 | - | USB VBUS EN",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 17 (p. 13; read from text and a 100 dpi render)",
+      "quote": "17 | SPI0 CSn | UART0 RX | I2C0 SCL | PWM0 B | SIO | PIO0 | PIO1 | | USB VBUS EN"
+    },
+    {
+      "id": "F88",
+      "claim": "GP18 (pin 24) has these functions in the RP2040 function table.",
+      "value": "GPIO18 F1-F9: SPI0 SCK | UART0 CTS | I2C1 SDA | PWM1 A | SIO | PIO0 | PIO1 | - | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 18 (p. 13; read from text and a 100 dpi render)",
+      "quote": "18 | SPI0 SCK | UART0 CTS | I2C1 SDA | PWM1 A | SIO | PIO0 | PIO1 | | USB OVCUR DET"
+    },
+    {
+      "id": "F89",
+      "claim": "GP19 (pin 25) has these functions in the RP2040 function table.",
+      "value": "GPIO19 F1-F9: SPI0 TX | UART0 RTS | I2C1 SCL | PWM1 B | SIO | PIO0 | PIO1 | - | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 19 (p. 13; read from text and a 100 dpi render)",
+      "quote": "19 | SPI0 TX | UART0 RTS | I2C1 SCL | PWM1 B | SIO | PIO0 | PIO1 | | USB VBUS DET"
+    },
+    {
+      "id": "F90",
+      "claim": "GP20 (pin 26) has these functions in the RP2040 function table.",
+      "value": "GPIO20 F1-F9: SPI0 RX | UART1 TX | I2C0 SDA | PWM2 A | SIO | PIO0 | PIO1 | CLOCK GPIN0 | USB VBUS EN",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 20 (p. 14; read from text and a 100 dpi render)",
+      "quote": "20 | SPI0 RX | UART1 TX | I2C0 SDA | PWM2 A | SIO | PIO0 | PIO1 | CLOCK GPIN0 | USB VBUS EN"
+    },
+    {
+      "id": "F91",
+      "claim": "GP21 (pin 27) has these functions in the RP2040 function table.",
+      "value": "GPIO21 F1-F9: SPI0 CSn | UART1 RX | I2C0 SCL | PWM2 B | SIO | PIO0 | PIO1 | CLOCK GPOUT0 | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 21 (p. 14; read from text and a 100 dpi render)",
+      "quote": "21 | SPI0 CSn | UART1 RX | I2C0 SCL | PWM2 B | SIO | PIO0 | PIO1 | CLOCK GPOUT0 | USB OVCUR DET"
+    },
+    {
+      "id": "F92",
+      "claim": "GP22 (pin 29) has these functions in the RP2040 function table.",
+      "value": "GPIO22 F1-F9: SPI0 SCK | UART1 CTS | I2C1 SDA | PWM3 A | SIO | PIO0 | PIO1 | CLOCK GPIN1 | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 22 (p. 14; read from text and a 100 dpi render)",
+      "quote": "22 | SPI0 SCK | UART1 CTS | I2C1 SDA | PWM3 A | SIO | PIO0 | PIO1 | CLOCK GPIN1 | USB VBUS DET"
+    },
+    {
+      "id": "F93",
+      "claim": "GP26 (pin 31) has these functions in the RP2040 function table.",
+      "value": "GPIO26 F1-F9: SPI1 SCK | UART1 CTS | I2C1 SDA | PWM5 A | SIO | PIO0 | PIO1 | - | USB VBUS EN",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 26 (p. 14; read from text and a 100 dpi render)",
+      "quote": "26 | SPI1 SCK | UART1 CTS | I2C1 SDA | PWM5 A | SIO | PIO0 | PIO1 | | USB VBUS EN"
+    },
+    {
+      "id": "F94",
+      "claim": "GP27 (pin 32) has these functions in the RP2040 function table.",
+      "value": "GPIO27 F1-F9: SPI1 TX | UART1 RTS | I2C1 SCL | PWM5 B | SIO | PIO0 | PIO1 | - | USB OVCUR DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 27 (p. 14; read from text and a 100 dpi render)",
+      "quote": "27 | SPI1 TX | UART1 RTS | I2C1 SCL | PWM5 B | SIO | PIO0 | PIO1 | | USB OVCUR DET"
+    },
+    {
+      "id": "F95",
+      "claim": "GP28 (pin 34) has these functions in the RP2040 function table.",
+      "value": "GPIO28 F1-F9: SPI1 RX | UART0 TX | I2C0 SDA | PWM6 A | SIO | PIO0 | PIO1 | - | USB VBUS DET",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.4.3, Table 2 'General Purpose Input/Output (GPIO) Bank 0 Functions', row 28 (p. 14; read from text and a 100 dpi render)",
+      "quote": "28 | SPI1 RX | UART0 TX | I2C0 SDA | PWM6 A | SIO | PIO0 | PIO1 | | USB VBUS DET"
+    },
+    {
+      "id": "F96",
+      "claim": "GPIO26, GPIO27 and GPIO28 can also be ADC inputs 0, 1 and 2; the other header GPIOs are digital only.",
+      "value": "GPIO26 / ADC0, GPIO27 / ADC1, GPIO28 / ADC2: type Digital IO / Analogue; GPIO0-25: Digital IO (FT).",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.2.2, Table 636 'GPIO pins' (pp. 588-589)",
+      "quote": "GPIO26 / ADC0 | 38 | Digital IO / Analogue | IOVDD / ADC_AVDD | Pull-Down | User IO or ADC input"
+    },
+    {
+      "id": "F97",
+      "claim": "On the Pico, GPIO0 to GPIO22 are digital only and GPIO26 to GPIO28 can be digital pins or ADC inputs.",
+      "value": "Analog-capable header pins: GP26, GP27, GP28.",
+      "source": "pico-datasheet",
+      "locator": "p. 19 section 4.2",
+      "quote": "GPIO0 to GPIO22 are digital only and GPIO 26-28 are able to be used either as digital GPIO or as ADC inputs (software selectable)."
+    },
+    {
+      "id": "F98",
+      "claim": "Every GPIO has a PWM output, but there are only 16 PWM channels: the mapping repeats from GPIO16, so two pins can share one channel.",
+      "value": "GPIO0-15 carry PWM0 A..PWM7 B; GPIO16 is PWM0 A again, up to PWM6 B on GPIO29; the same PWM output can appear on two pins.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 4.5.2 Programmer's Model (p. 498)",
+      "quote": "The 16 PWM channels (8 2-channel slices) appear on GPIO0 to GPIO15, in the order PWM0 A, PWM0 B, PWM1 A… / This repeats for GPIO16 to GPIO29. GPIO16 is PWM0 A, GPIO17 is PWM0 B, so on up to PWM6 B on GPIO29 / The same PWM output can be selected on two GPIO pins; the same signal will appear on each GPIO."
+    },
+    {
+      "id": "F99",
+      "claim": "Every GPIO can raise an interrupt on a high or low level or a rising or falling edge.",
+      "value": "Interrupts on all GPIOs: level high, level low, edge high, edge low.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 2.19.3 Interrupts (p. 233)",
+      "quote": "An interrupt can be generated for every GPIO pin in four scenarios:"
+    },
+    {
+      "id": "F100",
+      "claim": "In Raspberry Pi's MicroPython defaults, SPI0 MOSI is pin 7 and MISO is pin 4, the pins the chip table names SPI0 TX and SPI0 RX: TX is the controller's data out (MOSI, COPI) and RX its data in (MISO, CIPO).",
+      "value": "SPI TX = MOSI (COPI); SPI RX = MISO (CIPO) when the Pico is the controller.",
+      "source": "python-sdk-book",
+      "locator": "p. 17-18 section 3.7 SPI, Table 3 'Default SPI pins' (PDF pages 18-19); compare RP2040 Table 2 rows 4 and 7",
+      "quote": "SPI0_SCK | Pin 6 / SPI0_MOSI | Pin 7 / SPI0_MISO | Pin 4"
+    },
+    {
+      "id": "F101",
+      "claim": "In the C/C++ SDK the default serial port is UART0 with TX on GPIO0 (pin 1) and RX on GPIO1 (pin 2).",
+      "value": "PICO_DEFAULT_UART 0; TX 0; RX 1.",
+      "source": "pico-sdk-board-header",
+      "locator": "pico.h lines 22-31",
+      "quote": "#define PICO_DEFAULT_UART 0 / #define PICO_DEFAULT_UART_TX_PIN 0 / #define PICO_DEFAULT_UART_RX_PIN 1"
+    },
+    {
+      "id": "F102",
+      "claim": "In the C/C++ SDK the default I2C bus is I2C0 with SDA on GPIO4 (pin 6) and SCL on GPIO5 (pin 7).",
+      "value": "PICO_DEFAULT_I2C 0; SDA 4; SCL 5.",
+      "source": "pico-sdk-board-header",
+      "locator": "pico.h lines 39-48",
+      "quote": "#define PICO_DEFAULT_I2C 0 / #define PICO_DEFAULT_I2C_SDA_PIN 4 / #define PICO_DEFAULT_I2C_SCL_PIN 5"
+    },
+    {
+      "id": "F103",
+      "claim": "In the C/C++ SDK the default SPI bus is SPI0 with SCK on GPIO18 (pin 24), TX on GPIO19 (pin 25), RX on GPIO16 (pin 21) and CSn on GPIO17 (pin 22).",
+      "value": "PICO_DEFAULT_SPI 0; SCK 18; TX (MOSI) 19; RX (MISO) 16; CSN 17.",
+      "source": "pico-sdk-board-header",
+      "locator": "pico.h lines 50-65",
+      "quote": "#define PICO_DEFAULT_SPI 0 / #define PICO_DEFAULT_SPI_SCK_PIN 18 / #define PICO_DEFAULT_SPI_TX_PIN 19 / #define PICO_DEFAULT_SPI_RX_PIN 16 / #define PICO_DEFAULT_SPI_CSN_PIN 17"
+    },
+    {
+      "id": "F104",
+      "claim": "The datasheet pinout marks the same defaults: UART0 on GP0/GP1, I2C0 on GP4/GP5 and SPI0 on GP16 to GP19 are drawn in the darker 'default' colours.",
+      "value": "Figure 2 legend entries 'UART / UART (default)', 'SPI / SPI (default)', 'I2C / I2C (default)'; dark labels on pins 1, 2 (UART0), 6, 7 (I2C0), 21, 22, 24, 25 (SPI0).",
+      "source": "pico-datasheet",
+      "locator": "p. 4 Figure 2 legend and label colours (read from 330 dpi render)",
+      "quote": "UART / UART (default) / SPI / SPI (default) / I2C / I2C (default)"
+    },
+    {
+      "id": "F105",
+      "claim": "Raspberry Pi's MicroPython uses different default I2C and SPI pins from the C SDK: I2C0 on GP8/GP9, I2C1 on GP6/GP7, SPI0 on GP4/GP6/GP7 and SPI1 on GP8/GP10/GP11; UART0 on GP0/GP1 matches.",
+      "value": "MicroPython defaults: UART0 TX 0, RX 1; UART1 TX 4, RX 5; I2C0 SCL 9, SDA 8; I2C1 SCL 7, SDA 6; SPI0 SCK 6, MOSI 7, MISO 4; SPI1 SCK 10, MOSI 11, MISO 8.",
+      "source": "python-sdk-book",
+      "locator": "Table 1 'Default UART settings in MicroPython' (p. 9), Table 2 'Default I2C pins' (p. 17), Table 3 'Default SPI pins' (pp. 17-18)",
+      "quote": "UART0_TX Pin 0 / UART0_RX Pin 1 / UART1_TX Pin 4 / UART1_RX Pin 5 / i2c = I2C(0)  # defaults to SCL=Pin(9), SDA=Pin(8), freq=400000 / I2C1 SCL Pin 7 / I2C1 SDA Pin 6 / SPI0_SCK Pin 6 / SPI0_MOSI Pin 7 / SPI0_MISO Pin 4 / SPI1_SCK Pin 10 / SPI1_MOSI Pin 11 / SPI1_MISO Pin 8"
+    },
+    {
+      "id": "F106",
+      "claim": "Four RP2040 GPIOs are used inside the board and are not on the header: GPIO29 measures VSYS/3, GPIO25 drives the LED, GPIO24 senses VBUS and GPIO23 sets the power-supply mode.",
+      "value": "GPIO29 ADC3 = VSYS/3; GPIO25 = user LED; GPIO24 = VBUS sense; GPIO23 = SMPS power-save control.",
+      "source": "pico-datasheet",
+      "locator": "p. 7 section 2.1, list after Figure 4",
+      "quote": "GPIO29 IP Used in ADC mode (ADC3) to measure VSYS/3 / GPIO25 OP Connected to user LED / GPIO24 IP VBUS sense - high if VBUS is present, else low / GPIO23 OP Controls the on-board SMPS Power Save pin"
+    },
+    {
+      "id": "F107",
+      "claim": "The SDK names the same internal pins: SMPS mode on GPIO23, VBUS sense on GPIO24, VSYS monitor on GPIO29.",
+      "value": "PICO_SMPS_MODE_PIN 23; PICO_VBUS_PIN 24; PICO_VSYS_PIN 29.",
+      "source": "pico-sdk-board-header",
+      "locator": "pico.h lines 79-95",
+      "quote": "#define PICO_SMPS_MODE_PIN 23 / #define PICO_VBUS_PIN 24 / #define PICO_VSYS_PIN 29"
+    },
+    {
+      "id": "F108",
+      "claim": "The LED can be reached in MicroPython as Pin(\"LED\") or Pin(25).",
+      "value": "Pin(\"LED\"); also Pin(25).",
+      "source": "python-sdk-book",
+      "locator": "p. 12 section 2.5 Blink an LED (PDF page 13); p. 18 section 3.8 PWM (PDF page 19)",
+      "quote": "The on-board LED on Raspberry Pi Pico and Pico is connected to GPIO pin 25, whereas on Raspberry Pi Pico W it is connected to the wireless chip. On both boards you can use the \"LED\" string. / >>> led = Pin(\"LED\", Pin.OUT) / pwm = PWM(Pin(25))"
+    },
+    {
+      "id": "F109",
+      "claim": "At start-up the RP2040 boot ROM reads only the flash chip-select line (the BOOTSEL button) to choose between flash boot and USB boot; no header pin is involved.",
+      "value": "Boot choice = flash CS tied low or not.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 2.8.1 Processor Controlled Boot Sequence (pp. 130-131)",
+      "quote": "Check if SPI CS pin is tied low (“bootrom button”), and skip flash boot if so."
+    },
+    {
+      "id": "F110",
+      "claim": "The BOOTSEL button pulls the flash chip-select (QSPI_SS) low through a 1 kOhm resistor, which forces USB boot.",
+      "value": "SW1 TP-1221U-K9K5325 between QSPI_SS (via R11 1K) and ground; TP6 on the same net.",
+      "source": "pico-datasheet",
+      "locator": "p. 25 Appendix B schematic, 'BOOTSEL' block (600 dpi render)",
+      "quote": "BOOTSEL / SW1 / TP-1221U-K9K5325 / Disable Flash boot (forces USB boot) / R11 1K 63mW 1% M1005 / QSPI_SS"
+    },
+    {
+      "id": "F111",
+      "claim": "To load a program over USB, hold BOOTSEL while powering the board; it then appears as a USB drive that takes a .uf2 file.",
+      "value": "BOOTSEL held at power-up -> USB Mass Storage Device; drop a .uf2 file.",
+      "source": "pico-datasheet",
+      "locator": "p. 19 section 4.1 Programming the flash",
+      "quote": "To do this, depower the board, then hold the BOOTSEL button down during board power-up (e.g. hold BOOTSEL down while connecting the USB). The Pico will then appear as a USB Mass Storage Device. Dragging a special ‘.uf2’ file onto the disk will write this file to the Flash and restart the Pico."
+    },
+    {
+      "id": "F112",
+      "claim": "After reset every header GPIO has its pull-down resistor on and none is input only: GPIO0 to GPIO25 are bidirectional digital pins and GPIO26 to GPIO28 are digital or analog.",
+      "value": "Reset state: Pull-Down (all GPIO0-28). Type: Digital IO (FT) for 0-25; Digital IO / Analogue for 26-28.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.2.2, Table 636 'GPIO pins' (pp. 588-589); Table 635 'Pin Types' (p. 588)",
+      "quote": "GPIO0 | 2 | Digital IO (FT) | IOVDD | Pull-Down | User IO / Digital IO (FT) | Bi-directional"
+    },
+    {
+      "id": "F113",
+      "claim": "The default drive strength of every GPIO is 4 mA.",
+      "value": "Default drive 4 mA (PADS_BANK0 DRIVE reset 0x1 = 4mA; also PDE reset 0x1, SCHMITT reset 0x1).",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.2.1 Table 635 (p. 588); Table 346 PADS_BANK0 GPIO0…GPIO29 registers (p. 292)",
+      "quote": "Default Drive Strength is 4 mA. / 5:4 | DRIVE: Drive strength. 0 2mA 1 4mA 2 8mA 3 12mA | RW | 0x1"
+    },
+    {
+      "id": "F114",
+      "claim": "Apart from the GPIO and ground pins, the 40-pin header has seven other pins: VBUS (40), VSYS (39), 3V3_EN (37), 3V3 (36), ADC_VREF (35), AGND (33) and RUN (30).",
+      "value": "PIN40 VBUS, PIN39 VSYS, PIN37 3V3_EN, PIN36 3V3, PIN35 ADC_VREF, PIN33 AGND, PIN30 RUN.",
+      "source": "pico-datasheet",
+      "locator": "pp. 7-8 section 2.1, named-pin list",
+      "quote": "Apart from GPIO and ground pins, there are 7 other pins on the main 40-pin interface: PIN40 VBUS PIN39 VSYS PIN37 3V3_EN PIN36 3V3 PIN35 ADC_VREF PIN33 AGND PIN30 RUN"
+    },
+    {
+      "id": "F115",
+      "claim": "VBUS (pin 40) is the 5 V from the micro-USB socket, and is 0 V when USB is not connected.",
+      "value": "VBUS = micro-USB pin 1, nominally 5 V, 0 V without USB.",
+      "source": "pico-datasheet",
+      "locator": "p. 8 section 2.1",
+      "quote": "VBUS is the micro-USB input voltage, connected to micro-USB port pin 1. This is nominally 5 V (or 0 V if the USB is not connected or not powered)."
+    },
+    {
+      "id": "F116",
+      "claim": "VSYS (pin 39) is the main supply input, allowed from 1.8 V to 5.5 V, which the on-board regulator turns into 3.3 V.",
+      "value": "VSYS 1.8 V to 5.5 V.",
+      "source": "pico-datasheet",
+      "locator": "p. 8 section 2.1",
+      "quote": "VSYS is the main system input voltage, which can vary in the allowed range 1.8 V to 5.5 V, and is used by the on-board SMPS to generate the 3.3 V for the RP2040 and its GPIO."
+    },
+    {
+      "id": "F117",
+      "claim": "3V3_EN (pin 37) is pulled up to VSYS through 100 kOhm; connecting it to ground switches off the 3.3 V supply and with it the RP2040.",
+      "value": "Pull-up 100 kOhm to VSYS (up to 5.5 V); low = 3.3 V off.",
+      "source": "pico-datasheet",
+      "locator": "p. 8 section 2.1",
+      "quote": "3V3_EN connects to the on-board SMPS enable pin, and is pulled high (to VSYS) via a 100 kΩ resistor. To disable the 3.3 V (which also de-powers the RP2040), short this pin low."
+    },
+    {
+      "id": "F118",
+      "claim": "3V3 (pin 36) is the board's 3.3 V supply and can power other circuits; Raspberry Pi recommends keeping its load under 300 mA.",
+      "value": "3V3 output, recommended load < 300 mA.",
+      "source": "pico-datasheet",
+      "locator": "p. 8 section 2.1",
+      "quote": "3V3 is the main 3.3 V supply to RP2040 and its I/O, generated by the on-board SMPS. This pin can be used to power external circuitry (maximum output current will depend on RP2040 load and VSYS voltage, it is recommended to keep the load on this pin less than 300 mA)."
+    },
+    {
+      "id": "F119",
+      "claim": "ADC_VREF (pin 35) is the ADC supply and reference, made by filtering 3.3 V; an external reference can be connected to it.",
+      "value": "ADC_VREF = filtered 3.3 V; external reference allowed.",
+      "source": "pico-datasheet",
+      "locator": "p. 8 section 2.1",
+      "quote": "ADC_VREF is the ADC power supply (and reference) voltage, and is generated on Pico by filtering the 3.3 V supply. This pin can be used with an external reference if better ADC performance is required."
+    },
+    {
+      "id": "F120",
+      "claim": "AGND (pin 33) is the ground reference for GPIO26 to GPIO29, on its own analog ground plane; it can be tied to digital ground if ADC accuracy does not matter.",
+      "value": "AGND = analog ground for GP26-GP29.",
+      "source": "pico-datasheet",
+      "locator": "p. 8 section 2.1",
+      "quote": "AGND is the ground reference for GPIO26-29, there is a separate analog ground plane running under these signals and terminating at this pin. If the ADC is not used or ADC performance is not critical, this pin can be connected to digital ground."
+    },
+    {
+      "id": "F121",
+      "claim": "RUN (pin 30) is the RP2040 enable pin with an on-chip pull-up of about 50 kOhm; connecting it to ground resets the RP2040.",
+      "value": "RUN pull-up ~50 kOhm to 3.3 V; low = reset.",
+      "source": "pico-datasheet",
+      "locator": "p. 8 section 2.1",
+      "quote": "RUN is the RP2040 enable pin, and has an internal (on-chip) pull-up resistor to 3.3 V of about ~50 kΩ. To reset RP2040, short this pin low."
+    },
+    {
+      "id": "F122",
+      "claim": "The documentation summarises the special pins: 3V3_EN turns the board off when grounded, ADC_VREF is the ADC reference, AGND is also a ground and RUN is the reset.",
+      "value": "3V3_EN pin 37 off when grounded; ADC_VREF pin 35; AGND pin 33 also GND; RUN pin 30 reset.",
+      "source": "pico-docs",
+      "locator": "Section 'Pin functions', raw lines 482-485",
+      "quote": "`3V3_EN` at pin 37. Pulling this pin to ground turns off the Raspberry Pi Pico. / `ADC_VREF` at pin 35. Provides the reference voltage for ADC converters. / `AGND` at pin 33 (also a `GND` pin). An analogue ground used to provide noise-free ground for sensors. / `RUN` at pin 30. The microcontroller reset pin."
+    },
+    {
+      "id": "F123",
+      "claim": "The only button on the board is SW1, BOOTSEL; the bill of materials lists no reset switch.",
+      "value": "One switch: SW1 TP-1221U-K9K5325.",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 24 (item 23); no other switch row",
+      "quote": "23 | 1 | SW1 | TP-1221U-K9K5325 | ... | Toneparts | TP-1221U-K9K5325 | Tact switch 4.2x3.4mm"
+    },
+    {
+      "id": "F124",
+      "claim": "The ADC pins GPIO26 to GPIO29 have a diode to the 3.3 V rail: their input must not go more than about 300 mV above 3.3 V, and a voltage applied while the board is unpowered leaks into the 3.3 V rail.",
+      "value": "ADC pins: max IOVDD + ~300 mV; leak when unpowered. GPIO0-25 and the debug pins do not have this restriction.",
+      "source": "pico-datasheet",
+      "locator": "p. 19 section 4.2",
+      "quote": "One thing to note is that the ADC capable GPIO26-29 have an internal reverse diode to the IOVDD (3V3) rail and so the input voltage must not exceed IOVDD plus about 300 mV. Also, if the RP2040 is unpowered, applying a voltage to these GPIO pins will ‘leak’ through the diode into the IOVDD rail. Normal digital GPIO pins 0-25 (and also the debug pins) do not have this restriction and therefore voltage can safely be applied to these pins when RP2040 is unpowered."
+    },
+    {
+      "id": "F125",
+      "claim": "Because ADC_VREF is filtered from 3.3 V through about 200 Ohm, the ADC has a built-in offset of about 30 mV.",
+      "value": "Offset ~30 mV (150 uA x 200 Ohm).",
+      "source": "pico-datasheet",
+      "locator": "p. 19 section 4.3 Using the ADC",
+      "quote": "therefore there will be an inherent offset of about 150 μA × 200 = ~30 mV."
+    },
+    {
+      "id": "F126",
+      "claim": "To use the Pico as a USB host, 5 V must be fed into the VBUS pin.",
+      "value": "USB host mode: supply 5 V on VBUS (pin 40).",
+      "source": "pico-datasheet",
+      "locator": "p. 21 section 4.5, Important box",
+      "quote": "If you are using Raspberry Pi Pico in USB Host mode (e.g. using one of the TinyUSB host examples) then you must power Pico by providing 5 V to the VBUS pin."
+    },
+    {
+      "id": "F127",
+      "claim": "The board can be powered from USB, or from VSYS with any source between about 1.8 V and 5.5 V when USB is not used.",
+      "value": "USB -> VBUS -> D1 -> VSYS; or VSYS 1.8-5.5 V directly.",
+      "source": "pico-datasheet",
+      "locator": "p. 20 section 4.5 Powering Pico",
+      "quote": "The simplest way to power Pico is to plug in the micro-USB, which will power VSYS (and therefore the system) from the 5 V USB VBUS voltage, via D1 (so VSYS becomes VBUS minus the Schottky diode drop). / If the USB port is not going to be used, it is safe to power Pico by connecting VSYS to your preferred power source (in the range ~1.8 V to 5.5 V)."
+    },
+    {
+      "id": "F128",
+      "claim": "A second supply should be added to VSYS through its own Schottky diode (or a P-MOSFET) so that it and USB cannot back-power each other.",
+      "value": "Power ORing with a Schottky diode on VSYS; ~2.3 V to 5.5 V for a diode-fed source.",
+      "source": "pico-datasheet",
+      "locator": "p. 21 section 4.5",
+      "quote": "The simplest way to safely add a second power source to Pico is to feed it into VSYS via another Schottky diode (see Figure 16). This will ‘OR’ the two voltages, allowing the higher of either the external voltage or VBUS to power VSYS, with the diodes preventing either supply from back-powering the other."
+    },
+    {
+      "id": "F129",
+      "claim": "The SWDIO and SWCLK debug pins have pull-ups of about 60 kOhm inside the RP2040.",
+      "value": "SWD pull-ups nominally 60 kOhm.",
+      "source": "pico-datasheet",
+      "locator": "p. 23 section 4.8 Debugging, Note",
+      "quote": "The RP2040 chip has internal pull up resistors on the SWDIO and SWCLK pins, both nominally 60 kΩ."
+    },
+    {
+      "id": "F130",
+      "claim": "The debug connector has SWDIO, GND and SWCLK and no power pin; the board must be powered over USB or VSYS.",
+      "value": "SWD: SWDIO, GND, SWCLK; no power.",
+      "source": "pico-docs",
+      "locator": "Section 'Debug connector (SWD)', raw line 492",
+      "quote": "The three-pin connector always carries `SWDIO` (Serial Wire Debug data), `GND` (ground), and `SWCLK` (Serial Wire Debug clock). There's no power pin on this connector. Your Raspberry Pi Pico board must be powered separately over USB or `VSYS`."
+    },
+    {
+      "id": "F131",
+      "claim": "On the Pico the debug connector is three castellated through-hole pads on the bottom edge.",
+      "value": "Location: bottom edge; type: three castellated through-hole pads.",
+      "source": "pico-docs",
+      "locator": "Table 3 'Debug connector location and type', raw lines 502-504",
+      "quote": "|Raspberry Pi *Pico* and *Pico 2* |Bottom edge of the board |Three castellated through-hole pads"
+    },
+    {
+      "id": "F132",
+      "claim": "Absolute maximum for the RP2040 IO supply is 3.63 V, and no pin may go below -0.5 V or above the IO supply plus 0.5 V; no pin is 5 V tolerant.",
+      "value": "IOVDD -0.5 to 3.63 V; VPIN -0.5 V to IOVDD + 0.5 V (3.8 V with the Pico's fixed 3.3 V; arithmetic, not printed).",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.3.1, Table 643 'Absolute maximum ratings for digital IO (Standard and Fault Tolerant)' (pp. 590-591)",
+      "quote": "I/O Supply Voltage | IOVDD | −0.5 | 3.63 | V / Voltage at IO | VPIN | −0.5 | IOVDD + 0.5 | V"
+    },
+    {
+      "id": "F133",
+      "claim": "Absolute maximum junction temperature is -40 to 125 degC and storage temperature up to 150 degC.",
+      "value": "Junction -40 to 125 degC; storage max 150 degC.",
+      "source": "rp2040-datasheet",
+      "locator": "Table 643 (p. 591)",
+      "quote": "Junction temperature | −40 | 125 | °C / Storage temperature | 150 | °C"
+    },
+    {
+      "id": "F134",
+      "claim": "At 3.3 V a GPIO reads high from 2 V and low below 0.8 V.",
+      "value": "VIH min 2 V (max IOVDD + 0.3 V); VIL max 0.8 V (min -0.3 V).",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.3.4, Table 646 'Digital IO characteristics' (pp. 591-592)",
+      "quote": "Input Voltage High @ IOVDD=3.3V | VIH | 2 | IOVDD + 0.3 | V / Input Voltage Low @ IOVDD=3.3V | VIL | −0.3 | 0.8 | V"
+    },
+    {
+      "id": "F135",
+      "claim": "At 3.3 V a GPIO output is at least 2.62 V when high and at most 0.5 V when low, at the selected 2, 4, 8 or 12 mA.",
+      "value": "VOH min 2.62 V; VOL max 0.5 V; IOH/IOL = 2, 4, 8 or 12 mA depending on setting.",
+      "source": "rp2040-datasheet",
+      "locator": "Table 646 (p. 592)",
+      "quote": "Output Voltage High @ IOVDD=3.3V | VOH | 2.62 | IOVDD | V | IOH = 2, 4, 8 or 12 mA depending on setting / Output Voltage Low @ IOVDD=3.3V | VOL | 0 | 0.5 | V | IOL = 2, 4, 8 or 12 mA depending on setting"
+    },
+    {
+      "id": "F136",
+      "claim": "The built-in pull-up and pull-down resistors are 50 to 80 kOhm.",
+      "value": "RPU 50-80 kOhm; RPD 50-80 kOhm.",
+      "source": "rp2040-datasheet",
+      "locator": "Table 646 (p. 592)",
+      "quote": "Pull-Up Resistance | RPU | 50 | 80 | kΩ / Pull-Down Resistance | RPD | 50 | 80 | kΩ"
+    },
+    {
+      "id": "F137",
+      "claim": "All GPIO and flash pins together may source at most 50 mA and sink at most 50 mA.",
+      "value": "IIOVDD_MAX 50 mA (sourced); IIOVSS_MAX 50 mA (sunk).",
+      "source": "rp2040-datasheet",
+      "locator": "Table 646 (p. 592)",
+      "quote": "Maximum Total IOVDD current | IIOVDD_MAX | 50 | mA | Sum of all current being sourced by GPIO and QSPI pins / Maximum Total VSS current due to IO (IOVSS) | IIOVSS_MAX | 50 | mA | Sum of all current being sunk into GPIO and QSPI pins"
+    },
+    {
+      "id": "F138",
+      "claim": "The 2, 4, 8 and 12 mA drive settings are not hard limits; Raspberry Pi gives no maximum current for a single pin.",
+      "value": "Drive strengths 2/4/8/12 mA are settings, not limits.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.3.5 Interpreting GPIO output voltage specifications (p. 594)",
+      "quote": "The GPIOs on RP2040 have four different output drive strengths, which are nominally called 2, 4, 8 and 12 mA modes. These are not hard limits, nor do they mean that they will always be sourcing (or sinking) the selected amount of milliamps."
+    },
+    {
+      "id": "F139",
+      "claim": "GPIO0 to GPIO25 are fault tolerant: very little current flows into them below 3.63 V while the chip is unpowered.",
+      "value": "FT pins: < 3.63 V with IOVDD = 0 V.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.2.1, Table 635 'Pin Types' (p. 588)",
+      "quote": "These pins are described as Fault Tolerant, which in this case means that very little current flows into the pin whilst it is below 3.63 V and IOVDD is 0 V."
+    },
+    {
+      "id": "F140",
+      "claim": "The RP2040's recommended IO supply range is 1.62 V to 3.63 V (the Pico fixes it at 3.3 V).",
+      "value": "IOVDD min 1.62, typ 1.8 / 3.3, max 3.63 V.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.6, Table 655 'Power Supply Specifications' (p. 598)",
+      "quote": "IOVDD | Digital IO | 1.62 | 1.8 / 3.3 | 3.63 | V"
+    },
+    {
+      "id": "F141",
+      "claim": "The ADC input range is 0 V to the ADC supply (3.3 V on the Pico).",
+      "value": "VPIN_ADC 0 to ADC_AVDD.",
+      "source": "rp2040-datasheet",
+      "locator": "Table 648 'ADC characteristics' (p. 593)",
+      "quote": "ADC Input Voltage Range | VPIN_ADC | 0 | ADC_AVDD | V"
+    },
+    {
+      "id": "F142",
+      "claim": "The board's recommended operating temperature is -20 degC to 85 degC including self-heating, with a recommended maximum ambient of 70 degC.",
+      "value": "Operating Temp Max 85 degC (including self-heating); Min -20 degC; recommended max ambient 70 degC.",
+      "source": "pico-datasheet",
+      "locator": "pp. 10-11 section 2.3 Recommended operating conditions",
+      "quote": "Operating Temp Max 85°C (including self-heating) / Operating Temp Min −20°C / Recommended maximum ambient temperature of operation is 70°C."
+    },
+    {
+      "id": "F143",
+      "claim": "VBUS should be 5 V plus or minus 10 %.",
+      "value": "VBUS 5 V ± 10 %.",
+      "source": "pico-datasheet",
+      "locator": "p. 10 section 2.3",
+      "quote": "VBUS 5 V ± 10%."
+    },
+    {
+      "id": "F144",
+      "claim": "VSYS should be between 1.8 V and 5.5 V.",
+      "value": "VSYS Min 1.8 V; VSYS Max 5.5 V.",
+      "source": "pico-datasheet",
+      "locator": "p. 11 section 2.3",
+      "quote": "VSYS Min 1.8 V / VSYS Max 5.5 V"
+    },
+    {
+      "id": "F145",
+      "claim": "The RP2040 chip alone is rated for -40 to 85 degC ambient.",
+      "value": "TC -40 to 85 degC (chip).",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.3.3, Table 645 'Thermal Performance' (p. 591)",
+      "quote": "Ambient Temperature | TC | −40 | 85 | °C"
+    },
+    {
+      "id": "F146",
+      "claim": "ESD rating of the RP2040 pins is 2 kV human body model (4 kV on the fault-tolerant digital pins) and 500 V charged device model.",
+      "value": "HBM 2 kV; HBM 4 kV for digital FT pins; CDM 500 V.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.3.2, Table 644 (p. 591)",
+      "quote": "Human Body Model | HBM | 2 | kV / Human Body Model * Digital (FT) pins only | HBM | 4 | kV / Charged Device Model | CDM | 500 | V"
+    },
+    {
+      "id": "F147",
+      "claim": "U1 is the RP2040 microcontroller, a 7 x 7 mm QFN package.",
+      "value": "U1 | RP2040 | Raspberry Pi | 7x7 QFN | Microcontroller, Dual M0+",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 26 (item 25)",
+      "quote": "25 | 1 | U1 | RP2040 | 7x7mm | 7x7 QFN | Raspberry Pi | RP2040 | Microcontroller, Dual M0+"
+    },
+    {
+      "id": "F148",
+      "claim": "U2 is a Richtek RT6150B-33GQW buck-boost regulator that makes 3.3 V from VSYS (1.8 V to 5.5 V in).",
+      "value": "U2 | Richtek RT6150B-33GQW | WDFN-10 2.5x2.5 | SMPS, 1MHz, 800mA, Buck-Boost, Vin=1.8-5.5, Vout=3V3",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 27 (item 26)",
+      "quote": "26 | 1 | U2 | RT6150B-33GQW | 2.5x2.5x0.8mm | 1MHz | WDFN-10 2.5x2.5 | Richtek | RT6150B-33GQW | SMPS, 1MHz, 800mA, Buck-Boost, Vin=1.8-5.5, Vout=3V3"
+    },
+    {
+      "id": "F149",
+      "claim": "L1 is the regulator's 2.2 uH inductor, Bourns SRN2512-2R2M.",
+      "value": "L1 | Bourns SRN2512-2R2M | 2u2 | 2.5x2x1.2mm | IRMS 2.3 A, ISAT 2.7 A",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 12 (item 11)",
+      "quote": "11 | 1 | L1 | 2u2 | 2.5x2x1.2mm | 0.2 | M2520 | Bourns | SRN2512-2R2M | Inductor, SMT, 2520, 2u2, IRMS=2.3A, ISAT=2.7A, DCR=0.102R"
+    },
+    {
+      "id": "F150",
+      "claim": "U3 is the 2 MB (16 Mbit) flash chip, Winbond W25Q16JVUXIQ.",
+      "value": "U3 | Winbond W25Q16JVUXIQ | USON 2x3mm | Serial NOR Flash, QSPI, 16MBit",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 28 (item 27)",
+      "quote": "27 | 1 | U3 | W25Q16JVUXIQ | USON_2x3mm | Winbond | W25Q16JVUXIQ | Serial NOR Flash, QSPI, 16MBit, 8-pin USON 2x3mm 133MHz"
+    },
+    {
+      "id": "F151",
+      "claim": "X1 is the 12 MHz crystal; the Rev3 bill of materials lists AEL X12M000000S096.",
+      "value": "X1 | AEL X12M000000S096 | 12MHz | 3.2x2.5x0.6mm",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 29 (item 28)",
+      "quote": "28 | 1 | X1 | 12MHz | 3.2x2.5x0.6mm | 30ppm | 12MHz | AEL | X12M000000S096 | Xtal, SMT, 3.2x2.5mm, 30ppm, 50R, Fundamental, 10p load, 12MHz"
+    },
+    {
+      "id": "F152",
+      "claim": "J1 is the micro-USB B socket, EDAC 690-005-298-486.",
+      "value": "J1 | EDAC 690-005-298-486 | Socket, uUSB, B, RA, PTH/SMT",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 10 (item 9)",
+      "quote": "9 | 1 | J1 | 690-005-298-486 | EDAC | 690-005-298-486 | Socket, uUSB, B, RA, PTH/SMT"
+    },
+    {
+      "id": "F153",
+      "claim": "SW1 is the BOOTSEL push button, Toneparts TP-1221U-K9K5325.",
+      "value": "SW1 | Toneparts TP-1221U-K9K5325 | Tact switch 4.2x3.4mm",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 24 (item 23)",
+      "quote": "23 | 1 | SW1 | TP-1221U-K9K5325 | Toneparts | TP-1221U-K9K5325 | Tact switch 4.2x3.4mm"
+    },
+    {
+      "id": "F154",
+      "claim": "D1 is the Schottky diode from VBUS to VSYS, OnSemi MBR120VLSFT1G.",
+      "value": "D1 | OnSemi MBR120VLSFT1G | SOD-123FL | 20V, 300mV@1A, 1A avg",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 7 (item 6)",
+      "quote": "6 | 1 | D1 | MBR120VLSFT1G | 1A | 4.2x1.65x0.95mm | SOD-123FL | OnSemi | MBR120VLSFT1G | Diode, Schottky, 20V, 300mV@1A, 1A avg, SOD-123FL"
+    },
+    {
+      "id": "F155",
+      "claim": "D2 is the green user LED, Avago QSME-C194.",
+      "value": "D2 | Avago QSME-C194 | Green | 20mA max | 1.6x1.15x0.55mm",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 8 (item 7)",
+      "quote": "7 | 1 | D2 | Green | 20mA max | 1.6x1.15x0.55mm | Avago | QSME-C194 | LED, SMT, Green, M1608"
+    },
+    {
+      "id": "F156",
+      "claim": "Q1 is a small N-channel MOSFET, Diodes DMG1012T.",
+      "value": "Q1 | Diodes Inc. DMG1012T | SOT523 | N, Vt=1V, 450mA",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 13 (item 12)",
+      "quote": "12 | 1 | Q1 | DMG1012T | 450mA | 0.28W | SOT523 | Diodes Inc. | DMG1012T | Mosfet, N, SOT523, Vt=1V, Vgs=6V, Vds=20V, 450mA, 280mW"
+    },
+    {
+      "id": "F157",
+      "claim": "The 40-pin edge connector J0 and the 3-pin debug connector J2 are footprints with nothing fitted on the bare Pico.",
+      "value": "J0 CON_PICO_40W NOT FITTED; J2 CON_PICO_3W NOT FITTED.",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, rows 9 and 11 (items 8 and 10)",
+      "quote": "8 | 1 | J0 | CON_PICO_40W | NOT FITTED / 10 | 1 | J2 | CON_PICO_3W | NOT FITTED"
+    },
+    {
+      "id": "F158",
+      "claim": "The two 47 uF capacitors sit on the regulator U2: C1 on VSYS at its VIN and VINA inputs (pins 5 and 8), C2 on 3V3 at its VOUT output (pin 1).",
+      "value": "C1 47u: VSYS net, U2 RT6150B-33GQW pin 5 VIN and pin 8 VINA (input side). C2 47u: 3V3 net, U2 pin 1 VOUT, tied to pin 10 FB (output side). Part number: F203.",
+      "source": "pico-datasheet",
+      "locator": "p. 25 Appendix B Figure 19 schematic, power block around U2 (500 dpi render)",
+      "quote": "VSYS / C1 47u M2012 6.3V X5R 20% / 5 VIN / 8 VINA / U2 / RT6150B-33GQW / VOUT 1 / FB 10 / 3V3 / C2 47u M2012 6.3V X5R 20%"
+    },
+    {
+      "id": "F159",
+      "claim": "USB power reaches VSYS through D1; VSYS feeds the RT6150 regulator, is divided by 3 for ADC channel 3, and GPIO24 senses whether VBUS is present.",
+      "value": "VBUS (pin 40) -> D1 -> VSYS (pin 39) -> U2 -> 3V3 (pin 36); VSYS/3 via R5, R6, C3 to ADC3; VBUS sense on GPIO24 via R10/R1.",
+      "source": "pico-datasheet",
+      "locator": "p. 20 section 4.4 Powerchain",
+      "quote": "VBUS is the 5 V input from the micro-USB port, which is fed through a Schottky diode to generate VSYS. / VSYS is the main system ‘input voltage’ and feeds the RT6150 buck-boost SMPS, which generates a fixed 3.3 V output for the RP2040 device and its IO / VSYS is R-C filtered and divided by 3 (by R5, R6 and C3 in the Pico schematic) and can be monitored on ADC channel 3. / GPIO24 monitors the existence of VBUS"
+    },
+    {
+      "id": "F160",
+      "claim": "GPIO23 controls the regulator's power-save pin: low (the default) is efficient PFM mode, high is PWM mode with less ripple but worse efficiency at light load.",
+      "value": "GPIO23 low = PFM (default); high = PWM.",
+      "source": "pico-datasheet",
+      "locator": "p. 20 section 4.4 Powerchain",
+      "quote": "GPIO23 controls the RT6150 PS (Power Save) pin. When PS is low (the default on Pico) the regulator is in Pulse Frequency Modulation mode / Setting PS high forces the regulator into Pulse Width Modulation (PWM) mode."
+    },
+    {
+      "id": "F161",
+      "claim": "The LED is driven from GPIO25 through a 470 Ohm resistor.",
+      "value": "GPIO25 -> R3 470R -> D2 (Green) -> GND; TP5 on the LED anode.",
+      "source": "pico-datasheet",
+      "locator": "p. 25 Appendix B schematic, 'LED' block (600 dpi render)",
+      "quote": "GPIO25 / R3 / 470R 1% M1005 63mW / TP5 / D2 / Green / LED"
+    },
+    {
+      "id": "F162",
+      "claim": "Q1 sits between the VSYS divider and GPIO29 so that the ADC pin does not leak into the 3.3 V net when 3V3_EN has switched the supply off.",
+      "value": "VSYS -> R5 200K / R6 100K divider -> Q1 DMG1012T -> GPIO29_ADC3.",
+      "source": "pico-datasheet",
+      "locator": "p. 25 Appendix B schematic, VSYS divider block (600 dpi render)",
+      "quote": "ADC GPIO pins have diode to VDDIO (other GPIO do not) FET stops leakage through ADC3 pin diode into 3V3 net when 3V3 supply is off (VSYS present but 3V3_EN low)"
+    },
+    {
+      "id": "F163",
+      "claim": "The micro-USB socket's pin 1 is VBUS and pins 2 and 3 are the USB data lines, which also go to test pads TP2 and TP3.",
+      "value": "J1 690-005-298-486: 1 VBUS, 2 USB_DM, 3 USB_DP, 4 not connected, 5 and shell to ground.",
+      "source": "pico-datasheet",
+      "locator": "p. 25 Appendix B schematic, J1 block (600 dpi render)",
+      "quote": "J1 / 690-005-298-486 / 1 VBUS / 2 USB_DM / 3 USB_DP / TP2 / TP3"
+    },
+    {
+      "id": "F164",
+      "claim": "The board adds the two 27 Ohm resistors USB needs and brings USB to the micro-USB socket, which also gives access to the BOOTSEL USB bootloader.",
+      "value": "Two 27 Ohm USB series resistors.",
+      "source": "pico-datasheet",
+      "locator": "p. 23 section 4.7 USB",
+      "quote": "RP2040 has an integrated USB1.1 PHY and controller which can be used in both Device and Host mode. Pico adds the two required 27 Ω external resistors and brings this interface to a standard micro-USB port."
+    },
+    {
+      "id": "F165",
+      "claim": "Seen from the top with USB upward, the LED is left of the USB socket, BOOTSEL is below the socket on the left, the chip is near the middle and the debug pads are on the bottom edge.",
+      "value": "Layout: USB top edge; LED left of USB; BOOTSEL under USB, left; RP2040 middle; DEBUG pads bottom edge; 20 pins each side.",
+      "source": "pico-docs",
+      "locator": "Section 'Non-wireless board layout', raw lines 442-446",
+      "quote": "The Micro USB port for power and data is located at the top edge of the board. / The LED (connected to `GP25`) is located to the left of the Micro USB port. / The *BOOTSEL* button is located under the USB port and to the left side of the board. / The microcontroller chip is located near the middle of the board. / The *DEBUG* pads (SWD interface) are located at the bottom edge of the board."
+    },
+    {
+      "id": "F166",
+      "claim": "Appendix C names each part's place on the board: J1 at the top, D2 top left, D1 top right, SW1, U2, L1, C1, C2, U3, U1, Q1, X1 and J2 at the bottom.",
+      "value": "Designators on Figure 20: J0, J1, D1, D2, SW1, U1, U2, U3, L1, C1, C2, Q1, X1, J2 and passives.",
+      "source": "pico-datasheet",
+      "locator": "p. 26 Appendix C Figure 20 'The Raspberry Pi Pico Rev3 board component locations' (130 dpi render)",
+      "quote": "J0 J1 D2 R8 R3 R2 D1 C1 U2 L1 C2 SW1 C15 R11 U3 R4 C18 C4 U1 C5 Q1 C7 R10 R1 C6 C8 C9 R15 R14 C16 X1 C17 J2"
+    },
+    {
+      "id": "F167",
+      "claim": "The board outline is 51 mm by 21 mm.",
+      "value": "51 (long side), 21 (short side).",
+      "source": "pico-datasheet",
+      "locator": "p. 6 Figure 3 'The dimensions of the Raspberry Pi Pico Rev3 board.' (outlined vector numbers read from 300 dpi render; lines measured with pymupdf get_drawings, scale 0.2158 mm/pt from the 17.78 mm row spacing)",
+      "quote": "'51' '21'"
+    },
+    {
+      "id": "F168",
+      "claim": "The two pin rows are 17.78 mm apart, centre to centre, each 1.61 mm in from the long edge.",
+      "value": "Rows at +/-8.89 mm from the centre line; 1.61 mm from each long edge.",
+      "source": "pico-datasheet",
+      "locator": "p. 6 Figure 3 'The dimensions of the Raspberry Pi Pico Rev3 board.' (outlined vector numbers read from 300 dpi render; lines measured with pymupdf get_drawings, scale 0.2158 mm/pt from the 17.78 mm row spacing)",
+      "quote": "'17.78' '1.61'"
+    },
+    {
+      "id": "F169",
+      "claim": "Pins are on a 2.54 mm pitch; pin 1 to pin 20 spans 48.26 mm, so the first and last pins sit 1.37 mm from the short edges.",
+      "value": "Pitch 2.54; span 48.26 (19 x 2.54); first pin centre measured 1.36 mm from the top edge and 1.35 mm from the bottom edge.",
+      "source": "pico-datasheet",
+      "locator": "p. 6 Figure 3 'The dimensions of the Raspberry Pi Pico Rev3 board.' (outlined vector numbers read from 300 dpi render; lines measured with pymupdf get_drawings, scale 0.2158 mm/pt from the 17.78 mm row spacing)",
+      "quote": "'2.54' '48.26'"
+    },
+    {
+      "id": "F170",
+      "claim": "The main pins have 1 mm holes and are both castellated and through-hole.",
+      "value": "Pin hole diameter 1 mm; pad 1.6 mm along the row (Figure 3 '1.6' at the right row).",
+      "source": "pico-datasheet",
+      "locator": "p. 6 section 2 text and Figure 3",
+      "quote": "the 40 main user pins on a 2.54 mm (0.1″) pitch grid with 1 mm holes and hence compatible with veroboard and breadboard / Figure 3: 'Ø1' '1.6'"
+    },
+    {
+      "id": "F171",
+      "claim": "There are four 2.1 mm mounting holes, 11.4 mm apart across the board and 2 mm from the short edges; each is 4.8 mm from a long edge.",
+      "value": "Holes d 2.1 (+/- 0.05); 11.4 apart (z +/-5.7); centre 2 mm from the USB-end edge (printed) and 2.0 mm from the far edge (measured, not printed); 4.8 from the long edge; 5.7 from the centre line.",
+      "source": "pico-datasheet",
+      "locator": "p. 6 Figure 3 'The dimensions of the Raspberry Pi Pico Rev3 board.' (outlined vector numbers read from 300 dpi render; lines measured with pymupdf get_drawings, scale 0.2158 mm/pt from the 17.78 mm row spacing); p. 6 section 2 text",
+      "quote": "Pico also has 4× 2.1 mm (± 0.05 mm) drilled mounting holes to provide for mechanical fixing / Figure 3: 'Ø2.1' '11.4' '2' '4.8' '5.7'"
+    },
+    {
+      "id": "F172",
+      "claim": "The micro-USB socket is 8 mm wide and overhangs the top edge by 1.3 mm (typical).",
+      "value": "USB width 8; overhang 1.3 (typ).",
+      "source": "pico-datasheet",
+      "locator": "p. 6 Figure 3 'The dimensions of the Raspberry Pi Pico Rev3 board.' (outlined vector numbers read from 300 dpi render; lines measured with pymupdf get_drawings, scale 0.2158 mm/pt from the 17.78 mm row spacing)",
+      "quote": "'8' '1.3(typ)'"
+    },
+    {
+      "id": "F173",
+      "claim": "The three debug pads are on the centre line at the bottom edge, 2.54 mm apart, with their hole centres 1.6 mm in from the edge and pads reaching 2.4 mm in.",
+      "value": "SWD pad holes at -2.54, 0, +2.54 mm across (measured from vector paths: -2.55, -0.01, +2.52); hole centres 1.6 from the bottom edge (printed '1.6', measured 1.58); pad length 2.4 (printed '2.4', measured 2.39); hole d ~0.95 (measured).",
+      "source": "pico-datasheet",
+      "locator": "p. 6 Figure 3 'The dimensions of the Raspberry Pi Pico Rev3 board.' (outlined vector numbers read from 300 dpi render; lines measured with pymupdf get_drawings, scale 0.2158 mm/pt from the 17.78 mm row spacing)",
+      "quote": "'1.6' '2.4' (bottom right of Figure 3)"
+    },
+    {
+      "id": "F174",
+      "claim": "In the SMT footprint the three debug pads measure 6.68 mm across their outer edges, which with a 2.54 mm pitch makes each pad 1.6 mm wide.",
+      "value": "SWD overall 6.68 mm; pitch 2.54 -> pad width 1.6 mm (arithmetic).",
+      "source": "pico-datasheet",
+      "locator": "p. 9 Figure 5 'The SMT footprint of the Raspberry Pi Pico Rev3 board.' (330 dpi render)",
+      "quote": "'6.68' (dimension across the three debug pads)"
+    },
+    {
+      "id": "F175",
+      "claim": "The product brief's physical drawing repeats the same dimensions as datasheet Figure 3.",
+      "value": "21, 11.4, 8, 1.3 (typ), 5.7, 3.8, 4.8, 1.61, 17.78, 51, 2, 2.54, 2.4, 1.6, 1.6, 48.26, 1, 2.1, 1 (all mm).",
+      "source": "pico-product-brief",
+      "locator": "p. 4 'Physical specifications' (text layer)",
+      "quote": "Note: all dimensions in mm 21 11.4 8 1.3 (typ) 5.7 3.8 4.8 1.61 17.78 51 2 2.54 2.4 1.6 1.6 48.26 1 2.1 1"
+    },
+    {
+      "id": "F176",
+      "claim": "The STEP model is a SolidWorks AP203 file with the corner of the board at the origin, Y as height and the USB end toward -Z.",
+      "value": "Board body X 0 to 21, Y -0.5 to 0.5 (1.00 thick, top face Y 0.5), Z 0 to -51; USB body Z -46.7 to -52.3 (1.3 past the edge). Site frame: x = Z + 25.5, z = 10.5 - X, height = Y - 0.5.",
+      "source": "pico-step",
+      "locator": "Pico-R3.step header; bounding boxes of the assembly components read with cadquery-ocp STEPCAFControl_Reader",
+      "quote": "FILE_DESCRIPTION (( 'STEP AP203' ), '1' ); FILE_NAME ('PICO.STEP', '2021-01-22T14:05:44', ... 'SolidWorks 2021', '' ); components PICO_REF_BOARD.STEP size (21.00,1.00,51.00) z=[-51.00,0.00]; PICO_REF_USB.STEP z=[-52.30,-46.70]"
+    },
+    {
+      "id": "F177",
+      "claim": "The STEP model holds 13 components, the board and 12 parts, none named by designator: four parts are named by function (USB, switch, microcontroller, LED) and eight by maker; the crystal sits where the recipe's anchor puts it.",
+      "value": "NAUO2 PICO_REF_BOARD (the PCB) plus 12 parts. By function: PICO_REF_USB (J1), PICO_REF_SWITCH (SW1), PICO_REF_MICROCONTROLLER (U1), PICO_REF_LED (D2). By maker: PICO_REF_ONSEMI (D1), PICO_BOURNS (L1), PICO_MURATA x2 (C1, C2), PICO_RICHTEK (U2), PICO_DIODES (Q1), PICO_AEL (X1), PICO_WINBOND (U3). PICO_AEL centre (8.20, 0.80, -16.45) -> site x 9.05, z 2.30. No header pins or debug pads are modelled.",
+      "source": "pico-step",
+      "locator": "Pico-R3.step assembly PICO_assm_140121.STEP, components NAUO2-NAUO14 (read again today with cadquery-ocp STEPCAFControl_Reader)",
+      "quote": "NAUO2 PICO_REF_BOARD.STEP / NAUO3 PICO_REF_USB.STEP / NAUO4 PICO_REF_SWITCH.STEP / NAUO5 PICO_REF_MICROCONTROLLER.STEP / NAUO6 PICO_REF_LED.STEP / NAUO7 PICO_REF_ONSEMI.STEP / NAUO8 PICO_BOURNS.STEP / NAUO9 PICO_MURATA.STEP / NAUO10 PICO_MURATA.STEP / NAUO11 PICO_RICHTEK.STEP / NAUO12 PICO_DIODES.STEP / NAUO13 PICO_AEL.STEP centre=(8.20,0.80,-16.45) / NAUO14 PICO_WINBOND.STEP"
+    },
+    {
+      "id": "F178",
+      "claim": "The RP2040 is rated at 133 MHz at its default core voltage and can run at 200 MHz with the core supply raised to 1.15 V.",
+      "value": "133 MHz default-voltage maximum; 200 MHz at 1.15 V.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 1.2 Summary (p. 10); Section 2.15.3 Note (p. 179)",
+      "quote": "Dual Cortex M0+ processor cores, up to 133 MHz (or 200 MHz at 1.15 V, see Section 2.15.3. Clock Generators)"
+    },
+    {
+      "id": "F179",
+      "claim": "The C/C++ SDK runs the RP2040 at 125 MHz unless told otherwise.",
+      "value": "SYS_CLK_HZ default 125000000 (200000000 if PICO_USE_FASTEST_SUPPORTED_CLOCK).",
+      "source": "pico-sdk-platform-defs",
+      "locator": "platform_defs.h lines 79-91",
+      "quote": "// PICO_CONFIG: SYS_CLK_HZ, System operating frequency in Hz, type=int, default=125000000, advanced=true, group=hardware_base"
+    },
+    {
+      "id": "F180",
+      "claim": "The datasheet read is release 22, built 19 November 2026.",
+      "value": "Release 22; Build date 19/11/2026; build version d9d02bdfeecd.",
+      "source": "pico-datasheet",
+      "locator": "p. 1 Colophon (PDF page 2)",
+      "quote": "Release 22 Build date 19/11/2026 Build version d9d02bdfeecd"
+    },
+    {
+      "id": "F181",
+      "claim": "The datasheet's newest release-history entry only fixes a spelling error in the SMT footprint drawing.",
+      "value": "19 November 2026: spelling fix in SMT footprint diagram.",
+      "source": "pico-datasheet",
+      "locator": "p. 27 Appendix D",
+      "quote": "19 November 2026 • Fix spelling error in the SMT footprint diagram."
+    },
+    {
+      "id": "F182",
+      "claim": "The release history changed the recommended crystal part number on 2 February 2024.",
+      "value": "02 February 2024: new recommended crystal part number.",
+      "source": "pico-datasheet",
+      "locator": "p. 27 Appendix D",
+      "quote": "02 February 2024 ... • Updated to include the new recommended part number for crystals used with RP2040."
+    },
+    {
+      "id": "F183",
+      "claim": "The release history of 17 June 2022 records a chip change: RP2040 qualified to -40 degC.",
+      "value": "RP2040 minimum operating temperature -20 -> -40 degC (chip, not board).",
+      "source": "pico-datasheet",
+      "locator": "p. 28 Appendix D",
+      "quote": "17 June 2022 ... • RP2040 now qualified to −40°C, minimum operating temperature changed from −20°C to −40°C."
+    },
+    {
+      "id": "F184",
+      "claim": "Raspberry Pi guarantees the Pico will be available until at least January 2028.",
+      "value": "Until at least January 2028.",
+      "source": "pico-datasheet",
+      "locator": "p. 24 Appendix A",
+      "quote": "Raspberry Pi guarantee availability of the Raspberry Pi Pico product until at least January 2028."
+    },
+    {
+      "id": "F185",
+      "claim": "The product brief gives the same production lifetime, January 2028.",
+      "value": "Until at least January 2028.",
+      "source": "pico-product-brief",
+      "locator": "p. 3 'Specification', Production lifetime",
+      "quote": "Raspberry Pi Pico will remain in production until at least January 2028"
+    },
+    {
+      "id": "F186",
+      "claim": "The chip in the datasheet photo is marked RP2-B0, the first silicon revision.",
+      "value": "Figure 1 top photo, U1 marking: 'RP2-B0 20/21 P64M15.00 TTT'.",
+      "source": "pico-datasheet",
+      "locator": "p. 3 Figure 1 top photo, crop of U1 at full image resolution",
+      "quote": "RP2-B0 20/21 P64M15.00 TTT"
+    },
+    {
+      "id": "F187",
+      "claim": "The RP2040 datasheet's marking specification shows the current marking RP2-B2, where B2 is the silicon revision.",
+      "value": "Marking 'RP2-B2' = device RP2, silicon revision B2; bootrom versions 1, 2, 3 correspond to B0, B1, B2.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.1.3 Package markings, Table 633 note (p. 585); Section 2.8 Tip (p. 130)",
+      "quote": "At Line 3, Step 1, the “RP2-B2” marking denotes device name “RP2” and silicon revision “B2.” / This includes versions 1, 2 and 3 of the bootrom, which correspond to the B0, B1 and B2 silicon revisions, respectively."
+    },
+    {
+      "id": "F188",
+      "claim": "The C/C++ SDK still supports the first RP2040 revision, B0, on the Pico.",
+      "value": "PICO_RP2040_B0_SUPPORTED 1.",
+      "source": "pico-sdk-board-header",
+      "locator": "pico.h lines 82-84",
+      "quote": "#define PICO_RP2040_B0_SUPPORTED 1"
+    },
+    {
+      "id": "F189",
+      "claim": "Raspberry Pi's datasheets are licensed CC BY-ND 4.0.",
+      "value": "Pico datasheet: CC BY-ND 4.0.",
+      "source": "pico-datasheet",
+      "locator": "p. 1 Colophon (PDF page 2)",
+      "quote": "This documentation is licensed under a Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND)."
+    },
+    {
+      "id": "F190",
+      "claim": "The RP2040 datasheet is also CC BY-ND 4.0, with portions copyright Synopsys and Arm; it is release 13, built 19 November 2026.",
+      "value": "RP2040 datasheet: CC BY-ND 4.0; Release 13; Build date 19/11/2026.",
+      "source": "rp2040-datasheet",
+      "locator": "p. 1 Colophon (PDF page 2)",
+      "quote": "This documentation is licensed under a Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND). Portions Copyright (C) 2019 Synopsys, Inc. ... Release 13 Build date 19/11/2026"
+    },
+    {
+      "id": "F191",
+      "claim": "The Pico design (schematic, layout, STEP, Fritzing) may be used, copied, modified and distributed for any purpose.",
+      "value": "Permissive grant for the design files.",
+      "source": "pico-datasheet",
+      "locator": "p. 5 section 1.1 Raspberry Pi Pico design files",
+      "quote": "The source design files, including the schematic and PCB layout, are made available openly, with no limitations. / Permission to use, copy, modify, and/or distribute this design for any purpose with or without fee is hereby granted."
+    },
+    {
+      "id": "F192",
+      "claim": "The design-files zip carries the same grant in LICENSE.txt.",
+      "value": "LICENSE.txt: permission to use, copy, modify and/or distribute, as-is.",
+      "source": "pico-design-files",
+      "locator": "LICENSE.txt in RPi-Pico-R3-PUBLIC-20200119.zip",
+      "quote": "These design files are made available openly, with no limitations. Permission to use, copy, modify, and/or distribute this design for any purpose with or without fee is hereby granted."
+    },
+    {
+      "id": "F193",
+      "claim": "The documentation page repeats the grant for the Pico and Pico H design files, STEP file and Fritzing parts.",
+      "value": "Design files, STEP, Fritzing: openly available, no limitations.",
+      "source": "pico-docs",
+      "locator": "raw line 170 (IMPORTANT box under 'Resources for non-wireless Raspberry Pi Pico boards')",
+      "quote": "Design files for Raspberry Pi Pico and Pico H are openly available with no limitations. Raspberry Pi grants permission to use, copy, modify, and distribute the following designs for any purpose, with or without fee."
+    },
+    {
+      "id": "F194",
+      "claim": "Raspberry Pi's MicroPython book is CC BY-ND 4.0 and its code examples are BSD-3-Clause.",
+      "value": "Python SDK book: CC BY-ND 4.0; code BSD-3-Clause; build-date 2024-12-04.",
+      "source": "python-sdk-book",
+      "locator": "p. 1 Colophon (PDF page 2)",
+      "quote": "This documentation is licensed under a Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND). ... Source code included in the documentation is Copyright © 2020-2024 Raspberry Pi Ltd (formerly Raspberry Pi (Trading) Ltd.) and licensed under the 3-Clause BSD license. build-date: 2024-12-04"
+    },
+    {
+      "id": "F195",
+      "claim": "The pico-sdk headers are BSD-3-Clause.",
+      "value": "BSD-3-Clause.",
+      "source": "pico-sdk-licence",
+      "locator": "LICENSE.TXT first lines; pico.h line 4",
+      "quote": "Copyright 2020 (c) 2020 Raspberry Pi (Trading) Ltd. Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: / SPDX-License-Identifier: BSD-3-Clause"
+    },
+    {
+      "id": "F196",
+      "claim": "The documentation repository's licence file names CC Attribution 4.0 in its first sentence but links to and reproduces CC BY-SA 4.0.",
+      "value": "Effective licence CC BY-SA 4.0 (link target and full text); first sentence says 'Attribution 4.0'.",
+      "source": "docs-licence",
+      "locator": "LICENSE.md lines 1-5",
+      "quote": "The Raspberry Pi documentation is licensed under a [Creative Commons Attribution 4.0 International Licence](http://creativecommons.org/licenses/by-sa/4.0/). # Creative Commons Attribution-ShareAlike 4.0 International"
+    },
+    {
+      "id": "F197",
+      "claim": "On RP2040 revisions B0 and B1, the SDK workaround for erratum RP2040-E5 (a USB device that never leaves reset on a busy USB bus) takes control of GPIO15 (pin 20) during each USB device reset; the workaround is off by default, and revision B2 fixes the fault in hardware.",
+      "value": "RP2040-E5: affects B0, B1; fixed by B2. Software workaround (PICO_RP2040_USB_DEVICE_ENUMERATION_FIX=1 or TUD_OPT_RP2040_USB_DEVICE_ENUMERATION_FIX=1) is off by default and uses GPIO15 during USB bus reset.",
+      "source": "rp2040-datasheet",
+      "locator": "Appendix B.5.4 RP2040-E5: Summary and Affects (printed p. 606); Workaround, NOTE and Fixed by (printed p. 607)",
+      "quote": "USB device fails to exit RESET state on busy USB bus. / Affects RP2040B0, RP2040B1 / NOTE: The workaround takes control of GPIO 15 during a device reset, so you need to be sure that you are not using GPIO 15 for anything else during a device reset before using the workaround. / The fix itself is still off by default though, since the fix’s use of GPIO 15 may conflict with the application’s own use of GPIO 15. / Fixed by RP2040B2. Software workaround on RP2040B0, RP2040B1. ... The software workaround requires use of GPIO15 during USB bus reset."
+    },
+    {
+      "id": "F198",
+      "claim": "On RP2040 revisions B0 and B1, the digital inputs of GPIO26 to GPIO29 (shared with the ADC inputs) stay on after reset (erratum RP2040-E6); the B2 boot ROM and the Pico SDK turn them off, and the datasheet calls a problem unlikely because the inputs have hysteresis.",
+      "value": "RP2040-E6: affects B0, B1; GPIO26-29 digital input enabled after RUN is released; fixed by the B2 boot ROM, and in the Pico SDK for B0 and B1; custom code should disable them early.",
+      "source": "rp2040-datasheet",
+      "locator": "Appendix B.4.1 RP2040-E6: Summary, Affects, Description and Fixed by (printed p. 605)",
+      "quote": "GPIO digital inputs not disabled for ADC pins by default / Affects RP2040B0, RP2040B1 / GPIO26-29 are shared with ADC inputs AIN0-3. The GPIO digital input is enabled after RUN is released. If the pins are connected to an analogue signal to measure, there could be unexpected signal levels on these pads. This is unlikely to cause a problem as the digital inputs have hysteresis enabled by default. / Fixed by RP2040B2 bootrom. Fixed on RP2040B0 and RP2040B1 in Pico SDK. Custom user code should disable these inputs early on."
+    },
+    {
+      "id": "F199",
+      "claim": "Besides the BOOTSEL path, the RP2040 boot ROM starts USB boot by itself when it finds no valid program in flash after 0.5 s; the chip then appears as a USB mass-storage drive that takes a UF2 file.",
+      "value": "No valid flash image after 0.5 s -> USB device boot (USB mass storage, UF2 drag and drop), with no button held.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 2.8.1 Processor Controlled Boot Sequence, bullet list (printed p. 131)",
+      "quote": "If no valid image found in SPI after 0.5 seconds of attempting to boot, drop to USB device boot / USB device boot: appear as a USB Mass Storage Device / Can program the SPI flash, or load directly into SRAM and run, by dragging and dropping an image in UF2 format."
+    },
+    {
+      "id": "F200",
+      "claim": "A lithium-ion cell used to power the Pico must have protection against over-discharge, over-charge, charging outside its temperature range and overcurrent; bare, unprotected cells can catch fire or explode.",
+      "value": "Caution: Li-ion cells need over-discharge, over-charge, temperature and overcurrent protection; bare cells are dangerous.",
+      "source": "pico-datasheet",
+      "locator": "p. 22 section 4.5 Powering Pico, Caution box under Figure 17 (p. 21 of the same section names a single Lithium-Ion cell as a VSYS source)",
+      "quote": "If using Lithium-Ion cells they must have, or be provided with, adequate protection against over-discharge, over-charge, charging outside allowed temperature range, and overcurrent. Bare, unprotected cells are dangerous and can catch fire or explode if over-discharged, over-charged or charged / discharged outside their allowed temperature and/or current range."
+    },
+    {
+      "id": "F201",
+      "claim": "On the board, ADC_VREF (pin 35) is fed from 3.3 V through R7 (200 Ohm) and connects through R9 (1 Ohm) to the RP2040's ADC supply pin ADC_AVDD, which C13 (2.2 uF) decouples to ground.",
+      "value": "3V3 -> R7 200R -> ADC_VREF -> R9 1R -> ADC_AVDD (RP2040 pin 43); C13 2u2 from ADC_AVDD to GND. Schematic note: ADC current about 150 uA.",
+      "source": "pico-datasheet",
+      "locator": "p. 25 Appendix B Figure 19 schematic, ADC_VREF block above U1 (500 dpi render)",
+      "quote": "3V3 / R7 200R 100mW 1% M1608 / ADC_VREF / R9 1R 63mW 1% M1005 / ADC_AVDD / C13 2u2 M1005 6.3V X5R 20% / 43 ADC_AVDD / ADC current = ~150uA"
+    },
+    {
+      "id": "F202",
+      "claim": "The RP2040's ADC supply ADC_AVDD, which ADC_VREF (pin 35) feeds (F201), is specified at 1.62 V minimum, 3.3 V typical and 3.63 V maximum; ADC performance is compromised below 2.97 V.",
+      "value": "ADC_AVDD: min 1.62 V, typ 3.3 V, max 3.63 V; performance compromised below 2.97 V.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.6 Power Supplies, Table 655 'Power Supply Specifications', row ADC_AVDD and note c (printed p. 598)",
+      "quote": "ADC_AVDD | ADC | 1.62 | 3.3 | 3.63 | V / c ADC performance will be compromised at voltages below 2.97 V"
+    },
+    {
+      "id": "F203",
+      "claim": "C1 and C2 are 47 uF 6.3 V X5R ceramic capacitors, Murata GRM21BR60J476ME01L, in an M2012 (2.0 x 1.25 x 1.25 mm) package.",
+      "value": "C1, C2 | Murata GRM21BR60J476ME01L | 47u 6.3V X5R M2012 (2.0x1.25x1.25mm).",
+      "source": "pico-design-files",
+      "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 2 (item 1)",
+      "quote": "1 | 2 | C1,C2 | 47u | 6.3V | Ceramic | 2.0x1.25x1.25mm | M2012 | Murata | GRM21BR60J476ME01L"
+    }
+  ],
+  "conflictsBetweenSources": [
+    "VSYS range. pico-docs ('Pin functions', raw line 479): \"`VSYS` at pin 39 (2 V to 5 V system input).\" pico-datasheet (p. 8 section 2.1 and p. 11 section 2.3): \"allowed range 1.8 V to 5.5 V\" / \"VSYS Min 1.8 V / VSYS Max 5.5 V\"; pico-product-brief p. 3: \"Input power: 1.8–5.5V DC\". The page follows the datasheet: the recipe says the docs page's VSYS range is wrong and the board datasheet wins.",
+    "Operating temperature. pico-datasheet section 2.3 (pp. 10-11): \"Operating Temp Max 85°C (including self-heating)\", \"Operating Temp Min −20°C\", \"Recommended maximum ambient temperature of operation is 70°C.\" pico-product-brief p. 3: \"Operating temperature: -20°C to +85°C\". rp2040-datasheet Table 645 (chip only): \"Ambient Temperature | TC | −40 | 85 | °C\". The page follows the board datasheet (recipe: 'record both, the page follows the datasheet'); by README rule 3 the safer 70 °C ambient is the headline value and 85 °C is stated as including self-heating.",
+    "Crystal part number. pico-datasheet p. 4: \"crystal (Abracon ABM8-272-T3)\"; rp2040-datasheet section 2.16.1 (p. 211): \"Raspberry Pi Pico has been specifically tuned for the specifications of the Abracon ABM8-272-T3 crystal.\" pico-design-files BOM row 29: \"X1 | 12MHz | ... | AEL | X12M000000S096\". The STEP model names the part PICO_AEL.STEP and the datasheet's own Figure 1 photo shows a crystal marked \"AEL12.0\". The datasheet prose changed on 02 February 2024 (\"Updated to include the new recommended part number for crystals used with RP2040\"). The page follows the BOM of the Rev3 board (README rule 3: part numbers from the BOM beat prose) and says that newer documents name the Abracon ABM8-272-T3 as the recommended crystal.",
+    "Board temperature history. pico-datasheet Appendix D, 17 June 2022: \"RP2040 now qualified to −40°C, minimum operating temperature changed from −20°C to −40°C.\" The same datasheet's section 2.3 still gives the board \"Operating Temp Min −20°C\". The release-history entry describes the chip (it comes from the RP2040 datasheet history, merged into this PDF's history). The page follows section 2.3 for the board: -20 °C.",
+    "Default I2C and SPI pins. pico-sdk-board-header (pico.h lines 39-65): I2C0 SDA 4, SCL 5; SPI0 SCK 18, TX 19, RX 16, CSn 17. pico-datasheet Figure 2 colours the same pins as defaults. python-sdk-book Table 2 (p. 17): \"I2C0 SCL Pin 9 / I2C0 SDA Pin 8 / I2C1 SCL Pin 7 / I2C1 SDA Pin 6\" and Table 3 (pp. 17-18): \"SPI0_SCK Pin 6 / SPI0_MOSI Pin 7 / SPI0_MISO Pin 4 / SPI1_SCK Pin 10 / SPI1_MOSI Pin 11 / SPI1_MISO Pin 8\", with the code comment \"i2c = I2C(0)  # defaults to SCL=Pin(9), SDA=Pin(8), freq=400000\". UART0 TX 0 / RX 1 agree in both. The page marks the SDK pins as default (recipe step 8; README rule 3: the maker's code beats a PDF) and must say these are the C/C++ SDK defaults, because MicroPython's I2C(0) and SPI(0) without pin arguments use other pins.",
+    "Pin 36 name. pico-datasheet Figure 2 and pico-pinout: \"3V3(OUT)\"; pico-datasheet section 2.1 named-pin list: \"PIN36 3V3\"; Figure 1 underside print and Appendix B net: \"3V3\"; pico-docs line 478: \"`3V3(OUT)` at pin 36 (3.3 V regulated output).\" The page uses name 3V3(OUT) and printed 3V3, as the recipe decides.",
+    "Pin 33 name. pico-datasheet Figure 2 shows two labels, \"GND\" and \"AGND\"; section 2.1 list: \"PIN33 AGND\"; underside print: \"AGND\"; pico-docs line 484: \"`AGND` at pin 33 (also a `GND` pin)\"; pico-fritzing: \"GND/AGND ground/analog ground\". The page uses AGND (pin list and print agree), category ground.",
+    "Order codes. pico-datasheet Appendix A Table 6 (rendered): Raspberry Pi Pico SC0915 and SC0916, Raspberry Pi Pico H SC0917 (its text layer extracts these rows out of order). pip-category: \"SC0915, SC0916, SC0917, SC0932, SC1023\" without saying which code is which. The recipe says order codes come from PIP; the page should list PIP's five codes for the category and not assign SC0932 or SC1023 to a variant.",
+    "Clock speed. pico-datasheet p. 3 and pico-product-brief p. 3: up to 133 MHz. rp2040-datasheet section 1.2: \"up to 133 MHz (or 200 MHz at 1.15 V ...)\". pico-sdk-platform-defs line 79: \"SYS_CLK_HZ ... default=125000000\" (200 MHz only with PICO_USE_FASTEST_SUPPORTED_CLOCK). The page states 133 MHz as the board rating (board datasheet, newer dated document); the SDK's 125 MHz default and the 200 MHz option go in alsoWorthKnowing.",
+    "RP2040 silicon revision (difference between boards made at different times). pico-datasheet Figure 1 photo: chip marked \"RP2-B0 20/21\" (revision B0, week 21 of 2020). rp2040-datasheet 5.1.3 marking specification: \"RP2-B2\" (revision B2). pico-sdk-board-header line 83: \"#define PICO_RP2040_B0_SUPPORTED 1\". No source says which revision a Pico bought today carries; the page does not name a revision.",
+    "Fritzing descriptions. pico-fritzing connector6 \"pin 7 | GP5/UART1 RX/I2C0 SDA/SPI0 CSn\" where rp2040-datasheet Table 2 row 5 gives \"I2C0 SCL\"; connector24 \"GP19/SPIO TX/I2C1 SCL\" (letter O for zero); connector25 \"CP20/I2C SDA\" (for GP20 I2C0 SDA); connector40 \"DEGUG SWCLK\". Pin order agrees with the datasheet. The page takes functions only from rp2040-datasheet Table 2 (recipe pitfall 8).",
+    "Pin functions shown. pico-datasheet Figure 2 and pico-pinout show only some functions (for example GP20: \"I2C0 SDA\" only; GP26: \"ADC0\", \"I2C1 SDA\" only), while rp2040-datasheet Table 2 lists SPI, UART (including CTS/RTS), I2C, PWM, SIO, PIO0, PIO1, CLOCK and USB functions for every GPIO. This is a difference in completeness, not a contradiction; the page takes functions from Table 2 as the recipe says.",
+    "Board revision naming. pico-datasheet figure captions and Appendix B title block: \"Rev3\" / \"Rev 3\" (schematic dated Friday, January 15, 2021); pico-design-files names the layout \"RPI-PICO-R3a-PUBLIC.brd\" and the zip \"RPi-Pico-R3-PUBLIC-20200119\"; the STEP assembly is \"PICO_assm_140121.STEP\". No source describes an R3a change or any earlier revision. The page models Rev3 as the recipe decides.",
+    "Documentation repository licence. docs-licence LICENSE.md line 3 says \"Creative Commons Attribution 4.0 International Licence\" but links to http://creativecommons.org/licenses/by-sa/4.0/ and reproduces the full \"Creative Commons Attribution-ShareAlike 4.0 International\" text. The recipe records CC BY-SA 4.0; the README for the board should quote both and treat the text as CC BY-SA 4.0 (the licence actually reproduced)."
+  ],
+  "alsoWorthKnowing": [
+    "Test points TP1 to TP6 are on the underside (left out of the page by decision): TP1 ground, TP2 USB DM, TP3 USB DP, TP4 GPIO23/SMPS PS pin (do not use), TP5 GPIO25/LED (not recommended), TP6 BOOTSEL. Source pico-datasheet p. 8: \"TP4 GPIO23/SMPS PS pin (do not use) TP5 GPIO25/LED (not recommended to be used) TP6 BOOTSEL\" and \"TP6 can be used to drive the system into mass-storage USB programming mode (by shorting it low at power-up).\"",
+    "VSYS and VBUS may be joined if USB is the only power source, removing the diode drop. Source pico-datasheet p. 20 section 4.5: \"If the USB port is the only power source, VSYS and VBUS can be safely shorted together to eliminate the Schottky diode drop\".",
+    "Driving GPIO23 high lowers regulator ripple and so ADC noise, at the cost of efficiency. Source pico-datasheet p. 19 section 4.3: \"Driving high the SMPS mode pin (GPIO23), to force the power supply into PWM mode, can greatly reduce the inherent ripple of the SMPS at light load\".",
+    "A 3.0 V shunt reference such as LM4040 on ADC_VREF improves ADC accuracy but limits the range to 0 to 3.0 V and draws about 1.5 mA. Source pico-datasheet p. 19 section 4.3: \"an external 3.0 V shunt reference, such as LM4040, can be connected from the ADC_VREF pin to ground. Note that if doing this the ADC range is limited to 0-3.0 V signals\".",
+    "The ADC's fifth channel is the chip's temperature sensor, read as ADC(4) in MicroPython. Source python-sdk-book p. 15 section 3.3: \"adc = machine.ADC(4) # Connect to the internal temperature sensor\".",
+    "The Pico can be soldered flat onto another board as a module; there are SMT pads under the USB socket and the BOOTSEL button. Source pico-datasheet p. 4: \"can be used as a surface mountable ‘module’, as the user IO pins are also castellated. There are SMT pads underneath the USB connector and BOOTSEL button\".",
+    "The Pico is one 0.1 inch pitch wider than a standard 40-pin DIP package. Source pico-datasheet p. 4: \"it is one 0.1″ pitch wider than a standard 40-pin DIP package\".",
+    "The SWD port can reset the system and load code without pressing any button. Source pico-datasheet p. 4: \"the standard Serial Wire Debug (SWD) port can reset the system and load and run code without any button presses.\"",
+    "The C/C++ SDK runs the RP2040 at 125 MHz by default (pico-sdk-platform-defs line 79); the chip can run at 200 MHz with its core supply raised to 1.15 V (rp2040-datasheet section 1.2).",
+    "MicroPython's REPL is on USB; the UART REPL on GP0/GP1 is off by default. Source python-sdk-book p. 9: \"REPL over UART is disabled by default.\"",
+    "The USB boot code lives in the RP2040's ROM and cannot be overwritten. Source pico-datasheet p. 19 section 4.1: \"The USB boot code is stored in ROM on RP2040, so can not be accidentally overwritten.\"",
+    "The RT6150 regulator is listed as an 800 mA part in the BOM, but the board's recommended 3V3 pin load is under 300 mA. Sources pico-design-files BOM row 27 \"SMPS, 1MHz, 800mA, Buck-Boost\" and pico-datasheet p. 8 \"it is recommended to keep the load on this pin less than 300 mA\". Do not show 800 mA as a pin limit.",
+    "The RP2040 ADC has 12 resolved bits but an effective resolution of 8.7 bits, and an input impedance of at least 100 kOhm. Source rp2040-datasheet Table 648: \"Effective Number of Bits | ENOB | 8.7 | bits\", \"ADC Input Impedance | RIN_ADC | 100 | kΩ\".",
+    "Pico H uses a keyed 3-pin JST-style debug connector that fits the Raspberry Pi Debug Probe without modification. Source pico-docs raw lines 532-534.",
+    "C/C++ SDK boot stage 2 for the Pico is the W25Q080 driver (pico.h line 69 \"#define PICO_BOOT_STAGE2_CHOOSE_W25Q080 1\"); this is a driver choice and not the flash part, which the BOM gives as W25Q16JVUXIQ."
+  ],
+  "leftOut": [
+    "Current per GPIO pin: Raspberry Pi gives no maximum. rp2040-datasheet 5.5.3.5 says the 2, 4, 8 and 12 mA modes \"are not hard limits\". The limits row should read 'Not specified by Raspberry Pi' with the drive settings as a note.",
+    "Absolute maximum voltages for VBUS, VSYS and 3V3_EN at board level: no Raspberry Pi document gives them; the board datasheet gives only recommended ranges (VBUS 5 V ± 10 %, VSYS 1.8 V to 5.5 V). Absolute-maximum rows for the board's supply pins should read 'Not specified by Raspberry Pi'.",
+    "Current the VBUS pin can deliver to other circuits when powered from USB: not stated in any source opened.",
+    "Which header pins are read at reset: no source names any; rp2040-datasheet 2.8.1 shows the boot ROM reads only the flash chip-select (BOOTSEL), which is not a header pin. No pin should get a 'read at reset' warning.",
+    "Which RP2040 silicon revision (B0, B1, B2) a Pico sold today carries: not stated by any source opened.",
+    "Board revisions before Rev3 and what R3a changed: no source describes them.",
+    "Licence of the product brief (pico-product-brief) and the A4 pinout (pico-pinout): neither PDF prints a licence; the brief prints only \"Raspberry Pi and the Raspberry Pi logo are trademarks of the Raspberry Pi Foundation\". The STEP zip and the Fritzing zip contain no licence file; the grant in pico-datasheet 1.1 and pico-docs line 170 covers the STEP and Fritzing files.",
+    "Arduino pin numbers: left out by recipe decision (Raspberry Pi publishes no Arduino core).",
+    "A board-level statement that the Pico has no reset button: no source says it in words; the BOM lists only SW1 (BOOTSEL), and RUN (pin 30) is the documented way to reset.",
+    "Meaning of the '3.8' dimension in datasheet Figure 3 and the product brief drawing: its extension lines run from 3.8 mm to 7.6 mm right of the centre line below the board edge and touch no labelled feature; it is not used."
+  ],
+  "notesForBuilder": [
+    "Pin names: name comes from Figure 2 (GP0..GP28, GND, RUN, AGND, ADC_VREF, 3V3(OUT), 3V3_EN, VSYS, VBUS, SWCLK, GND, SWDIO). printed differs from name only on pins 31 (GP26_A0), 32 (GP27_A1), 34 (GP28_A2) and 36 (3V3). The recipe's 'Printed labels' row says only the Pico 2 datasheet shows the underside; release 22 of this board's own datasheet does show it (Figure 1, second photo), so per Answer 6 printed is allowed here.",
+    "The top side prints only 1, 2 and 39 beside pins (no 40 is visible in Figure 1), plus LED, USB, BOOTSEL and DEBUG; the recipe and map say 1, 2, 39, 40.",
+    "Figure 1's second photo is the underside, so left and right are swapped: GP0 is at top right in the photo; SWDIO appears at left and SWCLK at right. Seen from the top (Figures 2 and 4, and the site view) SWCLK is the left pad (D1), GND the middle (D2), SWDIO the right (D3).",
+    "Default buses: mark default true only on the SDK pins (UART0 TX GP0, RX GP1; I2C0 SDA GP4, SCL GP5; SPI0 RX GP16, CSn GP17, SCK GP18, TX GP19). Say on the page that these are the C/C++ SDK defaults: Raspberry Pi's MicroPython defaults I2C0 to GP8/GP9 and SPI0 to GP4/GP6/GP7 (see conflictsBetweenSources). Write SPI roles as TX = MOSI (COPI) and RX = MISO (CIPO).",
+    "Functions: use rp2040-datasheet Table 2 columns F1 to F9 exactly (F8 is empty for GPIO0-19 and 26-29; CLOCK GPIN/GPOUT appear only on GPIO20-25, of which GP20, GP21, GP22 are on the header). The datasheet Figure 2 shows only a subset. ADC0/1/2 for GP26-28 come from Table 636 and Figure 2, not from Table 2.",
+    "Tags: pwm on all 26 header GPIOs and analog-in on GP26, GP27, GP28 (recipe). Every GPIO can interrupt (rp2040-datasheet 2.19.3); the recipe does not say whether to tag interrupt. No pin is 5v-tolerant or input-only. PWM channels repeat from GP16 (GP0 and GP16 are both PWM0 A), so two pins can share one PWM output.",
+    "Categories suggested by README section 4: GP26-28 are general GPIOs that can read analog, so digital with tag analog-in (the board prints GP26_A0, but the pin table name is GP26; decide and note it). ADC_VREF, RUN and 3V3_EN are control. AGND and the seven GND pins are ground. 3V3(OUT), VSYS, VBUS are power.",
+    "Warnings drawn from the datasheet: pin 40 VBUS (5 V when USB is in; feed 5 V here for USB host), pin 39 VSYS (1.8 V to 5.5 V), pin 37 3V3_EN (pulled up to VSYS, up to 5.5 V, not 3.3 V; grounding it switches the board off), pin 36 3V3(OUT) (keep load under 300 mA), pin 35 ADC_VREF (filtered 3.3 V; about 30 mV ADC offset), pin 33 AGND (analog return for GP26-28), pins 31, 32, 34 (no more than about 300 mV above 3.3 V; leak into 3.3 V when unpowered), pin 30 RUN (low resets the chip).",
+    "sharedWith: pin 40 VBUS -> J1 and D1; pin 39 VSYS -> D1, U2, Q1 (via the R5/R6 divider); pin 37 3V3_EN -> U2; pin 36 3V3(OUT) -> U2 output (and L1); no header GPIO is wired to a part on the board. The LED (GPIO25), BOOTSEL (QSPI_SS) and crystal (XIN/XOUT) use chip pins that are not on the header.",
+    "The internal GPIOs GP23, GP24, GP25, GP29 are not header pins; describe them in the parts (U2: GP23 power-save; J1/VBUS sense: GP24; D2: GP25; Q1/VSYS divider: GP29 ADC3).",
+    "Geometry from Figure 3 in site coordinates (x along rows, USB at -x, +z = left in the maker's top view): outline 51 x 21, PCB 1 mm; pins 1-20 origin x -24.13 z +8.89 step +2.54 in x; pins 21-40 origin x +24.13 z -8.89 step -2.54 in x; holes x +/-23.5, z +/-5.7, d 2.1; USB front 1.3 mm past x -25.5; SWD pads at x about +23.9 (1.6 mm in from the +x edge), z +2.54 (SWCLK), 0 (GND), -2.54 (SWDIO), pitch 2.54, pad 1.6 wide by 2.4 deep. The far-end hole distance (2.0 mm) is measured from the vector drawing, not printed; the 2 mm at the USB end is printed.",
+    "Position tool: the file is Pico-R3.step inside https://pip.raspberrypi.com/documents/RP-008311-DS (ZIP; STEP AP203 from SolidWorks 2021; mm; corner origin; Y is height; USB toward -Z). The recipe first gives --top up, then Answer 1 overrides it: run tools/positions/step.py with --up y and choose the --top value that puts the USB end at the top, proved by anchors (X1 at x 9.05, z 2.3; pin 1 at x -24.13, z 8.89) and the mirror check. So the recipe gives no single --top value for this board. On 2026-11-24 no tools/positions/ folder exists in the main checkout or in the catalogue, tools or viewer worktrees; check before relying on it.",
+    "Cross-check values read today from Pico-R3.step with OCP (not with the project tool), site frame x = Z + 25.5, z = 10.5 - X, height = top of box minus 0.5: J1 USB centre (-24.0, 0), 5.6 x 8.0, top 2.73 above the board (box starts 0.21 below the top face); SW1 (-13.5, 3.5), 4.25 x 3.2, 2.5 high; U1 (0.5, 0), 7 x 7, 0.9; U3 (-6.4, 3.8), 3 x 2, 0.6; X1 (9.05, 2.3), 2.5 x 3.2, 0.6; D2 LED (-20.7, 5.7), 0.8 x 1.6, 0.6; U2 (-14.6, -2.9), 2.5 x 2.5, 0.75; L1 (-14.6, -6.0), 2.5 x 2.0, 1.2; D1 (-18.9, -6.0), 3.6 x 1.65, 0.95; C1 (-17.1, -2.9) and C2 (-12.1, -2.9), 1.25 x 2.0, 1.25; Q1 (-7.2, -6.4), 0.8 x 1.6, 0.8. Sizes are along x then z. X1, SW1, U1 and D1 agree with Appendix C Figure 20 to within about 0.5 mm (checked by eye on a 130 dpi render).",
+    "Part numbers come from the Rev3 BOM (pico-design-files), not from datasheet prose or STEP names: crystal AEL X12M000000S096 (datasheet prose says Abracon ABM8-272-T3; put that in 'Where sources disagree').",
+    "Limits tables: absolute maximum from rp2040-datasheet Table 643 (IOVDD 3.63 V; VPIN IOVDD + 0.5 V, which is 3.8 V only by arithmetic); recommended from pico-datasheet 2.3 (VBUS 5 V ± 10 %, VSYS 1.8 to 5.5 V, -20 °C to 70 °C ambient, 85 °C with self-heating) and Table 646 levels; drive: total 50 mA sourced and 50 mA sunk across all GPIO and flash pins, 3V3 pin under 300 mA, per-pin 'Not specified by Raspberry Pi' (2/4/8/12 mA are settings, 4 mA default).",
+    "Page numbers in locators are the printed page numbers; the PDF page is one higher for both datasheets. about_pico.adoc line numbers are of the raw file (master).",
+    "Order codes: list SC0915, SC0916, SC0917, SC0932, SC1023 from PIP as the category's codes; the datasheet's Appendix A assigns SC0915 and SC0916 to Pico and SC0917 to Pico H, PIP assigns none.",
+    "Appearance: green mask (#1F6B3A), gold pads (#D4AF37), white print, from Figure 1."
+  ],
+  "secondPass": [
+    {
+      "id": "F1",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F2",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F3",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F4",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F5",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F6",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F7",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F8",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F9",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F10",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F11",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F12",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F13",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F14",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F15",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F16",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F17",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F18",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F19",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F20",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F21",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F22",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F23",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F24",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F25",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F26",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F27",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F28",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F29",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F30",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F31",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F32",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F33",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F34",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F35",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F36",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F37",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F38",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F39",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F40",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F41",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F42",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F43",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F44",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F45",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F46",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F47",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F48",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F49",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F50",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F51",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F52",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F53",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F54",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F55",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F56",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F57",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F58",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F59",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F60",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F61",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F62",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F63",
+      "verdict": "confirmed",
+      "note": "Checked pin by pin against datasheet Figure 2 (p. 4, 300 dpi), Figure 4 (p. 7), Appendix B J0 CON_PICO_40W (p. 25, 600 dpi), Figure 1 underside photo (xref 1743, full size) and the Fritzing .fzp order; all agree."
+    },
+    {
+      "id": "F64",
+      "verdict": "confirmed",
+      "note": "Figure 2 SWCLK/GND/SWDIO left to right, Figure 4 D1/D2/D3, Appendix B J2 \"SWCLK D1 1\", \"D2 2\" to ground, \"SWDIO D3 3\"; underside photo mirrored as stated."
+    },
+    {
+      "id": "F65",
+      "verdict": "confirmed",
+      "note": "Figure 2 SWCLK/GND/SWDIO left to right, Figure 4 D1/D2/D3, Appendix B J2 \"SWCLK D1 1\", \"D2 2\" to ground, \"SWDIO D3 3\"; underside photo mirrored as stated."
+    },
+    {
+      "id": "F66",
+      "verdict": "confirmed",
+      "note": "Figure 2 SWCLK/GND/SWDIO left to right, Figure 4 D1/D2/D3, Appendix B J2 \"SWCLK D1 1\", \"D2 2\" to ground, \"SWDIO D3 3\"; underside photo mirrored as stated."
+    },
+    {
+      "id": "F67",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F68",
+      "verdict": "confirmed",
+      "note": "part.rpi_pico-tht_1.fzp connector0-connector42 read today; order and typos as quoted."
+    },
+    {
+      "id": "F69",
+      "verdict": "confirmed",
+      "note": "Rendered the A4 sheet at 100 dpi: same 40 pins, SWCLK/GND/SWDIO and labels as Figure 2. Its text layer is only the partial legend quoted."
+    },
+    {
+      "id": "F70",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F71",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F72",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F73",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F74",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F75",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F76",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F77",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F78",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F79",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F80",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F81",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F82",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F83",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F84",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F85",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F86",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F87",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F88",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F89",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F90",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F91",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F92",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F93",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F94",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F95",
+      "verdict": "confirmed",
+      "note": "Row matches RP2040 datasheet Table 2 (text and 110 dpi render); F8 empty except GPIO20-25."
+    },
+    {
+      "id": "F96",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F97",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F98",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F99",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F100",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F101",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F102",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F103",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F104",
+      "verdict": "confirmed",
+      "note": "Default (darker) colours seen on pins 1, 2, 6, 7, 21, 22, 24, 25 in the 300 dpi render."
+    },
+    {
+      "id": "F105",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F106",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F107",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F108",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F109",
+      "verdict": "confirmed",
+      "note": "Pin-wise true: the only pin the boot ROM checks is the flash CS. The same list also drops to USB boot when no valid flash image is found (see missing)."
+    },
+    {
+      "id": "F110",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F111",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F112",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F113",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F114",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F115",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F116",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F117",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F118",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F119",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F120",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F121",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F122",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F123",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F124",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F125",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F126",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F127",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F128",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F129",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F130",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F131",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F132",
+      "verdict": "confirmed",
+      "note": "\"No pin is 5 V tolerant\" is a deduction from VPIN max IOVDD + 0.5 V, not a printed sentence."
+    },
+    {
+      "id": "F133",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F134",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F135",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F136",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F137",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F138",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F139",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F140",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F141",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F142",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F143",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F144",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F145",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F146",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F147",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F148",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F149",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F150",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F151",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F152",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F153",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F154",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F155",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F156",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F157",
+      "verdict": "confirmed",
+      "note": "BOM row and item number match RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx."
+    },
+    {
+      "id": "F158",
+      "verdict": "confirmed",
+      "note": "The cited BOM row (item 1) gives only value, size and part number; it says nothing about where C1 and C2 sit. The placement is shown in pico-datasheet p. 25 Appendix B schematic: C1 47u on VSYS at U2 VIN (pins 5, 8), C2 47u on 3V3 at U2 VOUT (pin 1). Cite that locator for the placement.",
+      "fix": "Source changed to pico-datasheet p. 25 Appendix B schematic, read again today at 500 dpi: C1 on the VSYS net at U2 VIN (5) and VINA (8), C2 on the 3V3 net at U2 VOUT (1). Claim names the pins. The BOM part number (row 2, item 1, re-read today) moved to new fact F203.",
+      "recheck": "Round 1 recheck: pico-datasheet release 22, PDF page 26 (printed p. 25, the page with 4,975 vector drawings; its text 'See Figure 19 on the following page' is a leftover, the next page is Appendix C), power block rendered at 500 dpi. C1 '47u / M2012 / 6.3V / X5R / 20%' sits from the VSYS net to ground; that net enters U2 'RT6150B-33GQW' at pin 5 VIN, with pin 8 VINA tied to it. C2 (same markings) sits from the 3V3 net to ground at U2 pin 1 VOUT, and pin 10 FB is tied to that VOUT line. Claim, value and quote match the drawing."
+    },
+    {
+      "id": "F159",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F160",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F161",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F162",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F163",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F164",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F165",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F166",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F167",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F168",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F169",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F170",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F171",
+      "verdict": "confirmed",
+      "note": "Figure 3 prints \"2\" only at the USB end (top edge to hole centre line); the far-end 2.0 mm is a measurement (re-measured here at about 2.02 mm), as the value says."
+    },
+    {
+      "id": "F172",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F173",
+      "verdict": "confirmed",
+      "note": "Figure 3 prints 1.6 (pad hole centre to bottom edge) and 2.4 (pad top to bottom edge); the 2.54 mm spacing of the three pads is measured, not printed on Figure 3, as the value says."
+    },
+    {
+      "id": "F174",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F175",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F176",
+      "verdict": "confirmed",
+      "note": "Header and bounding boxes re-read with OCP: board (21.00, 1.00, 51.00) Z -51..0, USB Z -52.30..-46.70. Frame not mirrored: LED at X 4.8 maps to z +5.7 (left of USB in the top view)."
+    },
+    {
+      "id": "F177",
+      "verdict": "confirmed",
+      "note": "Pico-R3.step (read with OCP STEPCAFControl_Reader) holds 13 components NAUO2-NAUO14 in PICO_assm_140121.STEP: the board PICO_REF_BOARD.STEP plus 12 parts, not 13 parts. The fact's own value lists 12. Also not all are named by maker: PICO_REF_USB, PICO_REF_SWITCH, PICO_REF_MICROCONTROLLER and PICO_REF_LED are named by function; the other eight (ONSEMI, BOURNS, MURATA x2, RICHTEK, DIODES, AEL, WINBOND) by maker. The PICO_AEL centre (8.20, 0.80, -16.45) and the site-frame result x 9.05, z 2.30 are right.",
+      "fix": "STEP re-read today: 13 components NAUO2-NAUO14 are the board plus 12 parts. Claim now says 12 parts, four named by function and eight by maker; value and quote list each component with its NAUO id. Crystal centre and site position unchanged.",
+      "recheck": "Round 1 recheck: Pico-R3.step taken fresh from RP-008311-DS (zip 266,009 B; Pico-R3.step 1,721,174 B) and read with cadquery-ocp STEPCAFControl_Reader. Root PICO > NAUO1 PICO_assm_140121.STEP > NAUO2-NAUO14: PICO_REF_BOARD (21.00 x 51.00 x 1.00) plus 12 parts, in the order the quote gives. Function names: REF_USB, REF_SWITCH, REF_MICROCONTROLLER, REF_LED; maker names: REF_ONSEMI, BOURNS, MURATA x2, RICHTEK, DIODES, AEL, WINBOND (4 + 8). No header pins or debug pads. PICO_AEL centre (8.20, 0.80, -16.45); with the builder note's frame x = Z + 25.5, z = 10.5 - X this gives x 9.05, z 2.30, the recipe's X1 anchor. The value's designators are inferred, not in the STEP: they agree with the BOM makers (OnSemi D1, Bourns L1, Murata 47u M2012 C1/C2 whose size 2.00 x 1.25 x 1.25 matches both MURATA bodies, Richtek U2, Diodes Inc. Q1, AEL X1, Winbond U3) and with the MURATA bodies sitting either side of RICHTEK (z -42.60 and -37.60 vs -40.10)."
+    },
+    {
+      "id": "F178",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F179",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F180",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F181",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F182",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F183",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F184",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F185",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F186",
+      "verdict": "confirmed",
+      "note": "Marking read from the full-size top photo; \"first silicon revision\" rests on rp2040-datasheet 2.8 Tip (bootrom 1, 2, 3 = B0, B1, B2)."
+    },
+    {
+      "id": "F187",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F188",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F189",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F190",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F191",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F192",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F193",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F194",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F195",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F196",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F197",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): rp2040-datasheet release 13, Appendix B.5.4 RP2040-E5. Summary 'USB device fails to exit RESET state on busy USB bus.' and 'Affects RP2040B0, RP2040B1' are on printed p. 606 (PDF 607); the NOTE ('takes control of GPIO 15 during a device reset'), 'The fix itself is still off by default', both define names, 'There is a hardware fix in RP2040B2' and 'Fixed by RP2040B2 ... requires use of GPIO15 during USB bus reset.' are on printed p. 607 (PDF 608). Quote matches word for word. 'Pin 20' is not in this source (the chip's own GPIO15 pin is 18 on the QFN); it is the header pin from F43 and the Appendix B J0 'CON_PICO_40W' symbol (pin 20 = GPIO15), so it is a correct cross-reference."
+    },
+    {
+      "id": "F198",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): rp2040-datasheet Appendix B.4.1 RP2040-E6, printed p. 605 (PDF 606). Summary, Affects (RP2040B0, RP2040B1), Description (including 'unlikely to cause a problem as the digital inputs have hysteresis enabled by default') and Fixed by ('RP2040B2 bootrom. Fixed on RP2040B0 and RP2040B1 in Pico SDK. Custom user code should disable these inputs early on.') match the quote word for word. 'Stay on after reset' paraphrases 'enabled after RUN is released'."
+    },
+    {
+      "id": "F199",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): rp2040-datasheet section 2.8.1, bullet list on printed p. 131 (PDF 132). The three quoted lines match word for word; the same list has 'Check if SPI CS pin is tied low (\"bootrom button\"), and skip flash boot if so', which is the BOOTSEL path the claim sets apart. 2.8.1.3.1 on p. 132 adds that the 0.5 s is 128 attempts of about 4 ms. 'Valid program' stands for the datasheet's 'valid image' (a second stage that passes the CRC32 check)."
+    },
+    {
+      "id": "F200",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): pico-datasheet printed p. 22 (PDF 23), Caution box directly under Figure 17 and above the 4.6 heading, so inside section 4.5. Both sentences match word for word. Printed p. 21 (PDF 22) has 'a single Lithium-Ion cell*︎ (cell voltage ~3.0 V to 4.2 V) will work well' as a VSYS source, as the locator says."
+    },
+    {
+      "id": "F201",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): pico-datasheet printed p. 25 Appendix B, ADC block rendered at 500 dpi and U1's top pin row at 600 dpi. 3V3 > R7 '200R 100mW 1% M1608' > node labelled ADC_VREF > R9 '1R 63mW 1% M1005' > ADC_AVDD net; C13 '2u2 M1005 6.3V X5R 20%' from that net to ground; the net runs to U1 pin 43, named ADC_AVDD inside the RP2040 symbol. J0 pin 35 is ADC_VREF. Note text 'ADC current = ~150uA' is beside it. Section 4.3 (p. 19) agrees: 'R-C filter (201 Ω into 2.2 μF)'."
+    },
+    {
+      "id": "F202",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): rp2040-datasheet section 5.6, Table 655 'Power Supply Specifications', printed p. 598 (PDF 599). Row reads 'ADC_AVDDc ADC 1.62 3.3 3.63 V' in the pypdf text layer (the c is the note marker); note c reads 'ADC performance will be compromised at voltages below 2.97 V'. Matches. These are operating limits, not absolute maxima: Table 643 (printed pp. 590-591) lists only IOVDD and VPIN, with no ADC_AVDD row, as the correction says."
+    },
+    {
+      "id": "F203",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx from a fresh RP-008379-DS download, sheet BOM, row 2: '1 | 2 | C1,C2 | 47u | 6.3V | | | Ceramic | 2.0x1.25x1.25mm | 0.2 | X5R | X5R | | M2012 | Murata | GRM21BR60J476ME01L | Capacitor, MLCC, 47u, M2012, 6.3V, 20%, X5R'. Claim matches. Nit: the quote drops the empty cells and the Tolerance, Tempco, Dielectric and Description cells, so 'X5R' in the claim comes from cells the quote leaves out."
+    }
+  ],
+  "missing": []
+}

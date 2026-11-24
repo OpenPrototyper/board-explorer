@@ -1,0 +1,2239 @@
+{
+  "board": "arduino-uno-r3",
+  "checkedOn": "2026-11-24",
+  "about": "Research file for the Arduino UNO R3, SKU A000066, Rev3 through-hole board with the ATmega328P-PU in a 28-pin DIP (Eagle design UNO-TH_Rev3e); every source was opened again on 2026-11-24, starting from the research/board-sources.json entry.",
+  "sources": {
+    "product-page": {
+      "label": "Arduino UNO R3 hardware page (Features and Tech Specs tabs)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "kind": "product-page",
+      "covers": "Product name, SKU, Arduino core, feature text, and the Tech Specs tab (microcontroller, USB connector, pin counts, I/O voltage, nominal input voltage, current per pin, clocks, memory, size, weight). Parent page of every download.",
+      "resolved": true,
+      "linkNote": "HTTP 200 today; the page is rendered by JavaScript, so its text was read from https://docs.arduino.cc/page-data/hardware/uno-rev3/page-data.json (HTTP 200, 215857 bytes, Last-Modified 24 Nov 2026). Frontmatter title \"UNO R3\", sku [\"A000066\"], core \"arduino:avr\"; datasheet identifier A000066; downloads A000066-schematics.pdf, A000066-cad-files.zip, A000066-full-pinout.pdf; interactive A000066-pinout.png, A000066-altium.zip.gpg. The same Tech Specs text is content/hardware/uno/boards/uno-rev3/tech-specs.yml in github.com/arduino/docs-content (HTTP 200, identical)."
+    },
+    "uno-r3-datasheet": {
+      "label": "Arduino UNO R3 User Manual (datasheet), SKU A000066",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+      "kind": "datasheet",
+      "covers": "Memory, recommended operating conditions (temperature), power table (VIN 7 to 12 V, VUSB 5.5 V, 20 V absolute maximum note), board topology part list, power tree, JANALOG and JDIGITAL connector tables, mounting-hole drawing, company information",
+      "resolved": true,
+      "linkNote": "HTTP 200, 334592 bytes, 14 pages, footer \"Modified: 19/11/2026\", revision history ends \"12/11/2026 5 Input voltage range updated\". Built from content/hardware/uno/boards/uno-rev3/datasheet/en-datasheet.md in github.com/arduino/docs-content (HTTP 200, same tables). The PDF prints no licence."
+    },
+    "uno-r3-schematic": {
+      "label": "Arduino UNO Rev3 schematic (A000066-schematics.pdf), title block UNO-TH_Rev3e",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf",
+      "kind": "schematic",
+      "covers": "Part numbers and nets of the Rev3e design; the U2 label LP2985-33DBVR is drawn as strokes and was read on a rendered page; page 2 carries the CC BY-SA 4.0 licence line",
+      "resolved": true,
+      "linkNote": "HTTP 200, 78016 bytes, 2 pages. Title block \"UNO-TH_Rev3e\", \"06/03/19 12:33\", \"Sheet: 1/1\". Text layer holds NCP1117ST50T3G, ATMEGA328P-PU, ATMEGA16U2-MU(R), LMV358IDGKR, FDN340P, CSTCE16M0V53-R0 16MHZ, MF-MSMF050-2 500mA, TS42031-160R-TR-7260; U2 \"LP2985-33DBVR\" confirmed by eye at 300 dpi."
+    },
+    "cad-files": {
+      "label": "A000066-cad-files.zip: Eagle 9.3.1 files UNO-TH_Rev3e.brd and UNO-TH_Rev3e.sch, with License.txt",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/static/6bb7a3ca51ebee82a252f60c0b418787/A000066-cad-files.zip",
+      "kind": "schematic",
+      "covers": "Board outline, mounting holes, header pads and their order, part designators, values, packages, positions, rotations and sides, silk text, and the netlist (which pin is wired to what). Linked from the hardware page Downloads; the /static/HASH/ part of the URL changes when Arduino updates the file, so cite the hardware page as its parent.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 303265 bytes, Last-Modified 30 Jul 2026. Zip lists A000066-cad-files/UNO-TH_Rev3e.brd (707996 bytes), UNO-TH_Rev3e.sch (2222276 bytes), License.txt (211 bytes) and a __MACOSX entry (skipped). Both Eagle files start <eagle version=\"9.3.1\">."
+    },
+    "uno-r3-pinout": {
+      "label": "Arduino UNO R3 full pinout (A000066-full-pinout.pdf)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+      "kind": "pinout",
+      "covers": "Pin names and labels with port names (page 1), alternate functions (page 3), both ICSP headers and the ATmega16U2 pins (page 4), auto-reset jumper and jack voltage (page 5); notes box: 20 mA per I/O pin, 50 mA on +3.3V, VIN 7-12V, CIPO/COPI naming; CC BY-SA 4.0 line",
+      "resolved": true,
+      "linkNote": "HTTP 200, 341147 bytes, 5 pages, \"Last update: 12 Nov, 2026\", \"SKU code: A000066\". Page 1 and pages 3 to 5 rendered at 80 to 200 dpi to read labels and the ~ marks."
+    },
+    "pins-arduino-h": {
+      "label": "ArduinoCore-avr variants/standard/pins_arduino.h",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h",
+      "kind": "code",
+      "covers": "Pin numbers used in code: digital and analog numbers, PWM pins, SPI and I2C pins, LED_BUILTIN, external interrupt pins, port and bit of each pin, default Serial",
+      "resolved": true,
+      "linkNote": "HTTP 200, 6437 bytes. Byte-identical to tag 1.8.8 (raw.githubusercontent.com/arduino/ArduinoCore-avr/1.8.8/variants/standard/pins_arduino.h, HTTP 200). Header: GNU Lesser General Public License 2.1 or later."
+    },
+    "boards-txt": {
+      "label": "ArduinoCore-avr boards.txt, uno.* entries",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+      "kind": "code",
+      "covers": "IDE board name, sketch and RAM size limits, clock, upload speed, bootloader file, variant name; the uno entries have no menu.cpu options",
+      "resolved": true,
+      "linkNote": "HTTP 200, 40230 bytes. uno.* keys on lines 61 to 106."
+    },
+    "wiring-c": {
+      "label": "ArduinoCore-avr cores/arduino/wiring.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/wiring.c",
+      "kind": "code",
+      "covers": "Timer set-up behind the PWM frequencies: timer 0 fast PWM, timers 1 and 2 phase-correct PWM, prescale 64",
+      "resolved": true,
+      "linkNote": "HTTP 200, 11951 bytes. Lines 247-252, 255, 284, 292. LGPL 2.1 or later header."
+    },
+    "atmega328p-datasheet": {
+      "label": "ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet Complete, DS40002061B",
+      "publisher": "Microchip",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+      "kind": "datasheet",
+      "covers": "The ATmega328P fitted on the board (ordering code ATmega328P-PU, 28P3 package): operating voltage, absolute maximum ratings, pin descriptions, ADC channels in the DIP package, port current-sum notes, 28P3 package drawing",
+      "resolved": true,
+      "linkNote": "HTTP 200, 33319446 bytes, 653 pages, \"DS40002061B\", (c) 2020. Pages cited: 1, 2, 12, 13, 14, 308, 322, 323, 635, 644 (644 rendered). No open licence printed: facts and links only."
+    },
+    "atmega16u2-datasheet": {
+      "label": "ATmega8U2/16U2/32U2 datasheet, 7799D-AVR-11/10",
+      "publisher": "Microchip (Atmel)",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc7799.pdf",
+      "kind": "datasheet",
+      "covers": "The USB-to-serial chip U3: package and size of the -MU part, operating voltage, absolute maximum ratings, port B pin functions used on ICSP1",
+      "resolved": true,
+      "linkNote": "HTTP 200, 4533398 bytes, 310 pages, footer \"7799D-AVR-11/10\". Pages cited: 1, 74, 264, 295. No open licence printed."
+    },
+    "attachinterrupt-ref": {
+      "label": "attachInterrupt() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/",
+      "kind": "reference",
+      "covers": "Which pins can trigger an interrupt on each board (the source the recipe names for the interrupt tag)",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/external-interrupts/attachInterrupt/page-data.json (HTTP 200), source file en/01.functions/06.external-interrupts/attachInterrupt/function.md, last git date 2025-04-24."
+    },
+    "serial-ref": {
+      "label": "Serial language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/serial/",
+      "kind": "reference",
+      "covers": "Serial pins for the UNO R3 (0 RX, 1 TX), the warning about pins 0 and 1, TTL levels and RS232",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/communication/serial/page-data.json (HTTP 200), last git date 2024-11-20."
+    },
+    "analogwrite-ref": {
+      "label": "analogWrite() language reference (English)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
+      "kind": "reference",
+      "covers": "analogWrite() duty range 0 to 255, the pins 5 and 6 duty-cycle caveat; it no longer lists PWM pins or frequencies per board",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogWrite/page-data.json (HTTP 200), last git date 2025-05-09."
+    },
+    "analogwrite-ref-de": {
+      "label": "analogWrite() language reference (German)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/de/funktionen/analog-io/analogWrite/",
+      "kind": "reference",
+      "covers": "Per-board table of PWM pins and PWM frequency (490 Hz, 980 Hz on pins 5 and 6 for the Uno), which the English page has dropped",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/de/funktionen/analog-io/analogWrite/page-data.json (HTTP 200), last git date 2024-05-17."
+    },
+    "analogread-ref": {
+      "label": "analogRead() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+      "kind": "reference",
+      "covers": "10-bit ADC on the UNO, 0 to 1023 readings, floating inputs",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogRead/page-data.json (HTTP 200), last git date 2025-05-09."
+    },
+    "analogreference-ref": {
+      "label": "analogReference() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/",
+      "kind": "reference",
+      "covers": "AREF options on AVR boards (DEFAULT 5 V, INTERNAL 1.1 V on the ATmega328P, EXTERNAL 0 to 5 V) and the AREF damage warning",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogReference/page-data.json (HTTP 200), last git date 2025-05-09."
+    },
+    "tone-ref": {
+      "label": "tone() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/",
+      "kind": "reference",
+      "covers": "tone() interferes with PWM output on pins 3 and 11 on boards other than the Mega",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/advanced-io/tone/page-data.json (HTTP 200), source file en/01.functions/07.advanced-io/tone/function.md, last git date 2025-04-29."
+    },
+    "servo-library-docs": {
+      "label": "Servo library documentation (docs/readme.md)",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/docs/readme.md",
+      "kind": "reference",
+      "covers": "The Servo library disables analogWrite() on pins 9 and 10 on boards other than the Mega",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1703 bytes. Raw file cited because GitHub blob pages refuse scripted requests (recipe pitfall 14)."
+    },
+    "power-pins-guide": {
+      "label": "Powering Alternatives for Arduino Boards (Learn article)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/learn/electronics/power-pins/",
+      "kind": "user-guide",
+      "covers": "Barrel jack polarity and plug size, recommended supply for the UNO Rev3 (7-12 V, 1 A), VIN range, VIN has no reverse-polarity protection, 5V and 3V3 pin output current for the UNO Rev3 (1 A and 0.15 A), advice against powering through 3V3 or 5V, USB 500 mA",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/page-data/learn/electronics/power-pins/page-data.json (HTTP 200), source learn/04.electronics/10.power-pins/power-pins.md, last git date 2024-04-16."
+    },
+    "intro-to-board": {
+      "label": "Overview of the Arduino UNO Components (tutorial)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/tutorials/uno-rev3/intro-to-board/",
+      "kind": "user-guide",
+      "covers": "Conflict only: an older text in the UNO R3 tutorial folder that gives 40 mA per I/O pin and describes Diecimila-era parts; not used for any page fact",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/page-data/tutorials/uno-rev3/intro-to-board/page-data.json (HTTP 200), source hardware/uno/boards/uno-rev3/tutorials/intro-to-board/intro-to-board.md, last git date 2026-11-12."
+    },
+    "secrets-of-arduino-pwm": {
+      "label": "Secrets of Arduino PWM (tutorial)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/",
+      "kind": "user-guide",
+      "covers": "Exact PWM frequencies (976.5625 Hz fast PWM, 490.196 Hz phase-correct), timer modes, timer output to Arduino pin table",
+      "resolved": true,
+      "linkNote": "HTTP 200. Text read from https://docs.arduino.cc/page-data/tutorials/generic/secrets-of-arduino-pwm/page-data.json (HTTP 200), last git date 2024-05-27."
+    },
+    "basics-of-pwm": {
+      "label": "Basics of PWM (Pulse Width Modulation)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/learn/microcontrollers/analog-output/",
+      "kind": "user-guide",
+      "covers": "Conflict only: gives the rounded PWM figure \"about 500Hz\"",
+      "resolved": true,
+      "linkNote": "HTTP 200. Text read from https://docs.arduino.cc/page-data/learn/microcontrollers/analog-output/page-data.json (HTTP 200), last git date 2022-12-15."
+    },
+    "retired-long-pins": {
+      "label": "Arduino UNO Rev3 with Long Pins (retired page, a sibling board)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/",
+      "kind": "product-page",
+      "covers": "Conflict only (recipe: a retired page for a sibling board never stands alone): the 6-20 V input limit table row and the store-style power, auto-reset, fuse and revision text",
+      "resolved": true,
+      "linkNote": "HTTP 200. Text read from https://docs.arduino.cc/page-data/retired/boards/arduino-uno-rev3-with-long-pins/page-data.json (HTTP 200), source retired/01.boards/arduino-uno-rev3-with-long-pins/content.md, last git date 2024-03-14."
+    },
+    "ncp1117-datasheet": {
+      "label": "NCP1117 1.0 A low-dropout regulator datasheet, NCP1117/D Rev. 31",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+      "kind": "datasheet",
+      "covers": "U1 NCP1117ST50T3G: 5.0 V SOT-223 ordering code, 20 V input maximum, 1.0 A output, SOT-223 (case 318H) body size and height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1750668 bytes, 20 pages, \"August, 2021 - Rev. 31\". Pages 1, 2, 3, 12, 17 (17 rendered). No open licence."
+    },
+    "lp2985-datasheet": {
+      "label": "LP2985 150 mA low-noise LDO datasheet, SLVS522S",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
+      "kind": "datasheet",
+      "covers": "U2 LP2985-33DBVR: 150 mA output, SOT-23 (DBV) package size and 1.45 mm maximum height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 10385978 bytes, 43 pages, \"SLVS522S - JULY 2004 - REVISED MAY 2025\". Pages 1, 4, 33, 40. No open licence."
+    },
+    "lmv358-datasheet": {
+      "label": "LMV3xx low-voltage rail-to-rail output op amp datasheet, SLOS263Y",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lmv358.pdf",
+      "kind": "datasheet",
+      "covers": "U5 LMV358IDGKR: VSSOP (DGK) package size and 1.1 mm maximum height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 2605711 bytes, 53 pages, \"SLOS263Y - AUGUST 1999 - REVISED AUGUST 2023\". Pages 24, 34. No open licence."
+    },
+    "fdn340p-datasheet": {
+      "label": "FDN340P P-channel MOSFET datasheet, FDN340P/D Rev. 9",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/fdn340p-d.pdf",
+      "kind": "datasheet",
+      "covers": "T1 FDN340P: SuperSOT-3 package size and 1.12 mm maximum height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 332263 bytes, 6 pages, \"May, 2025 - Rev. 9\". Page 5 rendered. No open licence."
+    },
+    "mf-msmf-datasheet": {
+      "label": "MF-MSMF Series PTC resettable fuses datasheet",
+      "publisher": "Bourns",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/mfmsmf.pdf",
+      "kind": "datasheet",
+      "covers": "F1 MF-MSMF050-2: hold and trip current, size and height of the MF-MSMF050, meaning of the -2 suffix",
+      "resolved": true,
+      "linkNote": "HTTP 200 after redirect to https://www.bourns.com/docs/product-datasheets/mf-msmf.pdf, 1327051 bytes, 16 pages. Pages 1, 4, 11. No open licence."
+    },
+    "docs-content-licence": {
+      "label": "Arduino docs-content repository LICENSE.md",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/LICENSE.md",
+      "kind": "repository",
+      "covers": "Licence of the Arduino documentation text (the datasheet Markdown and tech-specs.yml live in this repository)",
+      "resolved": true,
+      "linkNote": "HTTP 200, 18788 bytes."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The board's name is Arduino UNO R3.",
+      "value": "Arduino UNO R3 (hardware page title \"UNO R3\")",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Board block; frontmatter title",
+      "quote": "Board:\n  Name: Arduino UNO R3\n  SKU: A000066"
+    },
+    {
+      "id": "F2",
+      "claim": "The SKU is A000066.",
+      "value": "A000066",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Board block; frontmatter sku list [\"A000066\"]",
+      "quote": "SKU: A000066"
+    },
+    {
+      "id": "F3",
+      "claim": "The design modelled is the UNO Rev3 drawn in the Eagle file UNO-TH_Rev3e, dated 06/03/19 on the schematic title block.",
+      "value": "Rev3, design file UNO-TH_Rev3e, 06/03/19",
+      "source": "uno-r3-schematic",
+      "locator": "Page 1, title text and title block (bottom right; the title block is stroke text, read on a 250 dpi render)",
+      "quote": "Arduino(TM) UNO Rev3 | UNO-TH_Rev3e | 06/03/19 12:33 | Sheet: 1/1"
+    },
+    {
+      "id": "F4",
+      "claim": "The maker is Arduino S.r.l.",
+      "value": "Arduino S.r.l, Monza, Italy",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 8 Company Information, p.14",
+      "quote": "Company name Arduino S.r.l"
+    },
+    {
+      "id": "F5",
+      "claim": "The main chip is the ATmega328P.",
+      "value": "ATmega328P",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Microcontroller",
+      "quote": "Microcontroller: ATmega328P"
+    },
+    {
+      "id": "F6",
+      "claim": "The ATmega328P is an 8-bit AVR microcontroller.",
+      "value": "8-bit AVR",
+      "source": "atmega328p-datasheet",
+      "locator": "p.1 Features, first line",
+      "quote": "High Performance, Low Power AVR® 8-Bit Microcontroller Family"
+    },
+    {
+      "id": "F7",
+      "claim": "The ATmega328P runs at 16 MHz and the ATmega16U2 USB-serial chip also runs at 16 MHz.",
+      "value": "ATmega328P 16 MHz; ATmega16U2 16 MHz",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Clock speed",
+      "quote": "Clock speed:\n  Main Processor: ATmega328P 16 MHz\n  USB-Serial Processor: ATmega16U2 16 MHz"
+    },
+    {
+      "id": "F8",
+      "claim": "The Arduino core builds sketches for a 16 MHz ATmega328P.",
+      "value": "build.mcu atmega328p, F_CPU 16000000",
+      "source": "boards-txt",
+      "locator": "Lines 102-103",
+      "quote": "uno.build.mcu=atmega328p\nuno.build.f_cpu=16000000L"
+    },
+    {
+      "id": "F9",
+      "claim": "The ATmega328P has 2 KB SRAM, 32 KB flash and 1 KB EEPROM.",
+      "value": "2 KB SRAM, 32 KB flash, 1 KB EEPROM",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Memory",
+      "quote": "ATmega328P: 2KB SRAM, 32KB FLASH, 1KB EEPROM"
+    },
+    {
+      "id": "F10",
+      "claim": "A sketch can use up to 32256 bytes of flash and 2048 bytes of RAM.",
+      "value": "32256 bytes program, 2048 bytes data",
+      "source": "boards-txt",
+      "locator": "Lines 89-90",
+      "quote": "uno.upload.maximum_size=32256\nuno.upload.maximum_data_size=2048"
+    },
+    {
+      "id": "F11",
+      "claim": "The I/O pins work at 5 V.",
+      "value": "5 V logic",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Power",
+      "quote": "I/O Voltage: 5V"
+    },
+    {
+      "id": "F12",
+      "claim": "The Communication section of Tech Specs lists only UART, I2C and SPI.",
+      "value": "UART, I2C, SPI",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Communication",
+      "quote": "Communication:\n  UART: Yes\n  I2C: Yes\n  SPI: Yes"
+    },
+    {
+      "id": "F13",
+      "claim": "The board has 14 digital I/O pins, 6 analog inputs, 6 PWM pins and a built-in LED on pin 13.",
+      "value": "14 digital, 6 analog, 6 PWM, LED on 13",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Pins",
+      "quote": "Built-in LED Pin: 13\n  Digital I/O Pins: 14\n  Analog input pins: 6\n  PWM pins: 6"
+    },
+    {
+      "id": "F14",
+      "claim": "The board has a USB-B connector and a barrel plug power connector.",
+      "value": "USB-B; barrel plug",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), USB connector and Power",
+      "quote": "USB connector: USB-B ... Power Supply Connector: Barrel Plug"
+    },
+    {
+      "id": "F15",
+      "claim": "Arduino describes the board as an ATmega328P board with 14 digital I/O pins (6 PWM), 6 analog inputs, a 16 MHz ceramic resonator, USB, a power jack, an ICSP header and a reset button.",
+      "value": "Feature summary",
+      "source": "product-page",
+      "locator": "Features tab, first paragraph (page-data.json result.data.features.childMdx.body)",
+      "quote": "Arduino UNO is a microcontroller board based on the ATmega328P. It has 14 digital input/output pins (of which 6 can be used as PWM outputs), 6 analog inputs, a 16 MHz ceramic resonator, a USB connection, a power jack, an ICSP header and a reset button."
+    },
+    {
+      "id": "F16",
+      "claim": "The ATmega328P can be replaced because it is not soldered to the board.",
+      "value": "Replaceable (Arduino does not use the word socket)",
+      "source": "product-page",
+      "locator": "Features tab, feature \"Replaceable chip\"",
+      "quote": "The ATmega328P can easily be replaced, as it is not soldered to the board."
+    },
+    {
+      "id": "F17",
+      "claim": "The hardware page names the Arduino core arduino:avr for this board.",
+      "value": "arduino:avr",
+      "source": "product-page",
+      "locator": "page-data.json result.data.product.childMdx.frontmatter",
+      "quote": "\"title\": \"UNO R3\", \"core\": \"arduino:avr\", \"sku\": [\"A000066\"]"
+    },
+    {
+      "id": "F18",
+      "claim": "In the AVR core the board is named Arduino UNO and builds against the standard variant.",
+      "value": "board name \"Arduino UNO\"; variant standard",
+      "source": "boards-txt",
+      "locator": "Lines 61 and 106",
+      "quote": "uno.name=Arduino UNO\n...\nuno.build.variant=standard"
+    },
+    {
+      "id": "F19",
+      "claim": "The Eagle board outline measures 68.58 mm by 53.34 mm.",
+      "value": "68.58 x 53.34 mm (2700 x 2100 mil); 12 outline wires on layer 20, 3 of them 1 mm arcs",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd lines 189-200 (layer 20 wires)",
+      "quote": "<wire x1=\"68.58\" y1=\"37.846\" x2=\"68.58\" y2=\"5.08\" width=\"0.254\" layer=\"20\"/> ... <wire x1=\"0\" y1=\"1\" x2=\"0\" y2=\"52.34\" width=\"0.254\" layer=\"20\"/> ... <wire x1=\"1\" y1=\"53.34\" x2=\"64.516\" y2=\"53.34\" width=\"0.254\" layer=\"20\"/>"
+    },
+    {
+      "id": "F20",
+      "claim": "Tech Specs give the board as 68.6 mm long, 53.4 mm wide and 25 g.",
+      "value": "68.6 x 53.4 mm, 25 g",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Dimensions",
+      "quote": "Dimensions:\n  Weight: 25 g\n  Width: 53.4 mm\n  Length: 68.6 mm"
+    },
+    {
+      "id": "F21",
+      "claim": "The USB-to-serial chip is an ATmega16U2 (part ATMEGA16U2-MU(R)).",
+      "value": "ATMEGA16U2-MU(R), designator U3",
+      "source": "uno-r3-schematic",
+      "locator": "Page 1, U3 symbol (text layer)",
+      "quote": "ATMEGA16U2-MU(R)"
+    },
+    {
+      "id": "F22",
+      "claim": "The core defines 20 digital pin numbers (0 to 19) and 6 analog inputs.",
+      "value": "NUM_DIGITAL_PINS 20; NUM_ANALOG_INPUTS 6",
+      "source": "pins-arduino-h",
+      "locator": "Lines 28-29",
+      "quote": "#define NUM_DIGITAL_PINS            20\n#define NUM_ANALOG_INPUTS           6"
+    },
+    {
+      "id": "F23",
+      "claim": "Analog pins A0 to A5 are numbers 14 to 19 in code.",
+      "value": "A0=14, A1=15, A2=16, A3=17, A4=18, A5=19",
+      "source": "pins-arduino-h",
+      "locator": "Lines 56-61",
+      "quote": "#define PIN_A0   (14) ... #define PIN_A5   (19)"
+    },
+    {
+      "id": "F24",
+      "claim": "Digital pins 0 to 7 are port D bits 0 to 7, pins 8 to 13 are port B bits 0 to 5, and pins 14 to 19 (A0 to A5) are port C bits 0 to 5.",
+      "value": "0-7 = PD0-PD7; 8-13 = PB0-PB5; 14-19 = PC0-PC5",
+      "source": "pins-arduino-h",
+      "locator": "Lines 150-171 (digital_pin_to_port_PGM) and 173-194 (digital_pin_to_bit_mask_PGM)",
+      "quote": "PD, /* 0 */ ... PB, /* 8 */ ... PC, /* 14 */ | _BV(0), /* 0, port D */ ... _BV(0), /* 8, port B */ ... _BV(0), /* 14, port C */"
+    },
+    {
+      "id": "F25",
+      "claim": "PWM (analogWrite) works on pins 3, 5, 6, 9, 10 and 11.",
+      "value": "3, 5, 6, 9, 10, 11",
+      "source": "pins-arduino-h",
+      "locator": "Line 35",
+      "quote": "#define digitalPinHasPWM(p)         ((p) == 3 || (p) == 5 || (p) == 6 || (p) == 9 || (p) == 10 || (p) == 11)"
+    },
+    {
+      "id": "F26",
+      "claim": "The default SPI pins are 10 (SS), 11 (MOSI), 12 (MISO) and 13 (SCK).",
+      "value": "SS 10, MOSI 11, MISO 12, SCK 13",
+      "source": "pins-arduino-h",
+      "locator": "Lines 38-46",
+      "quote": "#define PIN_SPI_SS    (10)\n#define PIN_SPI_MOSI  (11)\n#define PIN_SPI_MISO  (12)\n#define PIN_SPI_SCK   (13)"
+    },
+    {
+      "id": "F27",
+      "claim": "The default I2C pins are 18 (SDA) and 19 (SCL), which are the same numbers as A4 and A5.",
+      "value": "SDA = 18 = A4; SCL = 19 = A5",
+      "source": "pins-arduino-h",
+      "locator": "Lines 48-52 and 60-61",
+      "quote": "#define PIN_WIRE_SDA        (18)\n#define PIN_WIRE_SCL        (19)\n\nstatic const uint8_t SDA = PIN_WIRE_SDA;\nstatic const uint8_t SCL = PIN_WIRE_SCL; ... #define PIN_A4   (18)\n#define PIN_A5   (19)"
+    },
+    {
+      "id": "F28",
+      "claim": "LED_BUILTIN is pin 13.",
+      "value": "13",
+      "source": "pins-arduino-h",
+      "locator": "Line 54",
+      "quote": "#define LED_BUILTIN 13"
+    },
+    {
+      "id": "F29",
+      "claim": "Only pins 2 and 3 have external interrupt numbers in the core (2 is interrupt 0, 3 is interrupt 1).",
+      "value": "2 -> 0, 3 -> 1",
+      "source": "pins-arduino-h",
+      "locator": "Line 79",
+      "quote": "#define digitalPinToInterrupt(p)  ((p) == 2 ? 0 : ((p) == 3 ? 1 : NOT_AN_INTERRUPT))"
+    },
+    {
+      "id": "F30",
+      "claim": "Arduino's attachInterrupt() reference lists pins 2 and 3 as the interrupt pins of the UNO R3.",
+      "value": "2, 3",
+      "source": "attachinterrupt-ref",
+      "locator": "Section Digital Pins With Interrupts, table row 1",
+      "quote": "UNO R3, Nano, Mini, other 328-based | 2, 3"
+    },
+    {
+      "id": "F31",
+      "claim": "The Serial port of the UNO R3 is on pins 0 (RX) and 1 (TX).",
+      "value": "Serial: 0 RX, 1 TX",
+      "source": "serial-ref",
+      "locator": "Description, first table, row 1",
+      "quote": "UNO R3, UNO R3 SMD Mini | 0(RX), 1(TX)"
+    },
+    {
+      "id": "F32",
+      "claim": "In the core, Serial is both the monitor port and the hardware serial port.",
+      "value": "SERIAL_PORT_MONITOR = SERIAL_PORT_HARDWARE = Serial",
+      "source": "pins-arduino-h",
+      "locator": "Lines 251-252",
+      "quote": "#define SERIAL_PORT_MONITOR   Serial\n#define SERIAL_PORT_HARDWARE  Serial"
+    },
+    {
+      "id": "F33",
+      "claim": "Arduino's pinout names the SPI data pins CIPO and COPI and says these were previously called MISO and MOSI.",
+      "value": "CIPO = MISO, COPI = MOSI",
+      "source": "uno-r3-pinout",
+      "locator": "Notes box, every page",
+      "quote": "CIPO/COPI have previously been referred to as MISO/MOSI"
+    },
+    {
+      "id": "F34",
+      "claim": "analogWrite() takes a duty value from 0 (always off) to 255 (always on).",
+      "value": "0 to 255",
+      "source": "analogwrite-ref",
+      "locator": "Parameters",
+      "quote": "value: the duty cycle: between 0 (always off) and 255 (always on). Allowed data types: int"
+    },
+    {
+      "id": "F35",
+      "claim": "PWM runs at about 490 Hz on pins 3, 9, 10 and 11 and about 980 Hz on pins 5 and 6.",
+      "value": "490 Hz; 980 Hz on 5 and 6 (exactly 490.196 Hz and 976.5625 Hz)",
+      "source": "analogwrite-ref-de",
+      "locator": "Beschreibung, board table, row \"Uno, Nano, Mini\"",
+      "quote": "Uno, Nano, Mini | 3, 5, 6, 9, 10, 11 | 490 Hz (Pins 5 und 6: 980 Hz)"
+    },
+    {
+      "id": "F36",
+      "claim": "The exact PWM frequencies are 976.5625 Hz for timer 0 (fast PWM) and 490.196 Hz for timers 1 and 2 (phase-correct PWM), with timer 0 output OC0A on pin 6.",
+      "value": "976.5625 Hz; 490.196 Hz",
+      "source": "secrets-of-arduino-pwm",
+      "locator": "Sections on fast and phase-correct PWM and the timer-output table",
+      "quote": "Output A frequency: 16 MHz / 64 / 256 = 976.5625Hz | Output A frequency: 16 MHz / 64 / 255 / 2 = 490.196Hz | Timer 0 is initialized to Fast PWM, while Timer 1 and Timer 2 is initialized to Phase Correct PWM. | Timer 0 output OC0A is connected to the Arduino output pin 6"
+    },
+    {
+      "id": "F37",
+      "claim": "The core sets timer 0 to fast PWM and timers 1 and 2 to phase-correct PWM, all with prescale 64.",
+      "value": "Timer 0 fast PWM, timers 1 and 2 phase-correct, prescale 64",
+      "source": "wiring-c",
+      "locator": "Lines 247-255 and 284-292",
+      "quote": "// on the ATmega168, timer 0 is also used for fast hardware pwm ... // set timer 0 prescale factor to 64 ... // timers 1 and 2 are used for phase-correct hardware pwm ... // set timer 1 prescale factor to 64"
+    },
+    {
+      "id": "F38",
+      "claim": "PWM on pins 5 and 6 can have a higher duty cycle than set, because millis() and delay() share their timer.",
+      "value": "Pins 5 and 6 caveat",
+      "source": "analogwrite-ref",
+      "locator": "Notes and Warnings",
+      "quote": "The PWM outputs generated on pins 5 and 6 may have higher-than-expected duty cycles. This is because of interactions with the millis() and delay() functions, which share the same internal timer used to generate those PWM outputs."
+    },
+    {
+      "id": "F39",
+      "claim": "The analog inputs are read by a 10-bit converter, giving 0 to 1023.",
+      "value": "10-bit, 0 to 1023",
+      "source": "analogread-ref",
+      "locator": "Description",
+      "quote": "An Arduino UNO, for example, contains a multichannel, 10-bit analog to digital converter (ADC). This means that it will map input voltages between 0 and the operating voltage (+5 VDC) into integer values between 0 and 1023."
+    },
+    {
+      "id": "F40",
+      "claim": "The DIP ATmega328P has a 6-channel 10-bit ADC.",
+      "value": "6 channels",
+      "source": "atmega328p-datasheet",
+      "locator": "p.2 Features, Peripheral Features",
+      "quote": "6-channel 10-bit ADC in SPDIP Package"
+    },
+    {
+      "id": "F41",
+      "claim": "POWER header (1x8 female, Eagle element POWER) pads 1 to 8 carry: no net, +5V, RESET, +3V3, +5V, GND, GND, VIN.",
+      "value": "1 NC (no net), 2 +5V (IOREF), 3 RESET, 4 +3V3, 5 +5V, 6 GND, 7 GND, 8 VIN; pitch 2.54 mm; pad 1 at Eagle (-6.35, -24.13) mm from outline centre, pad 8 at (11.43, -24.13)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element POWER (line 7870); contactrefs on lines 8116, 8423, 8691, 8115, 8316, 8317, 8488; pad 1 is in no signal",
+      "quote": "<element name=\"POWER\" library=\"SmartPrj\" package=\"1X08\" value=\"8x1F-H8.5\" x=\"36.83\" y=\"2.54\" smashed=\"yes\"> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"POWER\" pad=\"2\"/> | <signal name=\"RESET\"> ... <contactref element=\"POWER\" pad=\"3\"/> | <signal name=\"+3V3\"> ... <contactref element=\"POWER\" pad=\"4\"/> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"POWER\" pad=\"5\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"POWER\" pad=\"6\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"POWER\" pad=\"7\"/> | <signal name=\"VIN\" class=\"1\"> ... <contactref element=\"POWER\" pad=\"8\"/>"
+    },
+    {
+      "id": "F42",
+      "claim": "Arduino's pinout names the POWER header pins, from the USB end, NC, IOREF, RESET, +3V3 (output), +5V (output), GND, GND and VIN (input); RESET is port PC6.",
+      "value": "NC; IOREF; RESET (PC6); +3V3 OUT; +5V OUT; GND; GND; VIN IN",
+      "source": "uno-r3-pinout",
+      "locator": "Page 1, left side labels (read on a 200 dpi render); page 3 adds RESET: PCINT[14]",
+      "quote": "NC | IOREF | PC6 RESET | +3V3 OUT | +5V OUT | GND | GND | VIN IN"
+    },
+    {
+      "id": "F43",
+      "claim": "The silk beside the POWER header prints IOREF, RESET, 3V3, 5V, GND (one label over both GND pins) and VIN; pad 1 has no label, and the header is titled POWER.",
+      "value": "pad 1: none; 2: IOREF; 3: RESET; 4: 3V3; 5: 5V; 6-7: GND; 8: VIN; element name POWER printed",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd plain text on layer 25, lines 225, 246, 247, 262, 263, 290; POWER NAME attribute on layer 25",
+      "quote": "<text x=\"31.115\" y=\"4.445\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">IOREF</text> | <text x=\"33.274\" y=\"4.445\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">RESET</text> | <text x=\"36.068\" y=\"4.318\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">3V3</text> | <text x=\"36.957\" y=\"4.318\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"12\">5V</text> | <text x=\"40.0134\" y=\"4.3048\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"12\">GND</text> | <text x=\"44.323\" y=\"4.318\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"12\">VIN</text> | <attribute name=\"NAME\" x=\"39.4208\" y=\"6.7818\" size=\"1.27\" layer=\"25\" ratio=\"10\"/>"
+    },
+    {
+      "id": "F44",
+      "claim": "Arduino's datasheet numbers the power and analog pins as one 14-pin connector, JANALOG: 1 NC, 2 IOREF, 3 Reset, 4 +3V3, 5 +5V, 6 GND, 7 GND, 8 VIN, 9 to 14 A0 to A5.",
+      "value": "JANALOG 1-8 = POWER pads 1-8; 9-14 = AD pads 1-6",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 5.1 JANALOG, p.10",
+      "quote": "1 NC NC Not connected / 2 IOREF IOREF Reference for digital logic V - connected to 5V / 3 Reset Reset Reset / 4 +3V3 Power +3V3 Power Rail / 5 +5V Power +5V Power Rail / 6 GND Power Ground / 7 GND Power Ground / 8 VIN Power Voltage Input / 9 A0 Analog/GPIO Analog input 0 /GPIO"
+    },
+    {
+      "id": "F45",
+      "claim": "AD header (1x6 female, Eagle element AD) pads 1 to 6 carry AD0, AD1, AD2, AD3, AD4/SDA and AD5/SCL.",
+      "value": "1 A0, 2 A1, 3 A2, 4 A3, 5 A4 (SDA), 6 A5 (SCL); pad 1 at Eagle (16.51, -24.13), pad 6 at (29.21, -24.13)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element AD (line 7709); contactrefs on lines 9118, 9126, 9134, 9142, 9150, 9181",
+      "quote": "<element name=\"AD\" library=\"SmartPrj\" package=\"1X06\" value=\"6x1F-H8.5\" x=\"57.15\" y=\"2.54\" smashed=\"yes\"> | <signal name=\"AD0\"> ... <contactref element=\"AD\" pad=\"1\"/> | <signal name=\"AD1\"> ... <contactref element=\"AD\" pad=\"2\"/> | <signal name=\"AD2\"> ... <contactref element=\"AD\" pad=\"3\"/> | <signal name=\"AD3\"> ... <contactref element=\"AD\" pad=\"4\"/> | <signal name=\"AD4/SDA\"> ... <contactref element=\"AD\" pad=\"5\"/> | <signal name=\"AD5/SCL\"> ... <contactref element=\"AD\" pad=\"6\"/>"
+    },
+    {
+      "id": "F46",
+      "claim": "Arduino's pinout names the AD header pins A0 to A5 (D14 to D19), on port pins PC0 to PC5, with analog channels ADC[0] to ADC[5]; A4 is also SDA and A5 is also SCL.",
+      "value": "A0/D14 PC0 ADC[0] PCINT[8]; A1/D15 PC1 ADC[1] PCINT[9]; A2/D16 PC2 ADC[2] PCINT[10]; A3/D17 PC3 ADC[3] PCINT[11]; A4/D18 PC4 ADC[4] SDA PCINT[12]; A5/D19 PC5 ADC[5] SCL PCINT[13]",
+      "source": "uno-r3-pinout",
+      "locator": "Page 1 (labels) and page 3 (functions), left side, read on 170-200 dpi renders",
+      "quote": "A0 D14 | PC0 | ADC[0] | PCINT[8] ... A4 D18 | PC4 | ADC[4] | SDA | PCINT[12] | A5 D19 | PC5 | ADC[5] | SCL | PCINT[13]"
+    },
+    {
+      "id": "F47",
+      "claim": "The silk beside the AD header prints A0 to A5 and the title ANALOG IN.",
+      "value": "A0, A1, A2, A3, A4, A5",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd plain text on layer 25, lines 226-227 and 255-259",
+      "quote": "<text x=\"49.9886\" y=\"4.3302\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\">A0</text> | <text x=\"52.5286\" y=\"4.3302\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\">A1</text> | <text x=\"55.0686\" y=\"4.3302\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\">A2</text> | <text x=\"57.6086\" y=\"4.3302\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\">A3</text> | <text x=\"60.1486\" y=\"4.3302\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\">A4</text> | <text x=\"62.6886\" y=\"4.3302\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\">A5</text> | <text x=\"50.546\" y=\"6.096\" size=\"1.6764\" layer=\"25\" font=\"vector\" ratio=\"15\">ANALOG IN</text>"
+    },
+    {
+      "id": "F48",
+      "claim": "IOL header (1x8 female, Eagle element IOL) pads 1 to 8 carry IO0 to IO7, with pad 1 at the end away from the USB socket.",
+      "value": "1 D0, 2 D1, 3 D2, 4 D3, 5 D4, 6 D5, 7 D6, 8 D7; pad 1 at Eagle (29.21, 24.13), pad 8 at (11.43, 24.13)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element IOL (line 7703, R180); contactrefs on lines 9259, 9234, 9218, 9289, 9302, 9313, 9322, 9333",
+      "quote": "<element name=\"IOL\" library=\"SmartPrj\" package=\"1X08\" value=\"8x1F-H8.5\" x=\"54.61\" y=\"50.8\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"IO0\"> ... <contactref element=\"IOL\" pad=\"1\"/> | <signal name=\"IO1\"> ... <contactref element=\"IOL\" pad=\"2\"/> | <signal name=\"IO2\"> ... <contactref element=\"IOL\" pad=\"3\"/> | <signal name=\"IO3\"> ... <contactref element=\"IOL\" pad=\"4\"/> | <signal name=\"IO4\"> ... <contactref element=\"IOL\" pad=\"5\"/> | <signal name=\"IO5\"> ... <contactref element=\"IOL\" pad=\"6\"/> | <signal name=\"IO6\"> ... <contactref element=\"IOL\" pad=\"7\"/> | <signal name=\"IO7\"> ... <contactref element=\"IOL\" pad=\"8\"/>"
+    },
+    {
+      "id": "F49",
+      "claim": "Arduino's pinout names the IOL pins D0/RX, D1/TX, D2, ~D3, D4, ~D5, ~D6 and D7 on port pins PD0 to PD7, with their alternate functions.",
+      "value": "D0/RX PD0 RXD PCINT[16]; D1/TX PD1 TXD PCINT[17]; D2 PD2 PCINT[18]/INT[0]; ~D3 PD3 PCINT[19]/INT[1] OC2B; D4 PD4 PCINT[20] T0/XCK; ~D5 PD5 PCINT[21] OC0B/T1; ~D6 PD6 PCINT[22] AIN[0] OC0A; D7 PD7 PCINT[23] AIN[1]",
+      "source": "uno-r3-pinout",
+      "locator": "Page 1 (labels) and page 3 (UART, Interrupt, Analog and Timer columns), right side, read on a 170 dpi render",
+      "quote": "D7 | PD7 | PCINT[23] | AIN[1] / ~D6 | PD6 | PCINT[22] | AIN[0] | OC0A / ~D5 | PD5 | PCINT[21] | OC0B/T1 / D4 | PD4 | PCINT[20] | T0/XCK / ~D3 | PD3 | PCINT[19]/INT[1] | OC2B / D2 | PD2 | PCINT[18]/INT[0] / D1/TX | PD1 | TXD | PCINT[17] / D0/RX | PD0 | RXD | PCINT[16]"
+    },
+    {
+      "id": "F50",
+      "claim": "The silk beside IOL prints 0 to 7, with TX beside pin 1 and RX beside pin 0, and a PWM mark (#, legend \"[#=PWM]\") over 3, 5 and 6.",
+      "value": "pad 1: 0 (RX); 2: 1 (TX); 3: 2; 4: 3; 5: 4; 6: 5; 7: 6; 8: 7; # marks over 3, 5, 6",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd plain text, layer 21 lines 270-277, layer 25 lines 236-237 and 278-284",
+      "quote": "<text x=\"62.738\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">0</text> | <text x=\"60.198\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">1</text> | <text x=\"57.658\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">2</text> | <text x=\"55.118\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">3</text> | <text x=\"52.578\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">4</text> | <text x=\"50.038\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">5</text> | <text x=\"47.498\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">6</text> | <text x=\"44.958\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">7</text> | <text x=\"61.7176\" y=\"43.4462\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">TX</text> | <text x=\"64.262\" y=\"43.434\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">RX</text> | <text x=\"40.894\" y=\"43.053\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\">[#=PWM]</text> | <text x=\"56.388\" y=\"46.609\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\" rot=\"R90\">#</text> | <text x=\"51.308\" y=\"46.609\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\" rot=\"R90\">#</text> | <text x=\"48.895\" y=\"46.609\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\" rot=\"R90\">#</text>"
+    },
+    {
+      "id": "F51",
+      "claim": "IOH header (1x10 female, Eagle element IOH) pads 1 to 10 carry IO8, IO9, SS, MOSI, MISO, SCK, GND, AREF, AD4/SDA and AD5/SCL, with pad 10 nearest the USB socket.",
+      "value": "1 D8, 2 D9, 3 D10 (SS), 4 D11 (MOSI), 5 D12 (MISO), 6 D13 (SCK), 7 GND, 8 AREF, 9 SDA (= A4), 10 SCL (= A5); pad 1 at Eagle (7.366, 24.13), pad 10 at (-15.494, 24.13)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element IOH (line 7706, R180); contactrefs on lines 9345, 9356, 8783, 8749, 8714, 8558, 8292, 8383, 9151, 9182",
+      "quote": "<element name=\"IOH\" library=\"SmartPrj\" package=\"1X10\" value=\"10x1F-H8.5\" x=\"30.226\" y=\"50.8\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"IO8\"> ... <contactref element=\"IOH\" pad=\"1\"/> | <signal name=\"IO9\"> ... <contactref element=\"IOH\" pad=\"2\"/> | <signal name=\"SS\"> ... <contactref element=\"IOH\" pad=\"3\"/> | <signal name=\"MOSI\"> ... <contactref element=\"IOH\" pad=\"4\"/> | <signal name=\"MISO\"> ... <contactref element=\"IOH\" pad=\"5\"/> | <signal name=\"SCK\"> ... <contactref element=\"IOH\" pad=\"6\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"IOH\" pad=\"7\"/> | <signal name=\"AREF\" class=\"4\"> ... <contactref element=\"IOH\" pad=\"8\"/> | <signal name=\"AD4/SDA\"> ... <contactref element=\"IOH\" pad=\"9\"/> | <signal name=\"AD5/SCL\"> ... <contactref element=\"IOH\" pad=\"10\"/>"
+    },
+    {
+      "id": "F52",
+      "claim": "Arduino's pinout names the IOH pins D8, ~D9, ~D10, ~D11, D12, D13, GND, AREF, D18/SDA and D19/SCL, with their port pins and alternate functions.",
+      "value": "D8 PB0 PCINT[0] CLKO/ICP1; ~D9 PB1 PCINT[1] OC1A; ~D10 PB2 SS PCINT[2] OC1B; ~D11 PB3 COPI PCINT[3] OC2A; D12 PB4 CIPO PCINT[4]; D13 PB5 SCK PCINT[5]; GND; AREF; D18/SDA PC4 SDA PCINT[12] ADC[4]; D19/SCL PC5 SCL PCINT[13] ADC[5]",
+      "source": "uno-r3-pinout",
+      "locator": "Page 1 (labels, SPI and I2C defaults) and page 3 (Interrupt, Analog and Timer columns), right side",
+      "quote": "D19/SCL | PC5 | SCL | PCINT[13] | ADC[5] / D18/SDA | PC4 | SDA | PCINT[12] | ADC[4] / AREF / GND / D13 | PB5 | SCK | PCINT[5] / D12 | PB4 | CIPO | PCINT[4] / ~D11 | PB3 | COPI | PCINT[3] | OC2A / ~D10 | PB2 | SS | PCINT[2] | OC1B / ~D9 | PB1 | PCINT[1] | OC1A / D8 | PB0 | PCINT[0] | CLKO/ICP1"
+    },
+    {
+      "id": "F53",
+      "claim": "The silk beside IOH prints 8 to 13, GND and AREF, with PWM marks (#) over 9, 10 and 11; pads 9 and 10 (SDA and SCL) have no printed label on the board, because the file's SDA and SCL texts sit outside the board outline, past the edge beside IOH.",
+      "value": "pad 1: 8; 2: 9; 3: 10; 4: 11; 5: 12; 6: 13; 7: GND; 8: AREF; 9: none; 10: none. IOH pads run along Eagle y 50.8 (pad 9 at x 21.336, pad 10 at x 18.796); the layer-25 texts SDA (anchor y 53.5808) and SCL (anchor y 53.7078) are rotated R90, so they run further in +y, beyond the layer-20 edge at y 53.34, like the layer-21 MADE IN ITALY at y 56.1.",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd plain text, layer 21 lines 264-269, layer 25 lines 230, 232, 279-280, 284; SDA and SCL texts layer 25 lines 291-292 against the layer-20 top edge, line 199; IOH element line 7706 (x 30.226, y 50.8, R180)",
+      "quote": "<text x=\"40.894\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">8</text> | <text x=\"38.354\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">9</text> | <text x=\"35.814\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">10</text> | <text x=\"33.274\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">11</text> | <text x=\"30.734\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">12</text> | <text x=\"28.194\" y=\"49.022\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">13</text> | <text x=\"25.673\" y=\"49.1368\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R270\">GND</text> | <text x=\"23.0168\" y=\"49.1622\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R270\">AREF</text> | <text x=\"39.624\" y=\"46.609\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\" rot=\"R90\">#</text> | <text x=\"37.211\" y=\"45.339\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\" rot=\"R90\">#</text> | <text x=\"34.671\" y=\"45.339\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\" rot=\"R90\">#</text> | <text x=\"22.3222\" y=\"53.5808\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">SDA</text> | <text x=\"19.5282\" y=\"53.7078\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">SCL</text> | <wire x1=\"1\" y1=\"53.34\" x2=\"64.516\" y2=\"53.34\" width=\"0.254\" layer=\"20\"/>"
+    },
+    {
+      "id": "F54",
+      "claim": "Arduino's datasheet numbers the digital pins as one 18-pin connector, JDIGITAL, counted from D0: 1 to 10 are D0 to D9, then SS, MOSI, MISO, SCK, GND, AREF, A4 and A5.",
+      "value": "JDIGITAL 1-8 = IOL pads 1-8; JDIGITAL 9-18 = IOH pads 1-10",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 5.2 JDIGITAL, p.10",
+      "quote": "1 D0 Digital/GPIO Digital pin 0/GPIO ... 11 SS Digital SPI Chip Select / 12 MOSI Digital SPI1 Main Out Secondary In / 13 MISO Digital SPI Main In Secondary Out / 14 SCK Digital SPI serial clock output / 15 GND Power Ground / 16 AREF Digital Analog reference voltage / 17 A4/SD4 Digital Analog input 4/I2C Data line (duplicated) / 18 A5/SD5 Digital Analog input 5/I2C Clock line (duplicated)"
+    },
+    {
+      "id": "F55",
+      "claim": "The gap between IOL pad 8 (D7) and IOH pad 1 (D8) is 4.064 mm (160 mil), not the 2.54 mm pitch.",
+      "value": "IOL.8 at Eagle x 11.43, IOH.1 at x 7.366: 4.064 mm apart",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd, IOL and IOH pad positions (computed from element origins and package pads)",
+      "quote": "<element name=\"IOL\" ... x=\"54.61\" y=\"50.8\" ... rot=\"R180\"> | <element name=\"IOH\" ... x=\"30.226\" y=\"50.8\" ... rot=\"R180\">"
+    },
+    {
+      "id": "F56",
+      "claim": "ICSP header (2x3 male, Eagle element ICSP, near the far end from the USB socket) pads 1 to 6 carry MISO, +5V, SCK, MOSI, RESET and GND of the ATmega328P.",
+      "value": "1 MISO (= D12), 2 +5V, 3 SCK (= D13), 4 MOSI (= D11), 5 RESET, 6 GND; pad 1 at Eagle (29.337, 3.810), odd pads on the x 29.337 column",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element ICSP (line 7699, R270); contactrefs on lines 8712, 8095, 8556, 8750, 8415, 8286",
+      "quote": "<element name=\"ICSP\" library=\"SmartPrj\" package=\"2X03\" value=\"3x2 M\" x=\"64.897\" y=\"27.94\" smashed=\"yes\" rot=\"R270\"> | <signal name=\"MISO\"> ... <contactref element=\"ICSP\" pad=\"1\"/> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"ICSP\" pad=\"2\"/> | <signal name=\"SCK\"> ... <contactref element=\"ICSP\" pad=\"3\"/> | <signal name=\"MOSI\"> ... <contactref element=\"ICSP\" pad=\"4\"/> | <signal name=\"RESET\"> ... <contactref element=\"ICSP\" pad=\"5\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"ICSP\" pad=\"6\"/>"
+    },
+    {
+      "id": "F57",
+      "claim": "Arduino's pinout names the ICSP pins 1 CIPO (PB4), 2 +5V (output), 3 SCK (PB5), 4 COPI (PB3), 5 RESET and 6 GND.",
+      "value": "1 CIPO PB4 PCINT[4]; 2 +5V OUT; 3 SCK PB5 PCINT[5]; 4 COPI PB3 PCINT[3] OC2A; 5 RESET; 6 GND",
+      "source": "uno-r3-pinout",
+      "locator": "Page 4, lower table \"ICSP\" (read on a 170 dpi render)",
+      "quote": "1 CIPO | PB4 | PCINT[4] / 2 OUT +5V / 3 SCK | PB5 | PCINT[5] / 4 COPI | PB3 | PCINT[3] | OC2A / 5 RESET / 6 GND"
+    },
+    {
+      "id": "F58",
+      "claim": "The silk prints ICSP beside the 328P's ICSP header and a 1 beside its pad 1.",
+      "value": "\"ICSP\" (element name on layer 25) and \"1\"",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 231 and the ICSP NAME attribute on layer 25",
+      "quote": "<text x=\"61.2464\" y=\"29.9444\" size=\"1.27\" layer=\"25\" font=\"vector\" ratio=\"15\">1</text> | <attribute name=\"NAME\" x=\"62.04\" y=\"24.802\" size=\"1.27\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\"/>"
+    },
+    {
+      "id": "F59",
+      "claim": "ICSP1 header (2x3 male, Eagle element ICSP1, beside the USB socket) pads 1 to 6 carry MISO2, +5V, SCK2, MOSI2, RESET2 and GND of the ATmega16U2.",
+      "value": "1 MISO2, 2 +5V, 3 SCK2, 4 MOSI2, 5 RESET2, 6 GND; pad 1 at Eagle (-13.462, 20.828); its name is on layer 49, so it is not printed",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element ICSP1 (line 7782, R180); contactrefs on lines 8965, 8104, 8994, 8983, 8923, 8303",
+      "quote": "<element name=\"ICSP1\" library=\"SmartPrj\" package=\"2X03\" value=\"3x2 M\" x=\"18.288\" y=\"46.228\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"MISO2\"> ... <contactref element=\"ICSP1\" pad=\"1\"/> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"ICSP1\" pad=\"2\"/> | <signal name=\"SCK2\"> ... <contactref element=\"ICSP1\" pad=\"3\"/> | <signal name=\"MOSI2\"> ... <contactref element=\"ICSP1\" pad=\"4\"/> | <signal name=\"RESET2\"> ... <contactref element=\"ICSP1\" pad=\"5\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"ICSP1\" pad=\"6\"/>"
+    },
+    {
+      "id": "F60",
+      "claim": "Arduino's pinout names the ICSP1 pins 1 CIPO, 2 +5V (output), 3 SCK, 4 COPI, 5 RESET and 6 GND, and maps ICSP-1, -3, -4 and -5 to the ATmega16U2's PB3, PB1, PB2 and PC1.",
+      "value": "1 CIPO (16U2 PB3); 2 +5V; 3 SCK (PB1); 4 COPI (PB2); 5 RESET (PC1); 6 GND",
+      "source": "uno-r3-pinout",
+      "locator": "Page 4, right table \"ICSP1\" and left table \"Micro | ATMEGA16U2\" (read on 170 dpi renders)",
+      "quote": "ICSP1 1 CIPO / 2 OUT +5V / 3 SCK / 4 COPI / 5 RESET / 6 GND | ICSP-1 PB3 / ICSP-4 PB2 / ICSP-3 PB1 / ICSP-5 PC1"
+    },
+    {
+      "id": "F61",
+      "claim": "On the ATmega16U2, PB1 is SCLK, PB2 is PDI/MOSI and PB3 is PDO/MISO.",
+      "value": "PB1 SCLK; PB2 PDI/MOSI; PB3 PDO/MISO",
+      "source": "atmega16u2-datasheet",
+      "locator": "p.74, Table of port B alternate functions",
+      "quote": "PB3 PDO/MISO/PCINT3 (Programming Data Output or SPI Bus Master Input/Slave Output or Pin Change Interrupt 3) / PB2 PDI/MOSI/PCINT2 (Programming Data Input or SPI Bus Master Output/Slave Input or Pin Change Interrupt 2) / PB1 SCLK/PCINT1 (SPI Bus Serial Clock or Pin Change Interrupt 1)"
+    },
+    {
+      "id": "F62",
+      "claim": "The 2x2 pad block JP2 (ATmega16U2 PB4 to PB7) is not fitted.",
+      "value": "JP2 value \"2x2 M - NM\"",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.sch line 33471 and .brd line 7850",
+      "quote": "<part name=\"JP2\" library=\"SmartPrj\" deviceset=\"PINHD-2X2\" device=\"\" value=\"2x2 M - NM\"/>"
+    },
+    {
+      "id": "F63",
+      "claim": "Pins 0 and 1 are wired to the ATmega16U2 USB-serial chip through 1 kOhm resistors (RN4).",
+      "value": "IO0 and IO1 to RN4 (1K) to nets M8RXD/M8TXD on U3 pins 9 and 8",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element RN4 (line 7826); signals IO0 (lines 9259-9261), IO1 (9233-9235), M8RXD (8524-8525), M8TXD (8539-8540)",
+      "quote": "<element name=\"RN4\" library=\"resistor-dil\" package=\"CAY16\" value=\"1K\" x=\"58.42\" y=\"33.782\" smashed=\"yes\" rot=\"R90\"> | <signal name=\"IO0\"> <contactref element=\"IOL\" pad=\"1\"/> <contactref element=\"ZU4\" pad=\"2\"/> <contactref element=\"RN4\" pad=\"2\"/> | <signal name=\"IO1\"> <contactref element=\"ZU4\" pad=\"3\"/> <contactref element=\"IOL\" pad=\"2\"/> <contactref element=\"RN4\" pad=\"1\"/> | <signal name=\"M8RXD\"> <contactref element=\"U3\" pad=\"9\"/> <contactref element=\"RN4\" pad=\"7\"/> | <signal name=\"M8TXD\"> <contactref element=\"U3\" pad=\"8\"/> <contactref element=\"RN4\" pad=\"8\"/>"
+    },
+    {
+      "id": "F64",
+      "claim": "Anything connected to pins 0 and 1 can disturb communication with the computer, including uploads.",
+      "value": "Careful on 0 and 1",
+      "source": "serial-ref",
+      "locator": "Description, paragraph after the tables",
+      "quote": "On older boards (Uno, Nano, Mini, and Mega), pins 0 and 1 are used for communication with the computer. Connecting anything to these pins can interfere with that communication, including causing failed uploads to the board."
+    },
+    {
+      "id": "F65",
+      "claim": "The serial pins use TTL levels and must not go straight to an RS232 port.",
+      "value": "TTL 5 V; RS232 is +/-12 V",
+      "source": "serial-ref",
+      "locator": "Description",
+      "quote": "Serial communication on pins TX/RX uses TTL logic levels (5V or 3.3V depending on the board). Don’t connect these pins directly to an RS232 serial port; they operate at +/- 12V and can damage your Arduino board."
+    },
+    {
+      "id": "F66",
+      "claim": "Pin 13 (SCK) drives the yellow L LED through one half of an LMV358 op amp (U5B) and a 1 kOhm resistor.",
+      "value": "SCK -> U5B (pin 5 in, pins 6-7 out) -> L13 -> RN2 1K -> LED L -> GND",
+      "source": "uno-r3-schematic",
+      "locator": "Page 1, U5B symbol and LED L (read on a 220 dpi render)",
+      "quote": "SCK | U5B | LMV358IDGKR | L13 | 1K RN2A | L YELLOW"
+    },
+    {
+      "id": "F67",
+      "claim": "Arduino's pinout marks LED_BUILTIN on PB5 (pin 13) and names the TX and RX LEDs on the ATmega16U2's PD5 and PD4.",
+      "value": "LED_BUILTIN PB5; TX LED PD5; RX LED PD4",
+      "source": "uno-r3-pinout",
+      "locator": "Page 1, lower right labels (read on a 200 dpi render)",
+      "quote": "LED_BUILTIN | PB5 / TX LED | PD5 / RX LED | PD4 / Power"
+    },
+    {
+      "id": "F68",
+      "claim": "The TX and RX LEDs are driven by the ATmega16U2 (TXLED on U3 pin 11, RXLED on U3 pin 10), not by pins 0 and 1.",
+      "value": "TX LED cathode on TXLED (U3.11); RX LED cathode on RXLED (U3.10)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd signals RXLED (lines 9103-9104) and TXLED (lines 9110-9111)",
+      "quote": "<signal name=\"RXLED\"> <contactref element=\"RX\" pad=\"C\"/> <contactref element=\"U3\" pad=\"10\"/> | <signal name=\"TXLED\"> <contactref element=\"TX\" pad=\"C\"/> <contactref element=\"U3\" pad=\"11\"/>"
+    },
+    {
+      "id": "F69",
+      "claim": "The I2C pins SDA and SCL beside AREF are the same electrical pins as A4 and A5.",
+      "value": "IOH.9 and AD.5 share net AD4/SDA; IOH.10 and AD.6 share AD5/SCL",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd signals AD4/SDA (lines 9148-9151) and AD5/SCL (lines 9179-9182)",
+      "quote": "<signal name=\"AD4/SDA\"> <contactref element=\"ZU4\" pad=\"27\"/> <contactref element=\"AD\" pad=\"5\"/> <contactref element=\"IOH\" pad=\"9\"/> | <signal name=\"AD5/SCL\"> <contactref element=\"ZU4\" pad=\"28\"/> <contactref element=\"AD\" pad=\"6\"/> <contactref element=\"IOH\" pad=\"10\"/>"
+    },
+    {
+      "id": "F70",
+      "claim": "The ICSP pins MISO, SCK and MOSI are the same nets as pins 12, 13 and 11 on IOH.",
+      "value": "ICSP.1 = IOH.5 (D12); ICSP.3 = IOH.6 (D13); ICSP.4 = IOH.4 (D11)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd signals SCK (lines 8555-8559), MISO (8712-8714), MOSI (8749-8751)",
+      "quote": "<signal name=\"SCK\"> <contactref element=\"ICSP\" pad=\"3\"/> <contactref element=\"ZU4\" pad=\"19\"/> <contactref element=\"IOH\" pad=\"6\"/> <contactref element=\"U5\" pad=\"5\"/> | <signal name=\"MISO\"> <contactref element=\"ICSP\" pad=\"1\"/> <contactref element=\"ZU4\" pad=\"18\"/> <contactref element=\"IOH\" pad=\"5\"/> | <signal name=\"MOSI\"> <contactref element=\"IOH\" pad=\"4\"/> <contactref element=\"ICSP\" pad=\"4\"/> <contactref element=\"ZU4\" pad=\"17\"/>"
+    },
+    {
+      "id": "F71",
+      "claim": "IOREF is wired straight to the 5 V rail.",
+      "value": "POWER.2 on net +5V",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 5.1 JANALOG, row 2, p.10",
+      "quote": "2 IOREF IOREF Reference for digital logic V - connected to 5V"
+    },
+    {
+      "id": "F72",
+      "claim": "AREF is the ADC reference pin and has a 100 nF capacitor (C4) to ground on the board.",
+      "value": "AREF net: C4.2, IOH.8, ZU4.21; C4 100n other pad GND",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element C4 (line 7750) and signal AREF (lines 8381-8384); C4 pad 1 is in signal GND",
+      "quote": "<element name=\"C4\" library=\"SmartPrj\" package=\"C0603-ROUND\" value=\"100n\" x=\"27.94\" y=\"44.45\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"AREF\" class=\"4\"> <contactref element=\"ZU4\" pad=\"21\"/> <contactref element=\"IOH\" pad=\"8\"/> <contactref element=\"C4\" pad=\"2\"/>"
+    },
+    {
+      "id": "F73",
+      "claim": "Voltage on AREF must stay between 0 and 5 V, and analogReference(EXTERNAL) must be set before analogRead() when something drives AREF, or the chip can be damaged.",
+      "value": "AREF 0 to 5 V; set EXTERNAL first",
+      "source": "analogreference-ref",
+      "locator": "Notes and Warnings",
+      "quote": "Don’t use anything less than 0V or more than 5 VDC for external reference voltage on the AREF pin! If you’re using an external reference on the AREF pin, you must set the analog reference to EXTERNAL before calling analogRead(). Otherwise, you will short together the active reference voltage (internally generated) and the AREF pin, possibly damaging the microcontroller on your Arduino board."
+    },
+    {
+      "id": "F74",
+      "claim": "On AVR UNO boards analogReference() offers DEFAULT (5 V), INTERNAL (1.1 V on the ATmega328P) and EXTERNAL (the AREF pin).",
+      "value": "DEFAULT 5 V; INTERNAL 1.1 V; EXTERNAL = AREF",
+      "source": "analogreference-ref",
+      "locator": "Description, section \"Arduino AVR Boards (UNO, Mega, Leonardo, etc.)\"",
+      "quote": "DEFAULT: the default analog reference of 5 volts (on 5 VDC Arduino boards) ... INTERNAL: a built-in reference, equal to 1.1 volts on the ATmega168 or ATmega328P ... EXTERNAL: the voltage applied to the AREF pin (0 to 5 VDC only) is used as the reference."
+    },
+    {
+      "id": "F75",
+      "claim": "The RESET pin is wired to the ATmega328P reset, the RESET button, ICSP pin 5 and the auto-reset capacitor C5.",
+      "value": "RESET net: ZU4.1, POWER.3, ICSP.5, RESET button, C5.2, RN1 pull-up, D2, RESET-EN jumper",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd signal RESET (lines 8415-8424)",
+      "quote": "<contactref element=\"ICSP\" pad=\"5\"/> <contactref element=\"ZU4\" pad=\"1\"/> <contactref element=\"C5\" pad=\"2\"/> <contactref element=\"RESET-EN\" pad=\"2\"/> <contactref element=\"RESET-EN\" pad=\"1\"/> <contactref element=\"RN1\" pad=\"4\"/> <contactref element=\"RESET\" pad=\"4\"/> <contactref element=\"RESET\" pad=\"3\"/> <contactref element=\"POWER\" pad=\"3\"/> <contactref element=\"D2\" pad=\"A\"/>"
+    },
+    {
+      "id": "F76",
+      "claim": "A low level on the ATmega328P RESET pin longer than the minimum pulse resets the chip.",
+      "value": "Active low reset (PC6/RESET)",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 1.1.5 PC6/RESET, p.13",
+      "quote": "If the RSTDISBL Fuse is unprogrammed, PC6 is used as a Reset input. A low level on this pin for longer than the minimum pulse length will generate a Reset, even if the clock is not running."
+    },
+    {
+      "id": "F77",
+      "claim": "Arduino's pinout says that cutting the solder jumper it marks RESET (Eagle element RESET-EN) turns auto-reset off.",
+      "value": "Solder jumper RESET-EN, Eagle centre (-6.35, 0.63), top",
+      "source": "uno-r3-pinout",
+      "locator": "Page 5, note beside the RESET-EN pad",
+      "quote": "Cut the solder jumper to disable auto-reset"
+    },
+    {
+      "id": "F78",
+      "claim": "C5 connects the ATmega16U2's DTR net to RESET.",
+      "value": "C5: DTR to RESET",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element C5 (line 7778), signal DTR (lines 8799-8801), signal RESET (line 8417)",
+      "quote": "<element name=\"C5\" library=\"SmartPrj\" package=\"C0603-ROUND\" value=\"100n\" x=\"27.94\" y=\"29.845\" smashed=\"yes\"> | <signal name=\"DTR\"> | <contactref element=\"C5\" pad=\"1\"/> | <contactref element=\"U3\" pad=\"13\"/> | <signal name=\"RESET\"> | <contactref element=\"C5\" pad=\"2\"/>"
+    },
+    {
+      "id": "F79",
+      "claim": "Powering the board through the 3V3 or 5V pins is not recommended, as it can damage the voltage regulator.",
+      "value": "Do not feed 3V3 or 5V",
+      "source": "power-pins-guide",
+      "locator": "Introduction, after the list of powering options",
+      "quote": "Powering your board via the 3V3/5V pins is not recommended, as it can damage your board's voltage regulator."
+    },
+    {
+      "id": "F80",
+      "claim": "The VIN pin has no reverse-polarity protection.",
+      "value": "VIN not protected",
+      "source": "power-pins-guide",
+      "locator": "Section VIN Pin",
+      "quote": "Since the VIN pin is directly connected to the voltage regulator, the VIN pin does not have reverse polarity protection."
+    },
+    {
+      "id": "F81",
+      "claim": "On the UNO the jack feeds VIN through diode D1 (M7), so a supply on the VIN pin skips that diode.",
+      "value": "X1 pin 2 PWRIN -> D1 anode; D1 cathode VIN -> POWER.8 and U1 input",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd signals PWRIN (lines 8640-8642) and VIN (lines 8483-8488)",
+      "quote": "<signal name=\"PWRIN\" class=\"1\"> <contactref element=\"D1\" pad=\"A\"/> <contactref element=\"X1\" pad=\"2\"/> | <signal name=\"VIN\" class=\"1\"> <contactref element=\"PC1\" pad=\"+\"/> <contactref element=\"D1\" pad=\"C\"/> <contactref element=\"U1\" pad=\"3\"/> <contactref element=\"RN1\" pad=\"8\"/> <contactref element=\"POWER\" pad=\"8\"/>"
+    },
+    {
+      "id": "F82",
+      "claim": "The recommended barrel-jack voltage is 7 V to 12 V.",
+      "value": "Min 7 V, max 12 V",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 2.2 Power Consumption, row VIN, p.5",
+      "quote": "VIN DC Barrel Jack Voltage Range 7 - 12 V"
+    },
+    {
+      "id": "F83",
+      "claim": "VIN can take up to 20 V as an absolute maximum, which Arduino does not recommend working near.",
+      "value": "20 V absolute maximum",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 2.2, note, p.5",
+      "quote": "NOTE: The VIN input voltage can get up to 20V, but this is its absolute maximum rating, and we do not recommend to work up to that value."
+    },
+    {
+      "id": "F84",
+      "claim": "The USB connector voltage maximum is 5.5 V.",
+      "value": "VUSB max 5.5 V",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 2.2, row VUSB, p.5",
+      "quote": "VUSB USB connector Voltage - 5.5 V"
+    },
+    {
+      "id": "F85",
+      "claim": "The board's conservative thermal limits are -40 C to 85 C.",
+      "value": "-40 to 85 C",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 2.1 Recommended Operating Conditions, p.5",
+      "quote": "Conservative thermal limits for the whole board: -40 °C (-40 °F) 85 °C ( 185 °F)"
+    },
+    {
+      "id": "F86",
+      "claim": "Tech Specs give the nominal input voltage as 7 to 12 V.",
+      "value": "7-12 V nominal",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Power",
+      "quote": "Input voltage (nominal): 7-12V"
+    },
+    {
+      "id": "F87",
+      "claim": "Arduino's pinout gives VIN as a 7-12 V input, 20 mA as the maximum per I/O pin and 50 mA as the maximum on the +3.3V pin.",
+      "value": "VIN 7-12 V; 20 mA per I/O pin; 50 mA on 3V3",
+      "source": "uno-r3-pinout",
+      "locator": "Notes box, page 1 (repeated on pages 3 to 5)",
+      "quote": "VIN 7-12V input to the board | MAXIMUM current per I/O pin is 20mA | MAXIMUM current per +3.3V pin is 50mA"
+    },
+    {
+      "id": "F88",
+      "claim": "Tech Specs give 20 mA DC current per I/O pin.",
+      "value": "20 mA",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Power",
+      "quote": "DC Current per I/O Pin: 20 mA"
+    },
+    {
+      "id": "F89",
+      "claim": "Arduino's power guide recommends a 7 to 12 V, 1 A supply on the UNO Rev3 barrel jack and gives 7 to 12 V for its VIN pin.",
+      "value": "Jack: 7-12 V, 1 A; VIN: 7-12 V",
+      "source": "power-pins-guide",
+      "locator": "Section Barrel Jack Connector, table row \"Arduino UNO Rev3\"; section VIN Pin, table row \"UNO Rev3\"",
+      "quote": "Board | External Power Supply Voltage (V) | External Power Supply Current (A) ... Arduino UNO Rev3 | 7-12 | 1 ... UNO Rev3 | 7-12"
+    },
+    {
+      "id": "F90",
+      "claim": "Arduino's power guide gives the UNO Rev3 5V pin an output current of 1 A and the 3V3 pin 0.15 A.",
+      "value": "5V pin 1 A; 3V3 pin 0.15 A",
+      "source": "power-pins-guide",
+      "locator": "Section 3V3/5V Pin, output current table, row \"UNO Rev3\"",
+      "quote": "Board | 5V Pin Output Current (A) | 3V3 Pin Output Current (A) ... UNO Rev3 | 1 | 0.15"
+    },
+    {
+      "id": "F91",
+      "claim": "Current from a computer's USB port is usually limited to 500 mA.",
+      "value": "500 mA",
+      "source": "power-pins-guide",
+      "locator": "Section USB Connector",
+      "quote": "Current from USB ports of computers is usually limited to 500mA."
+    },
+    {
+      "id": "F92",
+      "claim": "The barrel jack is centre positive, for a plug with a 5.5 mm sleeve and a 2.1 mm pin, and the UNO Rev3 is in the guide's list of boards with this jack.",
+      "value": "Centre positive, 5.5 mm / 2.1 mm",
+      "source": "power-pins-guide",
+      "locator": "Section Barrel Jack Connector",
+      "quote": "Arduino boards with onboard barrel jacks are configured with positive polarity; this means a negative sleeve and a positive pin. Boards with an onboard barreljack use a negative 5.5mm sleeve and a 2.1mm positive pin"
+    },
+    {
+      "id": "F93",
+      "claim": "The ATmega328P's absolute maximum DC current is 40 mA per I/O pin and 200 mA through the VCC and GND pins.",
+      "value": "40.0 mA per pin; 200.0 mA VCC/GND",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 29.1 Absolute Maximum Ratings, p.308 (same values in 30.1, p.322)",
+      "quote": "DC Current per I/O Pin  . . . . . . . . . . . . . . . . . . 40.0mA\nDC Current VCC and GND Pins. . . . . . . . . . . 200.0mA"
+    },
+    {
+      "id": "F94",
+      "claim": "No pin of the ATmega328P except RESET may go below -0.5 V or above VCC + 0.5 V (5.5 V on this 5 V board); RESET may take -0.5 V to 13 V; the maximum operating voltage is 6.0 V.",
+      "value": "-0.5 V to VCC+0.5 V; RESET -0.5 to 13.0 V; 6.0 V max operating",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 29.1 Absolute Maximum Ratings, p.308",
+      "quote": "Voltage on any Pin except RESET\nwith respect to Ground  . . . . . . . . . .-0.5V to VCC+0.5V\nVoltage on RESET with respect to Ground-0.5V to +13.0V\nMaximum Operating Voltage . . . . . . . . . . . . . . . . .6.0V"
+    },
+    {
+      "id": "F95",
+      "claim": "The ATmega328P operates from 1.8 V to 5.5 V and is rated up to 20 MHz at 4.5 V to 5.5 V.",
+      "value": "1.8-5.5 V; 0-20 MHz at 4.5-5.5 V",
+      "source": "atmega328p-datasheet",
+      "locator": "p.2 Features",
+      "quote": "Operating Voltage: 1.8 - 5.5V ... Speed Grade: 0 - 4MHz@1.8 - 5.5V, 0 - 10MHz@2.7 - 5.5.V, 0 - 20MHz @ 4.5 - 5.5V"
+    },
+    {
+      "id": "F96",
+      "claim": "The main chip is ZU4, an ATMEGA328P-PU in a 28-pin DIP (28P3) package.",
+      "value": "ZU4 ATMEGA328P-PU, package DIL28-3, centre (12.06, -10.29), R180, top",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7695; .sch line 33396",
+      "quote": "<element name=\"ZU4\" library=\"SmartPrj\" package=\"DIL28-3\" value=\"ATMEGA328P-PU\" x=\"46.355\" y=\"16.383\" smashed=\"yes\" rot=\"R180\">"
+    },
+    {
+      "id": "F97",
+      "claim": "ATmega328P-PU is the 28P3 (DIP) package, industrial -40 C to 85 C.",
+      "value": "28P3, industrial",
+      "source": "atmega328p-datasheet",
+      "locator": "Ordering Information, p.635",
+      "quote": "ATmega328P-PU ... 28P3 / Industrial / (-40°C to 85°C)"
+    },
+    {
+      "id": "F98",
+      "claim": "The 28P3 package body is nominally 34.67 mm (1.365 in) long and 7.24 mm (0.285 in) wide, with a 3.43 mm (0.135 in) moulded body and at most 5.08 mm (0.200 in) from seating plane to top.",
+      "value": "D 1.345/1.365/1.400 in; E1 0.240/0.285/0.295 in; A2 0.120/0.135/0.150 in; A max 0.200 in; pitch 0.100 in",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 39.4 28P3, p.644 (rendered)",
+      "quote": "Molded Package Width E1 .240 .285 .295 | Overall Length D 1.345 1.365 1.400 | Molded Package Thickness A2 .120 .135 .150 | Top to Seating Plane A – – .200 | Pitch e .100 BSC"
+    },
+    {
+      "id": "F99",
+      "claim": "U3 is the ATMEGA16U2-MU(R) USB-to-serial chip, a 32-pad QFN, on the USB half of the board.",
+      "value": "U3, package MLF32, centre (-14.35, 8.00), R90, top",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7774; .sch line 33446",
+      "quote": "<element name=\"U3\" library=\"SmartPrj\" package=\"MLF32\" value=\"ATMEGA16U2-MU(R)\" x=\"19.939\" y=\"34.671\" smashed=\"yes\" rot=\"R90\">"
+    },
+    {
+      "id": "F100",
+      "claim": "The ATmega16U2-MU is a 32-pad QFN, 5 x 5 x 1 mm, for 2.7 V to 5.5 V at 16 MHz.",
+      "value": "32M1-A, 5 x 5 x 1 mm",
+      "source": "atmega16u2-datasheet",
+      "locator": "Section 30.2 Ordering Information ATmega16U2, p.295",
+      "quote": "16 MHz 2.7 - 5.5V / ATmega16U2-AU 32A / -40°C to +85°C / ATmega16U2-MU 32M1-A / Package Type / ... / 32M1 32-pad, 5 x 5 x 1 mm body, pad pitch 0.50 mm Quad Flat No lead (QFN)"
+    },
+    {
+      "id": "F101",
+      "claim": "The ATmega16U2's absolute maximum ratings are 40 mA per I/O pin and 200 mA through VCC and GND.",
+      "value": "40.0 mA; 200.0 mA",
+      "source": "atmega16u2-datasheet",
+      "locator": "Section 26.1 Absolute Maximum Ratings, p.264",
+      "quote": "DC Current per I/O Pin ............................................... 40.0 mA / DC Current VCC and GND Pins................................ 200.0 mA"
+    },
+    {
+      "id": "F102",
+      "claim": "U1 is the 5 V regulator, an NCP1117ST50T3G (SOT-223), fed from VIN.",
+      "value": "U1 NCP1117ST50T3G, package SOT223, centre (-26.54, -9.27), R90, top; pin 3 VIN in, pins 2 and 4 +5V out",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7746; .sch line 33429",
+      "quote": "<element name=\"U1\" library=\"linear\" package=\"SOT223\" value=\"NCP1117ST50T3G\" x=\"7.747\" y=\"17.399\" smashed=\"yes\" rot=\"R90\">"
+    },
+    {
+      "id": "F103",
+      "claim": "The NCP1117ST50T3G is the 5.0 V SOT-223 version of a 1.0 A regulator that takes up to 20 V input.",
+      "value": "5.0 V, >1.0 A, 20 V max input",
+      "source": "ncp1117-datasheet",
+      "locator": "p.1 title and Features; p.2 Maximum Ratings; p.12 Ordering Information",
+      "quote": "1.0 A Low-Dropout Positive Fixed and Adjustable Voltage Regulators | Input Voltage (Note 1) Vin 20 V | NCP1117ST50T3G 5.0 SOT−223"
+    },
+    {
+      "id": "F104",
+      "claim": "The SOT-223 package of U1 is 6.50 x 3.50 mm (body), 7.00 mm across the leads, and at most 1.80 mm high.",
+      "value": "D 6.30/6.50/6.70; E1 3.30/3.50/3.70; E 6.70/7.00/7.30; A max 1.80 mm",
+      "source": "ncp1117-datasheet",
+      "locator": "p.17 SOT-223 case 318H outline (rendered)",
+      "quote": "A --- --- 1.80 | D 6.30 6.50 6.70 | E 6.70 7.00 7.30 | E1 3.30 3.50 3.70"
+    },
+    {
+      "id": "F105",
+      "claim": "U2 is the 3.3 V regulator, an LP2985-33DBVR, fed from the 5 V rail.",
+      "value": "U2 LP2985-33DBVR, package SOT23-DBV, centre (-12.32, -11.43), R270, top; pins 1 and 3 +5V, 2 GND, 5 +3V3",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7866; .sch line 33476",
+      "quote": "<element name=\"U2\" library=\"SmartPrj\" package=\"SOT23-DBV\" value=\"LP2985-33DBVR\" x=\"21.971\" y=\"15.24\" smashed=\"yes\" rot=\"R270\"> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"U2\" pad=\"1\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"U2\" pad=\"2\"/> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"U2\" pad=\"3\"/> | <signal name=\"+3V3\"> ... <contactref element=\"U2\" pad=\"5\"/>"
+    },
+    {
+      "id": "F106",
+      "claim": "The schematic PDF prints U2 as an LP2985-33DBVR with IN, ON/OFF and GND on one side and OUT to +3V3 on the other.",
+      "value": "U2 LP2985-33DBVR",
+      "source": "uno-r3-schematic",
+      "locator": "Page 1, U2 symbol (stroke text, read on a 300 dpi render)",
+      "quote": "U2 | 1 IN | 3 ON/OFF | 2 GND | OUT 5 | +3V3 | NC/FB 4 | LP2985-33DBVR"
+    },
+    {
+      "id": "F107",
+      "claim": "The LP2985 supplies up to 150 mA and the DBV package is at most 1.45 mm high, about 2.9 x 1.6 mm body.",
+      "value": "150 mA; D 2.75-3.05, E1 1.45-1.75, E 2.6-3.0, A max 1.45 mm",
+      "source": "lp2985-datasheet",
+      "locator": "p.1 title; p.4 Recommended Operating Conditions; p.40 DBV0005A outline",
+      "quote": "LP2985 150mA, Low-Noise, Low-Dropout Regulator With Shutdown | IOUT Output current 0 150 mA | SOT-23 - 1.45 mm max heightDBV0005A"
+    },
+    {
+      "id": "F108",
+      "claim": "U5 is an LMV358IDGKR dual op amp: one half buffers pin 13 to the L LED, the other compares half of VIN with 3.3 V to switch USB power.",
+      "value": "U5 LMV358IDGKR, MSOP08, centre (-15.24, -6.35), R90, top; pins 1 GATE_CMD, 2 +3V3, 3 CMP, 5 SCK, 6-7 L13",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7854 and element U5 pads",
+      "quote": "<element name=\"U5\" library=\"linear\" package=\"MSOP08\" value=\"LMV358IDGKR\" x=\"19.05\" y=\"20.32\" smashed=\"yes\" rot=\"R90\"> | <signal name=\"GATE_CMD\"> ... <contactref element=\"U5\" pad=\"1\"/> | <signal name=\"+3V3\"> ... <contactref element=\"U5\" pad=\"2\"/> | <signal name=\"CMP\"> ... <contactref element=\"U5\" pad=\"3\"/> | <signal name=\"SCK\"> ... <contactref element=\"U5\" pad=\"5\"/> | <signal name=\"L13\"> ... <contactref element=\"U5\" pad=\"6\"/> | <signal name=\"L13\"> ... <contactref element=\"U5\" pad=\"7\"/> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"U5\" pad=\"8\"/>"
+    },
+    {
+      "id": "F109",
+      "claim": "The LMV358IDGKR is a VSSOP-8 (DGK) package, 3 x 3 mm body, about 4.9 mm across the leads and at most 1.1 mm high.",
+      "value": "DGK0008A: body 2.9-3.1 x 2.9-3.1; 4.75-5.05 over leads; 1.1 max",
+      "source": "lmv358-datasheet",
+      "locator": "p.24 orderable LMV358IDGKR VSSOP (DGK); p.34 DGK0008A outline",
+      "quote": "LMV358IDGKR Active Production VSSOP (DGK) | 8 | VSSOP - 1.1 mm max heightDGK0008A"
+    },
+    {
+      "id": "F110",
+      "claim": "T1 is an FDN340P P-channel MOSFET between USB power (USBVCC) and the 5 V rail; its gate is driven by U5's comparator.",
+      "value": "T1 FDN340P, SOT-23, centre (-26.16, -0.13), R270, top; 1 USBVCC, 2 +5V, 3 GATE_CMD",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7766 and element T1 pads",
+      "quote": "<element name=\"T1\" library=\"zetex\" package=\"SOT-23\" value=\"FDN340P\" x=\"8.128\" y=\"26.543\" smashed=\"yes\" rot=\"R270\"> | <signal name=\"USBVCC\" class=\"3\"> ... <contactref element=\"T1\" pad=\"1\"/> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"T1\" pad=\"2\"/> | <signal name=\"GATE_CMD\"> ... <contactref element=\"T1\" pad=\"3\"/>"
+    },
+    {
+      "id": "F111",
+      "claim": "The FDN340P package (SuperSOT-3) is about 2.92 x 1.40 mm body and at most 1.12 mm high.",
+      "value": "D 2.92 nom; E1 1.40 nom; E 2.51 nom; A max 1.12 mm",
+      "source": "fdn340p-datasheet",
+      "locator": "p.5 case 527AG outline (rendered)",
+      "quote": "A 0.85 0.95 1.12 | D 2.80 2.92 3.04 | E 2.31 2.51 2.71 | E1 1.20 1.40 1.52"
+    },
+    {
+      "id": "F112",
+      "claim": "X2 is the USB-B socket; it carries VBUS (through F1), D-, D+ and USB ground, and its shield.",
+      "value": "X2 value USB-B_TH, package PN61729, centre (-30.48, 11.43), R270, top; footprint box 15.75 x 12.00 mm reaches past the board edge",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7742 and element X2 pads",
+      "quote": "<element name=\"X2\" library=\"SmartPrj\" package=\"PN61729\" value=\"USB-B_TH\" x=\"3.81\" y=\"38.1\" smashed=\"yes\" rot=\"R270\"> | <signal name=\"XUSB\" class=\"3\"> ... <contactref element=\"X2\" pad=\"1\"/> | <signal name=\"D-\"> ... <contactref element=\"X2\" pad=\"2\"/> | <signal name=\"D+\"> ... <contactref element=\"X2\" pad=\"3\"/> | <signal name=\"UGND\" class=\"2\"> ... <contactref element=\"X2\" pad=\"4\"/> | <signal name=\"USHIELD\" class=\"2\"> ... <contactref element=\"X2\" pad=\"P$1\"/>"
+    },
+    {
+      "id": "F113",
+      "claim": "X1 is the power jack, 2.1 x 5.5 mm.",
+      "value": "Power jack 2.1x5.5mm",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 3.1 Board Topology table, p.6",
+      "quote": "X1 Power jack 2.1x5.5mm"
+    },
+    {
+      "id": "F114",
+      "claim": "X1 (value POWERSUPPLY_DC21MMX) sits at the USB end; its pad 2 feeds diode D1 and pads 1 and 3 are ground.",
+      "value": "X1, package POWERSUPPLY_DC-21MM, centre (-28.96, -18.29), R90, top; footprint box 13.49 mm along x; pad 1 GND, 2 PWRIN, 3 GND",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7736 and element X1 pads",
+      "quote": "<element name=\"X1\" library=\"SmartPrj\" package=\"POWERSUPPLY_DC-21MM\" value=\"POWERSUPPLY_DC21MMX\" x=\"5.334\" y=\"8.382\" smashed=\"yes\" rot=\"R90\"> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"X1\" pad=\"1\"/> | <signal name=\"PWRIN\" class=\"1\"> ... <contactref element=\"X1\" pad=\"2\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"X1\" pad=\"3\"/>"
+    },
+    {
+      "id": "F115",
+      "claim": "D1 (value M7, SMB package) sits in series between the jack and VIN.",
+      "value": "D1 M7, SMB, centre (-12.70, -23.88), R180, top; anode PWRIN, cathode VIN",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7732; .sch line 33422",
+      "quote": "<element name=\"D1\" library=\"diode\" package=\"SMB\" value=\"M7\" x=\"21.59\" y=\"2.794\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"PWRIN\" class=\"1\"> ... <contactref element=\"D1\" pad=\"A\"/> | <signal name=\"VIN\" class=\"1\"> ... <contactref element=\"D1\" pad=\"C\"/>"
+    },
+    {
+      "id": "F116",
+      "claim": "The schematic names F1 MF-MSMF050-2 500mA.",
+      "value": "MF-MSMF050-2 500mA",
+      "source": "uno-r3-schematic",
+      "locator": "Page 1, F1 beside the USB socket (text layer)",
+      "quote": "MF-MSMF050-2 500mA"
+    },
+    {
+      "id": "F117",
+      "claim": "F1 sits between the USB socket's VBUS (net XUSB) and the board's USB supply net USBVCC.",
+      "value": "F1, package L1812, centre (-30.23, -0.13), R90, top; pad 1 USBVCC, pad 2 XUSB",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7754 and signals USBVCC (line 8853), XUSB (line 9063)",
+      "quote": "<element name=\"F1\" library=\"rcl\" package=\"L1812\" value=\"MF-MSMF050-2 500mA\" x=\"4.064\" y=\"26.543\" smashed=\"yes\" rot=\"R90\"> | <signal name=\"USBVCC\" class=\"3\"> ... <contactref element=\"F1\" pad=\"1\"/> | <signal name=\"XUSB\" class=\"3\"> ... <contactref element=\"F1\" pad=\"2\"/>"
+    },
+    {
+      "id": "F118",
+      "claim": "The MF-MSMF050 holds 0.50 A and trips at 1.00 A (23 C); the -2 suffix means tape and reel.",
+      "value": "Ihold 0.50 A; Itrip 1.00 A; Vmax 15 V",
+      "source": "mf-msmf-datasheet",
+      "locator": "p.1 Electrical Characteristics row MF-MSMF050; p.11 How to Order",
+      "quote": "MF-MSMF050 15 100 0.50 1.00 0.15 1.0 8.0 0.15 0.8 | -2 = Tape and Reel Packaged per EIA-481"
+    },
+    {
+      "id": "F119",
+      "claim": "The MF-MSMF050 is 4.37-4.73 mm long, 3.07-3.41 mm wide and 0.55-0.85 mm high.",
+      "value": "A 4.37-4.73; B 3.07-3.41; C 0.55-0.85 mm",
+      "source": "mf-msmf-datasheet",
+      "locator": "p.4 Product Dimensions, row MF-MSMF050",
+      "quote": "MF-MSMF050 4.37 (0.172) 4.73 (0.186) 3.07 (0.121) 3.41 (0.134) 0.55 (0.022) 0.85 (0.033)"
+    },
+    {
+      "id": "F120",
+      "claim": "The reset button is a TS42031-160R-TR-7260, wired between RESET and ground, labelled RESET on the silk.",
+      "value": "RESET, package TS42, centre (-27.94, 22.73), R0, top; pads 1-2 GND, 3-4 RESET; NAME on layer 21 (printed)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7858; .sch line 33474",
+      "quote": "<element name=\"RESET\" library=\"SmartPrj\" package=\"TS42\" value=\"TS42031-160R-TR-7260\" x=\"6.35\" y=\"49.403\" smashed=\"yes\"> <attribute name=\"NAME\" x=\"3.35\" y=\"45.665\" size=\"1.27\" layer=\"21\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"RESET\" pad=\"1\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"RESET\" pad=\"2\"/> | <signal name=\"RESET\"> ... <contactref element=\"RESET\" pad=\"3\"/> | <signal name=\"RESET\"> ... <contactref element=\"RESET\" pad=\"4\"/>"
+    },
+    {
+      "id": "F121",
+      "claim": "Y2, a CSTCE16M0V53-R0 16 MHz ceramic resonator, clocks the ATmega328P.",
+      "value": "Y2, package RESONATOR, centre (6.98, -1.78), R0, top; pins 1 XTAL2, 2 GND, 3 XTAL1 (ZU4 pins 10 and 9)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7862; .sch line 33475",
+      "quote": "<element name=\"Y2\" library=\"SmartPrj\" package=\"RESONATOR\" value=\"CSTCE16M0V53-R0 16MHZ\" x=\"41.275\" y=\"24.892\" smashed=\"yes\"> | <signal name=\"XTAL2\"> ... <contactref element=\"Y2\" pad=\"1\"/> | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"Y2\" pad=\"2\"/> | <signal name=\"XTAL1\"> ... <contactref element=\"Y2\" pad=\"3\"/>"
+    },
+    {
+      "id": "F122",
+      "claim": "Y1, a 16 MHz crystal in a QS package, clocks the ATmega16U2.",
+      "value": "Y1 16MHz, package QS, centre (-15.37, -0.51), R180, top; pins on XT1/XT2 of U3",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd line 7882; .sch line 33480",
+      "quote": "<element name=\"Y1\" library=\"SmartPrj\" package=\"QS\" value=\"16MHz\" x=\"18.923\" y=\"26.162\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"XT2\"> ... <contactref element=\"Y1\" pad=\"1\"/> | <signal name=\"XT1\"> ... <contactref element=\"Y1\" pad=\"2\"/>"
+    },
+    {
+      "id": "F123",
+      "claim": "PC1 (on VIN) and PC2 (on 5 V) are 47 uF electrolytic capacitors in Panasonic size D.",
+      "value": "PC1 47u, PANASONIC_D, centre (-8.76, -17.53), R90; PC2 47u, centre (-15.88, -17.53), R90; both top",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd lines 7716 and 7719; nets PC1.+ VIN, PC2.+ +5V",
+      "quote": "<element name=\"PC1\" library=\"rcl\" package=\"PANASONIC_D\" value=\"47u\" x=\"25.527\" y=\"9.144\" smashed=\"yes\" rot=\"R90\"> | <element name=\"PC2\" library=\"rcl\" package=\"PANASONIC_D\" value=\"47u\" x=\"18.415\" y=\"9.144\" smashed=\"yes\" rot=\"R90\">"
+    },
+    {
+      "id": "F124",
+      "claim": "The board has four 0805 LEDs: ON (green), and L, TX and RX (yellow).",
+      "value": "ON GREEN centre (24.13, 9.91) R270; L YELLOW (-6.35, 15.49) R270; TX YELLOW (-6.35, 9.91) R90; RX YELLOW (-6.35, 7.62) R90; all CHIP-LED0805, top",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd lines 7722, 7726, 7729, 7762",
+      "quote": "<element name=\"ON\" library=\"led\" package=\"CHIP-LED0805\" value=\"GREEN\" x=\"58.42\" y=\"36.576\" smashed=\"yes\" rot=\"R270\"> | <element name=\"L\" ... value=\"YELLOW\" x=\"27.94\" y=\"42.164\" ... rot=\"R270\"> | <element name=\"TX\" ... value=\"YELLOW\" x=\"27.94\" y=\"36.576\" ... rot=\"R90\"> | <element name=\"RX\" ... value=\"YELLOW\" x=\"27.94\" y=\"34.29\" ... rot=\"R90\">"
+    },
+    {
+      "id": "F125",
+      "claim": "The silk prints ON, L, TX and RX beside the four LEDs.",
+      "value": "ON (NAME on layer 25), L (NAME on layer 21), TX and RX (plain text on layer 25)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd lines 238-239 and the ON and L NAME attributes",
+      "quote": "<attribute name=\"NAME\" x=\"60.96\" y=\"35.941\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"15\"/> | <attribute name=\"NAME\" x=\"26.543\" y=\"42.799\" size=\"1.4224\" layer=\"21\" font=\"vector\" ratio=\"15\" rot=\"R180\"/> | <text x=\"31.115\" y=\"36.957\" size=\"0.8128\" layer=\"25\" font=\"vector\" ratio=\"15\" rot=\"R180\">TX</text> | <text x=\"29.591\" y=\"33.655\" size=\"0.8128\" layer=\"25\" font=\"vector\" ratio=\"15\">RX</text>"
+    },
+    {
+      "id": "F126",
+      "claim": "The datasheet power tree names the LEDs KPT-2012SGC (green) and KPT-2012YC (yellow, \"4x\").",
+      "value": "Green KPT-2012SGC; yellow 4xKPT-2012YC",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 3.3 Power Tree, p.7 (rendered)",
+      "quote": "KPT-2012SGC (Green LED) | 4xKPT-2012YC (Yellow LED)"
+    },
+    {
+      "id": "F127",
+      "claim": "The datasheet topology lists PC1 and PC2 as EEE-1EA470WP 25 V capacitors and Y1 as an ECS-160-20-4X-DU.",
+      "value": "EEE-1EA470WP 25V; ECS-160-20-4X-DU",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 3.1 Board Topology table, p.6",
+      "quote": "PC1 EEE-1EA470WP 25V SMD Capacitor | PC2 EEE-1EA470WP 25V SMD Capacitor | Y1 ECS-160-20-4X-DU Oscillator"
+    },
+    {
+      "id": "F128",
+      "claim": "Both ICSP headers are fitted 6-pin through-hole headers.",
+      "value": "ICSP and ICSP1: Pin header connector (through hole 6); .brd value 3x2 M",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 3.1 Board Topology table, p.6",
+      "quote": "ICSP Pin header connector (through hole 6) | ICSP1 Pin header connector (through hole 6)"
+    },
+    {
+      "id": "F129",
+      "claim": "The shield headers are 8.5 mm tall female headers (value 8x1F-H8.5, 10x1F-H8.5, 6x1F-H8.5).",
+      "value": "8.5 mm",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.sch lines 33404-33406 and 33477",
+      "quote": "<part name=\"IOL\" library=\"SmartPrj\" deviceset=\"PINHD-1X8\" device=\"\" value=\"8x1F-H8.5\"/> | <part name=\"IOH\" ... value=\"10x1F-H8.5\"/> | <part name=\"AD\" ... value=\"6x1F-H8.5\"/> | <part name=\"POWER\" ... value=\"8x1F-H8.5\"/>"
+    },
+    {
+      "id": "F130",
+      "claim": "The datasheet power tree shows VIN through an LDO and USBVCC through an op-amp switch both feeding +5V, and +5V through an LDO to +3V3.",
+      "value": "VIN -> LDO -> +5V; USBVCC -> OPAMP -> +5V; +5V -> LDO -> +3V3",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 3.3 Power Tree, p.7 (rendered)",
+      "quote": "VIN | LDO | +5V | USBVCC | OPAMP | LDO | +3V3"
+    },
+    {
+      "id": "F131",
+      "claim": "The board has four 3.2 mm mounting holes at Eagle (31.75, 8.89), (31.75, -19.05), (-19.05, 24.13) and (-20.32, -24.13) mm from the outline centre.",
+      "value": "4 x 3.2 mm drill; raw (66.04, 35.56), (66.04, 7.62), (15.24, 50.8), (13.97, 2.54)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd lines 319-322",
+      "quote": "<hole x=\"66.04\" y=\"35.56\" drill=\"3.2\"/>\n<hole x=\"66.04\" y=\"7.62\" drill=\"3.2\"/>\n<hole x=\"15.24\" y=\"50.8\" drill=\"3.2\"/>\n<hole x=\"13.97\" y=\"2.54\" drill=\"3.2\"/>"
+    },
+    {
+      "id": "F132",
+      "claim": "Arduino's drawing gives four 3.20 mm holes and their distances from the board edges (66.04, 15.24, 2.54, 17.78, 45.72 and 50.80 mm); each matches the Eagle hole positions.",
+      "value": "4 x 3.20 mm; 2600 mil; 2000 mil; 1800 mil; 700 mil; 600 mil; 100 mil",
+      "source": "uno-r3-datasheet",
+      "locator": "Section 5.4 Board Outline & Mounting Holes, p.11 (rendered at 120 dpi)",
+      "quote": "[4 x Ø126mil] 4 x Ø3.20mm | [2600mil] 66.04mm | [2000mil] 50.80mm | [1800mil] 45.72mm | [700mil] 17.78mm | [600mil] 15.24mm | [100mil] 2.54mm"
+    },
+    {
+      "id": "F133",
+      "claim": "The outline has three 1 mm rounded corners and a stepped, chamfered end away from the USB socket.",
+      "value": "Corners (0,0), (0,53.34) and (66.04,0) are 1 mm arcs; chamfers (64.516,53.34)-(66.04,51.816), (66.04,40.386)-(68.58,37.846), (68.58,5.08)-(66.04,2.54)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd lines 189-200",
+      "quote": "<wire x1=\"66.04\" y1=\"1\" x2=\"65.04\" y2=\"0\" width=\"0.254\" layer=\"20\" curve=\"-90\"/> | <wire x1=\"1\" y1=\"0\" x2=\"0\" y2=\"1\" width=\"0.254\" layer=\"20\" curve=\"-90\"/> | <wire x1=\"0\" y1=\"52.34\" x2=\"1\" y2=\"53.34\" width=\"0.254\" layer=\"20\" curve=\"-90\"/> | <wire x1=\"64.516\" y1=\"53.34\" x2=\"66.04\" y2=\"51.816\" width=\"0.254\" layer=\"20\"/> | <wire x1=\"66.04\" y1=\"40.386\" x2=\"68.58\" y2=\"37.846\" width=\"0.254\" layer=\"20\"/>"
+    },
+    {
+      "id": "F134",
+      "claim": "Header pads are on a 2.54 mm pitch; shield-header pads have a 0.85 mm drill and ICSP pads a 0.95 mm drill.",
+      "value": "2.54 mm; drill 0.85 mm (1X06/1X08/1X10), 0.95 mm (2X03)",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd package 1X08 (line 952, pads on lines 1011-1012) and package 2X03 (line 913, pads on lines 937-938)",
+      "quote": "<package name=\"1X08\"> ... <pad name=\"1\" x=\"-8.89\" y=\"0\" drill=\"0.85\" diameter=\"1.4224\" shape=\"long\" rot=\"R90\"/>\n<pad name=\"2\" x=\"-6.35\" y=\"0\" drill=\"0.85\" diameter=\"1.4224\" shape=\"long\" rot=\"R90\"/> | <package name=\"2X03\"> ... <pad name=\"1\" x=\"-2.54\" y=\"-1.27\" drill=\"0.95\" diameter=\"1.55\" shape=\"octagon\"/>\n<pad name=\"2\" x=\"-2.54\" y=\"1.27\" drill=\"0.95\" diameter=\"1.55\" shape=\"octagon\"/>"
+    },
+    {
+      "id": "F135",
+      "claim": "The board file for the position tool is UNO-TH_Rev3e.brd, Eagle 9.3.1 XML, inside A000066-cad-files.zip.",
+      "value": "A000066-cad-files/UNO-TH_Rev3e.brd (recipe: run with --top left)",
+      "source": "cad-files",
+      "locator": "Zip listing; .brd line 3",
+      "quote": "<eagle version=\"9.3.1\">"
+    },
+    {
+      "id": "F136",
+      "claim": "The Eagle design files are licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "cad-files",
+      "locator": "A000066-cad-files/License.txt",
+      "quote": "This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License."
+    },
+    {
+      "id": "F137",
+      "claim": "The schematic PDF is licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "uno-r3-schematic",
+      "locator": "Page 2",
+      "quote": "This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License."
+    },
+    {
+      "id": "F138",
+      "claim": "The full-pinout PDF is licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "uno-r3-pinout",
+      "locator": "Page 1, licence box (on every page)",
+      "quote": "This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License."
+    },
+    {
+      "id": "F139",
+      "claim": "pins_arduino.h is licensed LGPL 2.1 or later (wiring.c carries the same header).",
+      "value": "LGPL 2.1+",
+      "source": "pins-arduino-h",
+      "locator": "Lines 7-10",
+      "quote": "This library is free software; you can redistribute it and/or\n  modify it under the terms of the GNU Lesser General Public\n  License as published by the Free Software Foundation; either\n  version 2.1 of the License, or (at your option) any later version."
+    },
+    {
+      "id": "F140",
+      "claim": "VIN is also an output: with a supply in the barrel jack, the VIN pin carries that supply as it reaches the regulator input (after diode D1, F81), not a regulated voltage, so a part wired to VIN gets the jack voltage.",
+      "value": "VIN pin = jack supply after D1 = U1 input, whenever the jack is used",
+      "source": "power-pins-guide",
+      "locator": "Section VIN Pin, first paragraph (page-data learn/04.electronics/10.power-pins/power-pins.md, git date 2024-04-16)",
+      "quote": "This pin can also work as a voltage output when an external power supply is connected to the barrel jack connector present in some Arduino boards. An important consideration is that the VIN pin is connected directly to the input pin of the onboard voltage regulator on Arduino boards."
+    },
+    {
+      "id": "F141",
+      "claim": "The 3V3 and 5V pins connect straight to the regulator outputs, so they have no reverse-polarity protection, and a voltage fed into them that is higher than the regulator's input drives a large current backwards through the regulator, which can permanently damage it (the reason behind F79).",
+      "value": "3V3 and 5V: no reverse-polarity protection; feeding them above the regulator input can destroy the regulator",
+      "source": "power-pins-guide",
+      "locator": "Section 3V3/5V Pin, second and third paragraphs (page-data learn/04.electronics/10.power-pins/power-pins.md, git date 2024-04-16)",
+      "quote": "Since 3V3 and 5V pins are directly connected to the onboard's 3V3 and 5V voltage regulators outputs, these pins have no reverse polarity protection. ... Suppose the voltage in the voltage regulator output pin becomes higher than the input voltage of the voltage regulator. In that case, a large current may flow into the voltage regulator from its output pin to its input pin. That large current can permanently damage your board's voltage regulator."
+    },
+    {
+      "id": "F142",
+      "claim": "RESET (POWER pad 3, ICSP pad 5) is wired on the board to diode D2 (CD1206-S01575, anode on RESET, cathode on +5V) and to a 10 kOhm pull-up to +5V (RN1 gate D, pads 4 and 5).",
+      "value": "D2: A on RESET, C on +5V. RN1 (10K, CAY16) gate D: pad 4 on RESET, pad 5 on +5V. F94's -0.5 V to 13 V is the bare chip's RESET rating; on this board D2 ties RESET to the 5 V rail, so the limits table should not give 13 V for the header pin (F75 names D2 and RN1 only in its value).",
+      "source": "cad-files",
+      "locator": "UNO-TH_Rev3e.brd element RN1 (line 7814), element D2 (line 7874), signal RESET (line 8414: RN1 pad 4 line 8420, D2 pad A line 8424), signal +5V (line 8094: RN1 pad 5 line 8106, D2 pad C line 8117); UNO-TH_Rev3e.sch part RN1 (line 33461), part D2 (line 33478), device 4R-N CAY16 connects (lines 20552-20553), nets RESET (line 34456) and +5V (line 34127)",
+      "quote": "<element name=\"RN1\" library=\"resistor-dil\" package=\"CAY16\" value=\"10K\" x=\"27.94\" y=\"23.876\" smashed=\"yes\" rot=\"R90\"> | <element name=\"D2\" library=\"diode\" package=\"MINIMELF\" value=\"CD1206-S01575\" x=\"59.436\" y=\"27.94\" smashed=\"yes\" rot=\"R270\"> | <signal name=\"RESET\"> ... <contactref element=\"RN1\" pad=\"4\"/> ... <contactref element=\"D2\" pad=\"A\"/> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"RN1\" pad=\"5\"/> ... <contactref element=\"D2\" pad=\"C\"/> | <connect gate=\"D\" pin=\"1\" pad=\"4\"/> <connect gate=\"D\" pin=\"2\" pad=\"5\"/>"
+    },
+    {
+      "id": "F143",
+      "claim": "Arduino's tone() reference says tone() interferes with PWM output on pins 3 and 11 on boards other than the Mega.",
+      "value": "pins 3 and 11, two of the six PWM pins (F25)",
+      "source": "tone-ref",
+      "locator": "Section Description (page-data en/01.functions/07.advanced-io/tone/function.md, git date 2025-04-29)",
+      "quote": "Use of the tone() function will interfere with PWM output on pins 3 and 11 (on boards other than the Mega)."
+    },
+    {
+      "id": "F144",
+      "claim": "Arduino's Servo library documentation says that on boards other than the Mega the library disables analogWrite() (PWM) on pins 9 and 10, whether or not a servo is on those pins.",
+      "value": "pins 9 and 10, two of the six PWM pins (F25)",
+      "source": "servo-library-docs",
+      "locator": "docs/readme.md, second paragraph (line 6)",
+      "quote": "On boards other than the Mega, use of the library disables `analogWrite()` (PWM) functionality on pins 9 and 10, whether or not there is a Servo on those pins."
+    },
+    {
+      "id": "F145",
+      "claim": "While the SPI runs as master, pin 10 (SS) set as an input must be held high: driven low, it switches the SPI into slave mode. Set as an output, it does not affect the SPI, so keep pin 10 an output when using SPI.",
+      "value": "Pin 10 is SS (F26, PB2); as an output it is a general output; as an input pulled low it clears MSTR and makes the SPI a slave",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 19.3.2 Master Mode, DS40002061B-page 174",
+      "quote": "If SS is configured as an output, the pin is a general output pin which does not affect the SPI system. ... If SS is configured as an input, it must be held high to ensure Master SPI operation. If the SS pin is driven low by peripheral circuitry when the SPI is configured as a Master with the SS pin defined as an input, the SPI system interprets this as another master selecting the SPI as a slave and starting to send data to it. ... 1. The MSTR bit in SPCR is cleared and the SPI system becomes a Slave."
+    },
+    {
+      "id": "F146",
+      "claim": "Arduino's full pinout puts a warning page before its pages 3 to 5: the information that follows is for advanced use only and may not be officially supported by Arduino software.",
+      "value": "Page 2 is the warning alone; pages 3 to 5 follow it (alternate functions; ICSP, ICSP1 and ATmega16U2 tables; auto-reset jumper). F49 and F52 (page 3 interrupt, analog and timer columns), F57 and F60 (page 4) and F77 (page 5) take details from those pages, so the page should not present those details as features Arduino software supports.",
+      "source": "uno-r3-pinout",
+      "locator": "Page 2, the whole page (5-page PDF, \"Last update: 12 Nov, 2026\"; read with pypdf and on a 40 dpi render)",
+      "quote": "WARNING! Advanced Section The following information is for advanced use only and may not be officially supported by Arduino software"
+    }
+  ],
+  "conflictsBetweenSources": [
+    "Input voltage range. uno-r3-datasheet (p.5, section 2.2, revision 5 \"Input voltage range updated\") gives \"VIN DC Barrel Jack Voltage Range 7 - 12 V\" as min and max and 20 V only as an absolute maximum; product-page Tech Specs \"Input voltage (nominal): 7-12V\"; uno-r3-pinout notes box \"VIN 7-12V input to the board\"; power-pins-guide tables \"Arduino UNO Rev3 | 7-12 | 1\" and \"UNO Rev3 | 7-12\". The Arduino store page (https://store.arduino.cc/products/arduino-uno-rev3, not reopened: the recipe bars store pages because they refuse scripted requests) was quoted on 2026-11-24 in research/board-sources.json as \"Input Voltage (limit) | 6-20V\" and \"The board can operate on an external supply from 6 to 20 volts.\"; retired-long-pins (a sibling board, opened today) carries the same table row \"Input Voltage (limit) | 6-20V\". The page follows 7 to 12 V recommended and 20 V absolute maximum (recipe answer 1).",
+    "Current per I/O pin. uno-r3-pinout \"MAXIMUM current per I/O pin is 20mA\" and product-page \"DC Current per I/O Pin: 20 mA\" against intro-to-board (Microcontrollers list, ATmega328P block) \"DC Current per I/O Pin: 40 mA\" and (Digital Pins) \"The maximum current per pin is 40 mA.\" 40 mA is the chip's absolute maximum (atmega328p-datasheet p.308 \"DC Current per I/O Pin ... 40.0mA\"). The page puts 20 mA in the drive table and 40 mA only in the absolute-maximum table (README rule 3, safer value).",
+    "Current on the 3V3 pin. uno-r3-pinout \"MAXIMUM current per +3.3V pin is 50mA\" against power-pins-guide output-current table \"UNO Rev3 | 1 | 0.15\" (0.15 A on 3V3); lp2985-datasheet rates the regulator itself \"IOUT Output current 0 150 mA\". The page uses 50 mA (README rule 3: the lower current wins; recipe answer 5 lets the pinout fill a limits row).",
+    "Board width. cad-files outline 68.58 x 53.34 mm against product-page Tech Specs \"Width: 53.4 mm\" and \"Length: 68.6 mm\". 68.6 is 68.58 rounded; 53.4 is 0.06 mm more than 53.34 (53.34 rounds to 53.3). The page uses the Eagle outline (recipe decision \"Board size\").",
+    "5 V regulator part number. uno-r3-schematic text and cad-files U1 \"NCP1117ST50T3G\" against uno-r3-datasheet topology (p.6) \"U1 SPX1117M3-L-5 Regulator\". The page follows the schematic and board file (README rule 3: part numbers from the schematic of the revision modelled).",
+    "Other topology part numbers. uno-r3-datasheet p.6 lists \"U5 LMV358LIST-A.9 IC\" (schematic: LMV358IDGKR), \"F1 Chip Capacitor, High Density\" (schematic: \"MF-MSMF050-2 500mA\", a resettable fuse per mf-msmf-datasheet) and \"D1 CGRA4007-G Rectifier\" (schematic and .brd: \"M7\"). It lists no U2 or Y2. The page follows the schematic.",
+    "Clock wording inside the datasheet. uno-r3-datasheet p.2 \"AVR CPU at up to 16 MHz\" against p.7 section 3.2 \"The Main Processor is a ATmega328P running at up to 20 MHz.\" product-page \"Main Processor: ATmega328P 16 MHz\" and boards-txt \"uno.build.f_cpu=16000000L\" give 16 MHz; 20 MHz is the chip's top speed grade (atmega328p-datasheet p.2). The page says 16 MHz.",
+    "LED count. uno-r3-datasheet power tree (p.7) shows \"4xKPT-2012YC (Yellow LED)\" and one green LED; cad-files has three yellow LEDs (L, TX, RX) and one green (ON). The page follows the board file: four LEDs in all, three yellow.",
+    "Current figures in the power tree. uno-r3-datasheet p.7 labels \"ATMEGA328P-PU\" with a \"Max Current\" of 410mA and \"ATMEGA16U2-MU(R)\" with 261mA; atmega328p-datasheet p.308 limits the VCC and GND pins to 200.0 mA and atmega16u2-datasheet p.264 to 200.0 mA. The page uses Microchip's 200 mA (README rule 3, safer value) and does not show the power-tree figures.",
+    "SPI pin names. uno-r3-pinout uses CIPO and COPI (\"CIPO/COPI have previously been referred to as MISO/MOSI\"); pins-arduino-h (MOSI, MISO constants) and uno-r3-datasheet JDIGITAL (\"12 MOSI\", \"13 MISO\") use MISO and MOSI. Same pins; the page uses one name and mentions the other (recipe pitfall 12). The datasheet also prints \"SPI1 Main Out Secondary In\" and labels the I2C rows \"A4/SD4\" and \"A5/SD5\" where the pinout prints \"D18/SDA\" and \"D19/SCL\".",
+    "Connector numbering. uno-r3-datasheet treats the headers as two connectors, JANALOG (14 pins: POWER then A0-A5) and JDIGITAL (18 pins counted from D0), while cad-files has four headers, POWER (8), AD (6), IOL (8, pad 1 = D0) and IOH (10, pad 1 = D8, pad 10 = SCL). The page follows the .brd element names and pad order (recipe step 8, pitfall 4).",
+    "ATmega16U2 column of the ICSP1 table. uno-r3-pinout p.4 labels ICSP1 pins 1, 3 and 4 in its \"ATMEGA16U2\" column \"SCK\", \"CIPO\" and \"UPDI\"; the same page's left table maps \"ICSP-1 PB3\", \"ICSP-3 PB1\", \"ICSP-4 PB2\", and atmega16u2-datasheet p.74 names PB3 \"PDO/MISO\", PB1 \"SCLK\", PB2 \"PDI/MOSI\"; cad-files nets are MISO2, SCK2, MOSI2. The page follows the board file and Microchip: pin 1 is MISO, 3 SCK, 4 MOSI. The left table's \"TCA0/WO0\", \"TCA0/WO1\" and \"INT[24]\", \"INT[25]\" are not ATmega16U2 names in atmega16u2-datasheet; they are left off the page.",
+    "RESET row on pinout page 3. uno-r3-pinout p.3 shows the RESET pin with \"PCINT[14]\" and a box \"RESET\" under the \"I2C\" heading; RESET has no I2C role (atmega328p-datasheet p.12 \"PC6 (RESET/PCINT14)\"). The page lists RESET's functions as RESET and PCINT14 only.",
+    "PWM mark. cad-files silk marks PWM pins with \"#\" and the legend \"[#=PWM]\" (layer 25, lines 278-284); uno-r3-pinout marks them \"~\" (\"~D3\", \"~D5\", \"~D6\", \"~D9\", \"~D10\", \"~D11\"). Both mark the same six pins as pins-arduino-h digitalPinHasPWM. Per recipe answer 3 the pwm tag comes from digitalPinHasPWM and the mark goes in no field.",
+    "PWM frequency. analogwrite-ref (English) no longer gives a frequency or pin list; analogwrite-ref-de gives \"490 Hz (Pins 5 und 6: 980 Hz)\"; secrets-of-arduino-pwm derives 490.196 Hz and 976.5625 Hz; basics-of-pwm says \"with Arduino's PWM frequency at about 500Hz\". The page uses 490 Hz and 980 Hz (pins 5 and 6).",
+    "Number of PWM pins usable at once. analogwrite-ref (English) says, with no board named, \"Only 4 different pins can be used at the same time. Enabling PWM on more than 4 pins will abort the running sketch\"; product-page \"PWM pins: 6\", the Features text \"of which 6 can be used as PWM outputs\" and pins-arduino-h digitalPinHasPWM give six on the UNO. The page follows the UNO sources and the core (README rule 3: code beats prose for PWM pins).",
+    "Old tutorial text. intro-to-board, filed under the UNO R3 tutorials, describes older boards: \"3V3. (Diecimila-only) A 3.3 volt supply generated by the on-board FTDI chip.\", a power jumper \"SV1\", \"I2C: 4 (SDA) and 5 (SCL)\" and 40 mA per pin. uno-r3-schematic shows the 3V3 rail from U2 LP2985-33DBVR and cad-files has no SV1 jumper. Nothing on the page comes from intro-to-board.",
+    "Licence of the docs-content repository. docs-content-licence opens \"The Arduino Documentation is licensed under a [Creative Commons Attribution 4.0 International Licence](http://creativecommons.org/licenses/by-sa/4.0/)\" while the link and the full text that follows are CC BY-SA 4.0. The CAD files, schematic and pinout each print CC BY-SA 4.0. The datasheet PDF prints no licence. No Arduino text or drawing is copied, so this does not change the page."
+  ],
+  "alsoWorthKnowing": [
+    "Current limits also apply per group of port pins. atmega328p-datasheet Table 30-1 notes (p.323, in the -40 C to 105 C section; the -40 C to 85 C section of DS40002061B has no common DC table): \"1] The sum of all IOH, for ports C0 - C5, D0- D4, ADC7, RESET should not exceed 150mA.\" \"2] The sum of all IOH, for ports B0 - B5, D5 - D7, ADC6, XTAL1, XTAL2 should not exceed 150mA.\" and for sinking \"1] The sum of all IOL, for ports C0 - C5, ADC7, ADC6 should not exceed 100mA.\" \"2] ... B0 - B5, D5 - D7, XTAL1, XTAL2 should not exceed 100mA.\" \"3] ... D0 - D4, RESET should not exceed 100mA.\"",
+    "USB power is switched off when an external supply is present: U5A compares VIN, halved by two 10 kOhm resistors (RN1A, RN1B), with the 3.3 V rail and drives the gate of T1, the P-MOSFET between USBVCC and +5V (uno-r3-schematic p.1, read on a 220 dpi render: \"VIN | RN1A 10K | CMP | U5A | +3V3 | GATE_CMD | T1 | USBVCC | +5V\"). No Arduino document states the switching voltage.",
+    "pins-arduino-h defines PIN_A6 (20) and PIN_A7 (21) because the standard variant is shared with other 328P boards, but NUM_ANALOG_INPUTS is 6 (lines 29, 62-63) and the DIP ATmega328P has \"6-channel 10-bit ADC in SPDIP Package\" (atmega328p-datasheet p.2). A6 and A7 do not exist on this board.",
+    "boards-txt: the IDE uploads at \"uno.upload.speed=115200\" (line 91) and the bootloader file is \"optiboot/optiboot_atmega328.hex\" (line 100). The uno entries have no menu.cpu options.",
+    "Every digital and analog pin can raise a pin-change interrupt (PCINT0 to PCINT23 on uno-r3-pinout p.3), but attachInterrupt() works only on pins 2 and 3 (attachinterrupt-ref, pins-arduino-h line 79).",
+    "uno-r3-datasheet p.2 lists \"Power 2.7-5.5 volts\" under the ATMega16U2 Processor heading; it is the USB chip's range (atmega16u2-datasheet p.1 \"Operating Voltages – 2.7 - 5.5V\"), not a board supply range.",
+    "uno-r3-datasheet p.5 notes \"In extreme temperatures, EEPROM, voltage regulator, and the crystal oscillator, might not work as expected.\"",
+    "The silk carries no label for ICSP1: its NAME attribute is on layer 49 (UNO-TH_Rev3e.brd element ICSP1), which is not a silk layer.",
+    "The design file prints a 'MADE IN ITALY' mark, a logo text and designer names on the silk (UNO-TH_Rev3e.brd lines 229, 233-243, 245, 285); recipe decision: none of it goes in the data.",
+    "The analog inputs read a floating value when nothing is connected: analogread-ref \"If the analog input pin is not connected to anything, the value returned by analogRead() will fluctuate based on a number of factors\"."
+  ],
+  "leftOut": [
+    "Board thickness: no Arduino document for the UNO R3 gives it. The .brd design rules hold Eagle's layer set-up (line 7528, mtIsolate \"1.5mm\" with 0.035 mm copper), which is a DRC setting, not a fabrication value. The builder estimates it and labels it.",
+    "Maximum power consumption: uno-r3-datasheet p.5 row \"PMax Maximum Power Consumption - - xx mA\" is a placeholder.",
+    "Total current the board can supply from the 5V pin when powered from USB: no Arduino document states it. The sources give the 500 mA fuse (uno-r3-schematic, mf-msmf-datasheet hold 0.50 A), \"usually limited to 500mA\" for computer ports and 1 A for the 5V pin (power-pins-guide). The drive table should say \"Not specified by Arduino\" for USB power and cite those facts in a note.",
+    "Total current through all I/O pins of the board: Arduino states none. Only the chip's \"DC Current VCC and GND Pins ... 200.0mA\" (atmega328p-datasheet p.308) exists; use it with that wording, and \"Not specified by Arduino\" for a board figure.",
+    "Current limits for IOREF and AREF: not specified by Arduino.",
+    "What the auto-reset does in use (\"it resets each time a connection is made to it from software (via USB)\") and the fuse behaviour sentence (\"the fuse will automatically break the connection until the short or overload is removed\") exist only on the store page and on retired-long-pins (a sibling board). The mechanism is sourced (C5 from DTR, the RESET-EN jumper, the MF-MSMF050 fuse); the behaviour sentences are left out.",
+    "Bootloader size (0.5 KB): stated only on the store page and retired-long-pins. boards-txt gives 32256 bytes for sketches, which the page can state instead.",
+    "Differences between board revisions (R1, R2, R3, and the Rev3 sub-revisions up to the 'e' in UNO-TH_Rev3e): described only on retired-long-pins (\"Revision 3 of the board has the following new features: 1.0 pinout ... Stronger RESET circuit. Atmega 16U2 replace the 8U2.\") and the store page. No allowed source; left out.",
+    "Why pin 1 of the POWER header exists: retired-long-pins says it is \"a not connected pin, that is reserved for future purposes\"; the allowed sources only say \"NC Not connected\" (uno-r3-datasheet) and show no net (cad-files).",
+    "Pins read at reset or input-only pins: no Arduino or Microchip document names any on this board, so no pin gets a read-at-reset or input-only tag.",
+    "Body sizes and heights with no maker datasheet for the exact .sch part: CSTCE16M0V53-R0 (Murata's datasheet link redirects to a JavaScript page, tried twice), TS42031-160R-TR-7260 (maker datasheet not located), the USB-B socket and power jack (the .sch gives only USB-B_TH and POWERSUPPLY_DC21MMX, no part numbers), the LEDs (\"GREEN\", \"YELLOW\" only), D1 (\"M7\"), Y1 (\"16MHz\"), PC1 and PC2 (\"47u\"), the 2x3 male ICSP headers (\"3x2 M\") and the DIP socket under ZU4 (no socket part in the files). These are estimates and the README must say so.",
+    "Weight 25 g is from Tech Specs only; no other source to cross-check.",
+    "What D1 is for: no allowed source says in words that the jack diode guards against a reversed supply. power-pins-guide says only that \"the VIN pin does not have reverse polarity protection\", and uno-r3-datasheet lists \"D1 CGRA4007-G Rectifier\". The part text can say where D1 sits (between the jack and VIN), not what it protects.",
+    "That the board has no radio is not stated in words anywhere; product-page lists only UART, I2C and SPI under Communication.",
+    "Printed labels for IOH pads 9 and 10: the .brd's layer-25 texts SDA and SCL (lines 291-292) lie outside the board outline (F53), and no other allowed picture of this board's silk was read, so those two pins get no printed value."
+  ],
+  "notesForBuilder": [
+    "The position tool named in README section 6 (tools/positions/eagle.py) does not exist in the repository or in the catalogue worktree on 2026-11-24. Run it on A000066-cad-files/UNO-TH_Rev3e.brd with --top left once it exists; until then do not convert positions by hand (README rule). Anchors checked in the Eagle frame today (mm from outline centre, +y up, USB on the left): outline 68.58 x 53.34; hole (31.75, 8.89) drill 3.2; ZU4 (12.06, -10.29) R180. All three match the recipe. With --top left, site x = Eagle x and site z = minus Eagle y.",
+    "Mirror check against uno-r3-pinout page 1: USB socket at the top, digital headers (IOL, IOH) on the right, POWER and AD on the left, jack at top left. In Eagle the digital headers are at +y, so with --top left they land at site z = -24.13, the right side.",
+    "Pad 1 of each header: POWER pad 1 = NC at the USB end (Eagle x -6.35); AD pad 1 = A0 (x 16.51); IOL pad 1 = D0 at the far end (x 29.21); IOH pad 1 = D8 (x 7.366) and pad 10 = SCL nearest the USB; ICSP pad 1 = MISO at (29.337, 3.810); ICSP1 pad 1 = MISO2 at (-13.462, 20.828). List pins in pad order, not the datasheet's JANALOG/JDIGITAL order.",
+    "Code values (recipe: what a sketch types): IOL 0 to 7, IOH 8 to 13, AD A0 to A5. IOH pads 9 and 10 are the same electrical pins as A4 and A5 (SDA = 18 = A4, SCL = 19 = A5 in pins_arduino.h); the recipe does not say which spelling to show, so pick one (A4/A5 matches the AD header; SDA/SCL matches the pinout's D18/SDA and D19/SCL, F52; the board prints no label there, F53) and use the I2C buses there. ICSP pads 1, 3, 4 are D12, D13, D11 (constants MISO, SCK, MOSI). ICSP1 pins belong to the ATmega16U2 and have no number a sketch can use. Power, ground, RESET, AREF, IOREF and NC have no code value.",
+    "Buses with default: true: Serial RX on 0 and TX on 1 (serial-ref); SPI SS 10, MOSI 11, MISO 12, SCK 13 (pins-arduino-h), also on ICSP pads 4, 1, 3; I2C SDA and SCL on A4/A5 and on IOH pads 9/10. Interrupt tag: 2 and 3 only (attachinterrupt-ref). PWM tag: 3, 5, 6, 9, 10, 11 (digitalPinHasPWM).",
+    "printed values come from the silk text in the .brd (layers 21 and 25), matched to the nearest pad: POWER 'IOREF', 'RESET', '3V3', '5V', 'GND' (one label over both GND pads), 'VIN', none on NC; digital numbers '0' to '13' with 'TX'/'RX' beside 1/0; 'GND', 'AREF' on IOH and nothing on IOH pads 9 and 10 (their SDA and SCL texts lie outside the outline, F53); 'A0' to 'A5'. The shipping silk may differ slightly (recipe). Leave out every logo, wordmark, 'MADE IN ITALY' and designer name.",
+    "Careful pins with a sourced reason: 0 and 1 (wired to the ATmega16U2 through 1 kOhm, serial-ref warning); 13 (drives the L LED through U5B); AREF (0 to 5 V, set EXTERNAL first, 100 nF on board); A4/A5 and SDA/SCL (same pins twice); 11, 12, 13 (also on ICSP); RESET (button, auto-reset capacitor, ICSP); VIN (no reverse-polarity protection, skips D1); 5V and 3V3 (do not feed power in). IOREF is tied to +5V.",
+    "Parts to leave out: JP2 (value \"2x2 M - NM\"), FRAME1 (DNP), FD1 to FD3 fiducials, every TP_ test point, the passives (R, C, RN, L1, L2, Z1, Z2, D2, D3) and the solder jumpers RESET-EN and GROUND (GROUND is on the bottom, MR0). Mention RESET-EN in the auto-reset text instead.",
+    "Part numbers: take them from the .sch values. U1's Eagle device is an MC33269 symbol (deviceset \"MC33269ST*\", technology \"-3.3T3\") with the value set to NCP1117ST50T3G; the value is the part. ZU4's .sch part has no value attribute (deviceset ATMEGA328P-, device PU); the .brd value is ATMEGA328P-PU.",
+    "Heights and bodies (all parts are on top): shield headers 8.5 mm (value H8.5); ZU4 28P3 body 34.67 x 7.24 mm, chip at most 5.08 mm above its seating plane, socket height unknown (estimate the stack); U3 5 x 5 x 1 mm; U1 SOT-223 6.5 x 3.5 mm body, 7.0 mm over leads, 1.80 mm max; U2 SOT-23-5 about 2.9 x 1.6 mm, 1.45 mm max; U5 VSSOP-8 3 x 3 mm, 1.1 mm max; T1 2.92 x 1.40 mm, 1.12 mm max; F1 4.37-4.73 x 3.07-3.41 x 0.55-0.85 mm. Everything else is an estimate (leftOut list).",
+    "X2 (USB-B) and X1 (jack) overhang the USB-end edge: X2's footprint box (15.75 mm along x, centred at Eagle x -30.48) reaches about x -38.4 and X1's (13.49 mm, centred at -28.96) about x -35.7, against the edge at -34.29. Use body sizes, not footprint boxes, and set overhang: true (recipe step 15).",
+    "Limits rows: absolute maximum VIN 20 V (uno-r3-datasheet), any I/O pin -0.5 V to VCC+0.5 V and 40 mA (atmega328p-datasheet), 200 mA through VCC/GND (atmega328p-datasheet), USB 5.5 V (uno-r3-datasheet VUSB max); recommended VIN 7 to 12 V, I/O 5 V, -40 to 85 C; drive 20 mA per pin, 50 mA on 3V3, 1 A on 5V (power-pins-guide). The store page is not a source for any row (recipe answer 1).",
+    "The board-sources.json entry this file started from was rechecked: its store-page source is dropped (recipe), its automotive ATmega328P datasheet (7810D, still HTTP 200 today) is replaced by DS40002061B named in the recipe, and its three store-only facts now have Arduino docs sources (centre-positive jack and 3V3/5V advice from power-pins-guide) or are in leftOut (bootloader size, auto-reset and fuse behaviour sentences).",
+    "Colour: no Arduino text states the board colour; the pinout PDF drawing is teal. Pick mask by the board as sold (README).",
+    "intro-to-board, basics-of-pwm and retired-long-pins appear only in conflict entries. Do not cite them for a page fact."
+  ],
+  "secondPass": [
+    {
+      "id": "F1",
+      "verdict": "confirmed",
+      "note": "Tech Specs Board block reads \"Name: Arduino UNO R3\" and \"SKU: A000066\"; frontmatter title \"UNO R3\"."
+    },
+    {
+      "id": "F2",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"SKU: A000066\"; frontmatter sku [\"A000066\"]."
+    },
+    {
+      "id": "F3",
+      "verdict": "confirmed",
+      "note": "Title \"Arduino(TM) UNO Rev3\" and title block \"UNO-TH_Rev3e\", \"06/03/19 12:33\", \"Sheet: 1/1\" read on a 250 dpi render of page 1."
+    },
+    {
+      "id": "F4",
+      "verdict": "confirmed",
+      "note": "Datasheet p.14 section 8: \"Company name Arduino S.r.l\", address in Monza."
+    },
+    {
+      "id": "F5",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"Microcontroller: ATmega328P\"."
+    },
+    {
+      "id": "F6",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.1 Features, first line, as quoted."
+    },
+    {
+      "id": "F7",
+      "verdict": "confirmed",
+      "note": "Tech Specs Clock speed block as quoted."
+    },
+    {
+      "id": "F8",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 102-103 as quoted."
+    },
+    {
+      "id": "F9",
+      "verdict": "confirmed",
+      "note": "Tech Specs Memory line as quoted."
+    },
+    {
+      "id": "F10",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 89-90 as quoted."
+    },
+    {
+      "id": "F11",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"I/O Voltage: 5V\"."
+    },
+    {
+      "id": "F12",
+      "verdict": "confirmed",
+      "note": "Tech Specs Communication block lists UART, I2C and SPI only."
+    },
+    {
+      "id": "F13",
+      "verdict": "confirmed",
+      "note": "Tech Specs Pins block as quoted."
+    },
+    {
+      "id": "F14",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"USB connector: USB-B\" and \"Power Supply Connector: Barrel Plug\"."
+    },
+    {
+      "id": "F15",
+      "verdict": "confirmed",
+      "note": "Features tab first paragraph, word for word."
+    },
+    {
+      "id": "F16",
+      "verdict": "confirmed",
+      "note": "Features tab, feature \"Replaceable chip\", word for word."
+    },
+    {
+      "id": "F17",
+      "verdict": "confirmed",
+      "note": "Frontmatter has title \"UNO R3\", core \"arduino:avr\", sku [\"A000066\"]; the quote leaves out the keys between them."
+    },
+    {
+      "id": "F18",
+      "verdict": "confirmed",
+      "note": "boards.txt line 61 \"uno.name=Arduino UNO\" and line 106 \"uno.build.variant=standard\"."
+    },
+    {
+      "id": "F19",
+      "verdict": "confirmed",
+      "note": ".brd lines 189-200: 12 layer-20 wires, 3 with curve=\"-90\"; extents 0..68.58 by 0..53.34."
+    },
+    {
+      "id": "F20",
+      "verdict": "confirmed",
+      "note": "Tech Specs Dimensions block as quoted."
+    },
+    {
+      "id": "F21",
+      "verdict": "confirmed",
+      "note": "Schematic PDF text layer holds \"ATMEGA16U2-MU(R)\"; .brd U3 value the same."
+    },
+    {
+      "id": "F22",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 28-29."
+    },
+    {
+      "id": "F23",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 56-61."
+    },
+    {
+      "id": "F24",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 150-171 and 173-194."
+    },
+    {
+      "id": "F25",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h line 35 (the non-ATmega8 branch)."
+    },
+    {
+      "id": "F26",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 38-41 (defines) and 43-46 (constants)."
+    },
+    {
+      "id": "F27",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 48-52 and 60-61."
+    },
+    {
+      "id": "F28",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h line 54."
+    },
+    {
+      "id": "F29",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h line 79."
+    },
+    {
+      "id": "F30",
+      "verdict": "confirmed",
+      "note": "attachInterrupt() page data, Digital Pins With Interrupts table, row \"UNO R3, Nano, Mini, other 328-based | 2, 3\"; git date 2025-04-24."
+    },
+    {
+      "id": "F31",
+      "verdict": "confirmed",
+      "note": "Serial reference first table, row \"UNO R3, UNO R3 SMD Mini | 0(RX), 1(TX)\"; git date 2024-11-20."
+    },
+    {
+      "id": "F32",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 251-252."
+    },
+    {
+      "id": "F33",
+      "verdict": "confirmed",
+      "note": "Quote is in the notes box of pages 1, 3, 4 and 5. Page 2 (the \"Advanced Section\" warning page) has no notes box, so \"every page\" is slightly loose; the fact stands."
+    },
+    {
+      "id": "F34",
+      "verdict": "confirmed",
+      "note": "analogWrite() Parameters, word for word."
+    },
+    {
+      "id": "F35",
+      "verdict": "confirmed",
+      "note": "German analogWrite() board table, row \"Uno, Nano, Mini | 3, 5, 6, 9, 10, 11 | 490 Hz (Pins 5 und 6: 980 Hz)\"."
+    },
+    {
+      "id": "F36",
+      "verdict": "confirmed",
+      "note": "All four quoted sentences are on the page. The two frequencies are the page's worked examples (\"On the Arduino Duemilanove, these values yield\"), tied to timer 0 and timers 1-2 by its statement that all three timers use prescale 64 with timer 0 fast PWM and timers 1 and 2 phase-correct."
+    },
+    {
+      "id": "F37",
+      "verdict": "confirmed",
+      "note": "wiring.c lines 247-255 and 284-293 as quoted; timer 2 prescale 64 is at line 308 (\"// set timer 2 prescale factor to 64\") and its phase-correct mode at 317-321, outside the locator range but in the same file."
+    },
+    {
+      "id": "F38",
+      "verdict": "confirmed",
+      "note": "analogWrite() Notes and Warnings, word for word."
+    },
+    {
+      "id": "F39",
+      "verdict": "confirmed",
+      "note": "analogRead() Description, word for word."
+    },
+    {
+      "id": "F40",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.2 \"6-channel 10-bit ADC in SPDIP Package\"."
+    },
+    {
+      "id": "F41",
+      "verdict": "confirmed",
+      "note": "Pin order checked from the .brd netlist: POWER pad 1 no signal, 2 +5V, 3 RESET, 4 +3V3, 5 +5V, 6 GND, 7 GND, 8 VIN; pads at Eagle x -6.35 to 11.43, y -24.13; contactref lines match."
+    },
+    {
+      "id": "F42",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 left labels from the USB end: NC, IOREF, PC6 RESET, +3V3 OUT, +5V OUT, GND, GND, VIN IN. The USB end of the drawing is Eagle -x, where POWER pad 1 sits, so the order matches the .brd pad order pin by pin."
+    },
+    {
+      "id": "F43",
+      "verdict": "confirmed",
+      "note": "Silk lines 225, 246, 247, 262, 263, 290 as quoted; each R90 label centre falls on its pad (IOREF ~30.4 on pad 2 at 30.48 raw, RESET on pad 3, 3V3 on pad 4); horizontal 5V on pad 5, GND spans pads 6-7, VIN on pad 8; pad 1 unlabelled; POWER NAME attribute on layer 25."
+    },
+    {
+      "id": "F44",
+      "verdict": "confirmed",
+      "note": "Datasheet p.10 section 5.1 JANALOG rows 1-14 as quoted."
+    },
+    {
+      "id": "F45",
+      "verdict": "confirmed",
+      "note": ".brd netlist: AD pads 1-6 on AD0, AD1, AD2, AD3, AD4/SDA, AD5/SCL; pad 1 at Eagle x 16.51 (USB side)."
+    },
+    {
+      "id": "F46",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 (A0 D14 PC0 ADC[0] ... A5 D19 PC5 ADC[5], top to bottom from the USB end) and p.3 (PCINT[8]-[13], SDA on A4, SCL on A5). Order matches AD pads 1-6."
+    },
+    {
+      "id": "F47",
+      "verdict": "confirmed",
+      "note": "Silk lines 226-227 and 255-259; each A0-A5 label centre sits on AD pads 1-6 (raw x 50.8 to 63.5)."
+    },
+    {
+      "id": "F48",
+      "verdict": "confirmed",
+      "note": ".brd netlist: IOL pads 1-8 on IO0-IO7; pad 1 at Eagle x 29.21 (far end), pad 8 at 11.43."
+    },
+    {
+      "id": "F49",
+      "verdict": "confirmed",
+      "note": "Pinout p.1/p.3 right side, bottom to top: D0/RX PD0 RXD PCINT[16]; D1/TX PD1 TXD PCINT[17]; D2 PD2 PCINT[18]/INT[0]; ~D3 PD3 PCINT[19]/INT[1] OC2B; D4 PD4 PCINT[20] T0/XCK; ~D5 PD5 PCINT[21] OC0B/T1; ~D6 PD6 PCINT[22] AIN[0] OC0A; D7 PD7 PCINT[23] AIN[1]. Bottom of the drawing is the far end, where IOL pad 1 sits: order matches."
+    },
+    {
+      "id": "F50",
+      "verdict": "confirmed",
+      "note": "Layer-21 digits 0-7 (lines 270-277, R270) sit on IOL pads 1-8 (raw x 63.5 down to 45.72); TX/RX (lines 236-237) on pads 2/1; # marks (lines 281-283) centre on pads 4, 6, 7 = D3, D5, D6; legend line 278."
+    },
+    {
+      "id": "F51",
+      "verdict": "confirmed",
+      "note": ".brd netlist: IOH pads 1-10 on IO8, IO9, SS, MOSI, MISO, SCK, GND, AREF, AD4/SDA, AD5/SCL; pad 1 at Eagle x 7.366, pad 10 at -15.494 (USB side)."
+    },
+    {
+      "id": "F52",
+      "verdict": "confirmed",
+      "note": "Pinout p.1/p.3 right side from the USB end: D19/SCL PC5, D18/SDA PC4, AREF, GND, D13 PB5 SCK, D12 PB4 CIPO, ~D11 PB3 COPI, ~D10 PB2 SS, ~D9 PB1, D8 PB0, with the PCINT, OC and CLKO/ICP1 entries as quoted. Matches IOH pads 10 down to 1 pin by pin."
+    },
+    {
+      "id": "F53",
+      "verdict": "confirmed",
+      "note": "The digits 8-13, GND, AREF and the # marks over 9, 10, 11 check out, but SDA and SCL are not on the board in this file. UNO-TH_Rev3e.brd line 291 <text x=\"22.3222\" y=\"53.5808\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">SDA</text> and line 292 <text x=\"19.5282\" y=\"53.7078\" ... rot=\"R90\">SCL</text>: both anchors lie above the board's top edge (layer-20 wire at y=53.34, line 199) and R90 text runs further in +y (the same convention that puts IOREF, RESET and the TX/RX labels inside the outline), so both labels fall outside the board outline, like the layer-21 \"MADE IN ITALY\" at y=56.1 (lines 241-242). The design file gives IOH pads 9 and 10 no printed label; printed \"SDA\"/\"SCL\" for them is not supported.",
+      "fix": "Re-read UNO-TH_Rev3e.brd from A000066-cad-files.zip (downloaded again today). The reader is right: the board's top edge is the layer-20 wire at y 53.34 (line 199), IOH pads sit at y 50.8, and the SDA and SCL texts (lines 291-292, R90) start at y 53.58 and 53.71, outside the outline. grep finds no other SDA or SCL text on layers 21, 22, 25 or 26. Claim, value, locator and quote now say pads 9 and 10 have no printed label; the outline wire is added to the quote. notesForBuilder items 4 and 6 no longer say SDA/SCL matches the silk, and a leftOut entry records the dropped labels.",
+      "recheck": "Round 1 recheck: A000066-cad-files.zip downloaded again (303265 bytes, Last-Modified 30 Jul 2026), UNO-TH_Rev3e.brd read with Python's XML parser. Every one of the 14 quote pieces matches word for word. Line numbers match: 8-13 on lines 264-269, AREF 230, GND 232, # marks 279, 280, 284, SDA 291, SCL 292, top-edge wire 199 and IOH element 7706. IOH pads computed from package 1X10 at R180: pad 1 x 41.656 to pad 10 x 18.796, all at y 50.8. Labels match pads: the R270 digits run from x 40.894 to x 28.194 over pads 1 to 6, GND x 25.673 is over pad 7, AREF x 23.0168 over pad 8, and the R90 # marks at x 39.624, 37.211 and 34.671 are over pads 2, 3 and 4 (9, 10, 11). SDA (x 22.3222) and SCL (x 19.5282) line up with pads 9 and 10. Their R90 anchors at y 53.5808 and 53.7078 put the whole text above the outline. The highest layer-20 wire is y 53.34, and no placed package has any layer-20 geometry. Lines 291-292 are the only SDA or SCL text anywhere in the file, so no other silk layer, top or bottom, labels those pads. Scope nit: 'no printed label on the board' is true of this design file. Real boards may print more, and no photo was read (leftOut[14]). The knock-on edits in notesForBuilder[3] and [5] and leftOut[14] agree with the fact."
+    },
+    {
+      "id": "F54",
+      "verdict": "confirmed",
+      "note": "Datasheet p.10 section 5.2 JDIGITAL rows 1-18 as quoted."
+    },
+    {
+      "id": "F55",
+      "verdict": "confirmed",
+      "note": "IOL pad 8 at raw x 45.72 and IOH pad 1 at raw x 41.656 (element origins plus package pads): 4.064 mm."
+    },
+    {
+      "id": "F56",
+      "verdict": "confirmed",
+      "note": ".brd netlist: ICSP pads 1-6 on MISO, +5V, SCK, MOSI, RESET, GND; pad 1 at Eagle (29.337, 3.810); element R270 at line 7699."
+    },
+    {
+      "id": "F57",
+      "verdict": "confirmed",
+      "note": "Pinout p.4 lower table: 1 CIPO PB4 PCINT[4]; 2 OUT +5V; 3 SCK PB5 PCINT[5]; 4 COPI PB3 PCINT[3] OC2A; 5 RESET; 6 GND. Its drawing numbers the block 5 3 1 / 6 4 2 with pin 1 at the corner toward the digital side and the USB end; mapping the .brd pads (pad 1 at smaller Eagle x and larger y) gives the same corner."
+    },
+    {
+      "id": "F58",
+      "verdict": "confirmed",
+      "note": "Silk \"1\" at line 231 sits beside ICSP pad 1 (raw 63.63, 30.48); ICSP NAME attribute on layer 25 (element line 7700)."
+    },
+    {
+      "id": "F59",
+      "verdict": "confirmed",
+      "note": ".brd netlist: ICSP1 pads 1-6 on MISO2, +5V, SCK2, MOSI2, RESET2, GND; MISO2/SCK2/MOSI2/RESET2 run to U3 pads 17, 15, 16, 24 (PB3, PB1, PB2, RESET per the schematic symbol); NAME attribute on layer 49."
+    },
+    {
+      "id": "F60",
+      "verdict": "confirmed",
+      "note": "Pinout p.4: ICSP1 table 1 CIPO, 2 OUT +5V, 3 SCK, 4 COPI, 5 RESET, 6 GND; left table ICSP-1 PB3, ICSP-4 PB2, ICSP-3 PB1, ICSP-5 PC1. Drawing 6 5 / 4 3 / 2 1 with pin 1 at the corner away from the USB end and toward the digital header; .brd pad 1 at the largest Eagle x and y of the block gives the same corner."
+    },
+    {
+      "id": "F61",
+      "verdict": "confirmed",
+      "note": "doc7799 p.74 port B alternate-function table as quoted."
+    },
+    {
+      "id": "F62",
+      "verdict": "confirmed",
+      "note": ".sch line 33471 and .brd line 7850 value \"2x2 M - NM\"; JP2 pads carry PB4, PB6, PB5, PB7 (matches pinout p.5)."
+    },
+    {
+      "id": "F63",
+      "verdict": "confirmed",
+      "note": "RN4 element line 7826; IO0 = IOL.1, ZU4.2, RN4.2; IO1 = ZU4.3, IOL.2, RN4.1; M8RXD = U3.9, RN4.7; M8TXD = U3.8, RN4.8."
+    },
+    {
+      "id": "F64",
+      "verdict": "confirmed",
+      "note": "Serial reference, paragraph after the tables, word for word."
+    },
+    {
+      "id": "F65",
+      "verdict": "confirmed",
+      "note": "Serial reference, word for word."
+    },
+    {
+      "id": "F66",
+      "verdict": "confirmed",
+      "note": "Schematic p.1 at 220 dpi: SCK into U5B pin 5 (+), pin 6 (-) tied to output 7, output L13 through RN2A 1K to LED L YELLOW to GND."
+    },
+    {
+      "id": "F67",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 lower right: LED_BUILTIN PB5, TX LED PD5, RX LED PD4, Power."
+    },
+    {
+      "id": "F68",
+      "verdict": "confirmed",
+      "note": "RXLED = RX.C, U3.10; TXLED = TX.C, U3.11 (.brd lines 9102-9111)."
+    },
+    {
+      "id": "F69",
+      "verdict": "confirmed",
+      "note": "AD4/SDA = ZU4.27, AD.5, IOH.9; AD5/SCL = ZU4.28, AD.6, IOH.10."
+    },
+    {
+      "id": "F70",
+      "verdict": "confirmed",
+      "note": "SCK, MISO and MOSI signals as quoted."
+    },
+    {
+      "id": "F71",
+      "verdict": "confirmed",
+      "note": "Datasheet p.10 JANALOG row 2 as quoted; .brd POWER pad 2 on +5V."
+    },
+    {
+      "id": "F72",
+      "verdict": "confirmed",
+      "note": "C4 100n, pad 2 on AREF and pad 1 on GND; AREF net ZU4.21, IOH.8, C4.2."
+    },
+    {
+      "id": "F73",
+      "verdict": "confirmed",
+      "note": "analogReference() Notes and Warnings, word for word."
+    },
+    {
+      "id": "F74",
+      "verdict": "confirmed",
+      "note": "analogReference() AVR section as quoted."
+    },
+    {
+      "id": "F75",
+      "verdict": "confirmed",
+      "note": "RESET signal lines 8414-8425 as quoted (also D2 and RN1; see missing)."
+    },
+    {
+      "id": "F76",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.13 section 1.1.5 as quoted."
+    },
+    {
+      "id": "F77",
+      "verdict": "confirmed",
+      "note": "Pinout p.5 \"Cut the solder jumper to disable auto-reset\" beside a jumper labelled RESET; .brd RESET-EN at raw (27.94, 27.305) = Eagle centre (-6.35, 0.63)."
+    },
+    {
+      "id": "F78",
+      "verdict": "confirmed",
+      "note": "C5 pad 1 on DTR (with U3.13), pad 2 on RESET."
+    },
+    {
+      "id": "F79",
+      "verdict": "confirmed",
+      "note": "Power guide, after the list of five powering options, word for word."
+    },
+    {
+      "id": "F80",
+      "verdict": "confirmed",
+      "note": "Power guide section VIN Pin, word for word."
+    },
+    {
+      "id": "F81",
+      "verdict": "confirmed",
+      "note": "PWRIN = D1.A, X1.2; VIN = PC1.+, D1.C, U1.3, RN1.8, POWER.8."
+    },
+    {
+      "id": "F82",
+      "verdict": "confirmed",
+      "note": "Datasheet p.5 table 2.2 VIN row: Min 7, Typ -, Max 12 V (rendered). The table is headed \"Power Consumption\", not \"Recommended Operating Conditions\"; \"recommended\" rests on the note under it."
+    },
+    {
+      "id": "F83",
+      "verdict": "confirmed",
+      "note": "Datasheet p.5 note, word for word."
+    },
+    {
+      "id": "F84",
+      "verdict": "confirmed",
+      "note": "Datasheet p.5 table 2.2 VUSB row: Max column 5.5 V (rendered)."
+    },
+    {
+      "id": "F85",
+      "verdict": "confirmed",
+      "note": "Datasheet p.5 section 2.1 as quoted."
+    },
+    {
+      "id": "F86",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"Input voltage (nominal): 7-12V\"."
+    },
+    {
+      "id": "F87",
+      "verdict": "confirmed",
+      "note": "Pinout notes box, pages 1, 3, 4, 5."
+    },
+    {
+      "id": "F88",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"DC Current per I/O Pin: 20 mA\"."
+    },
+    {
+      "id": "F89",
+      "verdict": "confirmed",
+      "note": "Power guide barrel-jack table row \"Arduino UNO Rev3 | 7-12 | 1\" and VIN table row \"UNO Rev3 | 7-12\"."
+    },
+    {
+      "id": "F90",
+      "verdict": "confirmed",
+      "note": "Power guide 3V3/5V output-current table row \"UNO Rev3 | 1 | 0.15\"."
+    },
+    {
+      "id": "F91",
+      "verdict": "confirmed",
+      "note": "Power guide USB Connector section, word for word."
+    },
+    {
+      "id": "F92",
+      "verdict": "confirmed",
+      "note": "Power guide Barrel Jack section; \"Arduino UNO Rev3\" is first in its board list."
+    },
+    {
+      "id": "F93",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.308 section 29.1 and p.322 section 30.1, same values."
+    },
+    {
+      "id": "F94",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.308 as quoted. On this board the RESET net also carries diode D2 to +5V and a 10K pull-up (see missing), so the 13 V figure describes the chip, not the header RESET pin."
+    },
+    {
+      "id": "F95",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.2 Features as quoted."
+    },
+    {
+      "id": "F96",
+      "verdict": "confirmed",
+      "note": ".brd line 7695 as quoted; .sch line 33396 deviceset ATMEGA328P- device PU; centre (12.06, -10.29) R180."
+    },
+    {
+      "id": "F97",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.635 ordering table: ATmega328P-PU, 28P3, Industrial (-40C to 85C)."
+    },
+    {
+      "id": "F98",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.644 (rendered): E1 .240/.285/.295, D 1.345/1.365/1.400, A2 .120/.135/.150, A max .200, e .100 BSC; mm conversions correct."
+    },
+    {
+      "id": "F99",
+      "verdict": "confirmed",
+      "note": ".brd line 7774 as quoted; .sch line 33446; centre (-14.35, 8.00) R90."
+    },
+    {
+      "id": "F100",
+      "verdict": "confirmed",
+      "note": "doc7799 p.295 ordering table as quoted. Note p.1 Features: \"Maximum Frequency - 8 MHz at 2.7V - Industrial range - 16 MHz at 4.5V - Industrial range\", so 16 MHz needs 4.5 V or more; do not word it as 16 MHz down to 2.7 V."
+    },
+    {
+      "id": "F101",
+      "verdict": "confirmed",
+      "note": "doc7799 p.264 section 26.1 as quoted."
+    },
+    {
+      "id": "F102",
+      "verdict": "confirmed",
+      "note": ".brd line 7746; U1 pads 1 GND, 2 +5V, 3 VIN, 4 +5V; centre (-26.54, -9.27) R90."
+    },
+    {
+      "id": "F103",
+      "verdict": "confirmed",
+      "note": "NCP1117/D Rev. 31: p.1 title and \"Output Current in Excess of 1.0 A\", p.2 \"Input Voltage (Note 1) Vin 20 V\", p.12 \"NCP1117ST50T3G 5.0\" SOT-223."
+    },
+    {
+      "id": "F104",
+      "verdict": "confirmed",
+      "note": "NCP1117/D p.17 case 318H table (rendered): A max 1.80, D 6.30/6.50/6.70, E 6.70/7.00/7.30, E1 3.30/3.50/3.70."
+    },
+    {
+      "id": "F105",
+      "verdict": "confirmed",
+      "note": ".brd line 7866; U2 pads 1 +5V, 2 GND, 3 +5V, 4 none, 5 +3V3; centre (-12.32, -11.43) R270."
+    },
+    {
+      "id": "F106",
+      "verdict": "confirmed",
+      "note": "Schematic p.1 U2 symbol read on a 220 dpi render: 1 IN, 3 ON/OFF, 2 GND, OUT 5 to +3V3, NC/FB 4, LP2985-33DBVR."
+    },
+    {
+      "id": "F107",
+      "verdict": "confirmed",
+      "note": "SLVS522S p.1 title, p.4 \"IOUT Output current 0 150 mA\", p.40 DBV0005A: 3.05/2.75, 1.75/1.45, 3.0/2.6, \"SOT-23 - 1.45 mm max height\"."
+    },
+    {
+      "id": "F108",
+      "verdict": "confirmed",
+      "note": ".brd line 7854; U5 pads as quoted; schematic U5A: VIN through RN1A 10K / RN1B 10K to CMP on pin 3 (+), +3V3 on pin 2 (-), output GATE_CMD to T1."
+    },
+    {
+      "id": "F109",
+      "verdict": "confirmed",
+      "note": "SLOS263Y p.24 \"LMV358IDGKR Active Production VSSOP (DGK)\"; p.34 DGK0008A 3.1/2.9 body, 5.05/4.75 over leads, 1.1 MAX."
+    },
+    {
+      "id": "F110",
+      "verdict": "confirmed",
+      "note": ".brd line 7766; T1 pads 1 USBVCC, 2 +5V, 3 GATE_CMD; centre (-26.16, -0.13) R270."
+    },
+    {
+      "id": "F111",
+      "verdict": "confirmed",
+      "note": "FDN340P/D p.5 case 527AG table (rendered) as quoted."
+    },
+    {
+      "id": "F112",
+      "verdict": "confirmed",
+      "note": ".brd line 7742; X2 pads 1 XUSB, 2 D-, 3 D+, 4 UGND, P$1/P$2 USHIELD; XUSB runs to F1 pad 2; footprint box 15.75 x 12.00 reaches Eagle x -38.4 against the edge at -34.29."
+    },
+    {
+      "id": "F113",
+      "verdict": "confirmed",
+      "note": "Datasheet p.6 Board topology \"X1 Power jack 2.1x5.5mm\"."
+    },
+    {
+      "id": "F114",
+      "verdict": "confirmed",
+      "note": ".brd line 7736; X1 pads 1 GND, 2 PWRIN, 3 GND; box 13.49 x 8.99, centre (-28.96, -18.29) R90."
+    },
+    {
+      "id": "F115",
+      "verdict": "confirmed",
+      "note": ".brd line 7732, .sch line 33422; D1 A on PWRIN, C on VIN."
+    },
+    {
+      "id": "F116",
+      "verdict": "confirmed",
+      "note": "Schematic PDF text layer \"MF-MSMF050-2 500mA\"."
+    },
+    {
+      "id": "F117",
+      "verdict": "confirmed",
+      "note": ".brd line 7754; F1 pad 1 USBVCC, pad 2 XUSB."
+    },
+    {
+      "id": "F118",
+      "verdict": "confirmed",
+      "note": "Bourns MF-MSMF p.1 row MF-MSMF050: Vmax 15, Imax 100, Ihold 0.50, Itrip 1.00 (columns at 23 C); p.11 \"-2 = Tape and Reel Packaged per EIA-481\"."
+    },
+    {
+      "id": "F119",
+      "verdict": "confirmed",
+      "note": "Bourns MF-MSMF p.4 row MF-MSMF050 as quoted."
+    },
+    {
+      "id": "F120",
+      "verdict": "confirmed",
+      "note": ".brd line 7858 with NAME on layer 21; pads 1-2 GND, 3-4 RESET; .sch line 33474."
+    },
+    {
+      "id": "F121",
+      "verdict": "confirmed",
+      "note": ".brd line 7862; Y2 pads 1 XTAL2, 2 GND, 3 XTAL1; XTAL1/XTAL2 reach ZU4 pads 9/10."
+    },
+    {
+      "id": "F122",
+      "verdict": "confirmed",
+      "note": ".brd line 7882; Y1 pads on XT2/XT1, which reach U3 pads 2/1."
+    },
+    {
+      "id": "F123",
+      "verdict": "confirmed",
+      "note": ".brd lines 7716/7719; PC1.+ on VIN, PC2.+ on +5V. \"Electrolytic\" rests on the polarised CPOL-EU deviceset (.sch lines 33411-33412) and package PANASONIC_D; no source uses the word."
+    },
+    {
+      "id": "F124",
+      "verdict": "confirmed",
+      "note": ".brd lines 7722, 7726, 7729, 7762 with the positions and rotations given."
+    },
+    {
+      "id": "F125",
+      "verdict": "confirmed",
+      "note": "ON NAME on layer 25, L NAME on layer 21 (element attributes), TX and RX plain text on layer 25 (lines 238-239) beside the LEDs."
+    },
+    {
+      "id": "F126",
+      "verdict": "confirmed",
+      "note": "Datasheet p.7 power tree (rendered): \"KPT-2012SGC (Green LED)\" 5.6mA, \"4xKPT-2012YC (Yellow LED)\" 8.7mA."
+    },
+    {
+      "id": "F127",
+      "verdict": "confirmed",
+      "note": "Datasheet p.6 topology rows as quoted."
+    },
+    {
+      "id": "F128",
+      "verdict": "confirmed",
+      "note": "Datasheet p.6 topology rows as quoted; .brd value \"3x2 M\" (not NM) on both."
+    },
+    {
+      "id": "F129",
+      "verdict": "confirmed",
+      "note": ".sch lines 33404-33406 and 33477 as quoted."
+    },
+    {
+      "id": "F130",
+      "verdict": "confirmed",
+      "note": "Datasheet p.7 power tree (rendered): VIN -> LDO -> +5V, USBVCC -> OPAMP -> +5V, +5V -> LDO -> +3V3."
+    },
+    {
+      "id": "F131",
+      "verdict": "confirmed",
+      "note": ".brd lines 319-322; centre-relative positions correct."
+    },
+    {
+      "id": "F132",
+      "verdict": "confirmed",
+      "note": "Datasheet p.11 drawing (rendered at 120 dpi): 4 x 3.20 mm; 15.24 and 2.54 locate the top-left hole, 50.80 the lower-left hole height, 17.78/45.72 and 66.04 the right holes; all match the Eagle holes. The lower-left hole's x is not dimensioned."
+    },
+    {
+      "id": "F133",
+      "verdict": "confirmed",
+      "note": ".brd lines 189-200: three curve=\"-90\" 1 mm corners and the three chamfer wires as listed."
+    },
+    {
+      "id": "F134",
+      "verdict": "confirmed",
+      "note": ".brd packages 1X06/1X08/1X10 pads drill 0.85, 2X03 pads drill 0.95, 2.54 mm spacing."
+    },
+    {
+      "id": "F135",
+      "verdict": "confirmed",
+      "note": "Zip lists A000066-cad-files/UNO-TH_Rev3e.brd; .brd line 3 <eagle version=\"9.3.1\">."
+    },
+    {
+      "id": "F136",
+      "verdict": "confirmed",
+      "note": "License.txt, word for word."
+    },
+    {
+      "id": "F137",
+      "verdict": "confirmed",
+      "note": "Schematic PDF page 2 text, word for word."
+    },
+    {
+      "id": "F138",
+      "verdict": "confirmed",
+      "note": "Licence box on pages 1, 3, 4, 5."
+    },
+    {
+      "id": "F139",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 7-10; wiring.c lines 7-10 carry the same text."
+    },
+    {
+      "id": "F140",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): power-pins page-data downloaded again (git date 2024-04-16T08:32:11-07:00, learn/04.electronics/10.power-pins/power-pins.md). h2 'VIN Pin', first paragraph: both quoted sentences match word for word once the bold markup is removed. The D1 path comes from F81 (cad-files), which is cited in the claim. Nit: 'a part wired to VIN gets the jack voltage' means the jack voltage less D1's forward drop. The claim's 'after diode D1' already says this, and nothing is unsafe."
+    },
+    {
+      "id": "F141",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): same page-data, h2 '3V3/5V Pin'. Paragraph 2 (bold italic) is the first quoted sentence. Paragraph 3 holds 'Suppose the voltage ... permanently damage your board's voltage regulator.' Both match word for word. Nit: the source says a large current 'may flow'. The claim says it 'drives' one, so 'can drive' would be closer. The value's 'can destroy' is fine."
+    },
+    {
+      "id": "F142",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): fresh UNO-TH_Rev3e.brd and .sch. Each line number in the locator holds what it says: RN1 7814, D2 7874, RESET signal 8414 with RN1 pad 4 at 8420, D2 pad A at 8424, ICSP pad 5 at 8415 and POWER pad 3 at 8423; +5V signal 8094 with RN1 pad 5 at 8106 and D2 pad C at 8117. In the .sch: part RN1 33461 and D2 33478; resistor-dil 4R-N device CAY16 has gate D pin 1 on pad 4 and pin 2 on pad 5 (lines 20552-20553); net RESET (34456) has RN1 D.1 and D2 A, and net +5V (34127) has RN1 D.2 and D2 C. DIODE- MINIMELF maps pin A to pad A and C to pad C. All quote pieces match. Nit on the value: with its anode on RESET, D2 clamps RESET to about one diode drop above +5V and conducts only above that. It does not tie RESET to 5 V. The conclusion (do not give 13 V for the header pin) still holds."
+    },
+    {
+      "id": "F143",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): tone page-data downloaded again (git date 2025-04-29T12:21:34-04:00, en/01.functions/07.advanced-io/tone/function.md). In h2 'Description', the third paragraph reads 'Use of the tone() function will interfere with PWM output on pins 3 and 11 (on boards other than the Mega).' This matches word for word. The human URL returns HTTP 200."
+    },
+    {
+      "id": "F144",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): raw docs/readme.md downloaded again (1703 bytes). Line 6, the second paragraph, matches word for word, backticks included."
+    },
+    {
+      "id": "F145",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): DS40002061B downloaded again (33319446 bytes, 653 pages). PDF page 174, footer 'DS40002061B-page 174', section 19.3.2 Master Mode: all three quoted pieces match word for word, and item 1 goes on to say 'As a result of the SPI becoming a Slave, the MOSI and SCK pins become inputs.' SS = pin 10 = PB2 per F26 and F52. Nit: 'keep pin 10 an output when using SPI' is advice drawn from the datasheet, not its words. The datasheet also allows an input held high, and the advice applies to master mode only, which is how the claim opens."
+    },
+    {
+      "id": "F146",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): A000066-full-pinout.pdf downloaded again (341147 bytes, 5 pages). Page 2 text reads 'WARNING! / Advanced Section / The following information is for advanced use only and / may not be officially supported by Arduino software'. The 40 dpi render shows only that text and a small Arduino logo. Page 3 is 'Full Pinout - Page 3 of 5' with 'Last update: 12 Nov, 2026'. Page 4 holds the ATMEGA16U2, ICSP and ICSP1 tables, and page 5 says 'Cut the solder jumper to disable auto-reset'. The cross-references to F49, F52, F57, F60 and F77 match those facts' locators."
+    }
+  ],
+  "missing": []
+}

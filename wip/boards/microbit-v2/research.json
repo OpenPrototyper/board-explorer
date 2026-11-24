@@ -1,0 +1,2781 @@
+{
+  "board": "microbit-v2",
+  "checkedOn": "2026-11-24",
+  "about": "BBC micro:bit V2, modelled as the V2.2x board on sale (V2.2.1 schematic and bill of materials: nRF52833 target and nRF52820 interface chip), with geometry from the Foundation's V2 assembly drawings.",
+  "sources": {
+    "rev-22-page": {
+      "label": "micro:bit 2.2x revision hardware page",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/hardware/2-2-revision/",
+      "kind": "user-guide",
+      "covers": "V2.2x identity: target MCU model, core, memory and clock; Bluetooth and radio; buttons and their pull-ups; display; motion sensor; speaker; microphone; GPIO features; power table (operating range, 300 mA, 90 mA peripherals, 190 mA edge, battery connector); the two interface-chip variants; USB; Mechanical row (size and part heights). Its Mechanical link goes to the reference design, a different board.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 37,377 bytes HTML, fetched 2026-11-24 with a generic client."
+    },
+    "rev-20-page": {
+      "label": "micro:bit 2.0 revision hardware page",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/hardware/2-0-revision/",
+      "kind": "user-guide",
+      "covers": "V2.00 differences only: interface chip MKL27Z256VFM4 (Cortex-M0+, 256 KB flash, 16 KB RAM, 48 MHz) and the back button wired to the KL27.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 37,753 bytes HTML."
+    },
+    "edge-connector-page": {
+      "label": "Edge connector and pinout",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/hardware/edge-connector/",
+      "kind": "pinout",
+      "covers": "The V2 \"Pins and signals\" table (first table after that heading: 40 rows with columns m:b ring, mod, schem, MCU, s/w, functions, dir, pull?; bold = default, brackets = use with caution), its column legend, the Notes under it (V1 and V2 text mixed), \"Uncoupling default functionality\", NOTE 4 on edge current, and the nRF52 \"GPIO capabilities\" table transcribed from the nRF52833 PS v1.2.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 42,892 bytes HTML. 7 tables: 0 pinout pictures, 1 V2 pins (header + 40 rows), 2 V1 pins, 3 column legend, 4 nRF51 GPIO, 5 nRF52 GPIO, 6 connector list."
+    },
+    "edge-pinout-diagram": {
+      "label": "V2 edge connector pinout diagram",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/assets/images/edge-connector-2-53c4bc0ed7948cca05d99e7bdac6ba13.svg",
+      "kind": "pinout",
+      "covers": "Order of the contacts along the edge as seen on the front (LED display visible), from P3 at one end to GND at the other, with LED column, button, accessibility, I2C, SPI and analog-in labels.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,019,537 bytes SVG, shown on the edge connector page with alt text \"edge connector V2\". Rendered and read by eye: only 5 labels are text, the rest are outlined paths."
+    },
+    "overview-22-picture": {
+      "label": "micro:bit V2.2 board overview picture",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/assets/images/microbit-overview-2-2-ceca0445bf1a5732d2d54bfca3ea856b.png",
+      "kind": "pinout",
+      "covers": "Labelled front and back views of the V2.2 board: the ring labels 0, 1, 2, 3V and GND printed under the rings, and callouts for the touch-sensitive logo, the microphone LED indicator and input hole, the user buttons, the edge connector and the external supply ring. No dimensions.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,077,158 bytes PNG, 2562 x 2064 px with a transparent background (callout text is black, so view it on white), fetched 2026-11-24 with a generic client. Shown on rev-22-page under Overview with alt text \"Board overview 2.2\". Read by eye."
+    },
+    "schematic-page": {
+      "label": "Schematics page (V2 pinmap, key features, dimensions, test points)",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/hardware/schematic/",
+      "kind": "reference",
+      "covers": "V2 pinmap of every nRF52833 pin used (with the footnote that UART names are from the interface chip's side); notes on LEDs, interface, sensors, power, NFC, the edge connector (10 MOhm touch pull-ups, guard pins, both faces, notched edge); dimensions; exposed and covered test points; links to both schematics, both BOMs, both assembly PNGs and the assembly PDF.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 32,860 bytes HTML."
+    },
+    "power-supply-page": {
+      "label": "Power supply",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/hardware/power-supply/",
+      "kind": "user-guide",
+      "covers": "Power sources; the worst-case budget sentence (30 mA; 90 mA V1 / 270 mA V2); per-chip operating and absolute-maximum voltages for V2.00 and V2.2x; USB powering (300 mA regulator; 90 mA V1 / 190 mA V2 from the edge); back-powering rules; battery powering (red LED left of the USB socket); 3V ring and lozenge-pad powering. Several bullets are V1 text.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 23,676 bytes HTML."
+    },
+    "i2c-page": {
+      "label": "I2C bus",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/hardware/i2c/",
+      "kind": "reference",
+      "covers": "V2 tab: internal and external I2C buses are separate; on-board addresses (LSM303AGR variant 0x19, 0x1E; interface 0x70, 0x72); wake on the P0.25 combined interrupt.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 18,523 bytes HTML (V2 and V1 tabs in one file, V2 first)."
+    },
+    "accessory-makers-article": {
+      "label": "Guidance on using the latest micro:bit revision for accessory makers",
+      "publisher": "Micro:bit Educational Foundation (support.microbit.org)",
+      "url": "https://support.microbit.org/support/solutions/articles/19000119053-guidance-on-using-the-latest-micro-bit-revision-for-accessory-makers",
+      "kind": "reference",
+      "covers": "V2 board changes: dimensions, speaker, rear microphone with a front sound hole and red activity LED, capacitive gold logo, angled antenna, separate external I2C, powering from the lozenge pads with a protection diode, 300/110/190 mA budget.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 39,269 bytes HTML; page shows \"Modified on: Thu, 18 Mar, 2021 at 9:35 AM\"."
+    },
+    "hardware-repository": {
+      "label": "microbit-v2-hardware repository (README)",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/microbit-v2-hardware",
+      "kind": "repository",
+      "covers": "What the repository holds (schematics and bills of materials, no layout); copyright holder; CC BY-SA 4.0 licence; trademarks licensed separately; the reference design is not available for V2.",
+      "resolved": true,
+      "linkNote": "Repository page HTTP 200 (215,933 bytes); README read from raw main/README.md (3,465 bytes)."
+    },
+    "schematic-v221": {
+      "label": "micro:bit V2.2.1 schematic (nRF52820 interface chip)",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/MicroBit_V2.2.1_nRF52820%20schematic.PDF",
+      "kind": "schematic",
+      "covers": "Nets and the pins each part uses for V2.2x: sheet 1 power, USB, battery, regulator, interface MCU U5, interface LEDs, reset; sheet 2 speaker, microphone, buttons, touch logo, motion sensor, LED matrix, J1 \"Expansion connector\"; sheet 3 target MCU U2. Design notes and the CC BY-SA 4.0 title block.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw PDF 1,602,370 bytes, 3 Altium sheets (last modified 29.11.2021, 23.07.2021, 22.07.2021). Text read with pymupdf; sheets rendered and read by eye."
+    },
+    "schematic-v200": {
+      "label": "micro:bit V2.0.0 schematic (KL27 interface chip)",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.00/MicroBit_V2.0.0_S_schematic.PDF",
+      "kind": "schematic",
+      "covers": "V2.00 nets and design notes, for revision differences only.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw PDF 1,634,222 bytes, 3 sheets (last modified 02/03/2021)."
+    },
+    "bom-v221": {
+      "label": "Bill of materials, micro:bit V2.2.1",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/Bill%20of%20Materials%20MicroBit_V2.2.1.csv",
+      "kind": "reference",
+      "covers": "Part numbers, makers and designators of every V2.21 part.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw CSV 5,096 bytes, Latin-1 encoded (non-breaking spaces shown as spaces in quotes), 51 lines plus header."
+    },
+    "bom-v200": {
+      "label": "Bill of materials, micro:bit V2.0.0",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.00/Bill.of.Materials-BBC-microbit_V2.0.0.csv",
+      "kind": "reference",
+      "covers": "V2.00 part numbers, for revision differences only.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw CSV 5,044 bytes, Latin-1 encoded."
+    },
+    "front-assembly-drawing": {
+      "label": "micro:bit V2 front assembly drawing (dimensioned)",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/assets/images/microbit-v2-assembly-front-e8f614f153f5c6c8fbe4f12be9aa1ad4.png",
+      "kind": "dimensions",
+      "covers": "Outline 51.60 x 42.00 mm, PCB 1.6 mm +/-0.16, ring centres, LED grid, button centre lines, two side holes, a 0.127 mm step at the bottom corner, side-view heights (JST 5.50, speaker 3.00, buttons 4.55), LED designators D2 to D50, button labels A1 and B1.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 190,267 bytes PNG, 1872 x 1468 px. Shown on the schematics page."
+    },
+    "back-assembly-drawing": {
+      "label": "micro:bit V2 back assembly drawing (test points)",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://tech.microbit.org/assets/images/microbit-v2-assembly-back-1a15a1a3646ade1cf6b4752ddc4ab7d9.png",
+      "kind": "dimensions",
+      "covers": "Back silkscreen, part outlines and test points; no designators and no dimensions; silk reads \"V2.00\"; mirrored relative to the front.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1,130,705 bytes PNG, 6271 x 5229 px. Shown on the schematics page."
+    },
+    "assembly-drawing-pdf": {
+      "label": "micro:bit V2 assembly drawing (PDF, drawn by Avid)",
+      "publisher": "Micro:bit Educational Foundation (drawing by Avid, an Avnet company)",
+      "url": "https://tech.microbit.org/hardware/assets/Microbit_V2_Assembly.pdf",
+      "kind": "dimensions",
+      "covers": "Vector source of both PNGs. Sheet 1 (TOP) carries the same dimensions as the front PNG; sheet 2 (BOTTOM) names every back part by designator and dimensions three of them from the edge (J3 25.93, SW1 16.27, J2 7.00 mm). Title block: DWG 1.48, date 9/30/2020, Assembly Variant S, Avnet proprietary-rights notice.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 593,675 bytes PDF, 2 pages (A2, 1683.78 x 1190.55 pt), vector (30,009 and 43,906 drawing paths). Linked from the schematics page as ../assets/Microbit_V2_Assembly.pdf."
+    },
+    "codal-microbitio": {
+      "label": "CODAL MicroBitIO.h (micro:bit V2 pin definitions)",
+      "publisher": "Lancaster University",
+      "url": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/model/MicroBitIO.h",
+      "kind": "code",
+      "covers": "MICROBIT_PIN_P0 to P20 mapped to nRF52833 pads; button, logo, audio, display row and column, internal and external I2C, SPI and UART pins.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw file 13,658 bytes, lines 223-283. MIT licence, Copyright (c) 2017 Lancaster University."
+    },
+    "codal-nrf52-pin-header": {
+      "label": "CODAL nRF52 NRF52Pin.h",
+      "publisher": "Lancaster University",
+      "url": "https://github.com/lancaster-university/codal-nrf52/blob/master/inc/NRF52Pin.h",
+      "kind": "code",
+      "covers": "NRF52PIN_PWM_CHANNEL_MAP_SIZE: how many PWM channels all pins share.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw file 21,176 bytes, line 44."
+    },
+    "codal-nrf52-pin-source": {
+      "label": "CODAL nRF52 NRF52Pin.cpp",
+      "publisher": "Lancaster University",
+      "url": "https://github.com/lancaster-university/codal-nrf52/blob/master/source/NRF52Pin.cpp",
+      "kind": "code",
+      "covers": "setAnalogValue: a pin with no PWM channel gets the next of the 4 channels in turn on NRF_PWM0, with no search for a free one; disconnect marks a released pin's channel free.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw file 32,394 bytes, lines 57-59, 202-207, 318-372. MIT licence. Re-fetched 2026-11-24 in correction round 1."
+    },
+    "codal-microbit-main": {
+      "label": "CODAL MicroBit.cpp (micro:bit V2 device set-up)",
+      "publisher": "Lancaster University",
+      "url": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/model/MicroBit.cpp",
+      "kind": "code",
+      "covers": "The MicroBit constructor gives P0 to the audio system as its output pin; a listener turns off the default audio streaming to P0 when a program registers an event handler on P0.",
+      "resolved": true,
+      "linkNote": "Raw file HTTP 200, 17,163 bytes, fetched 2026-11-24 with a generic client (the copy under source/ returns 404; the file is in model/). Lines 93, 204 and 310-314. MIT licence."
+    },
+    "codal-microbit-audio": {
+      "label": "CODAL MicroBitAudio.cpp",
+      "publisher": "Lancaster University",
+      "url": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/source/MicroBitAudio.cpp",
+      "kind": "code",
+      "covers": "The speaker audio path uses NRF_PWM1, not the pins' NRF_PWM0. The audio system starts with its pin output enabled and, when audio starts, connects that pin to PWM channel 0 and the speaker to channel 1.",
+      "resolved": true,
+      "linkNote": "Raw file HTTP 200, 7,527 bytes, lines 38-43, 131-148, 180-190 and 209-220 (re-fetched 2026-11-24 in correction round 1)."
+    },
+    "micropython-codal-config": {
+      "label": "MicroPython for micro:bit V2, codal.json",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/micropython-microbit-v2/blob/master/src/codal_app/codal.json",
+      "kind": "code",
+      "covers": "MicroPython V2 builds on codal-microbit-v2 tag v0.2.67.",
+      "resolved": true,
+      "linkNote": "Raw file HTTP 200, 662 bytes."
+    },
+    "codal-target-v0267": {
+      "label": "codal-microbit-v2 v0.2.67 target.json",
+      "publisher": "Lancaster University",
+      "url": "https://github.com/lancaster-university/codal-microbit-v2/blob/v0.2.67/target.json",
+      "kind": "code",
+      "covers": "That release takes codal-nrf52 from its master branch.",
+      "resolved": true,
+      "linkNote": "Raw file HTTP 200, 3,168 bytes, lines 64-68."
+    },
+    "micropython-modmicrobit": {
+      "label": "MicroPython for micro:bit V2, modmicrobit.c",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/micropython-microbit-v2/blob/master/src/codal_port/modmicrobit.c",
+      "kind": "code",
+      "covers": "The Python names pin0 to pin16, pin19, pin20, pin_logo and pin_speaker.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw file 12,493 bytes, lines 197-217. MIT licence."
+    },
+    "micropython-pin": {
+      "label": "MicroPython for micro:bit V2, microbit_pin.c",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/micropython-microbit-v2/blob/master/src/codal_port/microbit_pin.c",
+      "kind": "code",
+      "covers": "Pin object types (touch P0-P2, analog-and-digital P3, P4, P10, digital others, touch-only logo) and their starting modes (display, button, I2C).",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw file 16,252 bytes, lines 31-52. MIT licence, Copyright (c) 2015-2020 Damien P. George."
+    },
+    "hardware-licence": {
+      "label": "microbit-v2-hardware LICENSE.md",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/LICENSE.md",
+      "kind": "other",
+      "covers": "Licence of the V2 schematics and bills of materials.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw file 18,183 bytes."
+    },
+    "devdocs-licence": {
+      "label": "dev-docs LICENSE.MD (source of tech.microbit.org)",
+      "publisher": "Micro:bit Educational Foundation",
+      "url": "https://github.com/microbit-foundation/dev-docs/blob/main/LICENSE.MD",
+      "kind": "other",
+      "covers": "Licence of the tech-site text and drawings: the badge and the heading name different licences.",
+      "resolved": true,
+      "linkNote": "GitHub page HTTP 200; raw file 19,236 bytes."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The board is the BBC micro:bit V2.",
+      "value": "BBC micro:bit V2",
+      "source": "hardware-repository",
+      "locator": "README.md, title and first sentence",
+      "quote": "## Hardware design for BBC micro:bit V2 / This repository contains the schematics and bill of materials for the BBC micro:bit V2"
+    },
+    {
+      "id": "F2",
+      "claim": "The Micro:bit Educational Foundation holds the copyright of the V2 hardware design.",
+      "value": "Micro:bit Educational Foundation",
+      "source": "hardware-repository",
+      "locator": "README.md, Licensing",
+      "quote": "The copyright holder is the Micro:bit Educational Foundation."
+    },
+    {
+      "id": "F3",
+      "claim": "The modelled revision is the Micro:bit Educational Foundation's V2.2.1 schematic with the nRF52820 interface chip.",
+      "value": "V2.2.1_nRF52820",
+      "source": "schematic-v221",
+      "locator": "Every sheet, title block: the organisation name beside the micro:bit logo, and the REVISION field (read on the rendered sheet; pypdf's text runs the field together as \"V2.2.1_nRF52820REVISION\")",
+      "quote": "Micro:bit Educational Foundation / REVISION V2.2.1_nRF52820"
+    },
+    {
+      "id": "F4",
+      "claim": "V2.2x boards come with one of two interface chips: a limited run used the nRF52833-QDAA and later boards use the nRF52820-QDAA.",
+      "value": "nRF52833-QDAA (limited run) or nRF52820-QDAA",
+      "source": "rev-22-page",
+      "locator": "Hardware description > Interface",
+      "quote": "Due to parts availability there are two variants of the V2.2X devices with a different interface chip; a limited run of devices were built using the nRF52833-QDAA and further devices are built using the nRF52820-QDAA."
+    },
+    {
+      "id": "F5",
+      "claim": "Both interface-chip variants run the same DAPLink firmware and behave the same.",
+      "value": "same DAPLink image",
+      "source": "rev-22-page",
+      "locator": "Hardware description > Interface",
+      "quote": "As the two chip variants are of the same family, the same DAPLink firmware image runs on both chips and it provides the exact same functionality."
+    },
+    {
+      "id": "F6",
+      "claim": "The V2.21 printed circuit board is a 2-layer board with black solder mask, white silkscreen and an ENIG (gold) finish.",
+      "value": "micro:bit PCB V2.21; 2 layer; black solder mask; white silkscreen; matte finish ENIG; 42x52mm",
+      "source": "bom-v221",
+      "locator": "Line 1 (NO 1, PCB1)",
+      "quote": "1 | PCB | PCB 2 Layer, Black solder mask with white silkscreen, matte finish ENIG 42x52mm | 1 | AVL | micro:bit PCB V2.21 | PCB1"
+    },
+    {
+      "id": "F7",
+      "claim": "The main chip, U2, is the Nordic nRF52833-QIAA Bluetooth Low Energy system-on-chip.",
+      "value": "nRF52833-QIAA-R (U2), Nordic Semiconductor",
+      "source": "bom-v221",
+      "locator": "Line 26 (NO 26)",
+      "quote": "26 | MCU | Multi-protocol Bluetooth Low Energy, ANT and 2.4GHz proprietary system-on-chip | 1 | NORDIC SEMICONDUCTOR | nRF52833-QIAA-R | U2"
+    },
+    {
+      "id": "F8",
+      "claim": "The application processor, where user programs run, is the Nordic nRF52833.",
+      "value": "Nordic nRF52833",
+      "source": "rev-22-page",
+      "locator": "nRF52 application processor, item/details table, Model row",
+      "quote": "The nRF52 application processor is where user programs run. / Model | Nordic nRF52833"
+    },
+    {
+      "id": "F9",
+      "claim": "The nRF52833 core is an Arm Cortex-M4 32-bit processor with a floating-point unit.",
+      "value": "Arm Cortex-M4 32 bit with FPU",
+      "source": "rev-22-page",
+      "locator": "nRF52 application processor table, Core variant row",
+      "quote": "Core variant | Arm Cortex-M4 32 bit processor with FPU"
+    },
+    {
+      "id": "F10",
+      "claim": "The nRF52833 runs at 64 MHz.",
+      "value": "64 MHz",
+      "source": "rev-22-page",
+      "locator": "nRF52 application processor table, Speed row",
+      "quote": "Speed | 64MHz"
+    },
+    {
+      "id": "F11",
+      "claim": "The nRF52833 has 512 KB of flash and 128 KB of RAM.",
+      "value": "Flash 512 KB; RAM 128 KB",
+      "source": "rev-22-page",
+      "locator": "nRF52 application processor table, Flash ROM and RAM rows",
+      "quote": "Flash ROM | 512KB / RAM | 128KB"
+    },
+    {
+      "id": "F12",
+      "claim": "All user-accessible GPIO pins come from the nRF52833.",
+      "value": "nRF52833",
+      "source": "rev-22-page",
+      "locator": "nRF52 application processor, paragraph",
+      "quote": "All user accessible GPIO pins are provided by this processor."
+    },
+    {
+      "id": "F13",
+      "claim": "The board has Bluetooth 5.1 Low Energy on the 2.4 GHz band.",
+      "value": "Bluetooth 5.1 with BLE; 2.4 GHz ISM",
+      "source": "rev-22-page",
+      "locator": "Bluetooth wireless communication table, Stack and Band rows",
+      "quote": "Stack | Bluetooth 5.1 with Bluetooth Low Energy(BLE) / Band | 2.4GHz ISM (Industrial, Scientific and Medical) 2.4GHz..2.41GHz"
+    },
+    {
+      "id": "F14",
+      "claim": "The same 2.4 GHz radio also carries the simple micro:bit radio protocol between boards.",
+      "value": "Micro:bit Radio, 2.4 GHz, 1 or 2 Mbps, no encryption",
+      "source": "rev-22-page",
+      "locator": "Low level radio communications table",
+      "quote": "Protocol | Micro:bit Radio / Freq band | 2.4GHz / Channel rate | 1Mbps or 2Mbps / Encryption | None"
+    },
+    {
+      "id": "F15",
+      "claim": "On V2.2x the USB interface chip U5 is the nRF52820-QDAA, an Arm Cortex-M4 at 64 MHz with 256 KB flash and 32 KB RAM.",
+      "value": "nRF52820-QDAA; Cortex-M4; 64 MHz; 256 KB flash; 32 KB RAM",
+      "source": "rev-22-page",
+      "locator": "Interface, second item/details table",
+      "quote": "Model | nRF52820-QDAA / Core variant: | 64 MHz Arm® Cortex®-M4 / Flash ROM | 256KB (128kB reserved for non-volatile storage) / RAM | 32KB / Speed | 64MHz"
+    },
+    {
+      "id": "F16",
+      "claim": "The V2.21 bill of materials fits the nRF52820-QDAA as U5.",
+      "value": "nRF52820-QDAA-R (U5)",
+      "source": "bom-v221",
+      "locator": "Line 27 (NO 27)",
+      "quote": "27 | MCU | Multi-protocol Bluetooth Low Energy, ANT and 2.4GHz proprietary system-on-chip | 1 | NORDIC SEMICONDUCTOR | nRF52820-QDAA-R | U5"
+    },
+    {
+      "id": "F17",
+      "claim": "On V2.00 the interface chip was the NXP MKL27Z256VFM4, an Arm Cortex-M0+ at 48 MHz with 256 KB flash and 16 KB RAM.",
+      "value": "MKL27Z256VFM4; Cortex-M0+; 48 MHz; 256 KB flash; 16 KB RAM",
+      "source": "rev-20-page",
+      "locator": "Interface, item/details table",
+      "quote": "Model | MKL27Z256VFM4 / Core variant: | Arm Cortex-M0+ / Flash ROM | 256KB (128kB reserved for non-volatile storage) / RAM | 16KB / Speed | 48MHz"
+    },
+    {
+      "id": "F18",
+      "claim": "The V2.00 bill of materials fits the MKL27Z256VFM4 as U5.",
+      "value": "MKL27Z256VFM4 (U5), NXP",
+      "source": "bom-v200",
+      "locator": "U5 line",
+      "quote": "IC MCU 256KB FLASH 48MHZ 1.71-3.6V QFN32 | 1 | NXP | MKL27Z256VFM4 | U5"
+    },
+    {
+      "id": "F19",
+      "claim": "The interface chip handles USB: it loads new programs and passes serial data to and from the computer.",
+      "value": "USB flashing and serial",
+      "source": "rev-22-page",
+      "locator": "Interface, paragraph",
+      "quote": "The interface chip handles the USB connection, and is used for flashing new code to the micro:bit, sending and receiving serial data back and forth to your main computer."
+    },
+    {
+      "id": "F20",
+      "claim": "The interface chip has no connection to the edge connector pins.",
+      "value": "no connection",
+      "source": "schematic-page",
+      "locator": "Key features > Interface",
+      "quote": "The interface processor does not have any connection to the GPIO pins on the micro:bit edge connector."
+    },
+    {
+      "id": "F21",
+      "claim": "The board measures 51.60 mm wide, 42.00 mm high and 11.65 mm deep.",
+      "value": "51.60 x 42.00 x 11.65 mm",
+      "source": "rev-22-page",
+      "locator": "Mechanical table, Dimensions row",
+      "quote": "Dimensions | 51.60mm(w) 42.00mm(h) 11.65mm(d), button depth to board 4.55mm, speaker depth to board 3.00mm, JST connector to board 5.50mm"
+    },
+    {
+      "id": "F22",
+      "claim": "The revision page counts 19 assignable GPIO pins: 2 for the external I2C bus, 6 for the display or light sensing, 2 for the buttons and 1 reserved for accessibility.",
+      "value": "19 GPIO; 2 I2C; 6 display; 2 buttons; 1 accessibility; up to 3 PWM; 1 serial TX + 1 RX; 6 analog; 3 SPI; 3 touch",
+      "source": "rev-22-page",
+      "locator": "General purpose input/output pins table, GPIO features rows",
+      "quote": "GPIO features | 19 assignable GPIO pins / | 2 are dedicated to the external I2C interface / | 6 are used for display or light sensing feature / | 2 are used for on-board button detection / | 1 is reserved for an accessibility interface / | 19 may be assigned as digital input or digital output / | 19 may be assigned for up to 3 simultaneous PWM channels / | 19 may be assigned for 1 serial transmit and 1 serial receive channel / | 6 may be assigned as analog input pins / | 3 may be assigned to an optional SPI communications interface / | 3 may be assigned for up to 3 simultaneous touch sensing inputs"
+    },
+    {
+      "id": "F182",
+      "claim": "The V2 pin table bolds LEDCOL as the default function on five pins only: P3, P4, P6, P7 and P10; the P9 row has no LEDCOL.",
+      "value": "V2 display pins: P3, P4, P6, P7, P10",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, first (V2) table, rows 1 (P3), 6 (P4), 8 (P6), 9 (P7), 15 (P9) and 16 (P10)",
+      "quote": "COLR3 | P0.31/AIN7 | P3 | (GPIO), (ANALOG), **LEDCOL(3)**, (PWM), (UART) / COLR1 | P0.28/AIN4 | P4 | (GPIO), (ANALOG), **LEDCOL(1)**, (PWM), (UART) / COLR4 | P1.05 | P6 | (GPIO), **LEDCOL(4)**, (PWM), (UART) / COLR2 | P0.11/TRACEDATA2 | P7 | (GPIO), **LEDCOL(2)**, (PWM), (UART) / GPIO2 | P0.09/NFC1 | P9 | (GPIO), (PWM), (UART), (NFC1) / COL5R | P0.30/AIN6 | P10 | (GPIO), **LEDCOL(5)**, (ANALOG), (PWM), (UART)"
+    },
+    {
+      "id": "F183",
+      "claim": "The edge page's V1 table bolds LEDCOL on six pins, P3, P4, P6, P7, P9 and P10: P9 is a display column only on V1.",
+      "value": "V1 display pins: P3, P4, P6, P7, P9, P10",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, second (V1) table, rows for P3, P4, P6, P7, P9 and P10",
+      "quote": "COL1R | P0.04 | P3 | (GPIO), (ANALOG), **LEDCOL(1)** / COL2R | P0.05 | P4 | (GPIO), (ANALOG), **LEDCOL(2)** / COL9R | P0.12 | P6 | (GPIO), **LEDCOL(9)** / COL8R | P0.11 | P7 | (GPIO), **LEDCOL(8)** / COL7R | P0.10 | P9 | (GPIO), **LEDCOL(7)**, (PWM), (UART) / COL3R | P0.06 | P10 | (GPIO), **LEDCOL(3)**, (ANALOG)"
+    },
+    {
+      "id": "F23",
+      "claim": "The analog inputs read 10-bit values, 0 to 1023.",
+      "value": "10 bit (0..1023)",
+      "source": "rev-22-page",
+      "locator": "General purpose input/output pins table, ADC resolution row",
+      "quote": "ADC resolution | 10 bit (0..1023)"
+    },
+    {
+      "id": "F24",
+      "claim": "The logic supply comes from U3, an NCP114 3.3 V 300 mA low-dropout regulator.",
+      "value": "NCP114BMX330TCG (U3), 3.3 V, 300 mA",
+      "source": "bom-v221",
+      "locator": "Line 51 (NO 51)",
+      "quote": "51 | Voltage Regulator | LDO Voltage Regulator 3.3V 300 mA CMOS WITH ENABLE | 1 | ON SEMI | NCP114BMX330TCG | U3"
+    },
+    {
+      "id": "F25",
+      "claim": "The regulator input is 5 V on USB, or up to 3 V from a battery, so the board runs below 3.3 V on batteries.",
+      "value": "VCOMBINED: 5 V on USB; up to 3 V from battery",
+      "source": "schematic-v221",
+      "locator": "Sheet 1, Regulator block, design note",
+      "quote": "VCOMBINED powers the micro:bit through the regulator U3. It will be 5V if USB power is connected, otherwise it will be up to 3V from battery, depending on battery charge."
+    },
+    {
+      "id": "F26",
+      "claim": "The V2 pin table columns are: ring, module pin, schematic name, nRF chip pad, runtime name, functions (bold = default, brackets = use with caution), start-up direction and pull resistors.",
+      "value": "columns m:b ring, mod, schem, MCU, s/w, functions, dir, pull?",
+      "source": "edge-connector-page",
+      "locator": "Third table on the page (column legend)",
+      "quote": "m:b ring | the micro:bit basic interface (the 5 rings on the front) / mod | the pin number on the module:bit / schem | the symbol name in the micro:bit schematics / MCU | the actual pin name of the Nordic MCU chip / s/w | the name that is used in the DAL runtime software / functions | all possible functions, **BOLD** for default. brackets indicate use with caution / dir | the startup conditions (direction) when the micro:bit boots: Input or Output / pull? | pull resistors: i12Kd = processor internal 12Kohm configurable pull-up/down/none; e10Mu = external 10Mohm fixed pull-up."
+    },
+    {
+      "id": "F27",
+      "claim": "Edge pin 1 of 21 at position 1 is P3, a single contact: schematic name COLR3, nRF52833 pad P0.31/AIN7, default function LEDCOL(3), starting as an output with no pull resistor listed.",
+      "value": "positions 1; span 1; ring -; schem COLR3; MCU P0.31/AIN7; s/w P3; functions (GPIO), (ANALOG), **LEDCOL(3)**, (PWM), (UART); dir O; pull --",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 1 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 21 | COLR3 | P0.31/AIN7 | P3 | (GPIO), (ANALOG), **LEDCOL(3)**, (PWM), (UART) | O | --"
+    },
+    {
+      "id": "F28",
+      "claim": "Edge pin 2 of 21 at positions 2 to 5 is P0, ring 0 (4 contacts): schematic name RING0, nRF52833 pad P0.02/AIN0, default function GPIO, starting as an input with an external 10 MOhm pull-up and the internal 12 kOhm pull-down.",
+      "value": "positions 2 to 5; span 4; ring 0; schem RING0; MCU P0.02/AIN0; s/w P0; functions **GPIO**, ANALOG, TOUCH, PWM, UART; dir I; pull e10Mu, i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, rows 2 to 5 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " |  | RING0 |  | P0 | } |  |  /  |  | RING0 |  | P0 | } |  |  / 0 | 18 | RING0 | P0.02/AIN0 | P0 | } **GPIO**, ANALOG, TOUCH, PWM, UART | I | e10Mu, i12Kd /  |  | RING0 |  | P0 | } |  | "
+    },
+    {
+      "id": "F29",
+      "claim": "Edge pin 3 of 21 at position 6 is P4, a single contact: schematic name COLR1, nRF52833 pad P0.28/AIN4, default function LEDCOL(1), starting as an output with no pull resistor listed.",
+      "value": "positions 6; span 1; ring -; schem COLR1; MCU P0.28/AIN4; s/w P4; functions (GPIO), (ANALOG), **LEDCOL(1)**, (PWM), (UART); dir O; pull --",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 6 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 22 | COLR1 | P0.28/AIN4 | P4 | (GPIO), (ANALOG), **LEDCOL(1)**, (PWM), (UART) | O | --"
+    },
+    {
+      "id": "F30",
+      "claim": "Edge pin 4 of 21 at position 7 is P5, a single contact: schematic name BTN_A, nRF52833 pad P0.14, default function BUTTON(A), starting as an input with an external 10 kOhm pull-up and the internal 12 kOhm pull-down (marked \"?\").",
+      "value": "positions 7; span 1; ring -; schem BTN_A; MCU P0.14; s/w P5; functions (GPIO), **BUTTON(A)**, (PWM), (UART); dir I; pull e10Ku, i12Kd?",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 7 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 37 | BTN_A | P0.14 | P5 | (GPIO), **BUTTON(A)**, (PWM), (UART) | I | e10Ku, i12Kd?"
+    },
+    {
+      "id": "F31",
+      "claim": "Edge pin 5 of 21 at position 8 is P6, a single contact: schematic name COLR4, nRF52833 pad P1.05, default function LEDCOL(4), starting as an output with no pull resistor listed.",
+      "value": "positions 8; span 1; ring -; schem COLR4; MCU P1.05; s/w P6; functions (GPIO), **LEDCOL(4)**, (PWM), (UART); dir O; pull --",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 8 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 30 | COLR4 | P1.05 | P6 | (GPIO), **LEDCOL(4)**, (PWM), (UART) | O | --"
+    },
+    {
+      "id": "F32",
+      "claim": "Edge pin 6 of 21 at position 9 is P7, a single contact: schematic name COLR2, nRF52833 pad P0.11/TRACEDATA2, default function LEDCOL(2), starting as an output with no pull resistor listed.",
+      "value": "positions 9; span 1; ring -; schem COLR2; MCU P0.11/TRACEDATA2; s/w P7; functions (GPIO), **LEDCOL(2)**, (PWM), (UART); dir O; pull --",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 9 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 29 | COLR2 | P0.11/TRACEDATA2 | P7 | (GPIO), **LEDCOL(2)**, (PWM), (UART) | O | --"
+    },
+    {
+      "id": "F33",
+      "claim": "Edge pin 7 of 21 at positions 10 to 13 is P1, ring 1 (4 contacts): schematic name RING1, nRF52833 pad P0.03/AIN1, default function GPIO, starting as an input with an external 10 MOhm pull-up and the internal 12 kOhm pull-down.",
+      "value": "positions 10 to 13; span 4; ring 1; schem RING1; MCU P0.03/AIN1; s/w P1; functions **GPIO**, ANALOG, TOUCH, PWM, UART; dir I; pull e10Mu, i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, rows 10 to 13 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " |  | RING1 |  | P1 | } |  |  /  |  | RING1 |  | P1 | } |  |  / 1 | 19 | RING1 | P0.03/AIN1 | P1 | } **GPIO**, ANALOG, TOUCH, PWM, UART | I | e10Mu, i12Kd /  |  | RING1 |  | P1 | } |  | "
+    },
+    {
+      "id": "F34",
+      "claim": "Edge pin 8 of 21 at position 14 is P8, a single contact: schematic name GPIO1, nRF52833 pad P0.10/NFC2, default function GPIO, starting as an input with the internal 12 kOhm pull-down.",
+      "value": "positions 14; span 1; ring -; schem GPIO1; MCU P0.10/NFC2; s/w P8; functions **GPIO**, PWM, UART (NFC2); dir I; pull i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 14 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 38 | GPIO1 | P0.10/NFC2 | P8 | **GPIO**, PWM, UART (NFC2) | I | i12Kd"
+    },
+    {
+      "id": "F35",
+      "claim": "Edge pin 9 of 21 at position 15 is P9, a single contact: schematic name GPIO2, nRF52833 pad P0.09/NFC1, default function none marked, starting as an output with no pull resistor listed.",
+      "value": "positions 15; span 1; ring -; schem GPIO2; MCU P0.09/NFC1; s/w P9; functions (GPIO), (PWM), (UART), (NFC1); dir O; pull --",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 15 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 28 | GPIO2 | P0.09/NFC1 | P9 | (GPIO), (PWM), (UART), (NFC1) | O | --"
+    },
+    {
+      "id": "F36",
+      "claim": "Edge pin 10 of 21 at position 16 is P10, a single contact: schematic name COL5R, nRF52833 pad P0.30/AIN6, default function LEDCOL(5), starting as an output with no pull resistor listed.",
+      "value": "positions 16; span 1; ring -; schem COL5R; MCU P0.30/AIN6; s/w P10; functions (GPIO), **LEDCOL(5)**, (ANALOG), (PWM), (UART); dir O; pull --",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 16 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 23 | COL5R | P0.30/AIN6 | P10 | (GPIO), **LEDCOL(5)**, (ANALOG), (PWM), (UART) | O | --"
+    },
+    {
+      "id": "F37",
+      "claim": "Edge pin 11 of 21 at position 17 is P11, a single contact: schematic name BTN_B, nRF52833 pad P0.23, default function BUTTON(B), starting as an input with an external 10 kOhm pull-up and the internal 12 kOhm pull-down (marked \"?\").",
+      "value": "positions 17; span 1; ring -; schem BTN_B; MCU P0.23; s/w P11; functions (GPIO), **BUTTON(B)**, (PWM), (UART); dir I; pull e10Ku, i12Kd?",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 17 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 9 | BTN_B | P0.23 | P11 | (GPIO), **BUTTON(B)**, (PWM), (UART) | I | e10Ku, i12Kd?"
+    },
+    {
+      "id": "F38",
+      "claim": "Edge pin 12 of 21 at position 18 is P12, a single contact: schematic name GPIO4, nRF52833 pad P0.12/TRACEDATA1, default function ACCESSIBILITY, starting as an input with the internal 12 kOhm pull-down.",
+      "value": "positions 18; span 1; ring -; schem GPIO4; MCU P0.12/TRACEDATA1; s/w P12; functions (GPIO),**ACCESSIBILITY**, (PWM), (UART); dir I; pull i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 18 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 40 | GPIO4 | P0.12/TRACEDATA1 | P12 | (GPIO),**ACCESSIBILITY**, (PWM), (UART) | I | i12Kd"
+    },
+    {
+      "id": "F39",
+      "claim": "Edge pin 13 of 21 at positions 19 to 22 is P2, ring 2 (4 contacts): schematic name RING2, nRF52833 pad P0.04/AIN2, default function GPIO, starting as an input with an external 10 MOhm pull-up and the internal 12 kOhm pull-down.",
+      "value": "positions 19 to 22; span 4; ring 2; schem RING2; MCU P0.04/AIN2; s/w P2; functions **GPIO**, ANALOG, TOUCH, PWM, UART; dir I; pull e10Mu, i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, rows 19 to 22 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " |  | RING2 |  | P2 | } |  |  /  |  | RING2 |  | P2 | } |  |  / 2 | 20 | RING2 | P0.04/AIN2 | P2 | } **GPIO**, ANALOG, TOUCH, PWM, UART | I | e10Mu, i12Kd /  |  | RING2 |  | P2 | } |  | "
+    },
+    {
+      "id": "F40",
+      "claim": "Edge pin 14 of 21 at position 23 is P13, a single contact: schematic name SCK EXTERNAL, nRF52833 pad P0.17, default function GPIO, starting as an input with the internal 12 kOhm pull-down.",
+      "value": "positions 23; span 1; ring -; schem SCK EXTERNAL; MCU P0.17; s/w P13; functions **GPIO**, SPI(SCLK), PWM, UART; dir I; pull i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 23 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 6 | SCK EXTERNAL | P0.17 | P13 | **GPIO**, SPI(SCLK), PWM, UART | I | i12Kd"
+    },
+    {
+      "id": "F41",
+      "claim": "Edge pin 15 of 21 at position 24 is P14, a single contact: schematic name MISO EXTERNAL, nRF52833 pad P0.01/XL2, default function GPIO, starting as an input with the internal 12 kOhm pull-down.",
+      "value": "positions 24; span 1; ring -; schem MISO EXTERNAL; MCU P0.01/XL2; s/w P14; functions **GPIO**, SPI(MISO), PWM, UART; dir I; pull i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 24 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 5 | MISO EXTERNAL | P0.01/XL2 | P14 | **GPIO**, SPI(MISO), PWM, UART | I | i12Kd"
+    },
+    {
+      "id": "F42",
+      "claim": "Edge pin 16 of 21 at position 25 is P15, a single contact: schematic name MOSI EXTERNAL, nRF52833 pad P0.13, default function GPIO, starting as an input with the internal 12 kOhm pull-down.",
+      "value": "positions 25; span 1; ring -; schem MOSI EXTERNAL; MCU P0.13; s/w P15; functions **GPIO**, SPI(MOSI), PWM, UART; dir I; pull i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 25 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 4 | MOSI EXTERNAL | P0.13 | P15 | **GPIO**, SPI(MOSI), PWM, UART | I | i12Kd"
+    },
+    {
+      "id": "F43",
+      "claim": "Edge pin 17 of 21 at position 26 is P16, a single contact: schematic name GPIO3, nRF52833 pad P1.02, default function GPIO, starting as an input with the internal 12 kOhm pull-down.",
+      "value": "positions 26; span 1; ring -; schem GPIO3; MCU P1.02; s/w P16; functions **GPIO**, PWM, UART; dir I; pull i12Kd",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 26 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 34 | GPIO3 | P1.02 | P16 | **GPIO**, PWM, UART | I | i12Kd"
+    },
+    {
+      "id": "F44",
+      "claim": "Edge pin 18 of 21 covers positions 27 to 32 (6 contacts at 1.27 mm): the 3V ring with a guard strip on each side, schematic name +V_TGT, function PSU(V_TGT).",
+      "value": "positions 27 to 32; span 6; ring 3V; schem +V_TGT; functions as printed per row: PSU(V_TGT) / } / } / } PSU(V_TGT) / } / PSU(V_TGT)",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, rows 27 to 32 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " |  | +V_TGT |  |  | PSU(V_TGT) |  | -- /  |  | +V_TGT |  |  | } |  | -- /  |  | +V_TGT |  |  | } |  | -- / 3V |  | +V_TGT |  |  | } PSU(V_TGT) |  | -- /  |  | +V_TGT |  |  | } |  | -- /  |  | +V_TGT |  |  | PSU(V_TGT) |  | --"
+    },
+    {
+      "id": "F45",
+      "claim": "Edge pin 19 of 21 at position 33 is P19, a single contact: schematic name I2C EXT SCL, nRF52833 pad P0.26, default function I2C(SCL), starting as an output with an external 4.7 kOhm pull-up.",
+      "value": "positions 33; span 1; ring -; schem I2C EXT SCL; MCU P0.26; s/w P19; functions (GPIO), **I2C(SCL)**, (PWM), (UART); dir O; pull e4k7u",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 33 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 17 | I2C EXT SCL | P0.26 | P19 | (GPIO), **I2C(SCL)**, (PWM), (UART) | O | e4k7u"
+    },
+    {
+      "id": "F46",
+      "claim": "Edge pin 20 of 21 at position 34 is P20, a single contact: schematic name I2C EXT SDA, nRF52833 pad P1.00/TRACEDATA0, default function I2C(SDA), starting as an input with an external 4.7 kOhm pull-up.",
+      "value": "positions 34; span 1; ring -; schem I2C EXT SDA; MCU P1.00/TRACEDATA0; s/w P20; functions (GPIO), **I2C(SDA)**, (PWM), (UART); dir I; pull e4k7u",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, row 34 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " | 16 | I2C EXT SDA | P1.00/TRACEDATA0 | P20 | (GPIO), **I2C(SDA)**, (PWM), (UART) | I | e4k7u"
+    },
+    {
+      "id": "F47",
+      "claim": "Edge pin 21 of 21 covers positions 35 to 40 (6 contacts at 1.27 mm): the GND ring with a guard strip on each side, schematic name GND, function PSU(GND).",
+      "value": "positions 35 to 40; span 6; ring GND; schem GND; functions as printed per row: PSU(GND) / } / } / } PSU(GND) / } / PSU(GND)",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals, V2 tab, first table, rows 35 to 40 of 40 (columns m:b ring | mod | schem | MCU | s/w | functions | dir | pull?; bold shown as **; \"}\" marks the ring rows as one ring)",
+      "quote": " |  | GND |  |  | PSU(GND) |  | -- /  |  | GND |  |  | } |  | -- /  |  | GND |  |  | } |  | -- / GND |  | GND |  |  | } PSU(GND) |  | -- /  |  | GND |  |  | } |  | -- /  |  | GND |  |  | PSU(GND) |  | --"
+    },
+    {
+      "id": "F48",
+      "claim": "The schematic numbers the expansion connector J1 by contact position 1 to 40, giving 25 numbered contacts: the five rings take one number each and the 3V and GND guard strips take their own.",
+      "value": "J1: 1 COLR3 (P3); 2 RING0 (P0); 6 COLR1 (P4); 7 BTN_A (P5); 8 COLR4 (P6); 9 COLR2 (P7); 10 RING1 (P1); 14 GPIO1 (P8); 15 GPIO2 (P9); 16 COLR5 (P10); 17 BTN_B (P11); 18 GPIO4 (P12); 19 RING2 (P2); 23 SPI_EXT_SCK (P13); 24 SPI_EXT_MISO (P14); 25 SPI_EXT_MOSI (P15); 26 GPIO3 (P16); 27 3V strip, 28 3V ring, 32 3V strip, all on VREG; 33 I2C_EXT_SCL (P19); 34 I2C_EXT_SDA (P20); 35 GND strip, 36 GND ring, 40 GND strip, all on ground",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, Expansion connector block (J1), read from the rendered sheet",
+      "quote": "1 P3, 2 P0, 6 P4, 7 P5, 8 P6, 9 P7, 10 P1, 14 P8, 15 P9, 16 P10, 17 P11, 18 P12, 19 P2, 23 P13, 24 P14, 25 P15, 26 P16, 27 3V, 28 3V, 32 3V, 33 P19, 34 P20, 35 GND, 36 GND, 40 GND"
+    },
+    {
+      "id": "F49",
+      "claim": "The edge connector has 25 strips including 5 rings for 4 mm banana plugs or crocodile clips; 3 rings are GPIO and 2 are power.",
+      "value": "25 strips, 5 rings",
+      "source": "edge-connector-page",
+      "locator": "Overview",
+      "quote": "There are 25 strips/pins including 5 rings for using with 4mm banana plugs or crocodile clips. 3 of these rings are for general purpose input and output (GPIO) and are also capable of analog, PWM and touch sensing, and two are connected to the micro:bit power supply."
+    },
+    {
+      "id": "F50",
+      "claim": "The small strips are on a 1.27 mm pitch and mate with an 80-way 1.27 mm edge connector.",
+      "value": "1.27 mm pitch; 80 way double sided",
+      "source": "rev-22-page",
+      "locator": "General purpose input/output pins table, Pitch row",
+      "quote": "Pitch | 1.27mm, 80 way double sided."
+    },
+    {
+      "id": "F187",
+      "claim": "The five rings (3 input/output rings and 2 power rings) take 4 mm plugs and crocodile clips, and each has a 4 mm hole.",
+      "value": "ring hole 4 mm",
+      "source": "rev-22-page",
+      "locator": "General purpose input/output pins table, Rings and Pads rows",
+      "quote": "Rings | 3 large IO rings and two large power rings, 4mm plug and crocodile clip compatible / Pads | 5 pads, with 4mm holes"
+    },
+    {
+      "id": "F51",
+      "claim": "Only the front contacts carry signals: each back ring is joined to its front ring, and the small strips on the back are not connected.",
+      "value": "front only; back rings joined; back strips unconnected",
+      "source": "edge-connector-page",
+      "locator": "Overview",
+      "quote": "Only the pins on the front are connected to signals. The back rings are connected to the front rings, but the back small strips are unconnected."
+    },
+    {
+      "id": "F52",
+      "claim": "Each of the five rings is plated on both faces and the two faces are joined.",
+      "value": "both faces connected",
+      "source": "schematic-page",
+      "locator": "Key features > Edge connector",
+      "quote": "Both the front and the back of each of the 5 round ring pads are electrically connected."
+    },
+    {
+      "id": "F53",
+      "claim": "Seen from the front, the contacts run P3, P0 ring, P4, P5, P6, P7, P1 ring, P8, P9, P10, P11, P12, P2 ring, P13, P14, P15, P16, 3V strip, 3V ring, 3V strip, P19, P20, GND strip, GND ring, GND strip.",
+      "value": "order from the P3 end: P3, P0, P4, P5, P6, P7, P1, P8, P9, P10, P11, p12, P2, P13, P14, P15, P16, +3v3, +3v3, +3v3, P19, P20, GND, GND, GND",
+      "source": "edge-pinout-diagram",
+      "locator": "Whole diagram, labels read from the P3 end (bottom of the picture) to the GND end; LED display visible, so this is the front",
+      "quote": "P3 | P0 | P4 | P5 | P6 | P7 | P1 | P8 | P9 | P10 | P11 | p12 | P2 | P13 | P14 | P15 | P16 | +3v3 | +3v3 | +3v3 | P19 | P20 | GND | GND | GND"
+    },
+    {
+      "id": "F184",
+      "claim": "The Foundation's V2.2 overview picture shows the five rings labelled 0, 1, 2, 3V and GND from left to right on the front, each label under its ring.",
+      "value": "printed: 0 | 1 | 2 | 3V | GND",
+      "source": "overview-22-picture",
+      "locator": "Front view (marked \"Front\"), labels under the rings; read by eye",
+      "quote": "[picture text, left to right under the rings] 0 | 1 | 2 | 3V | GND; callouts \"Edge Connector\", \"External supply - Regulated 3.3V in or battery out\""
+    },
+    {
+      "id": "F54",
+      "claim": "The maker's runtime maps every edge pin name to the nRF52833 pad in the pin table: P0 to P0_02 through P20 to P1_00.",
+      "value": "P0 P0_02; P1 P0_03; P2 P0_04; P3 P0_31; P4 P0_28; P5 P0_14; P6 P1_05; P7 P0_11; P8 P0_10; P9 P0_09; P10 P0_30; P11 P0_23; P12 P0_12; P13 P0_17; P14 P0_01; P15 P0_13; P16 P1_02; P19 P0_26; P20 P1_00 (all 19 match the MCU column of the edge table)",
+      "source": "codal-microbitio",
+      "locator": "Lines 223-241",
+      "quote": "#define MICROBIT_PIN_P0 P0_02 / #define MICROBIT_PIN_P1 P0_03 / #define MICROBIT_PIN_P2 P0_04 / #define MICROBIT_PIN_P3 P0_31 / #define MICROBIT_PIN_P4 P0_28 / #define MICROBIT_PIN_P5 P0_14 / #define MICROBIT_PIN_P6 P1_05 / #define MICROBIT_PIN_P7 P0_11 / #define MICROBIT_PIN_P8 P0_10 / #define MICROBIT_PIN_P9 P0_09 / #define MICROBIT_PIN_P10 P0_30 / #define MICROBIT_PIN_P11 P0_23 / #define MICROBIT_PIN_P12 P0_12 / #define MICROBIT_PIN_P13 P0_17 / #define MICROBIT_PIN_P14 P0_01 / #define MICROBIT_PIN_P15 P0_13 / #define MICROBIT_PIN_P16 P1_02 / #define MICROBIT_PIN_P19 P0_26 / #define MICROBIT_PIN_P20 P1_00"
+    },
+    {
+      "id": "F55",
+      "claim": "In MicroPython the edge pins are written pin0 to pin16, pin19 and pin20; the touch logo is pin_logo and the speaker is pin_speaker.",
+      "value": "pin0..pin16, pin19, pin20, pin_logo, pin_speaker",
+      "source": "micropython-modmicrobit",
+      "locator": "Lines 197-217",
+      "quote": "{ MP_ROM_QSTR(MP_QSTR_pin0), MP_ROM_PTR(&microbit_p0_obj) }, / { MP_ROM_QSTR(MP_QSTR_pin20), MP_ROM_PTR(&microbit_p20_obj) }, / { MP_ROM_QSTR(MP_QSTR_pin_logo), MP_ROM_PTR(&microbit_pin_logo_obj) }, / { MP_ROM_QSTR(MP_QSTR_pin_speaker), MP_ROM_PTR(&microbit_pin_speaker_obj) },"
+    },
+    {
+      "id": "F56",
+      "claim": "In MicroPython, P0 to P2 are touch pins, P3, P4 and P10 can read analog, the rest are digital only, and the logo is touch only; P3, P4, P6, P7 and P10 start in display mode, P5 and P11 in button mode, P19 and P20 in I2C mode.",
+      "value": "touch: P0 P1 P2; analog+digital: P3 P4 P10; digital: P5-P9 P11-P16 P19 P20; logo touch only; modes DISPLAY P3 P4 P6 P7 P10, BUTTON P5 P11, I2C P19 P20",
+      "source": "micropython-pin",
+      "locator": "Lines 31-51",
+      "quote": "const microbit_pin_obj_t microbit_p0_obj = {{&microbit_touch_pin_type}, 0, MICROBIT_HAL_PIN_P0, MODE_UNUSED}; / const microbit_pin_obj_t microbit_p3_obj = {{&microbit_ad_pin_type}, 3, MICROBIT_HAL_PIN_P3, MODE_DISPLAY}; / const microbit_pin_obj_t microbit_p5_obj = {{&microbit_dig_pin_type}, 5, MICROBIT_HAL_PIN_P5, MODE_BUTTON}; / const microbit_pin_obj_t microbit_p10_obj = {{&microbit_ad_pin_type}, 10, MICROBIT_HAL_PIN_P10, MODE_DISPLAY}; / const microbit_pin_obj_t microbit_p19_obj = {{&microbit_dig_pin_type}, 19, MICROBIT_HAL_PIN_P19, MODE_I2C}; / const microbit_pin_obj_t microbit_pin_logo_obj = {{&microbit_touch_only_pin_type}, 30, MICROBIT_HAL_PIN_LOGO, MODE_UNUSED};"
+    },
+    {
+      "id": "F57",
+      "claim": "The default external I2C bus is SDA on P1_00 (P20) and SCL on P0_26 (P19).",
+      "value": "EXT_SDA P1_00 (P20); EXT_SCL P0_26 (P19)",
+      "source": "codal-microbitio",
+      "locator": "Lines 269-271, \"// I2C (external)\"",
+      "quote": "#define MICROBIT_PIN_EXT_SDA P1_00 / #define MICROBIT_PIN_EXT_SCL P0_26"
+    },
+    {
+      "id": "F58",
+      "claim": "The default SPI pins are MOSI P0_13 (P15), MISO P0_01 (P14) and SCK P0_17 (P13).",
+      "value": "MOSI P0_13 (P15); MISO P0_01 (P14); SCK P0_17 (P13)",
+      "source": "codal-microbitio",
+      "locator": "Lines 273-276, \"// SPI\"",
+      "quote": "#define MICROBIT_PIN_MOSI P0_13 / #define MICROBIT_PIN_MISO P0_01 / #define MICROBIT_PIN_SCK P0_17"
+    },
+    {
+      "id": "F59",
+      "claim": "The runtime serial port uses P0_06 (TX) and P1_08 (RX), which run to the interface chip and are not on the edge connector.",
+      "value": "UART_TX P0_06; UART_RX P1_08",
+      "source": "codal-microbitio",
+      "locator": "Lines 278-280, \"// UART\"",
+      "quote": "#define MICROBIT_PIN_UART_TX P0_06 / #define MICROBIT_PIN_UART_RX P1_08"
+    },
+    {
+      "id": "F60",
+      "claim": "USB serial goes through the interface chip.",
+      "value": "via interface processor",
+      "source": "schematic-page",
+      "locator": "Key features > Application processor",
+      "quote": "Communications via USB serial is done via the interface processor."
+    },
+    {
+      "id": "F61",
+      "claim": "The internal I2C bus to the motion sensor and interface chip is SDA P0_16 and SCL P0_08, with the sensor interrupt on P0_25.",
+      "value": "INT_SDA P0_16; INT_SCL P0_08; SENSOR_DATA_READY P0_25",
+      "source": "codal-microbitio",
+      "locator": "Lines 265-268, \"// I2C (internal)\"",
+      "quote": "#define MICROBIT_PIN_INT_SDA P0_16 / #define MICROBIT_PIN_INT_SCL P0_08 / #define MICROBIT_PIN_SENSOR_DATA_READY P0_25"
+    },
+    {
+      "id": "F62",
+      "claim": "On V2 the I2C bus is split: an internal bus for the motion sensor and interface chip, and an external bus on the edge connector for accessories.",
+      "value": "separate internal and external buses",
+      "source": "i2c-page",
+      "locator": "Use of the I2C bus, V2 tab",
+      "quote": "The I2C bus for the latest revision of the micro:bit separates the I2C signals into Internal and External use. / The internal signals run to the target Nordic chip and communicate with the motion sensor and interface chip. / The external lines run to the edge connector and can be used for accessories."
+    },
+    {
+      "id": "F63",
+      "claim": "The I2C bus is no longer shared between the motion sensor and the edge connector on V2.",
+      "value": "not shared on V2",
+      "source": "accessory-makers-article",
+      "locator": "Hardware changes > I2C bus",
+      "quote": "Whereas on previous revisions, the I2C bus was shared between the motion sensor chip and the edge connector, this is no longer the case. The latest revision has dedicated external i2c lines from the nRF52 to use with accessories."
+    },
+    {
+      "id": "F64",
+      "claim": "On-board I2C devices use addresses 0x19 (accelerometer), 0x1E (magnetometer), 0x70 and 0x72 (interface chip) on the LSM303AGR board variant.",
+      "value": "0x19, 0x1E, 0x70, 0x72",
+      "source": "i2c-page",
+      "locator": "Table of addresses used, V2 tab, row \"motion sensor variant 1 (LSM303AGR)\"",
+      "quote": "motion sensor variant 1 (LSM303AGR) | 0x19 (0x32/0x33) | 0x1E (0x3C/0x3D) | 0x70 (0xE0/0xE1) | 0x72 (0xE4/0xE5)"
+    },
+    {
+      "id": "F65",
+      "claim": "The external I2C lines on P19 and P20 have 4.7 kOhm pull-up resistors (R1, R2) on the board.",
+      "value": "R1, R2 4k7 on I2C_EXT",
+      "source": "schematic-v221",
+      "locator": "Sheet 3, design note beside I2C_EXT_SCL/SDA",
+      "quote": "U2 acts as controller for \"external\" I2C_EXT bus, although pins may alternatively be used as GPIOs. R1 & R2 are 4k7 for compatibility with micro:bit V1."
+    },
+    {
+      "id": "F66",
+      "claim": "The pinmap names the UART lines from the interface chip's side, not the nRF52833's.",
+      "value": "P0.06 UART_INT_RX*, P1.08 UART_INT_TX*",
+      "source": "schematic-page",
+      "locator": "V2 pinmap table rows P0.06 and P1.08 and the footnote under the table",
+      "quote": "P0.06 | UART_INT_RX* | PTA18 / P0.03 / P1.08 | UART_INT_TX* | PTA19 / P0.02 / *: These names follow the schematic's naming convention, labeled from the interface's perspective, not the target MCU's. So, UART_INT_TX corresponds to the MCU's RX pin, and UART_INT_RX to the MCU's TX pin."
+    },
+    {
+      "id": "F67",
+      "claim": "In the pin table, functions in brackets need the pin's normal use turned off in software first, or other features may stop working.",
+      "value": "brackets = use with caution",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals > Notes",
+      "quote": "Functions in brackets should be used with caution, as other features of the device may become unstable, degraded or non operational, if their normal use is not disabled in the software first."
+    },
+    {
+      "id": "F68",
+      "claim": "A digital input's internal pull resistor is set to pull-down by default by the runtime.",
+      "value": "pull-down by default",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals > Notes",
+      "quote": "A digital input pin's internal pull resistor is configured by default to pull-down by the DAL/CODAL."
+    },
+    {
+      "id": "F69",
+      "claim": "P3, P4, P6, P7 and P10 drive the LED display columns and the light sensing; the display driver must be turned off to use them for anything else.",
+      "value": "display.disable() frees them",
+      "source": "edge-connector-page",
+      "locator": "Uncoupling default functionality > pins: P3, P4, P6, P7, P9, P10",
+      "quote": "These pins are coupled to the LED matrix display, and also its associated ambient light sensing mode. To disable the display driver feature (which will automatically disable the light sensing feature) call the DAL function display.disable()."
+    },
+    {
+      "id": "F70",
+      "claim": "Each display column reaches its edge pin through a 105 Ohm resistor: the chip pin drives COLn, and COLRn, after the resistor, goes to both the LED cathodes and the edge contact.",
+      "value": "COL1-R45-COLR1 (P4); COL2-R46-COLR2 (P7); COL3-R11-COLR3 (P3); COL4-R48-COLR4 (P6); COL5-R49-COLR5 (P10); all 105R",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, LED matrix block, read from the rendered sheet",
+      "quote": "COL1 R45 105R / COL2 R46 105R / COL3 R11 105R / COL4 R48 105R / COL5 R49 105R / COLR1 / COLR2 / COLR3 / COLR4 / COLR5"
+    },
+    {
+      "id": "F71",
+      "claim": "The bill of materials lists the six 105 Ohm resistors, five of which are the display column resistors.",
+      "value": "R11, R28, R45, R46, R48, R49: 105R 1% 0402",
+      "source": "bom-v221",
+      "locator": "Line 33 (NO 33)",
+      "quote": "33 | Resistor | Resistor 105R 1% 100mW 0402 Thick Film | 6 | PANASONIC | ERJ2RKF1050X | R11, R28, R45, R46, R48, R49"
+    },
+    {
+      "id": "F72",
+      "claim": "The display columns sink LED current and are reverse-biased for light sensing.",
+      "value": "columns sink current",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, LED matrix design note",
+      "quote": "COL1-5 are usually nRF52 outputs that are used to sink current to selectively illuminate LEDs. Note that for light sensing the LEDs must be reverse-biased."
+    },
+    {
+      "id": "F73",
+      "claim": "P5 and P11 are wired to buttons A and B, and the board fits external pull-up resistors on them.",
+      "value": "buttons A and B; 10K external pull-ups",
+      "source": "edge-connector-page",
+      "locator": "Uncoupling default functionality > pins: P5, P11",
+      "quote": "These pins are assigned to the two on-board buttons. / Be aware though, that there are 10K external pull-up resistors fitted to the micro:bit board."
+    },
+    {
+      "id": "F74",
+      "claim": "Button A (SW2) is on BTN_A with a 10 kOhm pull-up R4, and button B (SW3) is on BTN_B with a 10 kOhm pull-up R5; pressing a button pulls its line to ground.",
+      "value": "SW2 BTN_A R4 10k; SW3 BTN_B R5 10k",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, Buttons block, read from the rendered sheet",
+      "quote": "VREG / R4 10k / BTN_A / SW2 / R5 10k / BTN_B / SW3"
+    },
+    {
+      "id": "F75",
+      "claim": "The bill of materials lists R4 and R5 among the 10 kOhm resistors.",
+      "value": "R3, R4, R5, R19, R22, R37, R61: 10K 1% 0402",
+      "source": "bom-v221",
+      "locator": "Line 34 (NO 34)",
+      "quote": "34 | Resistor | Resistor 10K 1% 62.5mW 0402 Thick Film | 7 | MULTICOMP | MC00625W0402110K | R3, R4, R5, R19, R22, R37, R61"
+    },
+    {
+      "id": "F76",
+      "claim": "The revision page gives the A and B button pull-ups as 4K7.",
+      "value": "(A & B) external 4K7; (System) 10K",
+      "source": "rev-22-page",
+      "locator": "Buttons table, Pullup row",
+      "quote": "Pullup | (A & B) external 4K7, (System) 10K"
+    },
+    {
+      "id": "F77",
+      "claim": "The button lines on the edge connector are meant as button inputs or outputs, not as general GPIOs.",
+      "value": "should not be used as GPIOs",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, design note beside J1",
+      "quote": "BTN_A and BTN_B may be used as outputs (indicating when a button is pressed) or inputs (to replicate button functionality off-micro:bit). They should not be used as GPIOs."
+    },
+    {
+      "id": "F78",
+      "claim": "P12 enables or disables an on-board accessibility mode and should not be used for anything else; future editors may stop allowing writes to it.",
+      "value": "reserved for accessibility",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals > Notes (repeated as NOTE 3)",
+      "quote": "The pin marked 'ACCESSIBILITY' is used to enable/disable an on-board accessibility mode, and should not be used for anything else (even though it can be used as a GPIO for testing). Future versions of the official micro:bit editors may remove the ability to write to this pin."
+    },
+    {
+      "id": "F79",
+      "claim": "The schematic reserves GPIO4 (P12) for accessibility.",
+      "value": "GPIO4 reserved",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, design note beside J1",
+      "quote": "GPIO4 reserved for accessibility."
+    },
+    {
+      "id": "F80",
+      "claim": "On V2, P9 no longer shares the LED display, and P8 and P9 can be set up for NFC, which is off by default.",
+      "value": "P8 NFC2, P9 NFC1; disabled by default",
+      "source": "edge-connector-page",
+      "locator": "Edge connector pins, paragraph under the heading",
+      "quote": "On the V2 board revision Pin 9 is no longer jointly shared with the LED display, but Pin 8 and Pin 9 can be configured for NFC (though this is disabled by default)."
+    },
+    {
+      "id": "F81",
+      "claim": "NFC on P0.09 (NFC1) and P0.10 (NFC2) is disabled by default.",
+      "value": "NFC disabled by default",
+      "source": "schematic-page",
+      "locator": "Key features > Application processor",
+      "quote": "additional NFC functionality on P0.09(NFC1) and P0.10(NFC2) that is disabled by default, but can be configured using the nRF5SDK"
+    },
+    {
+      "id": "F82",
+      "claim": "The edge page notes say PWM can be active on only 3 pins at once.",
+      "value": "3 pins (DAL text)",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals > Notes",
+      "quote": "The DAL DynamicPWM driver (and the underlying Nordic timer peripherals) dictate that PWM can only be active on 3 pins simultaneously. Any attempt to allocate a 4th pin for PWM use, will disable one of the existing PWM pins."
+    },
+    {
+      "id": "F83",
+      "claim": "The maker's nRF52 pin driver shares 4 PWM channels among all pins.",
+      "value": "NRF52PIN_PWM_CHANNEL_MAP_SIZE 4",
+      "source": "codal-nrf52-pin-header",
+      "locator": "Line 44",
+      "quote": "#define NRF52PIN_PWM_CHANNEL_MAP_SIZE 4"
+    },
+    {
+      "id": "F84",
+      "claim": "When a pin with no PWM channel starts PWM, the driver gives it the next of the 4 channels in turn (round robin) without checking whether that channel is free, so a new PWM pin can take over a channel another pin is still using; releasing a pin marks its channel free, but allocation never looks for a free channel.",
+      "value": "round robin over 4 channels on NRF_PWM0; no search for a free channel",
+      "source": "codal-nrf52-pin-source",
+      "locator": "source/NRF52Pin.cpp: NRF52Pin::setAnalogValue lines 364-372; NRF52Pin::initialisePWM line 328; NRF52Pin::disconnect lines 202-207",
+      "quote": "// no existing channel found / if (channel == -1) / { / initialisePWM(); / // alloc new channel by round robin allocation / channel = (lastUsedChannel + 1) % NRF52PIN_PWM_CHANNEL_MAP_SIZE; / pwmChannelMap[channel] = name; / lastUsedChannel = channel; / pwm->connectPin(*this, channel); / pwm = new NRF52PWM(NRF_PWM0, *pwmSource, 50); / // If we have previously allocated a PWM channel to this pin through setAnalogValue(), mark that PWM channel as free for future allocation."
+    },
+    {
+      "id": "F85",
+      "claim": "The speaker's audio uses a separate PWM block, NRF_PWM1, so it does not take one of the pins' channels.",
+      "value": "NRF_PWM1 for audio",
+      "source": "codal-microbit-audio",
+      "locator": "Line 135",
+      "quote": "pwm = new NRF52PWM( NRF_PWM1, mixer, 44100 );"
+    },
+    {
+      "id": "F86",
+      "claim": "MicroPython for V2 is built on codal-microbit-v2 v0.2.67.",
+      "value": "v0.2.67",
+      "source": "micropython-codal-config",
+      "locator": "target block",
+      "quote": "\"name\": \"codal-microbit-v2\", / \"branch\": \"v0.2.67\","
+    },
+    {
+      "id": "F87",
+      "claim": "codal-microbit-v2 v0.2.67 takes codal-nrf52 from its master branch, the branch read for the PWM channel count.",
+      "value": "codal-nrf52 master",
+      "source": "codal-target-v0267",
+      "locator": "Lines 64-68",
+      "quote": "\"name\":\"codal-nrf52\", / \"branch\":\"master\","
+    },
+    {
+      "id": "F88",
+      "claim": "P0, P1, P2 and the logo have 10 MOhm pull-ups for touch sensing; outside touch mode the software pulls them down.",
+      "value": "10 MOhm pull-ups on P0, P1, P2, logo",
+      "source": "schematic-page",
+      "locator": "Key features > Edge connector (the \"V2\" after \"logo\" is a version tag)",
+      "quote": "10Mohm weak pull-up resistors are fitted on P0 P1 P2 and logoV2 for use in touch sensing mode / When in non touch modes, these pads have stronger internal pull-downs enabled in the software, so that the default input state when not connected is 'low'."
+    },
+    {
+      "id": "F89",
+      "claim": "The 3V and GND rings have guard strips on both sides so a slipping crocodile clip does not short them to signal pins; clips on rings 0, 1 and 2 can still touch the neighbouring strips.",
+      "value": "guard strips both sides of 3V and GND",
+      "source": "edge-connector-page",
+      "locator": "Pins and signals > Notes",
+      "quote": "The 3V and GND rings have guard strips either side of the big rings, to avoid any degradation of device performance due to slipping crocodile clip connections. Care should be taken on rings 0, 1 and 2 to avoid shorting crocodile clips against adjacent pins"
+    },
+    {
+      "id": "F90",
+      "claim": "The V2 board has notches in the edge connector to help crocodile clips and wires; edge sockets still fit.",
+      "value": "notched edge",
+      "source": "schematic-page",
+      "locator": "Key features > Edge connector",
+      "quote": "The V2 board revision has a notched edge connector to make it easier to connect crocodile clips and wire etc. This does not affect compatibility with peripherals with edge connector sockets."
+    },
+    {
+      "id": "F91",
+      "claim": "The 3V contact on the edge connector can be an input or an output.",
+      "value": "input or output",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, design note beside J1",
+      "quote": "Edge connector 3V may be input or output."
+    },
+    {
+      "id": "F92",
+      "claim": "The edge 3V net is VREG, the regulator output, protected by the TVS diode D71 to ground.",
+      "value": "3V = VREG; D71 TVS",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, Expansion connector block, read from the rendered sheet",
+      "quote": "VREG / D71 / 32 3V / 28 3V / 27 3V"
+    },
+    {
+      "id": "F93",
+      "claim": "SPI signals on P13 to P15 and external I2C on P19 and P20 can also be used as GPIO.",
+      "value": "SPI and I2C pins usable as GPIO",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, design notes beside J1",
+      "quote": "SPI signals are bidirectional since main and secondary roles may be reversed, or signals used for GPIO. / External I2C signals bidirectional since controller role may be reversed, or signals used for GPIO."
+    },
+    {
+      "id": "F94",
+      "claim": "The revision page gives the operating range as 1.8 V to 3.6 V.",
+      "value": "1.8 V to 3.6 V",
+      "source": "rev-22-page",
+      "locator": "Power supply table, Operating range row",
+      "quote": "Operating range | 1.8V .. 3.6V"
+    },
+    {
+      "id": "F95",
+      "claim": "For V2.2x the power page lists the target nRF52 at 1.7 V to 3.6 V with a 3.9 V absolute maximum, the interface nRF52 the same, and the LSM303 motion sensor at 1.71 V to 3.6 V with a 3.6 V absolute maximum.",
+      "value": "nRF52 (target) 1.7/3.6/3.9 abs; nRF52 (interface) 1.7/3.6/3.9 abs; LSM303 1.71/3.6/3.6 abs",
+      "source": "power-supply-page",
+      "locator": "Key voltages > V2.2x revision table",
+      "quote": "nRF52 (target) | 1.7V | 3.6V | 3.9Vabs / nRF52 (interface) | 1.7V | 3.6V | 3.9Vabs / LSM303 | 1.71V | 3.6V | 3.6Vabs"
+    },
+    {
+      "id": "F96",
+      "claim": "The power page concludes a whole-board range of 1.7 V to 3.6 V for V2.2x.",
+      "value": "1.7 V to 3.6 V",
+      "source": "power-supply-page",
+      "locator": "Key voltages > V2.2x revision, sentence under the table",
+      "quote": "This table implies an operating voltage range of the micro:bit device as a whole as being 1.7V min and 3.6V max."
+    },
+    {
+      "id": "F97",
+      "claim": "The operating range of every chip must never be exceeded.",
+      "value": "never exceed",
+      "source": "power-supply-page",
+      "locator": "Key voltages, paragraph",
+      "quote": "You should never exceed the operating voltage range of any of the devices."
+    },
+    {
+      "id": "F98",
+      "claim": "A signal pin tolerates from -0.3 V to 0.3 V above the chip supply when the supply is 3.6 V or less.",
+      "value": "-0.3 V to VDD+0.3 V",
+      "source": "edge-connector-page",
+      "locator": "GPIO capabilities > nRF52 table, row VIO<=3.6",
+      "quote": "VIO≤3.6 | Tolerable pin voltages for IO pin with VDD ≤3.6 | 9 | -0.3V | VDD+0.3"
+    },
+    {
+      "id": "F99",
+      "claim": "A pin reads low below 0.3 x VDD and high above 0.7 x VDD.",
+      "value": "VIL max 0.3*VDD; VIH min 0.7*VDD",
+      "source": "edge-connector-page",
+      "locator": "GPIO capabilities > nRF52 table, rows VIL and VIH",
+      "quote": "VIL | Input voltage for logic low | 6.8.3 | VSS | 0.3 * VDD / VIH | Input voltage for logic high | 6.8.3 | 0.7 * VDD | VDD"
+    },
+    {
+      "id": "F100",
+      "claim": "In standard drive a pin sources or sinks 1 mA to 4 mA with 0.4 V drop.",
+      "value": "standard drive 1 mA min, 4 mA max",
+      "source": "edge-connector-page",
+      "locator": "GPIO capabilities > nRF52 table, rows IOL,SD and IOH,SD",
+      "quote": "IOL,SD | Current at VSS+0.4V, output low, standard drive, VDD ≥ 1.7 | 6.8.3 | 1mA | 4mA / IOH,SD | Current at VDD-0.4V, output high, standard drive, VDD ≥ 1.7 | 6.8.3 | 1mA | 4mA"
+    },
+    {
+      "id": "F101",
+      "claim": "In high drive, with VDD at 2.7 V or more, a pin sinks 6 mA to 15 mA and sources 6 mA to 14 mA with 0.4 V drop.",
+      "value": "high drive: sink 6-15 mA, source 6-14 mA (VDD >= 2.7 V)",
+      "source": "edge-connector-page",
+      "locator": "GPIO capabilities > nRF52 table, rows IOL,HDH and IOH,HDL (labels as printed)",
+      "quote": "IOL,HDH | Current at VSS+0.4V, output low, high drive, VDD ≥ 2.7 | 6.8.3 | 6mA | 15mA / IOH,HDL | Current at VDD-0.4V, output set high, high drive, VDD ≥ 2.7 | 6.8.3 | 6mA | 14mA"
+    },
+    {
+      "id": "F102",
+      "claim": "The chip's internal pull resistors are 11 kOhm to 16 kOhm.",
+      "value": "11K to 16K",
+      "source": "edge-connector-page",
+      "locator": "GPIO capabilities > nRF52 table, rows RPU and RPD",
+      "quote": "RPU | Pull up resistance | 6.8.3 | 11K | 16K / RPD | Pull down resistance | 6.8.3 | 11K | 16K"
+    },
+    {
+      "id": "F103",
+      "claim": "The GPIO table's \"VDD Operating voltage range (LDO)\" row carries -0.3 V and 3.9 V, the absolute-maximum figures, not an operating range.",
+      "value": "VDD row: -0.3V .. 3.9V (section 7)",
+      "source": "edge-connector-page",
+      "locator": "GPIO capabilities > nRF52 table, rows VDD and VIO>3.6",
+      "quote": "VIO>3.6 | Tolerable pin voltages for IO pin with VDD >3.6 | 9 | -0.3V | 3.9 / VDD | Operating voltage range (LDO) | 7 | -0.3V | 3.9V"
+    },
+    {
+      "id": "F104",
+      "claim": "The board can be powered by 5 V USB, a 3 V battery on the JST socket, or with care through the 3V and GND rings, and its LDO regulator is rated to 300 mA with thermal cut-out.",
+      "value": "USB 5 V; 3 V battery; 3V/GND rings with care; LDO 300 mA",
+      "source": "rev-22-page",
+      "locator": "Power supply, paragraph",
+      "quote": "Power to the micro:bit may be provided via 5V on the USB connector, or via a 3V battery plugged into the JST connector. It is also possible (with care) to power the micro:bit from the 3V /GND rings on the edge connector. The 3V /GND rings at the bottom can be used to supply power to external circuits. The board uses an LDO specified up to 300mA, with thermal cut-out for short circuit protection."
+    },
+    {
+      "id": "F105",
+      "claim": "The revision page power table gives 300 mA operating current, a 90 mA on-board peripheral budget and 190 mA available at the edge connector.",
+      "value": "300 mA max; peripherals 90 mA; edge 190 mA",
+      "source": "rev-22-page",
+      "locator": "Power supply table",
+      "quote": "Operating current (USB and battery) | 300mA max / On-board Peripherals budget | 90mA / Max current provided via edge connector | 190mA"
+    },
+    {
+      "id": "F106",
+      "claim": "The accessory article says 110 mA of the 300 mA is reserved for the board, leaving 190 mA for accessories.",
+      "value": "300 mA; 110 mA reserved; 190 mA for accessories",
+      "source": "accessory-makers-article",
+      "locator": "Hardware changes > Power",
+      "quote": "The nRF52 supplies 300mA to drive the board. 110mA is reserved for powering on-board components. 190mA is then available for accessories."
+    },
+    {
+      "id": "F107",
+      "claim": "The schematics page says the V2 regulator is rated 300 mA, leaving 190 mA for accessories.",
+      "value": "300 mA; 190 mA",
+      "source": "schematic-page",
+      "locator": "Key features > Power supply (V1/V2 tags written next to the numbers)",
+      "quote": "The regulators are rated for 120mAV1 / 300mAV2, leaving 90mAV1 / 190mAV2 available for accessories."
+    },
+    {
+      "id": "F108",
+      "claim": "The power page's USB section says anything needing more than 190 mA from the edge connector on V2 should be powered separately.",
+      "value": "190 mA (V2)",
+      "source": "power-supply-page",
+      "locator": "Practicalities > USB powering",
+      "quote": "The V2 has an on-board regulator capable to source 300 mA. / This means that if you require more than 90mA V1 / 190mA V2 from the edge connector, (e.g. driving lots of NeoPixels or a small motor) these should have power supplied to them externally."
+    },
+    {
+      "id": "F109",
+      "claim": "The power page overview allows a worst-case 30 mA for on-board peripherals and quotes 270 mA for the edge connector on V2.",
+      "value": "30 mA worst case; 270 mA V2",
+      "source": "power-supply-page",
+      "locator": "Overview, second bullet",
+      "quote": "You should allow a worst case budget of 30mA for when all on-board peripherals are in use, leaving 90mA V1 / 270mA V2 for circuits plugged into the edge connector."
+    },
+    {
+      "id": "F110",
+      "claim": "The edge page gives 270 mA for the latest revision and marks it TBC.",
+      "value": "V2 270 mA, TBC",
+      "source": "edge-connector-page",
+      "locator": "GPIO capabilities > NRF51, NOTE 4 (V1/V2 tags written before the numbers)",
+      "quote": "On the latest board revision the maximum current is V2270mA, though it is possible that the on-board mic and speaker can draw more current, so this value is TBC."
+    },
+    {
+      "id": "F111",
+      "claim": "Back-powering through the 3V pad needs a properly regulated supply and a protection diode.",
+      "value": "regulated supply + protection diode",
+      "source": "power-supply-page",
+      "locator": "Practicalities > USB powering",
+      "quote": "You can back-power the micro:bit via its 3V pad, but please be sure to use a properly regulated supply and a protection diode, as explained below, so that your micro:bit always has a supply within the operating range of all the on-board peripherals and the supplies are not able to power each other."
+    },
+    {
+      "id": "F112",
+      "claim": "When powering from the 3V ring or the lozenge pads, fit a reverse-polarity diode and over-voltage protection or regulation.",
+      "value": "external diode; over-voltage protection",
+      "source": "power-supply-page",
+      "locator": "Practicalities > 3V ring powering",
+      "quote": "Fit an external protection diode (preferably with a low Vf rating) to prevent damage due to the power supply being connected the wrong way round. / If powered from a voltage source that could generate a voltage higher than the maximum operating voltage of the micro:bit, fit some form of over voltage protection, or proper regulation."
+    },
+    {
+      "id": "F113",
+      "claim": "The 3V pad trace connects straight to the chips on the board.",
+      "value": "direct to the ICs",
+      "source": "schematic-page",
+      "locator": "Key features > Power supply",
+      "quote": "Care should be taken if powering the micro:bit from the 3V pad on the edge connector, as the trace from that pad is connected directly to the ICs on the board."
+    },
+    {
+      "id": "F114",
+      "claim": "Diode D1 stops the regulator output exceeding its limit when the board is fed through the edge connector or the lozenge pads.",
+      "value": "D1 BAT54T protects U3",
+      "source": "schematic-v221",
+      "locator": "Sheet 1, Regulator block, design note",
+      "quote": "D1 ensures U3 Vout does not exceed abs max of Vin+0.3V when micro:bit is powered from edge connector or \"lozenge\" power pads."
+    },
+    {
+      "id": "F115",
+      "claim": "A low-Vf diode switches between power sources and stops one source back-powering another.",
+      "value": "about 0.23 V max drop",
+      "source": "schematic-page",
+      "locator": "Key features > Power supply",
+      "quote": "A low-Vf diode (in this case about 0.23V max) is used to switch between sources. The diode prevents back-powering of any source from any other source."
+    },
+    {
+      "id": "F116",
+      "claim": "USB battery packs are not advised, because some give out-of-range voltages at light load.",
+      "value": "avoid USB battery packs",
+      "source": "power-supply-page",
+      "locator": "Practicalities > USB powering",
+      "quote": "It is advised that you do not power the micro:bit from USB battery packs. This is because some makes and models of USB battery packs can generate out of range voltages when they are not suitably loaded that could damage your micro:bit (i.e. when a small current is drawn)."
+    },
+    {
+      "id": "F117",
+      "claim": "The motion sensor U6 is an ST LSM303AGR accelerometer and magnetometer in an LGA-12 package.",
+      "value": "LSM303AGRTR (U6), ST, LGA-12, 1.71 V to 3.6 V",
+      "source": "bom-v221",
+      "locator": "Line 44 (NO 44)",
+      "quote": "44 | Sensor | MEMS Module 3-Axis Accelerometer, 3-Axis Magnetometer 1.71 V to 3.6 V, ± 16g LGA-12 | 1 | ST | LSM303AGRTR | U6"
+    },
+    {
+      "id": "F118",
+      "claim": "The board has a footprint for either the ST LSM303AGR or the NXP FXOS8700CQ, and only one is ever fitted.",
+      "value": "LSM303AGR or FXOS8700CQ",
+      "source": "rev-22-page",
+      "locator": "Motion sensor, paragraph",
+      "quote": "The micro:bit has a footprint for two different motion sensors: one made by ST (the LSM303AGR) and one by NXP (FXOS8700CQ). The micro:bit DAL supports both of these sensors, detecting them at runtime. Only one sensor will ever be placed."
+    },
+    {
+      "id": "F119",
+      "claim": "U6 talks to the nRF52833 on the internal I2C bus (I2C_INT_SCL, I2C_INT_SDA), at 0x19 for the accelerometer and 0x1E for the magnetometer, and signals it on I2C_INT_INT through transistors T5 and T7.",
+      "value": "U6 on I2C_INT; INT1_XL and INT1_MAG to I2C_INT_INT via T5/T7",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, Motion sensor block",
+      "quote": "I2C addresses (7 bit): accelerometer: 0x19 magnetometer: 0x1E / U1 & U6 are alternatives, fit one depending on availability."
+    },
+    {
+      "id": "F120",
+      "claim": "The microphone U4 is a Knowles SPU0410LR5H-QB-7 analog MEMS microphone.",
+      "value": "SPU0410LR5H-QB-7 (U4), Knowles",
+      "source": "bom-v221",
+      "locator": "Line 28 (NO 28)",
+      "quote": "28 | Microphone | Analog Microphone omnidirectional 1.5V - 3.6V | 1 | KNOWLES | SPU0410LR5H-QB-7 | U4"
+    },
+    {
+      "id": "F121",
+      "claim": "The microphone is powered from the nRF52833 pin RUN_MIC (P0.20), which also lights the red LED D70 whenever the microphone is on; its signal goes to MIC_IN (P0.05).",
+      "value": "RUN_MIC P0_20; MIC_IN P0_05; D70 lit when mic powered",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, Microphone block, design notes",
+      "quote": "RUN_MIC is nRF52 GPIO acting as controllable power supply for microphone. Should be configured for high drive current to power D70. / D70 always lights when mic powered."
+    },
+    {
+      "id": "F122",
+      "claim": "The runtime puts the microphone on MIC_IN P0_05, its power on RUN_MIC P0_20 and the speaker on P0_00.",
+      "value": "RUN_MIC P0_20; MIC_IN P0_05; SPEAKER P0_00",
+      "source": "codal-microbitio",
+      "locator": "Lines 248-251, \"// Audio\"",
+      "quote": "#define MICROBIT_PIN_RUN_MIC P0_20 / #define MICROBIT_PIN_MIC_IN P0_05 / #define MICROBIT_PIN_SPEAKER P0_00"
+    },
+    {
+      "id": "F123",
+      "claim": "The microphone activity LED D70 is an Everlight red side-view LED.",
+      "value": "48-213/RAC-BP2Q2VY/3C (D70)",
+      "source": "bom-v221",
+      "locator": "Line 24 (NO 24)",
+      "quote": "24 | LED | LED Red side view SMT | 1 | EVERLIGHT | 48-213/RAC-BP2Q2VY/3C | D70"
+    },
+    {
+      "id": "F124",
+      "claim": "The microphone sits on the back, with a sound hole on the front next to a red activity LED.",
+      "value": "rear-mounted; front sound hole; red LED",
+      "source": "accessory-makers-article",
+      "locator": "Board changes > Microphone",
+      "quote": "The on-board microphone is also rear-mounted, but has a sound input hole on the front of the board, alongside a microphone activity LED, which will be lit red when in use."
+    },
+    {
+      "id": "F185",
+      "claim": "The overview picture labels the oval above the display as the touch-sensitive logo, and the small hole with the red microphone indicator beside it, to the upper right of the display, as the microphone's LED indicator and input hole.",
+      "value": "logo: oval above the display; microphone hole and LED: upper right of the display",
+      "source": "overview-22-picture",
+      "locator": "Front view callouts; read by eye",
+      "quote": "[picture callouts, Front view] Touch sensitive logo / Microphone - LED indicator - Hole for microphone input"
+    },
+    {
+      "id": "F186",
+      "claim": "The microphone's LED indicator is on the front of the board and shows when the microphone is powered.",
+      "value": "microphone LED on the front",
+      "source": "rev-22-page",
+      "locator": "Microphone section, first paragraph",
+      "quote": "An on-board MEMs microphone provides a sound input to the micro:bit and a built in LED indicator on the front of the board shows the user when this is powered."
+    },
+    {
+      "id": "F125",
+      "claim": "The speaker SP1 is a Jiangsu Huaneng MLT-8530 9 mm magnetic speaker.",
+      "value": "MLT-8530 (SP1)",
+      "source": "bom-v221",
+      "locator": "Line 45 (NO 45)",
+      "quote": "45 | Speaker | Speaker magnetic 9mm SMT | 1 | JIANGSU HUANENG | MLT-8530 | SP1"
+    },
+    {
+      "id": "F126",
+      "claim": "The nRF52833 drives the speaker from SPEAKER (P0.00) through transistor T2; the interface chip can also drive it through IF_SPEAKER, which is normally high impedance.",
+      "value": "SPEAKER via R55 4k7 to T2 BSS816NW; IF_SPEAKER via R54 0R",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, Speaker block, design note",
+      "quote": "Both nRF52 and interface MCU may drive speaker. In normal operation IF_SPEAKER is high impedance and nRF52 controls speaker."
+    },
+    {
+      "id": "F127",
+      "claim": "By default sound goes to both the edge connector pins and the on-board speaker.",
+      "value": "both",
+      "source": "accessory-makers-article",
+      "locator": "Board changes > Speaker",
+      "quote": "By default the micro:bit will output sound to both the edge connector pins and the on-board speaker."
+    },
+    {
+      "id": "F180",
+      "claim": "In the maker's runtime (CODAL), P0 is the audio system's output pin, and audio streams to P0 by default until a program registers an event handler on P0.",
+      "value": "audio on P0 by default",
+      "source": "codal-microbit-main",
+      "locator": "model/MicroBit.cpp line 93 (MicroBit constructor) and lines 310-314 (MicroBit::onP0ListenerRegisteredEvent)",
+      "quote": "audio(io.P0, io.speaker, adc, io.microphone, io.runmic), / * A callback listener to disable default audio streaming to P0 if an event handler is registered on that pin. / audio.setPinEnabled(false);"
+    },
+    {
+      "id": "F181",
+      "claim": "The audio system starts with its pin output enabled and, when audio starts, connects that pin to channel 0 of the audio PWM and the speaker to channel 1, so the pin receives the audio PWM signal as well as the speaker.",
+      "value": "pinEnabled true; pin on audio PWM channel 0, speaker on channel 1",
+      "source": "codal-microbit-audio",
+      "locator": "source/MicroBitAudio.cpp lines 42-43 (constructor), 141-142 (enable), 186 (setSpeakerEnabled), 216 (setPinEnabled)",
+      "quote": "pinEnabled(true), / pin(&pin), / setSpeakerEnabled( speakerEnabled ); / setPinEnabled( pinEnabled ); / pwm->connectPin(speaker, 1); / pwm->connectPin(*pin, 0);"
+    },
+    {
+      "id": "F128",
+      "claim": "The display is 25 red 0603 LEDs, D2 to D50 (even numbers); the same LED part is also used for D60.",
+      "value": "19-217/R6C-AL1M2VY/3T x26: D2-D50 (25) + D60",
+      "source": "bom-v221",
+      "locator": "Line 23 (NO 23)",
+      "quote": "23 | LED | LED Red colourless dome 0603 | 26 | EVERLIGHT | 19-217/R6C-AL1M2VY/3T | D2, D4, D6, D8, D10, D12, D14, D16, D18, D20, D22, D24, D26, D28, D30, D32, D34, D36, D38, D40, D42, D44, D46, D48, D50, D60"
+    },
+    {
+      "id": "F129",
+      "claim": "The display is a 5 x 5 array of red LEDs, wired as a 5 x 5 matrix and refreshed by software; it also senses ambient light.",
+      "value": "5x5, red, software refresh, light sensing",
+      "source": "rev-22-page",
+      "locator": "Display, paragraph and table",
+      "quote": "The display is a 5x5 array of LEDs. / It is connected to the micro:bit as a 5x5 matrix. / Type | miniature surface mount red LED"
+    },
+    {
+      "id": "F130",
+      "claim": "Display rows ROW1 to ROW5 feed the LED anodes and columns COLR1 to COLR5 take the cathodes: row 1 is D2, D4, D6, D8, D10 and column 1 is D2, D12, D22, D32, D42.",
+      "value": "ROW1 D2 D4 D6 D8 D10; ROW2 D12-D20; ROW3 D22-D30; ROW4 D32-D40; ROW5 D42-D50; COLR1 D2 D12 D22 D32 D42; COLR2 D4..D44; COLR3 D6..D46; COLR4 D8..D48; COLR5 D10..D50",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, LED matrix block, read from the rendered sheet",
+      "quote": "ROW1 D2 D4 D6 D8 D10 / ROW2 D12 D14 D16 D18 D20 / ROW3 D22 D24 D26 D28 D30 / ROW4 D32 D34 D36 D38 D40 / ROW5 D42 D44 D46 D48 D50 / COLR1 COLR2 COLR3 COLR4 COLR5"
+    },
+    {
+      "id": "F131",
+      "claim": "The runtime drives the display rows on P0_21, P0_22, P0_15, P0_24, P0_19 and the columns on P0_28, P0_11, P0_31, P1_05, P0_30.",
+      "value": "ROW1-5 P0_21 P0_22 P0_15 P0_24 P0_19; COL1-5 P0_28 P0_11 P0_31 P1_05 P0_30",
+      "source": "codal-microbitio",
+      "locator": "Lines 253-263, \"// Display\"",
+      "quote": "#define MICROBIT_PIN_ROW1 P0_21 / #define MICROBIT_PIN_ROW2 P0_22 / #define MICROBIT_PIN_ROW3 P0_15 / #define MICROBIT_PIN_ROW4 P0_24 / #define MICROBIT_PIN_ROW5 P0_19 / #define MICROBIT_PIN_COL1 P0_28 / #define MICROBIT_PIN_COL2 P0_11 / #define MICROBIT_PIN_COL3 P0_31 / #define MICROBIT_PIN_COL4 P1_05 / #define MICROBIT_PIN_COL5 P0_30"
+    },
+    {
+      "id": "F132",
+      "claim": "The three buttons SW1 to SW3 are Diptronics DTSJ-61K-Q-T/R 6 mm tactile switches.",
+      "value": "DTSJ-61K-Q-T/R (SW1, SW2, SW3)",
+      "source": "bom-v221",
+      "locator": "Line 46 (NO 46)",
+      "quote": "46 | Tactile Switch | Switch Tactile SPST 6mm J Lead | 3 | DIPTRONICS | DTSJ-61K-Q-T/R | SW1, SW2, SW3"
+    },
+    {
+      "id": "F133",
+      "claim": "Buttons A and B are on the front and are user buttons; the third button, on the back, resets the board.",
+      "value": "A and B front; reset on back",
+      "source": "rev-22-page",
+      "locator": "Buttons, paragraph and table",
+      "quote": "The two buttons on the front of the micro:bit, and the one button on the back, are tact momentary push-to-make buttons. The back button is connected to the interface processor and to the nRF52 processor for system reset purposes. / Type | 2 tactile user buttons, 1 tactile system button"
+    },
+    {
+      "id": "F134",
+      "claim": "The runtime reads button A on P0_14 and button B on P0_23, and the touch logo on P1_04.",
+      "value": "BUTTON_A P0_14; BUTTON_B P0_23; LOGO_TOUCH P1_04",
+      "source": "codal-microbitio",
+      "locator": "Lines 243-246, \"// User Input\"",
+      "quote": "#define MICROBIT_PIN_BUTTON_A P0_14 / #define MICROBIT_PIN_BUTTON_B P0_23 / #define MICROBIT_PIN_LOGO_TOUCH P1_04"
+    },
+    {
+      "id": "F135",
+      "claim": "The reset button is SW1, pulled up by R19 10 kOhm on SW_RESET, which goes to the interface chip U5 (P0.06); its silkscreen note reads Reset/power.",
+      "value": "SW1; R19 10k; SW_RESET to U5 P0.06",
+      "source": "schematic-v221",
+      "locator": "Sheet 1, Reset block and U5 pin 6, read from the rendered sheet",
+      "quote": "Reset / \"Reset/ power\" / R19 10k / SW_RESET / SW1 / P0.06 6 SW_RESET"
+    },
+    {
+      "id": "F136",
+      "claim": "The USB socket J3 is an Adam Tech MCR-B-S-RA-SMT-CS5-T/R micro USB socket.",
+      "value": "MCR-B-S-RA-SMT-CS5-T/R (J3)",
+      "source": "bom-v221",
+      "locator": "Line 50 (NO 50)",
+      "quote": "50 | USB Connector | USB Connector, Micro USB Type AB SMT RA | 1 | Adam Tech | MCR-B-S-RA-SMT-CS5-T/R | J3"
+    },
+    {
+      "id": "F137",
+      "claim": "USB is micro USB 2.0 full speed at 12 Mbit/s, offering a drive, a serial port and CMSIS-DAP debugging.",
+      "value": "USB micro; 2.0 Full Speed; 12 Mbit/s; MSC, CDC, CMSIS-DAP",
+      "source": "rev-22-page",
+      "locator": "USB communications table",
+      "quote": "Connector | USB micro, MCR-B-S-RA-SMT-CS5-TR / USB version | 2.0 Full Speed device / Speed | 12Mbit/sec"
+    },
+    {
+      "id": "F138",
+      "claim": "The V2.21 bill of materials fits an MTCONN WB200SW-02SR01 2-pin 2 mm right-angle socket as the battery connector J2.",
+      "value": "WB200SW-02SR01 (J2), MTCONN",
+      "source": "bom-v221",
+      "locator": "Line 12 (NO 12)",
+      "quote": "12 | Connector | 2 Pin RA 2mm SMT Connector | 1 | MTCONN | WB200SW-02SR01 | J2"
+    },
+    {
+      "id": "F139",
+      "claim": "The revision page names the battery connector JST S2B-PH-SM4-TB.",
+      "value": "JST S2B-PH-SM4-TB",
+      "source": "rev-22-page",
+      "locator": "Power supply table, Battery connector row",
+      "quote": "Battery connector | JST S2B-PH-SM4-TB"
+    },
+    {
+      "id": "F140",
+      "claim": "J2 is a JST PH style socket for a 3 V battery such as 2 x AA, silk-marked 3V DC.",
+      "value": "JST PH style; 3 V; e.g. 2x AA",
+      "source": "schematic-v221",
+      "locator": "Sheet 1, Battery connector block",
+      "quote": "JST PH style connector for 3V battery, e.g. 2x AA. / \"3V DC\""
+    },
+    {
+      "id": "F141",
+      "claim": "The 32 MHz crystals X1 (for the nRF52833) and X2 (for the interface chip) are AEL X32M000000S045, 3.2 x 2.5 x 0.6 mm.",
+      "value": "X32M000000S045 (X1, X2), 3.2 x 2.5 x 0.6 mm",
+      "source": "bom-v221",
+      "locator": "Line 13 (NO 13)",
+      "quote": "13 | Crystal | Crystal 32MHz 3.2X2.5X0.6mm 4-Pad | 2 | AEL | X32M000000S045 | X1, X2"
+    },
+    {
+      "id": "F142",
+      "claim": "The interface chip lights a red power LED D60 (LED_PWR) and a yellow USB LED D61 (LED_USB), each through a 220 Ohm resistor.",
+      "value": "D60 red LED_PWR R38 220R; D61 yellow LED_USB R39 220R; U5 P0.15 and P0.14",
+      "source": "schematic-v221",
+      "locator": "Sheet 1, Interface LEDs block and U5 pins 14 and 15, read from the rendered sheet",
+      "quote": "LED_PWR / LED_USB / R38 220R / R39 220R / D60 Red / D61 Yellow / P0.14 14 LED_USB / P0.15 15 LED_PWR"
+    },
+    {
+      "id": "F143",
+      "claim": "D61 is an Everlight yellow 590 nm 0603 LED.",
+      "value": "19-217/Y5C-AM1N1VY/3T (D61)",
+      "source": "bom-v221",
+      "locator": "Line 25 (NO 25)",
+      "quote": "25 | LED | LED Yellow 590nm 0603 | 1 | EVERLIGHT | 19-217/Y5C-AM1N1VY/3T | D61"
+    },
+    {
+      "id": "F144",
+      "claim": "On V2 a battery powers the interface chip too, and the red LED left of the USB socket lights unless the board is asleep.",
+      "value": "red LED left of USB",
+      "source": "power-supply-page",
+      "locator": "Practicalities > Battery powering",
+      "quote": "On micro:bit V2 the battery power goes through the on-board regulator and powers the interface chip as well. If the micro:bit board is not in a sleep mode, the red LED (left of the USB connector) should be light up."
+    },
+    {
+      "id": "F145",
+      "claim": "The nRF52833 has an on-board 2.4 GHz radio that uses an antenna on the board.",
+      "value": "on-board 2.4 GHz antenna",
+      "source": "rev-22-page",
+      "locator": "nRF52 application processor and Bluetooth wireless communication paragraphs",
+      "quote": "There is an on-board 2.4GHz radio peripheral used to provide Bluetooth and custom radio capabilities via an off-chip aerial. / The on-board 2.4GHz antenna supports Bluetooth communications via the Nordic S113 SoftDevice"
+    },
+    {
+      "id": "F146",
+      "claim": "On V2 the antenna is set at an angle and copper coated so it is easier to see.",
+      "value": "angled; copper coated",
+      "source": "accessory-makers-article",
+      "locator": "Board changes > Antenna",
+      "quote": "The position of the antenna has altered so that it is on an angle and it has also been copper coated to make it more visible."
+    },
+    {
+      "id": "F147",
+      "claim": "The touch logo is gold-plated copper and senses capacitive touch like the large pins.",
+      "value": "gold plated copper; capacitive",
+      "source": "accessory-makers-article",
+      "locator": "Board changes > Touch-sensitive logo",
+      "quote": "The micro:bit logo is gold plated copper and responds to capacitive touch in the same way that the large pins do."
+    },
+    {
+      "id": "F148",
+      "claim": "The logo LOGO1 connects to the LOGO net (P1.04) through R47 0 Ohm with a 10 MOhm pull-up R53.",
+      "value": "LOGO1 via R47 0R; R53 10M",
+      "source": "schematic-v221",
+      "locator": "Sheet 2, Touch sensing block",
+      "quote": "LOGO1 is touch-sensitve gold micro:bit logo. / R47 support sensing adjustment. Left as 0R the logo behaves just like the touch-sensitive RING pins."
+    },
+    {
+      "id": "F149",
+      "claim": "Two lozenge-shaped pads on the back connect to test points TP9 and TP10 for an external battery pack.",
+      "value": "TP9, TP10",
+      "source": "schematic-v221",
+      "locator": "Sheet 1, Regulator block, design note",
+      "quote": "TP9 & TP10 connect to \"lozenge\" shaped power pads for external battery pack."
+    },
+    {
+      "id": "F150",
+      "claim": "TP9 is the power lozenge pad on VREG (the 3V net) and TP10 is the ground lozenge pad.",
+      "value": "TP9 VREG; TP10 GND",
+      "source": "schematic-page",
+      "locator": "Test point map > Exposed test points table",
+      "quote": "TP9 | VREG - Actually the power rounded rectangular pad / TP10 | GND - Actually the GND rounded rectangular pad"
+    },
+    {
+      "id": "F151",
+      "claim": "The lozenge pads are on the far right of the back: the upper pad is GND and the lower pad is 3V.",
+      "value": "upper GND, lower 3V",
+      "source": "power-supply-page",
+      "locator": "Practicalities > 3V ring powering",
+      "quote": "There are also two rounded rectangular pads / on the far right of the back of the PCB that can be used to supply power / The upper pad is 0V or GND and the lower pad is 3V."
+    },
+    {
+      "id": "F152",
+      "claim": "Powering from the lozenge pads needs a diode or other protection against the board's other supplies.",
+      "value": "diode protect",
+      "source": "accessory-makers-article",
+      "locator": "Hardware changes > Power",
+      "quote": "The micro:bit can now be powered from the two losenge shaped pads on the rear of the board and the 3V/GND pins. / If you use the losenge pads, you must diode (or otherwise) protect themselves from the micro:bit having power via another source."
+    },
+    {
+      "id": "F153",
+      "claim": "The front drawing dimensions the board outline as 51.60 mm wide and 42.00 mm high.",
+      "value": "51.60 x 42.00 mm",
+      "source": "front-assembly-drawing",
+      "locator": "Top dimension and left vertical dimension",
+      "quote": "51.60mm / 42.00mm"
+    },
+    {
+      "id": "F154",
+      "claim": "The board is 1.6 mm thick, +/-0.16 mm.",
+      "value": "1.6 mm +/- 0.16",
+      "source": "front-assembly-drawing",
+      "locator": "Side view (\"Left Side\"), dimension across the board",
+      "quote": "1.6mm±0.16"
+    },
+    {
+      "id": "F155",
+      "claim": "The five ring centres are 4.21, 14.37, 25.80, 37.23 and 47.39 mm from the left edge of the front, all 6.86 mm above the bottom edge.",
+      "value": "x from left: 4.21, 14.37, 25.80, 37.23, 47.39 mm; 6.86 mm above bottom",
+      "source": "front-assembly-drawing",
+      "locator": "Bottom dimension chain and the 6.86mm vertical dimension",
+      "quote": "4.21mm / 14.37mm / 25.80mm / 37.23mm / 47.39mm / 6.86mm"
+    },
+    {
+      "id": "F156",
+      "claim": "The LED centres span 17.80 mm to 33.80 mm from the left edge and 12.00 mm to 28.00 mm above the bottom edge, D2 top left and D50 bottom right.",
+      "value": "columns 17.80-33.80 mm; rows 12.00-28.00 mm",
+      "source": "front-assembly-drawing",
+      "locator": "Dimensions to the D2/D10 columns and D2/D42 rows",
+      "quote": "17.80mm / 33.80mm / 12.00mm / 28.00mm / D2 / D10 / D42 / D50"
+    },
+    {
+      "id": "F157",
+      "claim": "Button A (label A1) is centred 5.86 mm from the left edge and button B (label B1) 45.74 mm from the left edge.",
+      "value": "A1 5.86 mm; B1 45.74 mm",
+      "source": "front-assembly-drawing",
+      "locator": "Top dimension chain to the button centre lines; labels under the buttons",
+      "quote": "5.86mm / 45.74mm / A1 / B1"
+    },
+    {
+      "id": "F158",
+      "claim": "Two small holes sit 1.54 mm in from each side edge (1.54 mm and 50.06 mm from the left), 20.96 mm above the bottom edge.",
+      "value": "1.54 mm and 50.06 mm from left; 20.96 mm up",
+      "source": "front-assembly-drawing",
+      "locator": "Bottom dimensions 1.54mm and 50.06mm; vertical 20.96mm",
+      "quote": "1.54mm / 50.06mm / 20.96mm"
+    },
+    {
+      "id": "F159",
+      "claim": "The side view gives heights above the board: JST socket 5.50 mm and speaker 3.00 mm on the back, buttons 4.55 mm on the front.",
+      "value": "JST 5.50; speaker 3.00; buttons 4.55 mm",
+      "source": "front-assembly-drawing",
+      "locator": "Side view (\"Left Side\") dimensions",
+      "quote": "5.50mm / 3.00mm / 4.55mm"
+    },
+    {
+      "id": "F160",
+      "claim": "A 0.127 mm dimension at the bottom left corner marks a step between the rounded corner and the bottom edge of the connector.",
+      "value": "0.127 mm",
+      "source": "front-assembly-drawing",
+      "locator": "Bottom left, vertical dimension beside 6.86mm",
+      "quote": "0.127mm"
+    },
+    {
+      "id": "F161",
+      "claim": "The bottom edge has five notches, one centred under each ring.",
+      "value": "notch centres on the ring centre lines",
+      "source": "front-assembly-drawing",
+      "locator": "Bottom edge outline, read by eye against the ring centre lines (no dimension text)",
+      "quote": "[no text: notches drawn on the 4.21mm, 14.37mm, 25.80mm, 37.23mm and 47.39mm centre lines]"
+    },
+    {
+      "id": "F162",
+      "claim": "The assembly drawing PDF, from which both PNGs are taken, is drawing 1.48 dated 9/30/2020, Assembly Variant S.",
+      "value": "DWG 1.48; 9/30/2020; variant S; SHEET 1 OF 2 / SHEET 2 OF 2",
+      "source": "assembly-drawing-pdf",
+      "locator": "Title blocks, sheets 1 and 2",
+      "quote": "ASSEMBLY DRAWING / DATE: 9/30/2020 / Assembly Variant: / SHEET 1 OF 2"
+    },
+    {
+      "id": "F163",
+      "claim": "The schematics page says its assembly images come from the V2 assembly diagram by Avid.",
+      "value": "from Microbit_V2_Assembly.pdf",
+      "source": "schematic-page",
+      "locator": "Assembly diagram",
+      "quote": "The following image of the V2 revision is taken from the micro:bit V2 assembly diagram / provided by Avid."
+    },
+    {
+      "id": "F164",
+      "claim": "On the back sheet, measured from the board edge that is the left edge when seen from the front, J3 (USB) is centred at 25.93 mm, SW1 (reset) at 16.27 mm and J2 (battery) at 7.00 mm.",
+      "value": "J3 25.93 mm; SW1 16.27 mm; J2 7.00 mm (from the back view's right edge)",
+      "source": "assembly-drawing-pdf",
+      "locator": "Sheet 2 (BOTTOM), dimension chain above the top edge",
+      "quote": "25.93mm / 16.27mm / 7.00mm / BOTTOM"
+    },
+    {
+      "id": "F165",
+      "claim": "The back sheet labels every back part, including U2, U3, U4, U5, U6, X1, SP1, SW1, J2, J3, D60, D61, D70 and test points TP9 and TP10.",
+      "value": "designators on sheet 2",
+      "source": "assembly-drawing-pdf",
+      "locator": "Sheet 2 (BOTTOM) text",
+      "quote": "J3 / U3 / U2 / X1 / U5 / U6 / U4 / SP1 / SW1 / J2 / D60 / D61 / D70 / TP9 / TP10 / BOTTOM"
+    },
+    {
+      "id": "F166",
+      "claim": "The back drawing is silk-marked V2.00 and warns that test points may move.",
+      "value": "V2.00",
+      "source": "back-assembly-drawing",
+      "locator": "Bottom right silk and red note across the bottom",
+      "quote": "V2 .00 / Test point locations could move on future boards without notice"
+    },
+    {
+      "id": "F167",
+      "claim": "The back silkscreen names the parts with leader lines: USB, BLE antenna, microphone, reset, battery, speaker, processor, accelerometer and compass, pins.",
+      "value": "USB, BLE ANTENNA, MICROPHONE, RESET, BATTERY, SPEAKER, PROCESSOR, ACCELEROMETER, COMPASS, PINS",
+      "source": "back-assembly-drawing",
+      "locator": "Silkscreen text, upper and lower middle",
+      "quote": "USB / BLE ANTENNA / MICROPHONE / RESET / BATTERY / SPEAKER / PROCESSOR / ACCELEROMETER / COMPASS / PINS"
+    },
+    {
+      "id": "F168",
+      "claim": "The hardware repository holds schematics and bills of materials only; the reference design with layout is not available for V2.",
+      "value": "no layout for V2",
+      "source": "hardware-repository",
+      "locator": "README.md, Technical documentation list",
+      "quote": "which includes layout and gerbers and is based on a module for easy fabrication. **Please note that this is currently not available for micro:bit V2.**"
+    },
+    {
+      "id": "F169",
+      "claim": "The V2.21 schematic title block licenses it under CC BY-SA 4.0.",
+      "value": "Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+      "source": "schematic-v221",
+      "locator": "Title block, LICENCE field, all 3 sheets",
+      "quote": "LICENCE / Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+    },
+    {
+      "id": "F170",
+      "claim": "The V2.00 schematic carries the same CC BY-SA 4.0 licence.",
+      "value": "CC BY-SA 4.0",
+      "source": "schematic-v200",
+      "locator": "Title block, LICENCE field, all 3 sheets",
+      "quote": "Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) / V2.0.0_S"
+    },
+    {
+      "id": "F171",
+      "claim": "The hardware README licenses the schematics and bills of materials under CC BY-SA 4.0 and asks for credit to the Micro:bit Educational Foundation with a link to the licence.",
+      "value": "CC BY-SA 4.0; credit the Foundation; link the licence",
+      "source": "hardware-repository",
+      "locator": "README.md, Licensing",
+      "quote": "These are made available under the terms of the [Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). / You must properly credit the Micro:bit Educational Foundation as a copyright holder. / You must include a link to the license."
+    },
+    {
+      "id": "F172",
+      "claim": "The hardware licence file is the CC BY-SA 4.0 public licence.",
+      "value": "CC BY-SA 4.0",
+      "source": "hardware-licence",
+      "locator": "Badge and heading",
+      "quote": "[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) / ### Creative Commons Attribution-ShareAlike 4.0 International Public License"
+    },
+    {
+      "id": "F173",
+      "claim": "Trademarks, including the micro:bit logo, are licensed separately.",
+      "value": "trademarks separate",
+      "source": "hardware-repository",
+      "locator": "README.md, Licensing",
+      "quote": "Trademarks (including the micro:bit logo) are licensed separately under different terms."
+    },
+    {
+      "id": "F174",
+      "claim": "The tech-site licence file's badge says CC BY-SA 4.0.",
+      "value": "badge CC BY-SA 4.0",
+      "source": "devdocs-licence",
+      "locator": "Line 1 (badge)",
+      "quote": "[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)"
+    },
+    {
+      "id": "F175",
+      "claim": "The tech-site licence file's heading says CC BY-NC-SA 4.0.",
+      "value": "heading CC BY-NC-SA 4.0",
+      "source": "devdocs-licence",
+      "locator": "Line 3 (first heading)",
+      "quote": "# Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International"
+    },
+    {
+      "id": "F176",
+      "claim": "The tech-site pages are edited in the dev-docs repository, so its licence file covers their text and drawings.",
+      "value": "dev-docs",
+      "source": "rev-22-page",
+      "locator": "Footer, \"Edit this page\" link",
+      "quote": "Edit this page <https://github.com/microbit-foundation/dev-docs/edit/main/hardware/2-2-revision.md>"
+    },
+    {
+      "id": "F177",
+      "claim": "The assembly drawing PDF carries an Avnet Design Services proprietary-rights notice.",
+      "value": "Avnet proprietary notice",
+      "source": "assembly-drawing-pdf",
+      "locator": "Sheet 1 title block",
+      "quote": "AVNET DESIGN SERVICES CLAIMS / PROPRIETARY RIGHTS IN THE / INFORMATION DISCLOSED HEREON. THIS / DRAWING IS FURNISHED IN CONFIDENCE"
+    },
+    {
+      "id": "F178",
+      "claim": "CODAL MicroBitIO.h is MIT licensed, copyright Lancaster University.",
+      "value": "MIT",
+      "source": "codal-microbitio",
+      "locator": "Lines 2-4",
+      "quote": "The MIT License (MIT) / Copyright (c) 2017 Lancaster University."
+    },
+    {
+      "id": "F179",
+      "claim": "The MicroPython pin files are MIT licensed.",
+      "value": "MIT",
+      "source": "micropython-modmicrobit",
+      "locator": "Lines 4-6",
+      "quote": "The MIT License (MIT) / Copyright (c) 2015-2020 Damien P. George"
+    }
+  ],
+  "conflictsBetweenSources": [
+    "Current available at the edge connector. 190 mA: rev-22-page Power supply table (F105), accessory-makers-article Power (F106), schematic-page Key features > Power supply (F107), power-supply-page USB powering (F108). 270 mA: power-supply-page Overview bullet (F109) and edge-connector-page NOTE 4, marked TBC (F110). The page follows 190 mA: recipe Answer 2, the safer value.",
+    "On-board peripheral budget. 90 mA: rev-22-page Power supply table (F105). 110 mA: accessory-makers-article Power (F106). 30 mA worst case: power-supply-page Overview bullet (F109), the same sentence that gives 270 mA for the edge. The page follows 30 mA: recipe Answer 2, \"the lowest peripheral budget\". The other two sentences imply 300 - 190 = 110.",
+    "Operating voltage range. 1.8 V to 3.6 V: rev-22-page Power supply table (F94). 1.7 V to 3.6 V: power-supply-page V2.2x table and the sentence under it (F95, F96). The page follows 1.8 V to 3.6 V: recipe Answer 2, the narrower range.",
+    "Battery connector part number. WB200SW-02SR01 (MTCONN, \"2 Pin RA 2mm SMT Connector\"): bom-v221 line 12 (F138) and bom-v200. JST S2B-PH-SM4-TB: rev-22-page and rev-20-page Power supply table (F139). schematic-v221 sheet 1 calls it a \"JST PH style connector\" (F140). The page follows the V2.21 bill of materials: recipe Answer 2.",
+    "Button A and B pull-up value. 10 kOhm: schematic-v221 sheet 2 Buttons, R4 10k and R5 10k (F74; schematic-v200 the same), bom-v221 line 34 (F75; bom-v200 the same), edge-connector-page V2 table pull column \"e10Ku\" and Uncoupling P5/P11 (F73). 4K7: rev-22-page Buttons table (F76). The page follows 10 kOhm: README rule 3, the schematic and bill of materials of the modelled revision beat prose for part values. The recipe's watch-out text says 4K7 and is wrong.",
+    "How many pins can output PWM at once. 3: edge-connector-page Notes (F82), text written for the V1 runtime (DAL), and rev-22-page GPIO features (F22). 4: codal-nrf52-pin-header line 44 (F83), with round-robin reuse in codal-nrf52-pin-source (F84). The V2 runtime builds codal-nrf52 master (micropython-codal-config, codal-target-v0267), and the speaker uses NRF_PWM1 (F85). README rule 3 makes the maker's code win for PWM, so the page says 4 pins at once and shows 3 here. The recipe's watch-out says 3; the coordinator should confirm.",
+    "UART direction between the nRF52833 and the interface chip. codal-microbitio (F59): \"MICROBIT_PIN_UART_TX P0_06\", \"MICROBIT_PIN_UART_RX P1_08\". schematic-page V2 pinmap footnote (F66): \"UART_INT_TX corresponds to the MCU's RX pin, and UART_INT_RX to the MCU's TX pin\", which agrees with the code. schematic-v221 sheet 1 notes: \"UART_INT_RX is serial data from interface MCU to nRF52833\" and \"UART_INT_TX is serial data from nRF52833 to interface MCU\" (schematic-v200 says the same with KL27), the opposite. The page follows the code (README rule 3, pin numbers) and should not state a direction from the schematic notes.",
+    "V1 text inside the V2 edge page. edge-connector-page Uncoupling \"pins: P19, P20\" says the I2C bus \"is used by both the on-board motion sensor\" and that the motion sensor stays on the bus. i2c-page V2 tab, accessory-makers-article I2C bus and schematic-v221 (U6 on I2C_INT, J1 on I2C_EXT) say the buses are separate on V2. The same edge page lists P9 among the display pins and describes an \"LED 3x9 matrix\", while its V2 paragraph says \"Pin 9 is no longer jointly shared with the LED display\" and schematic-v221 shows P9 as GPIO2 (NFC1) and a 5x5 matrix. The page follows the V2 pages and the V2.21 schematic. The V2 table still brackets every P9 function and starts P9 as an output; no V2 source gives a reason beyond NFC.",
+    "Board size. 51.60 x 42.00 mm: front-assembly-drawing, rev-22-page Mechanical row, schematic-page Dimensions, accessory-makers-article. \"42x52mm\": bom-v221 line 1 (PCB description, rounded). The page follows the dimensioned drawing.",
+    "Tech-site licence. devdocs-licence badge \"License: CC BY-SA 4.0\" (F174); devdocs-licence heading \"Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International\" (F175). The README credit line follows recipe Answer 6, naming both. Separately, assembly-drawing-pdf, the source of both PNGs, carries an Avnet Design Services proprietary-rights notice (F177). Dimensions are read as facts and nothing is copied.",
+    "Edge contact count. edge-connector-page Overview counts \"25 strips/pins including 5 rings\", and schematic-v221 J1 gives the 3V and GND guard strips their own pin numbers 27, 32, 35 and 40 (F48). The page models 21 pins, with 3V and GND each one pin of span 6: recipe Answer 4.",
+    "Net names in the edge table. Row 16 (P10) prints \"COL5R\", while schematic-v221 sheet 2 (J1 pin 16 and the LED matrix) prints \"COLR5\". Rows 27 to 32 (3V) print \"+V_TGT\", the V1 name, while schematic-v221 J1 pins 27, 28 and 32 are on VREG. The page follows the V2.21 schematic.",
+    "Number of pins used by the display. 6: rev-22-page General purpose input/output pins table, GPIO features (F22), the same count as the edge page's V1 table, where P9 is also a display column (F183). 5: edge-connector-page V2 table bolds LEDCOL only on P3, P4, P6, P7 and P10 (F182), its V2 paragraph says \"Pin 9 is no longer jointly shared with the LED display\" (F80), MicroPython starts those five pins in display mode (F56) and CODAL drives five columns (F131). The page follows 5: README rule 3 makes the maker's code win for pin functions, and the V2 table agrees."
+  ],
+  "alsoWorthKnowing": [
+    "V2.21 against V2.00 bill of materials (bom-v221 vs bom-v200): U5 MKL27Z256VFM4 replaced by nRF52820-QDAA-R; added X2 (32 MHz crystal), L1 (10 uH), D74 (TVS), C39, C41, C42, C43, C47, R3 (10K), R6 (4.7R); removed C33, R42, R43, R56; values changed R27 10K to 33K, R50 4.7K to 33K, C20 10uF to 4.7uF, C30 and C34 0.1uF to 4.7uF; U2 part suffix nRF52833-QIAA to nRF52833-QIAA-R; R59 package text changed from 0805 to 0402 with part RC0805JR--07100RL.",
+    "The interface chip can tell hardware revisions apart from the values of R3 and R50 (schematic-v221 sheet 1, \"Interface MCU can differentiate different hardware revisions based on values of R3/R50.\").",
+    "The V2 board can be woken by pulling the combined sensor interrupt on P0.25 low; it is open drain and shared by the nRF52833, the interface chip and the motion sensor (i2c-page Notes).",
+    "The internal I2C bus has strong 1 kOhm pull-ups R51 and R52 for speed (schematic-v221 sheet 3: \"R51 & R52 are strong (1k) pull-ups for speed.\").",
+    "I2C accessories: on SDA, 100 kHz kept working with 1 nF and failed with 2 nF; 400 kHz kept working with 150 pF and failed with 180 pF (i2c-page, Acceptable capacitance for I2C accessories).",
+    "The nRF52833 has a core temperature sensor read by the runtime: -40 C to 105 C, 0.25 C steps, +/-5 C uncalibrated (rev-22-page Temperature sensing table).",
+    "Buttons A and B are debounced in software with a 54 ms period (rev-22-page Buttons table, \"Debounce | (A & B) software debounced, 54ms period\").",
+    "The microphone bias is 33K:1K and the signal is AC-coupled to the input pin (rev-22-page Microphone).",
+    "Inductive loads such as a speaker, motor or piezo wired straight to a pin can exceed the pin voltage limits through back-EMF (edge-connector-page GPIO capabilities > NRF51, NOTE 2; written in the NRF51 section).",
+    "Exposed test points (schematic-page): TP1 U5 boot mode, TP7 USB D+, TP8 USB D-, TP17 battery connector pin 1, TP19 VBUS, TP20 internal I2C SCL, TP21 internal I2C SDA, TP9 and TP10 the lozenge pads. Covered: TP11 and TP12 nRF52833 SWD, TP2 to TP4 interface SWD, TP5 VREG, TP6 GND, TP18 VBUS.",
+    "The schematic notes call the reset button \"Reset/ power\" (schematic-v221 sheet 1) and the back silk shows \"RESET\" with a power symbol (back-assembly-drawing).",
+    "The front drawing labels the buttons A1 and B1, while the schematic designators are SW2 (BTN_A) and SW3 (BTN_B) (front-assembly-drawing; schematic-v221 sheet 2).",
+    "CODAL defines no reset pin for the application: \"#define MICROBIT_PIN_BUTTON_RESET -1\" under \"// Unused\" (codal-microbitio line 283).",
+    "The MicroPython pin module offers RESISTIVE and CAPACITIVE touch modes (micropython-pin lines 211-212); the accessory article says V2 adds capacitive touch on the logo.",
+    "The edge page's nRF52 GPIO table has label slips: the two high-drive \"Voltage Output High\" rows are labelled VOL,HDH and VOL,HDL, and the IOH,HDL / IOH,HDH labels are the reverse of the IOL rows (edge-connector-page GPIO capabilities > nRF52).",
+    "The Nordic nRF52833 product specification (docs.nordicsemi.com) returned HTTP 403 to a scripted request on 2026-11-24; the recipe says not to cite it, so no chip-maker figure is used.",
+    "The rev-22-page Mechanical row links \"2D and 3D CAD drawings\" at microbit-reference-design, which is a different, module-based board; the hardware README says the reference design is not available for V2."
+  ],
+  "leftOut": [
+    "Labels printed beside the small edge strips on the front: no source opened shows any. The front assembly drawing leaves out that silkscreen, and the overview picture labels only the five rings (F184), so `printed` can be sourced for the rings and for no small strip.",
+    "Maximum current per GPIO pin and total GPIO current for the nRF52833: no Foundation page states them. The edge page gives drive currents only, and its 3-pins-in-high-drive note is in the nRF51 (V1) section. The nRF52833 product specification refused scripted requests (HTTP 403), and the recipe forbids citing it. The limits rows should read \"Not specified by the Micro:bit Educational Foundation\".",
+    "Maximum battery voltage on J2 and the regulator's input limit: no source opened states them. The schematic calls J2 a socket \"for 3V battery, e.g. 2x AA\", and the power page's LiPo warning is about V1. The NCP114 datasheet was not opened because the recipe does not list it.",
+    "Pins read at reset (strapping pins): no source names any edge pin as read at start-up. The table gives only start-up direction and pulls.",
+    "Interrupt-capable pins: no source opened lists which edge pins can raise interrupts, so no `interrupt` tag can be sourced.",
+    "Analog input reference and input range: only the 10-bit resolution is stated (rev-22-page).",
+    "Corner radius, notch width and depth, hole diameters other than the rings' 4 mm (F187), and the positions of the logo, the microphone sound hole and the two slots and two small circles near the top edge of the front drawing: none is dimensioned. They must be measured from the drawing and labelled in the README. The overview picture identifies the logo and the sound hole (F185) but gives no dimensions.",
+    "Vertical position of buttons A and B: only their centre lines from the left edge are dimensioned. On the drawing they sit on the 20.96 mm hole line, but no dimension says so.",
+    "Positions of the parts added on V2.21 (X2, L1, C39, C41, C42, C43, C47, R3, R6, D74): no V2.2x assembly drawing exists. The only back drawings are V2.00.",
+    "Heights of back parts other than the speaker (3.00 mm) and the JST socket (5.50 mm). The BOM's \"Speaker magnetic 9mm\" is a size, not a height.",
+    "Board weight: the revision page lists \"Weight | TBC\".",
+    "Where the microphone LED D70 shows on the front: the assembly drawing puts D70 on the back (sheet 2), while the article, the revision page and the overview picture put the indicator on the front beside the sound hole (F124, F185, F186). Nothing opened says how D70's light reaches the front."
+  ],
+  "notesForBuilder": [
+    "PWM limit: README rule 3 makes the maker's code win for PWM. codal-nrf52 shares 4 channels (F83, F84), while the recipe and the edge notes say 3 (F82, F22). Tag `pwm` with `limited: true` on all 19 GPIO pins, and write the tagFootnote number from the coordinator's confirmation. If none comes, use 4 and show 3 under \"Where sources disagree\".",
+    "Button pull-ups are 10 kOhm (schematic R4 and R5, F74; BOM, F75), not the 4K7 the recipe's watch-out repeats. Put 4K7 under \"Where sources disagree\" only.",
+    "Designators: button A is SW2 (left on the front, drawing label A1, BTN_A, P5), button B is SW3 (right, label B1, BTN_B, P11) (F74). Reset is SW1 on the back next to J3 and J2 (F135, F164). Recipe step 15 calls reset SW3, which is wrong.",
+    "P3, P4, P6, P7 and P10 reach the nRF52833 through 105 Ohm resistors (R11, R45, R46, R48, R49) and sit on the LED cathode lines. The edge contact is COLRn (after the resistor), not the chip pin. Display mapping: P4 = column 1 (leftmost on the front), P7 = column 2, P3 = column 3, P6 = column 4, P10 = column 5. ROW1 is the top row (D2 to D10).",
+    "Analog in on P3, P4 and P10 is bracketed in the V2 table and works only with the display off, so give it `limited: true`. P0, P1 and P2 are plain analog and touch pins.",
+    "P9: the V2 table brackets every function and starts it as an output, but V2 sources tie it only to NFC1 (off by default). Do not say P9 drives the display: that is V1 text. P8 and P9 can be NFC pins.",
+    "P19 and P20 carry 4.7 kOhm pull-ups and are the external I2C bus only. Do not repeat the edge page's V1 sentence that the motion sensor shares them.",
+    "Default buses: in CODAL, I2C is SCL P19 / SDA P20 and SPI is SCK P13 / MISO P14 / MOSI P15. The V2 table's bold default function for P13 to P15 is GPIO, so the SPI roles are the code's default pins, not a mode active at boot. Word the SPI note that way. No serial default is on the edge connector: USB serial uses P0.06 and P1.08 to the interface chip.",
+    "Edge header: 40 positions at 1.27 mm, numbered as in schematic J1 (pin 1 = P3 = position 1). Rings P0 2-5, P1 10-13, P2 19-22 (span 4); 3V 27-32 and GND 35-40 (span 6, guard strips included, Answer 4). Check: with position 1 at 1.035 mm from the left edge, the ring centres fall at 4.21, 14.37, 25.80, 37.23 and 47.39 mm, which matches the drawing exactly. Position 40 is then 1.035 mm from the right edge.",
+    "Answer 5: every contact sits on the 6.86 mm ring-centre line. The small strips run from the bottom edge up toward the rings, and their length is not dimensioned.",
+    "Outline: the notches in the bottom edge are centred under the rings, not between them as recipe step 13 says. There is also a 0.127 mm step at each bottom corner. Corner radius and notch size are not dimensioned, so measure them against the 51.60 mm width and label them.",
+    "Front drawing frame for the placement CSV (Answer 1): origin at the bottom-left corner, x to the right, y up, board 51.60 x 42.00 mm. The USB edge is at the top, so `--top up` makes the USB edge -x and the drawing's left (the P3 end) +z. Mirror check: P3 and ring 0 at +z, GND ring at -z, USB at -x.",
+    "tools/positions/table.py, which Answer 1 requires, does not exist in the repository on any branch checked (main checkout on first-build, catalogue worktree). Stop and report before placing parts.",
+    "Back drawings are mirrored. On assembly sheet 2 and the back PNG, the right edge is the front's left edge: x_front = 51.60 - x_back. The three back dimensions are already measured from that edge: J3 25.93 mm, SW1 16.27 mm, J2 7.00 mm, so in front terms J3 is 25.93 mm from the left edge (0.13 mm right of centre). The recipe gives no `--top` or layer rule for the mirrored back drawing in a CSV, so convert to the front frame before typing rows, or ask.",
+    "The assembly PDF (assembly-drawing-pdf) is vector, and the PNGs are taken from it. Its sheet 2 names each back part by designator, which the back PNG does not. Use it to identify and measure back parts at any zoom. Never copy it: it carries an Avnet proprietary-rights notice.",
+    "Several back parts are drawn at about 45 degrees on sheet 2: U2 (nRF52833), U5 (interface chip), SP1 (speaker), X1 (crystal), and U4 (microphone) with D70 beside it. U6 (motion sensor) is square to the board. README Turns: draw them square and say so.",
+    "Lozenge pads (TP10 upper = GND, TP9 lower = 3V/VREG) are on the far right of the back view, which is the left side seen from the front. They are on the same net as the 3V ring.",
+    "The 3V ring is VREG, the regulator output, which feeds every chip directly. Its watch-out needs both voltages: signal pins tolerate VDD + 0.3 V, the nRF52 absolute maximum is 3.9 V, and the LSM303 on the same rail has a 3.6 V absolute maximum. Under \"the safer value wins\", the 3V-rail absolute maximum row is 3.6 V.",
+    "Logic level: 3.3 V on USB (NCP114 3.3 V regulator). On batteries VCOMBINED is \"up to 3V\", so pins run below 3 V. Not 5 V tolerant: VIO max is VDD + 0.3 V.",
+    "Peripheral budget: Answer 2 picks the lowest figure (30 mA), but that sentence pairs it with 270 mA. Do not show 30 + 190 as adding up to 300; give each figure with its own source.",
+    "Appearance from the V2.21 BOM: black solder mask, white silkscreen, ENIG (gold) finish, so mask #1B2333, silk #E9EDF5, pad #D4AF37.",
+    "Single LEDs: D60 red power LED and D61 yellow USB LED (back, either side of the USB socket, driven by the interface chip), and D70 red side-view microphone LED (back, by U4). The recipe's shape table lists only one single LED.",
+    "Part summaries: U5 is the nRF52820 on V2.2x (limited run nRF52833-QDAA, V2.00 KL27). modelNote should say the back interface-chip area is from a V2.00 drawing.",
+    "MicroPython names `pin0`... come from modmicrobit.c (source micropython-modmicrobit), not microbit_pin.c, which the recipe names.",
+    "Link sources as the GitHub pages listed in `sources` (readable pages); the raw files were what the scripts read.",
+    "Schema: the catalogue worktree's src/schema/board.ts has header style `edge`, pin `span` and every shape kind the recipe needs. The main checkout (branch first-build) does not, so build against the catalogue worktree.",
+    "P0 sound: in CODAL, audio goes to P0 by default as well as to the speaker (F180, F181, F127), so whatever is wired to P0 receives the audio PWM signal once audio starts, until a program registers an event handler on P0. Give P0 a Careful warning that says so.",
+    "Display pins: 5 on V2 (P3, P4, P6, P7, P10; F182), not the revision page's 6, which is the V1 count (F22, F183, conflict 13).",
+    "Ring labels: `printed` for the rings is 0, 1, 2, 3V and GND (F184). No source shows a label for any small strip, so those pins get no `printed`.",
+    "Front features: the touch logo is the oval above the display, and the microphone hole with its LED indicator is to the upper right of the display (F185, F186). Measure both from the front drawing and label them in the README; the ring holes are 4 mm (F187)."
+  ],
+  "secondPass": [
+    {
+      "id": "F1",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F2",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F3",
+      "verdict": "confirmed",
+      "note": "Title block read on all 3 sheets of the V2.2.1 PDF: \"DRAWN BY Steve\"; \"Micro:bit Educational Foundation\" is the organisation in the title block, and REVISION reads \"V2.2.1_nRF52820\". The revision part is right; \"drawn by the Micro:bit Educational Foundation\" is not what the title block says. Say \"the Foundation's V2.2.1_nRF52820 schematic\".",
+      "fix": "Dropped 'drawn by'. Re-read the title block on all 3 sheets: DRAWN BY reads 'Steve', the Foundation's name is the organisation heading beside the logo, and REVISION reads 'V2.2.1_nRF52820'. The claim now says 'the Micro:bit Educational Foundation's V2.2.1 schematic'; the locator names the organisation heading and the REVISION field.",
+      "recheck": "Round 1 recheck: rendered the title block of all 3 sheets with pymupdf. The organisation heading beside the micro:bit logo reads 'Micro:bit Educational Foundation', REVISION reads 'V2.2.1_nRF52820' and DRAWN BY reads 'Steve' on every sheet. pypdf's text has 'V2.2.1_nRF52820REVISION' on each page, as the locator says. The claim, value and quote match."
+    },
+    {
+      "id": "F4",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F5",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F6",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F7",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F8",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F9",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F10",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F11",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F12",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F13",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F14",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F15",
+      "verdict": "confirmed",
+      "note": "Quote matches the second Interface table. The designator U5 is not on rev-22-page; it comes from bom-v221 line 27 (F16). The same page says a limited run used the nRF52833-QDAA (F4), so \"is the nRF52820-QDAA\" holds for the modelled V2.21 bill of materials."
+    },
+    {
+      "id": "F16",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F17",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F18",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F19",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F20",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F21",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F22",
+      "verdict": "confirmed",
+      "note": "Quote matches row by row. Note \"6 are used for display or light sensing\" is a V1 count: the V2 table bolds LEDCOL on 5 pins (P3, P4, P6, P7, P10) and the edge page says P9 is no longer shared with the display on V2. Entered under missing as a conflict; the page must not print 6 display pins for V2.",
+      "fix": "Correction round 1, missing item 2: the claim now attributes the counts to the revision page, because its 6 display pins is the V1 count and the page follows 5 (F182, F183, conflict 13). Value, locator and quote unchanged.",
+      "recheck": "Round 1 recheck: rev-22-page, 'General purpose input/output pins' table, 'GPIO features' rows match the quote word for word. The claim now credits the counts to the revision page, which is exact. The 6 against 5 display-pin split is conflict 13."
+    },
+    {
+      "id": "F23",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F24",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F25",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F26",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F27",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F28",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F29",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F30",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F31",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F32",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F33",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F34",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F35",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F36",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F37",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F38",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F39",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F40",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F41",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F42",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F43",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F44",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F45",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F46",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F47",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F48",
+      "verdict": "confirmed",
+      "note": "Confirmed on the rendered sheet 2 and by the PDF's net annotations: J1 pins 1 COLR3, 2 RING0, 6 COLR1, 7 BTN_A, 8 COLR4, 9 COLR2, 10 RING1, 14 GPIO1, 15 GPIO2, 16 COLR5, 17 BTN_B, 18 GPIO4, 19 RING2, 23 SPI_EXT_SCK, 24 SPI_EXT_MISO, 25 SPI_EXT_MOSI, 26 GPIO3, 27/28/32 on VREG (with D71), 33 I2C_EXT_SCL, 34 I2C_EXT_SDA, 35/36/40 ground."
+    },
+    {
+      "id": "F49",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F50",
+      "verdict": "confirmed",
+      "note": "Row reads \"Pitch | 1.27mm, 80 way double sided.\" The mating-connector wording is better backed by edge-connector-page: \"There is an 80 way * 1.27mm pitch double sided PCB connector\" (Connectors and breakouts)."
+    },
+    {
+      "id": "F51",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F52",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F53",
+      "verdict": "confirmed",
+      "note": "Rendered the SVG: board shown rotated with the edge on the right and the red display LEDs visible (front), P3 at the bottom end and GND at the top. Order of all 25 labels matches. Cross-checked against the rev-22-page overview picture, whose front view prints 0, 1, 2, 3V, GND left to right, so P3 is the left end seen from the front."
+    },
+    {
+      "id": "F54",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F55",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F56",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F57",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F58",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F59",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F60",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F61",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F62",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F63",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F64",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F65",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F66",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F67",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F68",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F69",
+      "verdict": "confirmed",
+      "note": "Quote matches; the source heading reads \"pins: P3, P4, P6, P7, P9, P10\" (P9 is V1 text, see conflicts)."
+    },
+    {
+      "id": "F70",
+      "verdict": "confirmed",
+      "note": "Net annotations: R45 COL1/COLR1 (J1 6), R46 COL2/COLR2 (J1 9), R11 COL3/COLR3 (J1 1), R48 COL4/COLR4 (J1 8), R49 COL5/COLR5 (J1 16); LED cathodes on COLRn."
+    },
+    {
+      "id": "F71",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F72",
+      "verdict": "confirmed",
+      "note": "Quote matches. Wording: the note says the LEDs are reverse-biased for light sensing, not the columns."
+    },
+    {
+      "id": "F73",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F74",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F75",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F76",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F77",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F78",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F79",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F80",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F81",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F82",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F83",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F84",
+      "verdict": "confirmed",
+      "note": "codal-nrf52 source/NRF52Pin.cpp lines 363-373 (setAnalogValue): when the pin has no channel yet, the driver always takes channel = (lastUsedChannel + 1) % NRF52PIN_PWM_CHANNEL_MAP_SIZE; it never looks for a free channel. Lines 202-207 (disconnect) mark a released channel -1 but allocation does not reuse it first. So the next channel in turn is taken whether or not one is free: a 5th PWM pin takes the channel of the pin set up 4 allocations earlier, and after one PWM pin is released a new one can still take over a pin that is running. The claim's condition \"no channel is free\" is not in the code.",
+      "fix": "Re-read NRF52Pin.cpp (master). The 'no channel is free' condition is gone: the claim now says the next channel is taken in turn without checking whether it is free, so a new PWM pin can take over a running pin's channel, and that disconnect marks a channel free but allocation never looks for one. Locator gives line numbers; the quote adds the allocation block and the disconnect comment.",
+      "recheck": "Round 1 recheck: codal-nrf52 master source/NRF52Pin.cpp (32,394 bytes). At lines 364-372, a pin with no mapped channel gets channel = (lastUsedChannel + 1) % NRF52PIN_PWM_CHANNEL_MAP_SIZE, and pwmChannelMap[channel] is overwritten without testing its old value. inc/NRF52Pin.h line 44 sets the map size to 4, line 59 starts lastUsedChannel at 3, and line 328 creates the PWM on NRF_PWM0. Lines 202-207 (disconnect) set the released pin's entry to -1. Every quoted line matches. A 5th PWM pin, or a new pin after a release, can be given a channel whose pin is still running."
+    },
+    {
+      "id": "F85",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F86",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F87",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F88",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F89",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F90",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F91",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F92",
+      "verdict": "confirmed",
+      "note": "Sheet 2 render: D71 from VREG to ground beside J1 pins 27, 28, 32; sheet 1 shows U3 OUT on VREG."
+    },
+    {
+      "id": "F93",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F94",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F95",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F96",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F97",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F98",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F99",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F100",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F101",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F102",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F103",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F104",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F105",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F106",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F107",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F108",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F109",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F110",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F111",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F112",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F113",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F114",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F115",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F116",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F117",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F118",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F119",
+      "verdict": "confirmed",
+      "note": "Quote matches sheet 2. The net annotations confirm U6 pin 1 on I2C_INT_SCL, pin 4 on I2C_INT_SDA, INT1_XL (pin 12) to T5 and INT_MAG (pin 7) to T7, both collectors on I2C_INT_INT."
+    },
+    {
+      "id": "F120",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F121",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F122",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F123",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F124",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F125",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F126",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F127",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F128",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F129",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F130",
+      "verdict": "confirmed",
+      "note": "Net annotations: anodes D2..D10 on ROW1 through D42..D50 on ROW5; cathodes D2, D12, D22, D32, D42 on COLR1, and so on to COLR5."
+    },
+    {
+      "id": "F131",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F132",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F133",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F134",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F135",
+      "verdict": "confirmed",
+      "note": "Sheet 1 Reset block: VREG, R19 10k, SW_RESET, SW1 to ground, C19 100nF; U5 pin 6 P0.06 is SW_RESET; \"Reset/ power\" sits in a silkscreen-note box."
+    },
+    {
+      "id": "F136",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F137",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F138",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F139",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F140",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F141",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F142",
+      "verdict": "confirmed",
+      "note": "Sheet 1: LED_PWR, R38 220R, D60 Red; LED_USB, R39 220R, D61 Yellow; U5 pin 14 P0.14 LED_USB, pin 15 P0.15 LED_PWR."
+    },
+    {
+      "id": "F143",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F144",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F145",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F146",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F147",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F148",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F149",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F150",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F151",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F152",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F153",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F154",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F155",
+      "verdict": "confirmed",
+      "note": "Read on the PNG and on assembly PDF sheet 1 zoomed: 4.21 runs from the left board edge to the ring 0 centre line. Ring spacing 10.16, 11.43, 11.43, 10.16 mm equals 8, 9, 9, 8 positions at 1.27 mm, which fits the table's spans with position 1 at 1.035 mm from the left edge."
+    },
+    {
+      "id": "F156",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F157",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F158",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F159",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F160",
+      "verdict": "confirmed",
+      "note": "Zoomed sheet 1: the corner arc ends in a short flat 0.127 mm above the bottom datum line of the notched edge."
+    },
+    {
+      "id": "F161",
+      "verdict": "confirmed",
+      "note": "Notches sit on the 4.21, 14.37, 25.80, 37.23 and 47.39 mm centre lines on both the PNG and PDF sheet 1."
+    },
+    {
+      "id": "F162",
+      "verdict": "confirmed",
+      "note": "Title block: DWG. NO. 1.48, REV 1, SIZE A2, DATE 9/30/2020, Assembly Variant: S. The schematics page says the front image is taken from this PDF and the back image was \"adapted to highlight the test points\"."
+    },
+    {
+      "id": "F163",
+      "verdict": "confirmed",
+      "note": "The sentence on the page is singular (\"The following image of the V2 revision is taken from...\") and sits above the front image only; the back image is introduced as \"The rear view of the device has been adapted to highlight the test points\"."
+    },
+    {
+      "id": "F164",
+      "verdict": "confirmed",
+      "note": "Measured on sheet 2 rendered: the three dimension lines run from the back view's right edge (the front's left edge) to the centres of J3, SW1 and J2; scale 51.60 mm over the board width reproduces 25.93, 16.27 and 7.00 mm."
+    },
+    {
+      "id": "F165",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F166",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F167",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F168",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F169",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F170",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F171",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F172",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F173",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F174",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F175",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F176",
+      "verdict": "confirmed",
+      "note": "The link shows the page text lives in dev-docs. The drawings are there too: the dev-docs tree (GitHub API, main) holds hardware/assets/microbit-v2-assembly-front.png, hardware/assets/microbit-v2-assembly-back.png and static/hardware/assets/Microbit_V2_Assembly.pdf."
+    },
+    {
+      "id": "F177",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F178",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F179",
+      "verdict": "confirmed",
+      "note": "Quote found at the locator and supports the claim as written."
+    },
+    {
+      "id": "F180",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): codal-microbit-v2 master model/MicroBit.cpp (17,163 bytes). source/MicroBit.cpp returns 404, as the linkNote says. Line 93 in the MicroBit constructor reads 'audio(io.P0, io.speaker, adc, io.microphone, io.runmic),'. Line 204 registers onP0ListenerRegisteredEvent for listeners on ID_PIN_P0. Lines 310-314 hold the quoted comment and 'audio.setPinEnabled(false);'. Matches."
+    },
+    {
+      "id": "F181",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): source/MicroBitAudio.cpp (7,527 bytes). The constructor sets 'pinEnabled(true),' at line 42 and 'pin(&pin),' at line 43; speakerEnabled also starts true, at line 41. enable() (lines 131-148) creates the PWM on NRF_PWM1 and calls 'setSpeakerEnabled( speakerEnabled );' and 'setPinEnabled( pinEnabled );' at lines 141-142. Line 186 reads 'pwm->connectPin(speaker, 1);' and line 216 reads 'pwm->connectPin(*pin, 0);'. Matches."
+    },
+    {
+      "id": "F182",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): edge page, first table under 'Pins and signals' (tab V2). Counting data rows after the header, LEDCOL is in <strong> at row 1 (P3, LEDCOL(3)), row 6 (P4, LEDCOL(1)), row 8 (P6, LEDCOL(4)), row 9 (P7, LEDCOL(2)) and row 16 (P10, LEDCOL(5)). Row 15 (P9) reads '(GPIO), (PWM), (UART), (NFC1)' with no LEDCOL, and no other row of the table has LEDCOL. The quoted cells match."
+    },
+    {
+      "id": "F183",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): edge page, second table (tab V1), rows 1, 6, 8, 9, 15 and 16. LEDCOL is in <strong> for P3 (1), P4 (2), P6 (9), P7 (8), P9 (7) and P10 (3). The quoted cells match. The P3, P4, P6, P7 and P10 quotes stop before the cells' trailing '(PWM), (UART)', which changes nothing. 'P9 is a display column only on V1' follows from this row against F182 and the page's own sentence (F80)."
+    },
+    {
+      "id": "F184",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): fetched the PNG (1,077,158 bytes, 2562 x 2064), put it on white and read it by eye. The upper view, marked 'Front', shows 0, 1, 2, 3V and GND from left to right, each on the gold strip under its ring. The callouts 'Edge Connector' and 'External supply / - Regulated 3.3V in or battery out' are as quoted. rev-22-page shows the picture under 'Overview' with alt 'Board overview 2.2' (checked in the page HTML). The picture is a drawing, not a photo. The claim says the picture 'shows' the labels, which is exact."
+    },
+    {
+      "id": "F185",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): same picture, front view, read at full size. 'Touch sensitive logo' points to the gold oval with two dots above the LED matrix. 'Microphone / - LED indicator / - Hole for microphone input' points to a red microphone symbol with a small ringed hole just to its left. Both are to the right of the logo and above the right half of the matrix, which is upper right of the display. Matches."
+    },
+    {
+      "id": "F186",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): rev-22-page, h3 'Microphone', first paragraph matches word for word."
+    },
+    {
+      "id": "F187",
+      "verdict": "confirmed",
+      "note": "Round 1 recheck (new fact): rev-22-page, in the same table as F22, the 'Rings' and 'Pads' rows match word for word. Reading the 5 pads as the 5 rings is supported. The counts match (3 + 2). The edge page says 'There are 25 strips/pins including 5 rings for using with 4mm banana plugs or crocodile clips', and its V1 table names the rings PAD1 to PAD3."
+    }
+  ],
+  "missing": []
+}
