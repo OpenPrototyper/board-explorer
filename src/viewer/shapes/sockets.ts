@@ -1,9 +1,8 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { ShapeKind } from '../../schema/board';
 import { box, roundedRect, slab, tube } from '../geometry';
 import type { Materials } from '../materials';
-import { at, PROUD } from './common';
+import { at, circle, clamp, many, type Place, PROUD, range } from './common';
 import type { Builder } from './index';
 
 /*
@@ -17,12 +16,10 @@ import type { Builder } from './index';
  */
 
 type Pt = [number, number];
-type Place = [number, number, number];
 
 /** Thickness of the dark liner inside a shell. */
 const LINER = 0.04;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
 /** Sheet-metal wall of a shell whose opening is about d by h. */
 const wall = (d: number, h: number) => clamp(0.09 * Math.min(d, h), 0.15, 0.4);
 /**
@@ -30,13 +27,6 @@ const wall = (d: number, h: number) => clamp(0.09 * Math.min(d, h), 0.15, 0.4);
  * half a millimetre it would leave nothing; the opening then keeps at least 0.3 of the size instead.
  */
 const within = (size: number, t: number) => Math.max(size - 2 * t, size * 0.3);
-
-/** Copies of one small geometry at each place, merged into a single mesh (one draw call). */
-function many(make: () => THREE.BufferGeometry, places: Place[], mat: THREE.Material): THREE.Mesh {
-  return new THREE.Mesh(mergeGeometries(places.map(([x, y, z]) => make().translate(x, y, z))), mat);
-}
-
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 function outline(pts: Pt[]): THREE.Shape {
   return new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
@@ -58,10 +48,6 @@ function inset(s: THREE.Shape, e: number): THREE.Shape {
   const half = b.getSize(new THREE.Vector2()).multiplyScalar(0.5);
   const k = Math.min(e, half.x * 0.25, half.y * 0.25);
   return outline(pts.map((p) => [c.x + ((p.x - c.x) * (half.x - k)) / half.x, c.y + ((p.y - c.y) * (half.y - k)) / half.y]));
-}
-
-function circle(r: number, cy: number, n = 20): THREE.Shape {
-  return outline(range(n).map((i) => [r * Math.cos((i / n) * Math.PI * 2), cy + r * Math.sin((i / n) * Math.PI * 2)]));
 }
 
 /**

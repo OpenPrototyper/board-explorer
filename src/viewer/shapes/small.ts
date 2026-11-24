@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { ShapeKind } from '../../schema/board';
 import { box, cylinder, slab } from '../geometry';
 import type { Materials } from '../materials';
-import { at, PROUD } from './common';
+import { at, printLabel, PROUD } from './common';
 import type { Builder } from './index';
 
 /*
@@ -101,11 +101,12 @@ const diode: Builder = ({ w, d, h }, m) => {
 /** Chip fuse: a white body between tinned ends, with a dark printed mark. */
 const fuse: Builder = (s, m) => endCapped(s, m.plasticWhite, m, m.plasticBlack);
 
-/** A plain dark block, for anything the library does not cover. */
-const plainBox: Builder = ({ w, d, h }, m) => {
+/** A plain dark block, for anything the library does not cover, with its label printed on top. */
+const plainBox: Builder = ({ w, d, h, label }, m) => {
   const g = new THREE.Group();
   const min = Math.min(w, d, h);
   g.add(at(slab(w, d, h, min * 0.08, min * 0.04, SEG), m.chipBody));
+  printLabel(g, label, w, d, h, m);
   return g;
 };
 

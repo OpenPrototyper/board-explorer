@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
-import type { ShapeKind } from '../../src/schema/board';
+import { SHAPE_KINDS, type ShapeKind } from '../../src/schema/board';
 import { makeMaterials } from '../../src/viewer/materials';
 import { BUILDERS } from '../../src/viewer/shapes';
+import { labelTexture } from '../../src/viewer/shapes/common';
 
 /** Sockets: a shell with its opening on the +x face. */
 export const SOCKET_KINDS = [
@@ -13,11 +14,25 @@ export const SOCKET_KINDS = [
 export const SMALL_KINDS = [
   'crystal', 'crystal-smd', 'capacitor-can', 'capacitor', 'inductor', 'diode', 'fuse', 'box',
 ] as const satisfies readonly ShapeKind[];
-/** Every kind with a real builder so far; task 4 makes this equal to SHAPE_KINDS. */
-export const DONE_KINDS: readonly ShapeKind[] = [...SOCKET_KINDS, ...SMALL_KINDS];
+/** Chips and modules. */
+export const CHIP_KINDS = [
+  'chip', 'chip-leaded', 'chip-soic', 'chip-dip', 'chip-lid', 'module', 'can', 'antenna', 'regulator',
+] as const satisfies readonly ShapeKind[];
+/** Things you touch, see or hear. */
+export const UI_KINDS = [
+  'button', 'button-side', 'switch', 'led', 'led-rgb', 'display', 'seven-segment', 'speaker', 'microphone', 'camera', 'pad',
+] as const satisfies readonly ShapeKind[];
+/** Every kind with a real builder. */
+export const DONE_KINDS: readonly ShapeKind[] = [...SOCKET_KINDS, ...SMALL_KINDS, ...CHIP_KINDS, ...UI_KINDS];
 
 /** A plugged-from-the-front socket; `ufl` is plugged from above and `jumper` has no opening. */
 const FRONT_OPENING = SOCKET_KINDS.filter((k) => k !== 'ufl' && k !== 'jumper');
+/** Lie flat on the board face, whatever height they are given: exempt from the height check only. */
+const FLAT: readonly ShapeKind[] = ['antenna', 'pad'];
+/** Parts a board carries many of, held to the small-part budget. */
+const SMALL_BUDGET: readonly ShapeKind[] = [...SMALL_KINDS, 'led', 'led-rgb', 'pad', 'button', 'button-side', 'switch', 'microphone'];
+/** Everything else is held to the whole-part budget. */
+const PART_BUDGET = DONE_KINDS.filter((k) => !SMALL_BUDGET.includes(k));
 
 const mats = makeMaterials(
   { mask: '#1B2333', silk: '#FFFFFF', pad: '#C3CBD8' },
@@ -39,28 +54,45 @@ function triangles(g: THREE.Object3D): number {
   }, 0);
 }
 
-function expectFills(g: THREE.Group, s: { w: number; d: number; h: number }) {
+function expectFills(g: THREE.Group, s: { w: number; d: number; h: number }, kind: ShapeKind) {
   const b = new THREE.Box3().setFromObject(g);
   expect(b.min.y).toBeGreaterThanOrEqual(-1e-6);
   expect(b.max.x - b.min.x).toBeGreaterThan(s.w * 0.8);  expect(b.max.x - b.min.x).toBeLessThan(s.w * 1.2 + 0.5);
   expect(b.max.z - b.min.z).toBeGreaterThan(s.d * 0.8);  expect(b.max.z - b.min.z).toBeLessThan(s.d * 1.2 + 0.5);
-  expect(b.max.y).toBeGreaterThan(s.h * 0.8);            expect(b.max.y).toBeLessThan(s.h * 1.2 + 0.5);
+  if (!FLAT.includes(kind)) expect(b.max.y).toBeGreaterThan(s.h * 0.8);
+  expect(b.max.y).toBeLessThan(s.h * 1.2 + 0.5);
 }
 
 describe('shape builders', () => {
+  it('has a real builder for every shape name', () => {
+    expect(DONE_KINDS.slice().sort()).toEqual(SHAPE_KINDS.slice().sort());
+    // No name falls back to another name's builder.
+    expect(new Set(SHAPE_KINDS.map((k) => BUILDERS[k])).size).toBe(SHAPE_KINDS.length);
+  });
+
   it.each(DONE_KINDS)('%s fills its box and faces +x', (kind) => {
     const g = BUILDERS[kind](SIZES, mats);
     const b = new THREE.Box3().setFromObject(g);
     expect(b.min.y).toBeGreaterThanOrEqual(-1e-6);
     expect(b.max.x - b.min.x).toBeGreaterThan(SIZES.w * 0.8);  expect(b.max.x - b.min.x).toBeLessThan(SIZES.w * 1.2 + 0.5);
     expect(b.max.z - b.min.z).toBeGreaterThan(SIZES.d * 0.8);  expect(b.max.z - b.min.z).toBeLessThan(SIZES.d * 1.2 + 0.5);
-    expect(b.max.y).toBeGreaterThan(SIZES.h * 0.8);            expect(b.max.y).toBeLessThan(SIZES.h * 1.2 + 0.5);
+    if (!FLAT.includes(kind)) expect(b.max.y).toBeGreaterThan(SIZES.h * 0.8);
+    expect(b.max.y).toBeLessThan(SIZES.h * 1.2 + 0.5);
     let meshes = 0; g.traverse((o) => { if ((o as THREE.Mesh).isMesh) meshes++; });
     expect(meshes).toBeGreaterThan(0);
   });
 
   it.each(DONE_KINDS)('%s has no fixed size: it fills a tiny box and a big one', (kind) => {
-    for (const s of [{ w: 2.4, d: 1.6, h: 1.1 }, { w: 21, d: 16, h: 13.5 }]) expectFills(BUILDERS[kind](s, mats), s);
+    for (const s of [{ w: 2.4, d: 1.6, h: 1.1 }, { w: 21, d: 16, h: 13.5 }]) expectFills(BUILDERS[kind](s, mats), s, kind);
+  });
+
+  it.each(FLAT)('%s lies flat on the board face whatever height it is given', (kind) => {
+    for (const h of [0, 0.035, 4]) {
+      const b = new THREE.Box3().setFromObject(BUILDERS[kind]({ ...SIZES, h }, mats));
+      expect(b.min.y).toBeGreaterThanOrEqual(-1e-6);
+      expect(b.max.y).toBeGreaterThan(0);
+      expect(b.max.y).toBeLessThan(0.1);
+    }
   });
 
   it.each(DONE_KINDS)('%s is centred on its footprint', (kind) => {
@@ -76,12 +108,59 @@ describe('shape builders', () => {
     }
   });
 
-  it.each(SOCKET_KINDS)('%s stays under 2000 triangles', (kind) => {
+  it.each(PART_BUDGET)('%s stays under 2000 triangles', (kind) => {
     expect(triangles(BUILDERS[kind](SIZES, mats))).toBeLessThan(2000);
   });
 
-  it.each(SMALL_KINDS)('%s stays under 500 triangles', (kind) => {
+  it.each(SMALL_BUDGET)('%s stays under 500 triangles', (kind) => {
     expect(triangles(BUILDERS[kind](SIZES, mats))).toBeLessThan(500);
+  });
+
+  it.each(['chip', 'chip-leaded', 'chip-soic', 'chip-lid'] as const)('%s keeps to the budget at a big size', (kind) => {
+    // Legs and pads are counted from the size, so a big package must not grow past the budget.
+    expect(triangles(BUILDERS[kind]({ w: 28, d: 28, h: 3 }, mats))).toBeLessThan(2000);
+  });
+
+  it.each(['led', 'led-rgb'] as const)('%s shows its light through the shared lens', (kind) => {
+    expect(meshesOf(BUILDERS[kind](SIZES, mats)).some((mesh) => mesh.material === mats.lens)).toBe(true);
+  });
+
+  it.each(['display', 'camera'] as const)('%s has glass on top', (kind) => {
+    const glass = meshesOf(BUILDERS[kind](SIZES, mats)).filter((mesh) => mesh.material === mats.glass);
+    expect(glass.length).toBeGreaterThan(0);
+    const top = Math.max(...glass.map((mesh) => new THREE.Box3().setFromObject(mesh).max.y));
+    expect(top).toBeGreaterThan(SIZES.h * 0.9);
+  });
+
+  it('button-side has its cap on the +x face', () => {
+    const g = BUILDERS['button-side'](SIZES, mats);
+    g.updateMatrixWorld(true);
+    const reach = (z: number) => {
+      const ray = new THREE.Raycaster(new THREE.Vector3(50, SIZES.h / 2, z), new THREE.Vector3(-1, 0, 0));
+      return ray.intersectObject(g, true)[0]!.point.x;
+    };
+    // The cap in the middle of the face stands out further than the body beside it.
+    expect(reach(0)).toBeGreaterThan(reach(SIZES.d * 0.45) + SIZES.w * 0.05);
+  });
+
+  it('speaker has an open sound hole whose wall faces into it', () => {
+    const g = BUILDERS.speaker(SIZES, mats);
+    g.updateMatrixWorld(true);
+    // Straight down the middle, the first thing met is the bottom of the hole, well below the top.
+    const down = new THREE.Raycaster(new THREE.Vector3(0, 50, 0), new THREE.Vector3(0, -1, 0)).intersectObject(g, true)[0]!;
+    expect(down.point.y).toBeLessThan(SIZES.h * 0.8);
+    // From inside the hole, sideways: front-side raycasting only meets a wall that faces the ray.
+    const side = new THREE.Raycaster(new THREE.Vector3(0, SIZES.h * 0.75, 0), new THREE.Vector3(1, 0, 0)).intersectObject(g, true)[0];
+    expect(side).toBeDefined();
+    expect(side!.point.x).toBeLessThan(SIZES.w * 0.2);
+  });
+
+  it('switch has a slot along x for its slider', () => {
+    const g = BUILDERS.switch(SIZES, mats);
+    const top = meshesOf(g).map((mesh) => new THREE.Box3().setFromObject(mesh)).sort((a, b) => b.max.y - a.max.y)[0]!;
+    // The slider is the highest thing, and it sits off-centre along x: it has somewhere to move to.
+    expect(Math.abs(top.min.x + top.max.x) / 2).toBeGreaterThan(SIZES.w * 0.05);
+    expect(Math.abs(top.min.z + top.max.z) / 2).toBeLessThan(1e-6);
   });
 
   /*
@@ -111,5 +190,64 @@ describe('shape builders', () => {
     // Somewhere the front goes deep into the part, and right behind that spot the back is closed.
     expect(deepest.front).toBeGreaterThan(SIZES.w * 0.15);
     expect(deepest.back).toBeLessThan(SIZES.w * 0.15);
+  });
+});
+
+/** Just enough of a browser canvas for the label helper to draw on. */
+function fakeDocument() {
+  const drawn: string[] = [];
+  const ctx = {
+    font: '', fillStyle: '', textAlign: '', textBaseline: '',
+    clearRect() {}, save() {}, restore() {}, translate() {},
+    fillText(t: string) { drawn.push(t); },
+    measureText(t: string) { return { width: t.length * (Number(/(\d+(\.\d+)?)px/.exec(this.font)?.[1]) || 10) * 0.6 }; },
+  };
+  return { drawn, document: { createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) } };
+}
+
+/** Kinds that print their `label` on a flat top. */
+const LABELLED = [
+  'chip', 'chip-leaded', 'chip-soic', 'chip-dip', 'chip-lid', 'module', 'can', 'regulator', 'display', 'box',
+] as const satisfies readonly ShapeKind[];
+
+describe('printed labels', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('labelTexture gives null where there is no canvas, as in Node', () => {
+    expect(labelTexture('ESP32', 10, 4, '#FFFFFF')).toBeNull();
+  });
+
+  it.each(LABELLED)('%s builds without its label where there is no canvas', (kind) => {
+    const plain = meshesOf(BUILDERS[kind](SIZES, mats)).length;
+    expect(meshesOf(BUILDERS[kind]({ ...SIZES, label: 'ESP32' }, mats))).toHaveLength(plain);
+  });
+
+  it('labelTexture draws the text in sRGB at about 24 px per mm, never over 1024 px', () => {
+    const fake = fakeDocument();
+    vi.stubGlobal('document', fake.document);
+    const tex = labelTexture('ESP32', 10, 4, '#FFFFFF')!;
+    expect(tex).toBeInstanceOf(THREE.CanvasTexture);
+    expect(tex.colorSpace).toBe(THREE.SRGBColorSpace);
+    expect([tex.image.width, tex.image.height]).toEqual([240, 96]);
+    expect(fake.drawn).toEqual(['ESP32']);
+    const big = labelTexture('X', 80, 20, '#FFFFFF')!;
+    expect([big.image.width, big.image.height]).toEqual([1024, 256]);
+  });
+
+  it.each(LABELLED)('%s prints its label flat on its top where there is a canvas', (kind) => {
+    vi.stubGlobal('document', fakeDocument().document);
+    const plain = meshesOf(BUILDERS[kind](SIZES, mats));
+    const g = BUILDERS[kind]({ ...SIZES, label: 'ESP32' }, mats);
+    const labels = meshesOf(g).filter((mesh) => (mesh.material as THREE.MeshStandardMaterial).map instanceof THREE.CanvasTexture);
+    expect(meshesOf(g)).toHaveLength(plain.length + 1);
+    expect(labels).toHaveLength(1);
+    const b = new THREE.Box3().setFromObject(labels[0]!);
+    expect(b.max.y - b.min.y).toBeLessThan(1e-6);
+    expect(b.min.y).toBeGreaterThan(SIZES.h * 0.75);
+    expect(b.max.y).toBeCloseTo(new THREE.Box3().setFromObject(g).max.y, 1);
+    expect(b.max.x).toBeLessThanOrEqual(SIZES.w / 2);
+    expect(b.max.z).toBeLessThanOrEqual(SIZES.d / 2);
+    // Its material is the label's own, named so the viewer can dispose of it and its texture.
+    expect((labels[0]!.material as THREE.Material).name).toBe('label');
   });
 });
