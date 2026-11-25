@@ -51,7 +51,7 @@ describe('format additions', () => {
   });
   it('exports the closed lists', () => {
     expect(SHAPE_KINDS).toHaveLength(47);
-    expect(HEADER_STYLES).toHaveLength(10);
+    expect(HEADER_STYLES).toHaveLength(11);
     expect(SHAPE_KINDS).toContain('usb-micro');
   });
 });
