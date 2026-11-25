@@ -275,14 +275,18 @@ confirm is fixed or removed. A board is not done until this pass comes back clea
 
 ## 8. Checks, commit, and when to stop
 
+Builders work in `wip/boards/<id>/` while other builders work beside them, so they run only the
+one-board check, which is safe in parallel:
+
 ```
-npm run board:check -- <id>    validates, builds the pages, saves screenshots
-npm test
+npm run board:validate -- <id> --dir wip/boards/<id>
 ```
 
-Look at the screenshots. Do the mirror check. Then make one commit that adds `boards/<id>/`
-and nothing else, with the message `board: add <name>` and the co-author trailer the task
-gives you. Do not push and do not deploy; the coordinator does both.
+Run nothing that builds the site (`npm run build`, `npm test`, `npm run test:e2e`,
+`board:check`) and do not commit. The coordinator moves a finished, reviewed folder to
+`boards/<id>/`, runs `npm run board:check -- <id>` (it builds the pages and saves screenshots;
+one run at a time), looks at the screenshots, does the mirror check, and makes one commit that
+adds `boards/<id>/` and nothing else, with the message `board: add <name>`.
 
 Stop and report, without committing, when: a pin cannot be sourced; sources disagree and the
 recipe does not rank them; a needed document cannot be opened; the data format cannot express

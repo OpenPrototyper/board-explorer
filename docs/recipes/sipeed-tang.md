@@ -101,7 +101,7 @@ Geometry:
 17. Run `tools/positions/table.py <board>.csv --board <edges_bbox width> <edges_bbox height> --top <edge where J1 sits>`. For the 9K that is `--top left`.
 18. Rasterise the dimension drawing and read outline, row spacing, pitch and hole sizes. Compare with the iBOM and record every difference as a conflict.
 19. Extract the STEP in scratch and run `tools/positions/step.py <file>.step --top <edge where the USB-C socket sits>`. Take each part's height from it; label any other height an estimate.
-20. After `npm run board:check -- <id>`, compare the result with the anchors under Geometry and do the mirror check against the pinout image: pin 1 of J5 and J6, and the USB-C socket.
+20. After `npm run board:validate -- <id> --dir wip/boards/<id>`, compare the positions with the anchors under Geometry and do the mirror check against the pinout image: pin 1 of J5 and J6, and the USB-C socket.
 
 ## Geometry
 
