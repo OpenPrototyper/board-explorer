@@ -1,0 +1,521 @@
+{
+  "id": "lolin-d1-mini",
+  "name": "LOLIN D1 mini",
+  "maker": "lolin",
+  "families": ["esp8266"],
+  "kind": "mcu",
+  "variant": "V4.0.0 (USB-C)",
+  "summary": "A small Wi-Fi board built around Espressif's ESP8266EX chip, with 4 MB of flash. One USB-C cable powers it and uploads your code.",
+  "aliases": ["D1 mini", "WEMOS D1 mini", "LOLIN D1 mini V4", "D1 mini V4.0.0", "ESP8266 D1 mini"],
+  "facts": [
+    { "label": "3.3 V logic", "src": ["lolin-d1-mini-page"] },
+    { "label": "Wi-Fi 802.11 b/g/n", "src": ["esp8266ex-datasheet"] },
+    { "label": "4 MB flash", "src": ["lolin-d1-mini-page"] },
+    { "label": "USB-C", "src": ["lolin-d1-mini-page"] },
+    { "label": "16 header pins", "src": ["lolin-d1-mini-v4-schematic"] },
+    { "label": "LOLIN I2C port", "src": ["lolin-d1-mini-page"] }
+  ],
+  "cardFacts": ["3.3 V logic", "Wi-Fi", "USB-C"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": ["wifi"],
+    "shape": [],
+    "core": "Tensilica L106",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B4F8F", "silk": "#E9EDF5", "pad": "#D4AF37" },
+  "size": { "x": 34.3, "z": 25.4, "t": 1.6 },
+  "outline": {
+    "type": "polygon",
+    "points": [
+      [-13.15, 12.7], [-14.185, 12.564], [-15.15, 12.164], [-15.978, 11.528], [-16.614, 10.7], [-17.014, 9.735], [-17.15, 8.7],
+      [-17.15, -8.7], [-17.014, -9.735], [-16.614, -10.7], [-15.978, -11.528], [-15.15, -12.164], [-14.185, -12.564], [-13.15, -12.7],
+      [16.15, -12.7], [16.409, -12.666], [16.65, -12.566], [16.857, -12.407], [17.016, -12.2], [17.116, -11.959], [17.15, -11.7],
+      [17.15, 9.802], [17.116, 10.061], [17.016, 10.302], [16.857, 10.509], [16.65, 10.668], [16.409, 10.768], [16.15, 10.802],
+      [10.352, 10.802], [9.448, 12.7]
+    ]
+  },
+  "headers": [
+    {
+      "id": "j2",
+      "label": "J2",
+      "title": "Left side, header J2",
+      "axis": "x",
+      "origin": { "x": -9.446, "z": 11.436 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "rst", "name": "RST", "type": "I", "category": "control",
+          "functions": ["Reset", "EXT_RSTB"],
+          "note": "Pull it low to restart the board. The reset button pulls it low, and so does the USB-to-serial chip's auto-reset, which restarts the board by itself when an upload begins. {lolin-d1-mini-v4-schematic}",
+          "sharedWith": ["reset-button", "sleep-jumper"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-photo-bottom"]
+        },
+        {
+          "id": "a0", "name": "A0", "code": "A0", "type": "I", "category": "analog",
+          "functions": ["Analog input"],
+          "warning": { "level": "careful", "text": "Takes 0 to 3.2 V, a little less than the board's own 3.3 V. {lolin-d1-mini-page}" },
+          "note": "A 220 kΩ and 100 kΩ divider scales it down to the 0 to 1.0 V the chip's TOUT pin reads. {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet} Because that divider is always connected, `ESP.getVcc()` cannot measure the supply voltage on this board. {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet} {arduino-esp8266-reference}",
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-page", "lolin-d1-mini-v4-schematic", "esp8266ex-datasheet", "arduino-esp8266-common", "arduino-esp8266-reference"]
+        },
+        {
+          "id": "d0", "name": "D0", "printed": "16", "code": "16", "type": "I/O", "category": "digital",
+          "functions": ["GPIO16", "XPD_DCDC", "Deep-sleep wakeup"],
+          "note": "It cannot trigger an interrupt or use `INPUT_PULLUP`. {arduino-esp8266-reference} Bridge the SLEEP jumper so it can wake the board from deep sleep. {lolin-d1-mini-v4-schematic} {lolin-d1-mini-v4-photo-bottom} {esp8266ex-datasheet}",
+          "sharedWith": ["sleep-jumper"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-reference", "lolin-d1-mini-v4-schematic", "esp8266ex-datasheet"]
+        },
+        {
+          "id": "d5", "name": "D5", "printed": "14", "code": "14", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO14", "MTMS", "HSPI_CLK"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-common", "arduino-esp8266-reference", "esp8266ex-datasheet"]
+        },
+        {
+          "id": "d6", "name": "D6", "printed": "12", "code": "12", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO12", "MTDI", "HSPI_MISO"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-common", "arduino-esp8266-reference", "esp8266ex-datasheet"]
+        },
+        {
+          "id": "d7", "name": "D7", "printed": "13", "code": "13", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO13", "MTCK", "HSPI_MOSI", "UART0_CTS"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-common", "arduino-esp8266-reference", "esp8266ex-datasheet"]
+        },
+        {
+          "id": "d8", "name": "D8", "printed": "15", "code": "15", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Chip select", "signal": "SS", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO15", "MTDO", "HSPI_CS", "UART0_RTS"],
+          "warning": { "level": "careful", "text": "Read at start-up: it must be low then, or the chip starts in a mode that does not run your code. {esptool-boot-mode-esp8266} {arduino-esp8266-boards-doc}" },
+          "note": "The board pulls it low with 12 kΩ. {lolin-d1-mini-v4-schematic}",
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-common", "arduino-esp8266-reference", "esp8266ex-datasheet", "esptool-boot-mode-esp8266", "arduino-esp8266-boards-doc", "lolin-d1-mini-v4-schematic"]
+        },
+        {
+          "id": "3v3", "name": "3V3", "type": "P", "category": "power",
+          "functions": ["3.3 V supply"],
+          "note": "Output of the 3.3 V regulator, which also powers the ESP8266EX, the flash memory and the USB-to-serial chip. {lolin-d1-mini-v4-schematic}",
+          "sharedWith": ["regulator"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-photo-bottom"]
+        }
+      ]
+    },
+    {
+      "id": "j3",
+      "label": "J3",
+      "title": "Right side, header J3",
+      "axis": "x",
+      "origin": { "x": -9.446, "z": -11.424 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "tx", "name": "TX", "code": "1", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO1", "U0TXD", "SPI_CS1"],
+          "warning": { "level": "careful", "text": "Wired straight to the USB-to-serial chip's receive input, and GPIO1 reaches it through 470 Ω; it must not be pulled low while the board powers up. {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet}" },
+          "note": "Your Serial messages go out on this pin, GPIO1. {arduino-esp8266-reference} With the board's 26 MHz crystal, start-up messages come out here at 74880 baud, that is 74880 bits per second. {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet}",
+          "sharedWith": ["usb-serial"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-schematic", "arduino-esp8266-pins", "arduino-esp8266-reference", "arduino-esp8266-common", "esp8266ex-datasheet"]
+        },
+        {
+          "id": "rx", "name": "RX", "code": "3", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "RX", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO3", "U0RXD"],
+          "warning": { "level": "careful", "text": "The USB-to-serial chip's transmit line drives this pin, and your uploads arrive on it. {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet}" },
+          "note": "Serial reads its incoming messages on this pin, GPIO3. {arduino-esp8266-reference}",
+          "sharedWith": ["usb-serial"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-schematic", "arduino-esp8266-pins", "arduino-esp8266-reference", "arduino-esp8266-common", "esp8266ex-datasheet"]
+        },
+        {
+          "id": "d1", "name": "D1", "printed": "5", "code": "5", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO5"],
+          "warning": { "level": "careful", "text": "Also wired to the LOLIN I2C port, so a device plugged in there shares this pin. {lolin-d1-mini-v4-schematic}" },
+          "note": "Same pin as SCL on the LOLIN I2C port. {lolin-d1-mini-v4-schematic} D1 is GPIO5, not GPIO1. {arduino-esp8266-pins}",
+          "sharedWith": ["i2c-socket"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-libraries", "arduino-esp8266-reference", "arduino-esp8266-common", "lolin-d1-mini-v4-schematic", "esp8266ex-datasheet"]
+        },
+        {
+          "id": "d2", "name": "D2", "printed": "4", "code": "4", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO4"],
+          "warning": { "level": "careful", "text": "Also wired to the LOLIN I2C port, so a device plugged in there shares this pin. {lolin-d1-mini-v4-schematic}" },
+          "note": "Same pin as SDA on the LOLIN I2C port. {lolin-d1-mini-v4-schematic}",
+          "sharedWith": ["i2c-socket"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-libraries", "arduino-esp8266-reference", "arduino-esp8266-common", "lolin-d1-mini-v4-schematic", "esp8266ex-datasheet"]
+        },
+        {
+          "id": "d3", "name": "D3", "printed": "0", "code": "0", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO0", "SPI_CS2"],
+          "warning": { "level": "careful", "text": "Read at start-up: held low, the chip waits for an upload instead of running your code. {esptool-boot-mode-esp8266}" },
+          "note": "The board pulls it high with 12 kΩ. {lolin-d1-mini-v4-schematic} To start an upload, the USB-to-serial chip pulls it low through a transistor pair. {lolin-d1-mini-v4-schematic}",
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-reference", "arduino-esp8266-common", "esp8266ex-datasheet", "esptool-boot-mode-esp8266", "lolin-d1-mini-v4-schematic"]
+        },
+        {
+          "id": "d4", "name": "D4", "printed": "2", "code": "2", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit, Serial1", "signal": "TX1", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO2", "UART TX during flash programming"],
+          "warning": { "level": "careful", "text": "Read at start-up, when it must be high, and it also drives the on-board LED, which lights when the pin is low. {esptool-boot-mode-esp8266} {lolin-d1-mini-v4-schematic}" },
+          "note": "The board pulls it high with 12 kΩ. {lolin-d1-mini-v4-schematic} `LED_BUILTIN` in code is this pin. {arduino-esp8266-pins}",
+          "sharedWith": ["led"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-pins", "arduino-esp8266-reference", "arduino-esp8266-common", "esp8266ex-datasheet", "esptool-boot-mode-esp8266", "lolin-d1-mini-v4-schematic"]
+        },
+        {
+          "id": "gnd", "name": "G", "printed": "GND", "type": "G", "category": "ground",
+          "functions": ["Ground"],
+          "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-photo-bottom", "lolin-d1-mini-v3-page"]
+        },
+        {
+          "id": "vbus", "name": "5V", "printed": "VBUS", "type": "P", "category": "power",
+          "functions": ["USB 5 V"],
+          "warning": { "level": "careful", "text": "Wired straight to the USB-C socket's 5 V with no diode or fuse, so anything on this pin is joined to the USB cable's 5 V. {lolin-d1-mini-v4-schematic}" },
+          "note": "Feeds the 3.3 V regulator. {lolin-d1-mini-v4-schematic}",
+          "sharedWith": ["usb", "regulator"],
+          "src": ["lolin-d1-mini-v3-page", "lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-photo-bottom", "lolin-d1-mini-v4-pinout"]
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "label": "P1",
+      "title": "LOLIN I2C port P1",
+      "axis": "x",
+      "origin": { "x": 11.951, "z": -7.599 },
+      "pitch": 1.0,
+      "step": 1,
+      "style": "socket",
+      "pins": [
+        {
+          "id": "i2c-gnd", "name": "GND", "type": "G", "category": "ground",
+          "functions": ["Ground"],
+          "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-pinout"]
+        },
+        {
+          "id": "i2c-sda", "name": "SDA", "code": "4", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO4"],
+          "note": "Same pin as D2. {lolin-d1-mini-v4-schematic}",
+          "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-pinout", "arduino-esp8266-pins", "arduino-esp8266-reference", "arduino-esp8266-common"]
+        },
+        {
+          "id": "i2c-scl", "name": "SCL", "code": "5", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["GPIO5"],
+          "note": "Same pin as D1. {lolin-d1-mini-v4-schematic}",
+          "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-pinout", "arduino-esp8266-pins", "arduino-esp8266-reference", "arduino-esp8266-common"]
+        },
+        {
+          "id": "i2c-3v3", "name": "3V3", "type": "P", "category": "power",
+          "functions": ["3.3 V supply"],
+          "note": "Same as the 3V3 pin, so your device gets 3.3 V. {lolin-d1-mini-v4-schematic}",
+          "sharedWith": ["regulator"],
+          "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-pinout"]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    { "x": -13.855, "z": 10.201, "d": 2.0 },
+    { "x": -13.855, "z": -10.197, "d": 2.0 }
+  ],
+  "pinIntro": "Pin names follow LOLIN's pin table. {lolin-d1-mini-v3-page} V4.0.0 does not print the names D0 to D8: its underside shows each pin's GPIO number instead, and that number is what you type in code. {lolin-d1-mini-v4-photo-bottom} {arduino-esp8266-reference} D1 is GPIO5, so `digitalWrite(5, HIGH)` sets D1, and the names D0 to D8 work in code too. {arduino-esp8266-pins} I2C and SPI pins are the Arduino core's defaults, and `Wire.begin(sda, scl)` moves I2C to other pins. {arduino-esp8266-libraries} Every pin from D0 to D8, TX and RX can do PWM, which switches a pin on and off fast to dim an LED, for example. {arduino-esp8266-reference} All of them except D0 can trigger an interrupt, which runs a function of yours the moment the pin changes. {arduino-esp8266-reference} {arduino-esp8266-common}",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "All of the IO pins run at 3.3 V {lolin-d1-mini-page}. Espressif allows at most 3.6 V on an input, so a 5 V signal is above that limit {esp8266ex-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "vbus-usb",
+      "title": "The 5V pin is the USB cable's 5 V",
+      "text": "The 5V pin, printed VBUS on the board, is wired straight to the USB-C socket's 5 V, with no diode or fuse between them {lolin-d1-mini-v4-photo-bottom} {lolin-d1-mini-v4-schematic}. So a supply on the 5V pin is connected to your computer's USB port whenever the cable is in. The V3.0.0 board had a fuse and a diode there {lolin-d1-mini-v3-schematic}. LOLIN gives no input range for this pin.",
+      "badge": "power",
+      "pins": ["vbus"]
+    },
+    {
+      "id": "read-at-start",
+      "title": "Four pins matter at start-up",
+      "text": "D3, D4 and D8 tell the chip how to start: D8 must be low, D4 high, and D3 low makes it wait for an upload {esptool-boot-mode-esp8266}. The board holds them the right way with 12 kΩ resistors {lolin-d1-mini-v4-schematic}. A button, sensor or module that pulls one the other way at power-up stops your code running {esptool-boot-mode-esp8266}. TX must not be pulled low at power-up either {esp8266ex-datasheet}.",
+      "badge": "careful",
+      "pins": ["d3", "d4", "d8", "tx"]
+    },
+    {
+      "id": "a0-range",
+      "title": "A0 reads 0 to 3.2 V",
+      "text": "A0 is the only analog input, and it takes 0 to 3.2 V {lolin-d1-mini-page}. A divider on the board brings 3.2 V down to the 1.0 V the chip measures {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet}. Calling `analogRead()` too often stops Wi-Fi working {arduino-esp8266-reference}.",
+      "badge": "analog",
+      "pins": ["a0"]
+    },
+    {
+      "id": "usb-serial-pins",
+      "title": "TX and RX are the USB link",
+      "text": "TX and RX are wired to the USB-to-serial chip, so the same lines carry your uploads and your Serial messages {lolin-d1-mini-v4-schematic} {arduino-esp8266-reference}. `Serial.swap()` moves Serial to GPIO15 for sending and GPIO13 for receiving, which are D8 and D7 {arduino-esp8266-reference} {arduino-esp8266-pins}.",
+      "badge": "careful",
+      "pins": ["tx", "rx"]
+    },
+    {
+      "id": "d0-different",
+      "title": "D0 works differently",
+      "text": "D0 cannot trigger an interrupt, which runs a function of yours the moment a pin changes {arduino-esp8266-reference}. It also cannot use `INPUT_PULLUP`, the setting that holds an unconnected input high: in code it can be `INPUT`, `OUTPUT` or `INPUT_PULLDOWN_16` {arduino-esp8266-reference}. LOLIN says it cannot do I2C or one-wire either {lolin-d1-mini-page}. It is the pin that wakes the chip from deep sleep, a power-saving mode: bridge the SLEEP jumper on the underside to join it to RST {lolin-d1-mini-v4-schematic} {lolin-d1-mini-v4-photo-bottom} {arduino-esp8266-libraries}.",
+      "badge": "note",
+      "pins": ["d0", "rst"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Voltage on any signal pin", "unit": "V", "src": ["esp8266ex-datasheet"], "note": "Not specified by Espressif. The ESP8266EX datasheet has no absolute-maximum table; the table below gives 3.6 V as the highest input voltage." },
+      { "parameter": "Current out of all signal pins together", "unit": "mA", "src": ["esp8266ex-datasheet"], "note": "Not specified by Espressif." }
+    ],
+    "recommended": [
+      { "parameter": "Voltage on the 3V3 line, for the ESP8266EX", "min": "2.5", "typ": "3.3", "max": "3.6", "unit": "V", "src": ["esp8266ex-datasheet", "lolin-d1-mini-page", "lolin-d1-mini-v4-schematic"], "note": "Espressif's working range for the chip. On this board the 3V3 line is the regulator's output, and LOLIN gives only 3.3 V for the board." },
+      { "parameter": "Supply on the 5V pin", "unit": "V", "src": ["lolin-d1-mini-v4-schematic"], "note": "Not specified by LOLIN. The 5V pin is the USB-C socket's 5 V." },
+      { "parameter": "Input voltage read as high", "min": "0.75 × VIO", "max": "3.6", "unit": "V", "src": ["esp8266ex-datasheet"], "note": "Espressif gives these limits as fractions of VIO, and its datasheet does not say what VIO is." },
+      { "parameter": "Input voltage read as low", "min": "−0.3", "max": "0.25 × VIO", "unit": "V", "src": ["esp8266ex-datasheet"] },
+      { "parameter": "Voltage on A0", "min": "0", "max": "3.2", "unit": "V", "src": ["lolin-d1-mini-page", "lolin-d1-mini-v4-schematic", "esp8266ex-datasheet"], "note": "A 220 kΩ and 100 kΩ divider brings this down to the chip's own 0 to 1.0 V range." },
+      { "parameter": "Current the chip draws while sending over Wi-Fi", "typ": "170", "unit": "mA", "src": ["esp8266ex-datasheet"], "note": "802.11b at +17 dBm, measured by Espressif at 3.0 V and 25 °C." },
+      { "parameter": "Operating temperature of the ESP8266EX", "min": "−40", "max": "125", "unit": "°C", "src": ["esp8266ex-datasheet"], "note": "For the ESP8266EX only. LOLIN gives no range for the board or its other parts." }
+    ],
+    "drive": [
+      { "parameter": "Most current through one pin", "max": "12", "unit": "mA", "src": ["esp8266ex-datasheet"] },
+      { "parameter": "Output voltage when high", "min": "0.8 × VIO", "unit": "V", "src": ["esp8266ex-datasheet"] },
+      { "parameter": "Output voltage when low", "max": "0.1 × VIO", "unit": "V", "src": ["esp8266ex-datasheet"] },
+      { "parameter": "Current from the 3V3 pin for your circuits", "unit": "mA", "src": ["lolin-d1-mini-v4-schematic"], "note": "Not specified by LOLIN." }
+    ],
+    "driveNote": "Espressif gives 12 mA as the most one pin may carry, and no limit for all pins together. {esp8266ex-datasheet}",
+    "note": "The ESP8266EX datasheet has no absolute-maximum table. The chip's rows here come from its electrical characteristics table (Table 5-1), except the Wi-Fi current, which is from its power consumption table (Table 5-3). {esp8266ex-datasheet} The A0 range is LOLIN's. {lolin-d1-mini-page} Rows with no number are values the makers do not publish."
+  },
+  "features": [
+    "Tensilica L106 32-bit processor, up to 160 MHz; the board runs at 80 or 160 MHz {esp8266ex-datasheet} {lolin-d1-mini-page}",
+    "4 MB flash, and about 50 kB of RAM left for your program with Wi-Fi connected {lolin-d1-mini-page} {esp8266ex-datasheet}",
+    "Wi-Fi 802.11 b/g/n at 2.4 GHz, through an antenna printed on the board {esp8266ex-datasheet} {lolin-d1-mini-v4-schematic}",
+    "16 header pins in two rows of 8 at 2.54 mm pitch, rows 22.86 mm apart: 11 digital pins and 1 analog input {lolin-d1-mini-v4-dimensions} {lolin-d1-mini-page}",
+    "USB-C for power and uploads, through a CH340C USB-to-serial chip {lolin-d1-mini-page} {lolin-d1-mini-v4-schematic}",
+    "LOLIN I2C port: a 4-pin 1.0 mm socket on SDA (GPIO4) and SCL (GPIO5) {lolin-d1-mini-page} {lolin-d1-mini-v4-schematic}",
+    "ME6211C33 regulator makes 3.3 V from the USB 5 V {lolin-d1-mini-v4-schematic}",
+    "Reset button, an LED on GPIO2, and a SLEEP jumper for waking from deep sleep {lolin-d1-mini-v4-schematic} {lolin-d1-mini-v4-photo-bottom}",
+    "Circuit board 34.3 × 25.4 mm, weight 3 g {lolin-d1-mini-v4-dimensions} {lolin-d1-mini-page}"
+  ],
+  "parts": [
+    {
+      "id": "esp8266",
+      "name": "ESP8266EX chip",
+      "partNumber": "ESP8266EX",
+      "summary": "Espressif's Wi-Fi chip, the board's brain. It runs your code and handles Wi-Fi. {esp8266ex-datasheet} {lolin-d1-mini-v4-schematic}",
+      "body": [
+        "It has no flash memory of its own, so your program is stored in the flash memory beside it. {esp8266ex-datasheet}",
+        "On this board it runs at 80 MHz or 160 MHz, and you pick the speed in the Arduino board menu. {lolin-d1-mini-page} {arduino-esp8266-boards-txt} That menu lists this board as LOLIN(WEMOS) D1 R2 & mini. {arduino-esp8266-boards-txt}"
+      ],
+      "facts": [
+        ["Processor", "Tensilica L106, 32-bit, up to 160 MHz {esp8266ex-datasheet}"],
+        ["Wi-Fi", "802.11 b/g/n, 2.4 GHz {esp8266ex-datasheet}"],
+        ["RAM for your program", "About 50 kB with Wi-Fi connected {esp8266ex-datasheet}"],
+        ["Package", "QFN32, 5 × 5 mm {esp8266ex-datasheet}"],
+        ["Status", "Not recommended for new designs; Espressif points to the ESP8684 {esp8266ex-datasheet}"]
+      ],
+      "shapes": [{ "kind": "chip", "x": -3.648, "z": -2.7, "w": 5.0, "d": 5.0, "h": 0.85, "rot": 90, "label": "ESP8266EX" }],
+      "src": ["esp8266ex-datasheet", "lolin-d1-mini-v4-schematic", "lolin-d1-mini-page", "arduino-esp8266-boards-txt", "lolin-d1-mini-v4-dimensions"]
+    },
+    {
+      "id": "flash",
+      "name": "Flash memory",
+      "summary": "The 4 MB chip that stores your program. {lolin-d1-mini-page} {lolin-d1-mini-v4-schematic}",
+      "body": [
+        "The ESP8266EX reaches it on six pins, GPIO6 to GPIO11, which go nowhere else on this board. {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet}",
+        "Using those six pins as IO in code will likely crash your program. {arduino-esp8266-reference}"
+      ],
+      "facts": [
+        ["Size", "4 MB {lolin-d1-mini-page}"],
+        ["Schematic value", "25Q-150MIL, an 8-pin chip {lolin-d1-mini-v4-schematic}"]
+      ],
+      "shapes": [{ "kind": "chip-soic", "x": -3.946, "z": 6.375, "w": 4.9, "d": 6.0, "h": 1.5, "rot": 90, "label": "Flash" }],
+      "src": ["lolin-d1-mini-page", "lolin-d1-mini-v4-schematic", "esp8266ex-datasheet", "arduino-esp8266-reference", "lolin-d1-mini-v4-dimensions"]
+    },
+    {
+      "id": "usb-serial",
+      "name": "USB-to-serial chip",
+      "partNumber": "CH340C",
+      "summary": "A CH340C. It turns USB into the serial link the ESP8266EX uses for uploads and Serial messages. {lolin-d1-mini-v4-schematic}",
+      "body": [
+        "Its transmit line drives RX. {lolin-d1-mini-v4-schematic} Its receive input is wired straight to the TX pin, and GPIO1 reaches both through 470 Ω. {lolin-d1-mini-v4-schematic}",
+        "Its DTR and RTS lines pull RST and D3 low through a transistor pair, so an upload starts without pressing a button. {lolin-d1-mini-v4-schematic}"
+      ],
+      "pins": ["tx", "rx"],
+      "shapes": [{ "kind": "chip-soic", "x": 4.55, "z": -4.499, "w": 9.9, "d": 6.0, "h": 1.5, "rot": 270, "label": "CH340C" }],
+      "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-dimensions"]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "ME6211C33",
+      "summary": "An ME6211C33. It makes 3.3 V for the ESP8266EX, the flash memory and the USB-to-serial chip from the USB-C socket's 5 V. {lolin-d1-mini-v4-schematic}",
+      "facts": [
+        ["Input", "The USB-C socket's 5 V, the same line as the 5V pin {lolin-d1-mini-v4-schematic}"],
+        ["Output", "The 3V3 pin {lolin-d1-mini-v4-schematic}"],
+        ["Current rating", "Not specified by LOLIN"]
+      ],
+      "pins": ["3v3", "vbus", "i2c-3v3"],
+      "shapes": [{ "kind": "chip-soic", "x": 6.353, "z": 8.201, "w": 2.9, "d": 2.8, "h": 1.1, "rot": 270, "label": "Regulator" }],
+      "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-dimensions"]
+    },
+    {
+      "id": "crystal",
+      "name": "26 MHz crystal",
+      "summary": "Sets the ESP8266EX's clock. {lolin-d1-mini-v4-schematic}",
+      "body": [
+        "Because it is 26 MHz, the chip sends its start-up messages on TX at 74880 baud. {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet}"
+      ],
+      "shapes": [{ "kind": "crystal-smd", "x": -3.847, "z": -8.001, "w": 3.2, "d": 2.5, "h": 0.8 }],
+      "src": ["lolin-d1-mini-v4-schematic", "esp8266ex-datasheet", "lolin-d1-mini-v4-dimensions"]
+    },
+    {
+      "id": "usb",
+      "name": "USB-C socket",
+      "summary": "Power in, and the data link to your computer. {lolin-d1-mini-page} {lolin-d1-mini-v4-schematic}",
+      "body": [
+        "Its 5 V goes straight to the 5V pin and the regulator, and its data lines go to the USB-to-serial chip. {lolin-d1-mini-v4-schematic}"
+      ],
+      "pins": ["vbus"],
+      "shapes": [{ "kind": "usb-c", "x": 13.7, "z": 0.002, "w": 7.7, "d": 8.7, "h": 3.2, "label": "USB-C", "overhang": true }],
+      "src": ["lolin-d1-mini-page", "lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-dimensions", "lolin-d1-mini-v4-photo-top"]
+    },
+    {
+      "id": "i2c-socket",
+      "name": "LOLIN I2C port",
+      "summary": "A small 4-pin socket for I2C devices, on the same pins as D1 and D2. {lolin-d1-mini-page} {lolin-d1-mini-v4-schematic}",
+      "body": [
+        "It carries GND, SDA, SCL and 3.3 V on a 1.0 mm pitch. {lolin-d1-mini-v4-schematic}",
+        "SDA is GPIO4 and SCL is GPIO5, the Arduino core's default I2C pins, so `Wire.begin()` uses it with no settings. {arduino-esp8266-pins} {arduino-esp8266-libraries}"
+      ],
+      "facts": [
+        ["Connector", "SH 1.0 mm, 4 pins {lolin-d1-mini-v4-schematic}"],
+        ["Pin order", "GND, SDA, SCL, 3V3 {lolin-d1-mini-v4-schematic}"]
+      ],
+      "pins": ["i2c-gnd", "i2c-sda", "i2c-scl", "i2c-3v3", "d1", "d2"],
+      "shapes": [{ "kind": "jst", "x": 13.45, "z": -10.25, "w": 4.4, "d": 6.45, "h": 2.9, "rot": 270, "label": "I2C" }],
+      "src": ["lolin-d1-mini-page", "lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-pinout", "arduino-esp8266-pins", "arduino-esp8266-libraries", "lolin-d1-mini-v4-dimensions", "lolin-d1-mini-v4-photo-top"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "summary": "Restarts your code from the beginning. It pulls RST to ground. {lolin-d1-mini-v4-schematic}",
+      "body": [
+        "You press it from the side, on the left edge at the USB end. The board prints RST beside it. {lolin-d1-mini-v4-photo-top}"
+      ],
+      "pins": ["rst"],
+      "shapes": [{ "kind": "button-side", "x": 13.501, "z": 10.325, "w": 3.55, "d": 4.55, "h": 2.0, "rot": 90, "label": "RST", "overhang": true }],
+      "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-photo-top", "lolin-d1-mini-v4-pinout", "lolin-d1-mini-v4-dimensions"]
+    },
+    {
+      "id": "led",
+      "name": "On-board LED",
+      "summary": "A small LED on D4 (GPIO2). It lights when the pin is low. {lolin-d1-mini-v4-schematic}",
+      "body": [
+        "It runs from 3.3 V through 2 kΩ into GPIO2, so `digitalWrite(LED_BUILTIN, LOW)` turns it on. {lolin-d1-mini-v4-schematic} {arduino-esp8266-pins}"
+      ],
+      "pins": ["d4"],
+      "tryIt": "`pinMode(LED_BUILTIN, OUTPUT); digitalWrite(LED_BUILTIN, LOW);` lights it.",
+      "shapes": [{ "kind": "led", "x": 15.503, "z": -5.8, "w": 1.6, "d": 0.8, "h": 0.6 }],
+      "src": ["lolin-d1-mini-v4-schematic", "arduino-esp8266-pins", "lolin-d1-mini-v4-dimensions", "lolin-d1-mini-v4-photo-top"]
+    },
+    {
+      "id": "antenna",
+      "name": "Printed antenna",
+      "summary": "The zigzag copper track across the end of the board is the Wi-Fi antenna. {lolin-d1-mini-v4-schematic} {lolin-d1-mini-v4-photo-top}",
+      "body": [
+        "It is fed from the chip's antenna pin, named LNA, through a small matching network, a few parts that match the line to the antenna. {lolin-d1-mini-v4-schematic} {esp8266ex-datasheet} Espressif says to keep that network. {esp8266ex-datasheet}"
+      ],
+      "facts": [["Schematic value", "ANT_PCB_2.4G_15.2MM_F {lolin-d1-mini-v4-schematic}"]],
+      "shapes": [{ "kind": "antenna", "x": -14.65, "z": 0.725, "w": 4.4, "d": 14.35, "h": 0 }],
+      "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-photo-top", "esp8266ex-datasheet"]
+    },
+    {
+      "id": "sleep-jumper",
+      "name": "SLEEP jumper",
+      "summary": "Two pads on the underside. Bridged with solder, they join D0 to RST so the board can wake itself from deep sleep. {lolin-d1-mini-v4-schematic} {lolin-d1-mini-v4-photo-bottom}",
+      "body": [
+        "It is open when the board is made. Bridged, it connects RST to D0 (GPIO16) through 470 Ω. {lolin-d1-mini-v4-schematic}",
+        "GPIO16 has to be tied to RST for the chip to wake from deep sleep. {arduino-esp8266-libraries} {esp8266ex-datasheet}"
+      ],
+      "pins": ["d0", "rst"],
+      "shapes": [
+        { "kind": "pad", "face": "bottom", "x": -8.464, "z": 6.795, "w": 1.12, "d": 0.5, "h": 0 },
+        { "kind": "pad", "face": "bottom", "x": -8.478, "z": 5.897, "w": 1.12, "d": 0.5, "h": 0 }
+      ],
+      "src": ["lolin-d1-mini-v4-schematic", "lolin-d1-mini-v4-photo-bottom", "arduino-esp8266-libraries", "esp8266ex-datasheet"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Board size",
+      "text": "LOLIN's board page gives 34.2 × 25.6 mm {lolin-d1-mini-page}. The dimension drawing gives 34.3 × 25.4 mm {lolin-d1-mini-v4-dimensions}. This page uses the drawing."
+    },
+    {
+      "topic": "Pull resistors on D3, D4 and D8",
+      "text": "LOLIN's pin table, published with V3.1.0, gives 10 kΩ {lolin-d1-mini-v3-page}. The V4.0.0 schematic shows 12 kΩ {lolin-d1-mini-v4-schematic}. This page follows the V4.0.0 schematic."
+    },
+    {
+      "topic": "PWM on D0",
+      "text": "LOLIN's board page says PWM works on every digital pin except D0 {lolin-d1-mini-page}. The Arduino core says PWM works on pins 0 to 16, which includes D0 (GPIO16), and its code accepts pin 16 {arduino-esp8266-reference} {arduino-esp8266-common} {arduino-esp8266-pwm-code}. This page follows the core, which is the code that runs your sketch."
+    },
+    {
+      "topic": "Names of the 5 V and ground pins",
+      "text": "LOLIN's pin table, published with V3.1.0, calls them `5V` and `G` {lolin-d1-mini-v3-page}. V4.0.0 prints `VBUS` and `GND`, and its schematic wires the 5V pin straight to the USB-C socket {lolin-d1-mini-v4-photo-bottom} {lolin-d1-mini-v4-schematic}. The V3.0.0 board had a fuse and a diode on its `5V` pin {lolin-d1-mini-v3-schematic}. This page names them as the pin table does and shows the V4.0.0 print beside each."
+    },
+    {
+      "topic": "Supply range",
+      "text": "The V3.0.0 schematic notes 1.7 V to 3.6 V for the ESP8266 {lolin-d1-mini-v3-schematic}. Espressif's electrical table gives 2.5 V to 3.6 V, while another section of the same datasheet mentions 1.8 V to 3.6 V {esp8266ex-datasheet}. This page uses the narrower 2.5 V to 3.6 V."
+    },
+    {
+      "topic": "Pin picture and board print",
+      "text": "LOLIN's pin picture says `3.3V` where the board prints `3V3`, adds `LED` beside `2`, and leaves out the `SS` printed beside `15` {lolin-d1-mini-v4-pinout} {lolin-d1-mini-v4-photo-bottom}. Every pin's place agrees with the schematic {lolin-d1-mini-v4-schematic}."
+    },
+    {
+      "topic": "Schematic link on the V3.1.0 page",
+      "text": "LOLIN's V3.1.0 page has a link named \"Schematic V3.1.0\", but the file it opens is the V3.0.0 schematic, dated 2018-01-23 {lolin-d1-mini-v3-page} {lolin-d1-mini-v3-schematic}. This page uses that file only for the older board's fuse, diode and supply note, and takes every V4.0.0 fact from the V4.0.0 schematic."
+    },
+    {
+      "topic": "Two round pads",
+      "text": "The dimension drawing shows a round 2 mm pad above TX and another between the reset button and the USB-C socket {lolin-d1-mini-v4-dimensions}. LOLIN's photo shows both as plain pads with no hole {lolin-d1-mini-v4-photo-top}, and no source says what they are for. They are not pins, and this page does not draw them."
+    }
+  ],
+  "sources": [
+    { "key": "lolin-d1-mini-page", "label": "LOLIN D1 mini board page (V4.0.0)", "publisher": "WEMOS / LOLIN", "url": "https://www.wemos.cc/en/latest/d1/d1_mini.html", "kind": "product-page" },
+    { "key": "lolin-d1-mini-v3-page", "label": "LOLIN D1 mini v3.1.0 page, with LOLIN's pin table", "publisher": "WEMOS / LOLIN", "url": "https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html", "kind": "product-page" },
+    { "key": "esp8266ex-datasheet", "label": "ESP8266EX Datasheet, version 7.1", "publisher": "Espressif Systems", "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf", "kind": "datasheet" },
+    { "key": "lolin-d1-mini-v4-schematic", "label": "D1 mini schematic V4.0.0", "publisher": "WEMOS / LOLIN", "url": "https://www.wemos.cc/en/latest/_static/files/sch_d1_mini_v4.0.0.pdf", "kind": "schematic" },
+    { "key": "lolin-d1-mini-v3-schematic", "label": "D1 mini schematic V3.0.0 (older board)", "publisher": "WEMOS / LOLIN", "url": "https://www.wemos.cc/en/latest/_static/files/sch_d1_mini_v3.0.0.pdf", "kind": "schematic" },
+    { "key": "lolin-d1-mini-v4-dimensions", "label": "D1 mini dimension drawing V4.0.0", "publisher": "WEMOS / LOLIN", "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf", "kind": "dimensions" },
+    { "key": "lolin-d1-mini-v4-pinout", "label": "D1 mini V4.0.0 pin picture", "publisher": "WEMOS / LOLIN", "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_5_16x9.png", "kind": "pinout" },
+    { "key": "lolin-d1-mini-v4-photo-top", "label": "D1 mini V4.0.0 photo, top", "publisher": "WEMOS / LOLIN", "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_1_16x16.png", "kind": "other" },
+    { "key": "lolin-d1-mini-v4-photo-bottom", "label": "D1 mini V4.0.0 photo, underside", "publisher": "WEMOS / LOLIN", "url": "https://www.wemos.cc/en/latest/_static/boards/d1_mini_v4.0.0_2_16x16.png", "kind": "other" },
+    { "key": "arduino-esp8266-pins", "label": "ESP8266 Arduino core, pins_arduino.h for the d1_mini variant", "publisher": "ESP8266 Community (esp8266/Arduino)", "url": "https://github.com/esp8266/Arduino/blob/master/variants/d1_mini/pins_arduino.h", "kind": "code" },
+    { "key": "arduino-esp8266-common", "label": "ESP8266 Arduino core, variants/generic/common.h", "publisher": "ESP8266 Community (esp8266/Arduino)", "url": "https://github.com/esp8266/Arduino/blob/master/variants/generic/common.h", "kind": "code" },
+    { "key": "arduino-esp8266-pwm-code", "label": "ESP8266 Arduino core, PWM waveform code", "publisher": "ESP8266 Community (esp8266/Arduino)", "url": "https://github.com/esp8266/Arduino/blob/master/cores/esp8266/core_esp8266_waveform_pwm.cpp", "kind": "code" },
+    { "key": "arduino-esp8266-boards-txt", "label": "ESP8266 Arduino core, boards.txt", "publisher": "ESP8266 Community (esp8266/Arduino)", "url": "https://github.com/esp8266/Arduino/blob/master/boards.txt", "kind": "code" },
+    { "key": "arduino-esp8266-reference", "label": "ESP8266 Arduino core reference", "publisher": "ESP8266 Community (esp8266/Arduino)", "url": "https://arduino-esp8266.readthedocs.io/en/latest/reference.html", "kind": "reference" },
+    { "key": "arduino-esp8266-libraries", "label": "ESP8266 Arduino core libraries", "publisher": "ESP8266 Community (esp8266/Arduino)", "url": "https://arduino-esp8266.readthedocs.io/en/latest/libraries.html", "kind": "reference" },
+    { "key": "arduino-esp8266-boards-doc", "label": "ESP8266 Arduino core boards page", "publisher": "ESP8266 Community (esp8266/Arduino)", "url": "https://arduino-esp8266.readthedocs.io/en/latest/boards.html", "kind": "reference" },
+    { "key": "esptool-boot-mode-esp8266", "label": "esptool documentation, boot mode selection (ESP8266)", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/boot-mode-selection.html", "kind": "reference" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "The header holes are drawn bare, as in LOLIN's photos. {lolin-d1-mini-v4-photo-top} Positions come from LOLIN's dimension drawing and photos. The ESP8266EX's 5 × 5 mm size is Espressif's. {esp8266ex-datasheet} The USB-C socket's width and rear edge, the LOLIN I2C port, the reset button, the antenna and the SLEEP jumper pads are measured from LOLIN's photos; the other part bodies, the USB-C socket's front edge, every height and the board's thickness are estimates. Copies of this board sold by other makers may differ. This page models LOLIN V4.0.0. For copies, the Arduino core has a separate board entry, LOLIN(WEMOS) D1 mini (clone), set to the DOUT flash mode by default. {arduino-esp8266-boards-doc} The flash mode is how the chip reads the flash memory, and the core labels DOUT the compatible one. {arduino-esp8266-boards-txt}"
+}
