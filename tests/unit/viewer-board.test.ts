@@ -354,6 +354,63 @@ describe('header styles', () => {
     expect(fromEdge(x0 + 2.54 / 2)).toBeCloseTo(body.max.z, 3);
   });
 
+  it('male-side: right-angle pins bent toward the nearest edge, through a strip lying on the board, out past the edge', () => {
+    const { own, pins } = built('male-side');
+    const strip = boxOf(own, mats.plasticBlack);
+    const metal = boxOf(own, mats.padTin);
+    // The pins are at z 12.7, 2.3 mm from the +z edge: the strip lies on the board just in front of them.
+    expect(strip.min.y).toBeCloseTo(0, 3);
+    expect(strip.max.y).toBeLessThan(2.6);
+    expect(strip.min.z).toBeGreaterThan(12.7 + 0.32);
+    // Each pin rises from its hole (its tail out of the far face), lies down below the strip's top and runs past the edge.
+    expect(metal.min.y).toBeCloseTo(-T - 1, 3);
+    expect(metal.max.y).toBeLessThan(strip.max.y);
+    expect(metal.min.z).toBeGreaterThan(12.7 - 0.5);
+    expect(metal.max.z).toBeGreaterThan(15 + 5);
+    // One marker per pin, on the board face round its riser, and one target naming it.
+    expect(pins.size).toBe(5);
+    for (const [id, p] of pins) expect(p.target.userData.pinId).toBe(id);
+    expect(markerY(pins)).toBeGreaterThan(0);
+    expect(markerY(pins)).toBeLessThan(0.1);
+    // From beyond the edge at a pin's height, a ray meets the pin's tip; between pins it meets the strip.
+    const ray = new THREE.Raycaster();
+    const fromEdge = (x: number) => {
+      ray.set(new THREE.Vector3(x, 0.49 * 2.54, 50), new THREE.Vector3(0, 0, -1));
+      return ray.intersectObject(own, true)[0]!.point.z;
+    };
+    const x0 = -2 * 2.54;
+    expect(fromEdge(x0)).toBeCloseTo(metal.max.z, 3);
+    expect(fromEdge(x0 + 2.54 / 2)).toBeCloseTo(strip.max.z, 3);
+  });
+
+  it('male-side: on two rows the row nearer the edge lies lower, the other passes over it, both out past the strip', () => {
+    const { own } = built('male-side', { n: 10, rows: 2 });
+    expect(meshesOf(own).filter((x) => x.material === mats.plasticBlack)).toHaveLength(1);
+    const strip = boxOf(own, mats.plasticBlack);
+    const ray = new THREE.Raycaster();
+    const fromEdge = (y: number) => {
+      ray.set(new THREE.Vector3(-2 * 2.54, y, 50), new THREE.Vector3(0, 0, -1));
+      return ray.intersectObject(own, true)[0]!.point.z;
+    };
+    const half = 0.49 * 2.54;
+    expect(fromEdge(half)).toBeGreaterThan(strip.max.z + 5);
+    expect(fromEdge(half + 2.54)).toBeGreaterThan(strip.max.z + 5);
+    expect(fromEdge(half + 2.54 / 2)).toBeCloseTo(strip.max.z, 3);
+    // Straight down onto the nearer row's hole, the first thing met is the far row's pin passing over it.
+    ray.set(new THREE.Vector3(-2 * 2.54, 30, 12.7), new THREE.Vector3(0, -1, 0));
+    expect(ray.intersectObject(own, true)[0]!.point.y).toBeCloseTo(half + 2.54 + 0.32, 1);
+  });
+
+  it('male-side on the underside lies under the board, its tails through the top face', () => {
+    const { own, pins } = built('male-side', { face: 'bottom' });
+    const strip = boxOf(own, mats.plasticBlack);
+    expect(strip.max.y).toBeCloseTo(-T, 3);
+    expect(strip.min.y).toBeLessThan(-T - 2);
+    expect(boxOf(own, mats.padTin).max.y).toBeCloseTo(1, 3);
+    expect(markerY(pins)).toBeLessThan(-T);
+    expect(markerY(pins)).toBeGreaterThan(-T - 0.1);
+  });
+
   it('castellated: a plated half-hole in the board edge with a pad', () => {
     const { own } = built('castellated', { z0: 15 });
     const plated = boxOf(own, mats.pad);
@@ -388,6 +445,22 @@ describe('header styles', () => {
     };
     expect(depth(-2 * 2.54)).toBeGreaterThan(1);
     expect(depth(-1.5 * 2.54)).toBeCloseTo(0, 3);
+  });
+
+  it.each(SIDES)('male-side along %s at %d points past its nearer edge', (axis, c0) => {
+    const { own } = built('male-side', { axis, z0: c0 });
+    const k = axis === 'x' ? 'z' : 'x';
+    const dir = Math.sign(c0);
+    const edge = axis === 'x' ? 15 : 30;
+    // Distances toward the nearer edge: how far a box reaches, and where it starts.
+    const reach = (b: THREE.Box3) => (dir > 0 ? b.max[k] : -b.min[k]);
+    const start = (b: THREE.Box3) => (dir > 0 ? b.min[k] : -b.max[k]);
+    const metal = boxOf(own, mats.padTin);
+    const strip = boxOf(own, mats.plasticBlack);
+    expect(reach(metal)).toBeGreaterThan(edge + 5);
+    expect(start(metal)).toBeGreaterThan(Math.abs(c0) - 0.5);
+    expect(start(strip)).toBeGreaterThan(Math.abs(c0) + 0.32);
+    expect(reach(strip)).toBeLessThan(reach(metal));
   });
 
   it.each(SIDES)('castellated along %s at %d sits on its nearer edge', (axis, c0) => {

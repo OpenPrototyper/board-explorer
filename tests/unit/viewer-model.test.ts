@@ -33,6 +33,14 @@ describe('viewerModel', () => {
     expect(m.headers.flatMap((x) => x.pins).find((p) => p.id === 'ring0')?.span).toBe(4);
   });
 
+  it('numbers pins from the header\'s firstNumber, 1 unless it says otherwise', () => {
+    const b = everything();
+    b.headers[1]!.firstNumber = 21;
+    const m = viewerModel(b);
+    expect(m.headers[0]!.pins.map((p) => p.no).slice(0, 2)).toEqual([1, 2]);
+    expect(m.headers[1]!.pins.map((p) => p.no).slice(0, 2)).toEqual([21, 22]);
+  });
+
   it('survives JSON unchanged', () => {
     for (const b of [esp(), everything()]) {
       const m = viewerModel(b);

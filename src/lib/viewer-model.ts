@@ -1,5 +1,5 @@
 import type { Board, Category, HeaderStyle, ShapeKind, WarningLevel } from '../schema/board';
-import { pinPosition } from './pins';
+import { pinNumber, pinPosition } from './pins';
 
 export interface VPin { id: string; headerId: string; no: number; x: number; z: number; row: 0 | 1; span: number; name: string; printed?: string; category: Category; warning?: WarningLevel }
 export interface VHeader { id: string; label: string; axis: 'x' | 'z'; style: HeaderStyle; face: 'top' | 'bottom'; rows: 1 | 2; pitch: number; rowPitch: number; pins: VPin[] }
@@ -40,7 +40,7 @@ export function viewerModel(board: Board): ViewerModel {
       rowPitch: h.rowPitch ?? h.pitch,
       pins: h.pins.map((p, i) => {
         const { x, z, row } = pinPosition(h, i);
-        const v: VPin = { id: p.id, headerId: h.id, no: i + 1, x, z, row, span: p.span ?? 1, name: p.name, category: p.category };
+        const v: VPin = { id: p.id, headerId: h.id, no: pinNumber(h, i), x, z, row, span: p.span ?? 1, name: p.name, category: p.category };
         if (p.printed !== undefined) v.printed = p.printed;
         if (p.warning) v.warning = p.warning.level;
         return v;

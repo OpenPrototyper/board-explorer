@@ -30,7 +30,9 @@ const FLAT = 0.035;
 const TARGET_MIN = 2.2;
 
 /** Styles whose pins go through the board, and so have a pad on both faces. */
-const THROUGH: ReadonlySet<HeaderStyle> = new Set(['male-down', 'male-up', 'male-both', 'female-up', 'female-side', 'castellated', 'holes']);
+const THROUGH: ReadonlySet<HeaderStyle> = new Set([
+  'male-down', 'male-up', 'male-both', 'female-up', 'female-side', 'male-side', 'castellated', 'holes',
+]);
 /** Styles with a plastic body across the row. */
 const BODIED: ReadonlySet<HeaderStyle> = new Set(['male-down', 'male-up', 'male-both', 'female-up', 'female-side']);
 
@@ -222,26 +224,33 @@ function femaleUp(c: Ctx): Body {
 }
 
 /**
- * A socket lying on the board, its holes facing the nearer edge. It is drawn in its own frame, x along the header
- * and +z toward the edge, then turned into place about y (a turn, never a mirror).
+ * The frame of a header lying on the board and facing its nearer edge: x along the header, +z toward the edge.
+ * `turn` takes it into place about y (a turn, never a mirror); `local` holds the pins in it, `u0` to `u1` their
+ * extent along it; `level` counts a pin's row from the edge, 0 nearest; `tall` is a body's height over all rows.
  */
-function femaleSide(c: Ctx): Body {
-  const { h, m } = c;
+function sideFrame(h: VHeader) {
   const s = outward(h);
   const turn = new THREE.Matrix4().makeRotationY(h.axis === 'x' ? (s > 0 ? 0 : Math.PI) : (s * Math.PI) / 2);
   const back = turn.clone().invert();
   const local = h.pins.map((p) => new THREE.Vector3(p.x, 0, p.z).applyMatrix4(back));
-  const half = halfRow(h);
   const u0 = Math.min(...local.map((v, i) => v.x - (h.pins[i]!.span * h.pitch) / 2)) + 0.02;
   const u1 = Math.max(...local.map((v, i) => v.x + (h.pins[i]!.span * h.pitch) / 2)) - 0.02;
-  const vBack = Math.min(...local.map((v) => v.z)) - half;
-  const vFront = vBack + SOCKET_H;
-  // Rows from the front: the row nearer the edge sits lower in the socket.
   const rows = [...new Set(local.map((v) => Math.round(v.z * 1e4) / 1e4))].sort((a, b) => b - a);
   const level = (v: THREE.Vector3) => rows.indexOf(Math.round(v.z * 1e4) / 1e4);
-  const tall = (rows.length - 1) * h.rowPitch + 2 * half;
+  const tall = (rows.length - 1) * h.rowPitch + 2 * halfRow(h);
+  return { turn, local, u0, u1, level, tall };
+}
+
+/** A socket lying on the board, its holes facing the nearer edge, drawn in its `sideFrame`. */
+function femaleSide(c: Ctx): Body {
+  const { h, m } = c;
+  const { turn, local, u0, u1, level, tall } = sideFrame(h);
+  const half = halfRow(h);
+  const vBack = Math.min(...local.map((v) => v.z)) - half;
+  const vFront = vBack + SOCKET_H;
   const [y0, y1] = span(c, 0, tall);
   const hs = holeSide(h);
+  // The row nearer the edge sits lower in the socket.
   const holeY = (v: THREE.Vector3) => world(c, half + level(v) * h.rowPitch);
   const front = holed(
     rect(u0, y0, u1, y1),
@@ -254,6 +263,35 @@ function femaleSide(c: Ctx): Body {
   return {
     meshes: [new THREE.Mesh(body, m.plasticBlack), new THREE.Mesh(merged([...contacts, ...tails(c)]), m.padTin)],
     surface: tall, tip: tall, lo: -c.t - STUB, hi: tall,
+  };
+}
+
+/**
+ * Right-angle male pins, drawn in the `sideFrame`: each rises through the board from its hole, bends toward the
+ * nearer edge (the row nearer the edge bends lower) and runs through a plastic strip lying on the board just in front
+ * of the pins, then on past it, past the edge. The markers sit on the board face round each pin's riser.
+ */
+function maleSide(c: Ctx): Body {
+  const { h, m, t } = c;
+  const { turn, local, u0, u1, level, tall } = sideFrame(h);
+  const half = halfRow(h);
+  const side = pinSide(h);
+  const z0 = Math.max(...local.map((v) => v.z)) + half;
+  const z1 = z0 + STRIP_H;
+  const [y0, y1] = span(c, 0, tall);
+  const strip = block(u1 - u0, z1 - z0, y0, y1, (u0 + u1) / 2, (z0 + z1) / 2).applyMatrix4(turn);
+  const bend = (v: THREE.Vector3) => half + level(v) * h.rowPitch;
+  const legs = local.flatMap((v) => {
+    const [r0, r1] = span(c, -t - STUB, bend(v) + side / 2);
+    const run = z1 + PIN_OUT - (v.z - side / 2);
+    // A pin stood on y = 0 and laid down along +z by a quarter turn about x.
+    const lying = squarePin(side, 0, run, 0, 0).rotateX(Math.PI / 2).translate(v.x, world(c, bend(v)), v.z - side / 2);
+    return [squarePin(side, r0, r1, v.x, v.z), lying].map((g) => g.applyMatrix4(turn));
+  });
+  const tip = Math.max(...local.map(bend)) + side / 2;
+  return {
+    meshes: [new THREE.Mesh(strip, m.plasticBlack), new THREE.Mesh(merged(legs), m.padTin)],
+    surface: 0, tip, lo: -t - STUB, hi: tip,
   };
 }
 
@@ -331,7 +369,7 @@ const socket = (): Body => ({ meshes: [], surface: 0, tip: 0, lo: 0, hi: 0 });
 
 const STYLES: Record<HeaderStyle, (c: Ctx) => Body> = {
   'male-down': male, 'male-up': male, 'male-both': male, 'female-up': femaleUp, 'female-side': femaleSide,
-  castellated, holes, edge: edgeContacts, 'smt-pad': smtPads, socket,
+  'male-side': maleSide, castellated, holes, edge: edgeContacts, 'smt-pad': smtPads, socket,
 };
 
 /* ---------- markers ---------- */
