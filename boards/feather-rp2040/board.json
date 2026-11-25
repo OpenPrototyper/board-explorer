@@ -1,0 +1,2012 @@
+{
+  "id": "feather-rp2040",
+  "name": "Adafruit Feather RP2040",
+  "maker": "adafruit",
+  "families": [
+    "feather"
+  ],
+  "kind": "mcu",
+  "variant": "PID 4884, revision D (right-angle BOOT button on GPIO4)",
+  "summary": "A Feather board built around the Raspberry Pi RP2040 chip, with 8 MB of flash. One USB-C cable powers it and loads your code, and a LiPo battery in its socket runs it away from USB and charges while USB is plugged in. {shop-page} {learn-pinouts} {learn-power}",
+  "aliases": [
+    "Feather RP2040",
+    "Adafruit 4884",
+    "PID 4884",
+    "RP2040 Feather"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "shop-page",
+        "schematic-file"
+      ]
+    },
+    {
+      "label": "RP2040, two cores up to 133 MHz",
+      "src": [
+        "rp2040-datasheet"
+      ]
+    },
+    {
+      "label": "8 MB flash",
+      "src": [
+        "pico-sdk-header",
+        "shop-page"
+      ]
+    },
+    {
+      "label": "USB-C",
+      "src": [
+        "learn-pinouts"
+      ]
+    },
+    {
+      "label": "LiPo charger",
+      "src": [
+        "shop-page",
+        "learn-power"
+      ]
+    },
+    {
+      "label": "STEMMA QT",
+      "src": [
+        "shop-page"
+      ]
+    },
+    {
+      "label": "21 GPIO",
+      "src": [
+        "shop-page"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "8 MB flash",
+    "LiPo charger built in"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [],
+    "shape": [
+      "feather",
+      "breadboard"
+    ],
+    "core": "Cortex-M0+",
+    "armCortex": true,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1B2333",
+    "silk": "#E9EDF5",
+    "pad": "#D4AF37"
+  },
+  "size": {
+    "x": 50.8,
+    "z": 22.86,
+    "t": 1.57
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 2.54
+  },
+  "headers": [
+    {
+      "id": "jp1",
+      "label": "JP1",
+      "title": "Left side, header JP1",
+      "axis": "x",
+      "origin": {
+        "x": 19.05,
+        "z": 10.16
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "d4",
+          "name": "D4",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "GPIO6",
+            "SPI0 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM3 A"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "It is GPIO6, printed D4 on top of the board and GP06 underneath, so you type 6 in Arduino and the C SDK {schematic-file} {board-file} {learn-arduino} {learn-pinouts}. Pin 4 in code is the BOOT button {schematic-file}."
+          },
+          "note": "For the C SDK, Adafruit says to go by the GP labels on the bottom of the board {learn-pinouts}.",
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "learn-arduino",
+            "board-file"
+          ]
+        },
+        {
+          "id": "tx",
+          "name": "TX",
+          "code": "0",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "TX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "GPIO0",
+            "SPI0 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM0 A"
+          ],
+          "note": "GPIO0. CircuitPython also calls it `board.D1`. {circuitpython-pins}",
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "pico-sdk-header",
+            "circuitpython-config",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        },
+        {
+          "id": "rx",
+          "name": "RX",
+          "code": "1",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "GPIO1",
+            "SPI0 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM0 B"
+          ],
+          "note": "GPIO1. CircuitPython also calls it `board.D0`. {circuitpython-pins}",
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "pico-sdk-header",
+            "circuitpython-config",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        },
+        {
+          "id": "miso",
+          "name": "MISO",
+          "printed": "MI",
+          "code": "20",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "MISO",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "GPIO20",
+            "SPI0 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM2 A"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "pico-sdk-header",
+            "circuitpython-config",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "mosi",
+          "name": "MOSI",
+          "printed": "MO",
+          "code": "19",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "MOSI",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO19",
+            "SPI0 TX",
+            "UART0 RTS",
+            "I2C1 SCL",
+            "PWM1 B"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "pico-sdk-header",
+            "circuitpython-config",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "sck",
+          "name": "SCK",
+          "code": "18",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SCK",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO18",
+            "SPI0 SCK",
+            "UART0 CTS",
+            "I2C1 SDA",
+            "PWM1 A"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "pico-sdk-header",
+            "circuitpython-config",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        },
+        {
+          "id": "d25",
+          "name": "D25",
+          "printed": "25",
+          "code": "25",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO25",
+            "SPI1 CSn",
+            "UART1 RX",
+            "I2C0 SCL",
+            "PWM4 B"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "d24",
+          "name": "D24",
+          "printed": "24",
+          "code": "24",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO24",
+            "SPI1 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM4 A"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "code": "29",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO29",
+            "ADC3",
+            "SPI1 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM6 B"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "code": "28",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO28",
+            "ADC2",
+            "SPI1 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM6 A"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "code": "27",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO27",
+            "ADC1",
+            "SPI1 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM5 B"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "code": "26",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO26",
+            "ADC0",
+            "SPI1 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM5 A"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        },
+        {
+          "id": "gnd",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "schematic-file",
+            "learn-pinouts",
+            "prettypins"
+          ]
+        },
+        {
+          "id": "3v3-14",
+          "name": "3.3V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V regulator output"
+          ],
+          "note": "Output of the 3.3 V regulator, 500 mA at peak. {learn-pinouts}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "schematic-file",
+            "learn-pinouts",
+            "prettypins"
+          ]
+        },
+        {
+          "id": "3v3-15",
+          "name": "3.3V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V regulator output"
+          ],
+          "note": "Output of the 3.3 V regulator, 500 mA at peak. {learn-pinouts}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "schematic-file",
+            "learn-pinouts",
+            "prettypins"
+          ]
+        },
+        {
+          "id": "reset",
+          "name": "RESET",
+          "printed": "Rst",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "RUN (reset)"
+          ],
+          "note": "Connect it to GND to restart the board. {learn-pinouts}",
+          "sharedWith": [
+            "reset-button"
+          ],
+          "src": [
+            "schematic-file",
+            "learn-pinouts",
+            "prettypins",
+            "rp2040-datasheet",
+            "board-file"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jp3",
+      "label": "JP3",
+      "title": "Right side, header JP3",
+      "axis": "x",
+      "origin": {
+        "x": -8.89,
+        "z": -10.224
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "vbat",
+          "name": "VBAT",
+          "printed": "Bat",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "Battery +"
+          ],
+          "note": "The battery's + side, the same as the battery socket. 4.2 V when full, and around 3.7 V for much of the battery life. {learn-pinouts} {learn-power}",
+          "sharedWith": [
+            "battery-socket",
+            "charger"
+          ],
+          "src": [
+            "schematic-file",
+            "learn-pinouts",
+            "learn-power",
+            "prettypins",
+            "board-file"
+          ]
+        },
+        {
+          "id": "en",
+          "name": "EN",
+          "printed": "En",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "Regulator enable"
+          ],
+          "note": "Connect it to GND to turn off the 3.3 V regulator, and VBAT and VBUS stay powered {learn-pinouts} {learn-power}. A 10 kΩ resistor pulls it up to the USB or battery voltage, not to 3.3 V {schematic-file}.",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "schematic-file",
+            "learn-pinouts",
+            "learn-power",
+            "prettypins",
+            "board-file"
+          ]
+        },
+        {
+          "id": "vbus",
+          "name": "VBUS",
+          "printed": "USB",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "USB 5 V"
+          ],
+          "note": "5 V from the USB-C socket when a cable is plugged in. {learn-power}",
+          "sharedWith": [
+            "usb-c",
+            "charger",
+            "charge-led"
+          ],
+          "src": [
+            "schematic-file",
+            "learn-pinouts",
+            "learn-power",
+            "prettypins",
+            "board-file"
+          ]
+        },
+        {
+          "id": "d13",
+          "name": "D13",
+          "printed": "13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO13",
+            "SPI1 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM6 B"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the red LED through a 10 kΩ resistor. {schematic-file}"
+          },
+          "note": "In CircuitPython it is also `board.LED`. {circuitpython-pins}",
+          "sharedWith": [
+            "red-led"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "pico-sdk-header",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "d12",
+          "name": "D12",
+          "printed": "12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO12",
+            "SPI1 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM6 A"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "d11",
+          "name": "D11",
+          "printed": "11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO11",
+            "SPI1 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM5 B"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "d10",
+          "name": "D10",
+          "printed": "10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO10",
+            "SPI1 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM5 A"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "d9",
+          "name": "D9",
+          "printed": "9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO9",
+            "SPI1 CSn",
+            "UART1 RX",
+            "I2C0 SCL",
+            "PWM4 B"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "board-file"
+          ]
+        },
+        {
+          "id": "d6",
+          "name": "D6",
+          "printed": "6",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO8",
+            "SPI1 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM4 A"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "It is GPIO8, printed 6 on top of the board and GP08 underneath, so you type 8 in Arduino and the C SDK {schematic-file} {board-file} {learn-arduino} {learn-pinouts}. Pin 6 in code is the pin printed D4 {schematic-file}."
+          },
+          "note": "For the C SDK, Adafruit says to go by the GP labels on the bottom of the board {learn-pinouts}.",
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "learn-arduino",
+            "board-file"
+          ]
+        },
+        {
+          "id": "d5",
+          "name": "D5",
+          "printed": "5",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "GPIO7",
+            "SPI0 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM3 B"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "It is GPIO7, printed 5 on top of the board and GP07 underneath, so you type 7 in Arduino and the C SDK {schematic-file} {board-file} {learn-arduino} {learn-pinouts}. Pin 5 in code is a chip pin that is not on any header {schematic-file}."
+          },
+          "note": "For the C SDK, Adafruit says to go by the GP labels on the bottom of the board {learn-pinouts}.",
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts",
+            "learn-arduino",
+            "board-file"
+          ]
+        },
+        {
+          "id": "scl",
+          "name": "SCL",
+          "code": "3",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO3",
+            "SPI0 TX",
+            "UART0 RTS",
+            "I2C1 SCL",
+            "PWM1 B"
+          ],
+          "note": "Also on the STEMMA QT socket. The board has no pull-up resistors on SDA or SCL, the resistors that hold a line at 3.3 V while nothing pulls it low {schematic-file}.",
+          "sharedWith": [
+            "stemma-qt"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "pico-sdk-header",
+            "circuitpython-config",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        },
+        {
+          "id": "sda",
+          "name": "SDA",
+          "code": "2",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "GPIO2",
+            "SPI0 SCK",
+            "UART0 CTS",
+            "I2C1 SDA",
+            "PWM1 A"
+          ],
+          "note": "Also on the STEMMA QT socket. The board has no pull-up resistors on SDA or SCL, the resistors that hold a line at 3.3 V while nothing pulls it low {schematic-file}.",
+          "sharedWith": [
+            "stemma-qt"
+          ],
+          "src": [
+            "schematic-file",
+            "circuitpython-pins",
+            "pico-sdk-header",
+            "circuitpython-config",
+            "prettypins",
+            "rp2040-datasheet",
+            "learn-pinouts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "label": "X1",
+      "title": "Battery socket (JST PH)",
+      "axis": "x",
+      "origin": {
+        "x": -15.478,
+        "z": -4.174
+      },
+      "pitch": 2.0,
+      "step": 1,
+      "style": "socket",
+      "pins": [
+        {
+          "id": "bat-gnd",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Battery −"
+          ],
+          "src": [
+            "board-file",
+            "schematic-file",
+            "prettypins"
+          ]
+        },
+        {
+          "id": "bat-vbat",
+          "name": "VBAT",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "Battery +"
+          ],
+          "note": "Same as VBAT on header JP3. {schematic-file}",
+          "sharedWith": [
+            "charger"
+          ],
+          "src": [
+            "board-file",
+            "schematic-file",
+            "prettypins"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conn1",
+      "label": "CONN1",
+      "title": "STEMMA QT socket (I2C)",
+      "axis": "z",
+      "origin": {
+        "x": 20.346,
+        "z": 4.675
+      },
+      "pitch": 1.0,
+      "step": -1,
+      "style": "socket",
+      "pins": [
+        {
+          "id": "qt-gnd",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "board-file",
+            "schematic-file",
+            "prettypins"
+          ]
+        },
+        {
+          "id": "qt-3v3",
+          "name": "3.3V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V supply"
+          ],
+          "note": "Same as the 3.3V pins, so your device gets 3.3 V. {schematic-file}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "board-file",
+            "schematic-file",
+            "prettypins"
+          ]
+        },
+        {
+          "id": "qt-sda",
+          "name": "SDA",
+          "code": "2",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "note": "Same pin as SDA on header JP3.",
+          "src": [
+            "board-file",
+            "schematic-file",
+            "prettypins",
+            "learn-pinouts",
+            "pico-sdk-header"
+          ]
+        },
+        {
+          "id": "qt-scl",
+          "name": "SCL",
+          "code": "3",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "note": "Same pin as SCL on header JP3.",
+          "src": [
+            "board-file",
+            "schematic-file",
+            "prettypins",
+            "learn-pinouts",
+            "pico-sdk-header"
+          ]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "x": -22.86,
+      "z": 8.89,
+      "d": 2.5
+    },
+    {
+      "x": -22.86,
+      "z": -8.89,
+      "d": 2.5
+    },
+    {
+      "x": 22.86,
+      "z": 8.89,
+      "d": 2.54
+    },
+    {
+      "x": 22.86,
+      "z": -8.89,
+      "d": 2.54
+    }
+  ],
+  "tagFootnote": "PWM*: two pins that share a PWM output cannot run separate PWM signals at the same time {learn-pinouts}. The pairs are A0 and D10, A1 and D11, A2 and D12, A3 and D13, D24 and D6, D25 and D9, SCK and SDA, MOSI and SCL {learn-pinouts}.",
+  "pinIntro": "Names follow Adafruit's pin diagram {prettypins}. Pin 1 of the 16-pin row is D4, at the end away from USB, and pin 1 of the 12-pin row is VBAT, at the USB end {board-file}. The board prints short labels for some pins, such as MO for MOSI and Bat for VBAT {board-file}. In Arduino, and in the C SDK (Raspberry Pi's Pico SDK, for programs written in C), you type the RP2040 GPIO number, shown here as the number used in code {learn-arduino} {learn-pinouts} {pico-sdk-header}. For a GPIO pin, the CircuitPython name is `board.` followed by the pin name shown here, such as `board.D5` for the pin printed 5 {circuitpython-pins}. Serial, I2C and SPI pins are the defaults of the C SDK and CircuitPython {pico-sdk-header} {circuitpython-config}. Only A0 to A3 read analog voltages {learn-pinouts}. PWM switches a pin on and off very fast, which can dim an LED, and every GPIO pin can do it {learn-pinouts}. An interrupt makes your code react as soon as a pin changes, and every GPIO pin can raise one {rp2040-datasheet}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "The RP2040 runs its pins from the board's 3.3 V supply {schematic-file}, and a pin takes at most 0.5 V more than that, 3.8 V {rp2040-datasheet}. A 5 V signal is over that limit, and going past it can damage the chip for good {rp2040-datasheet}. VBUS carries 5 V from USB {learn-power}, and VBAT reaches 4.2 V with a full battery {learn-power}. EN is pulled up through 10 kΩ to the USB or battery voltage, not to 3.3 V {schematic-file}. Each of these three can be over the 3.8 V limit, so wire none of them straight to a signal pin {rp2040-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "battery",
+      "title": "Only a 3.7 V lithium battery, the right way round",
+      "text": "The battery socket takes a 3.7 V LiPo or Li-ion battery, which reads 4.2 V when full {learn-power}. Its polarity matches Adafruit's batteries, and a battery wired the other way round can destroy the board {learn-power}. Alkaline or NiMH batteries destroy the charger, and 7.4 V packs destroy the board {learn-power}.",
+      "badge": "power",
+      "pins": [
+        "bat-vbat",
+        "bat-gnd",
+        "vbat"
+      ]
+    },
+    {
+      "id": "no-back-power",
+      "title": "Avoid feeding power into VBUS or the 3.3V pins",
+      "text": "Adafruit does not recommend either {learn-power}. 5 V on VBUS back-powers the USB port, which can confuse or damage your computer {learn-power}. 3.3 V on the 3.3V pins stops the EN pin working, leaves VBAT and VBUS unpowered, and can damage the board {learn-power}. Power it from USB-C or the battery socket {learn-power}.",
+      "badge": "power",
+      "pins": [
+        "vbus",
+        "3v3-14",
+        "3v3-15"
+      ]
+    },
+    {
+      "id": "regulator-500ma",
+      "title": "The 3.3V pins give 500 mA at peak",
+      "text": "The regulator is rated 500 mA peak, and from 5 V it cannot give that continuously, because it overheats {learn-power}. The same supply also feeds the RP2040, the NeoPixel and the STEMMA QT socket {schematic-file}.",
+      "badge": "power",
+      "pins": [
+        "3v3-14",
+        "3v3-15",
+        "qt-3v3"
+      ]
+    },
+    {
+      "id": "gpio-numbers",
+      "title": "Type 6, 7 and 8 for D4, D5 and D6 in Arduino and the C SDK",
+      "text": "In Arduino and the C SDK you type the GPIO number, not the printed name {learn-arduino} {learn-pinouts}. The pin printed D4 is GPIO6, 5 is GPIO7 and 6 is GPIO8 {schematic-file} {circuitpython-pins}. Pin 4 in code is the BOOT button, and pin 5 is not on any header {schematic-file}. In CircuitPython, `board.D4`, `board.D5` and `board.D6` match the printed names {circuitpython-pins}.",
+      "badge": "careful",
+      "pins": [
+        "d4",
+        "d5",
+        "d6"
+      ]
+    },
+    {
+      "id": "two-of-each",
+      "title": "Two of each bus at a time",
+      "text": "Many pins can carry I2C, SPI or serial, but the chip has only two of each, numbered 0 and 1 {learn-pinouts}. You can run at most two of a kind at once, one on each {learn-pinouts}. The functions listed for each pin say which one it belongs to {rp2040-datasheet}.",
+      "badge": "bus",
+      "pins": [
+        "d4",
+        "tx",
+        "rx",
+        "miso",
+        "mosi",
+        "sck",
+        "d25",
+        "d24",
+        "a3",
+        "a2",
+        "a1",
+        "a0",
+        "d13",
+        "d12",
+        "d11",
+        "d10",
+        "d9",
+        "d6",
+        "d5",
+        "scl",
+        "sda"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Supply on the 3.3 V net (IOVDD)",
+        "min": "−0.5",
+        "max": "3.63",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet",
+          "schematic-file"
+        ],
+        "note": "The 3.3V pins are on this net."
+      },
+      {
+        "parameter": "Voltage on any signal pin",
+        "min": "−0.5",
+        "max": "3.8",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet",
+          "schematic-file"
+        ],
+        "note": "IOVDD + 0.5 V, and IOVDD is 3.3 V on this board."
+      },
+      {
+        "parameter": "Voltage on VBUS and VBAT",
+        "unit": "V",
+        "src": [
+          "learn-power"
+        ],
+        "note": "Not specified by Adafruit. Adafruit names USB's 5 V and a 3.7 V LiPo or Li-ion battery as the supplies."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "USB supply (VBUS)",
+        "typ": "5",
+        "unit": "V",
+        "src": [
+          "learn-power"
+        ]
+      },
+      {
+        "parameter": "Battery (3.7 V LiPo or Li-ion)",
+        "typ": "3.7",
+        "max": "4.2",
+        "unit": "V",
+        "src": [
+          "learn-power"
+        ],
+        "note": "4.2 V when full. It sinks to about 3.2 V before the battery's own protection cuts it off."
+      },
+      {
+        "parameter": "Supply on the 3.3 V net (IOVDD)",
+        "min": "1.62",
+        "typ": "3.3",
+        "max": "3.63",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet",
+          "schematic-file"
+        ],
+        "note": "The regulator holds it at 3.3 V on this board."
+      },
+      {
+        "parameter": "Input reads high",
+        "min": "2",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "With IOVDD at 3.3 V. The maximum is IOVDD + 0.3 V."
+      },
+      {
+        "parameter": "Input reads low",
+        "min": "−0.3",
+        "max": "0.8",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "With IOVDD at 3.3 V."
+      },
+      {
+        "parameter": "Analog input on A0 to A3",
+        "min": "0",
+        "max": "3.3",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet",
+          "schematic-file"
+        ],
+        "note": "Never above IOVDD. Higher voltages leak current through the chip's protection diodes."
+      },
+      {
+        "parameter": "Air temperature around the chip",
+        "min": "−40",
+        "max": "85",
+        "unit": "°C",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "For the RP2040. Not specified by Adafruit for the whole board."
+      },
+      {
+        "parameter": "Battery charge current",
+        "typ": "200",
+        "unit": "mA",
+        "src": [
+          "shop-page",
+          "schematic-file"
+        ],
+        "note": "About 200 mA."
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current per pin",
+        "unit": "mA",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "Not specified by Raspberry Pi. Each pin has drive settings of 2, 4, 8 and 12 mA, and these are not hard limits."
+      },
+      {
+        "parameter": "Drive setting at start-up",
+        "typ": "4",
+        "unit": "mA",
+        "src": [
+          "rp2040-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current out of all signal pins together",
+        "max": "50",
+        "unit": "mA",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "Counts the flash chip's pins too."
+      },
+      {
+        "parameter": "Current into all signal pins together",
+        "max": "50",
+        "unit": "mA",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "Counts the flash chip's pins too."
+      },
+      {
+        "parameter": "Output high, at the selected drive current",
+        "min": "2.62",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "With IOVDD at 3.3 V."
+      },
+      {
+        "parameter": "Output low, at the selected drive current",
+        "max": "0.5",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "With IOVDD at 3.3 V."
+      },
+      {
+        "parameter": "Internal pull-up or pull-down resistor",
+        "min": "50",
+        "max": "80",
+        "unit": "kΩ",
+        "src": [
+          "rp2040-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current from the 3.3V pins",
+        "max": "500",
+        "unit": "mA",
+        "src": [
+          "learn-power",
+          "shop-page"
+        ],
+        "note": "Peak. Not continuously from 5 V, because the regulator overheats. Shared with the board’s own parts: the chip, the NeoPixel and the STEMMA QT socket. {board-file}"
+      }
+    ],
+    "driveNote": "Raspberry Pi gives drive settings, not a maximum current per pin, and says the settings are not hard limits. All signal pins together may source 50 mA and sink 50 mA. {rp2040-datasheet}",
+    "note": "Power the board from USB-C or from a 3.7 V LiPo or Li-ion battery in the battery socket. {learn-power}"
+  },
+  "features": [
+    "Raspberry Pi RP2040: two Arm Cortex-M0+ cores, up to 133 MHz {rp2040-datasheet}",
+    "264 kB SRAM and 8 MB flash {rp2040-datasheet} {pico-sdk-header}",
+    "Two rows of 16 and 12 pins, 2.54 mm pitch, with 21 GPIO {shop-page} {board-file}",
+    "Four analog inputs on A0 to A3, 12-bit {learn-pinouts} {rp2040-datasheet}",
+    "USB-C for power, uploads and serial messages {learn-pinouts} {shop-page}",
+    "LiPo battery socket (JST PH) with a charger of about 200 mA and a CHG LED {learn-pinouts} {shop-page}",
+    "STEMMA QT socket for I2C devices {shop-page}",
+    "RGB NeoPixel on GPIO16 and a red LED on D13 {pico-sdk-header} {learn-pinouts}",
+    "Reset button, and a BOOT button your code can read on GPIO4 {learn-pinouts}",
+    "3.3 V regulator, 500 mA peak {learn-power}",
+    "Circuit board 50.80 × 22.86 mm with four mounting holes, about 5 g {board-file} {shop-page}"
+  ],
+  "parts": [
+    {
+      "id": "rp2040",
+      "name": "RP2040 microcontroller",
+      "partNumber": "RP2040",
+      "summary": "The board's brain: a Raspberry Pi RP2040 chip that runs your code. {schematic-file} {rp2040-datasheet}",
+      "body": [
+        "It has two Arm Cortex-M0+ cores at up to 133 MHz and 264 kB of SRAM, the fast working memory your program uses while it runs {rp2040-datasheet}. Your program and its files are stored in the separate flash chip {shop-page}.",
+        "Its analog inputs are 12-bit and sit on GPIO26 to GPIO29, which are A0 to A3 on this board {rp2040-datasheet} {learn-pinouts}."
+      ],
+      "facts": [
+        [
+          "Cores",
+          "Two Arm Cortex-M0+, up to 133 MHz {rp2040-datasheet}"
+        ],
+        [
+          "Memory",
+          "264 kB SRAM {rp2040-datasheet}"
+        ],
+        [
+          "Peripherals",
+          "2 UARTs (serial ports), 2 SPI, 2 I2C and 16 PWM channels {rp2040-datasheet}"
+        ],
+        [
+          "USB",
+          "Version 1.1 of the USB standard {rp2040-datasheet}. The chip can be a device that plugs into a computer, or a host that other USB devices plug into {rp2040-datasheet}."
+        ],
+        [
+          "Programmable I/O (PIO)",
+          "8 state machines: small units that each run a short program of their own to drive or read pins, apart from the two cores {rp2040-datasheet}"
+        ],
+        [
+          "Package",
+          "QFN-56: a square 7 × 7 mm package with 56 flat contacts under its edges instead of legs {schematic-file} {board-file}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 9.017,
+          "z": 0,
+          "w": 7.0,
+          "d": 7.0,
+          "h": 1.0,
+          "rot": 180,
+          "label": "RP2040"
+        }
+      ],
+      "src": [
+        "schematic-file",
+        "rp2040-datasheet",
+        "learn-pinouts",
+        "shop-page",
+        "board-file",
+        "step-model"
+      ]
+    },
+    {
+      "id": "flash",
+      "name": "Flash memory chip",
+      "partNumber": "W25Q64JVSSIQ",
+      "summary": "8 MB of flash memory, where your program and its files are stored. {pico-sdk-header} {shop-page}",
+      "body": [
+        "It is wired to six RP2040 pins that are not on the headers {learn-pinouts}. When the BOOT button is held at start-up, it pulls this chip's select line low, and the RP2040 skips your program and starts its USB bootloader {schematic-file} {rp2040-datasheet} {learn-pinouts}.",
+        "The part number W25Q64JVSSIQ is the one the schematic gives {schematic-file}. The board file gives it a USON-8 footprint, the solder pads for a 4 × 4 mm package with 8 flat contacts underneath instead of legs, and that is what is drawn here {board-file}."
+      ],
+      "facts": [
+        [
+          "Size",
+          "8 MB {pico-sdk-header}"
+        ],
+        [
+          "Footprint",
+          "USON-8, 4 × 4 mm {board-file}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 16.637,
+          "z": -2.604,
+          "w": 4.0,
+          "d": 4.0,
+          "h": 0.6,
+          "rot": 180,
+          "label": "Flash"
+        }
+      ],
+      "src": [
+        "schematic-file",
+        "board-file",
+        "pico-sdk-header",
+        "shop-page",
+        "learn-pinouts",
+        "rp2040-datasheet"
+      ]
+    },
+    {
+      "id": "usb-c",
+      "name": "USB-C socket",
+      "summary": "Power in, and the link to your computer for new code and serial messages. {learn-pinouts} {shop-page}",
+      "body": [
+        "The RP2040's built-in USB bootloader and its serial port both use this socket {shop-page}. Its 5 V also reaches the VBUS pin and the battery charger {schematic-file}."
+      ],
+      "facts": [
+        [
+          "Footprint",
+          "CUSB31-CFM2AX-01-X {board-file}"
+        ]
+      ],
+      "pins": [
+        "vbus"
+      ],
+      "shapes": [
+        {
+          "kind": "usb-c",
+          "x": -22.596,
+          "z": 0,
+          "w": 7.9,
+          "d": 8.94,
+          "h": 3.3,
+          "rot": 180,
+          "label": "USB-C",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "learn-pinouts",
+        "shop-page",
+        "schematic-file",
+        "board-file",
+        "step-model"
+      ]
+    },
+    {
+      "id": "battery-socket",
+      "name": "Battery socket",
+      "summary": "Plug a 3.7 V LiPo or Li-ion battery in here. USB charges it, and the board runs from it when USB is unplugged. {learn-pinouts} {learn-power}",
+      "body": [
+        "It is a 2-pin JST PH socket {learn-pinouts}. Its polarity matches Adafruit's batteries, and a battery wired the other way round can destroy the board {learn-power}.",
+        "No analog pin is wired to the battery, so the board cannot measure its voltage by itself {learn-power}."
+      ],
+      "facts": [
+        [
+          "Connector",
+          "JST PH, 2 pins {schematic-file}"
+        ]
+      ],
+      "pins": [
+        "bat-gnd",
+        "bat-vbat",
+        "vbat"
+      ],
+      "shapes": [
+        {
+          "kind": "jst",
+          "x": -14.478,
+          "z": -7.174,
+          "w": 7.6,
+          "d": 7.9,
+          "h": 4.8,
+          "rot": 270,
+          "label": "Battery"
+        }
+      ],
+      "src": [
+        "learn-pinouts",
+        "learn-power",
+        "schematic-file",
+        "board-file",
+        "step-model"
+      ]
+    },
+    {
+      "id": "stemma-qt",
+      "name": "STEMMA QT socket",
+      "summary": "A small 4-pin socket for I2C devices. Qwiic, STEMMA QT and Grove I2C devices connect to it with no soldering. {shop-page} {board-file}",
+      "body": [
+        "It uses the SCL and SDA pins, the RP2040's I2C1 {learn-pinouts}. In CircuitPython, `board.STEMMA_I2C()` opens it {learn-pinouts}. It gives your device 3.3 V, and the board has no pull-up resistors on SDA or SCL {schematic-file}."
+      ],
+      "facts": [
+        [
+          "Connector",
+          "JST SH, 4 pins {board-file}"
+        ],
+        [
+          "Bus",
+          "I2C1: SDA on GPIO2, SCL on GPIO3 {pico-sdk-header}"
+        ]
+      ],
+      "pins": [
+        "qt-gnd",
+        "qt-3v3",
+        "qt-sda",
+        "qt-scl",
+        "sda",
+        "scl"
+      ],
+      "shapes": [
+        {
+          "kind": "jst",
+          "x": 22.86,
+          "z": 3.175,
+          "w": 4.95,
+          "d": 6.0,
+          "h": 2.96,
+          "rot": 0,
+          "label": "STEMMA QT"
+        }
+      ],
+      "src": [
+        "shop-page",
+        "learn-pinouts",
+        "schematic-file",
+        "board-file",
+        "pico-sdk-header",
+        "step-model"
+      ]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "KMR2",
+      "summary": "Restarts the board without unplugging USB or the battery. {learn-pinouts}",
+      "body": [
+        "It is wired to the RESET pin {schematic-file}, which restarts the board when it is connected to GND {learn-pinouts}."
+      ],
+      "tryIt": "Hold the BOOT button and press Reset. The board starts its USB bootloader, ready for new firmware. {learn-pinouts} {shop-page}",
+      "pins": [
+        "reset"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": -13.589,
+          "z": 5.016,
+          "w": 4.6,
+          "d": 2.8,
+          "h": 1.94,
+          "label": "Reset"
+        }
+      ],
+      "src": [
+        "learn-pinouts",
+        "shop-page",
+        "schematic-file",
+        "board-file",
+        "step-model"
+      ]
+    },
+    {
+      "id": "boot-button",
+      "name": "BOOT button",
+      "summary": "Hold it while the board starts to load new firmware over USB. On this revision your code can also read it on GPIO4. {learn-pinouts} {shop-page}",
+      "body": [
+        "Adafruit's guide calls it BOOTSEL {learn-pinouts}. It sits at the far end of the board, away from USB {board-file}. It is a right-angle button, so you can press it even with an add-on Wing on top {shop-page}.",
+        "Revision D and later wire it to GPIO4, and the revision letter is printed in a circle on the bottom of the board {learn-pinouts}. In CircuitPython it is `board.BUTTON` {circuitpython-pins}. This board enters its bootloader when you hold BOOT during start-up, not when you double-click Reset {shop-page}."
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "GPIO4, and through a diode to the flash chip's select line {schematic-file}"
+        ]
+      ],
+      "tryIt": "Hold BOOT and plug in the USB cable. The board starts its bootloader instead of your program. {learn-pinouts}",
+      "shapes": [
+        {
+          "kind": "button-side",
+          "x": 24.015,
+          "z": -3.873,
+          "w": 2.77,
+          "d": 5.0,
+          "h": 2.0,
+          "rot": 0,
+          "label": "BOOT"
+        }
+      ],
+      "src": [
+        "learn-pinouts",
+        "shop-page",
+        "schematic-file",
+        "circuitpython-pins",
+        "board-file"
+      ]
+    },
+    {
+      "id": "neopixel",
+      "name": "RGB status LED (NeoPixel)",
+      "partNumber": "WS2812B",
+      "summary": "An RGB LED that your code can control. CircuitPython uses it to show its status. {learn-pinouts}",
+      "body": [
+        "It is wired to GPIO16, which is not on a header {schematic-file} {pico-sdk-header}. In CircuitPython it is `board.NEOPIXEL` {circuitpython-pins}. It runs from the 3.3 V supply {learn-pinouts}."
+      ],
+      "facts": [
+        [
+          "Package",
+          "3.5 × 3.5 mm {board-file}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led-rgb",
+          "x": -7.645,
+          "z": 5.448,
+          "w": 3.5,
+          "d": 3.5,
+          "h": 1.2,
+          "label": "NeoPixel"
+        }
+      ],
+      "src": [
+        "learn-pinouts",
+        "schematic-file",
+        "pico-sdk-header",
+        "circuitpython-pins",
+        "board-file",
+        "step-model"
+      ]
+    },
+    {
+      "id": "red-led",
+      "name": "Red LED (D13)",
+      "summary": "A small red LED on D13 that your code can switch on and off. {schematic-file} {learn-pinouts}",
+      "body": [
+        "It is wired to D13 (GPIO13) through a 10 kΩ resistor {schematic-file}. In CircuitPython it is `board.LED`, and it pulses while the board is in its bootloader {learn-pinouts}."
+      ],
+      "pins": [
+        "d13"
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -23.58,
+          "z": -5.992,
+          "w": 1.6,
+          "d": 0.79,
+          "h": 0.71
+        }
+      ],
+      "src": [
+        "schematic-file",
+        "pico-sdk-header",
+        "learn-pinouts",
+        "board-file",
+        "step-model"
+      ]
+    },
+    {
+      "id": "charge-led",
+      "name": "Charge LED (CHG)",
+      "summary": "An orange LED that lights while the battery charges. It may flicker when no battery is plugged in, which is normal. {schematic-file} {learn-power}",
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -23.622,
+          "z": 6.032,
+          "w": 1.6,
+          "d": 0.79,
+          "h": 0.71
+        }
+      ],
+      "src": [
+        "schematic-file",
+        "learn-power",
+        "board-file",
+        "step-model"
+      ],
+      "pins": [
+        "vbus"
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "RT9080 or AP2112-3.3",
+      "summary": "Turns the 5 V from USB, or the battery's voltage, into the 3.3 V the board runs on. It gives 500 mA at peak. {schematic-file} {learn-power}",
+      "body": [
+        "The schematic names two parts, RT9080 or AP2112, and does not say which one a given board carries {schematic-file}. Tie the EN pin to GND and it switches off {learn-pinouts}."
+      ],
+      "pins": [
+        "en",
+        "3v3-14",
+        "3v3-15",
+        "qt-3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "chip-soic",
+          "x": -8.89,
+          "z": 0.444,
+          "w": 3.0,
+          "d": 3.0,
+          "h": 1.4,
+          "rot": 0,
+          "label": "Regulator"
+        }
+      ],
+      "src": [
+        "schematic-file",
+        "learn-power",
+        "learn-pinouts",
+        "board-file",
+        "step-model"
+      ]
+    },
+    {
+      "id": "charger",
+      "name": "Battery charger",
+      "partNumber": "MCP73831T-2ACI/OT",
+      "summary": "Charges the LiPo battery from USB at about 200 mA. {schematic-file} {shop-page}",
+      "body": [
+        "With USB plugged in, the board runs from USB and charges the battery {learn-power}. Unplug it and the battery takes over {learn-power}. The orange CHG LED lights while it is charging {schematic-file} {learn-power}."
+      ],
+      "pins": [
+        "vbat",
+        "vbus",
+        "bat-vbat"
+      ],
+      "shapes": [
+        {
+          "kind": "chip-soic",
+          "x": -6.858,
+          "z": -4.102,
+          "w": 3.0,
+          "d": 3.0,
+          "h": 1.4,
+          "rot": 0,
+          "label": "Charger"
+        }
+      ],
+      "src": [
+        "schematic-file",
+        "shop-page",
+        "learn-power",
+        "board-file",
+        "step-model"
+      ]
+    },
+    {
+      "id": "crystal",
+      "name": "12 MHz crystal",
+      "summary": "A 12 MHz crystal that gives the RP2040 its clock. {schematic-file}",
+      "shapes": [
+        {
+          "kind": "crystal-smd",
+          "x": 2.921,
+          "z": -4.762,
+          "w": 2.0,
+          "d": 2.5,
+          "h": 0.7
+        }
+      ],
+      "src": [
+        "schematic-file",
+        "board-file",
+        "step-model"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Board size",
+      "text": "The shop page gives 50.8 × 22.8 × 7 mm in one place and 51.0 × 23.0 × 7.5 mm in another {shop-page}. The board file's outline is 50.80 × 22.86 mm {board-file}. This page uses the board file."
+    },
+    {
+      "topic": "I2C roles of TX, RX and A2",
+      "text": "Adafruit's pin descriptions call TX I2C0 SCL, RX I2C0 SDA and A2 I2C1 SDA {learn-pinouts}. The chip's function table and Adafruit's pin diagram give TX I2C0 SDA, RX I2C0 SCL and A2 I2C0 SDA {rp2040-datasheet} {prettypins}. This page follows the chip's table."
+    },
+    {
+      "topic": "CHG LED colour",
+      "text": "Adafruit's pinouts page says the CHG LED is amber while charging and green when full {learn-pinouts}. The schematic shows one orange LED {schematic-file}, and the power page says it lights while the battery charges {learn-power}. This page follows the schematic."
+    },
+    {
+      "topic": "Board revision",
+      "text": "The board file says revision D {board-file}, and so does the guide {learn-pinouts}. The schematic saved with it says revision B, though its wiring matches revision D {schematic-file}. This page models revision D."
+    },
+    {
+      "topic": "Pin diagram revision",
+      "text": "Adafruit's pin diagram {prettypins} was drawn before revision D and shows a top-mounted BOOT button. Since November 28, 2022 the button is right-angled and wired to GPIO4 {shop-page}. Adafruit says the pinouts of the earlier and current versions are the same {learn-downloads}."
+    },
+    {
+      "topic": "Clock speed",
+      "text": "The shop page says about 125 MHz in one place and 133 MHz in another {shop-page}. The chip's datasheet says up to 133 MHz {rp2040-datasheet}. This page uses the datasheet."
+    },
+    {
+      "topic": "Flash size",
+      "text": "The revision C board file labels its flash chip 2 MB {board-file-original}. Adafruit says the board ships with 8 MB {learn-downloads}, and the C SDK sets 8 MB {pico-sdk-header}. This page uses 8 MB."
+    },
+    {
+      "topic": "Number of ADCs",
+      "text": "Adafruit says the RP2040 has four ADCs {learn-pinouts}. The datasheet describes one 4-channel ADC {rp2040-datasheet}. Either way, four pins read analog: A0 to A3."
+    }
+  ],
+  "sources": [
+    {
+      "key": "learn-pinouts",
+      "label": "Introducing Adafruit Feather RP2040: Pinouts",
+      "publisher": "Adafruit Industries",
+      "url": "https://learn.adafruit.com/adafruit-feather-rp2040-pico/pinouts",
+      "kind": "user-guide"
+    },
+    {
+      "key": "learn-power",
+      "label": "Introducing Adafruit Feather RP2040: Power Management",
+      "publisher": "Adafruit Industries",
+      "url": "https://learn.adafruit.com/adafruit-feather-rp2040-pico/power-management",
+      "kind": "user-guide"
+    },
+    {
+      "key": "learn-arduino",
+      "label": "Introducing Adafruit Feather RP2040: Arduino Usage",
+      "publisher": "Adafruit Industries",
+      "url": "https://learn.adafruit.com/adafruit-feather-rp2040-pico/arduino-usage",
+      "kind": "user-guide"
+    },
+    {
+      "key": "learn-assembly",
+      "label": "Introducing Adafruit Feather RP2040: Assembly",
+      "publisher": "Adafruit Industries",
+      "url": "https://learn.adafruit.com/adafruit-feather-rp2040-pico/assembly",
+      "kind": "user-guide"
+    },
+    {
+      "key": "learn-downloads",
+      "label": "Introducing Adafruit Feather RP2040: Downloads",
+      "publisher": "Adafruit Industries",
+      "url": "https://learn.adafruit.com/adafruit-feather-rp2040-pico/downloads",
+      "kind": "user-guide"
+    },
+    {
+      "key": "shop-page",
+      "label": "Adafruit Feather RP2040 (product 4884)",
+      "publisher": "Adafruit Industries",
+      "url": "https://www.adafruit.com/product/4884",
+      "kind": "product-page"
+    },
+    {
+      "key": "rp2040-datasheet",
+      "label": "RP2040 Datasheet",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "schematic-file",
+      "label": "Adafruit Feather RP2040 schematic (Eagle, current revision)",
+      "publisher": "Adafruit Industries",
+      "url": "https://github.com/adafruit/Adafruit-Feather-RP2040-PCB/blob/main/Adafruit%20Feather%20RP2040.sch",
+      "kind": "schematic"
+    },
+    {
+      "key": "prettypins",
+      "label": "Adafruit Feather RP2040 pin diagram (PrettyPins PDF)",
+      "publisher": "Adafruit Industries",
+      "url": "https://github.com/adafruit/Adafruit-Feather-RP2040-PCB/blob/main/Adafruit%20Feather%20RP2040%20pinout.pdf",
+      "kind": "pinout"
+    },
+    {
+      "key": "board-file",
+      "label": "Adafruit Feather RP2040 board file (Eagle, revision D)",
+      "publisher": "Adafruit Industries",
+      "url": "https://github.com/adafruit/Adafruit-Feather-RP2040-PCB/blob/main/Adafruit%20Feather%20RP2040.brd",
+      "kind": "other"
+    },
+    {
+      "key": "board-file-original",
+      "label": "Adafruit Feather RP2040 Original board file (Eagle, revision C)",
+      "publisher": "Adafruit Industries",
+      "url": "https://github.com/adafruit/Adafruit-Feather-RP2040-PCB/blob/main/Adafruit%20Feather%20RP2040%20Original.brd",
+      "kind": "other"
+    },
+    {
+      "key": "step-model",
+      "label": "Feather RP2040 3D model (STEP, revision C)",
+      "publisher": "Adafruit Industries",
+      "url": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/4884%20Feather%20RP2040/4884%20Feather%20RP2040.step",
+      "kind": "other"
+    },
+    {
+      "key": "pico-sdk-header",
+      "label": "Pico SDK board header adafruit_feather_rp2040.h",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/adafruit_feather_rp2040.h",
+      "kind": "code"
+    },
+    {
+      "key": "circuitpython-pins",
+      "label": "CircuitPython pins.c for adafruit_feather_rp2040",
+      "publisher": "Adafruit Industries",
+      "url": "https://github.com/adafruit/circuitpython/blob/main/ports/raspberrypi/boards/adafruit_feather_rp2040/pins.c",
+      "kind": "code"
+    },
+    {
+      "key": "circuitpython-config",
+      "label": "CircuitPython mpconfigboard.h for adafruit_feather_rp2040",
+      "publisher": "Adafruit Industries",
+      "url": "https://github.com/adafruit/circuitpython/blob/main/ports/raspberrypi/boards/adafruit_feather_rp2040/mpconfigboard.h",
+      "kind": "code"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "The model is revision D {board-file}, the version whose BOOT button is wired to GPIO4 {learn-pinouts}, sold since November 28, 2022 {shop-page}. For a time from February 23, 2022 the circuit board was pink, and Adafruit says the design was otherwise the same {shop-page}. A pink board is from before revision D, so its BOOT button is not wired to GPIO4 {shop-page}. The headers come loose in the bag, so the rows are drawn as bare holes. Solder them pointing down to plug the board into a breadboard {shop-page} {learn-assembly}. Pin positions come from Adafruit's revision D board file {board-file}. Part positions, sizes and heights come from Adafruit's 3D model of revision C, checked against the revision D board file {step-model} {board-file}. The USB-C, battery and STEMMA QT sockets are centred on their bodies in that model, not on their solder pads {step-model}. The BOOT button and the flash chip changed in revision D, so they are placed from the board file and their sizes are estimates {board-file-original} {board-file}."
+}
