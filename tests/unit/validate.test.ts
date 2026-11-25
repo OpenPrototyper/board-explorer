@@ -140,6 +140,8 @@ describe('validateBoard, checks every board needs', () => {
       { path: 'parts[0].facts[0][1]', message: 'unknown source key "gide"' },
       { path: 'limits.absoluteMax[0].note', message: 'unknown source key "nope"' },
       { path: 'limits.drive[0].note', message: 'malformed citation "{Pin}"' },
+      // A fact's name is plain text: no source key is looked up there, but a citation would show raw.
+      { path: 'parts[0].facts[1][0]', message: 'citations are not shown in this field' },
     ]);
   });
   it('checks citations in key-fact labels and in bus names, which the pages render as rich text', () => {
@@ -180,6 +182,85 @@ describe('validateBoard, checks every board needs', () => {
       { path: 'sources[1].key', message: 'duplicate source key "guide"' },
       { path: 'parts[1].id', message: 'duplicate part id "chip"' },
     ]);
+  });
+});
+
+describe('validateBoard, final review checks', () => {
+  const only = (b: Board) => validateBoard(b, ctx).map((i) => ({ path: i.path, message: i.message }));
+  /** The mini board with a second header of two pins, so header ids can clash. */
+  const twoHeaders = () => {
+    const b = clone();
+    b.headers.push({ ...structuredClone(b.headers[0]), id: 'j2', label: 'J2', origin: { x: -2.54, z: 5 }, pins: [
+      { id: 'a1', name: 'A1', category: 'analog', src: ['guide'] },
+      { id: 'a2', name: 'A2', category: 'analog', src: ['guide'] },
+    ] });
+    b.cardFacts = ['5 pins', 'Demo', 'Test'];
+    return b;
+  };
+  it('reports a duplicate header id', () => {
+    const b = twoHeaders();
+    expect(only(b)).toEqual([]);
+    b.headers[1].id = 'j1';
+    expect(only(b)).toEqual([{ path: 'headers[1].id', message: 'duplicate header id "j1"' }]);
+  });
+  it('reports a duplicate watch-out id', () => {
+    const b = clone();
+    const w = { id: 'hot', title: 'It runs warm', text: 'Let it cool {guide}.', badge: 'note' as const };
+    b.watchOuts = [w, { ...w, title: 'Again' }];
+    expect(only(b)).toEqual([{ path: 'watchOuts[1].id', message: 'duplicate watch-out id "hot"' }]);
+  });
+  it('reports two-row keys on a one-row header', () => {
+    const b = clone();
+    b.headers[0].order = 'by-row';
+    b.headers[0].rowPitch = 2.54;
+    b.headers[0].rowStep = -1;
+    expect(only(b)).toEqual([
+      { path: 'headers[0].order', message: 'order only applies when rows is 2' },
+      { path: 'headers[0].rowPitch', message: 'rowPitch only applies when rows is 2' },
+      { path: 'headers[0].rowStep', message: 'rowStep only applies when rows is 2' },
+    ]);
+    b.headers[0].rows = 1;
+    expect(only(b)).toHaveLength(3);
+    b.headers[0].rows = 2;
+    b.headers[0].pins.pop();
+    b.cardFacts = ['2 pins', 'Demo', 'Test'];
+    expect(only(b)).toEqual([]);
+  });
+  it('reports a citation in a field shown as plain text', () => {
+    const b = clone();
+    b.watchOuts = [{ id: 'w', title: 'Hot {guide}', text: 'Fine {guide}.', badge: 'note' }];
+    b.parts[0].facts = [['Flash {guide}', '4 MB {guide}']];
+    b.conflicts = [{ topic: 'Size {guide}', text: 'Fine {guide}.' }];
+    b.cardFacts = ['3 pins', 'Demo {guide}', 'Test'];
+    b.limits.recommended = [{ parameter: 'Supply {guide}', min: '3.0 {guide}', typ: '3.3', max: '{Bad}', unit: 'V', src: ['guide'], note: 'Fine {guide}.' }];
+    const plain = 'citations are not shown in this field';
+    expect(only(b)).toEqual([
+      { path: 'cardFacts[1]', message: plain },
+      { path: 'watchOuts[0].title', message: plain },
+      { path: 'parts[0].facts[0][0]', message: plain },
+      { path: 'conflicts[0].topic', message: plain },
+      { path: 'limits.recommended[0].parameter', message: plain },
+      { path: 'limits.recommended[0].min', message: plain },
+      { path: 'limits.recommended[0].max', message: plain },
+    ]);
+  });
+  it('still wants an overhanging shape to overlap the board', () => {
+    const b = clone();
+    // A socket 100 mm off the board.
+    b.parts[0].shapes = [{ kind: 'usb-c', x: 100, z: 0, w: 7.35, d: 8.94, h: 3.2, overhang: true }];
+    expect(only(b)).toEqual([
+      { path: 'parts[0].shapes[0]', message: 'shape lies off the board (part "chip"): an overhang must still overlap the outline' },
+    ]);
+    // The Uno R3's USB-B socket: past the board's -x edge by 6 mm, overlapping it by 10 (wip/boards/arduino-uno-r3).
+    const uno = clone();
+    uno.size = { x: 68.58, z: 53.34, t: 1.6 };
+    uno.parts[0].shapes = [{ kind: 'usb-b', x: -32.755, z: -11.43, w: 15.75, d: 11.8, h: 10.9, rot: 180, overhang: true }];
+    expect(only(uno)).toEqual([]);
+    // A polygon outline: the overlap is taken against the outline's bounding box.
+    uno.outline = { type: 'polygon', points: [[-34.29, -26.67], [34.29, -26.67], [34.29, 26.67], [-34.29, 26.67]] };
+    expect(only(uno)).toEqual([]);
+    uno.parts[0].shapes![0].x = -42.5;
+    expect(only(uno).map((i) => i.path)).toEqual(['parts[0].shapes[0]']);
   });
 });
 

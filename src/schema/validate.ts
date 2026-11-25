@@ -35,6 +35,13 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
     sourceKeys.add(s.key);
   });
 
+  // A header id names its pills and its callout on the drawing, a watch-out id its "Show on board" button.
+  const headerIds = new Set<string>();
+  board.headers.forEach((h, i) => {
+    if (headerIds.has(h.id)) add(`headers[${i}].id`, `duplicate header id "${h.id}"`);
+    headerIds.add(h.id);
+  });
+
   const pinIds = new Set<string>();
   board.headers.forEach((h, hi) =>
     h.pins.forEach((p, pi) => {
@@ -47,6 +54,12 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
   board.parts.forEach((p, i) => {
     if (partIds.has(p.id)) add(`parts[${i}].id`, `duplicate part id "${p.id}"`);
     partIds.add(p.id);
+  });
+
+  const watchOutIds = new Set<string>();
+  board.watchOuts.forEach((w, i) => {
+    if (watchOutIds.has(w.id)) add(`watchOuts[${i}].id`, `duplicate watch-out id "${w.id}"`);
+    watchOutIds.add(w.id);
   });
 
   const checkSrc = (path: string, src: string[]) => {
@@ -107,11 +120,29 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
     board.limits[k].forEach((r: LimitRow, i) => checkText(`limits.${k}[${i}].note`, r.note)),
   );
 
+  // Fields the pages show as plain text: a citation there would show as raw braces.
+  const checkPlain = (path: string, text: string | undefined) => {
+    if (text !== undefined && /\{[^{}]*\}/.test(text)) add(path, 'citations are not shown in this field');
+  };
+  board.cardFacts.forEach((f, i) => checkPlain(`cardFacts[${i}]`, f));
+  board.watchOuts.forEach((w, i) => checkPlain(`watchOuts[${i}].title`, w.title));
+  board.parts.forEach((p, i) => p.facts?.forEach(([name], j) => checkPlain(`parts[${i}].facts[${j}][0]`, name)));
+  board.conflicts.forEach((c, i) => checkPlain(`conflicts[${i}].topic`, c.topic));
+  (['absoluteMax', 'recommended', 'drive'] as const).forEach((k) =>
+    board.limits[k].forEach((r: LimitRow, i) =>
+      (['parameter', 'min', 'typ', 'max', 'unit'] as const).forEach((f) => checkPlain(`limits.${k}[${i}].${f}`, r[f])),
+    ),
+  );
+
   if (board.provenance === 'community' && board.provenanceNote === undefined) {
     add('provenanceNote', 'a community board needs a provenanceNote');
   }
   board.headers.forEach((h, hi) => {
     if (h.rows === 2 && h.pins.length % 2 !== 0) add(`headers[${hi}]`, 'a two-row header needs an even number of pins');
+    if (h.rows !== 2)
+      (['order', 'rowPitch', 'rowStep'] as const).forEach((k) => {
+        if (h[k] !== undefined) add(`headers[${hi}].${k}`, `${k} only applies when rows is 2`);
+      });
     h.pins.forEach((p, pi) => {
       if (h.rows === 2 && p.span !== undefined) add(`headers[${hi}].pins[${pi}].span`, 'span is only allowed on a single-row header');
       p.sharedWith?.forEach((id, i) => {
@@ -156,18 +187,34 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
     if (!inside(h.x, h.z)) add(`holes[${i}]`, 'hole lies outside the board outline');
   });
 
+  // The outline's bounding box: an overhanging shape may reach past the outline, but must still overlap this.
+  const pts: Pt[] =
+    board.outline.type === 'polygon' ? board.outline.points : [[-sx / 2, -sz / 2], [sx / 2, sz / 2]];
+  const box = {
+    x0: Math.min(...pts.map((p) => p[0])), x1: Math.max(...pts.map((p) => p[0])),
+    z0: Math.min(...pts.map((p) => p[1])), z1: Math.max(...pts.map((p) => p[1])),
+  };
+
   board.parts.forEach((p, pi) =>
     p.shapes?.forEach((s, si) => {
-      if (s.overhang) return;
       const a = ((s.rot ?? 0) * Math.PI) / 180;
       const cos = Math.cos(a);
       const sin = Math.sin(a);
-      const out = [[-1, -1], [1, -1], [1, 1], [-1, 1]].some(([cx, cz]) => {
+      const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([cx, cz]): Pt => {
         const lx = (cx * s.w) / 2;
         const lz = (cz * s.d) / 2;
-        return !inside(s.x + lx * cos - lz * sin, s.z + lx * sin + lz * cos);
+        return [s.x + lx * cos - lz * sin, s.z + lx * sin + lz * cos];
       });
-      if (out) add(`parts[${pi}].shapes[${si}]`, `shape lies outside the board outline (part "${p.id}")`);
+      const path = `parts[${pi}].shapes[${si}]`;
+      if (s.overhang) {
+        const xs = corners.map((c) => c[0]);
+        const zs = corners.map((c) => c[1]);
+        const overlaps =
+          Math.min(...xs) < box.x1 && Math.max(...xs) > box.x0 && Math.min(...zs) < box.z1 && Math.max(...zs) > box.z0;
+        if (!overlaps) add(path, `shape lies off the board (part "${p.id}"): an overhang must still overlap the outline`);
+      } else if (corners.some(([x, z]) => !inside(x, z))) {
+        add(path, `shape lies outside the board outline (part "${p.id}")`);
+      }
     }),
   );
 
