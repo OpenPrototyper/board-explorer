@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -90,6 +90,15 @@ describe('board:validate', { timeout: 60_000 }, () => {
     expect(r2.out).toContain('exclamation');
   });
 
+  it('reads code spans as code: no voice check inside backticks, the text around them still checked', () => {
+    const ok = run('esp32-devkitc-v4', '--dir', copy('code', (b) => (b.headers[0].pins[0].note = 'Add `while (!Serial);`')));
+    expect(ok.code, ok.out).toBe(0);
+    const dash = run('esp32-devkitc-v4', '--dir', copy('code-dash', (b) => (b.headers[0].pins[0].note = 'Add `while (!Serial);` — then wait!')));
+    expect(dash.code).not.toBe(0);
+    expect(dash.out).toContain('em dash');
+    expect(dash.out).toContain('exclamation');
+  });
+
   it('refuses ids that are not board ids', () => {
     for (const id of ['..', 'a/../b', 'Esp32', '-x']) {
       for (const tool of ['board-validate', 'board-check']) {
@@ -111,6 +120,35 @@ describe('board:validate', { timeout: 60_000 }, () => {
     const r2 = run('esp32-devkitc-v4', '--dir', dir2);
     expect(r2.code).not.toBe(0);
     expect(r2.out).toContain('board.json cannot be read');
+  });
+
+  it('runs board:check one at a time: a second run exits at once and leaves the first run its lock', () => {
+    const lock = join('.board-check', '.lock');
+    mkdirSync('.board-check', { recursive: true });
+    let mine = false; // a real run may hold the lock already; then this run must still be turned away
+    try {
+      mkdirSync(lock);
+      mine = true;
+    } catch {}
+    try {
+      const started = Date.now();
+      const r = spawnSync('node', ['tools/board-check.mjs', 'esp32-devkitc-v4'], { encoding: 'utf8' });
+      expect(r.status).toBe(1);
+      expect(r.stderr).toContain('board:check is already running (one at a time)');
+      expect(Date.now() - started).toBeLessThan(5_000);
+      expect(existsSync(lock)).toBe(true);
+    } finally {
+      if (mine) rmSync(lock, { recursive: true, force: true });
+    }
+  });
+
+  it('lets go of the board:check lock when a run fails', () => {
+    const lock = join('.board-check', '.lock');
+    if (existsSync(lock)) return; // a real run is going: it owns the lock
+    const r = spawnSync('node', ['tools/board-check.mjs', 'no-such-board'], { encoding: 'utf8' });
+    expect(r.status).toBe(1);
+    expect(r.stdout + r.stderr).toContain('board.json is missing');
+    expect(existsSync(lock)).toBe(false);
   });
 
   it('matches the part id in the box rule as a whole word', () => {

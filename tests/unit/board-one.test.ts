@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { layoutPoster } from '../../src/lib/poster';
+import { TOKEN } from '../../src/lib/text';
 import { validateBoard } from '../../src/schema/validate';
 import { drawingIssues } from './drawing-issues';
 import { ctx, loadBoardFrom } from './helpers';
@@ -72,9 +73,11 @@ describe.skipIf(!id)(`board ${id}`, () => {
     }
 
     for (const { path, text } of textFields(board)) {
-      if (text.includes('—')) problems.push(`${path}: em dash in "${text}"`);
-      if (/\s–\s/.test(text)) problems.push(`${path}: spaced en dash in "${text}"`);
-      if (text.includes('!')) problems.push(`${path}: exclamation mark in "${text}"`);
+      // Code is not prose: `while (!Serial);` keeps its "!". Code spans drop out by the one citation grammar.
+      const prose = text.replace(TOKEN, (m, code?: string) => (code === undefined ? m : ''));
+      if (prose.includes('—')) problems.push(`${path}: em dash in "${text}"`);
+      if (/\s–\s/.test(prose)) problems.push(`${path}: spaced en dash in "${text}"`);
+      if (prose.includes('!')) problems.push(`${path}: exclamation mark in "${text}"`);
     }
 
     try {

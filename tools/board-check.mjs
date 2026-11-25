@@ -1,5 +1,6 @@
 // npm run board:check -- <id>
-// Validates, builds, previews and saves screenshots into .board-check/<id>/. Exits non-zero on any failure or console error.
+// Validates, builds, previews and saves screenshots into .board-check/<id>/. Exits non-zero on any failure,
+// console error or page that does not answer 200. One run at a time: every run builds into the same dist/.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -18,6 +19,26 @@ if (!ID_PATTERN.test(id)) {
   console.error(`"${id}" is not a board id: use lowercase letters, digits and single hyphens, as in esp32-devkitc-v4`);
   process.exit(2);
 }
+// The lock: a folder only one run can create. It goes however this run ends: done, failed, thrown or stopped
+// (Ctrl+C or a kill), through the exit handler, which also stops the preview server.
+const lock = resolve('.board-check', '.lock');
+mkdirSync(resolve('.board-check'), { recursive: true });
+try {
+  mkdirSync(lock);
+} catch (e) {
+  if (e.code !== 'EEXIST') throw e;
+  console.error('board:check is already running (one at a time)');
+  console.error(`If no other run is going, an earlier one was killed: remove ${lock} and try again.`);
+  process.exit(1);
+}
+let server;
+process.on('exit', () => {
+  server?.kill();
+  rmSync(lock, { recursive: true, force: true });
+});
+process.on('SIGINT', () => process.exit(130));
+process.on('SIGTERM', () => process.exit(143));
+
 const run = (cmd, args) => spawnSync(cmd, args, { stdio: 'inherit' }).status === 0;
 
 if (!run('node', ['tools/board-validate.mjs', id])) process.exit(1);
@@ -36,7 +57,7 @@ const out = resolve('.board-check', id);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port)], { stdio: 'ignore' });
+server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port)], { stdio: 'ignore' });
 let failed = false;
 try {
   const base = `http://127.0.0.1:${port}`;
@@ -62,19 +83,20 @@ try {
           page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
           page.on('pageerror', (e) => errors.push(String(e)));
           const res = await page.goto(base + path, { waitUntil: 'networkidle' });
-          if (res?.status() === 404 && name === 'datasheet') {
-            if (theme === 'light' && width === 1280) console.log(`note: ${path} does not exist yet; skipping datasheet screenshots`);
-          } else {
-            const file = `${name}-${width}-${theme}.png`;
-            await page.screenshot({ path: resolve(out, file), fullPage: true });
-            if (name === 'board') {
-              const stage = page.locator('#stage');
-              if (await stage.count()) await stage.screenshot({ path: resolve(out, `stage-${width}-${theme}.png`) });
-            }
-            for (const e of errors) {
-              console.error(`console error on ${path} (${width}px, ${theme}): ${e}`);
-              failed = true;
-            }
+          const status = res?.status();
+          if (status !== 200) {
+            console.error(`${path} (${width}px, ${theme}) answered ${status ?? 'nothing'}, not 200`);
+            failed = true;
+          }
+          const file = `${name}-${width}-${theme}.png`;
+          await page.screenshot({ path: resolve(out, file), fullPage: true });
+          if (name === 'board') {
+            const stage = page.locator('#stage');
+            if (await stage.count()) await stage.screenshot({ path: resolve(out, `stage-${width}-${theme}.png`) });
+          }
+          for (const e of errors) {
+            console.error(`console error on ${path} (${width}px, ${theme}): ${e}`);
+            failed = true;
           }
           await page.close();
         }
@@ -89,6 +111,7 @@ try {
   failed = true;
 } finally {
   server.kill();
+  rmSync(lock, { recursive: true, force: true });
 }
 console.log(`screenshots: ${out}`);
 process.exit(failed ? 1 : 0);
