@@ -152,8 +152,11 @@ A part that matters on its own (the power LED, the reset button) is its own part
 - **Pins a chip samples at reset** are Careful only when the board maker's documents or schematic
   show that it matters on this board. Otherwise the fact goes in `alsoWorthKnowing`.
 - **Board thickness** that no source states is 1.6 mm, labelled as an estimate.
-- **A 3D file's part position** may be the part's placement origin, not its centre: take the
-  centre of the part's body (its bounding box), and say which you used.
+- **A part position in any board file** (3D, Eagle, KiCad, Altium) may be the part's placement
+  origin, not its centre: take the centre of the part's body or footprint, and say which you used.
+- **The package drawn is the footprint the board file places.** When a drawing or photo shows a
+  different package (a TQFP where the board file places a QFN), draw the board file's and record
+  the other in the conflicts.
 - **`printed`** comes only from a picture or silk layer of this board. If none can be read, leave
   it out.
 - **A connector whose pin 1 no source places** (a battery socket whose polarity no document or
