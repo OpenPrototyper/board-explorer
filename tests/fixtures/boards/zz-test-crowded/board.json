@@ -1,0 +1,382 @@
+{
+  "id": "zz-test-crowded",
+  "name": "Teensy 4.0",
+  "maker": "pjrc",
+  "families": ["teensy"],
+  "kind": "mcu",
+  "variant": "TEENSY40, made after August 2022",
+  "summary": "A small, fast board built around a 600 MHz Arm Cortex-M7 chip. Its pins work at 3.3 V, it fits a breadboard once header pins are soldered on, and one Micro-USB cable powers it and loads your code.",
+  "aliases": ["Teensy40", "TEENSY40", "Teensy 4.0 Development Board", "Teensy USB Board, Version 4.0", "Lockable Teensy 4.0"],
+  "facts": [
+    {"label": "3.3 V logic, not 5 V tolerant", "src": ["teensy40-store"]},
+    {"label": "600 MHz Arm Cortex-M7", "src": ["teensy40-store"]},
+    {"label": "1984 KB flash, 1024 KB RAM", "src": ["teensy40-store"]},
+    {"label": "Micro-USB", "src": ["teensy40-schematic"]},
+    {"label": "40 signal pins", "src": ["teensy40-store"]},
+    {"label": "Header pins are a recommended accessory", "src": ["teensy40-store"]}
+  ],
+  "cardFacts": ["3.3 V logic", "600 MHz Cortex-M7", "Fits a breadboard"],
+  "filters": {"logic": "3.3", "wireless": [], "shape": ["breadboard"], "core": "Cortex-M7", "armCortex": true, "linux": false},
+  "appearance": {"mask": "#1F6B3A", "silk": "#E9EDF5", "pad": "#D4AF37"},
+  "size": {"x": 35.56, "z": 17.78, "t": 1.57},
+  "outline": {"type": "rounded-rect", "radius": 0},
+  "headers": [
+    {
+      "id": "vin-row",
+      "label": "Vin row",
+      "title": "Long row from Vin to pin 13",
+      "axis": "x",
+      "origin": {"x": -16.51, "z": -7.62},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {"id": "vin", "name": "Vin", "printed": "5V", "type": "P", "category": "power", "warning": {"level": "careful", "text": "Joined to VUSB on the board. Do not feed power here while a USB cable is plugged in, unless the pads that join Vin and VUSB are cut. {teensy40-store}"}, "note": "Takes 3.6 to 5.5 V. {card-front}", "sharedWith": ["usb"], "src": ["card-front", "teensy40-store", "placement-top"]},
+        {"id": "gnd-vin-row", "name": "GND", "type": "G", "category": "ground", "src": ["card-front"]},
+        {"id": "3v3", "name": "3.3V", "printed": "3V", "type": "P", "category": "power", "warning": {"level": "careful", "text": "Up to 250 mA in total across all 3.3V pins, PJRC's recommended maximum. The board is not meant to be powered through this pin. {teensy40-store}"}, "sharedWith": ["regulator"], "src": ["card-front", "teensy40-store", "placement-top"]},
+        {"id": "p23", "name": "23", "code": "23", "type": "I/O", "category": "digital", "buses": [{"bus": "can", "role": "Receive", "signal": "CRX1"}, {"bus": "i2s", "role": "Main clock", "signal": "MCLK1"}], "tags": [{"id": "analog-in"}, {"id": "pwm"}], "functions": ["A9", "CRX1", "MCLK1", "PWM"], "note": "Not labelled on top. The underside prints 23. {placement-top} {placement-bottom}", "src": ["card-front", "pins-arduino", "placement-top", "placement-bottom"]},
+        {"id": "p22", "name": "22", "code": "22", "type": "I/O", "category": "digital", "buses": [{"bus": "can", "role": "Transmit", "signal": "CTX1"}], "tags": [{"id": "analog-in"}, {"id": "pwm"}], "functions": ["A8", "CTX1", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p21", "name": "21", "code": "21", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX5"}, {"bus": "i2s", "role": "Bit clock", "signal": "BCLK1"}], "tags": [{"id": "analog-in"}], "functions": ["A7", "RX5", "BCLK1"], "src": ["card-front", "pins-arduino", "core-pins", "serial5-core"]},
+        {"id": "p20", "name": "20", "code": "20", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX5"}, {"bus": "i2s", "role": "Word clock", "signal": "LRCLK1"}], "tags": [{"id": "analog-in"}], "functions": ["A6", "TX5", "LRCLK1"], "src": ["card-front", "pins-arduino", "core-pins", "serial5-core"]},
+        {"id": "p19", "name": "19", "code": "19", "type": "I/O", "category": "digital", "buses": [{"bus": "i2c", "role": "Clock", "signal": "SCL0", "default": true}], "tags": [{"id": "analog-in"}, {"id": "pwm"}], "functions": ["A5", "SCL0", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p18", "name": "18", "code": "18", "type": "I/O", "category": "digital", "buses": [{"bus": "i2c", "role": "Data", "signal": "SDA0", "default": true}], "tags": [{"id": "analog-in"}, {"id": "pwm"}], "functions": ["A4", "SDA0", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p17", "name": "17", "code": "17", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX4"}, {"bus": "i2c", "role": "Data", "signal": "SDA1"}], "tags": [{"id": "analog-in"}], "functions": ["A3", "TX4", "SDA1"], "src": ["card-front", "pins-arduino", "core-pins", "wire-library"]},
+        {"id": "p16", "name": "16", "code": "16", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX4"}, {"bus": "i2c", "role": "Clock", "signal": "SCL1"}], "tags": [{"id": "analog-in"}], "functions": ["A2", "RX4", "SCL1"], "src": ["card-front", "pins-arduino", "core-pins", "wire-library"]},
+        {"id": "p15", "name": "15", "code": "15", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX3"}], "tags": [{"id": "analog-in"}, {"id": "pwm"}], "functions": ["A1", "RX3", "S/PDIF IN", "PWM"], "src": ["card-front", "pins-arduino", "core-pins"]},
+        {"id": "p14", "name": "14", "code": "14", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX3"}], "tags": [{"id": "analog-in"}, {"id": "pwm"}], "functions": ["A0", "TX3", "S/PDIF OUT", "PWM"], "src": ["card-front", "pins-arduino", "core-pins"]},
+        {"id": "p13", "name": "13", "code": "13", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Clock", "signal": "SCK", "default": true}], "tags": [{"id": "pwm"}], "functions": ["LED", "SCK", "CRX1 (grey on the card)", "PWM"], "warning": {"level": "careful", "text": "Wired to the orange LED. Used as an input, your signal must be strong enough to light the LED, and `INPUT_PULLUP` should not be used. {teensy40-store}"}, "sharedWith": ["led-13"], "src": ["card-front", "pins-arduino", "teensy40-store", "teensy40-schematic"]}
+      ]
+    },
+    {
+      "id": "pin0-row",
+      "label": "Pin 0 row",
+      "title": "Long row from GND to pin 12",
+      "axis": "x",
+      "origin": {"x": -16.51, "z": 7.62},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {"id": "gnd-pin0-row", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["card-front", "placement-top"]},
+        {"id": "p0", "name": "0", "code": "0", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX1", "default": true}, {"bus": "spi", "role": "Chip select", "signal": "CS1"}, {"bus": "can", "role": "Receive", "signal": "CRX2"}], "tags": [{"id": "pwm"}], "functions": ["RX1", "CRX2", "PWM", "CS1"], "src": ["card-front", "pins-arduino", "core-pins", "spi-library", "teensy40-store"]},
+        {"id": "p1", "name": "1", "code": "1", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX1", "default": true}, {"bus": "spi", "role": "Data in", "signal": "MISO1"}, {"bus": "can", "role": "Transmit", "signal": "CTX2"}], "tags": [{"id": "pwm"}], "functions": ["TX1", "CTX2", "PWM", "MISO1"], "note": "Not labelled on top. The underside prints 1. {placement-top} {placement-bottom}", "src": ["card-front", "pins-arduino", "core-pins", "spi-library", "teensy40-store", "placement-top", "placement-bottom"]},
+        {"id": "p2", "name": "2", "code": "2", "type": "I/O", "category": "digital", "buses": [{"bus": "i2s", "role": "Data out", "signal": "OUT2"}], "tags": [{"id": "pwm"}], "functions": ["OUT2", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p3", "name": "3", "code": "3", "type": "I/O", "category": "digital", "buses": [{"bus": "i2s", "role": "Word clock", "signal": "LRCLK2"}], "tags": [{"id": "pwm"}], "functions": ["LRCLK2", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p4", "name": "4", "code": "4", "type": "I/O", "category": "digital", "buses": [{"bus": "i2s", "role": "Bit clock", "signal": "BCLK2"}], "tags": [{"id": "pwm"}], "functions": ["BCLK2", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p5", "name": "5", "code": "5", "type": "I/O", "category": "digital", "buses": [{"bus": "i2s", "role": "Data in", "signal": "IN2"}], "tags": [{"id": "pwm"}], "functions": ["IN2", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p6", "name": "6", "code": "6", "type": "I/O", "category": "digital", "buses": [{"bus": "i2s", "role": "Data out", "signal": "OUT1D"}], "tags": [{"id": "pwm"}], "functions": ["OUT1D", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p7", "name": "7", "code": "7", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX2"}, {"bus": "i2s", "role": "Data out", "signal": "OUT1A"}], "tags": [{"id": "pwm"}], "functions": ["RX2", "OUT1A", "PWM"], "src": ["card-front", "pins-arduino", "core-pins"]},
+        {"id": "p8", "name": "8", "code": "8", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX2"}, {"bus": "i2s", "role": "Data in", "signal": "IN1"}], "tags": [{"id": "pwm"}], "functions": ["TX2", "IN1", "PWM"], "src": ["card-front", "pins-arduino", "core-pins"]},
+        {"id": "p9", "name": "9", "code": "9", "type": "I/O", "category": "digital", "buses": [{"bus": "i2s", "role": "Data out", "signal": "OUT1C"}], "tags": [{"id": "pwm"}], "functions": ["OUT1C", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p10", "name": "10", "code": "10", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Chip select", "signal": "CS", "default": true}], "tags": [{"id": "pwm"}], "functions": ["CS", "MQSR", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p11", "name": "11", "code": "11", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Data out", "signal": "MOSI", "default": true}], "tags": [{"id": "pwm"}], "functions": ["MOSI", "CTX1 (grey on the card)", "PWM"], "src": ["card-front", "pins-arduino"]},
+        {"id": "p12", "name": "12", "code": "12", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Data in", "signal": "MISO", "default": true}], "tags": [{"id": "pwm"}], "functions": ["MISO", "MQSL", "PWM"], "src": ["card-front", "pins-arduino"]}
+      ]
+    },
+    {
+      "id": "end-row",
+      "label": "End row",
+      "title": "Five holes across the end",
+      "axis": "z",
+      "origin": {"x": 16.51, "z": -5.08},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {"id": "on-off", "name": "On/Off", "type": "I", "category": "control", "warning": {"level": "careful", "text": "Held to GND for 4 seconds, it turns the 3.3 V supply off. A 0.5 second press turns it back on and restarts the board. {teensy40-store}"}, "note": "Meant for a push button to GND. {teensy40-store}", "src": ["card-front", "teensy40-store", "teensy40-schematic"]},
+        {"id": "program", "name": "Program", "type": "I", "category": "control", "warning": {"level": "careful", "text": "Lets other hardware put the board into programming mode, as the Program button does. It is not a reset. {teensy40-store}"}, "sharedWith": ["program-button", "bootloader"], "src": ["card-front", "teensy40-store", "teensy40-schematic"]},
+        {"id": "gnd-end-row", "name": "GND", "type": "G", "category": "ground", "src": ["card-front"]},
+        {"id": "3v3-end-row", "name": "3.3V", "type": "P", "category": "power", "warning": {"level": "careful", "text": "Up to 250 mA in total across all 3.3V pins, PJRC's recommended maximum. The board is not meant to be powered through this pin. {teensy40-store}"}, "sharedWith": ["regulator"], "src": ["card-front", "teensy40-store"]},
+        {"id": "vbat", "name": "VBat", "type": "P", "category": "power", "warning": {"level": "careful", "text": "For a 3 V coin cell, which keeps the clock running while the power is off. {teensy40-store} {card-back}"}, "note": "PJRC recommends a CR2032. {teensy40-store}", "src": ["card-front", "card-back", "teensy40-store"]}
+      ]
+    },
+    {
+      "id": "vusb",
+      "label": "VUSB",
+      "title": "Hole beside the USB socket",
+      "axis": "x",
+      "origin": {"x": -13.97, "z": -5.08},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {"id": "vusb", "name": "VUSB", "type": "P", "category": "power", "warning": {"level": "careful", "text": "USB power, joined to Vin on the board. Do not feed power into Vin while a USB cable is plugged in, unless the pads that join them are cut. {teensy40-store}"}, "sharedWith": ["usb"], "src": ["card-back", "teensy40-store", "teensy40-schematic"]}
+      ]
+    },
+    {
+      "id": "pads-24-33",
+      "label": "Pads 24-33",
+      "title": "Pins 24 to 33",
+      "axis": "z",
+      "origin": {"x": 12.25, "z": -5.08},
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowPitch": 4.17,
+      "rowStep": -1,
+      "order": "zigzag",
+      "face": "bottom",
+      "style": "smt-pad",
+      "pins": [
+        {"id": "p24", "name": "24", "code": "24", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX6"}, {"bus": "i2c", "role": "Clock", "signal": "SCL2"}], "tags": [{"id": "analog-in"}, {"id": "pwm"}], "functions": ["A10", "TX6", "SCL2", "PWM"], "src": ["card-back", "pins-arduino", "core-pins", "wire-library"]},
+        {"id": "p25", "name": "25", "code": "25", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX6"}, {"bus": "i2c", "role": "Data", "signal": "SDA2"}], "tags": [{"id": "analog-in"}, {"id": "pwm"}], "functions": ["A11", "RX6", "SDA2", "PWM"], "src": ["card-back", "pins-arduino", "core-pins", "wire-library"]},
+        {"id": "p26", "name": "26", "code": "26", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Data out", "signal": "MOSI1"}], "tags": [{"id": "analog-in"}], "functions": ["A12", "MOSI1"], "src": ["card-back", "pins-arduino", "spi-library"]},
+        {"id": "p27", "name": "27", "code": "27", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Clock", "signal": "SCK1"}], "tags": [{"id": "analog-in"}], "functions": ["A13", "SCK1"], "src": ["card-back", "pins-arduino", "spi-library"]},
+        {"id": "p28", "name": "28", "code": "28", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX7"}], "tags": [{"id": "pwm"}], "functions": ["RX7", "PWM"], "src": ["card-back", "pins-arduino", "core-pins"]},
+        {"id": "p29", "name": "29", "code": "29", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX7"}], "tags": [{"id": "pwm"}], "functions": ["TX7", "PWM"], "src": ["card-back", "pins-arduino", "core-pins"]},
+        {"id": "p30", "name": "30", "code": "30", "type": "I/O", "category": "digital", "buses": [{"bus": "can", "role": "Receive", "signal": "CRX3"}], "functions": ["CRX3"], "src": ["card-back", "pins-arduino"]},
+        {"id": "p31", "name": "31", "code": "31", "type": "I/O", "category": "digital", "buses": [{"bus": "can", "role": "Transmit", "signal": "CTX3"}], "functions": ["CTX3"], "src": ["card-back", "pins-arduino"]},
+        {"id": "p32", "name": "32", "code": "32", "type": "I/O", "category": "digital", "buses": [{"bus": "i2s", "role": "Data out", "signal": "OUT1B"}], "functions": ["OUT1B"], "src": ["card-back", "pins-arduino"]},
+        {"id": "p33", "name": "33", "code": "33", "type": "I/O", "category": "digital", "buses": [{"bus": "i2s", "role": "Main clock", "signal": "MCLK2"}], "tags": [{"id": "pwm"}], "functions": ["MCLK2", "PWM"], "src": ["card-back", "pins-arduino"]}
+      ]
+    },
+    {
+      "id": "usb-host",
+      "label": "USB host",
+      "title": "Two pads beside the USB socket",
+      "axis": "z",
+      "origin": {"x": -15.87, "z": -1.145},
+      "pitch": 2.29,
+      "step": 1,
+      "face": "bottom",
+      "style": "smt-pad",
+      "pins": [
+        {"id": "usb-host-dm", "name": "D-", "type": "I/O", "category": "bus", "buses": [{"bus": "usb", "role": "Data minus", "signal": "D-", "default": true}], "functions": ["USB host"], "warning": {"level": "careful", "text": "This port has no power switch. Do not plug a USB device in while the board runs from USB or a limited 5 V supply. {teensy40-store}"}, "src": ["card-back", "teensy40-store", "teensy40-schematic", "placement-bottom"]},
+        {"id": "usb-host-dp", "name": "D+", "type": "I/O", "category": "bus", "buses": [{"bus": "usb", "role": "Data plus", "signal": "D+", "default": true}], "functions": ["USB host"], "warning": {"level": "careful", "text": "This port has no power switch. Do not plug a USB device in while the board runs from USB or a limited 5 V supply. {teensy40-store}"}, "src": ["card-back", "teensy40-store", "teensy40-schematic", "placement-bottom"]}
+      ]
+    },
+    {
+      "id": "sd-pads",
+      "label": "Memory-card pads",
+      "title": "Eight memory-card pads",
+      "axis": "z",
+      "origin": {"x": -8.61, "z": -3.5},
+      "pitch": 1.0,
+      "step": 1,
+      "face": "bottom",
+      "style": "smt-pad",
+      "pins": [
+        {"id": "p34", "name": "34", "printed": "DAT1", "code": "34", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Data in", "signal": "MISO2"}], "tags": [{"id": "pwm"}], "functions": ["DAT1", "MISO2", "PWM"], "src": ["card-back", "pins-arduino", "spi-library", "placement-bottom"]},
+        {"id": "p35", "name": "35", "printed": "DAT0", "code": "35", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Data out", "signal": "MOSI2"}], "tags": [{"id": "pwm"}], "functions": ["DAT0", "MOSI2", "PWM"], "src": ["card-back", "pins-arduino", "spi-library", "placement-bottom"]},
+        {"id": "gnd-sd", "name": "GND", "type": "G", "category": "ground", "src": ["card-back", "placement-bottom"]},
+        {"id": "p36", "name": "36", "printed": "CLK", "code": "36", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Chip select", "signal": "CS2"}, {"bus": "i2c", "role": "Data", "signal": "SDA1"}], "tags": [{"id": "pwm"}], "functions": ["CLK", "CS2", "PWM"], "note": "Wire1 can use this pad in place of pin 17. {wire-library}", "src": ["card-back", "pins-arduino", "wire-library", "spi-library", "placement-bottom"]},
+        {"id": "3v3-sd", "name": "3.3V", "printed": "3V", "type": "P", "category": "power", "warning": {"level": "careful", "text": "Up to 250 mA in total across all 3.3V pins, PJRC's recommended maximum. The board is not meant to be powered through this pin. {teensy40-store}"}, "sharedWith": ["regulator"], "src": ["card-back", "teensy40-store", "placement-bottom"]},
+        {"id": "p37", "name": "37", "printed": "CMD", "code": "37", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Clock", "signal": "SCK2"}, {"bus": "i2c", "role": "Clock", "signal": "SCL1"}], "tags": [{"id": "pwm"}], "functions": ["CMD", "SCK2", "PWM"], "note": "Wire1 can use this pad in place of pin 16. {wire-library}", "src": ["card-back", "pins-arduino", "wire-library", "spi-library", "placement-bottom"]},
+        {"id": "p38", "name": "38", "printed": "DAT3", "code": "38", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX5"}], "tags": [{"id": "pwm"}], "functions": ["DAT3", "RX5 (grey on the card)", "PWM"], "note": "Serial5 can use this pad in place of pin 21. {serial5-core}", "src": ["card-back", "pins-arduino", "serial5-core", "placement-bottom"]},
+        {"id": "p39", "name": "39", "printed": "DAT2", "code": "39", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX5"}], "tags": [{"id": "pwm"}], "functions": ["DAT2", "TX5 (grey on the card)", "PWM"], "note": "Serial5 can use this pad in place of pin 20. {serial5-core}", "src": ["card-back", "pins-arduino", "serial5-core", "placement-bottom"]}
+      ]
+    }
+  ],
+  "pinIntro": "Names and numbers follow PJRC's pinout cards, with each long row counted from the USB end. The number is what you type in code, as in `digitalWrite(13, HIGH)`, and pins 14 to 27 also answer to `A0` to `A13`. Every numbered pin can trigger an interrupt, so no pin carries an interrupt tag. Serial, SPI and I2C pins are the ones PJRC's code gives each port, and the defaults are Serial1, SPI and Wire. A name the card prints in grey is marked as such. {card-front} {card-back} {pins-arduino} {core-pins} {spi-library} {wire-library}",
+  "watchOuts": [
+    {"id": "signals-3v3", "title": "Signals are 3.3 V, not 5 V", "text": "Signal pins accept 0 to 3.3 V and are not 5 V tolerant, analog pins included {teensy40-store}. PJRC says higher signals may damage your Teensy {techspecs}. A 5 V signal from an Uno or a 5 V sensor needs a level shifter (a small adapter that drops 5 V signals to 3.3 V) first. Coming from a Teensy 3.2: the two boards share size and shape, but the 3.2's inputs are 5 V tolerant and these are not {teensy40-pins-store} {techspecs}.", "badge": "note", "badgeLabel": "Every signal pin"},
+    {
+      "id": "vin-vusb",
+      "title": "Vin and VUSB are joined",
+      "text": "USB power arrives at VUSB, which is connected to Vin {teensy40-store}. Do not feed power into Vin while a USB cable is plugged in, or power can flow back into your computer {teensy40-store}. To use both, first cut the pair of pads on the underside that joins Vin and VUSB {teensy40-store} {card-back}.",
+      "badge": "power",
+      "pins": ["vin", "vusb"]
+    },
+    {
+      "id": "pin-3v3",
+      "title": "The 3.3V pins give 250 mA at most",
+      "text": "The regulator turns VUSB or Vin into 3.3 V for the board, and your circuits may draw up to 250 mA of it, PJRC's recommended maximum {teensy40-store} {card-front}. The board is not meant to be powered through a 3.3V pin {teensy40-store}.",
+      "badge": "power",
+      "pins": ["3v3", "3v3-end-row", "3v3-sd"]
+    },
+    {
+      "id": "pin-13",
+      "title": "Pin 13 is the LED and the SPI clock",
+      "text": "Pin 13 drives the orange LED and is SCK, the clock of the default SPI port {teensy40-store} {pins-arduino}. Used as an input, your signal must be strong enough to light the LED, and `INPUT_PULLUP` should not be used on it {teensy40-store}.",
+      "badge": "careful",
+      "pins": ["p13"]
+    },
+    {
+      "id": "program-not-reset",
+      "title": "Program is not a reset button",
+      "text": "Pressing the Program button puts the board into programming mode, ready for new code. It does not restart your program, and the board has no reset pin {teensy40-store}.",
+      "badge": "control",
+      "pins": ["program"]
+    },
+    {
+      "id": "underside-pads",
+      "title": "Pins 24 to 39 are pads underneath",
+      "text": "Only 24 of the 40 signal pins fit a breadboard {teensy40-store}. Pins 24 to 33, the USB host pads D- and D+, and the 8 memory-card pads are small pads on the underside, for a soldered wire or connector {card-back} {teensy40-store}. The memory-card pads carry a memory card's signals in fast 4-bit SDIO, the card's own interface with four data lines at once, which `SD.begin(BUILTIN_SDCARD)` uses {teensy40-store}. The USB host port has no power switch, so do not plug a device in while the board runs from USB or a limited 5 V supply {teensy40-store}.",
+      "badge": "note",
+      "badgeLabel": "Underside",
+      "pins": ["p24", "p25", "p26", "p27", "p28", "p29", "p30", "p31", "p32", "p33", "usb-host-dm", "usb-host-dp", "p34", "p35", "gnd-sd", "p36", "3v3-sd", "p37", "p38", "p39"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {"parameter": "Voltage on any signal pin", "max": "3.3", "unit": "V", "src": ["card-back", "teensy40-store"], "note": "Every pin except Vin and VUSB. The chip's own rating is 0.3 V above its I/O supply {imxrt1060-datasheet}. This page follows PJRC's lower figure."},
+      {"parameter": "Current from all signal pins together", "unit": "mA", "src": ["techspecs"], "note": "Not specified by PJRC. PJRC says such a limit exists but gives no number."},
+      {"parameter": "Storage temperature of the main chip", "min": "−40", "max": "150", "unit": "°C", "src": ["imxrt1060-datasheet"]}
+    ],
+    "recommended": [
+      {"parameter": "Supply at Vin", "min": "3.6", "typ": "5", "max": "5.5", "unit": "V", "src": ["card-front", "teensy40-store"]},
+      {"parameter": "Voltage on a signal pin", "min": "0", "max": "3.3", "unit": "V", "src": ["teensy40-store"]},
+      {"parameter": "Current from one output pin", "max": "4", "unit": "mA", "src": ["teensy40-store"], "note": "PJRC's comparison table says 10 mA {techspecs}. This page follows the store page's lower figure."},
+      {"parameter": "Current your circuits draw from 3.3V", "max": "250", "unit": "mA", "src": ["teensy40-store", "card-front"]},
+      {"parameter": "Coin cell at VBat", "typ": "3", "unit": "V", "src": ["teensy40-store"], "note": "PJRC recommends a CR2032."},
+      {"parameter": "I/O supply of the main chip", "min": "3.0", "typ": "3.3", "max": "3.6", "unit": "V", "src": ["imxrt1060-datasheet"], "note": "The board makes this from VUSB or Vin {teensy40-store}. Listed for reference."},
+      {"parameter": "Junction temperature of the main chip", "min": "0", "max": "95", "unit": "°C", "src": ["imxrt1060-datasheet"], "note": "The temperature inside the chip, not the air around it. PJRC gives no temperature range for the board."}
+    ],
+    "drive": [
+      {"parameter": "Current a pin can source or sink", "typ": "1 to 4", "unit": "mA", "src": ["imxrt1060-datasheet"], "note": "NXP's typical figures over the 7 drive settings, with the output 0.45 V away from 3.3 V or 0 V."},
+      {"parameter": "Output resistance, set in 7 steps", "typ": "21 to 150", "unit": "Ω", "src": ["teensy40-store"], "note": "About 21 Ω at the strongest setting and 150 Ω at the weakest."}
+    ],
+    "driveNote": "Typical values. PJRC recommends 4 mA at most from one pin {teensy40-store}, and NXP publishes no maximum {imxrt1060-datasheet}.",
+    "note": "Power the board from USB or from Vin, not both, unless the pads that join Vin and VUSB are cut. {teensy40-store}"
+  },
+  "features": ["Arm Cortex-M7 at 600 MHz, with a floating point unit for 64 and 32 bit math {teensy40-store}", "1984 KB of flash for your program, 1024 KB of RAM and 1080 bytes of emulated EEPROM {teensy40-store}. Half of the RAM, 512 KB, is tightly coupled memory, the half the processor reaches at maximum performance {teensy40-store}", "40 signal pins: 24 fit a breadboard and 16 are pads on the underside {teensy40-store}", "31 PWM pins and 14 analog inputs, read from 0 to 3.3 V at 10 bits by default {teensy40-store} {pins-arduino}", "7 serial, 3 SPI and 3 I2C ports, 2 I2S/TDM and 1 S/PDIF digital audio port, and 3 CAN buses, one with CAN FD {teensy40-store}. I2S and TDM carry sound between chips, and S/PDIF is the digital audio link of home audio equipment", "USB device at 480 Mbit/s on the Micro-USB socket, and USB host at 480 Mbit/s on two underside pads {teensy40-store} {teensy40-schematic}", "A separate bootloader chip, so your program runs as soon as power is on {teensy40-store}", "24 MHz crystal for the system clock and 32.768 kHz crystal for the real-time clock {teensy40-store}", "Circuit board 35.56 × 17.78 mm (1.4 by 0.7 inches) and 1.57 mm thick, with 34 holes of 0.965 mm {teensy40-dimensions} {teensy40-pins-store} {teensy40-store}"],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "i.MX RT1062 processor",
+      "partNumber": "MIMXRT1062DVL6B",
+      "summary": "The large square chip. It runs your program on an Arm Cortex-M7 core at 600 MHz. {teensy40-store} {teensy40-schematic}",
+      "body": ["Boards made after December 2021 carry the B version of the chip, which fixes some hardware bugs of the earlier A version {teensy40-store}.", "Its package is a MAPBGA, a ball grid array: its 196 connections are small solder balls on its underside {imxrt1060-datasheet}."],
+      "facts": [["Package", "196-pin MAPBGA, 10 × 10 mm, 0.65 mm pitch {imxrt1060-datasheet}"], ["Designator", "U1 {teensy40-schematic}"]],
+      "src": ["teensy40-store", "imxrt1060-datasheet", "teensy40-schematic", "placement-top"],
+      "shapes": [
+        {"kind": "chip", "x": -0.61, "z": -0.03, "w": 10.0, "d": 10.0, "h": 1.2, "label": "i.MX RT1062"}
+      ]
+    },
+    {
+      "id": "bootloader",
+      "name": "Bootloader chip",
+      "partNumber": "GD32E230F8",
+      "summary": "A small chip that holds the bootloader, the program that takes new code from your computer. {teensy40-store}",
+      "body": ["Because the bootloader lives here, all of the main chip's memory is free for your program, and your program runs as soon as power is on {teensy40-store}.", "It reads the Program button and pin, and drives the red LED {teensy40-schematic}. Boards made after June 2022 carry the GD32E230F8, and the schematic still shows the earlier MKL02Z32VFG4 {teensy40-store} {teensy40-schematic}."],
+      "facts": [["Designator", "U2 {teensy40-schematic}"]],
+      "pins": ["program"],
+      "src": ["teensy40-store", "teensy40-schematic", "placement-top"],
+      "shapes": [
+        {"kind": "chip", "x": -9.01, "z": -3.83, "w": 3.0, "d": 3.0, "h": 0.9, "label": "Bootloader"}
+      ]
+    },
+    {
+      "id": "flash",
+      "name": "Flash memory",
+      "partNumber": "W25Q16JVUXIM",
+      "summary": "Holds your program. It stores 2 MB, and the top 64 KB is kept for EEPROM emulation and the LED blink restore program, which leaves 1984 KB for your code. {teensy40-store} {teensy40-schematic}",
+      "facts": [["Size", "16 Mbit, which is 2 MB {w25q16jv-datasheet}"], ["Package", "8-pad USON, 2 × 3 × 0.6 mm {w25q16jv-datasheet}"], ["Designator", "U3 {teensy40-schematic}"]],
+      "src": ["teensy40-store", "teensy40-schematic", "w25q16jv-datasheet", "placement-top"],
+      "shapes": [
+        {"kind": "chip", "x": 6.24, "z": 3.26, "w": 2.0, "d": 3.0, "h": 0.6, "label": "Flash"}
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "AP7366",
+      "summary": "Turns the 5 V from VUSB or Vin into 3.3 V for the processor and most other parts. {teensy40-store}",
+      "body": ["Your circuits may draw up to 250 mA from it through the 3.3V pins {teensy40-store}. Boards made after March 2022 carry the AP7366, and the schematic still shows the earlier TLV75733P {teensy40-store} {teensy40-schematic}."],
+      "facts": [["Designator", "U4 {teensy40-schematic}"]],
+      "pins": ["3v3", "3v3-end-row", "3v3-sd"],
+      "src": ["teensy40-store", "teensy40-schematic", "placement-top"],
+      "shapes": [
+        {"kind": "chip", "x": -11.91, "z": 4.74, "w": 1.9, "d": 2.0, "h": 0.8, "label": "3.3 V"}
+      ]
+    },
+    {
+      "id": "crystal-24mhz",
+      "name": "24 MHz crystal",
+      "summary": "Sets the timing of the system clock and most of the chip's peripherals. {teensy40-store}",
+      "facts": [["Designator", "Y1 {teensy40-schematic}"]],
+      "src": ["teensy40-store", "teensy40-schematic", "placement-top"],
+      "shapes": [
+        {"kind": "crystal-smd", "x": 7.13, "z": -3.32, "w": 2.5, "d": 3.2, "h": 0.8, "label": "24 MHz"}
+      ]
+    },
+    {
+      "id": "crystal-rtc",
+      "name": "32.768 kHz crystal",
+      "summary": "Keeps time for the real-time clock, which a coin cell on VBat can keep running while the power is off. {teensy40-store}",
+      "facts": [["Designator", "Y2 {teensy40-schematic}"]],
+      "src": ["teensy40-store", "teensy40-schematic", "placement-top"],
+      "shapes": [
+        {"kind": "crystal-smd", "x": 11.71, "z": -3.27, "w": 3.2, "d": 1.5, "h": 0.9, "label": "32 kHz"}
+      ]
+    },
+    {
+      "id": "led-13",
+      "name": "Pin 13 LED",
+      "summary": "An orange LED wired to pin 13, which is `LED_BUILTIN` in code. {teensy40-store} {pins-arduino}",
+      "facts": [["Designator", "D3, through a 470 Ω resistor {teensy40-schematic}"]],
+      "pins": ["p13"],
+      "src": ["teensy40-store", "pins-arduino", "teensy40-schematic", "placement-top"],
+      "shapes": [
+        {"kind": "led", "x": 14.56, "z": -3.83, "w": 0.8, "d": 1.6, "h": 0.6}
+      ]
+    },
+    {
+      "id": "led-bootloader",
+      "name": "Red bootloader LED",
+      "summary": "Shows the bootloader at work: dim when ready for new code, bright while writing it, blinking when there is no USB. {card-front} {teensy40-store}",
+      "facts": [["Designator", "D4, driven by the bootloader chip {teensy40-schematic}"]],
+      "src": ["card-front", "teensy40-store", "teensy40-schematic", "placement-top"],
+      "shapes": [
+        {"kind": "led", "x": -12.01, "z": -3.83, "w": 0.5, "d": 1.0, "h": 0.5}
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "summary": "Power in, and the link to your computer, at up to 480 Mbit/s. {teensy40-store} {teensy40-schematic}",
+      "facts": [["Designator", "J1, USB Micro-B {teensy40-schematic}"]],
+      "pins": ["vusb"],
+      "src": ["teensy40-store", "teensy40-schematic", "teensy40-dimensions"],
+      "shapes": [
+        {"kind": "usb-micro", "x": -15.68, "z": 0.0, "w": 5.6, "d": 7.5, "h": 2.5, "rot": 180, "label": "USB", "overhang": true}
+      ]
+    },
+    {
+      "id": "program-button",
+      "name": "Program button",
+      "summary": "Puts the board into programming mode, ready for new code. It is not a reset button. {teensy40-store}",
+      "body": ["It is there to recover from bad code. Held for 13 to 17 seconds, it erases the board's memory and restores the LED blink program {teensy40-store}."],
+      "facts": [["Designator", "S1 {teensy40-schematic}"]],
+      "pins": ["program"],
+      "src": ["teensy40-store", "teensy40-schematic", "teensy40-dimensions"],
+      "shapes": [
+        {"kind": "button", "x": 12.7, "z": 0.0, "w": 4.7, "d": 3.2, "h": 1.8, "label": "Program"}
+      ]
+    }
+  ],
+  "conflicts": [
+    {"topic": "Current per pin", "text": "PJRC's store page recommends 4 mA at most from one output pin {teensy40-store}. PJRC's comparison table lists 10 mA {techspecs}. NXP gives only typical currents of 1 to 4 mA {imxrt1060-datasheet}. This page follows the lower 4 mA."},
+    {"topic": "Number of PWM pins", "text": "The store page, both cards and the core's `digitalPinHasPWM` give 31 PWM pins {teensy40-store} {card-front} {card-back} {pins-arduino}. The comparison table and the core's `CORE_NUM_PWM` say 27 {techspecs} {core-pins}. This page follows the per-pin list in `digitalPinHasPWM`."},
+    {"topic": "Flash and EEPROM", "text": "The flash chip holds 2 MB, and its top 64 KB is reserved, which leaves 1984 KB for your program {teensy40-store}. The store page's feature list gives EEPROM as 1 KB, and its memory section as 1080 bytes {teensy40-store}. This page gives 1080 bytes."},
+    {"topic": "Vin voltage", "text": "The front card gives Vin as 3.6 to 5.5 V {card-front}. The store page says 5 V may be applied to Vin {teensy40-store}. Boards made after August 2022 have the resistor R4 changed to 470 kΩ, which PJRC says \"helps with startup with VUSB-VIN is lower than 4.1V\" {teensy40-store}."},
+    {"topic": "Parts fitted", "text": "The schematic still shows the regulator as TLV75733P, diodes D1 and D2 as BAT54C, the bootloader chip as MKL02Z32VFG4 and the resistor R4 as 100 kΩ {teensy40-schematic}. The store page's list of design changes says boards made after March 2022 have the AP7366 and BAS40-05V, after June 2022 the GD32E230F8, and after August 2022 a 470 kΩ R4 {teensy40-store}. This page follows the store page."},
+    {"topic": "Who makes the board", "text": "The store page says SparkFun is now manufacturing Teensy products, and lists compliance documents separately for boards made and sold by SparkFun after March 2025 and by PJRC before March 2025 {teensy40-store}. Its list of design changes has four entries, the newest for boards made after August 2022, and none of them names SparkFun {teensy40-store}. This page models the board as that list describes it. No source says whether boards made by SparkFun differ."},
+    {"topic": "Main chip in the card photos", "text": "The board photos on PJRC's cards show a chip marked MIMXRT1062 DVL6A {card-front}. Boards made after December 2021 carry the MIMXRT1062DVL6B {teensy40-store}. The photos show an earlier board."},
+    {"topic": "Pads on the underside", "text": "The store page's table counts 16 bottom pads {teensy40-store}, which matches the 16 signal pads 24 to 39. The back card labels 20: pins 24 to 33, D- and D+, and 8 memory-card pads that include a GND and a 3.3V pad {card-back}. This page shows all 20."},
+    {"topic": "USB host pad spacing", "text": "The dimension drawing labels the two USB host pads 2.29 mm apart but draws them one hole pitch, 2.54 mm, apart {teensy40-dimensions}. This page follows the printed 2.29 mm."},
+    {"topic": "SPI1 on pins 0 and 1", "text": "The front card shows pin 0 as RX1, CRX2 and PWM, and pin 1 as TX1, CTX2 and PWM {card-front}. The store page adds that pin 0 is also CS1 and pin 1 is MISO1 {teensy40-store}, and the SPI library agrees {spi-library}. This page lists both."},
+    {"topic": "On/Off hold time", "text": "The store page says holding a button on On/Off for 4 seconds turns the power off, and a 0.5 second press turns it back on {teensy40-store}. The page for the version with pins says 5 seconds and a brief press {teensy40-pins-store}. This page follows the store page."},
+    {"topic": "Highest voltage on a signal pin", "text": "PJRC says not to apply more than 3.3 V to any pin except Vin and VUSB {card-back}. NXP rates the chip's pins to 0.3 V above its I/O supply {imxrt1060-datasheet}. This page follows PJRC's lower figure."}
+  ],
+  "sources": [
+    {"key": "teensy40-store", "label": "Teensy 4.0 store page", "publisher": "PJRC", "url": "https://www.pjrc.com/store/teensy40.html", "kind": "product-page"},
+    {"key": "teensy40-pins-store", "label": "Teensy 4.0 with pins soldered, store page", "publisher": "PJRC", "url": "https://www.pjrc.com/store/teensy40_pins.html", "kind": "product-page"},
+    {"key": "card-front", "label": "Teensy 4.0 pinout card, front (rev 2)", "publisher": "PJRC", "url": "https://www.pjrc.com/teensy/card10a_rev2_web.pdf", "kind": "pinout"},
+    {"key": "card-back", "label": "Teensy 4.0 pinout card, back (rev 2)", "publisher": "PJRC", "url": "https://www.pjrc.com/teensy/card10b_rev2_web.pdf", "kind": "pinout"},
+    {"key": "imxrt1060-datasheet", "label": "i.MX RT1060 Crossover Processors for Consumer Products, data sheet IMXRT1060CEC Rev. 4 (PJRC's copy)", "publisher": "NXP Semiconductors", "url": "https://www.pjrc.com/teensy/IMXRT1060CEC_rev4.pdf", "kind": "datasheet"},
+    {"key": "w25q16jv-datasheet", "label": "W25Q16JV serial flash memory datasheet, Revision D (PJRC's copy)", "publisher": "Winbond Electronics", "url": "https://www.pjrc.com/teensy/winbond_w25q16jvuxim.pdf", "kind": "datasheet"},
+    {"key": "teensy40-schematic", "label": "Teensy 4.0 schematic", "publisher": "PJRC", "url": "https://www.pjrc.com/teensy/schematic40.png", "kind": "schematic"},
+    {"key": "teensy40-dimensions", "label": "Teensy 4.0 dimension drawing", "publisher": "PJRC", "url": "https://www.pjrc.com/teensy/dimensions_teensy40.png", "kind": "dimensions"},
+    {"key": "placement-top", "label": "Teensy 4.0 component locations, top", "publisher": "PJRC", "url": "https://www.pjrc.com/teensy/parts_placement_teensy40_top.png", "kind": "dimensions"},
+    {"key": "placement-bottom", "label": "Teensy 4.0 component locations, bottom", "publisher": "PJRC", "url": "https://www.pjrc.com/teensy/parts_placement_teensy40_bottom.png", "kind": "dimensions"},
+    {"key": "pins-arduino", "label": "Teensyduino core, teensy4/pins_arduino.h", "publisher": "PJRC (Paul Stoffregen)", "url": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/pins_arduino.h", "kind": "code"},
+    {"key": "core-pins", "label": "Teensyduino core, teensy4/core_pins.h", "publisher": "PJRC (Paul Stoffregen)", "url": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/core_pins.h", "kind": "code"},
+    {"key": "serial5-core", "label": "Teensyduino core, teensy4/HardwareSerial5.cpp", "publisher": "PJRC (Paul Stoffregen)", "url": "https://github.com/PaulStoffregen/cores/blob/master/teensy4/HardwareSerial5.cpp", "kind": "code"},
+    {"key": "wire-library", "label": "Wire library, WireIMXRT.cpp", "publisher": "PJRC (Paul Stoffregen)", "url": "https://github.com/PaulStoffregen/Wire/blob/master/WireIMXRT.cpp", "kind": "code"},
+    {"key": "spi-library", "label": "SPI library, SPI.cpp", "publisher": "PJRC (Paul Stoffregen)", "url": "https://github.com/PaulStoffregen/SPI/blob/master/SPI.cpp", "kind": "code"},
+    {"key": "techspecs", "label": "Teensy technical specifications comparison", "publisher": "PJRC", "url": "https://www.pjrc.com/teensy/techspecs.html", "kind": "reference"}
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Modelled as TEENSY40 as made after August 2022, with bare holes along the edges: PJRC lists header pins as a recommended accessory {teensy40-store}, and TEENSY40_PINS is the version with pins soldered {teensy40-pins-store}. The lockable TEENSY40_LOCK is the same hardware {teensy40-store}. Holes and pads are placed from PJRC's dimension drawing, to about 0.1 mm. Chips and crystals are placed by measuring PJRC's component render, to about 0.3 mm, and the LEDs to about 0.5 mm. Three sizes come from a source: the main chip's 10 × 10 mm outline {imxrt1060-datasheet}, and the USB socket and Program button {teensy40-dimensions}. Every other size and height is an estimate: the main chip's height, the bootloader chip, flash memory and regulator, both crystals and both LEDs. The bootloader chip and regulator were replaced in 2022 {teensy40-store}, and no source gives the new parts' packages."
+}

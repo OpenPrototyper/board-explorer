@@ -264,6 +264,26 @@ describe('validateBoard, final review checks', () => {
   });
 });
 
+describe('validateBoard, the outline check and rounding', () => {
+  const only = (b: Board) => validateBoard(b, ctx).map((i) => ({ path: i.path, message: i.message }));
+  it('accepts a shape that touches the edge, though its corner rounds to 25.400000000000002', () => {
+    // The Feather RP2040's side button (wip/boards/feather-rp2040): 24.015 + 2.77 / 2 against an edge at 25.4.
+    const b = clone();
+    b.size = { x: 50.8, z: 22.86, t: 1.57 };
+    b.parts[0].shapes = [{ kind: 'button-side', x: 24.015, z: -3.873, w: 2.77, d: 5, h: 1.5 }];
+    expect(24.015 + 2.77 / 2).toBe(25.400000000000002);
+    expect(only(b)).toEqual([]);
+    b.outline = { type: 'polygon', points: [[-25.4, -11.43], [25.4, -11.43], [25.4, 11.43], [-25.4, 11.43]] };
+    expect(only(b)).toEqual([]);
+    // 0.01 mm past the edge is still outside, on both kinds of outline.
+    b.parts[0].shapes![0].x = 24.025;
+    const outside = [{ path: 'parts[0].shapes[0]', message: 'shape lies outside the board outline (part "chip")' }];
+    expect(only(b)).toEqual(outside);
+    b.outline = { type: 'rounded-rect', radius: 2.54 };
+    expect(only(b)).toEqual(outside);
+  });
+});
+
 describe('citedKeys', () => {
   it('returns keys in order and ignores code', () => {
     expect(citedKeys('See {a}, then `x{y}` and {b-2}.')).toEqual(['a', 'b-2']);

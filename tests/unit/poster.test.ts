@@ -2,22 +2,55 @@ import { describe, expect, it } from 'vitest';
 import mini from '../fixtures/mini-board.json';
 import type { Board } from '../../src/schema/board';
 import { validateBoard } from '../../src/schema/validate';
-import { POSTER, isAligned, layoutPoster, type Poster } from '../../src/lib/poster';
+import { POSTER, isAligned, layoutPoster, type Poster, type PosterMark } from '../../src/lib/poster';
 import { drawingIssues } from './drawing-issues';
 import { ctx, loadBoardFrom, loadBoards } from './helpers';
 
 const esp = loadBoards().find((b) => b.id === 'esp32-devkitc-v4')!;
 const everything = loadBoardFrom('tests/fixtures/boards/zz-test-everything');
+// A copy of wip/boards/teensy-4-0 (id renamed): pads on both long edges, three underside marks between them.
+const crowded = loadBoardFrom('tests/fixtures/boards/zz-test-crowded');
 
-/** Every mark label's lines, at the estimated 0.6 em per character, lie within the board's own width. */
+type Box = { x: number; y: number; w: number; h: number };
+/**
+ * A mark label's box, measured here as the layout measures text: 0.6 em per character, each line markLabelSize
+ * tall from 0.75 em above its baseline, lines markLabelLineH apart.
+ */
+const labelBox = (m: PosterMark): Box => ({
+  x: m.labelX,
+  y: m.labelY - 0.75 * POSTER.markLabelSize,
+  w: Math.max(...m.labelLines.map((l) => 0.6 * POSTER.markLabelSize * l.length)),
+  h: POSTER.markLabelSize + (m.labelLines.length - 1) * POSTER.markLabelLineH,
+});
+const overlaps = (a: Box, b: Box) =>
+  a.x < b.x + b.w - 1e-9 && b.x < a.x + a.w - 1e-9 && a.y < b.y + b.h - 1e-9 && b.y < a.y + a.h - 1e-9;
+const padBox = (p: Poster['pads'][number]): Box => ({ x: p.cx - p.w / 2, y: p.cy - p.h / 2, w: p.w, h: p.h });
+
+/** Every mark label's box lies on the board. */
 function expectLabelsOnBoard(p: Poster) {
   for (const m of p.marks) {
-    const w = Math.max(...m.labelLines.map((l) => 0.6 * POSTER.markLabelSize * l.length));
-    expect(m.labelX, m.headerId).toBeGreaterThanOrEqual(p.board.x - 1e-9);
-    expect(m.labelX + w, m.headerId).toBeLessThanOrEqual(p.board.x + p.board.w + 1e-9);
-    expect(m.labelY - POSTER.markLabelSize, m.headerId).toBeGreaterThanOrEqual(p.board.y - 1e-9);
-    expect(m.labelY + (m.labelLines.length - 1) * POSTER.markLabelLineH, m.headerId).toBeLessThanOrEqual(p.board.y + p.board.h + 1e-9);
+    const r = labelBox(m);
+    expect(r.x, m.headerId).toBeGreaterThanOrEqual(p.board.x - 1e-9);
+    expect(r.x + r.w, m.headerId).toBeLessThanOrEqual(p.board.x + p.board.w + 1e-9);
+    expect(r.y, m.headerId).toBeGreaterThanOrEqual(p.board.y - 1e-9);
+    expect(r.y + r.h, m.headerId).toBeLessThanOrEqual(p.board.y + p.board.h + 1e-9);
   }
+}
+
+/** Every mark label clear of every pad drawn and of every other mark's label. */
+function expectLabelsClear(p: Poster) {
+  for (const m of p.marks) {
+    expect(p.pads.filter((pad) => overlaps(labelBox(m), padBox(pad))).map((pad) => pad.pinId), `pads under ${m.headerId}`).toEqual([]);
+    for (const o of p.marks) if (o !== m) expect(overlaps(labelBox(m), labelBox(o)), `${m.headerId} over ${o.headerId}`).toBe(false);
+  }
+}
+
+/** Where a mark's label sits against its mark. */
+function where(m: PosterMark): string {
+  const r = labelBox(m);
+  if (r.y + r.h <= m.y + 1e-9) return 'above';
+  if (r.y >= m.y + m.h - 1e-9) return 'below';
+  return r.y - m.y < m.y + m.h - (r.y + r.h) ? 'inside at the top' : 'inside at the bottom';
 }
 
 describe('layoutPoster', () => {
@@ -278,5 +311,52 @@ describe('layoutPoster for every arrangement', () => {
     const [px, py] = poly.outline![4];
     expect(px - poly.board.x).toBeCloseTo(10, 5);
     expect(py).toBeCloseTo(poly.board.y, 5);
+  });
+});
+
+describe('mark labels', () => {
+  it('keep clear of every pad and every other label on a crowded board (a copy of the Teensy 4.0), on the board', () => {
+    expect(validateBoard(crowded, ctx())).toEqual([]);
+    const p = layoutPoster(crowded);
+    expect(p.marks.map((m) => m.headerId)).toEqual(['end-row', 'vusb', 'pads-24-33', 'usb-host', 'sd-pads']);
+    expectLabelsClear(p);
+    expectLabelsOnBoard(p);
+    expect(drawingIssues(p)).toEqual([]);
+    // One line at the board's width would cross a long row's pads wherever it went: the label wraps narrower.
+    expect(p.marks.find((m) => m.headerId === 'pads-24-33')!.labelLines).toEqual(['Pads 24-33', '(underside)']);
+  });
+
+  /** The mini board's J1 on the underside, so its own pads are not drawn, and a one-pad row at each x in `xs`. */
+  function blocked(xs: number[]): Board {
+    const b = structuredClone(mini) as unknown as Board;
+    b.headers[0].face = 'bottom';
+    xs.forEach((x, i) =>
+      b.headers.push({
+        id: `b${i}`, label: `B${i}`, title: 'One pad', axis: 'x', origin: { x, z: i < 2 ? 0.5 : -0.5 }, pitch: 2.54, step: 1,
+        style: 'holes', pins: [{ id: `b${i}-1`, name: 'P', category: 'digital', src: ['guide'] }],
+      }),
+    );
+    return b;
+  }
+
+  it('go above the mark, else below, else inside at its top, else inside at its bottom: the first place clear of pads', () => {
+    // J1's mark runs from -3.94 to 3.94 along the board. A pad at -5 sits where the label would go above it,
+    // one at 5 below it, and pads at -3.3 and 3.3 inside it at its top and its bottom.
+    const steps = [[], [-5], [-5, 5], [-5, 5, -3.3]].map((xs) => layoutPoster(blocked(xs)));
+    expect(steps.map((p) => p.marks.map((m) => m.headerId))).toEqual([['j1'], ['j1'], ['j1'], ['j1']]);
+    expect(steps.map((p) => where(p.marks[0]))).toEqual(['above', 'below', 'inside at the top', 'inside at the bottom']);
+    for (const p of steps) {
+      expect(p.marks[0].labelLines).toEqual(['J1 (underside)']);
+      expectLabelsClear(p);
+      expectLabelsOnBoard(p);
+      expect(drawingIssues(p)).toEqual([]);
+    }
+  });
+
+  it('keep the first place when none is clear, and the drawing check names the header', () => {
+    const p = layoutPoster(blocked([-5, 5, -3.3, 3.3]));
+    expect(where(p.marks[0])).toBe('above');
+    expect(p.marks[0].labelLines).toEqual(['J1 (underside)']);
+    expect(drawingIssues(p)).toEqual(["flat drawing: label of j1 covers pins; shorten the header's label"]);
   });
 });

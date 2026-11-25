@@ -2,9 +2,9 @@
 // Validates, builds, previews and saves screenshots into .board-check/<id>/. Exits non-zero on any failure,
 // console error or page that does not answer 200. One run at a time: every run builds into the same dist/.
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
-import { resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 
 // Same pattern as ID_PATTERN in src/schema/board.ts.
@@ -19,22 +19,54 @@ if (!ID_PATTERN.test(id)) {
   console.error(`"${id}" is not a board id: use lowercase letters, digits and single hyphens, as in esp32-devkitc-v4`);
   process.exit(2);
 }
-// The lock: a folder only one run can create. It goes however this run ends: done, failed, thrown or stopped
-// (Ctrl+C or a kill), through the exit handler, which also stops the preview server.
-const lock = resolve('.board-check', '.lock');
-mkdirSync(resolve('.board-check'), { recursive: true });
-try {
-  mkdirSync(lock);
-} catch (e) {
-  if (e.code !== 'EEXIST') throw e;
+// The lock: a file only one run can create, holding that run's process id. It goes however this run ends: done,
+// failed, thrown or stopped (Ctrl+C or a kill), through the exit handler, which also stops the preview server.
+// A run killed outright (SIGKILL) cannot remove it: a lock whose process no longer runs is taken over, with a
+// warning. BX_CHECK_LOCK moves it (the tests use a temporary one).
+const lock = resolve(process.env.BX_CHECK_LOCK ?? join('.board-check', '.lock'));
+mkdirSync(dirname(lock), { recursive: true });
+const running = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === 'EPERM'; // it runs, as someone else
+  }
+};
+/** Takes the lock, or a stale one over; false while another run holds it, or when it holds no process id. */
+function takeLock() {
+  for (let tries = 0; tries < 2; tries++) {
+    try {
+      writeFileSync(lock, String(process.pid), { flag: 'wx' });
+      return true;
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+    }
+    let pid = 0;
+    try {
+      pid = Number(readFileSync(lock, 'utf8').trim());
+    } catch {}
+    if (!Number.isInteger(pid) || pid <= 0 || running(pid)) return false;
+    console.warn(`board:check: taking over the lock left by process ${pid}, which no longer runs (${lock})`);
+    rmSync(lock, { force: true });
+  }
+  return false;
+}
+if (!takeLock()) {
   console.error('board:check is already running (one at a time)');
-  console.error(`If no other run is going, an earlier one was killed: remove ${lock} and try again.`);
+  console.error(`If no other run is going, remove ${lock} and try again.`);
   process.exit(1);
 }
+// Only this run's own lock is removed.
+const release = () => {
+  try {
+    if (readFileSync(lock, 'utf8') === String(process.pid)) rmSync(lock, { force: true });
+  } catch {}
+};
 let server;
 process.on('exit', () => {
   server?.kill();
-  rmSync(lock, { recursive: true, force: true });
+  release();
 });
 process.on('SIGINT', () => process.exit(130));
 process.on('SIGTERM', () => process.exit(143));
@@ -111,7 +143,7 @@ try {
   failed = true;
 } finally {
   server.kill();
-  rmSync(lock, { recursive: true, force: true });
+  release();
 }
 console.log(`screenshots: ${out}`);
 process.exit(failed ? 1 : 0);

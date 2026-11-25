@@ -19,6 +19,21 @@ function insidePolygon([x, z]: Pt, poly: Pt[]): boolean {
   return inside;
 }
 
+// Millimetres: a point this close to an outline's edge is on it.
+const TOUCH = 1e-6;
+
+/** Whether the point lies within TOUCH of one of the polygon's edges. */
+function nearEdge([x, z]: Pt, poly: Pt[]): boolean {
+  return poly.some(([xi, zi], i) => {
+    const [xj, zj] = poly[(i + 1) % poly.length];
+    const dx = xj - xi;
+    const dz = zj - zi;
+    const len2 = dx * dx + dz * dz;
+    const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((x - xi) * dx + (z - zi) * dz) / len2));
+    return Math.hypot(x - (xi + t * dx), z - (zi + t * dz)) <= TOUCH;
+  });
+}
+
 export function validateBoard(board: Board, ctx: { families: string[]; makers: string[]; folder?: string }): Issue[] {
   const issues: Issue[] = [];
   const add = (path: string, message: string) => issues.push({ board: board.id, path, message });
@@ -169,11 +184,13 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
     }),
   );
 
+  // Within TOUCH of an edge counts as inside, so rounding (24.015 + 2.77 / 2 = 25.400000000000002) never fails
+  // a shape that touches it.
   const { x: sx, z: sz } = board.size;
   const inside = (x: number, z: number): boolean =>
     board.outline.type === 'rounded-rect'
-      ? Math.abs(x) <= sx / 2 && Math.abs(z) <= sz / 2
-      : insidePolygon([x, z], board.outline.points);
+      ? Math.abs(x) <= sx / 2 + TOUCH && Math.abs(z) <= sz / 2 + TOUCH
+      : insidePolygon([x, z], board.outline.points) || nearEdge([x, z], board.outline.points);
 
   board.headers.forEach((h, hi) => {
     if (h.style === 'castellated' || h.style === 'edge') return;

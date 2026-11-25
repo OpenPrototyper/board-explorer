@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -11,6 +11,11 @@ const run = (...args: string[]) => {
 
 const tmp = mkdtempSync(join(tmpdir(), 'bx-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+
+// board:check with its lock in the temp folder, so these tests never touch a real run's lock (.board-check/.lock).
+const checkLock = join(tmp, 'check.lock');
+const check = (id: string) =>
+  spawnSync('node', ['tools/board-check.mjs', id], { encoding: 'utf8', env: { ...process.env, BX_CHECK_LOCK: checkLock } });
 /** A copy of the ESP32 board in a temp folder named like the id, with board.json passed through `edit`. */
 function copy(name: string, edit: (b: any) => void, readme?: string): string {
   const dir = join(tmp, name, 'esp32-devkitc-v4');
@@ -102,7 +107,7 @@ describe('board:validate', { timeout: 60_000 }, () => {
   it('refuses ids that are not board ids', () => {
     for (const id of ['..', 'a/../b', 'Esp32', '-x']) {
       for (const tool of ['board-validate', 'board-check']) {
-        const r = spawnSync('node', [`tools/${tool}.mjs`, id], { encoding: 'utf8' });
+        const r = spawnSync('node', [`tools/${tool}.mjs`, id], { encoding: 'utf8', env: { ...process.env, BX_CHECK_LOCK: checkLock } });
         expect(r.status, `${tool} ${id}`).not.toBe(0);
         expect(r.stderr).toContain('is not a board id');
       }
@@ -122,33 +127,36 @@ describe('board:validate', { timeout: 60_000 }, () => {
     expect(r2.out).toContain('board.json cannot be read');
   });
 
-  it('runs board:check one at a time: a second run exits at once and leaves the first run its lock', () => {
-    const lock = join('.board-check', '.lock');
-    mkdirSync('.board-check', { recursive: true });
-    let mine = false; // a real run may hold the lock already; then this run must still be turned away
-    try {
-      mkdirSync(lock);
-      mine = true;
-    } catch {}
+  it('runs board:check one at a time: a run finding a live lock exits at once and leaves the lock alone', () => {
+    writeFileSync(checkLock, String(process.pid)); // this test's own process, which is running
     try {
       const started = Date.now();
-      const r = spawnSync('node', ['tools/board-check.mjs', 'esp32-devkitc-v4'], { encoding: 'utf8' });
+      const r = check('no-such-board');
       expect(r.status).toBe(1);
       expect(r.stderr).toContain('board:check is already running (one at a time)');
+      expect(r.stderr).toContain(checkLock); // the lock BX_CHECK_LOCK names, not the real one
       expect(Date.now() - started).toBeLessThan(5_000);
-      expect(existsSync(lock)).toBe(true);
+      expect(readFileSync(checkLock, 'utf8')).toBe(String(process.pid));
     } finally {
-      if (mine) rmSync(lock, { recursive: true, force: true });
+      rmSync(checkLock, { force: true });
     }
   });
 
   it('lets go of the board:check lock when a run fails', () => {
-    const lock = join('.board-check', '.lock');
-    if (existsSync(lock)) return; // a real run is going: it owns the lock
-    const r = spawnSync('node', ['tools/board-check.mjs', 'no-such-board'], { encoding: 'utf8' });
+    const r = check('no-such-board');
     expect(r.status).toBe(1);
     expect(r.stdout + r.stderr).toContain('board.json is missing');
-    expect(existsSync(lock)).toBe(false);
+    expect(existsSync(checkLock)).toBe(false);
+  });
+
+  it('takes over a lock left by a run that no longer runs, with a warning', () => {
+    const dead = spawnSync('node', ['-e', '']).pid!; // finished, so nothing runs under this id
+    writeFileSync(checkLock, String(dead));
+    const r = check('no-such-board');
+    expect(r.stderr).toContain(`board:check: taking over the lock left by process ${dead}, which no longer runs`);
+    expect(r.status).toBe(1);
+    expect(r.stdout + r.stderr).toContain('board.json is missing'); // it went on to validate
+    expect(existsSync(checkLock)).toBe(false);
   });
 
   it('matches the part id in the box rule as a whole word', () => {
