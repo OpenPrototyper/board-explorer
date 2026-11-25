@@ -121,7 +121,8 @@ export const boardSchema = z.object({
   maker: z.string(),
   provenance: z.enum(['maker', 'community']).default('maker'),
   provenanceNote: z.string().optional(),
-  families: z.array(z.string()),
+  // At least one: the board page's breadcrumb links to the first family.
+  families: z.array(z.string()).min(1),
   kind: z.enum(['mcu', 'sbc', 'fpga']),
   variant: z.string().optional(),
   summary: z.string(),

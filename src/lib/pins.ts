@@ -1,5 +1,6 @@
 import type { Board, Header, Pin } from '../schema/board';
 import { BUS_LABEL, KEY, TAG_LABEL, categoryLabel } from './key';
+import { TOKEN } from './text';
 
 export interface PlacedPin { pin: Pin; header: Header; no: number; x: number; z: number; row: 0 | 1 }
 
@@ -100,11 +101,10 @@ export interface PinPop {
   shared: string[];
 }
 
-// Same grammar as formatText: {source-key} citations, and backticks around inline code.
+// formatText's grammar (TOKEN): a code span wins, a citation outside code is dropped.
 function plain(text: string): string {
   const code: string[] = [];
-  // Same left-to-right scan as formatText: a code span wins, a citation outside code is dropped.
-  const held = text.replace(/`([^`]*)`|\{[a-z0-9]+(?:-[a-z0-9]+)*\}/g, (_m, c: string | undefined) =>
+  const held = text.replace(TOKEN, (_m, c: string | undefined) =>
     c === undefined ? '' : `\uE000${code.push(c) - 1}\uE001`,
   );
   return held

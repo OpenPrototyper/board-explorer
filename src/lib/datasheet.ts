@@ -23,13 +23,19 @@ function pinNote(pin: Pin): string {
   return bits.reduce((out, bit) => (out === '' ? bit : `${out}${out.endsWith('.') ? ' ' : '. '}${bit}`), '');
 }
 
+type Column = Sheet['limitTables'][number]['columns'][number];
+const COLUMNS = [['MIN', 'min'], ['TYP', 'typ'], ['MAX', 'max']] as const;
+/** A table's usual columns, plus any a row in it fills, always in MIN, TYP, MAX order: no value is dropped. */
+const columns = (usual: Column[], rows: LimitRow[]): Column[] =>
+  COLUMNS.filter(([c, k]) => usual.includes(c) || rows.some((r) => r[k])).map(([c]) => c);
+
 export function sheetModel(board: Board, makerName: string): Sheet {
   const l = board.limits;
   const tables: Sheet['limitTables'] = [
-    { title: 'Absolute maximum ratings', lead: 'Go past these and the board can be damaged for good.', columns: ['MIN', 'MAX'], rows: l.absoluteMax },
-    { title: 'Recommended operating conditions', lead: 'Stay inside these for a board that behaves.', columns: ['MIN', 'TYP', 'MAX'], rows: l.recommended },
-    { title: 'What a pin can drive', lead: l.driveNote ?? '', columns: ['TYP'], rows: l.drive },
-  ].filter((t) => t.rows.length > 0) as Sheet['limitTables'];
+    { title: 'Absolute maximum ratings', lead: 'Go past these and the board can be damaged for good.', columns: columns(['MIN', 'MAX'], l.absoluteMax), rows: l.absoluteMax },
+    { title: 'Recommended operating conditions', lead: 'Stay inside these for a board that behaves.', columns: columns(['MIN', 'TYP', 'MAX'], l.recommended), rows: l.recommended },
+    { title: 'What a pin can drive', lead: l.driveNote ?? '', columns: columns(['TYP'], l.drive), rows: l.drive },
+  ].filter((t) => t.rows.length > 0);
   if (l.note && tables.length > 0) tables[tables.length - 1].note = l.note;
 
   return {

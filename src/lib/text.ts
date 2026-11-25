@@ -1,7 +1,16 @@
 export type Seg = { t: 'text'; v: string } | { t: 'code'; v: string } | { t: 'cite'; key: string; n: number };
 
-// Same grammar as citedKeys in schema/validate.ts: `code` first, then {lowercase-key}.
-const TOKEN = /`([^`]*)`|\{([a-z0-9]+(?:-[a-z0-9]+)*)\}/g;
+/**
+ * The one citation grammar, read left to right: `code` in backticks (group 1), or a {source-key} citation (group 2).
+ * A code span wins, so braces inside it are not a citation. formatText, the validator and the pin pop-ups all use it.
+ * It is global: use it with matchAll or replace, which do not keep its lastIndex, never with test or exec.
+ */
+export const TOKEN = /`([^`]*)`|\{([a-z0-9]+(?:-[a-z0-9]+)*)\}/g;
+
+/** Source keys cited in rich text, in order. Text inside `code` spans is ignored. */
+export function citations(text: string): string[] {
+  return [...text.matchAll(TOKEN)].flatMap((m) => (m[2] === undefined ? [] : [m[2]]));
+}
 
 export function formatText(text: string, sourceKeys: string[]): Seg[] {
   const segs: Seg[] = [];

@@ -1,46 +1,65 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const pages = ['/', '/boards/esp32-devkitc-v4/', '/boards/esp32-devkitc-v4/datasheet/', '/families/esp32/', '/makers/espressif/', '/add-a-board/'];
+// Every board folder gives its page and its datasheet, so each new board is checked with no edit here. The fixture
+// boards are built for the end-to-end run too: playwright.config.ts sets BX_FIXTURE_BOARDS=1.
+const repo = fileURLToPath(new URL('../../', import.meta.url));
+const boardIds = (dir: string) =>
+  readdirSync(repo + dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(`${repo}${dir}/${d.name}/board.json`))
+    .map((d) => d.name)
+    .sort();
+const boards = [...boardIds('boards'), ...boardIds('tests/fixtures/boards')];
+const pages = [
+  '/',
+  '/families/esp32/',
+  '/makers/espressif/',
+  '/add-a-board/',
+  ...boards.flatMap((id) => [`/boards/${id}/`, `/boards/${id}/datasheet/`]),
+];
 const widths = [320, 360, 390, 768, 1280];
 
+// One test per page, spread over the workers: with fifty boards this file holds most of the run.
+test.describe.configure({ mode: 'parallel' });
+
 for (const path of pages) {
-  test(`${path} has no console errors and no failed requests`, async ({ page }) => {
+  test(`${path} passes the quality gates`, async ({ page }) => {
     const problems: string[] = [];
     page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
     page.on('pageerror', (e) => problems.push(String(e)));
     page.on('requestfailed', (r) => problems.push(`failed: ${r.url()}`));
     page.on('request', (r) => { if (!/^(http:\/\/127\.0\.0\.1:4321|data:|blob:)/.test(r.url())) problems.push(`external: ${r.url()}`); });
-    await page.goto(path);
-    await page.waitForLoadState('networkidle');
-    expect(problems).toEqual([]);
-  });
+    const viewport = page.viewportSize()!;
 
-  test(`${path} does not scroll sideways at any supported width`, async ({ page }) => {
-    for (const width of widths) {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto(path);
-      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(over, `${path} at ${width}px`).toBe(0);
-    }
-  });
-
-  for (const scheme of ['light', 'dark'] as const) {
-    test(`${path} passes automated accessibility checks in ${scheme}`, async ({ page }) => {
+    // One load per theme. Each check is soft, so a failing page reports everything wrong with it at once.
+    for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(path);
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-      expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-    });
-  }
-}
+      const response = await page.goto(path);
+      expect.soft(response?.status(), `${path} status`).toBe(200);
+      await page.waitForLoadState('networkidle');
+      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect.soft(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`), `axe in ${scheme}`).toEqual([]);
+      if (scheme === 'dark') continue;
 
-test('interactive targets are at least 44 px tall', async ({ page }) => {
-  await page.goto('/boards/esp32-devkitc-v4/');
-  const short = await page.locator('button:visible, header a:visible').evaluateAll((els) =>
-    els.filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent!.trim()));
-  expect(short).toEqual([]);
-});
+      // Buttons and header links. Inline text links are exempt (plan 1 ruling).
+      const short = await page.locator('button:visible, header a:visible').evaluateAll((els) =>
+        els.filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent!.trim()));
+      expect.soft(short, 'targets under 44 px tall').toEqual([]);
+
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 800 });
+        // Two frames, so anything laid out on resize has settled before measuring.
+        const over = await page.evaluate(() => new Promise<number>((done) => requestAnimationFrame(() => requestAnimationFrame(() =>
+          done(document.documentElement.scrollWidth - document.documentElement.clientWidth)))));
+        expect.soft(over, `sideways scroll at ${width}px`).toBe(0);
+      }
+      await page.setViewportSize(viewport);
+    }
+    expect(problems, 'console errors, failed or external requests').toEqual([]);
+  });
+}
 
 test('reduced motion removes transitions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

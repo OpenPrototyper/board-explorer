@@ -1,5 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { formatText } from '../../src/lib/text';
+import { citations, formatText } from '../../src/lib/text';
+import { citedKeys } from '../../src/schema/validate';
+
+describe('one citation grammar', () => {
+  const keys = ['a', 'b-2', 'guide', 'x1'];
+  const samples = [
+    'See {a}, then `x{y}` and {b-2}.',
+    'Two at once {a}{guide} and a repeat {a}.',
+    '`{a}` is code, {guide} is not.',
+    'One backtick ` then {x1}.',
+    'Not keys: {Guide} {a_b} { a } {-a} {a-} {a--b} {}.',
+    'Code `a` then {a} then `b {guide} c` then {b-2}',
+    '{{a}} and {a {guide}}',
+    'Plain text.',
+    '',
+  ];
+  it('gives formatText and the validator the same keys for the same text', () => {
+    for (const s of samples) {
+      const shown = formatText(s, keys).flatMap((seg) => (seg.t === 'cite' ? [seg.key] : []));
+      expect(citations(s), s).toEqual(shown);
+      expect(citedKeys(s), s).toEqual(shown);
+    }
+    expect(citations(samples[0])).toEqual(['a', 'b-2']);
+  });
+});
 
 describe('formatText', () => {
   const keys = ['guide', 'sheet'];

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import mini from '../fixtures/mini-board.json';
-import type { Board } from '../../src/schema/board';
+import { boardSchema, type Board } from '../../src/schema/board';
 import { ctx as realCtx, loadBoards } from './helpers';
 import { citedKeys, validateBoard } from '../../src/schema/validate';
 
@@ -121,6 +121,65 @@ describe('validateBoard, wider checks', () => {
   it('passes the ESP32 board with its folder name', () => {
     const esp = loadBoards().find((x) => x.id === 'esp32-devkitc-v4')!;
     expect(validateBoard(esp, { ...realCtx(), folder: esp.id })).toEqual([]);
+  });
+});
+
+describe('validateBoard, checks every board needs', () => {
+  const only = (b: Board) => validateBoard(b, ctx).map((i) => ({ path: i.path, message: i.message }));
+  it('rejects a board with no family, naming the field', () => {
+    const parsed = boardSchema.safeParse({ ...mini, families: [] });
+    expect(parsed.success).toBe(false);
+    expect(parsed.error!.issues.map((i) => i.path.join('.'))).toEqual(['families']);
+  });
+  it('checks citations in part fact values and limit-row notes', () => {
+    const b = clone();
+    b.parts[0].facts = [['Flash', '4 MB {gide}'], ['Pins {fine}', '3 {guide}']];
+    b.limits.absoluteMax = [{ parameter: 'Supply', max: '3.6', unit: 'V', src: ['guide'], note: 'Any pin {nope}.' }];
+    b.limits.drive = [{ parameter: 'Pin current', typ: '20', unit: 'mA', src: ['guide'], note: 'Per {Pin}.' }];
+    expect(only(b)).toEqual([
+      { path: 'parts[0].facts[0][1]', message: 'unknown source key "gide"' },
+      { path: 'limits.absoluteMax[0].note', message: 'unknown source key "nope"' },
+      { path: 'limits.drive[0].note', message: 'malformed citation "{Pin}"' },
+    ]);
+  });
+  it('checks citations in key-fact labels and in bus names, which the pages render as rich text', () => {
+    const b = clone();
+    b.facts = [{ label: '3.3 V logic {gide}', src: ['guide'] }];
+    b.headers[0].pins[2].buses = [{ bus: 'spi', role: 'MOSI {x}', signal: 'D {y}' }];
+    expect(only(b)).toEqual([
+      { path: 'facts[0].label', message: 'unknown source key "gide"' },
+      { path: 'headers[0].pins[2].buses[0].role', message: 'unknown source key "x"' },
+      { path: 'headers[0].pins[2].buses[0].signal', message: 'unknown source key "y"' },
+    ]);
+  });
+  it('checks pins against a polygon outline: one inside passes, one outside is named', () => {
+    const b = clone();
+    // The rectangle of the board with a notch cut from its right edge around d1 at (2.54, 0).
+    b.outline = { type: 'polygon', points: [[-20, -10], [20, -10], [20, -1], [1.5, -1], [1.5, 1], [20, 1], [20, 10], [-20, 10]] };
+    expect(only(b)).toEqual([
+      { path: 'headers[0].pins[2]', message: 'pin lies outside the board outline: "d1" at (2.54, 0)' },
+    ]);
+    b.headers[0].pins.pop();
+    b.cardFacts = ['2 pins', 'Demo', 'Test'];
+    expect(only(b)).toEqual([]);
+  });
+  it('reports a shape outside the outline unless it is marked overhang', () => {
+    const b = clone();
+    b.parts[0].shapes![0].x = 18;
+    expect(only(b)).toEqual([
+      { path: 'parts[0].shapes[0]', message: 'shape lies outside the board outline (part "chip")' },
+    ]);
+    b.parts[0].shapes![0].overhang = true;
+    expect(only(b)).toEqual([]);
+  });
+  it('reports duplicate source keys and duplicate part ids', () => {
+    const b = clone();
+    b.sources.push({ ...b.sources[0], label: 'Mini guide again' });
+    b.parts.push({ ...b.parts[0], name: 'Chip again', shapes: [] });
+    expect(only(b)).toEqual([
+      { path: 'sources[1].key', message: 'duplicate source key "guide"' },
+      { path: 'parts[1].id', message: 'duplicate part id "chip"' },
+    ]);
   });
 });
 

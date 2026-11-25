@@ -31,6 +31,22 @@ describe('sheetModel', () => {
       ['What a pin can drive', ['TYP']],
     ]);
   });
+  it('adds any of MIN, TYP, MAX that a row in the table fills, in that order', () => {
+    const row = (v: Partial<Board['limits']['drive'][number]>) => ({ parameter: 'Test', unit: 'V', src: ['x'], ...v });
+    const limits = {
+      absoluteMax: [row({ max: '3.6' }), row({ typ: '3.3' })],
+      recommended: [row({ min: '3.0' })],
+      drive: [row({ max: '40' }), row({ min: '1' })],
+    };
+    expect(sheetModel({ ...esp, limits }, 'Espressif').limitTables.map((t) => [t.title, t.columns])).toEqual([
+      ['Absolute maximum ratings', ['MIN', 'TYP', 'MAX']],
+      ['Recommended operating conditions', ['MIN', 'TYP', 'MAX']],
+      ['What a pin can drive', ['MIN', 'TYP', 'MAX']],
+    ]);
+    // An empty string fills nothing.
+    const sparse = { absoluteMax: [row({ max: '3.6', typ: '' })], recommended: [], drive: [row({ max: '40' })] };
+    expect(sheetModel({ ...esp, limits: sparse }, 'Espressif').limitTables.map((t) => t.columns)).toEqual([['MIN', 'MAX'], ['TYP', 'MAX']]);
+  });
   it('leaves out empty tables and absent facts', () => {
     const m = sheetModel(mini as unknown as Board, 'Acme');
     expect(m.limitTables).toEqual([]);

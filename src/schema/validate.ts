@@ -1,13 +1,11 @@
 import type { Board, LimitRow } from './board';
 import { pinPosition } from '../lib/pins';
+import { citations, TOKEN } from '../lib/text';
 
 export interface Issue { board: string; path: string; message: string }
 
-/** Keys cited as `{key}` in rich text. Text inside `code` spans is ignored. */
-export function citedKeys(text: string): string[] {
-  const plain = text.replace(/`[^`]*`/g, '');
-  return [...plain.matchAll(/\{([a-z0-9]+(?:-[a-z0-9]+)*)\}/g)].map((m) => m[1]);
-}
+/** Keys cited as `{key}` in rich text: formatText's own grammar, from lib/text. */
+export const citedKeys = citations;
 
 type Pt = [number, number];
 
@@ -64,12 +62,14 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
     board.limits[k].forEach((r: LimitRow, i) => checkSrc(`limits.${k}[${i}].src`, r.src)),
   );
 
+  // Every field a page renders as rich text, so a bad citation is named here and never reaches formatText.
   const checkText = (path: string, text: string | undefined) => {
     if (text === undefined) return;
-    text.replace(/`[^`]*`/g, '').match(/\{[^{}]*\}/g)?.forEach((m) => {
-      if (!/^\{[a-z0-9]+(?:-[a-z0-9]+)*\}$/.test(m)) add(path, `malformed citation "${m}"`);
+    // Code drops out and each citation leaves a mark (\0), so a brace pair left over is a malformed citation.
+    text.replace(TOKEN, (_m, code?: string) => (code === undefined ? '\0' : '')).match(/\{[^{}\0]*\}/g)?.forEach((m) => {
+      add(path, `malformed citation "${m}"`);
     });
-    citedKeys(text).forEach((k) => {
+    citations(text).forEach((k) => {
       if (!sourceKeys.has(k)) add(path, `unknown source key "${k}"`);
     });
   };
@@ -78,10 +78,17 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
   checkText('tagFootnote', board.tagFootnote);
   checkText('modelNote', board.modelNote);
   checkText('provenanceNote', board.provenanceNote);
+  // The board page shows each key fact's label with its citations after it.
+  board.facts.forEach((f, i) => checkText(`facts[${i}].label`, f.label));
   board.headers.forEach((h, hi) =>
     h.pins.forEach((p, pi) => {
       checkText(`headers[${hi}].pins[${pi}].note`, p.note);
       checkText(`headers[${hi}].pins[${pi}].warning.text`, p.warning?.text);
+      // The datasheet's pin notes name each bus by its signal or role.
+      p.buses?.forEach((b, bi) => {
+        checkText(`headers[${hi}].pins[${pi}].buses[${bi}].role`, b.role);
+        checkText(`headers[${hi}].pins[${pi}].buses[${bi}].signal`, b.signal);
+      });
     }),
   );
   board.watchOuts.forEach((w, i) => checkText(`watchOuts[${i}].text`, w.text));
@@ -89,11 +96,16 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
     checkText(`parts[${i}].summary`, p.summary);
     p.body?.forEach((b, j) => checkText(`parts[${i}].body[${j}]`, b));
     checkText(`parts[${i}].tryIt`, p.tryIt);
+    // A fact's name is plain text; its value is rich text.
+    p.facts?.forEach(([, value], j) => checkText(`parts[${i}].facts[${j}][1]`, value));
   });
   board.features.forEach((f, i) => checkText(`features[${i}]`, f));
   board.conflicts.forEach((c, i) => checkText(`conflicts[${i}].text`, c.text));
   checkText('limits.note', board.limits.note);
   checkText('limits.driveNote', board.limits.driveNote);
+  (['absoluteMax', 'recommended', 'drive'] as const).forEach((k) =>
+    board.limits[k].forEach((r: LimitRow, i) => checkText(`limits.${k}[${i}].note`, r.note)),
+  );
 
   if (board.provenance === 'community' && board.provenanceNote === undefined) {
     add('provenanceNote', 'a community board needs a provenanceNote');
