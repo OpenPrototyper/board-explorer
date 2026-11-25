@@ -161,6 +161,9 @@ A part that matters on its own (the power LED, the reset button) is its own part
   `pinIntro`.
 - **Pins a chip samples at reset** are Careful only when the board maker's documents or schematic
   show that it matters on this board. Otherwise the fact goes in `alsoWorthKnowing`.
+- **A pin that is the same signal as another position** (D11 and ICSP MOSI; A4 and SDA) gets
+  the note "Same pin as X." and no Careful warning for that reason alone. Careful is for a part
+  wired to the pin (an LED, a pull-up) or a real catch, not for the duplicate position.
 - **Board thickness** that no source states is 1.6 mm, labelled as an estimate.
 - **A part position in any board file** (3D, Eagle, KiCad, Altium) may be the part's placement
   origin, not its centre: take the centre of the part's body or footprint, and say which you used.
