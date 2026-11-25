@@ -1,0 +1,694 @@
+{
+  "id": "arduino-uno-r3",
+  "name": "Arduino UNO R3",
+  "maker": "arduino",
+  "families": ["arduino"],
+  "kind": "mcu",
+  "variant": "A000066, Rev3 (design UNO-TH_Rev3e)",
+  "summary": "A board built around an ATmega328P, with 5 V pins. The chip is not soldered to the board, so it can be replaced, and one USB-B cable powers the board and uploads your code.",
+  "aliases": ["Arduino Uno", "Arduino Uno R3", "Arduino UNO Rev3", "Uno R3", "UNO Rev3", "A000066"],
+  "facts": [
+    { "label": "ATmega328P at 16 MHz", "src": ["product-page", "boards-txt"] },
+    { "label": "5 V logic", "src": ["product-page"] },
+    { "label": "32 KB flash, 2 KB RAM", "src": ["product-page"] },
+    { "label": "14 digital, 6 analog pins", "src": ["product-page"] },
+    { "label": "USB-B", "src": ["product-page"] }
+  ],
+  "cardFacts": ["5 V logic", "14 digital, 6 analog pins", "Replaceable chip"],
+  "filters": {
+    "logic": "5",
+    "wireless": [],
+    "shape": ["uno-shield"],
+    "core": "AVR",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#0E7C86", "silk": "#E9EDF5", "pad": "#C3CBD8" },
+  "size": { "x": 68.58, "z": 53.34, "t": 1.6 },
+  "outline": {
+    "type": "polygon",
+    "points": [
+      [30.226, -26.67], [31.75, -25.146], [31.75, -13.716], [34.29, -11.176], [34.29, 21.59], [31.75, 24.13],
+      [31.75, 25.67], [31.716, 25.929], [31.616, 26.17], [31.457, 26.377], [31.25, 26.536], [31.009, 26.636], [30.75, 26.67],
+      [-33.29, 26.67], [-33.549, 26.636], [-33.79, 26.536], [-33.997, 26.377], [-34.156, 26.17], [-34.256, 25.929], [-34.29, 25.67],
+      [-34.29, -25.67], [-34.256, -25.929], [-34.156, -26.17], [-33.997, -26.377], [-33.79, -26.536], [-33.549, -26.636], [-33.29, -26.67]
+    ]
+  },
+  "headers": [
+    {
+      "id": "power",
+      "label": "POWER",
+      "title": "Power, header POWER",
+      "axis": "x",
+      "origin": { "x": -6.35, "z": 24.13 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        { "id": "nc", "name": "NC", "category": "nc", "src": ["cad-files", "uno-r3-datasheet", "uno-r3-pinout"] },
+        { "id": "ioref", "name": "IOREF", "type": "P", "category": "control", "functions": ["IOREF"], "note": "Reference for the board's logic voltage. It is wired to 5 V on this board. {uno-r3-datasheet}", "src": ["cad-files", "uno-r3-datasheet", "uno-r3-pinout"] },
+        {
+          "id": "reset", "name": "RESET", "type": "I", "category": "control",
+          "functions": ["RESET", "PC6", "PCINT[14]"],
+          "warning": { "level": "careful", "text": "Wired to the reset button and, through a capacitor, to the USB chip. {cad-files} Pulling it low resets the ATmega328P. {atmega328p-datasheet}" },
+          "note": "Same pin as RESET on the ICSP header.",
+          "sharedWith": ["reset-button", "usb-chip"],
+          "src": ["cad-files", "uno-r3-pinout", "atmega328p-datasheet"]
+        },
+        {
+          "id": "3v3", "name": "+3V3", "printed": "3V3", "type": "P", "category": "power",
+          "functions": ["3.3 V output"],
+          "warning": { "level": "careful", "text": "An output, 50 mA at most. {uno-r3-pinout} Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}" },
+          "note": "3.3 V from the board's own 3.3 V regulator. {uno-r3-schematic}",
+          "sharedWith": ["regulator-3v3"],
+          "src": ["cad-files", "uno-r3-pinout", "uno-r3-schematic", "power-pins-guide"]
+        },
+        {
+          "id": "5v", "name": "+5V", "printed": "5V", "type": "P", "category": "power",
+          "functions": ["5 V output"],
+          "warning": { "level": "careful", "text": "An output. Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}" },
+          "note": "5 V from USB or from the 5 V regulator. {uno-r3-datasheet}",
+          "sharedWith": ["regulator-5v"],
+          "src": ["cad-files", "uno-r3-pinout", "uno-r3-datasheet", "power-pins-guide"]
+        },
+        { "id": "gnd-power-6", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "uno-r3-pinout"] },
+        { "id": "gnd-power-7", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "uno-r3-pinout"] },
+        {
+          "id": "vin", "name": "VIN", "type": "P", "category": "power",
+          "functions": ["Voltage input"],
+          "warning": { "level": "careful", "text": "Wired straight to the 5 V regulator's input, with no reverse-polarity protection (protection against a supply connected the wrong way round). {power-pins-guide}" },
+          "note": "Takes 7 to 12 V. {uno-r3-pinout} {power-pins-guide} It is wired after the jack diode, so with a supply in the jack this pin carries that supply. {cad-files} {power-pins-guide}",
+          "sharedWith": ["power-jack", "jack-diode", "regulator-5v"],
+          "src": ["cad-files", "uno-r3-pinout", "uno-r3-datasheet", "power-pins-guide"]
+        }
+      ]
+    },
+    {
+      "id": "ad",
+      "label": "AD",
+      "title": "Analog in, header AD",
+      "axis": "x",
+      "origin": { "x": 16.51, "z": 24.13 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        { "id": "a0", "name": "A0", "code": "A0", "type": "I/O", "category": "analog", "functions": ["PC0", "ADC[0]", "PCINT[8]"], "note": "Also works as digital pin 14. {pins-arduino-h}", "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"] },
+        { "id": "a1", "name": "A1", "code": "A1", "type": "I/O", "category": "analog", "functions": ["PC1", "ADC[1]", "PCINT[9]"], "note": "Also works as digital pin 15. {pins-arduino-h}", "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"] },
+        { "id": "a2", "name": "A2", "code": "A2", "type": "I/O", "category": "analog", "functions": ["PC2", "ADC[2]", "PCINT[10]"], "note": "Also works as digital pin 16. {pins-arduino-h}", "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"] },
+        { "id": "a3", "name": "A3", "code": "A3", "type": "I/O", "category": "analog", "functions": ["PC3", "ADC[3]", "PCINT[11]"], "note": "Also works as digital pin 17. {pins-arduino-h}", "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"] },
+        {
+          "id": "a4", "name": "A4", "code": "A4", "type": "I/O", "category": "analog",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "functions": ["PC4", "ADC[4]", "SDA", "PCINT[12]"],
+          "warning": { "level": "careful", "text": "Wired to the SDA pin by AREF, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as SDA. Also works as digital pin 18. {pins-arduino-h}",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a5", "name": "A5", "code": "A5", "type": "I/O", "category": "analog",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "functions": ["PC5", "ADC[5]", "SCL", "PCINT[13]"],
+          "warning": { "level": "careful", "text": "Wired to the SCL pin by AREF, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as SCL. Also works as digital pin 19. {pins-arduino-h}",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
+        }
+      ]
+    },
+    {
+      "id": "iol",
+      "label": "IOL",
+      "title": "Digital 0 to 7, header IOL",
+      "axis": "x",
+      "origin": { "x": 29.21, "z": -24.13 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "d0", "name": "D0", "printed": "RX 0", "code": "0", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "RX", "default": true }],
+          "functions": ["PD0", "RXD", "PCINT[16]"],
+          "warning": { "level": "careful", "text": "Wired to the USB chip through a 1 kΩ resistor. {cad-files} Anything connected here can disturb the link to your computer and make uploads fail. {serial-ref}" },
+          "note": "Never wire it straight to an RS232 port, which runs at ±12 V. {serial-ref}",
+          "sharedWith": ["usb-chip"],
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "serial-ref"]
+        },
+        {
+          "id": "d1", "name": "D1", "printed": "TX 1", "code": "1", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }],
+          "functions": ["PD1", "TXD", "PCINT[17]"],
+          "warning": { "level": "careful", "text": "Wired to the USB chip through a 1 kΩ resistor. {cad-files} Anything connected here can disturb the link to your computer and make uploads fail. {serial-ref}" },
+          "note": "Never wire it straight to an RS232 port, which runs at ±12 V. {serial-ref}",
+          "sharedWith": ["usb-chip"],
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "serial-ref"]
+        },
+        { "id": "d2", "name": "D2", "printed": "2", "code": "2", "type": "I/O", "category": "digital", "tags": [{ "id": "interrupt" }], "functions": ["PD2", "INT[0]", "PCINT[18]"], "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "attachinterrupt-ref"] },
+        { "id": "d3", "name": "D3", "printed": "3", "code": "3", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt" }], "functions": ["PD3", "INT[1]", "OC2B", "PCINT[19]"], "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "attachinterrupt-ref", "tone-ref"] },
+        { "id": "d4", "name": "D4", "printed": "4", "code": "4", "type": "I/O", "category": "digital", "functions": ["PD4", "T0", "XCK", "PCINT[20]"], "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"] },
+        { "id": "d5", "name": "D5", "printed": "5", "code": "5", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm" }], "functions": ["PD5", "OC0B", "T1", "PCINT[21]"], "note": "PWM here runs at about 980 Hz. {analogwrite-ref-de} Its duty cycle can come out higher than set, because `millis()` and `delay()` share its timer. {analogwrite-ref}", "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "analogwrite-ref-de", "analogwrite-ref"] },
+        { "id": "d6", "name": "D6", "printed": "6", "code": "6", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm" }], "functions": ["PD6", "OC0A", "AIN[0]", "PCINT[22]"], "note": "PWM here runs at about 980 Hz. {analogwrite-ref-de} Its duty cycle can come out higher than set, because `millis()` and `delay()` share its timer. {analogwrite-ref}", "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "analogwrite-ref-de", "analogwrite-ref"] },
+        { "id": "d7", "name": "D7", "printed": "7", "code": "7", "type": "I/O", "category": "digital", "functions": ["PD7", "AIN[1]", "PCINT[23]"], "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"] }
+      ]
+    },
+    {
+      "id": "ioh",
+      "label": "IOH",
+      "title": "Digital 8 to 13, GND, AREF, SDA and SCL, header IOH",
+      "axis": "x",
+      "origin": { "x": 7.366, "z": -24.13 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        { "id": "d8", "name": "D8", "printed": "8", "code": "8", "type": "I/O", "category": "digital", "functions": ["PB0", "CLKO", "ICP1", "PCINT[0]"], "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"] },
+        { "id": "d9", "name": "D9", "printed": "9", "code": "9", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm", "limited": true }], "functions": ["PB1", "OC1A", "PCINT[1]"], "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "servo-library-docs"] },
+        {
+          "id": "d10", "name": "D10", "printed": "10", "code": "10", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Chip select", "signal": "SS", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["PB2", "SS", "OC1B", "PCINT[2]"],
+          "note": "While you use SPI, keep this pin an output. As an input pulled low, it makes the SPI stop acting as the controller. {atmega328p-datasheet}",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "servo-library-docs", "atmega328p-datasheet"]
+        },
+        {
+          "id": "d11", "name": "D11", "printed": "11", "code": "11", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["PB3", "COPI", "OC2A", "PCINT[3]"],
+          "warning": { "level": "careful", "text": "Wired to MOSI on the ICSP header, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as MOSI on the ICSP header.",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "tone-ref"]
+        },
+        {
+          "id": "d12", "name": "D12", "printed": "12", "code": "12", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
+          "functions": ["PB4", "CIPO", "PCINT[4]"],
+          "warning": { "level": "careful", "text": "Wired to MISO on the ICSP header, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as MISO on the ICSP header.",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d13", "name": "D13", "printed": "13", "code": "13", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "functions": ["PB5", "SCK", "PCINT[5]"],
+          "warning": { "level": "careful", "text": "Also drives the L LED on the board, through the op amp. {uno-r3-schematic} It is wired to SCK on the ICSP header, so anything on either one is on both. {cad-files}" },
+          "note": "`LED_BUILTIN` in code. {pins-arduino-h} Same pin as SCK on the ICSP header.",
+          "sharedWith": ["led-l", "op-amp"],
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "uno-r3-schematic"]
+        },
+        { "id": "gnd-ioh", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "uno-r3-pinout"] },
+        {
+          "id": "aref", "name": "AREF", "type": "I", "category": "control",
+          "functions": ["AREF"],
+          "warning": { "level": "careful", "text": "0 to 5 V only. Call `analogReference(EXTERNAL)` before `analogRead()` when something drives this pin, or the chip can be damaged. {analogreference-ref}" },
+          "note": "The reference voltage for analog readings. It has a 100 nF capacitor to ground on the board. {cad-files}",
+          "src": ["cad-files", "uno-r3-pinout", "analogreference-ref"]
+        },
+        {
+          "id": "sda", "name": "SDA", "code": "A4", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "functions": ["PC4", "SDA", "ADC[4]", "PCINT[12]"],
+          "warning": { "level": "careful", "text": "Wired to A4, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as A4.",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "scl", "name": "SCL", "code": "A5", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "functions": ["PC5", "SCL", "ADC[5]", "PCINT[13]"],
+          "warning": { "level": "careful", "text": "Wired to A5, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as A5.",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
+        }
+      ]
+    },
+    {
+      "id": "icsp",
+      "label": "ICSP",
+      "title": "ICSP header: the ATmega328P's SPI and RESET pins",
+      "axis": "z",
+      "origin": { "x": 29.337, "z": -3.81 },
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {
+          "id": "icsp-miso", "name": "MISO", "code": "12", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
+          "functions": ["CIPO", "PB4", "PCINT[4]"],
+          "warning": { "level": "careful", "text": "Wired to D12, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as D12.",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
+        },
+        { "id": "icsp-5v", "name": "+5V", "type": "P", "category": "power", "functions": ["5 V output"], "warning": { "level": "careful", "text": "An output. Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}" }, "note": "The board's 5 V supply, the same as the 5V pin. {cad-files}", "sharedWith": ["regulator-5v"], "src": ["cad-files", "uno-r3-pinout", "power-pins-guide"] },
+        {
+          "id": "icsp-sck", "name": "SCK", "code": "13", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "functions": ["SCK", "PB5", "PCINT[5]"],
+          "warning": { "level": "careful", "text": "Also drives the L LED on the board, through the op amp. {uno-r3-schematic} It is wired to D13, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as D13.",
+          "sharedWith": ["led-l", "op-amp"],
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "uno-r3-schematic"]
+        },
+        {
+          "id": "icsp-mosi", "name": "MOSI", "code": "11", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["COPI", "PB3", "PCINT[3]", "OC2A"],
+          "warning": { "level": "careful", "text": "Wired to D11, so anything on either one is on both. {cad-files}" },
+          "note": "Same pin as D11.",
+          "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "tone-ref"]
+        },
+        {
+          "id": "icsp-reset", "name": "RESET", "type": "I", "category": "control",
+          "functions": ["RESET", "PC6", "PCINT[14]"],
+          "warning": { "level": "careful", "text": "Wired to the reset button and, through a capacitor, to the USB chip. {cad-files} Pulling it low resets the ATmega328P. {atmega328p-datasheet}" },
+          "note": "Same pin as RESET on the power header.",
+          "sharedWith": ["reset-button", "usb-chip"],
+          "src": ["cad-files", "uno-r3-pinout", "atmega328p-datasheet"]
+        },
+        { "id": "icsp-gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "uno-r3-pinout"] }
+      ]
+    },
+    {
+      "id": "icsp1",
+      "label": "ICSP1",
+      "title": "ICSP1 header: the USB chip's programming pins",
+      "axis": "x",
+      "origin": { "x": -13.462, "z": -20.828 },
+      "pitch": 2.54,
+      "step": -1,
+      "rows": 2,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        { "id": "icsp1-miso", "name": "MISO", "type": "I/O", "category": "bus", "buses": [{ "bus": "debug", "role": "Programming data out (PDO)", "signal": "MISO" }], "functions": ["PB3", "PDO", "PCINT[3]"], "note": "Wired to the USB chip, the ATmega16U2. {cad-files} Microchip names this pin the chip's programming data output, PDO. {atmega16u2-datasheet}", "sharedWith": ["usb-chip"], "src": ["cad-files", "uno-r3-pinout", "atmega16u2-datasheet"] },
+        { "id": "icsp1-5v", "name": "+5V", "type": "P", "category": "power", "functions": ["5 V output"], "warning": { "level": "careful", "text": "An output. Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}" }, "note": "The board's 5 V supply, the same as the 5V pin. {cad-files}", "sharedWith": ["regulator-5v"], "src": ["cad-files", "uno-r3-pinout", "power-pins-guide"] },
+        { "id": "icsp1-sck", "name": "SCK", "type": "I/O", "category": "bus", "buses": [{ "bus": "debug", "role": "Clock (SCLK)", "signal": "SCK" }], "functions": ["PB1", "SCLK", "PCINT[1]"], "note": "Wired to the USB chip, the ATmega16U2. {cad-files} Microchip names this pin SCLK, the chip's SPI clock. {atmega16u2-datasheet}", "sharedWith": ["usb-chip"], "src": ["cad-files", "uno-r3-pinout", "atmega16u2-datasheet"] },
+        { "id": "icsp1-mosi", "name": "MOSI", "type": "I/O", "category": "bus", "buses": [{ "bus": "debug", "role": "Programming data in (PDI)", "signal": "MOSI" }], "functions": ["PB2", "PDI", "PCINT[2]"], "note": "Wired to the USB chip, the ATmega16U2. {cad-files} Microchip names this pin the chip's programming data input, PDI. {atmega16u2-datasheet}", "sharedWith": ["usb-chip"], "src": ["cad-files", "uno-r3-pinout", "atmega16u2-datasheet"] },
+        { "id": "icsp1-reset", "name": "RESET", "type": "I", "category": "control", "functions": ["PC1", "RESET"], "note": "Resets the USB chip, not the ATmega328P. {cad-files}", "sharedWith": ["usb-chip"], "src": ["cad-files", "uno-r3-pinout"] },
+        { "id": "icsp1-gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "uno-r3-pinout"] }
+      ]
+    }
+  ],
+  "holes": [
+    { "x": 31.75, "z": -8.89, "d": 3.2 },
+    { "x": 31.75, "z": 19.05, "d": 3.2 },
+    { "x": -19.05, "z": -24.13, "d": 3.2 },
+    { "x": -20.32, "z": 24.13, "d": 3.2 }
+  ],
+  "tagFootnote": "PWM*: `tone()` interferes with PWM on pins 3 and 11. {tone-ref} The Servo library turns PWM off on pins 9 and 10, whether or not a servo is on them. {servo-library-docs}",
+  "pinIntro": "Pins are listed header by header, in the order of the board file's pads. {cad-files} The number in code is what a sketch types, such as `13` or `A0`. {pins-arduino-h} The I2C and SPI pins are the core's defaults. {pins-arduino-h} Serial uses pins 0 and 1. {serial-ref} Only pins 2 and 3 work with `attachInterrupt()`. {attachinterrupt-ref} Each chip has its own 2 × 3 ICSP header, six pins wired straight to that chip's SPI pins and RESET plus the board's 5 V and ground: ICSP for the ATmega328P, ICSP1 for the USB chip. {cad-files} Arduino's newer documents call MISO and MOSI by the names CIPO and COPI. {uno-r3-pinout} Function names such as PCINT[0], OC0A, AIN[0], T0, XCK, CLKO and ICP1 come from the advanced pages of Arduino's full pinout, which warn that their information is for advanced use only and may not be officially supported by Arduino software. {uno-r3-pinout}",
+  "watchOuts": [
+    {
+      "id": "signals-5v",
+      "title": "Signals are 5 V, at most 20 mA per pin",
+      "text": "Signal pins work at 5 V. {product-page} Each pin can supply or take at most 20 mA. {uno-r3-pinout} The ATmega328P's absolute maximum is −0.5 to 5.5 V on any pin except RESET, 40 mA per pin and 200 mA through its supply pins. {atmega328p-datasheet} Arduino warns that the ±12 V of an RS232 serial port can damage the board, so never wire pins 0 and 1 straight to one. {serial-ref}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-in",
+      "title": "Power it through USB, the jack or VIN",
+      "text": "Use USB, the barrel jack or the VIN pin. {power-pins-guide} The jack and VIN take 7 to 12 V. {uno-r3-datasheet} {power-pins-guide} VIN has no reverse-polarity protection (protection against a supply connected the wrong way round). {power-pins-guide} Feeding power into the 5V or 3V3 pins is not recommended, because it can damage the board's regulator. {power-pins-guide} USB power passes a 500 mA resettable fuse. {uno-r3-schematic} {mf-msmf-datasheet}",
+      "badge": "power",
+      "pins": ["vin", "5v", "3v3", "icsp-5v", "icsp1-5v"]
+    },
+    {
+      "id": "aref",
+      "title": "Set EXTERNAL before using AREF",
+      "text": "Keep AREF between 0 and 5 V. {analogreference-ref} If you connect a reference voltage to it, call `analogReference(EXTERNAL)` before `analogRead()`, or the chip's own reference is shorted to your voltage, which can damage it. {analogreference-ref}",
+      "badge": "careful",
+      "pins": ["aref"]
+    },
+    {
+      "id": "pins-0-1",
+      "title": "Pins 0 and 1 carry the USB link",
+      "text": "They are wired to the USB chip through 1 kΩ resistors. {cad-files} Anything connected to them can disturb the link to your computer and make uploads fail. {serial-ref}",
+      "badge": "careful",
+      "pins": ["d0", "d1"]
+    },
+    {
+      "id": "i2c-a4-a5",
+      "title": "SDA and SCL are A4 and A5",
+      "text": "The SDA and SCL pins beside AREF are wired to A4 and A5, so anything wired to A4 is also on SDA, and anything wired to A5 is also on SCL. {cad-files} The core uses these two pins for I2C: SDA is A4 and SCL is A5. {pins-arduino-h}",
+      "badge": "careful",
+      "pins": ["a4", "a5", "sda", "scl"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Voltage at VIN or the barrel jack", "max": "20", "unit": "V", "src": ["uno-r3-datasheet"], "note": "Arduino does not recommend working near this value." },
+      { "parameter": "Voltage on any signal pin", "min": "−0.5", "max": "5.5", "unit": "V", "src": ["atmega328p-datasheet"], "note": "The chip's VCC + 0.5 V, with VCC at 5 V on this board." },
+      { "parameter": "Current into or out of one signal pin", "max": "40", "unit": "mA", "src": ["atmega328p-datasheet"] },
+      { "parameter": "Current through the chip's VCC and GND pins", "max": "200", "unit": "mA", "src": ["atmega328p-datasheet"] }
+    ],
+    "recommended": [
+      { "parameter": "Supply at the barrel jack or VIN", "min": "7", "max": "12", "unit": "V", "src": ["uno-r3-datasheet", "product-page", "power-pins-guide"] },
+      { "parameter": "Current the jack supply should be able to give", "typ": "1", "unit": "A", "src": ["power-pins-guide"] },
+      { "parameter": "Voltage at the USB socket", "max": "5.5", "unit": "V", "src": ["uno-r3-datasheet"] },
+      { "parameter": "Signal level", "typ": "5", "unit": "V", "src": ["product-page"] },
+      { "parameter": "Board temperature", "min": "−40", "max": "85", "unit": "°C", "src": ["uno-r3-datasheet"], "note": "Arduino gives these as conservative thermal limits for the whole board." }
+    ],
+    "drive": [
+      { "parameter": "Current per signal pin", "max": "20", "unit": "mA", "src": ["uno-r3-pinout", "product-page"] },
+      { "parameter": "Current from the 3V3 pin", "max": "50", "unit": "mA", "src": ["uno-r3-pinout", "power-pins-guide"], "note": "Arduino's power guide gives 150 mA; this page uses the lower figure." },
+      { "parameter": "Current from the 5V pin on USB power", "unit": "mA", "src": ["uno-r3-schematic", "mf-msmf-datasheet", "power-pins-guide"], "note": "Not specified by Arduino. USB power passes a fuse that holds 500 mA, and a computer's USB port usually gives 500 mA at most." },
+      { "parameter": "Current from the 5V pin, as Arduino's power guide gives it", "max": "1", "unit": "A", "src": ["power-pins-guide"], "note": "The guide says this current can come from the board's 5 V regulator or from the power source connected to the board. It also says the 5V pin's rating varies with the 5 V source. On USB power, see the row above." },
+      { "parameter": "Current through all signal pins together", "unit": "mA", "src": ["atmega328p-datasheet"], "note": "Not specified by Arduino. The chip takes 200 mA at most through its VCC and GND pins." }
+    ],
+    "driveNote": "Arduino rates each pin at 20 mA. {uno-r3-pinout} 40 mA is the chip's absolute maximum, not a working figure. {atmega328p-datasheet}",
+    "note": "Power the board through USB, the barrel jack or VIN. {power-pins-guide} Feeding power into the 5V or 3V3 pins is not recommended. {power-pins-guide}"
+  },
+  "features": [
+    "ATmega328P, an 8-bit AVR chip, at 16 MHz {atmega328p-datasheet} {product-page}",
+    "32 KB flash (32256 bytes free for sketches), 2 KB SRAM and 1 KB EEPROM {product-page} {boards-txt}",
+    "14 digital pins, 6 of them with PWM, and 6 analog inputs read at 10 bits (0 to 1023) {product-page} {analogread-ref}",
+    "PWM at about 490 Hz, or about 980 Hz on pins 5 and 6 {analogwrite-ref-de}",
+    "USB-B socket for power and for the link to your computer {product-page} {power-pins-guide}",
+    "An ATmega16U2 USB chip links the USB socket to pins 0 and 1, which carry uploads and other communication with your computer {product-page} {cad-files} {serial-ref}",
+    "Barrel jack for 7 to 12 V, centre positive {uno-r3-datasheet} {power-pins-guide}",
+    "5 V regulator NCP1117 and 3.3 V regulator LP2985 {uno-r3-schematic}",
+    "Two 2 × 3 ICSP headers, each wired straight to one chip's SPI pins and RESET: ICSP for the ATmega328P, ICSP1 for the USB chip {cad-files} {uno-r3-datasheet}",
+    "A reset button {product-page} {cad-files}",
+    "Circuit board 68.58 × 53.34 mm with four 3.2 mm mounting holes {cad-files} {uno-r3-datasheet}"
+  ],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "ATmega328P",
+      "partNumber": "ATMEGA328P-PU",
+      "summary": "The main chip, which runs your sketch. It is not soldered to the board, so it can be replaced. {product-page}",
+      "body": [
+        "It is an 8-bit AVR chip. {atmega328p-datasheet} It runs at 16 MHz, with 32 KB of flash memory for your sketch, 2 KB of RAM and 1 KB of EEPROM (memory that keeps its contents with the power off). {product-page}",
+        "It is a 28-pin through-hole chip, the 28P3 package. {cad-files} {atmega328p-datasheet} The ICSP header at the board's far end reaches its SPI pins and RESET directly. {cad-files}"
+      ],
+      "facts": [["Package", "28-pin DIP (28P3)"], ["Fitting", "Not soldered to the board, replaceable"], ["Clock", "16 MHz"], ["Flash", "32 KB, 32256 bytes for sketches"], ["RAM", "2 KB"], ["EEPROM", "1 KB"]],
+      "shapes": [{ "kind": "chip-dip", "x": 12.065, "z": 10.287, "w": 35.2, "d": 10.2, "h": 7.5, "rot": 180, "label": "ATmega328P" }],
+      "src": ["product-page", "cad-files", "atmega328p-datasheet", "boards-txt"]
+    },
+    {
+      "id": "usb-chip",
+      "name": "USB chip",
+      "partNumber": "ATMEGA16U2-MU(R)",
+      "summary": "An ATmega16U2. {product-page} It links the USB-B socket to the ATmega328P's serial pins 0 and 1. {cad-files} Those two pins are how the computer talks to your sketch and uploads new ones. {serial-ref}",
+      "body": [
+        "Arduino's Tech Specs call it the USB-serial processor. {product-page} It is a 32-pad chip that runs at 16 MHz from its own crystal. {atmega16u2-datasheet} {cad-files}",
+        "It also drives the TX and RX LEDs; pins 0 and 1 do not. {cad-files}",
+        "One of its signals, which the board file names DTR, is wired through a capacitor to RESET, the ATmega328P's reset line. {cad-files} The advanced pages of Arduino's pinout say that cutting a small solder jumper turns off auto-reset, an automatic reset of the ATmega328P. {uno-r3-pinout}",
+        "The pinout labels that jumper RESET. {uno-r3-pinout} It is not the reset button: the jumper sits about 7 mm from the RX LED, toward the middle of the board. {cad-files}"
+      ],
+      "facts": [["Package", "32-pad QFN, 5 × 5 mm"], ["Clock", "16 MHz"]],
+      "pins": ["d0", "d1", "icsp1-miso", "icsp1-sck", "icsp1-mosi", "icsp1-reset", "reset", "icsp-reset"],
+      "shapes": [{ "kind": "chip", "x": -14.351, "z": -8.001, "w": 5.0, "d": 5.0, "h": 1.0, "rot": 0, "label": "ATmega16U2" }],
+      "src": ["product-page", "cad-files", "uno-r3-schematic", "atmega16u2-datasheet", "serial-ref", "uno-r3-pinout"]
+    },
+    {
+      "id": "usb",
+      "name": "USB-B socket",
+      "summary": "Power in, and the link to your computer. {product-page} {power-pins-guide}",
+      "body": [
+        "USB power passes a 500 mA resettable fuse, then the USB power switch, before it reaches the board's 5 V. {cad-files} {uno-r3-schematic}",
+        "A computer's USB port usually gives 500 mA at most. {power-pins-guide}"
+      ],
+      "facts": [["Type", "USB-B"], ["Fuse", "500 mA, resettable"]],
+      "shapes": [{ "kind": "usb-b", "x": -32.755, "z": -11.43, "w": 15.75, "d": 11.8, "h": 10.9, "rot": 180, "label": "USB", "overhang": true }],
+      "src": ["product-page", "cad-files", "uno-r3-schematic", "power-pins-guide"]
+    },
+    {
+      "id": "power-jack",
+      "name": "Barrel jack",
+      "summary": "Power in from a 7 to 12 V supply, positive in the centre. {uno-r3-datasheet} {power-pins-guide}",
+      "body": [
+        "It takes a plug with a 5.5 mm sleeve and a 2.1 mm pin. {power-pins-guide} Arduino recommends a 7 to 12 V supply that can give 1 A. {power-pins-guide}",
+        "The supply passes the jack diode and then reaches the VIN pin and the 5 V regulator. {cad-files}"
+      ],
+      "facts": [["Plug", "5.5 mm sleeve, 2.1 mm pin"], ["Polarity", "Centre positive"], ["Voltage", "7 to 12 V"]],
+      "pins": ["vin"],
+      "shapes": [{ "kind": "barrel-jack", "x": -29.35, "z": 18.872, "w": 13.49, "d": 8.99, "h": 11.0, "rot": 180, "label": "Power", "overhang": true }],
+      "src": ["uno-r3-datasheet", "power-pins-guide", "cad-files"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "TS42031-160R-TR-7260",
+      "summary": "Pressing it pulls RESET low, which resets the ATmega328P. {cad-files} {atmega328p-datasheet}",
+      "body": ["It connects RESET to ground when pressed, and the board prints RESET beside it. {cad-files} The same RESET is on the power header and the ICSP header. {cad-files}"],
+      "facts": [["Printed", "RESET"], ["Wired between", "RESET and GND"]],
+      "pins": ["reset", "icsp-reset"],
+      "shapes": [{ "kind": "button", "x": -27.94, "z": -22.733, "w": 5.7, "d": 4.0, "h": 2.5, "rot": 0, "label": "Reset" }],
+      "src": ["cad-files", "atmega328p-datasheet"]
+    },
+    {
+      "id": "regulator-5v",
+      "name": "5 V regulator",
+      "partNumber": "NCP1117ST50T3G",
+      "summary": "Makes the board's 5 V from the barrel jack or VIN supply. {cad-files} {uno-r3-datasheet}",
+      "body": ["An NCP1117, rated for 1 A out and up to 20 V in. {ncp1117-datasheet}"],
+      "facts": [["Output", "5.0 V"], ["Rated current", "1 A"], ["Package", "SOT-223"]],
+      "pins": ["vin", "5v", "icsp-5v", "icsp1-5v"],
+      "shapes": [{ "kind": "regulator", "x": -26.534, "z": 9.271, "w": 7.0, "d": 6.5, "h": 1.8, "rot": 0, "label": "5 V" }],
+      "src": ["cad-files", "uno-r3-schematic", "uno-r3-datasheet", "ncp1117-datasheet"]
+    },
+    {
+      "id": "regulator-3v3",
+      "name": "3.3 V regulator",
+      "partNumber": "LP2985-33DBVR",
+      "summary": "Makes 3.3 V for the 3V3 pin from the board's 5 V. {cad-files} {uno-r3-schematic}",
+      "body": ["An LP2985, rated for 150 mA. {lp2985-datasheet} Arduino's pinout allows 50 mA from the 3V3 pin. {uno-r3-pinout}"],
+      "facts": [["Output", "3.3 V"], ["Rated current", "150 mA"], ["Package", "SOT-23, 5 legs"]],
+      "pins": ["3v3"],
+      "shapes": [{ "kind": "chip-soic", "x": -12.319, "z": 11.43, "w": 2.9, "d": 2.8, "h": 1.45, "rot": 90 }],
+      "src": ["cad-files", "uno-r3-schematic", "lp2985-datasheet", "uno-r3-pinout"]
+    },
+    {
+      "id": "op-amp",
+      "name": "Op amp",
+      "partNumber": "LMV358IDGKR",
+      "summary": "A dual op amp, two amplifiers in one chip: one half drives the L LED from pin 13, and the other compares half of the VIN supply with 3.3 V to switch USB power. {cad-files}",
+      "body": [
+        "Pin 13 goes into one half, and its output drives the L LED through a 1 kΩ resistor. {uno-r3-schematic}",
+        "The other half compares VIN, halved by two 10 kΩ resistors, with the board's 3.3 V. {uno-r3-schematic} Its output drives the gate of the USB power switch. {cad-files}"
+      ],
+      "facts": [["Type", "Dual op amp"], ["Package", "VSSOP-8, 3 × 3 mm"]],
+      "pins": ["d13", "icsp-sck"],
+      "shapes": [{ "kind": "chip-soic", "x": -15.239, "z": 6.351, "w": 3.0, "d": 4.9, "h": 1.1, "rot": 270 }],
+      "src": ["cad-files", "uno-r3-schematic", "lmv358-datasheet"]
+    },
+    {
+      "id": "usb-power-switch",
+      "name": "USB power switch",
+      "partNumber": "FDN340P",
+      "summary": "A transistor between USB power and the board's 5 V, switched by the op amp. {cad-files}",
+      "body": [
+        "It is a P-channel MOSFET, a kind of transistor. {fdn340p-datasheet} Here it switches USB power on and off. {cad-files}",
+        "USB power reaches it through the USB fuse, and the op amp drives its gate. {cad-files}"
+      ],
+      "facts": [["Type", "P-channel MOSFET"], ["Package", "SuperSOT-3"]],
+      "shapes": [{ "kind": "chip-soic", "x": -26.162, "z": 0.152, "w": 2.92, "d": 2.51, "h": 1.12, "rot": 270 }],
+      "src": ["cad-files", "fdn340p-datasheet"]
+    },
+    {
+      "id": "usb-fuse",
+      "name": "USB fuse",
+      "partNumber": "MF-MSMF050-2",
+      "summary": "A resettable fuse between the USB socket and the board. {cad-files} {mf-msmf-datasheet} It holds 500 mA and trips at 1 A. {uno-r3-schematic} {mf-msmf-datasheet}",
+      "body": [
+        "It sits between the USB socket and the USB power switch. {cad-files}",
+        "Power from the barrel jack or the VIN pin does not pass it. {cad-files}"
+      ],
+      "facts": [["Holds", "500 mA"], ["Trips", "1 A, at 23 °C"]],
+      "shapes": [{ "kind": "fuse", "x": -30.226, "z": 0.127, "w": 3.24, "d": 4.55, "h": 0.85 }],
+      "src": ["cad-files", "uno-r3-schematic", "mf-msmf-datasheet"]
+    },
+    {
+      "id": "jack-diode",
+      "name": "Jack diode",
+      "summary": "A diode between the barrel jack and VIN. A supply on the VIN pin does not pass through it. {cad-files}",
+      "body": [
+        "A supply in the barrel jack passes through it before it reaches the VIN pin and the 5 V regulator. {cad-files}",
+        "The board file gives its value as M7. {cad-files} Arduino's datasheet parts list names it a CGRA4007-G rectifier instead. {uno-r3-datasheet}"
+      ],
+      "facts": [["Value in the board file", "M7"], ["Package", "SMB"]],
+      "pins": ["vin"],
+      "shapes": [{ "kind": "diode", "x": -12.7, "z": 23.876, "w": 5.4, "d": 3.6, "h": 2.3, "rot": 0 }],
+      "src": ["cad-files", "uno-r3-datasheet"]
+    },
+    {
+      "id": "supply-capacitors",
+      "name": "Supply capacitors",
+      "summary": "Two 47 µF capacitors, one on VIN and one on 5 V. {cad-files}",
+      "body": ["Arduino's datasheet lists them as EEE-1EA470WP, rated 25 V. {uno-r3-datasheet}"],
+      "facts": [["Value", "47 µF"]],
+      "shapes": [
+        { "kind": "capacitor-can", "x": -8.763, "z": 17.526, "w": 6.3, "d": 6.3, "h": 5.4, "rot": 270, "label": "VIN" },
+        { "kind": "capacitor-can", "x": -15.875, "z": 17.526, "w": 6.3, "d": 6.3, "h": 5.4, "rot": 270, "label": "5 V" }
+      ],
+      "src": ["cad-files", "uno-r3-datasheet"]
+    },
+    {
+      "id": "crystal",
+      "name": "16 MHz crystal",
+      "summary": "Sets the USB chip's 16 MHz clock. {cad-files} {product-page}",
+      "body": ["Arduino's datasheet lists it as an ECS-160-20-4X-DU. {uno-r3-datasheet}"],
+      "facts": [["Frequency", "16 MHz"]],
+      "shapes": [{ "kind": "crystal", "x": -15.367, "z": 0.508, "w": 11.4, "d": 4.6, "h": 3.5 }],
+      "src": ["cad-files", "product-page", "uno-r3-datasheet"]
+    },
+    {
+      "id": "resonator",
+      "name": "16 MHz resonator",
+      "partNumber": "CSTCE16M0V53-R0",
+      "summary": "A ceramic resonator that sets the ATmega328P's 16 MHz clock. {cad-files} {product-page}",
+      "body": [
+        "It is wired to the ATmega328P's XTAL1 and XTAL2 pins. {cad-files}",
+        "The USB chip has a clock part of its own, the 16 MHz crystal. {cad-files}"
+      ],
+      "facts": [["Frequency", "16 MHz"], ["Type", "Ceramic resonator"]],
+      "shapes": [{ "kind": "crystal-smd", "x": 6.985, "z": 1.778, "w": 2.8, "d": 1.6, "h": 1.0 }],
+      "src": ["cad-files", "product-page"]
+    },
+    {
+      "id": "led-on",
+      "name": "ON LED",
+      "summary": "The green LED, printed ON. {cad-files}",
+      "body": [
+        "Arduino's pinout labels it Power. {uno-r3-pinout}",
+        "Arduino's datasheet lists the green LED as a KPT-2012SGC. {uno-r3-datasheet}"
+      ],
+      "facts": [["Colour", "Green"], ["Printed", "ON"]],
+      "shapes": [{ "kind": "led", "x": 24.13, "z": -9.906, "w": 2.0, "d": 1.25, "h": 0.8 }],
+      "src": ["cad-files", "uno-r3-pinout", "uno-r3-datasheet"]
+    },
+    {
+      "id": "led-l",
+      "name": "L LED",
+      "summary": "Yellow, printed L. {cad-files} Pin 13 drives it. {uno-r3-schematic}",
+      "body": [
+        "The signal from pin 13 passes one half of the op amp and a 1 kΩ resistor on its way to the LED. {uno-r3-schematic}",
+        "In code, `LED_BUILTIN` is pin 13. {pins-arduino-h}"
+      ],
+      "facts": [["Colour", "Yellow"], ["Printed", "L"], ["Pin", "13, `LED_BUILTIN`"]],
+      "pins": ["d13", "icsp-sck"],
+      "shapes": [{ "kind": "led", "x": -6.35, "z": -15.494, "w": 2.0, "d": 1.25, "h": 0.8 }],
+      "src": ["cad-files", "uno-r3-schematic", "pins-arduino-h"]
+    },
+    {
+      "id": "led-tx",
+      "name": "TX LED",
+      "summary": "Yellow, printed TX. The USB chip drives it; pin 1 does not. {cad-files}",
+      "body": ["Arduino's pinout puts it on the USB chip's PD5 pin. {uno-r3-pinout}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "TX"]],
+      "shapes": [{ "kind": "led", "x": -6.35, "z": -9.906, "w": 2.0, "d": 1.25, "h": 0.8 }],
+      "src": ["cad-files", "uno-r3-pinout"]
+    },
+    {
+      "id": "led-rx",
+      "name": "RX LED",
+      "summary": "Yellow, printed RX. The USB chip drives it; pin 0 does not. {cad-files}",
+      "body": ["Arduino's pinout puts it on the USB chip's PD4 pin. {uno-r3-pinout}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "RX"]],
+      "shapes": [{ "kind": "led", "x": -6.35, "z": -7.62, "w": 2.0, "d": 1.25, "h": 0.8 }],
+      "src": ["cad-files", "uno-r3-pinout"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Input voltage",
+      "text": "The datasheet gives 7 to 12 V at the barrel jack, with 20 V as the absolute maximum. {uno-r3-datasheet} Tech Specs, the full pinout and the power guide also say 7 to 12 V. {product-page} {uno-r3-pinout} {power-pins-guide} Arduino's store page, as quoted on 24 November 2026, gives 6 to 20 V. {store-page} So does the retired page for the long-pins version of this board. {retired-long-pins} This page follows the datasheet."
+    },
+    {
+      "topic": "Current per pin",
+      "text": "The full pinout and Tech Specs give 20 mA per I/O pin. {uno-r3-pinout} {product-page} An older Arduino tutorial filed under this board gives 40 mA. {intro-to-board} That is the chip's absolute maximum. {atmega328p-datasheet} This page uses 20 mA as the working figure."
+    },
+    {
+      "topic": "Current from the 3V3 pin",
+      "text": "The full pinout gives 50 mA. {uno-r3-pinout} Arduino's power guide gives 0.15 A. {power-pins-guide} That is the rating of the 3.3 V regulator itself. {lp2985-datasheet} This page uses the lower figure."
+    },
+    {
+      "topic": "5 V regulator part number",
+      "text": "The schematic and the board file name an NCP1117ST50T3G. {uno-r3-schematic} {cad-files} The datasheet's part list names an SPX1117M3-L-5. {uno-r3-datasheet} This page follows the schematic."
+    },
+    {
+      "topic": "Other part numbers",
+      "text": "The datasheet's part list names U5 as LMV358LIST-A.9, F1 as a chip capacitor and D1 as CGRA4007-G. {uno-r3-datasheet} The schematic and board file have an LMV358IDGKR, an MF-MSMF050-2 500 mA resettable fuse and an M7. {uno-r3-schematic} {cad-files} {mf-msmf-datasheet} This page follows the schematic."
+    },
+    {
+      "topic": "LED count",
+      "text": "The datasheet's power tree shows four yellow LEDs and one green. {uno-r3-datasheet} The board file has three yellow (L, TX and RX) and one green (ON). {cad-files} This page follows the board file."
+    },
+    {
+      "topic": "Header numbering",
+      "text": "The datasheet numbers the headers as two connectors, JANALOG with 14 pins and JDIGITAL with 18. {uno-r3-datasheet} The board file has four headers, POWER, AD, IOL and IOH. {cad-files} This page lists pins by the board file's headers and pad order."
+    },
+    {
+      "topic": "SPI pin names",
+      "text": "The full pinout calls the SPI data pins CIPO and COPI. {uno-r3-pinout} The core and the datasheet call them MISO and MOSI. {pins-arduino-h} {uno-r3-datasheet} They are the same pins; this page uses MISO and MOSI."
+    },
+    {
+      "topic": "ICSP1 labels on the pinout",
+      "text": "The full pinout's USB chip column labels ICSP1 pins 1, 3 and 4 SCK, CIPO and UPDI. {uno-r3-pinout} The board file's nets and Microchip's datasheet make pin 1 MISO, pin 3 SCK and pin 4 MOSI. {cad-files} {atmega16u2-datasheet} This page follows the board file."
+    },
+    {
+      "topic": "RESET under I2C on the pinout",
+      "text": "Page 3 of the full pinout, one of its advanced pages, draws the RESET pin with PCINT[14] and a box labelled RESET under its I2C heading. {uno-r3-pinout} Microchip's datasheet names this pin PC6 (RESET/PCINT14) and gives it no I2C role. {atmega328p-datasheet} This page lists RESET, PC6 and PCINT[14] for it, with no I2C role."
+    },
+    {
+      "topic": "Clock speed",
+      "text": "The datasheet says the ATmega328P runs at up to 16 MHz on one page and up to 20 MHz on another. {uno-r3-datasheet} Tech Specs and the core say 16 MHz. {product-page} {boards-txt} The chip's top rating is 20 MHz. {atmega328p-datasheet} This page says 16 MHz."
+    },
+    {
+      "topic": "PWM frequency",
+      "text": "Arduino's German analogWrite() reference gives 490 Hz, and 980 Hz on pins 5 and 6. {analogwrite-ref-de} The PWM tutorial works them out as 490.196 Hz and 976.5625 Hz. {secrets-of-arduino-pwm} The basics page says about 500 Hz. {basics-of-pwm} This page uses 490 Hz and 980 Hz."
+    },
+    {
+      "topic": "PWM pins in use at once",
+      "text": "The analogWrite() reference says, without naming a board, that only 4 pins can use PWM at the same time. {analogwrite-ref} Tech Specs and the core give this board six PWM pins. {product-page} {pins-arduino-h} This page follows the sources for this board."
+    },
+    {
+      "topic": "Chip current in the power tree",
+      "text": "The datasheet's power tree labels the ATmega328P with 410 mA and the ATmega16U2 with 261 mA. {uno-r3-datasheet} Microchip limits each chip to 200 mA through its VCC and GND pins. {atmega328p-datasheet} {atmega16u2-datasheet} This page uses Microchip's figure."
+    },
+    {
+      "topic": "Board size",
+      "text": "The board file's outline is 68.58 × 53.34 mm. {cad-files} Tech Specs give 68.6 × 53.4 mm. {product-page} This page uses the board file."
+    }
+  ],
+  "sources": [
+    { "key": "product-page", "label": "Arduino UNO R3 hardware page (Features and Tech Specs tabs)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/uno-rev3/", "kind": "product-page" },
+    { "key": "uno-r3-datasheet", "label": "Arduino UNO R3 User Manual (datasheet), SKU A000066", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf", "kind": "datasheet" },
+    { "key": "uno-r3-pinout", "label": "Arduino UNO R3 full pinout (A000066-full-pinout.pdf)", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf", "kind": "pinout" },
+    { "key": "atmega328p-datasheet", "label": "ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet Complete, DS40002061B", "publisher": "Microchip", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf", "kind": "datasheet" },
+    { "key": "atmega16u2-datasheet", "label": "ATmega8U2/16U2/32U2 datasheet, 7799D-AVR-11/10", "publisher": "Microchip (Atmel)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc7799.pdf", "kind": "datasheet" },
+    { "key": "ncp1117-datasheet", "label": "NCP1117 1.0 A low-dropout regulator datasheet, NCP1117/D Rev. 31", "publisher": "onsemi", "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf", "kind": "datasheet" },
+    { "key": "lp2985-datasheet", "label": "LP2985 150 mA low-noise LDO datasheet, SLVS522S", "publisher": "Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf", "kind": "datasheet" },
+    { "key": "lmv358-datasheet", "label": "LMV3xx low-voltage rail-to-rail output op amp datasheet, SLOS263Y", "publisher": "Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/lmv358.pdf", "kind": "datasheet" },
+    { "key": "fdn340p-datasheet", "label": "FDN340P P-channel MOSFET datasheet, FDN340P/D Rev. 9", "publisher": "onsemi", "url": "https://www.onsemi.com/download/data-sheet/pdf/fdn340p-d.pdf", "kind": "datasheet" },
+    { "key": "mf-msmf-datasheet", "label": "MF-MSMF Series PTC resettable fuses datasheet", "publisher": "Bourns", "url": "https://www.bourns.com/docs/Product-Datasheets/mfmsmf.pdf", "kind": "datasheet" },
+    { "key": "uno-r3-schematic", "label": "Arduino UNO Rev3 schematic (A000066-schematics.pdf), title block UNO-TH_Rev3e", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf", "kind": "schematic" },
+    { "key": "cad-files", "label": "A000066-cad-files.zip, Eagle files UNO-TH_Rev3e.brd and UNO-TH_Rev3e.sch (hardware page, Downloads)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/uno-rev3/", "kind": "schematic" },
+    { "key": "pins-arduino-h", "label": "ArduinoCore-avr variants/standard/pins_arduino.h", "publisher": "Arduino (GitHub)", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h", "kind": "code" },
+    { "key": "boards-txt", "label": "ArduinoCore-avr boards.txt, uno.* entries", "publisher": "Arduino (GitHub)", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt", "kind": "code" },
+    { "key": "attachinterrupt-ref", "label": "attachInterrupt() language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/", "kind": "reference" },
+    { "key": "serial-ref", "label": "Serial language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/communication/serial/", "kind": "reference" },
+    { "key": "analogwrite-ref", "label": "analogWrite() language reference (English)", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/", "kind": "reference" },
+    { "key": "analogwrite-ref-de", "label": "analogWrite() language reference (German)", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/de/funktionen/analog-io/analogWrite/", "kind": "reference" },
+    { "key": "analogread-ref", "label": "analogRead() language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/", "kind": "reference" },
+    { "key": "analogreference-ref", "label": "analogReference() language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/", "kind": "reference" },
+    { "key": "tone-ref", "label": "tone() language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/", "kind": "reference" },
+    { "key": "servo-library-docs", "label": "Servo library documentation (docs/readme.md)", "publisher": "Arduino (GitHub)", "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/docs/readme.md", "kind": "reference" },
+    { "key": "power-pins-guide", "label": "Powering Alternatives for Arduino Boards (Learn article)", "publisher": "Arduino", "url": "https://docs.arduino.cc/learn/electronics/power-pins/", "kind": "user-guide" },
+    { "key": "secrets-of-arduino-pwm", "label": "Secrets of Arduino PWM (tutorial)", "publisher": "Arduino", "url": "https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/", "kind": "user-guide" },
+    { "key": "basics-of-pwm", "label": "Basics of PWM (Pulse Width Modulation)", "publisher": "Arduino", "url": "https://docs.arduino.cc/learn/microcontrollers/analog-output/", "kind": "user-guide" },
+    { "key": "intro-to-board", "label": "Overview of the Arduino UNO Components (tutorial)", "publisher": "Arduino", "url": "https://docs.arduino.cc/tutorials/uno-rev3/intro-to-board/", "kind": "user-guide" },
+    { "key": "retired-long-pins", "label": "Arduino UNO Rev3 with Long Pins (retired page, a sibling board)", "publisher": "Arduino", "url": "https://docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/", "kind": "product-page" },
+    { "key": "store-page", "label": "Arduino Store product page, Arduino Uno Rev3 (as quoted on 24 November 2026; used only under Where sources disagree)", "publisher": "Arduino", "url": "https://store.arduino.cc/products/arduino-uno-rev3", "kind": "product-page" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Outline, holes, header pads and part positions are read from Arduino's Eagle board file for this design, UNO-TH_Rev3e, with the site's position tool. These sizes are estimates: the board's 1.6 mm thickness; the body sizes and heights of the USB-B socket, the barrel jack, the reset button, the 16 MHz crystal and resonator, the jack diode, the two supply capacitors and the four LEDs; and the outline and height drawn for the ATmega328P. The other parts take their sizes from their makers' datasheets."
+}
