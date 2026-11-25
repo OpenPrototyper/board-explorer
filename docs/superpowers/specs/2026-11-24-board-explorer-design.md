@@ -464,7 +464,8 @@ bending the truth. All additions are optional; a board that does not need one le
   across from pin 1, the usual numbering) or `by-row` (the first half of the pins is row 1,
   the second half row 2, as on a Pmod).
 - `style`, one of: `male-down`, `male-up`, `male-both` (pins stick out of both faces),
-  `female-up`, `female-side`, `castellated`, `holes` (plated holes, nothing fitted), `edge`
+  `female-up`, `female-side`, `male-side` (right-angle pins lying on the board, pointing past
+  the nearest edge), `castellated`, `holes` (plated holes, nothing fitted), `edge`
   (card-edge contacts), `smt-pad` (flat signal pads), `socket` (pins inside a shrouded
   wire-to-board connector).
 - `face`: `top` (default) or `bottom`.

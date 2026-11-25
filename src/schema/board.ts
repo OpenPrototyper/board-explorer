@@ -11,7 +11,7 @@ export const SHAPE_KINDS = [
   'microphone', 'camera', 'pad', 'box',
 ] as const;
 export const HEADER_STYLES = [
-  'male-down', 'male-up', 'male-both', 'female-up', 'female-side', 'castellated', 'holes', 'edge', 'smt-pad', 'socket',
+  'male-down', 'male-up', 'male-both', 'female-up', 'female-side', 'male-side', 'castellated', 'holes', 'edge', 'smt-pad', 'socket',
 ] as const;
 const face = z.enum(['top', 'bottom']);
 const colour = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
