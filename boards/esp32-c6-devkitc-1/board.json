@@ -1,0 +1,1773 @@
+{
+  "id": "esp32-c6-devkitc-1",
+  "name": "ESP32-C6-DevKitC-1",
+  "maker": "espressif",
+  "families": [
+    "esp32"
+  ],
+  "kind": "mcu",
+  "variant": "ESP32-C6-DevKitC-1-N8, board v1.2",
+  "summary": "A board that fits a breadboard, built around an ESP32-C6 module with 8 MB of flash memory for your code. It has Wi-Fi 6, Bluetooth LE, Zigbee and Thread, and two USB-C ports. One goes through a USB-to-UART bridge, a chip that turns USB into the serial link used for uploads and messages. The other goes straight to the chip's own USB.",
+  "aliases": [
+    "ESP32-C6-DevKitC-1-N8",
+    "ESP32-C6 DevKitC",
+    "ESP32-C6 dev board",
+    "ESP32-C6-WROOM-1 board"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "wroom-1-datasheet",
+        "esp-faq-hardware"
+      ]
+    },
+    {
+      "label": "Wi-Fi 6, Bluetooth LE, Zigbee and Thread",
+      "src": [
+        "esp32c6-datasheet",
+        "c6-user-guide"
+      ]
+    },
+    {
+      "label": "8 MB flash",
+      "src": [
+        "c6-user-guide",
+        "wroom-1-datasheet"
+      ]
+    },
+    {
+      "label": "Two USB-C ports",
+      "src": [
+        "c6-user-guide",
+        "c6-schematic"
+      ]
+    },
+    {
+      "label": "32 pins",
+      "src": [
+        "c6-user-guide"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Wi-Fi 6, Zigbee and Thread",
+    "Fits a breadboard"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi",
+      "bluetooth",
+      "802154"
+    ],
+    "shape": [
+      "breadboard"
+    ],
+    "core": "RISC-V",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1B2333",
+    "silk": "#E9EDF5",
+    "pad": "#C3CBD8"
+  },
+  "size": {
+    "x": 51.8,
+    "z": 25.4,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 0.5
+  },
+  "headers": [
+    {
+      "id": "j1",
+      "label": "J1",
+      "title": "Left side, header J1",
+      "axis": "x",
+      "origin": {
+        "x": -24.325,
+        "z": 11.43
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "3v3",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V power supply"
+          ],
+          "note": "3.3 V out from the board's regulator through jumper J5, or 3.3 V in with J5 removed. {c6-schematic} {c6-user-guide}",
+          "sharedWith": [
+            "j5",
+            "regulator"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic"
+          ]
+        },
+        {
+          "id": "rst",
+          "name": "RST",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "High: enables the chip",
+            "Low: disables the chip"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the Reset button and to the auto-program circuit of the USB-to-UART bridge {c6-schematic}. Holding it low keeps the chip switched off {wroom-1-datasheet}."
+          },
+          "note": "Reset, the chip's enable input. Pull it low briefly to restart.",
+          "sharedWith": [
+            "reset",
+            "usb-bridge"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic",
+            "wroom-1-datasheet"
+          ]
+        },
+        {
+          "id": "gpio4",
+          "name": "GPIO4",
+          "printed": "4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "JTAG",
+              "signal": "MTMS"
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "MTMS",
+            "GPIO4",
+            "LP_GPIO4",
+            "LP_UART_RXD",
+            "ADC1_CH4",
+            "FSPIHD"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "One of the four JTAG pins, which a hardware debugger can use, and Espressif lists it among the pins to use with caution {esp32c6-datasheet}. Out of the box JTAG goes through the ESP32-C6 USB port instead, and moves here only after a one-time chip setting (an eFuse) is changed {esp32c6-datasheet} {c6-user-guide}."
+          },
+          "note": "Espressif marks it as read at reset {c6-user-guide}. Its level there only sets a timing option of one of the chip's interfaces, not whether your code runs {esp32c6-datasheet}.",
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "idf-gpio",
+            "arduino-pins",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "gpio5",
+          "name": "GPIO5",
+          "printed": "5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "JTAG",
+              "signal": "MTDI"
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "MTDI",
+            "GPIO5",
+            "LP_GPIO5",
+            "LP_UART_TXD",
+            "ADC1_CH5",
+            "FSPIWP"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "One of the four JTAG pins, which a hardware debugger can use, and Espressif lists it among the pins to use with caution {esp32c6-datasheet}. Out of the box JTAG goes through the ESP32-C6 USB port instead, and moves here only after a one-time chip setting (an eFuse) is changed {esp32c6-datasheet} {c6-user-guide}."
+          },
+          "note": "Espressif marks it as read at reset {c6-user-guide}. Its level there only sets a timing option of one of the chip's interfaces, not whether your code runs {esp32c6-datasheet}.",
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "idf-gpio",
+            "arduino-pins",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "gpio6",
+          "name": "GPIO6",
+          "printed": "6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data, second bus",
+              "signal": "SDA1",
+              "default": true
+            },
+            {
+              "bus": "debug",
+              "role": "JTAG",
+              "signal": "MTCK"
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "MTCK",
+            "GPIO6",
+            "LP_GPIO6",
+            "LP_I2C_SDA",
+            "ADC1_CH6",
+            "FSPICLK"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "One of the four JTAG pins, which a hardware debugger can use, and Espressif lists it among the pins to use with caution {esp32c6-datasheet}. Out of the box JTAG goes through the ESP32-C6 USB port instead, and moves here only after a one-time chip setting (an eFuse) is changed {esp32c6-datasheet} {c6-user-guide}."
+          },
+          "note": "Arduino's second I2C bus uses this pin as `SDA1`, the chip's fixed low-power I2C data pin. {arduino-pins} {c6-user-guide}",
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "idf-gpio",
+            "arduino-pins",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "gpio7",
+          "name": "GPIO7",
+          "printed": "7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock, second bus",
+              "signal": "SCL1",
+              "default": true
+            },
+            {
+              "bus": "debug",
+              "role": "JTAG",
+              "signal": "MTDO"
+            }
+          ],
+          "functions": [
+            "MTDO",
+            "GPIO7",
+            "LP_GPIO7",
+            "LP_I2C_SCL",
+            "FSPID"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "One of the four JTAG pins, which a hardware debugger can use, and Espressif lists it among the pins to use with caution {esp32c6-datasheet}. Out of the box JTAG goes through the ESP32-C6 USB port instead, and moves here only after a one-time chip setting (an eFuse) is changed {esp32c6-datasheet} {c6-user-guide}."
+          },
+          "note": "Arduino's second I2C bus uses this pin as `SCL1`, the chip's fixed low-power I2C clock pin. {arduino-pins} {c6-user-guide}",
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "idf-gpio",
+            "arduino-pins",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "gpio0",
+          "name": "GPIO0",
+          "printed": "0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "GPIO0",
+            "XTAL_32K_P",
+            "LP_GPIO0",
+            "LP_UART_DTRN",
+            "ADC1_CH0"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "idf-gpio",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio1",
+          "name": "GPIO1",
+          "printed": "1",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "GPIO1",
+            "XTAL_32K_N",
+            "LP_GPIO1",
+            "LP_UART_DSRN",
+            "ADC1_CH1"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "idf-gpio",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio8",
+          "name": "GPIO8",
+          "printed": "8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO8"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the RGB LED, and held high by resistor R6 on the board (3.3 kΩ on boards from July 2023, 10 kΩ before) {c6-user-guide} {c6-schematic}. The chip reads it at reset, and it must be high when the chip is told to wait for new code: GPIO8 and GPIO9 both low is an invalid setting {esp32c6-datasheet} {esptool-boot-mode}."
+          },
+          "note": "Arduino's `PIN_RGB_LED` is 8 {arduino-pins}. In a normal start the chip ignores its level {esptool-boot-mode} {esp32c6-datasheet}.",
+          "sharedWith": [
+            "rgb-led"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "c6-schematic",
+            "esp32c6-datasheet",
+            "esptool-boot-mode",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio10",
+          "name": "GPIO10",
+          "printed": "10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO10"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout"
+          ]
+        },
+        {
+          "id": "gpio11",
+          "name": "GPIO11",
+          "printed": "11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO11"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout"
+          ]
+        },
+        {
+          "id": "gpio2",
+          "name": "GPIO2",
+          "printed": "2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "GPIO2",
+            "LP_GPIO2",
+            "LP_UART_RTSN",
+            "ADC1_CH2",
+            "FSPIQ"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "idf-gpio",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio3",
+          "name": "GPIO3",
+          "printed": "3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "GPIO3",
+            "LP_GPIO3",
+            "LP_UART_CTSN",
+            "ADC1_CH3"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "idf-gpio",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "5v",
+          "name": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "5 V power supply"
+          ],
+          "note": "Fed from either USB port through a diode {c6-schematic}. You can also feed a 5 V supply in here {c6-user-guide}.",
+          "sharedWith": [
+            "regulator",
+            "rgb-led",
+            "usb-uart-port",
+            "usb-port"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic"
+          ]
+        },
+        {
+          "id": "g-j1-15",
+          "name": "G",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic"
+          ]
+        },
+        {
+          "id": "nc-j1-16",
+          "name": "NC",
+          "category": "nc",
+          "functions": [
+            "No connection"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j3",
+      "label": "J3",
+      "title": "Right side, header J3",
+      "axis": "x",
+      "origin": {
+        "x": -24.325,
+        "z": -11.43
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "g-j3-1",
+          "name": "G",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic"
+          ]
+        },
+        {
+          "id": "tx",
+          "name": "TX",
+          "code": "16",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "U0TXD",
+              "default": true
+            }
+          ],
+          "functions": [
+            "U0TXD",
+            "GPIO16",
+            "FSPICS0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the USB-to-UART bridge, which uploads your code and carries serial messages {c6-schematic} {c6-user-guide}. The chip sends start-up messages on it at every reset, and Espressif lists it among the pins to use with caution {esp32c6-datasheet}."
+          },
+          "note": "GPIO16.",
+          "sharedWith": [
+            "usb-bridge"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic",
+            "arduino-pins",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "rx",
+          "name": "RX",
+          "code": "17",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "U0RXD",
+              "default": true
+            }
+          ],
+          "functions": [
+            "U0RXD",
+            "GPIO17",
+            "FSPICS1"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Driven by the USB-to-UART bridge through resistor R7 (470 Ω on boards from March 2024, 0 Ω before), so a part that also drives it works against the bridge {c6-schematic} {c6-user-guide}. That bridge uploads your code and carries serial messages {c6-user-guide}, and Espressif lists this pin among the pins to use with caution {esp32c6-datasheet}."
+          },
+          "note": "GPIO17.",
+          "sharedWith": [
+            "usb-bridge"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic",
+            "arduino-pins",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "gpio15",
+          "name": "GPIO15",
+          "printed": "15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO15"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "One of the pins the chip reads at power-up and reset to set some of its functions {c6-user-guide}, and Espressif lists it among the pins to use with caution {esp32c6-datasheet}. With the chip's one-time settings (eFuses) unchanged, the chip ignores its level there {esp32c6-datasheet}."
+          },
+          "note": "At reset it has no pull resistor switched on. {esp32c6-datasheet}",
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "gpio23",
+          "name": "GPIO23",
+          "printed": "23",
+          "code": "23",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO23",
+            "SDIO_DATA3"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio22",
+          "name": "GPIO22",
+          "printed": "22",
+          "code": "22",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO22",
+            "SDIO_DATA2"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio21",
+          "name": "GPIO21",
+          "printed": "21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SCK",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO21",
+            "SDIO_DATA1",
+            "FSPICS5"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio20",
+          "name": "GPIO20",
+          "printed": "20",
+          "code": "20",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "MISO",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO20",
+            "SDIO_DATA0",
+            "FSPICS4"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio19",
+          "name": "GPIO19",
+          "printed": "19",
+          "code": "19",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "MOSI",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO19",
+            "SDIO_CLK",
+            "FSPICS3"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio18",
+          "name": "GPIO18",
+          "printed": "18",
+          "code": "18",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select",
+              "signal": "SS",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO18",
+            "SDIO_CMD",
+            "FSPICS2"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio9",
+          "name": "GPIO9",
+          "printed": "9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO9"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the Boot button and to the auto-program circuit of the USB-to-UART bridge {c6-schematic}. Held low at reset, the chip waits for new code instead of running yours {esp32c6-datasheet} {esptool-boot-mode}."
+          },
+          "note": "It has a pull-up inside the chip, so with nothing connected the chip runs your code. {esptool-boot-mode} {esp32c6-datasheet}",
+          "sharedWith": [
+            "boot",
+            "usb-bridge"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "c6-schematic",
+            "esp32c6-datasheet",
+            "esptool-boot-mode"
+          ]
+        },
+        {
+          "id": "g-j3-12",
+          "name": "G",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic"
+          ]
+        },
+        {
+          "id": "gpio13",
+          "name": "GPIO13",
+          "printed": "13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "usb",
+              "role": "D+",
+              "signal": "USB_D+",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO13",
+            "USB_D+"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The D+ line of the ESP32-C6 USB port {c6-schematic}. Out of the box it belongs to the chip's USB Serial/JTAG controller, which uploads code, carries messages and debugs through that port {esp32c6-datasheet} {c6-user-guide}. Using it as a normal pin turns that off; use the USB-to-UART port instead {idf-gpio} {c6-user-guide}."
+          },
+          "note": "Starts with a stronger drive setting than most pins, 40 mA. {esp32c6-datasheet}",
+          "sharedWith": [
+            "usb-port"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "c6-schematic",
+            "idf-gpio",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "gpio12",
+          "name": "GPIO12",
+          "printed": "12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "usb",
+              "role": "D-",
+              "signal": "USB_D-",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO12",
+            "USB_D-"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The D- line of the ESP32-C6 USB port {c6-schematic}. Out of the box it belongs to the chip's USB Serial/JTAG controller, which uploads code, carries messages and debugs through that port {esp32c6-datasheet} {c6-user-guide}. Using it as a normal pin turns that off; use the USB-to-UART port instead {idf-gpio} {c6-user-guide}."
+          },
+          "note": "Starts with a stronger drive setting than most pins, 40 mA. {esp32c6-datasheet}",
+          "sharedWith": [
+            "usb-port"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-pcb-layout",
+            "c6-schematic",
+            "idf-gpio",
+            "esp32c6-datasheet"
+          ]
+        },
+        {
+          "id": "g-j3-15",
+          "name": "G",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic"
+          ]
+        },
+        {
+          "id": "nc-j3-16",
+          "name": "NC",
+          "category": "nc",
+          "functions": [
+            "No connection"
+          ],
+          "src": [
+            "c6-user-guide",
+            "c6-schematic"
+          ]
+        }
+      ]
+    }
+  ],
+  "pinIntro": "Names follow Espressif's pin table {c6-user-guide}. Pins are counted from the antenna end {c6-pcb-layout} {c6-pin-layout-figure}. The board prints only the number for most pins (GPIO4 is printed 4), and that number is what you type in code {c6-pcb-layout} {arduino-pins}. TX and RX are GPIO16 and GPIO17 {c6-user-guide} {arduino-pins}. I2C and SPI pins are the Arduino core's defaults, and you can move them in code {arduino-pins} {idf-gpio}. GPIO0 to GPIO6 can read a voltage, and how accurate the readings are depends on when the board was made {idf-gpio} {c6-user-guide}. PWM is a fast on-off signal, often used to dim an LED. An interrupt runs a piece of your code the moment a pin changes. Any GPIO can do both, so no pin is marked for either {arduino-core-header} {idf-gpio} {c6-pin-layout-figure}. The chip's LED PWM controller has 6 channels, each making its own signal {idf-ledc}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Pins take 3.6 V at most, and more can damage them. Bring a 5 V signal from an Uno or a 5 V sensor down first, with a voltage divider (two resistors) as Espressif suggests. {esp-faq-hardware}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "one-supply",
+      "title": "Power it one way at a time",
+      "text": "Use USB (either port, or both), the 5V pin, or the 3V3 pin. Espressif lists these as three options to choose between, and gives no voltage range for the 5V pin. {c6-user-guide}",
+      "badge": "power",
+      "pins": [
+        "3v3",
+        "5v"
+      ]
+    },
+    {
+      "id": "jumper-j5",
+      "title": "Leave jumper J5 on",
+      "text": "J5 carries the regulator's 3.3 V to the module and the 3V3 pin {c6-schematic}. It comes fitted, and without it the module gets no power from USB or the 5V pin {c6-user-guide} {c6-schematic}. Take it off only to measure the module's current with a meter across J5, or to power the board through the 3V3 pin {c6-user-guide}.",
+      "badge": "careful",
+      "pins": [
+        "3v3"
+      ]
+    },
+    {
+      "id": "read-at-reset",
+      "title": "Two pins choose how the chip starts",
+      "text": "The chip reads GPIO9 and GPIO8 as it comes out of reset, in the 3 ms after RST goes high {esp32c6-datasheet}. GPIO9 is the Boot button: held low, the chip waits for new code instead of running yours {esptool-boot-mode} {c6-schematic}. GPIO8 drives the RGB LED and must be high for that, and a resistor on the board keeps it high {esptool-boot-mode} {c6-schematic}. Espressif also marks GPIO4, GPIO5 and GPIO15 as read at reset {c6-user-guide}. GPIO4 and GPIO5 only set a timing option of one of the chip's interfaces, and the chip ignores GPIO15 unless a one-time chip setting (an eFuse) is changed {esp32c6-datasheet}.",
+      "badge": "careful",
+      "pins": [
+        "gpio9",
+        "gpio8"
+      ]
+    },
+    {
+      "id": "usb-sockets",
+      "title": "Two USB-C ports do different jobs",
+      "text": "The USB-to-UART port, printed UART on the J1 side, goes through the USB-to-UART bridge to TX and RX {c6-schematic} {c6-pcb-layout}. The ESP32-C6 USB port, printed USB on the J3 side, goes straight to the chip's own USB on GPIO12 and GPIO13 {c6-schematic} {c6-pcb-layout}. Using those two as normal pins stops uploads, messages and debugging through the ESP32-C6 USB port {idf-gpio} {esp32c6-datasheet} {c6-user-guide}. In Arduino, `Serial` prints to the USB-to-UART port unless USB CDC On Boot is turned on in the Tools menu {arduino-hardwareserial} {arduino-tools-menu} {arduino-boards}.",
+      "badge": "careful",
+      "pins": [
+        "tx",
+        "rx",
+        "gpio13",
+        "gpio12"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Supply at the 3V3 pin",
+        "min": "−0.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "wroom-1-datasheet"
+        ]
+      },
+      {
+        "parameter": "Voltage on any signal pin",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp-faq-hardware"
+        ]
+      },
+      {
+        "parameter": "Current out of all signal pins together",
+        "max": "1000",
+        "unit": "mA",
+        "src": [
+          "esp32c6-datasheet"
+        ],
+        "note": "The chip's own rating."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply at the 3V3 pin",
+        "min": "3.0",
+        "typ": "3.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "wroom-1-datasheet"
+        ]
+      },
+      {
+        "parameter": "Supply at the 5V pin",
+        "unit": "V",
+        "src": [
+          "c6-user-guide"
+        ],
+        "note": "Not specified by Espressif. The user guide names the 5V and G pins as a way to power the board but gives no range."
+      },
+      {
+        "parameter": "Current your supply must be able to give",
+        "min": "0.5",
+        "unit": "A",
+        "src": [
+          "wroom-1-datasheet"
+        ],
+        "note": "For the module's 3.3 V supply."
+      },
+      {
+        "parameter": "Air temperature around the module",
+        "min": "−40",
+        "max": "85",
+        "unit": "°C",
+        "src": [
+          "wroom-1-datasheet"
+        ],
+        "note": "For this module. The chip alone is rated to 105 °C {esp32c6-datasheet}, and Espressif gives no rating for the whole board."
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current a pin can supply when high",
+        "typ": "40",
+        "unit": "mA",
+        "src": [
+          "wroom-1-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current a pin can sink when low",
+        "typ": "28",
+        "unit": "mA",
+        "src": [
+          "wroom-1-datasheet"
+        ]
+      },
+      {
+        "parameter": "Drive strength a pin starts with",
+        "typ": "20",
+        "unit": "mA",
+        "src": [
+          "esp32c6-datasheet"
+        ],
+        "note": "40 mA on GPIO12 and GPIO13. A setting, not a limit."
+      },
+      {
+        "parameter": "Maximum current per pin",
+        "unit": "mA",
+        "src": [
+          "esp32c6-datasheet",
+          "wroom-1-datasheet"
+        ],
+        "note": "Not specified by Espressif."
+      },
+      {
+        "parameter": "Current the 3V3 pin can give your parts",
+        "unit": "mA",
+        "src": [
+          "c6-user-guide",
+          "c6-schematic"
+        ],
+        "note": "Not specified by Espressif. The module runs from the same supply."
+      },
+      {
+        "parameter": "Current the 5V pin can give your parts on USB power",
+        "unit": "mA",
+        "src": [
+          "c6-user-guide",
+          "c6-schematic"
+        ],
+        "note": "Not specified by Espressif. On USB power the 5V pin is fed from the two USB ports through diodes D1 and D7."
+      },
+      {
+        "parameter": "Internal pull-up or pull-down resistor",
+        "typ": "45",
+        "unit": "kΩ",
+        "src": [
+          "wroom-1-datasheet"
+        ]
+      }
+    ],
+    "driveNote": "The 40 mA and 28 mA figures are typical values at the strongest drive setting {wroom-1-datasheet}. Pins start at a lower setting, 20 mA on most pins, as the drive strength row shows {esp32c6-datasheet}. Espressif publishes no maximum current per pin {wroom-1-datasheet} {esp32c6-datasheet}.",
+    "note": "Power the board one way: USB (either port, or both), the 5V pin, or the 3V3 pin. {c6-user-guide}"
+  },
+  "features": [
+    "Single-core 32-bit RISC-V processor up to 160 MHz, plus a low-power RISC-V core up to 20 MHz {esp32c6-datasheet} {wroom-1-datasheet}",
+    "512 KB SRAM and 8 MB flash {wroom-1-datasheet} {c6-user-guide}",
+    "Wi-Fi 6 (802.11ax) and 802.11b/g/n at 2.4 GHz, Bluetooth LE certified to Bluetooth 5.3, and IEEE 802.15.4 for Zigbee 3.0 and Thread 1.3 {esp32c6-datasheet}",
+    "32 header pins: two rows of 16, 2.54 mm pitch, rows 22.86 mm apart {c6-user-guide} {c6-dimensions}",
+    "Two USB-C ports: one through a CP2102N USB-to-UART bridge at up to 3 Mbps, one to the ESP32-C6's own full-speed USB {c6-user-guide} {c6-schematic}",
+    "SGM2212 regulator makes 3.3 V from the 5 V supply {c6-schematic}",
+    "Boot and Reset buttons, an addressable RGB LED on GPIO8, a 3.3 V power LED, and jumper J5 for measuring the module's current {c6-user-guide} {c6-schematic}",
+    "Circuit board 51.8 × 25.4 mm, with the antenna overhanging one end by 6.35 mm {c6-dimensions}"
+  ],
+  "parts": [
+    {
+      "id": "module",
+      "name": "ESP32-C6-WROOM-1 module",
+      "partNumber": "ESP32-C6-WROOM-1-N8",
+      "summary": "The module that holds the ESP32-C6 chip, its 40 MHz crystal and 8 MB of flash memory for your code. {wroom-1-datasheet} {c6-user-guide}",
+      "body": [
+        "Its antenna is printed on the module's bare end, which sticks out 6.35 mm past the board. {c6-user-guide} {c6-dimensions}",
+        "The Arduino core has no entry for this board. Its generic ESP32C6 Dev Module starts at 4 MB of flash; choose `8MB (64Mb)` under Flash Size to use all of this module's flash. {arduino-boards} {wroom-1-datasheet}"
+      ],
+      "facts": [
+        [
+          "Processor",
+          "Single-core 32-bit RISC-V, up to 160 MHz {wroom-1-datasheet} {esp32c6-datasheet}"
+        ],
+        [
+          "Memory",
+          "512 KB SRAM, 8 MB quad SPI flash, no PSRAM {wroom-1-datasheet} {c6-user-guide}"
+        ],
+        [
+          "Size",
+          "18.0 × 25.5 × 3.1 mm {wroom-1-datasheet}"
+        ],
+        [
+          "Air temperature",
+          "−40 to 85 °C {wroom-1-datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "module",
+          "x": -19.497,
+          "z": -0.008,
+          "w": 25.5,
+          "d": 18.0,
+          "h": 0.8,
+          "rot": 180,
+          "overhang": true
+        },
+        {
+          "kind": "can",
+          "x": -17.147,
+          "z": -0.008,
+          "w": 17.6,
+          "d": 16.5,
+          "h": 3.1,
+          "label": "ESP32-C6-WROOM-1",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "wroom-1-datasheet",
+        "esp32c6-datasheet",
+        "c6-dimensions",
+        "c6-v11-dimensions-dxf",
+        "c6-front-photo",
+        "arduino-boards"
+      ]
+    },
+    {
+      "id": "usb-bridge",
+      "name": "USB-to-UART bridge",
+      "partNumber": "CP2102N-A02-GQFN28",
+      "summary": "A CP2102N chip that turns USB from the USB-to-UART port into the serial link the ESP32-C6 uses for uploads and messages. {c6-user-guide} {c6-schematic}",
+      "body": [
+        "UART is the chip's simple serial link, on the TX and RX pins. The bridge runs it at up to 3 Mbps. {c6-schematic} {c6-user-guide}",
+        "Through two transistors (U6) it can pull RST and GPIO9 low. The upload tool, esptool, uses them to restart the chip and make it wait for new code by itself. {c6-schematic} {esptool-boot-mode}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "TX (GPIO16) through 0 Ω resistor R9, and RX (GPIO17) through resistor R7: 470 Ω on boards from March 2024, 0 Ω before {c6-schematic} {c6-user-guide}"
+        ],
+        [
+          "Height",
+          "0.8 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "tx",
+        "rx",
+        "rst",
+        "gpio9"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 7.628,
+          "z": -2.324,
+          "w": 5.0,
+          "d": 5.0,
+          "h": 0.8,
+          "rot": 90,
+          "label": "USB bridge"
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "s3-reference-design",
+        "esptool-boot-mode",
+        "c6-v11-dimensions-dxf"
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "SGM2212-3.3XKC3G/TR",
+      "summary": "An SGM2212 that makes the board's 3.3 V from the 5 V supply. {c6-schematic} {c6-user-guide}",
+      "body": [
+        "Its 3.3 V feeds the USB-to-UART bridge and the power LED, and reaches the module and the 3V3 pin through jumper J5. {c6-schematic}",
+        "Espressif calls it an LDO (low-dropout regulator). It comes in a SOT-223 package, three legs and a wide tab. {c6-user-guide} {s3-reference-design} {c6-v11-dimensions-dxf}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "The 5 V supply in; 3.3 V out to the bridge, the power LED and, through J5, the module {c6-schematic}"
+        ],
+        [
+          "Height",
+          "1.8 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "5v",
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "regulator",
+          "x": -2.882,
+          "z": -3.575,
+          "w": 7.0,
+          "d": 6.5,
+          "h": 1.8,
+          "rot": 90,
+          "label": "Regulator"
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "s3-reference-design",
+        "c6-v11-dimensions-dxf"
+      ]
+    },
+    {
+      "id": "j5",
+      "name": "J5 jumper",
+      "summary": "A jumper that joins the regulator's 3.3 V to the module and the 3V3 pin. Take it off to measure the module's current. {c6-schematic} {c6-user-guide}",
+      "body": [
+        "It comes fitted. With it removed, the module is cut off from the rest of the board, so a meter across J5's two pins reads the module's current. {c6-user-guide}",
+        "To power the board through the 3V3 pin, Espressif says to remove J5 and to measure the module's current with a meter in series with your supply. {c6-user-guide}",
+        "On boards made from February 2023, J5 has curved (right-angle) pins instead of straight ones {c6-user-guide}. In Espressif's photos of these boards it lies flat on the board, while this page draws it upright, as on earlier boards {c6-front-photo}."
+      ],
+      "facts": [
+        [
+          "Joins",
+          "VCC_3V3 from the regulator, and ESP_3V3 of the module and the 3V3 pin {c6-schematic}"
+        ],
+        [
+          "Pitch",
+          "2.54 mm {c6-schematic}"
+        ]
+      ],
+      "pins": [
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "jumper",
+          "x": -2.9,
+          "z": 6.59,
+          "w": 3.048,
+          "d": 5.588,
+          "h": 8.5,
+          "label": "J5"
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "c6-front-photo",
+        "c6-v11-dimensions-dxf"
+      ]
+    },
+    {
+      "id": "usb-uart-port",
+      "name": "USB-to-UART port",
+      "summary": "The USB-C port printed UART, which powers the board and uploads code through the USB-to-UART bridge. {c6-user-guide} {c6-pcb-layout}",
+      "body": [
+        "Its data lines go to the USB-to-UART bridge, not to the chip, so it keeps working whatever your code does with GPIO12 and GPIO13. {c6-schematic}",
+        "Its 5 V reaches the board's 5 V supply through diode D1, so it can power the board alone or together with the ESP32-C6 USB port. {c6-schematic} {c6-user-guide}",
+        "In Arduino, `Serial` prints here unless USB CDC On Boot is turned on in the Tools menu. {arduino-hardwareserial} {arduino-boards}",
+        "Use a cable with data lines: some USB cables are for charging only and cannot upload code. {c6-user-guide}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "The CP2102N bridge, and the 5 V supply through diode D1 {c6-schematic}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-c",
+          "x": 22.65,
+          "z": 7.2,
+          "w": 7.3,
+          "d": 8.65,
+          "h": 3.2,
+          "rot": 0,
+          "label": "UART",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "c6-pcb-layout",
+        "c6-v11-dimensions-dxf",
+        "arduino-hardwareserial",
+        "arduino-boards"
+      ]
+    },
+    {
+      "id": "usb-port",
+      "name": "ESP32-C6 USB port",
+      "summary": "The USB-C port printed USB, which goes straight to the ESP32-C6's own full-speed USB for power, uploads, USB communication and JTAG debugging. {c6-user-guide} {c6-pcb-layout}",
+      "body": [
+        "Its data lines are GPIO12 and GPIO13 {c6-schematic}. Out of the box they belong to the chip's USB Serial/JTAG controller, and using them as normal pins turns this port off for uploads, messages and debugging {esp32c6-datasheet} {idf-gpio} {c6-user-guide}.",
+        "Its 5 V reaches the board's 5 V supply through diode D7. {c6-schematic}",
+        "It runs at full speed, up to 12 Mbps. {c6-user-guide}",
+        "In Arduino, `Serial` prints here only when USB CDC On Boot is turned on in the Tools menu, and the ESP32C6 Dev Module starts with it off. {arduino-tools-menu} {arduino-hardwareserial} {arduino-boards}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "GPIO12 (D-), GPIO13 (D+), and the 5 V supply through diode D7 {c6-schematic}"
+        ]
+      ],
+      "pins": [
+        "gpio12",
+        "gpio13"
+      ],
+      "shapes": [
+        {
+          "kind": "usb-c",
+          "x": 22.65,
+          "z": -7.2,
+          "w": 7.3,
+          "d": 8.65,
+          "h": 3.2,
+          "rot": 0,
+          "label": "USB",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "c6-pcb-layout",
+        "c6-v11-dimensions-dxf",
+        "esp32c6-datasheet",
+        "idf-gpio",
+        "arduino-tools-menu",
+        "arduino-hardwareserial",
+        "arduino-boards"
+      ]
+    },
+    {
+      "id": "boot",
+      "name": "Boot button",
+      "partNumber": "NTC013-AT1J-A160T",
+      "summary": "Hold it and press Reset, and the chip waits for new code instead of running yours. {c6-user-guide}",
+      "body": [
+        "It connects GPIO9 to ground. The chip reads GPIO9 at reset, and low means wait for new code. {c6-schematic} {esptool-boot-mode}",
+        "The upload tool, esptool, can do the same by itself through the USB-to-UART bridge. {esptool-boot-mode} {c6-schematic}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "GPIO9, which it connects to ground when pressed {c6-schematic}"
+        ],
+        [
+          "Size",
+          "4.2 × 3.2 × 2.5 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "gpio9"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": 13.125,
+          "z": -5.0,
+          "w": 4.2,
+          "d": 3.2,
+          "h": 2.5,
+          "rot": 90,
+          "label": "Boot"
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "s3-reference-design",
+        "esptool-boot-mode",
+        "c6-v11-dimensions-dxf"
+      ]
+    },
+    {
+      "id": "reset",
+      "name": "Reset button",
+      "partNumber": "NTC013-AT1J-A160T",
+      "summary": "Restarts the chip, so your code runs again from the beginning. {c6-user-guide}",
+      "body": [
+        "It connects RST, the chip's enable input (CHIP_PU), to ground. While RST is low the chip is off, and it starts again when RST goes high. {c6-schematic} {wroom-1-datasheet}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "RST (CHIP_PU), which it connects to ground when pressed {c6-schematic}"
+        ],
+        [
+          "Size",
+          "4.2 × 3.2 × 2.5 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "rst"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": 13.125,
+          "z": 5.0,
+          "w": 4.2,
+          "d": 3.2,
+          "h": 2.5,
+          "rot": 90,
+          "label": "Reset"
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "s3-reference-design",
+        "wroom-1-datasheet",
+        "c6-v11-dimensions-dxf"
+      ]
+    },
+    {
+      "id": "rgb-led",
+      "name": "RGB LED",
+      "summary": "An addressable RGB LED that takes its colour over one data line from GPIO8. {c6-user-guide} {c6-schematic}",
+      "body": [
+        "It runs from the 5 V supply. GPIO8 can only pull its data line low, through diode D11, and resistor R29 pulls the line up to 5 V {c6-schematic}. R29 is 10 kΩ on boards from July 2023 and 4.7 kΩ before {c6-user-guide} {c6-schematic}.",
+        "Arduino's `PIN_RGB_LED` is 8, which matches this board. `LED_BUILTIN` is a separate number built on it, and the core's pin file says it works with `digitalWrite()` as in the Blink example. {arduino-pins} {c6-user-guide}"
+      ],
+      "facts": [
+        [
+          "Data pin",
+          "GPIO8, through diode D11 and 0 Ω resistor R17 {c6-schematic}"
+        ],
+        [
+          "Value on the schematic",
+          "WS2812B {c6-schematic}"
+        ]
+      ],
+      "pins": [
+        "gpio8"
+      ],
+      "shapes": [
+        {
+          "kind": "led-rgb",
+          "x": 7.945,
+          "z": 6.2,
+          "w": 3.5,
+          "d": 3.5,
+          "h": 1.6
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "arduino-pins",
+        "c6-v11-dimensions-dxf"
+      ]
+    },
+    {
+      "id": "power-led",
+      "name": "Power LED",
+      "summary": "A red LED that lights while the board's 3.3 V regulator is running. {c6-schematic}",
+      "body": [
+        "It sits on the regulator's side of jumper J5, so it lights on USB or 5V-pin power {c6-schematic}. When you power the board through the 3V3 pin with J5 removed, as Espressif says to, this LED gets no power from that pin {c6-user-guide} {c6-schematic}."
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "The regulator's 3.3 V, through a 5.1 kΩ resistor {c6-schematic}"
+        ],
+        [
+          "Value on the schematic",
+          "RED LED {c6-schematic}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -1.008,
+          "z": -8.86,
+          "w": 1.6,
+          "d": 0.8,
+          "h": 0.6
+        }
+      ],
+      "src": [
+        "c6-user-guide",
+        "c6-schematic",
+        "c6-v11-dimensions-dxf"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Which schematic",
+      "text": "The guide's pin tables say their numbering follows schematic v1.2 {c6-user-guide} {c6-schematic-v12}. Its Related Documents list v1.4 for boards made from March 2024 {c6-user-guide}. The two differ only in resistors R6, R7 and R29, and the header pins are the same {c6-schematic} {c6-schematic-v12}. This page uses v1.4."
+    },
+    {
+      "topic": "Board versions on sale",
+      "text": "Board v1.1 has a straight J5 and prints V1.1 on its back. From February 2023, v1.2 has a curved J5 and prints V1.2 {c6-user-guide} {c6-v11-pcb-layout} {c6-pcb-layout}. From July 2023 the ADC, the part of the chip that reads voltages, is calibrated at more points, and resistors R6 and R29 changed {c6-user-guide} {c6-schematic-v13}. From March 2024 resistor R7 changed {c6-user-guide} {c6-schematic}. For older boards Espressif gives the ADC's range and accuracy only on request {c6-user-guide}. These later changes are tied to batch numbers printed only on wholesale cartons, so you cannot see them on the board {c6-user-guide}. This page shows v1.2, and where a resistor changed, its text gives both values."
+    },
+    {
+      "topic": "Power LED",
+      "text": "The user guide says it lights when USB power is connected {c6-user-guide}. The schematic wires it to the regulator's 3.3 V, which is on whether the board runs from USB or the 5V pin {c6-schematic}. This page follows the schematic."
+    },
+    {
+      "topic": "JTAG on GPIO4 to GPIO7",
+      "text": "The datasheet lists GPIO4 to GPIO7 as JTAG pins to use with caution, and the guide names them MTMS, MTDI, MTCK and MTDO {esp32c6-datasheet} {c6-user-guide}. With the chip's settings unchanged, JTAG comes from the USB Serial/JTAG controller, not these pins {esp32c6-datasheet}. They carry JTAG only after an eFuse is changed."
+    },
+    {
+      "topic": "Default SPI pins",
+      "text": "The Arduino core puts SPI on GPIO18 to GPIO21 {arduino-pins}. The guide's function column names the chip's own SPI signals, whose names start with FSPI. It puts the clock and data signals on other pins, such as FSPICLK on GPIO6, and gives GPIO18 to GPIO21 only chip-select signals, FSPICS2 to FSPICS5 {c6-user-guide}. This page marks the Arduino pins as defaults, because that is what your code uses. Inside the chip, the GPIO matrix connects functions such as SPI to any pin, so the Arduino pins work too {idf-gpio}."
+    },
+    {
+      "topic": "Power pin names",
+      "text": "Espressif's pin picture labels the 5 V pin 5V0 and the ground pins GND {c6-pin-layout-figure}. The pin tables and the board's own print say 5V and G {c6-user-guide} {c6-pcb-layout}. This page uses the tables."
+    },
+    {
+      "topic": "Temperature range",
+      "text": "The chip is rated for −40 to 105 °C {esp32c6-datasheet}, the module on this board for −40 to 85 °C {wroom-1-datasheet}. This page gives the module's narrower range. Espressif gives no rating for the whole board."
+    },
+    {
+      "topic": "Module",
+      "text": "The guide's introduction says the board uses the ESP32-C6-WROOM-1 or the WROOM-1U {c6-user-guide}. Its ordering table and Espressif's product listing name only the ESP32-C6-DevKitC-1-N8, with the ESP32-C6-WROOM-1 {c6-user-guide} {espressif-devkits}, and the first guide describes only the ESP32-C6-WROOM-1 {c6-user-guide-v11}. No version with the WROOM-1U is listed. This page shows the N8."
+    },
+    {
+      "topic": "Arduino flash size",
+      "text": "The Arduino core's ESP32C6 Dev Module starts at 4 MB of flash {arduino-boards}, but this board's module has 8 MB {c6-user-guide} {wroom-1-datasheet}. Choose `8MB (64Mb)` under Flash Size to use it all {arduino-boards}."
+    },
+    {
+      "topic": "Distances on the drawings",
+      "text": "The v1.1 drawing labels the last pin 12.12 mm from the USB end {c6-v11-dimensions}. The v1.2 drawing and both DXF files give 12.125 mm {c6-dimensions} {c6-dimensions-dxf} {c6-v11-dimensions-dxf}. The v1.2 drawing rounds the antenna's overhang to 6.35 mm, which the DXF files give as 6.347 mm {c6-dimensions} {c6-dimensions-dxf} {c6-v11-dimensions-dxf}. This page draws the board from the v1.1 DXF file, and its text gives the drawing's rounded 6.35 mm."
+    },
+    {
+      "topic": "Drawing from the v1.1 file",
+      "text": "Only the v1.1 DXF file has part outlines {c6-v11-dimensions-dxf}. The v1.2 DXF has the board's edges and pads but no part outlines, and its header pins, J5 holes and regulator pads sit where the v1.1 file puts them {c6-dimensions-dxf}. Both PCB layouts draw the same J5 outline {c6-pcb-layout} {c6-v11-pcb-layout}. This page takes positions from the v1.1 file. It draws J5 upright over that outline, because the site has no shape for a right-angle jumper, while in Espressif's photos of v1.2 boards J5 lies flat on the board {c6-front-photo}."
+    }
+  ],
+  "sources": [
+    {
+      "key": "c6-user-guide",
+      "label": "ESP32-C6-DevKitC-1 v1.2 user guide (esp-dev-kits, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "c6-pin-layout-figure",
+      "label": "ESP32-C6-DevKitC-1 pin layout figure (user guide, Pin Layout)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html#pin-layout",
+      "kind": "pinout"
+    },
+    {
+      "key": "c6-front-photo",
+      "label": "ESP32-C6-DevKitC-1 v1.2 photos (user guide, Description of Components and title figure)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html#description-of-components",
+      "kind": "other"
+    },
+    {
+      "key": "c6-user-guide-v11",
+      "label": "ESP32-C6-DevKitC-1 v1.1 user guide (esp-dev-kits, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide_v1.1.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "espressif-devkits",
+      "label": "Espressif development boards listing",
+      "publisher": "Espressif Systems",
+      "url": "https://www.espressif.com/en/products/devkits",
+      "kind": "product-page"
+    },
+    {
+      "key": "esp32c6-datasheet",
+      "label": "ESP32-C6 Series Datasheet v1.6",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32-c6_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "wroom-1-datasheet",
+      "label": "ESP32-C6-WROOM-1 & ESP32-C6-WROOM-1U Datasheet v1.4",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "c6-schematic",
+      "label": "ESP32-C6-DevKitC-1 schematic v1.4 (boards from PW-2024-03-0595 / PW-2024-03-0921)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics_v1.4.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "c6-schematic-v13",
+      "label": "ESP32-C6-DevKitC-1 schematic v1.3 (boards from PW-2023-07-0440)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics_v1.3.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "c6-schematic-v12",
+      "label": "ESP32-C6-DevKitC-1 schematic v1.2 (boards before PW-2023-07-0440; linked from Header Block)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics_v1.2.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "c6-dimensions",
+      "label": "ESP32-C6-DevKitC-1 dimensions drawing v1.2 (PDF)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.pdf",
+      "kind": "dimensions"
+    },
+    {
+      "key": "c6-dimensions-dxf",
+      "label": "ESP32-C6-DevKitC-1 dimensions source file v1.2 (DXF)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.dxf",
+      "kind": "dimensions"
+    },
+    {
+      "key": "c6-v11-dimensions",
+      "label": "ESP32-C6-DevKitC-1 dimensions drawing v1.1 (PDF)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions.pdf",
+      "kind": "dimensions"
+    },
+    {
+      "key": "c6-v11-dimensions-dxf",
+      "label": "ESP32-C6-DevKitC-1 dimensions source file v1.1 (DXF), the geometry file",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions.dxf",
+      "kind": "dimensions"
+    },
+    {
+      "key": "c6-pcb-layout",
+      "label": "ESP32-C6-DevKitC-1 PCB layout v1.2",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-pcb-layout_v1.2.pdf",
+      "kind": "other"
+    },
+    {
+      "key": "c6-v11-pcb-layout",
+      "label": "ESP32-C6-DevKitC-1 PCB layout v1.1",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-pcb-layout.pdf",
+      "kind": "other"
+    },
+    {
+      "key": "s3-reference-design",
+      "label": "ESP32-S3-DevKitC-1 reference design (ZIP with bill of materials, BOM(V0.3)), listed in the S3 v1.1 user guide's Related Documents; used for parts the C6 schematic names with the same part number",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#related-documents",
+      "kind": "other"
+    },
+    {
+      "key": "arduino-pins",
+      "label": "arduino-esp32 variants/esp32c6/pins_arduino.h",
+      "publisher": "Espressif Systems (arduino-esp32)",
+      "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32c6/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-boards",
+      "label": "arduino-esp32 boards.txt",
+      "publisher": "Espressif Systems (arduino-esp32)",
+      "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-core-header",
+      "label": "arduino-esp32 cores/esp32/Arduino.h",
+      "publisher": "Espressif Systems (arduino-esp32)",
+      "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/Arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-hardwareserial",
+      "label": "arduino-esp32 cores/esp32/HardwareSerial.h",
+      "publisher": "Espressif Systems (arduino-esp32)",
+      "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/HardwareSerial.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-tools-menu",
+      "label": "Arduino ESP32 docs, Tools Menu guide (latest)",
+      "publisher": "Espressif Systems (arduino-esp32)",
+      "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/guides/tools_menu.html",
+      "kind": "reference"
+    },
+    {
+      "key": "idf-gpio",
+      "label": "ESP-IDF GPIO & RTC GPIO (ESP32-C6, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/peripherals/gpio.html",
+      "kind": "reference"
+    },
+    {
+      "key": "idf-ledc",
+      "label": "ESP-IDF LED Control (LEDC) (ESP32-C6, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/peripherals/ledc.html",
+      "kind": "reference"
+    },
+    {
+      "key": "esptool-boot-mode",
+      "label": "esptool Boot Mode Selection (ESP32-C6, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32c6/advanced-topics/boot-mode-selection.html",
+      "kind": "reference"
+    },
+    {
+      "key": "esp-faq-hardware",
+      "label": "ESP-FAQ Hardware design",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html",
+      "kind": "reference"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "The drawing is measured from Espressif's dimensions DXF of board v1.1, the only file with part outlines; the v1.2 DXF puts the pins, J5 and the regulator in the same places {c6-v11-dimensions-dxf} {c6-dimensions-dxf}. J5 is drawn upright over its footprint, as on board v1.1, although on v1.2 boards it lies flat on the board {c6-front-photo}. Estimates: the board's 1.6 mm thickness, the module board's 0.8 mm, the metal can's size and height, the heights of the USB-C ports, RGB LED, power LED and J5, and the body sizes of the regulator, bridge chip, RGB LED, power LED, USB-C ports and J5. Board v1.1, the first version, has a straight J5 and prints V1.1 on its back; v1.2 has a curved J5 and prints V1.2 {c6-user-guide} {c6-v11-pcb-layout} {c6-pcb-layout}. Apart from J5, the page shows v1.2."
+}
