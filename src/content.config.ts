@@ -5,9 +5,16 @@ import { boardSchema, ID_PATTERN } from './schema/board';
 
 const id = z.string().regex(ID_PATTERN);
 
+// Test fixture boards (tests/fixtures/boards) are built only for the end-to-end tests: playwright.config.ts sets this.
+const fixtures = process.env.BX_FIXTURE_BOARDS === '1';
+
 const boards = defineCollection({
   // One folder per board; the folder name is the entry id.
-  loader: glob({ base: './boards', pattern: '*/board.json', generateId: ({ entry }) => entry.split('/')[0] }),
+  loader: glob({
+    base: '.',
+    pattern: ['boards/*/board.json', ...(fixtures ? ['tests/fixtures/boards/*/board.json'] : [])],
+    generateId: ({ entry }) => entry.split('/').at(-2)!,
+  }),
   schema: boardSchema,
 });
 

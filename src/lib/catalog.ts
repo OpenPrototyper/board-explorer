@@ -19,6 +19,13 @@ export interface Card {
   mask: string;
   filters: string[];
   search: string;
+  /** A community design (spec 18.7): no single maker stands behind it. */
+  community: boolean;
+}
+
+/** Boards that appear in listings: test fixture boards (ids starting `zz-test-`) have a page but are never listed. */
+export function listed<T extends Pick<Board, 'id'>>(boards: T[]): T[] {
+  return boards.filter((b) => !b.id.startsWith('zz-test-'));
 }
 
 export function toCard(board: Board, makerName: string): Card {
@@ -38,6 +45,7 @@ export function toCard(board: Board, makerName: string): Card {
     mask: board.appearance.mask,
     filters,
     search: [board.name, makerName, ...board.aliases, f.core, ...board.families].join(' ').toLowerCase(),
+    community: board.provenance === 'community',
   };
 }
 

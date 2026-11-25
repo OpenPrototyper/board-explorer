@@ -7,6 +7,7 @@ import WatchOut from '../../../components/board/WatchOut.astro';
 import PinList from '../../../components/board/PinList.astro';
 import PartsList from '../../../components/board/PartsList.astro';
 import Sources from '../../../components/board/Sources.astro';
+import CommunityBanner from '../../../components/board/CommunityBanner.astro';
 import type { Board } from '../../../schema/board';
 import { validateBoard } from '../../../schema/validate';
 
@@ -43,6 +44,7 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
     </nav>
     <h1>{board.name}</h1>
     <p class="maker">made by <a href={`/makers/${maker.id}/`}>{maker.name}</a></p>
+    {board.provenance === 'community' && <CommunityBanner note={board.provenanceNote ?? ''} sources={board.sources} />}
     <p class="summary"><Rich text={board.summary} sourceKeys={sourceKeys} /></p>
     <ul class="facts" aria-label="Key facts">
       {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} /></li>)}

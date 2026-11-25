@@ -4,7 +4,8 @@ export default defineConfig({
   testDir: 'tests/e2e',
   use: { baseURL: 'http://127.0.0.1:4321' },
   webServer: {
-    command: 'npm run build && npm run preview',
+    // The fixture boards (tests/fixtures/boards) are built only here, never in a normal build.
+    command: 'BX_FIXTURE_BOARDS=1 npm run build && npm run preview',
     url: 'http://127.0.0.1:4321/',
     reuseExistingServer: true,
   },

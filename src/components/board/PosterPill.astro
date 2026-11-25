@@ -1,0 +1,67 @@
+---
+// One pin's name pill in the flat drawing, beside the board or in a callout: the same markup either way, so focus,
+// the pop-up, the colour key and the keyboard (src/scripts/popup.ts, focus.ts) treat every pill alike.
+import type { Category, WarningLevel } from '../../schema/board';
+import { WARNINGS, categoryLabel } from '../../lib/key';
+import type { PosterPill } from '../../lib/poster';
+
+interface Props {
+  pill: PosterPill;
+  /** The header the pin is on: the arrow keys walk one header at a time. */
+  header: string;
+  /** The one pill the drawing's single tab stop starts on. */
+  first: boolean;
+}
+const { pill, header, first } = Astro.props;
+
+const mm = (n: number) => Math.round(n * 1000) / 1000;
+const tone = (category: Category, warning?: WarningLevel) => (warning === 'do-not-use' ? 'c-dnu' : `c-${category}`);
+
+// Pin names in Atkinson Hyperlegible Mono: about 0.6 em per character, shrunk only if a long name would not fit.
+const nameSize = (name: string, w: number) => mm(Math.min(1.45, (w - 0.9) / (0.6 * Math.max(name.length, 1))));
+
+const ring = 0.35; // how far the Careful ring reaches outside a pill
+// The keyboard focus ring (0.3 mm stroke) sits just outside the pill's own edge, Careful ring or dashes,
+// so it never covers them: the edge's reach, a 0.05 mm gap, then half the stroke.
+const focusAt = (warning?: WarningLevel) =>
+  (warning === 'careful' ? ring + 0.06 : warning === 'do-not-use' ? 0.11 : 0.075) + 0.05 + 0.15;
+const pillLabel = (name: string, category: Category, warning?: WarningLevel) =>
+  [name, categoryLabel(category), ...(warning ? [WARNINGS.find((w) => w.id === warning)!.label] : [])].join(', ');
+const f = focusAt(pill.warning);
+---
+<g
+  class:list={['pill', 'pn', tone(pill.category, pill.warning), { 'w-careful': pill.warning === 'careful' }]}
+  data-pin={pill.pinId}
+  data-side={pill.side}
+  data-header={header}
+  role="button"
+  aria-label={pillLabel(pill.name, pill.category, pill.warning)}
+  tabindex={first ? '0' : '-1'}
+>
+  {pill.warning === 'careful' && (
+    <rect
+      class="ring"
+      x={mm(pill.x - ring)}
+      y={mm(pill.y - ring)}
+      width={mm(pill.w + 2 * ring)}
+      height={mm(pill.h + 2 * ring)}
+      rx={mm(pill.h / 2 + ring)}
+    />
+  )}
+  <rect class="body" x={mm(pill.x)} y={mm(pill.y)} width={mm(pill.w)} height={mm(pill.h)} rx={mm(pill.h / 2)} />
+  <text
+    x={mm(pill.x + pill.w / 2)}
+    y={mm(pill.y + pill.h / 2)}
+    font-size={nameSize(pill.name, pill.w)}
+    text-anchor="middle"
+    dominant-baseline="central"
+  >{pill.name}</text>
+  <rect
+    class="focus"
+    x={mm(pill.x - f)}
+    y={mm(pill.y - f)}
+    width={mm(pill.w + 2 * f)}
+    height={mm(pill.h + 2 * f)}
+    rx={mm(pill.h / 2 + f)}
+  />
+</g>

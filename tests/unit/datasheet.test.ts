@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import mini from '../fixtures/mini-board.json';
 import type { Board } from '../../src/schema/board';
 import { longDate, sheetModel } from '../../src/lib/datasheet';
-import { loadBoards } from './helpers';
+import { loadBoardFrom, loadBoards } from './helpers';
 
 const esp = loadBoards().find((b) => b.id === 'esp32-devkitc-v4')!;
 
@@ -35,6 +35,12 @@ describe('sheetModel', () => {
     const m = sheetModel(mini as unknown as Board, 'Acme');
     expect(m.limitTables).toEqual([]);
     expect(m.titleFacts.map((f) => f[0])).toEqual(['Maker', 'Checked against sources']);
+  });
+  it('says a community board is a community design, right after the maker', () => {
+    const m = sheetModel(loadBoardFrom('tests/fixtures/boards/zz-test-everything'), 'Community design');
+    expect(m.titleFacts).toEqual([['Maker', 'Community design'], ['Design', 'Community design'], ['Checked against sources', '24 November 2026']]);
+    const variant = sheetModel({ ...esp, provenance: 'community', provenanceNote: 'Copies differ.' }, 'Espressif');
+    expect(variant.titleFacts.map((f) => f[0])).toEqual(['Maker', 'Design', 'Variant', 'Checked against sources']);
   });
 });
 

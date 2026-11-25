@@ -28,6 +28,20 @@ export function placePop(target: Box, pop: Size, view: Size, gap = 8): { left: n
 }
 
 /**
+ * The pin ids of each header, for `nextPin`: pills grouped by their header, in the order the headers first come.
+ * A callout is a header like any other, and a two-row callout's pills on both sides are one group.
+ */
+export function pinGroups(pills: { pin: string; header: string }[]): string[][] {
+  const groups = new Map<string, string[]>();
+  for (const { pin, header } of pills) {
+    const ids = groups.get(header);
+    if (ids) ids.push(pin);
+    else groups.set(header, [pin]);
+  }
+  return [...groups.values()];
+}
+
+/**
  * The pin an arrow key moves to. `groups` holds the pin ids of each header in order.
  * Up and down walk one header, left and right cross to the same position on the next one,
  * Home and End jump to its ends. Anything else gives undefined.
@@ -126,9 +140,9 @@ export function initPopups(root: Document = document): void {
   // A position fixed pop-up inside the stage would be placed against the stage, not the viewport.
   root.body.append(pop);
 
+  // Every pin has one pill, beside the board or in a callout; the drawing lists them header by header, in board order.
   const pills = [...stage.querySelectorAll<SVGElement>(`.pill${PIN}`)];
-  const sides = [...new Set(pills.map((p) => p.dataset.side ?? ''))];
-  const groups = sides.map((s) => pills.filter((p) => (p.dataset.side ?? '') === s).map((p) => p.dataset.pin!));
+  const groups = pinGroups(pills.map((p) => ({ pin: p.dataset.pin!, header: p.dataset.header ?? '' })));
   const pillOf = (id: string): SVGElement | undefined => pills.find((p) => p.dataset.pin === id);
   // Each pin's row in "Every pin": on this page, or on the board's own page where this one has no list (the home page).
   const rowOf = (id: string): HTMLElement | null => root.getElementById(`pin-${id}`);

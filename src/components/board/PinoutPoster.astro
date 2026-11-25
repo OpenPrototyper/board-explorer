@@ -1,7 +1,7 @@
 ---
 import type { Board, Category, WarningLevel } from '../../schema/board';
-import { WARNINGS, categoryLabel } from '../../lib/key';
-import { POSTER, layoutPoster } from '../../lib/poster';
+import { POSTER, layoutPoster, type PosterCallout, type PosterMark, type PosterPill as Pill } from '../../lib/poster';
+import PosterPill from './PosterPill.astro';
 
 interface Props {
   board: Board;
@@ -13,40 +13,53 @@ const mm = (n: number) => Math.round(n * 1000) / 1000;
 const tone = (category: Category, warning?: WarningLevel) =>
   warning === 'do-not-use' ? 'c-dnu' : `c-${category}`;
 
-// Pin names in Atkinson Hyperlegible Mono: about 0.6 em per character, shrunk only if a long name would not fit.
-const nameSize = (name: string, w: number) => mm(Math.min(1.45, (w - 0.9) / (0.6 * Math.max(name.length, 1))));
-
 // Part labels: the largest of three sizes whose estimated width fits inside the part, or none.
 function labelSize(label: string, w: number, h: number): number | undefined {
   return [1.3, 1.1, 0.9].find((s) => 0.62 * s * label.length <= w - 0.5 && s <= h - 0.4);
 }
 
-const ring = 0.35; // how far the Careful ring reaches outside a pill
-// The keyboard focus ring (0.3 mm stroke) sits just outside the pill's own edge, Careful ring or dashes,
-// so it never covers them: the edge's reach, a 0.05 mm gap, then half the stroke.
-const focusAt = (warning?: WarningLevel) =>
-  (warning === 'careful' ? ring + 0.06 : warning === 'do-not-use' ? 0.11 : 0.075) + 0.05 + 0.15;
-const pillLabel = (name: string, category: Category, warning?: WarningLevel) =>
-  [name, categoryLabel(category), ...(warning ? [WARNINGS.find((w) => w.id === warning)!.label] : [])].join(', ');
+// Where a board edge meets the edge of the drawing (a side with no pill column), the viewBox grows by half the
+// outline's stroke (.poster .pcb in base.css), so the stroke is not cut in half. Elsewhere it is the layout's own box.
+const edge = 0.25 / 2;
+const b = poster.board;
+const x0 = Math.min(0, b.x - edge);
+const y0 = Math.min(0, b.y - edge);
+const x1 = Math.max(poster.width, b.x + b.w + edge);
+const y1 = Math.max(poster.height, b.y + b.h + edge);
+
+// One entry per header, in board order: its pills beside the board, or its callout under it. The pills follow
+// this order in the markup, so the arrow keys cross from header to header in the order the board lists them.
+const headerOf = new Map(board.headers.flatMap((h) => h.pins.map((p) => [p.id, h.id] as const)));
+const groups: { header: string; pills: Pill[]; callout?: PosterCallout }[] = board.headers.map((h) => {
+  const callout = poster.callouts.find((c) => c.headerId === h.id);
+  return { header: h.id, pills: callout ? callout.pills : poster.pills.filter((p) => headerOf.get(p.pinId) === h.id), callout };
+});
 const firstPin = board.headers[0]?.pins[0]?.id;
+
+// A mark's header label goes just outside the mark, on the side toward the middle of the board, like silkscreen.
+const labelAt = 1.2; // font size, mm
+const markLabelY = (m: PosterMark) =>
+  m.y + m.h / 2 < b.y + b.h / 2 ? m.y + m.h + 0.35 + 0.75 * labelAt : m.y - 0.35;
+
+// A callout's title sits on its title line; a pin's number in the column on the pill's inner side.
+const titleSize = Math.min(1.4, POSTER.titleSize);
+const numX = (p: Pill) => (p.side === 'right' ? p.x - 0.6 : p.x + p.w + 0.6);
+
 const label = `Flat pinout of the ${board.name}, with every pin coloured by what it does`;
 ---
 <svg
   class="poster"
-  viewBox={`0 0 ${mm(poster.width)} ${mm(poster.height)}`}
+  viewBox={`${mm(x0)} ${mm(y0)} ${mm(x1 - x0)} ${mm(y1 - y0)}`}
   role="group"
   aria-label={label}
   style={`--silk: ${board.appearance.silk}; --pad-edge: ${board.appearance.pad}`}
 >
-  <rect
-    class="pcb"
-    x={mm(poster.board.x)}
-    y={mm(poster.board.y)}
-    width={mm(poster.board.w)}
-    height={mm(poster.board.h)}
-    rx={mm(poster.board.r)}
-    fill={board.appearance.mask}
-  />
+  {poster.outline ? (
+    <polygon class="pcb" points={poster.outline.map(([x, y]) => `${mm(x)},${mm(y)}`).join(' ')} fill={board.appearance.mask} />
+  ) : (
+    <rect class="pcb" x={mm(b.x)} y={mm(b.y)} width={mm(b.w)} height={mm(b.h)} rx={mm(b.r)} fill={board.appearance.mask} />
+  )}
+  {poster.holes.map((h) => <circle class="hole" cx={mm(h.cx)} cy={mm(h.cy)} r={mm(h.r)} aria-hidden="true" />)}
   {poster.parts.map((part) => {
     const size = part.label === undefined ? undefined : labelSize(part.label, part.w, part.h);
     return (
@@ -65,50 +78,44 @@ const label = `Flat pinout of the ${board.name}, with every pin coloured by what
     );
   })}
   {poster.pads.map((pad) => (
-    <circle
+    <rect
       class:list={['pad', 'pn', tone(pad.category, pad.warning), { 'w-careful': pad.warning === 'careful' }]}
       data-pin={pad.pinId}
-      cx={mm(pad.cx)}
-      cy={mm(pad.cy)}
-      r={POSTER.padR}
+      x={mm(pad.cx - pad.w / 2)}
+      y={mm(pad.cy - pad.h / 2)}
+      width={mm(pad.w)}
+      height={mm(pad.h)}
+      rx={mm(Math.min(pad.w, pad.h) / 2)}
       aria-hidden="true"
     />
   ))}
-  {poster.pills.map((pill) => (
-    <g
-      class:list={['pill', 'pn', tone(pill.category, pill.warning), { 'w-careful': pill.warning === 'careful' }]}
-      data-pin={pill.pinId}
-      data-side={pill.side}
-      role="button"
-      aria-label={pillLabel(pill.name, pill.category, pill.warning)}
-      tabindex={pill.pinId === firstPin ? '0' : '-1'}
-    >
-      {pill.warning === 'careful' && (
-        <rect
-          class="ring"
-          x={mm(pill.x - ring)}
-          y={mm(pill.y - ring)}
-          width={mm(pill.w + 2 * ring)}
-          height={mm(pill.h + 2 * ring)}
-          rx={mm(pill.h / 2 + ring)}
-        />
-      )}
-      <rect class="body" x={mm(pill.x)} y={mm(pill.y)} width={mm(pill.w)} height={mm(pill.h)} rx={mm(pill.h / 2)} />
-      <text
-        x={mm(pill.x + pill.w / 2)}
-        y={mm(pill.y + pill.h / 2)}
-        font-size={nameSize(pill.name, pill.w)}
-        text-anchor="middle"
-        dominant-baseline="central"
-      >{pill.name}</text>
-      <rect
-        class="focus"
-        x={mm(pill.x - focusAt(pill.warning))}
-        y={mm(pill.y - focusAt(pill.warning))}
-        width={mm(pill.w + 2 * focusAt(pill.warning))}
-        height={mm(pill.h + 2 * focusAt(pill.warning))}
-        rx={mm(pill.h / 2 + focusAt(pill.warning))}
-      />
+  {poster.marks.map((m) => (
+    <g class="mark" aria-hidden="true">
+      <rect x={mm(m.x)} y={mm(m.y)} width={mm(m.w)} height={mm(m.h)} rx="0.5" />
+      <text x={mm(m.x)} y={mm(markLabelY(m))} font-size={labelAt}>{m.label}</text>
     </g>
   ))}
+  {groups.map((g) =>
+    g.callout ? (
+      <g class="callout" role="group" aria-label={g.callout.title}>
+        <text class="callout-title" x={mm(g.callout.x)} y={mm(g.callout.y + POSTER.titleH - 0.9)} font-size={titleSize} aria-hidden="true">{g.callout.title}</text>
+        {g.pills.map((p) => (
+          <Fragment>
+            <text
+              class="no"
+              x={mm(numX(p))}
+              y={mm(p.y + p.h / 2)}
+              font-size="1.2"
+              text-anchor={p.side === 'right' ? 'end' : 'start'}
+              dominant-baseline="central"
+              aria-hidden="true"
+            >{p.no}</text>
+            <PosterPill pill={p} header={g.header} first={p.pinId === firstPin} />
+          </Fragment>
+        ))}
+      </g>
+    ) : (
+      g.pills.map((p) => <PosterPill pill={p} header={g.header} first={p.pinId === firstPin} />)
+    ),
+  )}
 </svg>

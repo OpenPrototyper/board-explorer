@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextPin, placePop } from '../../src/scripts/popup';
+import { nextPin, pinGroups, placePop } from '../../src/scripts/popup';
 
 const view = { width: 390, height: 800 };
 const pop = { width: 240, height: 160 };
@@ -56,5 +56,27 @@ describe('nextPin', () => {
   });
   it('ignores other keys', () => {
     expect(nextPin(groups, 'a1', 'x')).toBeUndefined();
+  });
+});
+
+describe('pinGroups', () => {
+  // Pills in drawing order: two aligned headers, then a two-row callout (pills on both sides) and a one-row callout.
+  const pills = [
+    { pin: 'l1', header: 'left' }, { pin: 'l2', header: 'left' },
+    { pin: 'r1', header: 'right' }, { pin: 'r2', header: 'right' },
+    { pin: 'b1', header: 'block' }, { pin: 'b2', header: 'block' }, { pin: 'b3', header: 'block' }, { pin: 'b4', header: 'block' },
+    { pin: 'e1', header: 'end' },
+  ];
+  it('groups pills by header, not by side, in the order the headers come', () => {
+    expect(pinGroups(pills)).toEqual([['l1', 'l2'], ['r1', 'r2'], ['b1', 'b2', 'b3', 'b4'], ['e1']]);
+  });
+  it('lets the arrow keys cross into and out of a callout', () => {
+    const g = pinGroups(pills);
+    expect(nextPin(g, 'r2', 'ArrowRight')).toBe('b2');
+    expect(nextPin(g, 'b2', 'ArrowDown')).toBe('b3');
+    expect(nextPin(g, 'b3', 'ArrowRight')).toBe('e1');
+    expect(nextPin(g, 'e1', 'ArrowRight')).toBe('l1');
+    expect(nextPin(g, 'l1', 'ArrowLeft')).toBe('e1');
+    expect(nextPin(g, 'b1', 'End')).toBe('b4');
   });
 });

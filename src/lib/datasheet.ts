@@ -35,6 +35,7 @@ export function sheetModel(board: Board, makerName: string): Sheet {
   return {
     titleFacts: [
       ['Maker', makerName],
+      ...(board.provenance === 'community' ? [['Design', 'Community design'] as [string, string]] : []),
       ...(board.variant ? [['Variant', board.variant] as [string, string]] : []),
       ['Checked against sources', longDate(board.checkedOn)],
     ],

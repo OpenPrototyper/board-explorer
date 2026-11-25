@@ -12,6 +12,7 @@ const Heading = level;
   <span class="chip" aria-hidden="true"></span>
   <div class="body">
     <Heading><a href={`/boards/${card.id}/`}>{card.name}</a></Heading>
+    {card.community && <span class="badge-community">Community design</span>}
     <p>{card.line}</p>
   </div>
 </li>
@@ -61,5 +62,20 @@ const Heading = level;
   p {
     margin: 0;
     color: var(--ink2);
+  }
+
+  /* The Careful yellow marks a community design, as on its board page's banner. */
+  .badge-community {
+    display: inline-block;
+    margin: 0 0 6px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--key-careful);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 22px;
   }
 </style>

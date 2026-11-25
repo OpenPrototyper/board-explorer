@@ -140,6 +140,8 @@ code {
 .c-bus { --c: var(--key-bus); --c-ink: #ffffff; }
 .c-careful { --c: var(--key-careful); --c-ink: var(--key-ink); }
 .c-control { --c: transparent; --c-ink: var(--ink); }
+/* Not connected: drawn like a control pin (spec 18.4); its tag in the pin list says what it is. */
+.c-nc { --c: transparent; --c-ink: var(--ink); }
 .c-dnu { --c: transparent; --c-ink: var(--ink); }
 .c-note { --c: transparent; --c-ink: var(--ink2); }
 
@@ -156,7 +158,8 @@ code {
   white-space: nowrap;
 }
 
-.pill.c-control {
+.pill.c-control,
+.pill.c-nc {
   border-color: var(--ink);
 }
 
@@ -183,7 +186,8 @@ code {
   white-space: nowrap;
 }
 
-.tag.c-control {
+.tag.c-control,
+.tag.c-nc {
   border-color: var(--ink);
 }
 
@@ -279,6 +283,42 @@ code {
   font-weight: 700;
 }
 
+/* Mounting holes go through the board, so the stage shows through them. */
+.poster .hole {
+  fill: var(--stage);
+  stroke: var(--pcb-edge);
+  stroke-width: 0.2;
+}
+
+/* A header drawn again under the board: a dashed outline and its label, in the board's own silkscreen colour.
+   The wordmark's .mark rules above match too; the label sets its own font-size, so only these rules show. */
+.poster .mark rect {
+  fill: none;
+  stroke: var(--silk);
+  stroke-width: 0.2;
+  stroke-dasharray: 0.6 0.4;
+}
+
+.poster .mark text {
+  fill: var(--silk);
+  font-family: 'Atkinson Hyperlegible Next Variable', Verdana, sans-serif;
+  font-weight: 700;
+}
+
+/* Callouts under the board: the header's title, then each pin's number beside its pill. */
+.poster .callout-title {
+  fill: var(--ink);
+  font-family: 'Atkinson Hyperlegible Next Variable', Verdana, sans-serif;
+  font-weight: 700;
+}
+
+.poster .callout .no {
+  fill: var(--muted);
+  font-family: 'Atkinson Hyperlegible Next Variable', Verdana, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .poster .pad {
   fill: var(--c);
   stroke: var(--pad-edge);
@@ -286,7 +326,8 @@ code {
   pointer-events: all;
 }
 
-.poster .pad.c-control {
+.poster .pad.c-control,
+.poster .pad.c-nc {
   fill: #e9edf5;
 }
 
@@ -308,7 +349,8 @@ code {
   stroke-width: 0.12;
 }
 
-.poster .pill.c-control .body {
+.poster .pill.c-control .body,
+.poster .pill.c-nc .body {
   stroke: var(--ink);
   stroke-width: 0.15;
 }
@@ -506,5 +548,10 @@ html.bx-full {
   .stage,
   .pin-row {
     break-inside: avoid;
+  }
+
+  /* A pin the colour key dimmed on screen still prints at full strength. */
+  .pn[data-dim] {
+    opacity: 1;
   }
 }

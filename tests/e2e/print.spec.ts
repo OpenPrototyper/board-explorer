@@ -25,3 +25,16 @@ test('printing shows the pinout and pin lists in the light theme, without the co
   await expect(page.getByRole('heading', { name: 'Every pin', exact: true })).toBeVisible();
   await expect(page.locator('[id^="pin-"].pn:visible')).toHaveCount(38);
 });
+
+test('a pin dimmed by the colour key prints at full strength', async ({ page }) => {
+  await page.goto('/boards/esp32-devkitc-v4/');
+  await page.locator('#stage .kbtn[data-focus="power"]').click();
+  const pad = page.locator('#stage svg .pad.pn[data-pin="io12"]');
+  const row = page.locator('#pin-io12');
+  await expect(pad).toHaveAttribute('data-dim', '');
+  await expect(pad).toHaveCSS('opacity', '0.14');
+  await page.emulateMedia({ media: 'print' });
+  await expect(pad).toHaveCSS('opacity', '1');
+  await expect(row).toHaveCSS('opacity', '1');
+  await expect(page.locator('#stage svg .pill.pn[data-pin="io12"]')).toHaveCSS('opacity', '1');
+});

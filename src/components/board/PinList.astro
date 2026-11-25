@@ -14,7 +14,9 @@ const TONE = { analog: 'c-analog', bus: 'c-bus', careful: 'c-careful', note: 'c-
 function row(pin: Pin) {
   const dnu = pin.warning?.level === 'do-not-use';
   const pill = dnu ? 'c-dnu' : `c-${pin.category}`;
+  // An unconnected position is drawn like a control pin, so the list says in words what it is.
   const tags = [
+    ...(pin.category === 'nc' ? [{ label: 'Not connected', tone: 'c-nc' }] : []),
     ...(dnu ? [{ label: 'Do not use', tone: 'c-dnu' }] : []),
     ...pinTags(pin).map((t) => ({ label: t.label, tone: TONE[t.tone] })),
   ];
