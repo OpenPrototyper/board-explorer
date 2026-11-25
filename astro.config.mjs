@@ -17,4 +17,13 @@ export default defineConfig({
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   integrations: [devPages],
+  vite: {
+    build: {
+      rollupOptions: {
+        // three.js in a chunk of its own, named for it: the board page loads it only when its stage comes on screen
+        // (src/scripts/stage3d.ts), and the tests can tell from a script's URL that no other page loads it.
+        output: { manualChunks: (id) => (id.includes('/node_modules/three/') ? 'three' : undefined) },
+      },
+    },
+  },
 });

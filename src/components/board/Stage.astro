@@ -1,6 +1,7 @@
 ---
 import type { Board } from '../../schema/board';
 import { focusMap, pinPops } from '../../lib/pins';
+import { hasUnderside, viewerModel } from '../../lib/viewer-model';
 import ThemeSwitch from '../ThemeSwitch.astro';
 import KeyButtons from './KeyButtons.astro';
 import PinoutPoster from './PinoutPoster.astro';
@@ -11,6 +12,7 @@ interface Props {
   openHref?: string;
 }
 const { board, heading, openHref } = Astro.props;
+const model = viewerModel(board);
 
 // JSON inside <script>: escape "<" so no string in the data can close the element.
 const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
@@ -23,16 +25,29 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
     </div>
   )}
   <div class="stage-bar">
-    <button type="button" class="full-btn js-only" data-fullscreen aria-pressed="false">Full screen</button>
+    {/* The 3D controls show only once the model is drawn (`has-3d`, src/scripts/stage3d.ts). */}
+    <div class="views js-only" role="group" aria-label="View">
+      <button type="button" class="bar-btn" data-view="3d" aria-pressed="true">3D</button>
+      <button type="button" class="bar-btn" data-view="top" aria-pressed="false">Pinout</button>
+      {hasUnderside(model) && <button type="button" class="bar-btn" data-view="underside" aria-pressed="false">Underside</button>}
+    </div>
+    <button type="button" class="bar-btn js-only" data-labels aria-pressed="true">Labels</button>
+    <button type="button" class="bar-btn js-only" data-fullscreen aria-pressed="false">Full screen</button>
     <div class="full-only"><ThemeSwitch /></div>
   </div>
   <div class="scene">
-    <PinoutPoster board={board} />
+    <div class="stage-3d" hidden></div>
+    <div class="drawing">
+      <PinoutPoster board={board} />
+    </div>
+    <p class="hint" aria-hidden="true">Drag to turn</p>
+    <p class="zoom-hint" aria-hidden="true" hidden>Ctrl + scroll to zoom</p>
   </div>
   <KeyButtons board={board} />
   <div id="bx-pop" class="pop js-only" role="dialog" aria-label="Pin details" hidden></div>
   <script type="application/json" id="bx-focus" is:inline set:html={json(focusMap(board))}></script>
   <script type="application/json" id="bx-pins" is:inline set:html={json(pinPops(board))}></script>
+  <script type="application/json" id="bx-model" is:inline set:html={json(model)}></script>
 </figure>
 
 <style>
@@ -76,7 +91,13 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
     padding: 0 6px 8px;
   }
 
-  .full-btn {
+  /* The view switch keeps to the left; Labels and Full screen to the right. */
+  .views {
+    display: flex;
+    margin-right: auto;
+  }
+
+  .bar-btn {
     height: 44px;
     padding: 0 18px;
     border: 1px solid var(--line);
@@ -89,14 +110,90 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
     cursor: pointer;
   }
 
+  /* One pill split in three: the pressed view is filled and ringed, so it shows without colour too. */
+  .views .bar-btn {
+    padding: 0 16px;
+    border-radius: 0;
+  }
+
+  .views .bar-btn + .bar-btn {
+    margin-left: -1px;
+  }
+
+  .views .bar-btn:first-child {
+    border-radius: 22px 0 0 22px;
+  }
+
+  .views .bar-btn:last-child {
+    border-radius: 0 22px 22px 0;
+  }
+
+  .views .bar-btn[aria-pressed='true'] {
+    position: relative;
+    border-color: var(--btn);
+    background: var(--btn);
+    color: var(--on-btn);
+    box-shadow: inset 0 0 0 2px var(--bg);
+  }
+
+  /* Labels is on or off: a ticked box when on, an empty one when off. Both are drawn, not text, so the button's
+     name stays "Labels". */
+  [data-labels] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  [data-labels]::before {
+    content: '';
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+  }
+
+  [data-labels][aria-pressed='true']::before {
+    background: currentColor;
+  }
+
+  [data-labels][aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    width: 5px;
+    height: 9px;
+    border: solid var(--bg);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-62%) rotate(45deg);
+  }
+
   /* The second theme switch is only for full screen, where the header is out of reach. */
   .stage:not(.is-full) .full-only {
     display: none;
   }
 
   .scene {
-    padding: 10px 6px 14px;
     border-radius: 14px;
     background: var(--stage);
+  }
+
+  .drawing {
+    padding: 10px 6px 14px;
+  }
+
+  .hint,
+  .zoom-hint {
+    margin: 10px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    pointer-events: none;
   }
 </style>

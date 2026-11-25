@@ -1,9 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { viewerModel } from '../../src/lib/viewer-model';
+import { hasUnderside, viewerModel } from '../../src/lib/viewer-model';
 import { loadBoardFrom } from './helpers';
 
 const esp = () => loadBoardFrom('boards/esp32-devkitc-v4');
 const everything = () => loadBoardFrom('tests/fixtures/boards/zz-test-everything');
+
+describe('hasUnderside', () => {
+  it('is false for a board with nothing on its bottom face, only pins through it', () => {
+    expect(hasUnderside(viewerModel(esp()))).toBe(false);
+  });
+
+  it('is true for a header on the bottom face, or a part shape there', () => {
+    expect(hasUnderside(viewerModel(everything()))).toBe(true);
+    const header = esp();
+    header.headers[0]!.face = 'bottom';
+    expect(hasUnderside(viewerModel(header))).toBe(true);
+    const shape = esp();
+    const part = shape.parts.find((p) => (p.shapes ?? []).length > 0)!;
+    part.shapes![0]!.face = 'bottom';
+    expect(hasUnderside(viewerModel(shape))).toBe(true);
+  });
+});
 
 describe('viewerModel', () => {
   it('places every pin of the ESP32 board', () => {

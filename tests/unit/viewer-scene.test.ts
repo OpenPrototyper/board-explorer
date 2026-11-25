@@ -4,7 +4,7 @@ import { viewerModel, type ViewerModel } from '../../src/lib/viewer-model';
 import { makeMaterials, type Materials } from '../../src/viewer/materials';
 import { FOV, MARGIN, VIEWS, ease, fitRadius, lerpPose, poseCamera, type Pose } from '../../src/viewer/camera';
 import { LIFT, layoutLabels } from '../../src/viewer/labels';
-import { TAP_SLOP, isTap, pick } from '../../src/viewer/picking';
+import { TAP_SLOP, isTap, listenPointer, pick } from '../../src/viewer/picking';
 import { assemble, disposeTree } from '../../src/viewer/scene';
 import { loadBoardFrom } from './helpers';
 
@@ -136,6 +136,24 @@ describe('picking', () => {
     const c = chip.box.getCenter(new THREE.Vector3());
     expect(pick(ray(new THREE.Vector3(c.x, 50, c.z), down), a.pickables)).toEqual({ part: 'usb-bridge' });
     expect(pick(ray(new THREE.Vector3(c.x, -50, c.z), up), a.pickables)).toBeNull();
+  });
+
+  it('taps only with the primary button: a right or middle click is never a tap', () => {
+    // A stand-in canvas: listenPointer needs only events and a rectangle.
+    const canvas = Object.assign(new EventTarget(), { getBoundingClientRect: () => ({ left: 100, top: 50 }) }) as unknown as HTMLCanvasElement;
+    const taps: [number, number][] = [];
+    const stop = listenPointer(canvas, { hover() {}, leave() {}, tap: (x, y) => taps.push([x, y]) });
+    const fire = (type: string, button: number) =>
+      canvas.dispatchEvent(Object.assign(new Event(type), { button, buttons: 0, pointerId: 1, pointerType: 'mouse', clientX: 130, clientY: 70 }));
+    for (const button of [2, 1]) {
+      fire('pointerdown', button);
+      fire('pointerup', button);
+    }
+    expect(taps).toEqual([]);
+    fire('pointerdown', 0);
+    fire('pointerup', 0);
+    expect(taps).toEqual([[30, 20]]);
+    stop();
   });
 
   it('hits nothing off the board', () => {

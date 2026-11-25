@@ -8,6 +8,8 @@ import { assemble, disposeTree, makeStage } from './scene';
 
 export type { View } from './camera';
 export type { Theme } from './materials';
+export { MOVE_MS } from './camera';
+export { webglAvailable } from './support';
 
 /*
  * The 3D viewer: mountViewer draws a board's view model into a host element and returns a handle. All runtime state
@@ -48,6 +50,10 @@ export interface ViewerTest {
   render(): { calls: number; triangles: number };
   /** The camera's azimuth about its target, radians. */
   azimuth(): number;
+  /** The camera's distance from its target, millimetres: smaller when zoomed in. */
+  distance(): number;
+  /** Whether a frame is asked for: the loop runs only while something moves (a turn, a glide, a camera move). */
+  looping(): boolean;
   /** The opacity a pin's marker is drawn with: 1 when lit, 0.14 when out of focus. */
   markerOpacity(pinId: string): number | null;
 }
@@ -58,19 +64,15 @@ export interface ViewerEvents {
   onPinTap(pinId: string, point: { x: number; y: number }): void;
   /** A tap or a label picked a part; null for a tap on the board or empty stage. */
   onPartTap(partId: string | null): void;
-  /** The first drag, zoom or tap: the caller stops the hint. Called once. */
+  /** The first drag, zoom, tap or label click: the caller stops the hint. Called once. */
   onInteract(): void;
-}
-
-/** Whether this browser can draw the viewer (three.js needs WebGL 2). */
-export function webglAvailable(): boolean {
-  try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return gl !== null;
-  } catch {
-    return false;
-  }
+  /** The browser took the WebGL context away: nothing more will be drawn, so the caller disposes and falls back. */
+  onContextLost?(): void;
+  /**
+   * A mouse wheel without Ctrl or Cmd over the canvas: it scrolls the page, not the model (Ctrl or Cmd + wheel and a
+   * pinch zoom). The caller may say how to zoom.
+   */
+  onWheelScroll?(): void;
 }
 
 /** A selected part glows with this much of the highlight colour in its brightest channel, dark highlights too. */
@@ -79,6 +81,10 @@ const MAX_GLOW = 8;
 /** The overview fits the model at every angle of the idle turn, sampled this many times round. */
 const TURN_SAMPLES = 24;
 
+/**
+ * `reducedMotion`: no idle turn, no glide after a drag, every camera move instant. Given, it stays as given; left out,
+ * it follows the page's `prefers-reduced-motion` and changes when that does.
+ */
 export function mountViewer(
   canvasHost: HTMLElement,
   model: ViewerModel,
@@ -86,7 +92,8 @@ export function mountViewer(
   events: ViewerEvents,
   opts: { reducedMotion?: boolean; testHooks?: boolean } = {},
 ): ViewerHandle {
-  const reduced = opts.reducedMotion ?? false;
+  const motion = opts.reducedMotion === undefined ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let reduced = opts.reducedMotion ?? motion!.matches;
   const m = makeMaterials(model.appearance, theme);
   const a = assemble(model, m);
   const sphere = a.box.getBoundingSphere(new THREE.Sphere());
@@ -106,8 +113,12 @@ export function mountViewer(
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 1000);
   const controls = makeControls(camera, canvas, sphere);
   controls.target.copy(centre);
+  controls.enableDamping = !reduced;
   const shaped = model.parts.filter((p) => a.parts.has(p.id));
-  const labels = makeLabels(canvasHost, shaped, theme, (id) => events.onPartTap(id));
+  const labels = makeLabels(canvasHost, shaped, theme, (id) => {
+    interact();
+    events.onPartTap(id);
+  });
   const partPins = new Map(model.parts.map((p) => [p.id, p.pins]));
   // Each marker's own material, kept while it wears its faded copy.
   const lit = new Map<THREE.Mesh, THREE.Material>();
@@ -158,7 +169,7 @@ export function mountViewer(
   function settle() {
     controls.enableDamping = false;
     controls.update();
-    controls.enableDamping = true;
+    controls.enableDamping = !reduced;
   }
 
   function moveTo(to: Pose, instant: boolean) {
@@ -376,6 +387,39 @@ export function mountViewer(
   };
   document.fonts?.addEventListener('loadingdone', onFonts);
   document.fonts?.ready.then(onFonts, () => {});
+  // A plain wheel scrolls the page past the model; only Ctrl or Cmd + wheel (a trackpad pinch sends Ctrl) reaches
+  // OrbitControls on the canvas and zooms. Stopped here, on the way down, it never gets there, and the page scrolls.
+  const onWheel = (e: WheelEvent) => {
+    if (e.ctrlKey || e.metaKey) return;
+    e.stopPropagation();
+    if (e.target === canvas) events.onWheelScroll?.();
+  };
+  canvasHost.addEventListener('wheel', onWheel, { capture: true });
+  const onLost = () => {
+    if (!disposed) events.onContextLost?.();
+  };
+  canvas.addEventListener('webglcontextlost', onLost);
+  // Reduced motion, when it follows the page: a move under way ends where it was going, and the glide stops.
+  const onMotion = () => {
+    reduced = motion!.matches;
+    controls.enableDamping = !reduced;
+    if (reduced && flight) {
+      place(flight.to);
+      flight = null;
+    }
+    last = 0;
+    invalidate();
+  };
+  motion?.addEventListener('change', onMotion);
+  // The pixel ratio changes when the window moves to another screen, often with no resize to say so.
+  let density: MediaQueryList | null = null;
+  const onDensity = () => {
+    density?.removeEventListener('change', onDensity);
+    if (disposed) return;
+    density = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    density.addEventListener('change', onDensity);
+    handle.resize();
+  };
 
   /* ---------- the handle ---------- */
 
@@ -439,6 +483,7 @@ export function mountViewer(
     resize() {
       width = Math.max(1, canvasHost.clientWidth);
       height = Math.max(1, canvasHost.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
@@ -462,12 +507,18 @@ export function mountViewer(
       io?.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       document.fonts?.removeEventListener('loadingdone', onFonts);
+      canvasHost.removeEventListener('wheel', onWheel, { capture: true });
+      canvas.removeEventListener('webglcontextlost', onLost);
+      motion?.removeEventListener('change', onMotion);
+      density?.removeEventListener('change', onDensity);
       labels.dispose();
       disposeTree(scene);
       m.dispose();
       environment.dispose();
       memoryAtDispose = { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures };
       renderer.dispose();
+      // Let the context go now: browsers allow only a few at once, and a removed canvas keeps its own until collected.
+      if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
       canvas.remove();
       if (restorePosition) canvasHost.style.position = '';
     },
@@ -480,6 +531,8 @@ export function mountViewer(
         leftAtDispose: () => memoryAtDispose,
         render: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
         azimuth: () => poseOf(camera, controls.target).theta,
+        distance: () => camera.position.distanceTo(controls.target),
+        looping: () => raf !== 0,
         markerOpacity: (id) => {
           const p = a.pins.get(id);
           return p ? (p.marker.material as THREE.Material).opacity : null;
@@ -489,7 +542,7 @@ export function mountViewer(
   }
 
   fit = fitView('3d');
-  handle.resize();
+  onDensity(); // sizes the canvas, and watches for the next change of pixel ratio
   place(viewPose('3d'));
   draw();
   return handle;

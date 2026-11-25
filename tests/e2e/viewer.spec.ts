@@ -144,10 +144,13 @@ for (const board of ['esp32-devkitc-v4', 'zz-test-shapes']) {
     const before = await page.evaluate(() => window.__bxViewer!.test!.memory());
     expect(before.geometries).toBeGreaterThan(0);
     expect(before.textures).toBeGreaterThan(0);
-    const { left, after } = await page.evaluate(() => {
+    const { left, after, lost } = await page.evaluate(() => {
+      const gl = document.querySelector<HTMLCanvasElement>('#host canvas')!.getContext('webgl2')!;
       window.__bxViewer!.dispose();
-      return { left: window.__bxViewer!.test!.leftAtDispose(), after: window.__bxViewer!.test!.memory() };
+      return { left: window.__bxViewer!.test!.leftAtDispose(), after: window.__bxViewer!.test!.memory(), lost: gl.isContextLost() };
     });
+    // The context itself is let go at once, not when the garbage collector gets round to the canvas.
+    expect(lost).toBe(true);
     // Before the renderer itself goes, the one texture left is its own: three's 16 by 16 DFG lookup table for
     // physically based materials. Everything the viewer made is gone.
     expect(left).toEqual({ geometries: 0, textures: 1 });
@@ -161,30 +164,29 @@ test.describe('with motion', () => {
   test.use({ reducedMotion: 'no-preference' });
 
   test('the model turns slowly until the first drag, then stays where it is left', async ({ page }) => {
+    // Software rendering beside other WebGL tests can hold a frame up for seconds, and the turn only moves on a frame.
+    test.slow();
     await open(page, 'esp32-devkitc-v4');
     await page.evaluate(() => window.__bxViewer!.setLabels(false));
     const azimuth = () => page.evaluate(() => window.__bxViewer!.test!.azimuth());
+    const t0 = Date.now();
     const a0 = await azimuth();
-    await page.waitForTimeout(1000);
+    // It turns: by 0.05 rad soon (a third of a second's turn), and never faster than 0.4 rad a second.
+    // One turn in about 40 s is about 0.16 rad a second.
+    await expect.poll(async () => Math.abs((await azimuth()) - a0), { timeout: 30_000 }).toBeGreaterThan(0.05);
     const turned = Math.abs((await azimuth()) - a0);
-    // One turn in about 40 s: about 0.16 rad a second.
-    expect(turned).toBeGreaterThan(0.05);
-    expect(turned).toBeLessThan(0.4);
+    expect(turned / ((Date.now() - t0) / 1000)).toBeLessThan(0.4);
     const box = (await page.locator('#host canvas').boundingBox())!;
     await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.8);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.8, { steps: 5 });
     await page.mouse.up();
     await expect(page.locator('html')).toHaveAttribute('data-interacted', '1');
-    // The drag's glide dies away (its damping counts frames, and software rendering draws few); then nothing turns.
-    const still = async () => {
-      const a = await azimuth();
-      await page.waitForTimeout(500);
-      return Math.abs((await azimuth()) - a);
-    };
-    await expect.poll(still, { timeout: 30_000 }).toBeLessThan(1e-4);
+    // The drag's glide dies away and the loop stops: it would run on for good if the idle turn had come back. (The
+    // glide's damping counts frames, and software rendering beside other tests can draw under one a second.)
+    await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping()), { timeout: 90_000 }).toBe(false);
     const a1 = await azimuth();
     await page.waitForTimeout(1500);
-    expect(Math.abs((await azimuth()) - a1)).toBeLessThan(1e-4);
+    expect(Math.abs((await azimuth()) - a1)).toBeLessThan(1e-6);
   });
 });

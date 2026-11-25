@@ -20,6 +20,14 @@ function turn(rot: number | undefined): 0 | 90 | 180 | 270 {
   return ((((r / 90) % 4) + 4) % 4 * 90) as 0 | 90 | 180 | 270;
 }
 
+/**
+ * Whether the board has anything of its own on the bottom face, a header's pads or a part, so the stage offers the
+ * Underside view. Pins that only pass through the board do not count: from below they are the top's pins again.
+ */
+export function hasUnderside(model: ViewerModel): boolean {
+  return model.headers.some((h) => h.face === 'bottom') || model.parts.some((p) => p.shapes.some((s) => s.face === 'bottom'));
+}
+
 /** Everything the 3D viewer needs, with pins placed and no rich text; safe to embed as JSON. */
 export function viewerModel(board: Board): ViewerModel {
   return {

@@ -539,6 +539,83 @@ html.bx-full {
   margin-inline: auto;
 }
 
+/* ---- The 3D stage (src/scripts/stage3d.ts). The drawing is the stage until the model is drawn (`has-3d`); then
+   the model opens it, and the drawing comes back over the canvas in the Pinout view (`data-view="top"`). ---- */
+.stage:not(.has-3d) .views,
+.stage:not(.has-3d) [data-labels],
+.stage:not(.has-3d) .hint,
+.stage:not(.has-3d) .zoom-hint,
+.stage[data-view='top'] .hint {
+  display: none;
+}
+
+/* The drawing has no part labels to turn off. Hidden but keeping its place, so the bar does not reflow. */
+.stage[data-view='top'] [data-labels] {
+  visibility: hidden;
+}
+
+@media screen {
+  /* One grid cell holds the canvas, the drawing and the hints, stacked: the cell is as tall as the taller of the
+     canvas and the drawing shown over it. */
+  .stage.has-3d .scene {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+  }
+
+  .stage.has-3d .scene > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  /* The canvas: 4:3, which holds a board turning at any angle (boards are wider than they are tall in 3D), and
+     never so tall that no page is left to scroll by on a phone, where a finger on the canvas turns the model. */
+  .stage-3d {
+    position: relative;
+    align-self: start;
+    aspect-ratio: 4 / 3;
+    max-height: 70vh;
+    max-height: 70svh;
+  }
+
+  .stage.has-3d .drawing {
+    z-index: 1;
+    background: var(--stage);
+    /* Fades in once the camera has reached the top view (--bx-move, the viewer's move time). */
+    transition: opacity 0.2s ease var(--bx-move, 0.6s);
+  }
+
+  /* In 3D and Underside the drawing is clipped out of sight, not removed: its pills stay in the Tab order. */
+  .stage.has-3d:not([data-view='top']) .drawing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+  }
+
+  .stage.has-3d .hint,
+  .stage.has-3d .zoom-hint {
+    z-index: 2;
+  }
+
+  .hint {
+    align-self: end;
+    justify-self: start;
+  }
+
+  .zoom-hint {
+    align-self: center;
+    justify-self: center;
+  }
+}
+
 /* ---- Print: the title, the pinout drawing and the pin lists, without the controls (light theme: tokens.css) ---- */
 @media print {
   .site-header,
@@ -547,7 +624,10 @@ html.bx-full {
   .key,
   .kbtn,
   .no-print,
-  #bx-pop {
+  #bx-pop,
+  .stage-3d,
+  .hint,
+  .zoom-hint {
     display: none !important;
   }
 

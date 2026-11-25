@@ -1,7 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /** Specs that draw the 3D model: they run only in the `webgl` project. */
-const WEBGL_SPECS = ['**/viewer.spec.ts'];
+const WEBGL_SPECS = ['**/viewer.spec.ts', '**/stage3d.spec.ts'];
+/**
+ * Desktop and phone run with WebGL switched off, so their specs see the page a browser without WebGL gets: the stage
+ * keeps the flat pinout drawing (src/scripts/stage3d.ts). The 3D stage is tested in `webgl`.
+ */
+const NO_WEBGL = { args: ['--disable-3d-apis'] };
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -13,16 +18,22 @@ export default defineConfig({
     reuseExistingServer: true,
   },
   projects: [
-    { name: 'desktop', testIgnore: WEBGL_SPECS, use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } } },
+    {
+      name: 'desktop',
+      testIgnore: WEBGL_SPECS,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 }, launchOptions: NO_WEBGL },
+    },
     {
       name: 'phone',
       testIgnore: WEBGL_SPECS,
-      use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },
+      use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, launchOptions: NO_WEBGL },
     },
     {
       // Software WebGL (SwiftShader), so the model draws on a machine without a GPU.
       name: 'webgl',
       testMatch: WEBGL_SPECS,
+      // Software rendering is slow, and slower beside other tests: a page with the model can take seconds to draw.
+      timeout: 60_000,
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1280, height: 900 },

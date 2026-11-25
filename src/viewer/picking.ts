@@ -30,7 +30,10 @@ export interface PointerHandlers {
   hover(x: number, y: number): void;
   /** The mouse or pen left the canvas. */
   leave(): void;
-  /** One pointer went down and up within TAP_SLOP px, with no second pointer down meanwhile. Canvas CSS px. */
+  /**
+   * One pointer went down and up within TAP_SLOP px with the primary button, with no second pointer down meanwhile.
+   * Canvas CSS px.
+   */
   tap(x: number, y: number): void;
 }
 
@@ -49,6 +52,8 @@ export function listenPointer(canvas: HTMLCanvasElement, h: PointerHandlers): ()
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   const onDown = (e: PointerEvent) => {
+    // Only the primary button taps (a finger and a pen's tip are button 0 too); a right click opens the menu.
+    if (e.button !== 0) return;
     down.set(e.pointerId, local(e));
     if (down.size > 1) multi = true;
   };
