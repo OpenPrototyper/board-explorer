@@ -254,6 +254,15 @@
       "covers": "Disclaimer linked from every guide: no licences to intellectual property granted; terms of use for development boards.",
       "resolved": true,
       "linkNote": "HTTP 200."
+    },
+    "esp32s3-trm": {
+      "label": "ESP32-S3 Technical Reference Manual v1.8",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf",
+      "kind": "reference",
+      "covers": "Chapter 6 IO MUX and GPIO Matrix: the per-pin register GPIO_PINn_REG (n: 0-48) with its interrupt type and enable fields, and the GPIO interrupt status registers. Basis for 'every GPIO can trigger an interrupt'.",
+      "resolved": true,
+      "linkNote": "HTTP 200, application/pdf, 15,215,232 bytes, 1531 pages, cover 'Technical Reference Manual Version 1.8'. Downloaded to scratch and read with pymupdf; nothing copied. Espressif's disclaimer applies (no licence granted)."
     }
   },
   "facts": [
@@ -1664,6 +1673,62 @@
       "source": "esp32s3-datasheet",
       "locator": "3 Boot Configurations, Table 3-2 Description of Timing Parameters for the Strapping Pins, p.33",
       "quote": "The timing of signals connected to the strapping pins should adhere to the setup time and hold time specifications in Table 3-2 and Figure 3-1. / Parameter | Description | Min (ms) ... tH | Hold time is the time reserved for the chip to read the strapping pin values after CHIP_PU is already high and before these pins start operating as regular IO pins. | 3"
+    },
+    {
+      "id": "F177",
+      "claim": "GPIO46 controls ROM message printing together with two eFuse parameters, EFUSE_UART_PRINT_CONTROL and EFUSE_DIS_USB_SERIAL_JTAG_ROM_PRINT; these eFuses are 0 (not burnt) by default, and by default the ROM prints its start-up messages to both UART0 and the USB Serial/JTAG controller, with no GPIO46 condition.",
+      "value": "Qualifies F92 for a chip with its eFuses at the defaults: the datasheet gives the default ROM message output as UART0 and the USB Serial/JTAG controller, so the page does not say that GPIO46 switches the start-up messages. eFuses are one-time programmable.",
+      "source": "esp32s3-datasheet",
+      "locator": "3 Boot Configurations, list and paragraph at the top of p.32; 3.3 ROM Messages Printing Control, p.34",
+      "quote": "• ROM message printing – Strapping pin: GPIO46 – eFuse parameter: EFUSE_UART_PRINT_CONTROL and EFUSE_DIS_USB_SERIAL_JTAG_ROM_PRINT ... The default values of all the above eFuse parameters are 0, which means that they are not burnt. Given that eFuse is one-time programmable, once programmed to 1, it can never be reverted to 0. / During the boot process, the messages by the ROM code can be printed to: • (Default) UART0 and USB Serial/JTAG controller • USB Serial/JTAG controller • UART0"
+    },
+    {
+      "id": "F178",
+      "claim": "The datasheet says the Priority 3 pins should be used with caution because they may conflict with important functions: GPIO39 to GPIO42 with the JTAG interface, and GPIO43 and GPIO44 with the UART0 interface.",
+      "value": "The lead-in sentence of the list quoted in F97. UART0 (U0TXD, U0RXD) is the TX and RX link to the CP2102N bridge (F110), which the guide says is used for flashing and communication (F115).",
+      "source": "esp32s3-datasheet",
+      "locator": "2.3.5 Peripheral Pin Assignment, Priority 3, p.26",
+      "quote": "Priority 3 (P3) : GPIO pins should be used with caution, as they may conflict with the following important functions described in Section 2.3.4 Restrictions for GPIOs and RTC_GPIOs: ... * GPIO39, GPIO40, GPIO41, GPIO42 : JTAG interface. * GPIO43, GPIO44 : UART0 interface."
+    },
+    {
+      "id": "F179",
+      "claim": "JTAG reaches the JTAG pins (MTDI, MTCK, MTMS and MTDO, which are GPIO41, GPIO39, GPIO42 and GPIO40) only after an eFuse is burnt: EFUSE_DIS_USB_JTAG set to 1, or EFUSE_STRAP_JTAG_SEL set to 1 with GPIO3 low. With every eFuse at its default 0, JTAG goes to the USB Serial/JTAG controller, and a burnt eFuse cannot be set back to 0.",
+      "value": "Table 3-5 rows: USB Serial/JTAG Controller for (DIS_PAD_JTAG, DIS_USB_JTAG, STRAP_JTAG_SEL, GPIO3) = (0, 0, 0, Ignored) [bold, the default], (0, 0, 1, 1) and (1, 0, Ignored, Ignored); JTAG pins for (0, 0, 1, 0) and (0, 1, Ignored, Ignored); JTAG disabled for (1, 1, Ignored, Ignored). GPIO numbers of the JTAG pins from the guide's J3 table (F55 to F58).",
+      "source": "esp32s3-datasheet",
+      "locator": "3.4 JTAG Signal Source Control, Table 3-5 and notes 1-2, p.35 (rendered at 2.5x and read); eFuse default sentence, p.32",
+      "quote": "JTAG Signal Source | EFUSE_DIS_PAD_JTAG | EFUSE_DIS_USB_JTAG | EFUSE_STRAP_JTAG_SEL | GPIO3 / USB Serieal/JTAG Controller | 0 | 0 | 0 | Ignored ... JTAG pins 2 | 0 | 0 | 1 | 0 / 0 | 1 | Ignored | Ignored ... 1 Bold marks the default value and configuration. 2 JTAG pins refer to MTDI, MTCK, MTMS, and MTDO. / The default values of all the above eFuse parameters are 0, which means that they are not burnt. Given that eFuse is one-time programmable, once programmed to 1, it can never be reverted to 0."
+    },
+    {
+      "id": "F180",
+      "claim": "adc_oneshot_read() may fail while another driver or peripheral is using the ADC, returning ESP_ERR_TIMEOUT, and its raw result is then invalid; Wi-Fi is one such user of ADC2.",
+      "value": "With F86: a reading on an ADC2 pin (GPIO11 to GPIO20) can fail while Wi-Fi holds ADC2.",
+      "source": "idf-adc-oneshot",
+      "locator": "Read Conversion Result (#read-conversion-result), second paragraph; Hardware Limitations (#hardware-limitations), third bullet",
+      "quote": "adc_oneshot_read() is safe to use. ADC(s) are shared by some other drivers/peripherals, see Hardware Limitations. ... This function may fail when the ADC is in use by other drivers/peripherals, and return ESP_ERR_TIMEOUT. Under this condition, the ADC raw result is invalid. / ADC2 is also used by Wi-Fi."
+    },
+    {
+      "id": "F181",
+      "claim": "Every GPIO of the ESP32-S3, GPIO0 to GPIO48, has its own interrupt settings, so any GPIO on the headers can trigger an interrupt on a rising edge, a falling edge, either edge, a low level or a high level.",
+      "value": "Register GPIO_PINn_REG exists for n = 0 to 48, each with GPIO_PINn_INT_TYPE (interrupt type) and GPIO_PINn_INT_ENA (interrupt enable); the interrupt status registers cover GPIO0 ~ 31 and GPIO32 ~ 48. Basis for tagging no pin `interrupt` and saying so once in pinIntro (README settled rule on `interrupt`).",
+      "source": "esp32s3-trm",
+      "locator": "Chapter 6 IO MUX and GPIO Matrix, Register 6.18 GPIO_PINn_REG, p.507; register summary, Interrupt Status Registers, p.497",
+      "quote": "Register 6.18. GPIO_PINn_REG (n: 0-48) (0x0074+0x4*n) ... GPIO_PINn_INT_TYPE Interrupt type selection. 0: GPIO interrupt disabled; 1: rising edge trigger; 2: falling edge trigger; 3: any edge trigger; 4: low level trigger; 5: high level trigger. (R/W) ... GPIO_PINn_INT_ENA Interrupt enable bits. bit13: CPU interrupt enabled; bit14: CPU non-maskable interrupt enabled. (R/W) / GPIO_STATUS_REG GPIO0 ~ 31 interrupt status register ... GPIO_STATUS1_REG GPIO32 ~ 48 interrupt status register"
+    },
+    {
+      "id": "F182",
+      "claim": "The modules of the discontinued N8 and N8R2 boards have only quad SPI memory: the ESP32-S3-WROOM-1-N8 has 8 MB quad SPI flash and no PSRAM, and the ESP32-S3-WROOM-1-N8R2 has 8 MB quad SPI flash and 2 MB quad SPI PSRAM.",
+      "value": "With F100 (GPIO35 to GPIO37 are taken only on boards with octal flash or PSRAM) and F101 (octal PSRAM modules carry the ESP32-S3R8 or ESP32-S3R16V), GPIO35 to GPIO37 are free on the EOL N8 and N8R2 boards (F6). Table 1-2 gives the same memory for the 1U-N8 and 1U-N8R2.",
+      "source": "wroom-1-datasheet",
+      "locator": "1.2 Series Comparison, Table 1-1 rows N8 and N8R2, p.3",
+      "quote": "ESP32-S3-WROOM-1-N8 | 8 MB (Quad SPI) | - | –40 ~ 85 ... ESP32-S3-WROOM-1-N8R2 | 8 MB (Quad SPI) | 2 MB (Quad SPI) | –40 ~ 85"
+    },
+    {
+      "id": "F183",
+      "claim": "In the module drawing the metal shield is 15.8 mm across the module and 17.6 mm along it, with its edge 1.05 mm from the module's pin end, and the module's own board is 0.8 mm thick within the 3.1 mm total height.",
+      "value": "Top view: shield 15.8 (in the 18 mm direction) x 17.6 (in the 25.5 mm direction); 1.05 from the shield's edge to the module's pin-end edge. Side view: board 0.8, overall 3.1 ± 0.15. Used for the `module` and `can` shapes (README, Parts).",
+      "source": "wroom-1-datasheet",
+      "locator": "10.1 Module Dimensions, Figure 10-1 top and side views, p.42 (rendered at 4x and read by eye; the numbers are also in the text layer)",
+      "quote": "25.5±0.2 / 3.1±0.15 / 18±0.2 / 15.8 / 17.6 / 1.05 / 0.8 / Unit: mm"
     }
   ],
   "conflictsBetweenSources": [
@@ -1689,7 +1754,9 @@
     "The CP2102N bridge is powered from the 3.3 V rail (VDD and REGIN on VCC_3V3) and senses USB VBUS through the divider R19 22.1K / R18 47.5K (s3-schematic, U3 block).",
     "The EN (CHIP_PU) line has a 10 kΩ pull-up R5 to ESP_3V3 and a 1 µF capacitor C6 (s3-schematic, module block; BOM rows 6 and 16).",
     "Peak current of the chip: Wi-Fi 802.11b TX at 21 dBm peaks at 340 mA (esp32s3-datasheet Table 5-7, p.66) and Bluetooth LE TX at 21 dBm at 335 mA (Table 5-8, p.67). Separately, the module asks for a supply able to deliver at least 0.5 A (wroom-1-datasheet Table 6-2).",
-    "The guide links the datasheets at www.espressif.com/sites/default/files/documentation/...; each redirects (HTTP 200) to documentation.espressif.com/<name>.pdf."
+    "The guide links the datasheets at www.espressif.com/sites/default/files/documentation/...; each redirects (HTTP 200) to documentation.espressif.com/<name>.pdf.",
+    "GPIO3 is a strapping pin that picks the JTAG signal source (F92), and Espressif's pin picture marks it STRAP 'JTAG' (F77). With the eFuses at their defaults the chip ignores GPIO3 and JTAG goes to the USB Serial/JTAG controller (esp32s3-datasheet Table 3-5, F94, F179), so GPIO3 has no warning on this page; the read-at-reset watch-out says so in one sentence. GPIO3 has no internal pull resistor (F93).",
+    "GPIO46 also has a say in where the ROM prints its start-up messages (F92), but only together with two eFuse parameters that are 0 by default; with default eFuses the messages go to UART0 and the USB Serial/JTAG controller (esp32s3-datasheet p.32 and 3.3, F177). The page's GPIO46 warning therefore speaks only of waiting for new code."
   ],
   "leftOut": [
     "Input voltage range of the 5V pin: no Espressif document gives one (s3-user-guide Power Supply Options names the pins only). The BOM's 'Input.max=20V' for U2 is the regulator's part rating, not a board rating. Write 'Not specified by Espressif'.",
@@ -2609,6 +2676,41 @@
       "id": "F176",
       "verdict": "confirmed",
       "note": "Round 1 recheck (new fact): same PDF, PDF page 33 (printed 33), section 3 Boot Configurations, the sentence above Table 3-2 and the tH row ('Hold time is the time reserved for the chip to read the strapping pin values after CHIP_PU is already high and before these pins start operating as regular IO pins.' Min 3 ms) match the quote; tSU is 0 ms. CHIP_PU as the RST pin and J1 pin 3 agrees with F73, F107 and F122."
+    },
+    {
+      "id": "F177",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review (new fact from fix round 2): checked against the text of the ESP32-S3 datasheet v2.2. 'ROM message printing' with EFUSE_UART_PRINT_CONTROL and EFUSE_DIS_USB_SERIAL_JTAG_ROM_PRINT (text lines 3286-3289), 'The default values of all the above eFuse parameters are 0, which means that they are not burnt' (line 3293) and '(Default) UART0 and USB Serial/JTAG controller' (line 3419) match the quote and support the claim."
+    },
+    {
+      "id": "F178",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review (new fact from fix round 2): same datasheet text, 2.3.5 Priority 3, line 2347 'GPIO pins should be used with caution, as they may conflict with the following important functions', followed by 'GPIO39, GPIO40, GPIO41, GPIO42 : JTAG interface.' and 'GPIO43, GPIO44 : UART0 interface.' Matches the quote."
+    },
+    {
+      "id": "F179",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review (new fact from fix round 2): same datasheet, Table 3-5 JTAG Signal Source Control (text line 3440, rendered p.35) gives the USB Serial/JTAG controller as the bold default and the JTAG pins only with EFUSE_STRAP_JTAG_SEL 1 and GPIO3 low, or EFUSE_DIS_USB_JTAG 1; the eFuse default sentence is line 3293. Matches the quote and the claim."
+    },
+    {
+      "id": "F180",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review (new fact from fix round 2): text of the ESP-IDF ADC oneshot page, line 121 'This function may fail when the ADC is in use by other drivers/peripherals, and return ESP_ERR_TIMEOUT. Under this condition, the ADC raw result is invalid.' and Hardware Limitations line 133 'ADC2 is also used by Wi-Fi.' Matches the quote."
+    },
+    {
+      "id": "F181",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review (new fact from fix round 2): text of the Technical Reference Manual v1.8, line 34315 'Register 6.18. GPIO_PINn_REG (n: 0-48) (0x0074+0x4*n)', with GPIO_PINn_INT_TYPE and its five trigger types below it (line 34372) and GPIO_STATUS1_REG in the register summary (line 33385). Matches the quote and the claim."
+    },
+    {
+      "id": "F182",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review (new fact from fix round 2): text of the ESP32-S3-WROOM-1 datasheet v1.8, Table 1-1, lines 115-134: ESP32-S3-WROOM-1-N8 '8 MB (Quad SPI) | - | –40 ~ 85' and ESP32-S3-WROOM-1-N8R2 '8 MB (Quad SPI) | 2 MB (Quad SPI) | –40 ~ 85'. Matches the quote."
+    },
+    {
+      "id": "F183",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review (new fact from fix round 2): render of the WROOM-1 datasheet p.42, Figure 10-1, shows 25.5±0.2, 18±0.2, 3.1±0.15, the shield 15.8 and 17.6, the 1.05 offset from the pin end and the 0.8 module board. Matches the quote and the claim."
     }
   ],
   "missing": []

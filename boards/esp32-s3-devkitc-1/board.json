@@ -1,0 +1,2105 @@
+{
+  "id": "esp32-s3-devkitc-1",
+  "name": "ESP32-S3-DevKitC-1",
+  "maker": "espressif",
+  "families": [
+    "esp32"
+  ],
+  "kind": "mcu",
+  "variant": "ESP32-S3-DevKitC-1-N16R8, board v1.1",
+  "summary": "A board that fits a breadboard, built around an ESP32-S3 module with 16 MB of flash memory for your code and 8 MB of PSRAM, extra working memory for your program. It has Wi-Fi and Bluetooth LE, and two Micro-USB ports. One goes through a USB-to-UART bridge, a chip that turns USB into the serial link used for uploads and messages. The other goes straight to the chip's own USB.",
+  "aliases": [
+    "ESP32-S3-DevKitC-1-N16R8",
+    "ESP32-S3-DevKitC-1U-N16R8",
+    "ESP32-S3 DevKitC",
+    "ESP32-S3 dev board",
+    "ESP32-S3-WROOM-1 board"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "wroom-1-datasheet",
+        "esp-faq-hardware"
+      ]
+    },
+    {
+      "label": "Wi-Fi and Bluetooth LE",
+      "src": [
+        "esp32s3-datasheet"
+      ]
+    },
+    {
+      "label": "16 MB flash, 8 MB PSRAM",
+      "src": [
+        "s3-user-guide",
+        "wroom-1-datasheet"
+      ]
+    },
+    {
+      "label": "Two Micro-USB ports",
+      "src": [
+        "s3-user-guide",
+        "s3-schematic"
+      ]
+    },
+    {
+      "label": "44 pins",
+      "src": [
+        "s3-user-guide"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Wi-Fi and Bluetooth LE",
+    "Fits a breadboard"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi",
+      "bluetooth"
+    ],
+    "shape": [
+      "breadboard"
+    ],
+    "core": "Xtensa LX7",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1B2333",
+    "silk": "#E9EDF5",
+    "pad": "#D4AF37"
+  },
+  "size": {
+    "x": 62.74,
+    "z": 25.4,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 0.5
+  },
+  "headers": [
+    {
+      "id": "j1",
+      "label": "J1",
+      "title": "Left side, header J1",
+      "axis": "x",
+      "origin": {
+        "x": -29.93,
+        "z": 11.43
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "3v3-1",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V power supply"
+          ],
+          "note": "3.3 V out from the board's regulator, or 3.3 V in. {s3-schematic} {s3-user-guide}",
+          "src": [
+            "s3-user-guide",
+            "s3-schematic"
+          ]
+        },
+        {
+          "id": "3v3-2",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V power supply"
+          ],
+          "note": "3.3 V out from the board's regulator, or 3.3 V in. {s3-schematic} {s3-user-guide}",
+          "src": [
+            "s3-user-guide",
+            "s3-schematic"
+          ]
+        },
+        {
+          "id": "rst",
+          "name": "RST",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "EN"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the Reset button and to the auto-reset circuit of the USB-to-UART bridge. Holding it low keeps the chip switched off. {s3-schematic} {wroom-1-datasheet}"
+          },
+          "note": "Reset, the chip's EN input. Pull it low briefly to restart.",
+          "sharedWith": [
+            "reset",
+            "usb-bridge"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-schematic",
+            "wroom-1-datasheet"
+          ]
+        },
+        {
+          "id": "gpio4",
+          "name": "GPIO4",
+          "printed": "4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO4",
+            "GPIO4",
+            "TOUCH4",
+            "ADC1_CH3"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch"
+          ]
+        },
+        {
+          "id": "gpio5",
+          "name": "GPIO5",
+          "printed": "5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO5",
+            "GPIO5",
+            "TOUCH5",
+            "ADC1_CH4"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch"
+          ]
+        },
+        {
+          "id": "gpio6",
+          "name": "GPIO6",
+          "printed": "6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO6",
+            "GPIO6",
+            "TOUCH6",
+            "ADC1_CH5"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch"
+          ]
+        },
+        {
+          "id": "gpio7",
+          "name": "GPIO7",
+          "printed": "7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO7",
+            "GPIO7",
+            "TOUCH7",
+            "ADC1_CH6"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch"
+          ]
+        },
+        {
+          "id": "gpio15",
+          "name": "GPIO15",
+          "printed": "15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "RTC_GPIO15",
+            "GPIO15",
+            "U0RTS",
+            "ADC2_CH4",
+            "XTAL_32K_P"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot"
+          ]
+        },
+        {
+          "id": "gpio16",
+          "name": "GPIO16",
+          "printed": "16",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "RTC_GPIO16",
+            "GPIO16",
+            "U0CTS",
+            "ADC2_CH5",
+            "XTAL_32K_N"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot"
+          ]
+        },
+        {
+          "id": "gpio17",
+          "name": "GPIO17",
+          "printed": "17",
+          "code": "17",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "RTC_GPIO17",
+            "GPIO17",
+            "U1TXD",
+            "ADC2_CH6"
+          ],
+          "note": "Starts with a weaker drive strength than most pins, 10 mA. {esp32s3-datasheet}",
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "gpio18",
+          "name": "GPIO18",
+          "printed": "18",
+          "code": "18",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "RTC_GPIO18",
+            "GPIO18",
+            "U1RXD",
+            "ADC2_CH7",
+            "CLK_OUT3"
+          ],
+          "note": "Starts with a weaker drive strength than most pins, 10 mA. {esp32s3-datasheet}",
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "gpio8",
+          "name": "GPIO8",
+          "printed": "8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO8",
+            "GPIO8",
+            "TOUCH8",
+            "ADC1_CH7",
+            "SUBSPICS1"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio3",
+          "name": "GPIO3",
+          "printed": "3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO3",
+            "GPIO3",
+            "TOUCH3",
+            "ADC1_CH2"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch"
+          ]
+        },
+        {
+          "id": "gpio46",
+          "name": "GPIO46",
+          "printed": "46",
+          "code": "46",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO46"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Read at reset. It must be low or unconnected for the chip to wait for new code. {esp32s3-datasheet} {esptool-boot-mode}"
+          },
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "esp32s3-datasheet",
+            "s3-pin-layout-figure",
+            "esptool-boot-mode"
+          ]
+        },
+        {
+          "id": "gpio9",
+          "name": "GPIO9",
+          "printed": "9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO9",
+            "GPIO9",
+            "TOUCH9",
+            "ADC1_CH8",
+            "FSPIHD",
+            "SUBSPIHD"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio10",
+          "name": "GPIO10",
+          "printed": "10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select",
+              "signal": "SS",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO10",
+            "GPIO10",
+            "TOUCH10",
+            "ADC1_CH9",
+            "FSPICS0",
+            "FSPIIO4",
+            "SUBSPICS0"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio11",
+          "name": "GPIO11",
+          "printed": "11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "MOSI",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO11",
+            "GPIO11",
+            "TOUCH11",
+            "ADC2_CH0",
+            "FSPID",
+            "FSPIIO5",
+            "SUBSPID"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot",
+            "idf-touch",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio12",
+          "name": "GPIO12",
+          "printed": "12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SCK",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO12",
+            "GPIO12",
+            "TOUCH12",
+            "ADC2_CH1",
+            "FSPICLK",
+            "FSPIIO6",
+            "SUBSPICLK"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot",
+            "idf-touch",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio13",
+          "name": "GPIO13",
+          "printed": "13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "MISO",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO13",
+            "GPIO13",
+            "TOUCH13",
+            "ADC2_CH2",
+            "FSPIQ",
+            "FSPIIO7",
+            "SUBSPIQ"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot",
+            "idf-touch",
+            "arduino-pins"
+          ]
+        },
+        {
+          "id": "gpio14",
+          "name": "GPIO14",
+          "printed": "14",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO14",
+            "GPIO14",
+            "TOUCH14",
+            "ADC2_CH3",
+            "FSPIWP",
+            "FSPIDQS",
+            "SUBSPIWP"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot",
+            "idf-touch"
+          ]
+        },
+        {
+          "id": "5v",
+          "name": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "5 V power supply"
+          ],
+          "note": "Fed from either USB port through a diode, so it sits a little under the USB voltage {s3-schematic} {s3-reference-design}. You can also feed a 5 V supply in here {s3-user-guide}.",
+          "src": [
+            "s3-user-guide",
+            "s3-schematic",
+            "s3-reference-design"
+          ]
+        },
+        {
+          "id": "g-j1-22",
+          "name": "G",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-schematic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j3",
+      "label": "J3",
+      "title": "Right side, header J3",
+      "axis": "x",
+      "origin": {
+        "x": -29.93,
+        "z": -11.43
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "g-j3-1",
+          "name": "G",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-schematic"
+          ]
+        },
+        {
+          "id": "tx",
+          "name": "TX",
+          "code": "43",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "U0TXD",
+              "default": true
+            }
+          ],
+          "functions": [
+            "U0TXD",
+            "GPIO43",
+            "CLK_OUT1"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the USB-to-UART bridge that uploads your code {s3-schematic} {s3-user-guide}. A part driving this pin can get in the way of uploads and serial messages {esp32s3-datasheet} {s3-user-guide}."
+          },
+          "note": "GPIO43.",
+          "sharedWith": [
+            "usb-bridge"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-schematic",
+            "arduino-pins",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "rx",
+          "name": "RX",
+          "code": "44",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "U0RXD",
+              "default": true
+            }
+          ],
+          "functions": [
+            "U0RXD",
+            "GPIO44",
+            "CLK_OUT2"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the USB-to-UART bridge that uploads your code {s3-schematic} {s3-user-guide}. A part driving this pin can get in the way of uploads and serial messages {esp32s3-datasheet} {s3-user-guide}."
+          },
+          "note": "GPIO44.",
+          "sharedWith": [
+            "usb-bridge"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-schematic",
+            "arduino-pins",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "gpio1",
+          "name": "GPIO1",
+          "printed": "1",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO1",
+            "GPIO1",
+            "TOUCH1",
+            "ADC1_CH0"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch"
+          ]
+        },
+        {
+          "id": "gpio2",
+          "name": "GPIO2",
+          "printed": "2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "RTC_GPIO2",
+            "GPIO2",
+            "TOUCH2",
+            "ADC1_CH1"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-touch"
+          ]
+        },
+        {
+          "id": "gpio42",
+          "name": "GPIO42",
+          "printed": "42",
+          "code": "42",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "JTAG",
+              "signal": "MTMS"
+            }
+          ],
+          "functions": [
+            "MTMS",
+            "GPIO42"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Espressif lists this pin among those to use with caution, because it is one of the four JTAG pins (MTMS) {esp32s3-datasheet}. JTAG is a link that lets a hardware debugger pause your program and check what it is doing. Out of the box, JTAG goes through the ESP32-S3 USB port {esp32s3-datasheet} {s3-user-guide}. It moves to these pins only after a one-time chip setting (an eFuse) is changed {esp32s3-datasheet}. Then a part on this pin gets in the debugger's way {esp32s3-datasheet}."
+          },
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "gpio41",
+          "name": "GPIO41",
+          "printed": "41",
+          "code": "41",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "JTAG",
+              "signal": "MTDI"
+            }
+          ],
+          "functions": [
+            "MTDI",
+            "GPIO41",
+            "CLK_OUT1"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Espressif lists this pin among those to use with caution, because it is one of the four JTAG pins (MTDI) {esp32s3-datasheet}. JTAG is a link that lets a hardware debugger pause your program and check what it is doing. Out of the box, JTAG goes through the ESP32-S3 USB port {esp32s3-datasheet} {s3-user-guide}. It moves to these pins only after a one-time chip setting (an eFuse) is changed {esp32s3-datasheet}. Then a part on this pin gets in the debugger's way {esp32s3-datasheet}."
+          },
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "gpio40",
+          "name": "GPIO40",
+          "printed": "40",
+          "code": "40",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "JTAG",
+              "signal": "MTDO"
+            }
+          ],
+          "functions": [
+            "MTDO",
+            "GPIO40",
+            "CLK_OUT2"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Espressif lists this pin among those to use with caution, because it is one of the four JTAG pins (MTDO) {esp32s3-datasheet}. JTAG is a link that lets a hardware debugger pause your program and check what it is doing. Out of the box, JTAG goes through the ESP32-S3 USB port {esp32s3-datasheet} {s3-user-guide}. It moves to these pins only after a one-time chip setting (an eFuse) is changed {esp32s3-datasheet}. Then a part on this pin gets in the debugger's way {esp32s3-datasheet}."
+          },
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "gpio39",
+          "name": "GPIO39",
+          "printed": "39",
+          "code": "39",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "JTAG",
+              "signal": "MTCK"
+            }
+          ],
+          "functions": [
+            "MTCK",
+            "GPIO39",
+            "CLK_OUT3",
+            "SUBSPICS1"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Espressif lists this pin among those to use with caution, because it is one of the four JTAG pins (MTCK) {esp32s3-datasheet}. JTAG is a link that lets a hardware debugger pause your program and check what it is doing. Out of the box, JTAG goes through the ESP32-S3 USB port {esp32s3-datasheet} {s3-user-guide}. It moves to these pins only after a one-time chip setting (an eFuse) is changed {esp32s3-datasheet}. Then a part on this pin gets in the debugger's way {esp32s3-datasheet}."
+          },
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "gpio38",
+          "name": "GPIO38",
+          "printed": "38",
+          "code": "38",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO38",
+            "FSPIWP",
+            "SUBSPIWP",
+            "RGB LED"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the RGB LED on the board. {s3-user-guide} {s3-schematic}"
+          },
+          "note": "The first board version drove the LED from GPIO48 instead. {s3-user-guide}",
+          "sharedWith": [
+            "rgb-led"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "s3-schematic"
+          ]
+        },
+        {
+          "id": "gpio37",
+          "name": "GPIO37",
+          "printed": "37",
+          "code": "37",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SPIDQS",
+            "GPIO37",
+            "FSPIQ",
+            "SUBSPIQ"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Wired inside the module to its octal PSRAM, so it is not free on this board. Leave it unconnected. {s3-user-guide} {wroom-1-datasheet}"
+          },
+          "note": "Free on the discontinued N8 and N8R2 boards, which have no octal memory. {s3-user-guide} {wroom-1-datasheet}",
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "wroom-1-datasheet"
+          ]
+        },
+        {
+          "id": "gpio36",
+          "name": "GPIO36",
+          "printed": "36",
+          "code": "36",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SPIIO7",
+            "GPIO36",
+            "FSPICLK",
+            "SUBSPICLK"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Wired inside the module to its octal PSRAM, so it is not free on this board. Leave it unconnected. {s3-user-guide} {wroom-1-datasheet}"
+          },
+          "note": "Free on the discontinued N8 and N8R2 boards, which have no octal memory. {s3-user-guide} {wroom-1-datasheet}",
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "wroom-1-datasheet"
+          ]
+        },
+        {
+          "id": "gpio35",
+          "name": "GPIO35",
+          "printed": "35",
+          "code": "35",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SPIIO6",
+            "GPIO35",
+            "FSPID",
+            "SUBSPID"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Wired inside the module to its octal PSRAM, so it is not free on this board. Leave it unconnected. {s3-user-guide} {wroom-1-datasheet}"
+          },
+          "note": "Free on the discontinued N8 and N8R2 boards, which have no octal memory. {s3-user-guide} {wroom-1-datasheet}",
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "wroom-1-datasheet"
+          ]
+        },
+        {
+          "id": "gpio0",
+          "name": "GPIO0",
+          "printed": "0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "RTC_GPIO0",
+            "GPIO0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Read at reset. Held low, the chip waits for new code instead of running yours. {esp32s3-datasheet} {esptool-boot-mode}"
+          },
+          "note": "Wired to the Boot button, and pulled low for uploads by the auto-reset circuit of the USB-to-UART bridge. {s3-schematic}",
+          "sharedWith": [
+            "boot",
+            "usb-bridge"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "esp32s3-datasheet",
+            "s3-pin-layout-figure",
+            "esptool-boot-mode",
+            "s3-schematic"
+          ]
+        },
+        {
+          "id": "gpio45",
+          "name": "GPIO45",
+          "printed": "45",
+          "code": "45",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO45"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf"
+          ]
+        },
+        {
+          "id": "gpio48",
+          "name": "GPIO48",
+          "printed": "48",
+          "code": "48",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO48",
+            "SPICLK_N",
+            "SUBSPICLK_N_DIFF"
+          ],
+          "note": "Arduino's `PIN_RGB_LED` is 48, and its `RGB_BUILTIN` is built on that pin number {arduino-pins}. On board v1.1 the RGB LED is on GPIO38 instead {s3-schematic}.",
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "arduino-pins",
+            "s3-schematic"
+          ]
+        },
+        {
+          "id": "gpio47",
+          "name": "GPIO47",
+          "printed": "47",
+          "code": "47",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO47",
+            "SPICLK_P",
+            "SUBSPICLK_P_DIFF"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf"
+          ]
+        },
+        {
+          "id": "gpio21",
+          "name": "GPIO21",
+          "printed": "21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "RTC_GPIO21",
+            "GPIO21"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf"
+          ]
+        },
+        {
+          "id": "gpio20",
+          "name": "GPIO20",
+          "printed": "20",
+          "code": "20",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "usb",
+              "role": "D+",
+              "signal": "USB_D+",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "RTC_GPIO20",
+            "GPIO20",
+            "U1CTS",
+            "ADC2_CH9",
+            "CLK_OUT1",
+            "USB_D+"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The D+ line of the ESP32-S3 USB port {s3-schematic}. Using it as a normal pin cuts that port off from the chip, so uploads, serial messages and debugging through it stop; use the USB-to-UART port for those instead {esp32s3-datasheet} {s3-user-guide} {idf-gpio}."
+          },
+          "sharedWith": [
+            "usb-port"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot",
+            "s3-schematic",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "gpio19",
+          "name": "GPIO19",
+          "printed": "19",
+          "code": "19",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "usb",
+              "role": "D-",
+              "signal": "USB_D-",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "RTC_GPIO19",
+            "GPIO19",
+            "U1RTS",
+            "ADC2_CH8",
+            "CLK_OUT2",
+            "USB_D-"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The D- line of the ESP32-S3 USB port {s3-schematic}. Using it as a normal pin cuts that port off from the chip, so uploads, serial messages and debugging through it stop; use the USB-to-UART port for those instead {esp32s3-datasheet} {s3-user-guide} {idf-gpio}."
+          },
+          "sharedWith": [
+            "usb-port"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-dimensions-dxf",
+            "idf-gpio",
+            "idf-adc-oneshot",
+            "s3-schematic",
+            "esp32s3-datasheet"
+          ]
+        },
+        {
+          "id": "g-j3-21",
+          "name": "G",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-schematic"
+          ]
+        },
+        {
+          "id": "g-j3-22",
+          "name": "G",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "s3-user-guide",
+            "s3-schematic"
+          ]
+        }
+      ]
+    }
+  ],
+  "tagFootnote": "Analog in* pins use the second converter, ADC2, which Wi-Fi also uses. While Wi-Fi or another driver is using it, a reading can fail and its value is not valid. {idf-adc-oneshot}",
+  "pinIntro": "Names follow Espressif's pin table {s3-user-guide}. Pins are counted from the antenna end {s3-pin-layout-figure} {s3-reference-design}. The board prints only the number for most pins (GPIO4 is printed 4), and that number is what you type in code {s3-dimensions-dxf} {arduino-pins}. TX and RX are GPIO43 and GPIO44 {s3-user-guide} {arduino-pins}. I2C and SPI pins are the Arduino core's defaults, and you can move them in code {arduino-pins} {idf-gpio}. Touch pins can sense a finger {idf-touch}. PWM is a fast on-off signal, often used to dim an LED. An interrupt runs a piece of your code the moment a pin changes. Any GPIO can do both, so no pin is marked for either {idf-gpio} {esp32s3-trm}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Pins take 3.6 V at most, and more can damage them. A 5 V signal from an Uno or a 5 V sensor needs a voltage divider or a level shifter (a small adapter that drops 5 V signals to 3.3 V) first. {esp-faq-hardware}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "one-supply",
+      "title": "Power it one way at a time",
+      "text": "Use USB (either port, or both), the 5V pin, or the 3V3 pin. Espressif lists these as three options to choose between, and gives no voltage range for the 5V pin. {s3-user-guide}",
+      "badge": "power",
+      "pins": [
+        "3v3-1",
+        "3v3-2",
+        "5v"
+      ]
+    },
+    {
+      "id": "memory-pins",
+      "title": "Three pins belong to the module's memory",
+      "text": "GPIO35, GPIO36 and GPIO37 are wired inside the module to its octal PSRAM (8 MB of extra memory), so they are not free on this board {s3-user-guide} {wroom-1-datasheet}. Leave them unconnected.",
+      "badge": "do-not-use",
+      "pins": [
+        "gpio37",
+        "gpio36",
+        "gpio35"
+      ]
+    },
+    {
+      "id": "read-at-reset",
+      "title": "Two pins choose how the chip starts",
+      "text": "The chip reads GPIO0 and GPIO46 at reset to decide how to start, and after that they work as normal pins {esp32s3-datasheet}. A part that holds GPIO0 low at reset stops your program from running: the chip waits for new code instead {esptool-boot-mode}. GPIO46 must be low or unconnected for that {esptool-boot-mode}. Espressif's pin picture also marks GPIO3 and GPIO45 as pins read at reset {s3-pin-layout-figure}. On this board neither changes how it starts. The chip ignores GPIO3 unless a one-time chip setting (an eFuse) is changed {esp32s3-datasheet}. This module's memory voltage is fixed, whatever GPIO45 reads {wroom-1-datasheet}.",
+      "badge": "careful",
+      "pins": [
+        "gpio46",
+        "gpio0"
+      ]
+    },
+    {
+      "id": "usb-pins",
+      "title": "Four pins serve the two USB ports",
+      "text": "TX and RX go to the USB-to-UART bridge behind the USB-to-UART port, which uploads your code {s3-schematic} {s3-user-guide}, so a part on them can get in the way {esp32s3-datasheet}. GPIO19 and GPIO20 are the data lines of the ESP32-S3 USB port {s3-schematic}. Using them as normal pins cuts that port off from the chip, so uploads, serial messages and debugging through it stop; use the USB-to-UART port for those instead {esp32s3-datasheet} {s3-user-guide} {idf-gpio}.",
+      "badge": "careful",
+      "pins": [
+        "tx",
+        "rx",
+        "gpio20",
+        "gpio19"
+      ]
+    },
+    {
+      "id": "rgb-led-version",
+      "title": "Check which pin drives your RGB LED",
+      "text": "This page shows board v1.1, which drives the RGB LED from GPIO38 and prints RGB@IO38 beside it {s3-user-guide} {s3-schematic} {s3-dimensions-dxf}. The first version, still on sale, uses GPIO48 and prints RGB@IO48 {s3-user-guide} {s3-v10-dimensions-dxf}. The back of the board also prints v1.1 or v1.0 {s3-pcb-layout} {s3-v10-pcb-layout}. Arduino's `PIN_RGB_LED` is 48, and its `RGB_BUILTIN` is built on that pin number {arduino-pins}. GPIO48 has no LED on v1.1 {s3-user-guide} {s3-schematic}.",
+      "badge": "note",
+      "badgeLabel": "Board version",
+      "pins": [
+        "gpio38",
+        "gpio48"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Supply at the 3V3 pin",
+        "min": "−0.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "wroom-1-datasheet"
+        ]
+      },
+      {
+        "parameter": "Voltage on any signal pin",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp-faq-hardware"
+        ]
+      },
+      {
+        "parameter": "Current out of all signal pins together",
+        "max": "1500",
+        "unit": "mA",
+        "src": [
+          "esp32s3-datasheet",
+          "s3-schematic",
+          "s3-reference-design"
+        ],
+        "note": "The chip's own rating. When the board runs from USB or the 5V pin, the module and its pins share the 3.3 V regulator, whose part rating is 800 mA."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply at the 3V3 pin",
+        "min": "3.0",
+        "typ": "3.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "wroom-1-datasheet"
+        ]
+      },
+      {
+        "parameter": "Supply at the 5V pin",
+        "unit": "V",
+        "src": [
+          "s3-user-guide"
+        ],
+        "note": "Not specified by Espressif. The user guide names the 5V and G pins as a way to power the board but gives no range."
+      },
+      {
+        "parameter": "Current your supply must be able to give",
+        "min": "0.5",
+        "unit": "A",
+        "src": [
+          "wroom-1-datasheet"
+        ],
+        "note": "For the module's 3.3 V supply."
+      },
+      {
+        "parameter": "Air temperature around the module",
+        "min": "−40",
+        "max": "65",
+        "unit": "°C",
+        "src": [
+          "wroom-1-datasheet"
+        ],
+        "note": "For this N16R8 module. With PSRAM error correction (ECC) turned on it can run to 85 °C, but 1/16 of the PSRAM is given up."
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current a pin can supply when high",
+        "typ": "40",
+        "unit": "mA",
+        "src": [
+          "wroom-1-datasheet",
+          "esp32s3-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current a pin can sink when low",
+        "typ": "28",
+        "unit": "mA",
+        "src": [
+          "wroom-1-datasheet",
+          "esp32s3-datasheet"
+        ]
+      },
+      {
+        "parameter": "Drive strength a pin starts with",
+        "typ": "20",
+        "unit": "mA",
+        "src": [
+          "esp32s3-datasheet"
+        ],
+        "note": "10 mA on GPIO17 and GPIO18, 40 mA on GPIO19 and GPIO20. A setting, not a limit."
+      },
+      {
+        "parameter": "Maximum current per pin",
+        "unit": "mA",
+        "src": [
+          "esp32s3-datasheet",
+          "wroom-1-datasheet"
+        ],
+        "note": "Not specified by Espressif."
+      },
+      {
+        "parameter": "Current the 3V3 pin can give your parts",
+        "unit": "mA",
+        "src": [
+          "s3-user-guide",
+          "s3-schematic",
+          "s3-reference-design"
+        ],
+        "note": "Not specified by Espressif. The regulator's own part rating is 800 mA, and the module runs from the same supply."
+      },
+      {
+        "parameter": "Current the 5V pin can give your parts on USB power",
+        "unit": "mA",
+        "src": [
+          "s3-user-guide",
+          "s3-schematic"
+        ],
+        "note": "Not specified by Espressif. On USB power the 5V pin is fed from the USB ports through diodes D1 and D7."
+      },
+      {
+        "parameter": "Internal pull-up or pull-down resistor",
+        "typ": "45",
+        "unit": "kΩ",
+        "src": [
+          "wroom-1-datasheet"
+        ]
+      }
+    ],
+    "driveNote": "The 40 mA and 28 mA figures are typical values at the strongest drive setting {wroom-1-datasheet} {esp32s3-datasheet}. Most pins start at a lower setting, 20 mA, as the drive strength row shows {esp32s3-datasheet}. Espressif publishes no maximum current per pin {wroom-1-datasheet} {esp32s3-datasheet}.",
+    "note": "Power the board one way: USB (either port, or both), the 5V pin, or the 3V3 pin. {s3-user-guide}"
+  },
+  "features": [
+    "Dual-core 32-bit Xtensa LX7 processor, up to 240 MHz {esp32s3-datasheet}",
+    "512 KB SRAM, 16 MB flash and 8 MB octal PSRAM {wroom-1-datasheet}",
+    "Wi-Fi 802.11 b/g/n at 2.4 GHz and Bluetooth 5 LE {esp32s3-datasheet}",
+    "44 header pins: two rows of 22, 2.54 mm pitch, rows 22.86 mm apart {s3-user-guide} {s3-dimensions} {s3-dimensions-dxf}",
+    "Two Micro-USB ports: one through a CP2102N USB-to-UART bridge at up to 3 Mbps, one to the ESP32-S3's own USB {s3-user-guide} {s3-schematic}",
+    "SGM2212 regulator makes 3.3 V from the 5 V supply {s3-schematic}",
+    "Boot and Reset buttons, an addressable RGB LED on GPIO38 and a 3.3 V power LED {s3-user-guide} {s3-schematic}",
+    "Circuit board 62.74 × 25.40 × 1.6 mm, with the antenna overhanging one end {s3-dimensions} {s3-reference-design} {s3-dimensions-dxf}"
+  ],
+  "parts": [
+    {
+      "id": "module",
+      "name": "ESP32-S3-WROOM-1 module",
+      "partNumber": "ESP32-S3-WROOM-1-N16R8",
+      "summary": "The part with the metal can, which holds the ESP32-S3 chip, 16 MB of flash memory for your code and 8 MB of PSRAM. {wroom-1-datasheet} {s3-user-guide}",
+      "body": [
+        "The antenna is printed on the module's bare end, which sticks out past the board. {s3-user-guide} {s3-dimensions-dxf}",
+        "PSRAM is extra working memory. This module's PSRAM is octal, wired to the chip over eight data lines, and it uses GPIO35, GPIO36 and GPIO37 inside the module. {wroom-1-datasheet} {esp32s3-datasheet}",
+        "The Arduino core has no entry for this board. Its generic ESP32S3 Dev Module starts at 4 MB flash with PSRAM off; the settings that match this module are `16MB (128Mb)` in the flash size menu and `OPI PSRAM` in the PSRAM menu. {arduino-boards} {wroom-1-datasheet}"
+      ],
+      "facts": [
+        [
+          "Processor",
+          "Dual-core Xtensa LX7, up to 240 MHz {esp32s3-datasheet}"
+        ],
+        [
+          "Memory",
+          "512 KB SRAM, 16 MB quad SPI flash, 8 MB octal SPI PSRAM {wroom-1-datasheet}"
+        ],
+        [
+          "Size",
+          "18.0 × 25.5 × 3.1 mm {wroom-1-datasheet}"
+        ],
+        [
+          "Air temperature",
+          "−40 to 65 °C {wroom-1-datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "module",
+          "x": -25.02,
+          "z": -0.05,
+          "w": 25.5,
+          "d": 18.0,
+          "h": 0.8,
+          "rot": 180,
+          "overhang": true
+        },
+        {
+          "kind": "can",
+          "x": -22.12,
+          "z": -0.05,
+          "w": 17.6,
+          "d": 15.8,
+          "h": 3.1,
+          "label": "ESP32-S3-WROOM-1"
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "wroom-1-datasheet",
+        "esp32s3-datasheet",
+        "s3-dimensions-dxf",
+        "arduino-boards"
+      ]
+    },
+    {
+      "id": "usb-bridge",
+      "name": "USB-to-UART bridge",
+      "partNumber": "CP2102N-A02-GQFN28",
+      "summary": "A CP2102N chip from Silicon Labs that turns USB from the USB-to-UART port into the serial link the ESP32-S3 uses for uploads and messages. {s3-user-guide} {s3-schematic} {s3-reference-design}",
+      "body": [
+        "UART is the chip's simple serial link, on the TX and RX pins. The bridge runs it at up to 3 Mbps. {s3-schematic} {s3-user-guide}",
+        "Two transistors let it pull RST and GPIO0 low. The upload tool, esptool, uses them to restart the chip and make it wait for new code by itself. {s3-schematic} {esptool-boot-mode}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "TX (GPIO43) and RX (GPIO44), through 0 Ω resistors R9 and R7 {s3-schematic}"
+        ],
+        [
+          "Height",
+          "0.8 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "tx",
+        "rx",
+        "rst",
+        "gpio0"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 11.228,
+          "z": -0.889,
+          "w": 5.0,
+          "d": 5.0,
+          "h": 0.8,
+          "rot": 90,
+          "label": "USB bridge"
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "s3-schematic",
+        "s3-reference-design",
+        "esptool-boot-mode"
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "SGM2212-3.3XKC3G/TR",
+      "summary": "An SGM2212 from SG Micro that makes the board's 3.3 V from the 5 V supply. {s3-schematic} {s3-reference-design}",
+      "body": [
+        "Its 3.3 V feeds the module and the two 3V3 pins. {s3-schematic}",
+        "Espressif calls it an LDO (low-dropout regulator). At its full 800 mA it needs only 0.42 V more in than it gives out. {s3-user-guide} {s3-reference-design}"
+      ],
+      "facts": [
+        [
+          "Part rating",
+          "3.3 V out, up to 800 mA {s3-reference-design}"
+        ],
+        [
+          "Height",
+          "1.8 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "5v",
+        "3v3-1",
+        "3v3-2"
+      ],
+      "shapes": [
+        {
+          "kind": "regulator",
+          "x": -5.003,
+          "z": -0.813,
+          "w": 7.0,
+          "d": 6.5,
+          "h": 1.8,
+          "rot": 90,
+          "label": "Regulator"
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "s3-schematic",
+        "s3-reference-design"
+      ]
+    },
+    {
+      "id": "usb-uart-port",
+      "name": "USB-to-UART port",
+      "summary": "The Micro-USB port printed UART, which powers the board and uploads code through the USB-to-UART bridge. {s3-user-guide} {s3-dimensions-dxf}",
+      "body": [
+        "Its data lines go to the USB-to-UART bridge, not to the chip, so it keeps working whatever your code does with GPIO19 and GPIO20. {s3-schematic}",
+        "Its 5 V reaches the board's 5 V supply through diode D1, so it can power the board alone or together with the ESP32-S3 USB port. {s3-schematic} {s3-user-guide}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "The CP2102N bridge, and the 5 V supply through diode D1 {s3-schematic}"
+        ],
+        [
+          "Height",
+          "3.0 mm {s3-reference-design}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": 28.908,
+          "z": 6.7,
+          "w": 6.67,
+          "d": 7.4,
+          "h": 3.0,
+          "rot": 0,
+          "label": "UART",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "s3-schematic",
+        "s3-dimensions-dxf",
+        "s3-reference-design"
+      ]
+    },
+    {
+      "id": "usb-port",
+      "name": "ESP32-S3 USB port",
+      "summary": "The Micro-USB port printed USB, which goes straight to the ESP32-S3's own full-speed USB for power, uploads, USB communication and JTAG debugging. {s3-user-guide} {s3-dimensions-dxf}",
+      "body": [
+        "Its data lines are GPIO19 and GPIO20 {s3-schematic}. Using those as normal pins cuts this port off from the chip, so uploads, serial messages and debugging through it stop; use the USB-to-UART port for those instead {esp32s3-datasheet} {s3-user-guide} {idf-gpio}.",
+        "Its 5 V reaches the board's 5 V supply through diode D7. {s3-schematic}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "GPIO19 (D-), GPIO20 (D+), and the 5 V supply through diode D7 {s3-schematic}"
+        ],
+        [
+          "Height",
+          "3.0 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "gpio19",
+        "gpio20"
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": 28.908,
+          "z": -6.7,
+          "w": 6.67,
+          "d": 7.4,
+          "h": 3.0,
+          "rot": 0,
+          "label": "USB",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "s3-schematic",
+        "s3-dimensions-dxf",
+        "s3-reference-design",
+        "idf-gpio",
+        "esp32s3-datasheet"
+      ]
+    },
+    {
+      "id": "boot",
+      "name": "Boot button",
+      "summary": "Hold it and press Reset, and the chip waits for new code instead of running yours. {s3-user-guide}",
+      "body": [
+        "It connects GPIO0 to ground. The chip reads GPIO0 at reset, and low means wait for new code. {s3-schematic} {esptool-boot-mode}",
+        "The upload tool, esptool, can do the same by itself through the USB-to-UART bridge. {esptool-boot-mode} {s3-schematic}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "GPIO0, which it connects to ground when pressed {s3-schematic}"
+        ],
+        [
+          "Size",
+          "4.2 × 3.2 × 2.5 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "gpio0"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": 17.411,
+          "z": 5.175,
+          "w": 4.2,
+          "d": 3.2,
+          "h": 2.5,
+          "rot": 90,
+          "label": "Boot"
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "s3-schematic",
+        "s3-reference-design",
+        "esptool-boot-mode"
+      ]
+    },
+    {
+      "id": "reset",
+      "name": "Reset button",
+      "summary": "Restarts the chip, so your code runs again from the beginning. {s3-user-guide}",
+      "body": [
+        "It connects RST, the chip's EN input, to ground. While EN is low the chip is off, and it starts again when EN goes high. {s3-schematic} {wroom-1-datasheet}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "RST (the chip's EN input), which it connects to ground when pressed {s3-schematic}"
+        ],
+        [
+          "Size",
+          "4.2 × 3.2 × 2.5 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "rst"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": 17.411,
+          "z": -5.205,
+          "w": 4.2,
+          "d": 3.2,
+          "h": 2.5,
+          "rot": 90,
+          "label": "Reset"
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "s3-schematic",
+        "s3-reference-design",
+        "wroom-1-datasheet"
+      ]
+    },
+    {
+      "id": "rgb-led",
+      "name": "RGB LED",
+      "partNumber": "WS2812B-Mini-V3",
+      "summary": "An addressable RGB LED that takes its colour over one data line, from GPIO38 on board v1.1. {s3-user-guide} {s3-schematic} {s3-reference-design}",
+      "body": [
+        "The first board version drove it from GPIO48 {s3-user-guide}. Arduino's `PIN_RGB_LED` is 48, and its `RGB_BUILTIN` is built on that pin number {arduino-pins}. On board v1.1 this LED is on GPIO38 instead {s3-schematic}."
+      ],
+      "facts": [
+        [
+          "Data pin",
+          "GPIO38, through 0 Ω resistor R17 {s3-schematic}"
+        ],
+        [
+          "Value on the schematic",
+          "SK68XXMINI-HS {s3-schematic}"
+        ],
+        [
+          "Height",
+          "1.9 mm {s3-reference-design}"
+        ]
+      ],
+      "pins": [
+        "gpio38"
+      ],
+      "shapes": [
+        {
+          "kind": "led-rgb",
+          "x": 2.287,
+          "z": 5.207,
+          "w": 3.5,
+          "d": 3.5,
+          "h": 1.9
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "s3-schematic",
+        "s3-reference-design",
+        "arduino-pins"
+      ]
+    },
+    {
+      "id": "power-led",
+      "name": "Power LED",
+      "partNumber": "FC-DA1608HRK-620D",
+      "summary": "A red LED that lights while the board's 3.3 V supply is on. {s3-schematic} {s3-user-guide}",
+      "body": [
+        "It is wired to the 3.3 V supply, so it lights however the board is powered: by USB, the 5V pin or the 3V3 pin. {s3-schematic} {s3-user-guide}"
+      ],
+      "facts": [
+        [
+          "Wired to",
+          "The 3.3 V supply, through a 5.1 kΩ resistor {s3-schematic}"
+        ],
+        [
+          "Height",
+          "0.6 mm {s3-reference-design}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -3.605,
+          "z": -6.401,
+          "w": 1.6,
+          "d": 0.8,
+          "h": 0.6
+        }
+      ],
+      "src": [
+        "s3-user-guide",
+        "s3-schematic",
+        "s3-reference-design"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "RGB LED pin in code",
+      "text": "The Arduino core sets the RGB LED pin to 48 {arduino-pins}. On board v1.1 the LED is on GPIO38, as the user guide, the schematic and the board's own RGB@IO38 print say {s3-user-guide} {s3-schematic} {s3-dimensions-dxf}. GPIO48 is right only for the first version {s3-user-guide-v10}. This page follows the board: GPIO38."
+    },
+    {
+      "topic": "Board length",
+      "text": "The dimensions drawing and the bill of materials give 62.74 mm {s3-dimensions} {s3-reference-design}. The outline drawn in the DXF and in the PADS board file is 62.865 mm {s3-dimensions-dxf} {s3-reference-design}. This page draws 62.74 mm from the USB end and keeps pins and parts where the files put them."
+    },
+    {
+      "topic": "Last pin to the USB end",
+      "text": "The dimensions drawing labels 8.00 mm {s3-dimensions}. The pad positions in the DXF and the placement file put the last pin 7.96 mm from the edge {s3-dimensions-dxf} {s3-reference-design}. This page uses the files."
+    },
+    {
+      "topic": "Versions on sale",
+      "text": "The v1.1 user guide lists the N16R8, 1U-N16R8 and N32R16V, plus four discontinued versions {s3-user-guide}. Espressif's product listing sells the N8R8, N16R8, 1U-N8R8, 1U-N16R8 and N32R16V {espressif-devkits}. This page shows the N16R8."
+    },
+    {
+      "topic": "RGB LED part number",
+      "text": "The schematic and the value column of the bill of materials say SK68XXMINI-HS {s3-schematic} {s3-reference-design}. The manufacturer columns of the bill of materials say Worldsemi WS2812B-Mini-V3 {s3-reference-design}. This page names the manufacturer's part."
+    },
+    {
+      "topic": "Power LED",
+      "text": "The user guide says it lights when USB power is connected {s3-user-guide}. The schematic wires it to the 3.3 V supply, which is on whichever way the board is powered {s3-schematic}. This page follows the schematic."
+    },
+    {
+      "topic": "GPIO35 to GPIO37",
+      "text": "The user guide says these pins carry traffic between the chip and its octal memory {s3-user-guide}. The module datasheet says they connect to the octal PSRAM {wroom-1-datasheet}. ESP-IDF names GPIO33 to GPIO37 {idf-gpio}, but GPIO33 and GPIO34 are not on the headers. All say the three header pins should not be used on this board."
+    },
+    {
+      "topic": "Which schematic",
+      "text": "Espressif publishes two schematics for this board, dated 13 April 2022 {s3-schematic-20220413} and 30 November 2022 {s3-schematic}. They differ only in an extra IO2 column of the auto-program table. This page uses the newer one."
+    }
+  ],
+  "sources": [
+    {
+      "key": "s3-user-guide",
+      "label": "ESP32-S3-DevKitC-1 v1.1 user guide (esp-dev-kits, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "s3-pin-layout-figure",
+      "label": "ESP32-S3-DevKitC-1 v1.1 pin layout figure (user guide, Pin Layout)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#pin-layout",
+      "kind": "pinout"
+    },
+    {
+      "key": "s3-user-guide-v10",
+      "label": "ESP32-S3-DevKitC-1 v1.0 user guide (esp-dev-kits, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "espressif-devkits",
+      "label": "Espressif development boards listing",
+      "publisher": "Espressif Systems",
+      "url": "https://www.espressif.com/en/products/devkits",
+      "kind": "product-page"
+    },
+    {
+      "key": "esp32s3-datasheet",
+      "label": "ESP32-S3 Series Datasheet v2.2",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "wroom-1-datasheet",
+      "label": "ESP32-S3-WROOM-1 & ESP32-S3-WROOM-1U Datasheet v1.8",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "wroom-2-datasheet",
+      "label": "ESP32-S3-WROOM-2 Datasheet v1.7",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32-s3-wroom-2_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "esp32s3-trm",
+      "label": "ESP32-S3 Technical Reference Manual v1.8",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf",
+      "kind": "reference"
+    },
+    {
+      "key": "s3-schematic",
+      "label": "ESP32-S3-DevKitC-1 schematic V1.1 (2022-11-30)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "s3-schematic-20220413",
+      "label": "ESP32-S3-DevKitC-1 schematic V1.1 (2022-04-13, linked from Header Block)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "s3-dimensions",
+      "label": "ESP32-S3-DevKitC-1 dimensions drawing V1.1 (PDF)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+      "kind": "dimensions"
+    },
+    {
+      "key": "s3-dimensions-dxf",
+      "label": "ESP32-S3-DevKitC-1 dimensions source file V1.1 (DXF)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf",
+      "kind": "dimensions"
+    },
+    {
+      "key": "s3-pcb-layout",
+      "label": "ESP32-S3-DevKitC-1 PCB layout V1.1 (2022-04-29)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+      "kind": "other"
+    },
+    {
+      "key": "s3-v10-dimensions-dxf",
+      "label": "ESP32-S3-DevKitC-1 dimensions source file V1.0 (DXF)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.dxf",
+      "kind": "dimensions"
+    },
+    {
+      "key": "s3-v10-pcb-layout",
+      "label": "ESP32-S3-DevKitC-1 PCB layout V1.0 (2021-03-12)",
+      "publisher": "Espressif Systems",
+      "url": "https://dl.espressif.com/dl/PCB_ESP32-S3-DevKitC-1_V1_20210312CB.pdf",
+      "kind": "other"
+    },
+    {
+      "key": "s3-reference-design",
+      "label": "ESP32-S3-DevKitC-1 reference design (ZIP with bill of materials, placement file and PADS board file), listed in the v1.1 user guide's Related Documents",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#related-documents",
+      "kind": "other"
+    },
+    {
+      "key": "arduino-pins",
+      "label": "arduino-esp32 variants/esp32s3/pins_arduino.h",
+      "publisher": "Espressif Systems (arduino-esp32)",
+      "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32s3/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-boards",
+      "label": "arduino-esp32 boards.txt",
+      "publisher": "Espressif Systems (arduino-esp32)",
+      "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "idf-gpio",
+      "label": "ESP-IDF GPIO & RTC GPIO (ESP32-S3, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html",
+      "kind": "reference"
+    },
+    {
+      "key": "idf-adc-oneshot",
+      "label": "ESP-IDF ADC Oneshot Mode Driver (ESP32-S3, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc/adc_oneshot.html",
+      "kind": "reference"
+    },
+    {
+      "key": "idf-touch",
+      "label": "ESP-IDF Capacitive Touch Sensor (ESP32-S3, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/cap_touch_sens.html",
+      "kind": "reference"
+    },
+    {
+      "key": "esptool-boot-mode",
+      "label": "esptool Boot Mode Selection (ESP32-S3, latest)",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32s3/advanced-topics/boot-mode-selection.html",
+      "kind": "reference"
+    },
+    {
+      "key": "esp-faq-hardware",
+      "label": "ESP-FAQ Hardware design",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html",
+      "kind": "reference"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "The drawing is measured from Espressif's placement file and dimensions DXF for board v1.1, and pin and part positions come from those files. Estimates: the metal can's position across the module and its height, the body sizes of the regulator and power LED, and the width and depth of the two Micro-USB ports, read from the footprint drawing. The ESP32-S3-DevKitC-1U-N16R8 is the same board with an ESP32-S3-WROOM-1U module and an antenna connector instead of the printed antenna {s3-user-guide}. Espressif also sells N8R8 and N32R16V versions {espressif-devkits}; on the N32R16V, GPIO47 and GPIO48 work at 1.8 V {wroom-2-datasheet}."
+}
