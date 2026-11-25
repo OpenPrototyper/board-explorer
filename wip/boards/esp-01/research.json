@@ -1,0 +1,1625 @@
+{
+ "board": "esp-01",
+ "checkedOn": "2026-11-24",
+ "about": "Research for the ESP-01 and ESP-01S page, modelled as Ai-Thinker's ESP-01S (specification V1.1, 2025-08-02); the original ESP-01 appears only in text and under 'Where sources disagree'.",
+ "sources": {
+  "aithinker-esp8266-index": {
+   "label": "Ai-Thinker ESP8266 series documentation index (archived copy)",
+   "publisher": "Ai-Thinker; copy kept by web.archive.org",
+   "url": "https://web.archive.org/web/20251206143735id_/https://docs.ai-thinker.com/en/esp8266/",
+   "kind": "product-page",
+   "covers": "That Ai-Thinker makes the ESP8266 series modules on Espressif's ESP8266EX; that ESP-01 and ESP-01S are listed as separate modules with their own datasheets and no separate schematic file; the site licence footer.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 250,828 B HTML, Wayback capture 2025-12-06. Original URL https://docs.ai-thinker.com/en/esp8266/ (live host timed out on 2026-11-24). Its ESP-01/ESP-01S 'PCB Footprint' link (aithinker-static .../docs/packaging/SCHEMATIC_PCB_ESP8266.zip) has no Wayback capture and the live host timed out."
+  },
+  "esp-01s-spec": {
+   "label": "ESP-01S specification (ESP-01S 规格书) V1.1, Chinese (archived copy)",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd; copy kept by web.archive.org",
+   "url": "https://web.archive.org/web/20251231113237id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Specification/ESP-01S_specification.pdf",
+   "kind": "datasheet",
+   "covers": "The modelled board: revision table (p3), overview and features (p5-6), main parameters incl. size, supply, flash, temperature (p7, Table 1), electrical characteristics incl. IMAX (p8), power consumption (p9), top render, pin-label render and dimension drawing (p10), pin table, pin-label picture and boot-mode table (p11), module schematic (p12, upper figure), power and GPIO design notes (p13-14).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 1,717,964 B, %PDF-1.7, 16 pages, created 2025-08-11. Wayback capture 2025-12-31; the 2025-10-15 capture has the same digest (5D6U5E5TJNAKXMCTCOAY3N7TQOVVAUXE). Original URL https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Specification/ESP-01S_specification.pdf (live host timed out). Page 10 drawing is a raster image (743 x 942 px), the renders a second image (1152 x 1045 px); the schematic on p12 is an image (1911 x 1264 px)."
+  },
+  "esp-01-spec": {
+   "label": "ESP-01 802.11 b/g/n Wi-Fi Module, product specification V1.2, English (archived copy)",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd; copy kept by web.archive.org",
+   "url": "https://web.archive.org/web/20260111124204id_/http://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp-01_product_specification_en.pdf",
+   "kind": "datasheet",
+   "covers": "The original ESP-01, for differences only: dimension drawing with the same pin labels and numbering (p1), product specifications table incl. size, supply current, temperature (p2).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 103,661 B, %PDF-1.4, 2 pages, created 2017-12-19. Wayback capture 2026-01-11; captures of 2025-10-18 and 2025-11-14 have the same digest (ITL4UZJ653RM2VOAXSLEO4ZMDP6LASR2). Original URL http://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp-01_product_specification_en.pdf. No pin table and no schematic."
+  },
+  "esp8266ex-datasheet": {
+   "label": "ESP8266EX Datasheet, Version 7.1",
+   "publisher": "Espressif Systems",
+   "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf",
+   "kind": "datasheet",
+   "covers": "Chip facts: NRND status (cover, revision history), specifications (Table 1-1), pin definitions and boot note (Table 2-1 and note), CPU, memory and crystal (3.1-3.2), GPIO pulls (4.1), SPI, I2C, I2S, UART, PWM pin tables (Tables 4-2 to 4-7), UART boot-message note, ADC (4.9), electrical characteristics incl. IMAX (Table 5-1), power consumption (Table 5-3), copyright.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 1,244,466 B, %PDF-1.3, 31 pages, cover 'NOT RECOMMENDED FOR NEW DESIGNS', revision 2025.11 v7.1. Printed page numbers are the PDF page minus 5; locators give both."
+  },
+  "arduino-generic-pins": {
+   "label": "ESP8266 Arduino core, variants/generic/pins_arduino.h",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/variants/generic/pins_arduino.h",
+   "kind": "code",
+   "covers": "Default I2C pins (SDA, SCL) and the fallback LED_BUILTIN of the 'generic' variant. Includes common.h.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 1,262 B, 41 lines, at commit 7d5a4cec8f4639177995bd15f583a922ecd2f793 (master on 2026-11-24, committed 2026-11-18)."
+  },
+  "arduino-generic-common": {
+   "label": "ESP8266 Arduino core, variants/generic/common.h",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/variants/generic/common.h",
+   "kind": "code",
+   "covers": "Interrupt and PWM pin macros, flash-interface pins, default SPI pins, A0, Serial port names.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 3,101 B, 85 lines, same commit."
+  },
+  "arduino-boards-txt": {
+   "label": "ESP8266 Arduino core, boards.txt ('generic' entry)",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/boards.txt",
+   "kind": "code",
+   "covers": "Board name 'Generic ESP8266 Module', variant, CPU frequency, crystal, flash mode, flash size, reset method and Builtin Led menus.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 600,638 B, 9,538 lines, same commit; 'generic' entry from line 33."
+  },
+  "arduino-boards-generator": {
+   "label": "ESP8266 Arduino core, tools/boards.txt.py (the generator of boards.txt)",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/tools/boards.txt.py",
+   "kind": "code",
+   "covers": "That the Builtin Led menu lists its default first and that the default LED for generic boards is 2.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 2,197 lines, same commit."
+  },
+  "arduino-uart": {
+   "label": "ESP8266 Arduino core, cores/esp8266/uart.cpp",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/cores/esp8266/uart.cpp",
+   "kind": "code",
+   "covers": "The pins Serial (UART0) and Serial1 (UART1) use by default.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 1,059 lines, same commit."
+  },
+  "arduino-boards-doc": {
+   "label": "ESP8266 Arduino Core documentation, Boards: Generic ESP8266 Module",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://arduino-esp8266.readthedocs.io/en/latest/boards.html",
+   "kind": "reference",
+   "covers": "What bare modules lack, supply advice (3.3 V, 250 mA or more, USB-serial adapters), 3.3 V adapter, bootloader mode, the wiring tables for flashing and running a bare module with their notes (no direct wire in place of a pull resistor; manual power toggle without RTS), the GPIO15/GPIO0/GPIO2 boot-mode table.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 54,755 B. Same text in doc/boards.rst at commit 7d5a4cec8f4639177995bd15f583a922ecd2f793; line numbers in locators refer to that file."
+  },
+  "arduino-reference": {
+   "label": "ESP8266 Arduino Core documentation, Reference (Digital IO, Analog output, Serial)",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://arduino-esp8266.readthedocs.io/en/latest/reference.html",
+   "kind": "reference",
+   "covers": "Pin numbers equal GPIO numbers, pin modes, interrupts on every GPIO except 16, PWM on pins 0 to 16, Serial and Serial1 pins.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 58,342 B. Same text in doc/reference.rst at commit 7d5a4cec8f4639177995bd15f583a922ecd2f793; line numbers in locators refer to that file."
+  },
+  "arduino-libraries-doc": {
+   "label": "ESP8266 Arduino Core documentation, Libraries: I2C (Wire library)",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://arduino-esp8266.readthedocs.io/en/latest/libraries.html",
+   "kind": "reference",
+   "covers": "Default I2C pins and the core's own example of I2C on the ESP-01 (Wire.begin(0, 2)).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 34,282 B. Same text in doc/libraries.rst line 37 at commit 7d5a4cec8f4639177995bd15f583a922ecd2f793."
+  },
+  "arduino-core-licence": {
+   "label": "ESP8266 Arduino core, LICENSE",
+   "publisher": "ESP8266 Community (esp8266/Arduino)",
+   "url": "https://raw.githubusercontent.com/esp8266/Arduino/7d5a4cec8f4639177995bd15f583a922ecd2f793/LICENSE",
+   "kind": "repository",
+   "covers": "Licence of the core's code and documentation (GNU LGPL 2.1).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 26,529 B, same commit."
+  }
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "This page models Ai-Thinker's ESP-01S as its specification V1.1 documents it; the original ESP-01 shares the page in text and in 'Where sources disagree' only (recipe decision: one page, modelled as the ESP-01S).",
+   "value": "ESP-01S, Ai-Thinker specification V1.1 (2025-08-02)",
+   "source": "esp-01s-spec",
+   "locator": "Cover (PDF page 1) and revision table (page 3)",
+   "quote": "ESP-01S 规格书 / 版本 V1.1 / V1.1 2025.8.2 纠正尺寸描述"
+  },
+  {
+   "id": "F2",
+   "claim": "Ai-Thinker's ESP-01S specification has three versions; V1.1 of 2025-08-02 corrected the size description.",
+   "value": "V0.9 2015-06-08 first issue; V1.0 2019-10-29 information update; V1.1 2025-08-02 corrected the size description",
+   "source": "esp-01s-spec",
+   "locator": "Page 3, 文件制定/修订/废止履历表 (revision history table); author names omitted from the quote",
+   "quote": "V0.9 2015.06.08 首次制定 … V1.0 2019.10.29 资料更新 … V1.1 2025.8.2 纠正尺寸描述"
+  },
+  {
+   "id": "F3",
+   "claim": "Ai-Thinker makes the ESP8266 series modules, ESP-01 and ESP-01S among them, around Espressif's ESP8266EX chip.",
+   "value": "Maker: Ai-Thinker (Shenzhen Ai-Thinker Technology Co., Ltd); chip maker: Espressif",
+   "source": "aithinker-esp8266-index",
+   "locator": "1. Product Introduction > Overview",
+   "quote": "The ESP8266 series modules are low-power UART-WiFi modules developed by Ai-Thinker Co.,Ltd. based on Espressif's ESP8266EX."
+  },
+  {
+   "id": "F4",
+   "claim": "The ESP-01S is a Wi-Fi module developed by Ai-Thinker.",
+   "value": "ESP-01S: Wi-Fi module by Ai-Thinker (安信可科技)",
+   "source": "esp-01s-spec",
+   "locator": "Page 5, 一、产品概述 (product overview), first sentence",
+   "quote": "ESP-01S 是由安信可科技开发的Wi-Fi 模块"
+  },
+  {
+   "id": "F5",
+   "claim": "Ai-Thinker lists the ESP-01 and the ESP-01S as two separate modules, each with its own datasheet, and publishes no separate schematic file for either.",
+   "value": "ESP-01 and ESP-01S: separate rows; Schematic column '-'",
+   "source": "aithinker-esp8266-index",
+   "locator": "2. About Modules, module table (columns Module Name / Datasheets / PCB Footprint / Schematic)",
+   "quote": "Module Name | Datasheets | PCB Footprint | Schematic / ESP-01 | View | Download | - / ESP-01S | View | Download | -"
+  },
+  {
+   "id": "F6",
+   "claim": "The ESP-01S's main chip is Espressif's ESP8266EX, designator U1.",
+   "value": "U1 ESP8266EX",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, 五、原理图 (schematic), upper figure, read from the rendered image",
+   "quote": "U1 … ESP8266EX"
+  },
+  {
+   "id": "F7",
+   "claim": "The ESP-01S's processor is a Tensilica L106 32-bit microcontroller core that runs at 80 MHz or 160 MHz.",
+   "value": "Tensilica L106, 32-bit; 80 MHz and 160 MHz",
+   "source": "esp-01s-spec",
+   "locator": "Page 5, 一、产品概述 (product overview)",
+   "quote": "该模块核心处理器 ESP8266 在较小尺寸封装中集成了业界领先的 Tensilica L106 低功耗 32 位微型 MCU，带有 16 位精简模式，主频支持 80 MHz 和 160 MHz"
+  },
+  {
+   "id": "F8",
+   "claim": "The ESP8266EX reaches a maximum clock speed of 160 MHz.",
+   "value": "160 MHz maximum",
+   "source": "esp8266ex-datasheet",
+   "locator": "Section 3.1.1 CPU, PDF page 12 (printed page 7)",
+   "quote": "The ESP8266EX integrates a Tensilica L106 32-bit RISC processor, which achieves extra-low power consumption and reaches a maximum clock speed of 160 MHz."
+  },
+  {
+   "id": "F9",
+   "claim": "In the Arduino core the Generic ESP8266 Module's CPU Frequency menu offers 80 MHz, listed first, and 160 MHz.",
+   "value": "80 MHz (first entry), 160 MHz",
+   "source": "arduino-boards-txt",
+   "locator": "boards.txt lines 48 to 51",
+   "quote": "generic.menu.xtal.80=80 MHz / generic.menu.xtal.80.build.f_cpu=80000000L / generic.menu.xtal.160=160 MHz / generic.menu.xtal.160.build.f_cpu=160000000L"
+  },
+  {
+   "id": "F10",
+   "claim": "The ESP-01S's crystal Y1 runs at 26 MHz.",
+   "value": "Y1, 26 MHz",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, crystal beside XTAL_IN (28) and XTAL_OUT (27), read from the rendered image",
+   "quote": "Y1 26MHz"
+  },
+  {
+   "id": "F11",
+   "claim": "The ESP-01S has 8 Mbit (1 MB) of SPI flash by default.",
+   "value": "8 Mbit default",
+   "source": "esp-01s-spec",
+   "locator": "Page 7, 表 1 主要参数说明 (Table 1, main parameters), row SPI Flash",
+   "quote": "SPI Flash | 默认 8Mbit"
+  },
+  {
+   "id": "F12",
+   "claim": "The Generic ESP8266 Module's Flash Size menu in the Arduino core lists 1 MB layouts first, starting with 1MB (FS:64KB OTA:~470KB).",
+   "value": "First entry 1M64 = '1MB (FS:64KB OTA:~470KB)'; also '1MB (FS:none OTA:~502KB)'",
+   "source": "arduino-boards-txt",
+   "locator": "boards.txt lines 117 and 173",
+   "quote": "generic.menu.eesz.1M64=1MB (FS:64KB OTA:~470KB) / generic.menu.eesz.1M=1MB (FS:none OTA:~502KB)"
+  },
+  {
+   "id": "F13",
+   "claim": "With Wi-Fi connected, the ESP8266EX leaves around 50 kB of RAM for the program's heap and data.",
+   "value": "about 50 kB (RAM size < 50 kB)",
+   "source": "esp8266ex-datasheet",
+   "locator": "Section 3.1.2 Memory, PDF page 13 (printed page 8)",
+   "quote": "RAM size < 50 kB, that is, when ESP8266EX is working under the Station mode and connects to the router, the maximum programmable space accessible in Heap + Data section is around 50 kB."
+  },
+  {
+   "id": "F14",
+   "claim": "The ESP-01S supports Wi-Fi 802.11 b/g/n with a full TCP/IP stack.",
+   "value": "IEEE 802.11 b/g/n",
+   "source": "esp-01s-spec",
+   "locator": "Page 5, 一、产品概述 (product overview)",
+   "quote": "ESP-01S Wi-Fi 模块支持标准的 IEEE802.11 b/g/n 协议，完整的 TCP/IP 协议栈。"
+  },
+  {
+   "id": "F15",
+   "claim": "The ESP-01S works in the 2400 to 2483.5 MHz band.",
+   "value": "2400 to 2483.5 MHz",
+   "source": "esp-01s-spec",
+   "locator": "Page 7, Table 1, row 频谱范围 (frequency range)",
+   "quote": "频谱范围 | 2400 ~ 2483.5MHz"
+  },
+  {
+   "id": "F16",
+   "claim": "The ESP-01S has an antenna printed on the board.",
+   "value": "On-board PCB antenna",
+   "source": "esp-01s-spec",
+   "locator": "Page 7, Table 1, row 天线形式 (antenna type)",
+   "quote": "天线形式 | 板载PCB 天线"
+  },
+  {
+   "id": "F17",
+   "claim": "The ESP-01S is a DIP-8 module: eight through-hole pins.",
+   "value": "DIP-8",
+   "source": "esp-01s-spec",
+   "locator": "Page 7, Table 1, row 封装 (package)",
+   "quote": "封装 | DIP-8"
+  },
+  {
+   "id": "F18",
+   "claim": "Ai-Thinker counts two IO pins on the ESP-01S.",
+   "value": "2",
+   "source": "esp-01s-spec",
+   "locator": "Page 7, Table 1, row IO 口数量 (number of IO ports)",
+   "quote": "IO 口数量 | 2"
+  },
+  {
+   "id": "F19",
+   "claim": "The ESP-01S takes a 3.0 V to 3.6 V supply that can deliver more than 500 mA.",
+   "value": "3.0 V to 3.6 V; more than 500 mA",
+   "source": "esp-01s-spec",
+   "locator": "Page 7, Table 1, row 供电范围 (supply range)",
+   "quote": "供电范围 | 供电电压 3.0V ~ 3.6V，供电电流 >500mA"
+  },
+  {
+   "id": "F20",
+   "claim": "The ESP-01S's IO pins work at 3.3 V; a host at a different logic level needs a level-shifting circuit.",
+   "value": "3.3 V logic; level shifter for other levels",
+   "source": "esp-01s-spec",
+   "locator": "Page 14, 4、GPIO 口的使用 (use of the GPIO pins), item (3)",
+   "quote": "（3）、模组的 IO 口是 3.3V 如果主控与模组的 IO 电平不匹配，需要增加电平转换电路。"
+  },
+  {
+   "id": "F21",
+   "claim": "Ai-Thinker gives the ESP-01S's size as 24.6 x 14.4 x 11.2 mm (±0.2 mm), where 11.2 mm is the height of the pin header.",
+   "value": "24.6 x 14.4 x 11.2 mm ±0.2; 11.2 mm = header height",
+   "source": "esp-01s-spec",
+   "locator": "Page 7, Table 1, row 尺寸 (size), with its note",
+   "quote": "尺寸 | 24.6*14.4*11.2(±0.2)MM 注：11.2mm 为排针高度"
+  },
+  {
+   "id": "F22",
+   "claim": "The ESP-01S is rated for -20 °C to 70 °C in use and -40 °C to 125 °C in storage.",
+   "value": "Operating -20 to 70 °C; storage -40 to 125 °C, < 90 %RH",
+   "source": "esp-01s-spec",
+   "locator": "Page 7, Table 1, rows 工作温度 (operating temperature) and 存储环境 (storage)",
+   "quote": "工作温度 | -20 ℃ ~ 70 ℃ / 存储环境 | -40 ℃ ~ 125 ℃ , < 90%RH"
+  },
+  {
+   "id": "F23",
+   "claim": "Espressif marks the ESP8266EX Not Recommended for New Designs (NRND) as of datasheet v7.1 (2025-11).",
+   "value": "NRND since 2025-11 (v7.1)",
+   "source": "esp8266ex-datasheet",
+   "locator": "Cover (PDF page 1) and revision history (PDF page 3)",
+   "quote": "NOT RECOMMENDED FOR NEW DESIGNS / 2025.11 v7.1 Updated the product marketing status to Not Recommended for New Designs (NRND)."
+  },
+  {
+   "id": "F24",
+   "claim": "The ESP8266EX is a 32-pin QFN chip, 5 mm x 5 mm.",
+   "value": "QFN32, 5 x 5 mm",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 1-1 Specifications, PDF page 7 (printed page 2)",
+   "quote": "Package Size QFN32-pin (5 mm x 5 mm)"
+  },
+  {
+   "id": "F25",
+   "claim": "Ai-Thinker's renders show the ESP-01S as a black board with 'ESP-01S' and 'S Series' printed along its long edges.",
+   "value": "Black solder mask; silk 'ESP-01S' (left edge), 'S Series' (right edge)",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, 三、外观尺寸, left render (top view); colour read from the image",
+   "quote": "ESP-01S / S Series"
+  },
+  {
+   "id": "F26",
+   "claim": "The ESP-01S brings out 8 connections, defined by the pin picture and the pin function table.",
+   "value": "8 pins",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, 四、管脚定义 (pin definitions), first sentence",
+   "quote": "ESP-01S 模组共接出 8 个接口，如管脚示意图，管脚功能定义表是接口定义。"
+  },
+  {
+   "id": "F27",
+   "claim": "Header pin 1 is GND, ground.",
+   "value": "1 GND: ground (接地)",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, 表 管脚功能定义 (pin function table), row 1",
+   "quote": "1 GND 接地"
+  },
+  {
+   "id": "F28",
+   "claim": "Header pin 2 is IO2: GPIO2, also UART1 TXD.",
+   "value": "2 IO2: GPIO2 / UART1_TXD",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, pin function table, row 2",
+   "quote": "2 IO2 GPIO2/UART1_TXD"
+  },
+  {
+   "id": "F29",
+   "claim": "Header pin 3 is IO0: GPIO0; pulled low from outside for download (flashing) mode, left floating or pulled high for normal running.",
+   "value": "3 IO0: GPIO0; download mode: pull low externally; run mode: floating or pulled high externally",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, pin function table, row 3",
+   "quote": "3 IO0 GPIO0;下载模式:外部拉低；运行模式:悬空或者外部拉高"
+  },
+  {
+   "id": "F30",
+   "claim": "Header pin 4 is RXD: UART0 RXD, also GPIO3.",
+   "value": "4 RXD: UART0_RXD / GPIO3",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, pin function table, row 4",
+   "quote": "4 RXD UART0_RXD/GPIO3"
+  },
+  {
+   "id": "F31",
+   "claim": "Header pin 5 is TXD: UART0 TXD, also GPIO1.",
+   "value": "5 TXD: UART0_TXD / GPIO1",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, pin function table, row 5",
+   "quote": "5 TXD UART0_TXD/GPIO1"
+  },
+  {
+   "id": "F32",
+   "claim": "Header pin 6 is EN, the chip enable, active high.",
+   "value": "6 EN: chip enable, active high (芯片使能端，高电平有效)",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, pin function table, row 6",
+   "quote": "6 EN 芯片使能端，高电平有效"
+  },
+  {
+   "id": "F33",
+   "claim": "Header pin 7 is RST, reset.",
+   "value": "7 RST: reset (复位)",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, pin function table, row 7",
+   "quote": "7 RST 复位"
+  },
+  {
+   "id": "F34",
+   "claim": "Header pin 8 is VCC, the 3.3 V supply (VDD); Ai-Thinker recommends a supply that can deliver more than 500 mA.",
+   "value": "8 VCC: 3.3 V supply (VDD); external supply output current recommended above 500 mA",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, pin function table, row 8",
+   "quote": "8 VCC 3.3V 供电（VDD）；外部供电电源输出电流建议在 500mA 以上"
+  },
+  {
+   "id": "F35",
+   "claim": "The labels printed beside the header read GND, IO2, IO0, RX in one row and TX, EN, RST, 3V3 in the other, with GND across from TX, IO2 from EN, IO0 from RST and RX from 3V3. The picture shows GND on the right, so it is seen from the side the pins stick out of (mirrored against the top-view drawing).",
+   "value": "Printed: pin 1 GND, pin 2 IO2, pin 3 IO0, pin 4 RX, pin 5 TX, pin 6 EN, pin 7 RST, pin 8 3V3",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, ESP-01S 管脚示意图 (pin picture); the same picture is the right-hand render on page 10. Read from the image; row pairing by column",
+   "quote": "RX | IO0 | IO2 | GND / 3V3 | RST | EN | TX"
+  },
+  {
+   "id": "F36",
+   "claim": "Ai-Thinker's drawing numbers the header row by row: pins 1 to 4 (GND, IO2, IO0, RXD) in the row farther from the board edge and pins 5 to 8 (TXD, EN, RST, VCC) in the row at the edge, each row counting the same way, so pin 5 sits across from pin 1 and pin 8 across from pin 4. A dot marks pin 1.",
+   "value": "Top view, antenna up: row farther from the header-end edge, left to right: 1 GND, 2 IO2, 3 IO0, 4 RXD; row at the edge, left to right: 5 TXD, 6 EN, 7 RST, 8 VCC",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, dimension drawing (lower figure), pin numbers and pad labels, read from the image",
+   "quote": "● 1 2 3 4 / GND IO2 IO0 RXD / TXD EN RST VCC / 5 6 7 8"
+  },
+  {
+   "id": "F37",
+   "claim": "Ai-Thinker's ESP-01 sheet carries the same drawing: the same eight pin labels in the same two rows with the same numbering.",
+   "value": "ESP-01: 1 GND, 2 IO2, 3 IO0, 4 RXD / 5 TXD, 6 EN, 7 RST, 8 VCC (same layout as the ESP-01S)",
+   "source": "esp-01-spec",
+   "locator": "Page 1, dimension drawing, read from the image",
+   "quote": "● 1 2 3 4 / GND IO2 IO0 RXD / TXD EN RST VCC / 5 6 7 8"
+  },
+  {
+   "id": "F38",
+   "claim": "In the ESP8266 Arduino core a pin is typed by its GPIO number, so IO2 is 2, IO0 is 0, RXD (GPIO3) is 3 and TXD (GPIO1) is 1.",
+   "value": "IO2 = 2, IO0 = 0, RXD = 3, TXD = 1",
+   "source": "arduino-reference",
+   "locator": "Digital IO section (doc/reference.rst lines 50 to 52)",
+   "quote": "Pin numbers in Arduino correspond directly to the ESP8266 GPIO pin numbers. pinMode, digitalRead, and digitalWrite functions work as usual, so to read GPIO2, call digitalRead(2)."
+  },
+  {
+   "id": "F39",
+   "claim": "On the ESP8266EX, GPIO2 (chip pin 14) is a general pin that is also UART1's transmit line, an I2S output and the chip's listed I2C data pin.",
+   "value": "GPIO2: pin 14; UART TX during flash programming; U1TXD; I2SO_WS; I2C_SDA",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 2-1 pin 14 (PDF page 10, printed 5); Table 4-6 UART1, Table 4-5 I2S, end of Table 4-4 I2C (PDF page 20, printed 15)",
+   "quote": "14 GPIO2 I/O UART TX during flash programming; GPIO2 / GPIO2 14 IO2 U1TXD / GPIO2 14 IO2 I2SO_WS / GPIO2 14 IO2 I2C_SDA"
+  },
+  {
+   "id": "F40",
+   "claim": "On the ESP8266EX, GPIO0 (chip pin 15) is a general pin that is also SPI chip select 2.",
+   "value": "GPIO0: pin 15; GPIO0; SPI_CS2",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 2-1 pin 15, PDF page 10 (printed page 5)",
+   "quote": "15 GPIO0 I/O GPIO0; SPI_CS2"
+  },
+  {
+   "id": "F41",
+   "claim": "On the ESP8266EX, U0RXD (chip pin 25) is UART0's receive line used for flashing, also GPIO3 and an I2S output.",
+   "value": "U0RXD: pin 25; UART Rx during flash programming; GPIO3; I2SO_DATA",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 2-1 pin 25 (PDF page 10, printed 5); Table 4-5 I2S (PDF page 20, printed 15)",
+   "quote": "25 U0RXD I/O UART Rx during flash programming; GPIO3 / U0RXD 25 IO3 I2SO_DATA"
+  },
+  {
+   "id": "F42",
+   "claim": "On the ESP8266EX, U0TXD (chip pin 26) is UART0's transmit line used for flashing, also GPIO1 and SPI chip select 1.",
+   "value": "U0TXD: pin 26; UART TX during flash programming; GPIO1; SPI_CS1",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 2-1 pin 26, PDF page 10 (printed page 5)",
+   "quote": "26 U0TXD I/O UART TX during flash programming; GPIO1; SPI_CS1"
+  },
+  {
+   "id": "F43",
+   "claim": "On the ESP8266EX, CHIP_EN (chip pin 7) turns the chip on when high and off, drawing little current, when low.",
+   "value": "CHIP_EN: pin 7; high on, low off",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 2-1 pin 7, PDF page 10 (printed page 5)",
+   "quote": "7 CHIP_EN I Chip Enable High: On, chip works properly Low: Off, small current consumed"
+  },
+  {
+   "id": "F44",
+   "claim": "On the ESP8266EX, EXT_RSTB (chip pin 32) is the external reset input, active low.",
+   "value": "EXT_RSTB: pin 32; reset, active low",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 2-1 pin 32, PDF page 10 (printed page 5)",
+   "quote": "32 EXT_RSTB I External reset signal (Low voltage level: active)"
+  },
+  {
+   "id": "F45",
+   "claim": "On the ESP-01S schematic the header's signal nets reach the chip directly: IO0 at pin 15, TX at pin 26 (GPIO1/U0TXD), IO2 at pin 14, RX at pin 25 (GPIO3/U0RXD), EN at pin 7 (CHIP_EN) and #RESET at pin 32 (EXT_RSTB).",
+   "value": "IO0-15 GPIO0; TX-26 GPIO1/U0TXD; IO2-14 GPIO2/U1TXD; RX-25 GPIO3/U0RXD; EN-7 CHIP_EN; #RESET-32 EXT_RSTB",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, net labels and pin numbers on U1, read from the rendered image",
+   "quote": "IO0 15 GPIO0 / TX 26 GPIO1/U0TXD / IO2 14 GPIO2/U1TXD / RX 25 GPIO3/U0RXD / EN 7 CHIP_EN / #RESET 32 EXT_RSTB"
+  },
+  {
+   "id": "F46",
+   "claim": "The ESP-01S's blue LED1 hangs from 3.3 V through R4 with its cathode on IO2, so it lights when IO2 is low.",
+   "value": "LED1 (Blue): VDD3V3 - R4 - LED1 anode; cathode to net IO2 (GPIO2). Lit when IO2 is driven low",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, left side; diode symbol points from R4 toward the IO2 line. Read from the rendered image",
+   "quote": "VDD3V3 / R4 / LED1 / Blue / IO2 14 GPIO2/U1TXD"
+  },
+  {
+   "id": "F47",
+   "claim": "On the ESP-01S, resistor R3 pulls IO0 up to 3.3 V.",
+   "value": "R3: VDD3V3 to IO0 (pull-up); value not stated",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, read from the rendered image",
+   "quote": "VDD3V3 / R3 / IO0 15 GPIO0"
+  },
+  {
+   "id": "F48",
+   "claim": "On the ESP-01S, resistor R2 pulls EN up to 3.3 V.",
+   "value": "R2: VDD3V3 to EN (pull-up); value not stated",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, read from the rendered image",
+   "quote": "VDD3V3 / R2 / EN 7 CHIP_EN"
+  },
+  {
+   "id": "F49",
+   "claim": "On the ESP-01S, resistor R1 pulls the reset line up to 3.3 V and capacitor C1 ties it to ground.",
+   "value": "R1: VDD3V3 to #RESET (pull-up); C1: #RESET to GND; values not stated",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, read from the rendered image",
+   "quote": "VDD3V3 / R1 / #RESET 32 EXT_RSTB / C1 / GND"
+  },
+  {
+   "id": "F50",
+   "claim": "On the ESP-01S, resistor R5 pulls GPIO15 (not on the header) down to ground.",
+   "value": "R5: IO15 to GND (pull-down); value not stated",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, read from the rendered image",
+   "quote": "R5 / IO15 13 GPIO15/MTDO/U2TXD / GND"
+  },
+  {
+   "id": "F51",
+   "claim": "Ai-Thinker notes that some pins are already pulled up on the module and points to the schematic.",
+   "value": "Some pins pulled up on the module (see schematic)",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, note under the boot-mode table",
+   "quote": "注意：部分引脚已经内部上拉，请参考原理图"
+  },
+  {
+   "id": "F52",
+   "claim": "On the ESP-01S schematic the 3.3 V net VDD3V3 goes straight to the chip's power pins with capacitors C2, C3 and C4; no regulator is drawn.",
+   "value": "VDD3V3 to VDDA (1, 30), VDD3P3 (3, 4), VDDD (29), VDDPST (11, 17); C2, C3, C4 to GND; no regulator",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, right side, read from the rendered image",
+   "quote": "VDDA 1 / VDD3P3 3 / VDD3P3 4 / VDDD 29 / VDDA 30 / C2 C3 C4 / VDD3V3 / VDDPST 17 / VDDPST 11 VDD3V3"
+  },
+  {
+   "id": "F53",
+   "claim": "The chip's analog input (TOUT, chip pin 6) carries the net ADC on the ESP-01S schematic and is not one of the eight header pins.",
+   "value": "ADC net on TOUT (pin 6); not in the pin table",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure (net ADC); page 11 pin table lists no ADC pin",
+   "quote": "ADC 6 TOUT"
+  },
+  {
+   "id": "F54",
+   "claim": "The chip's flash lines go to nets CS, CLK, D0 and D1 on the ESP-01S schematic; none of them is on the header.",
+   "value": "CS-20 SD_CMD, CLK-21 SD_CLK, D0-22 SD_DATA_0, D1-23 SD_DATA_1",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, read from the rendered image",
+   "quote": "CS 20 SD_CMD / CLK 21 SD_CLK / D0 22 SD_DATA_0 / D1 23 SD_DATA_1"
+  },
+  {
+   "id": "F55",
+   "claim": "Ai-Thinker's boot table: for download (flashing) mode CH_PD(EN), RST, GPIO2 and TXD0 are high and GPIO15 and GPIO0 low; for normal running the same except GPIO0 high.",
+   "value": "Download: EN H, RST H, GPIO15 L, GPIO0 L, GPIO2 H, TXD0 H. Run: EN H, RST H, GPIO15 L, GPIO0 H, GPIO2 H, TXD0 H",
+   "source": "esp-01s-spec",
+   "locator": "Page 11, 表 模组启动模式说明 (module boot-mode table)",
+   "quote": "模式 CH_PD(EN) RST GPIO15 GPIO0 GPIO2 TXD0 / 下载模式 高 高 低 低 高 高 / 运行模式 高 高 低 高 高 高"
+  },
+  {
+   "id": "F56",
+   "claim": "Espressif: GPIO2, GPIO0 and MTDO (GPIO15) select the boot mode, and U0TXD must not be pulled low from outside while the chip powers up.",
+   "value": "Boot pins GPIO2, GPIO0, GPIO15; U0TXD not held low at power-up",
+   "source": "esp8266ex-datasheet",
+   "locator": "Note under Table 2-1, PDF page 11 (printed page 6)",
+   "quote": "GPIO2, GPIO0, and MTDO are used to select booting mode and the SDIO mode; / U0TXD should not be pulled externally to a low logic level during the powering-up."
+  },
+  {
+   "id": "F57",
+   "claim": "The Arduino core's boot table: GPIO15 low, GPIO0 low and GPIO2 high start the UART bootloader; GPIO0 high instead boots the sketch.",
+   "value": "0V/0V/3.3V = Uart Bootloader; 0V/3.3V/3.3V = Boot sketch (SPI flash); GPIO15 3.3V = SDIO mode",
+   "source": "arduino-boards-doc",
+   "locator": "Boot Messages and Modes (doc/boards.rst lines 145 to 155)",
+   "quote": "GPIO15 | GPIO0 | GPIO2 | Mode / 0V | 0V | 3.3V | Uart Bootloader / 0V | 3.3V | 3.3V | Boot sketch (SPI flash) / 3.3V | x | x | SDIO mode (not used for Arduino)"
+  },
+  {
+   "id": "F58",
+   "claim": "The Arduino core notes that GPIO2 is used as a TX output with its internal pull-up enabled at boot.",
+   "value": "GPIO2: TX output, internal pull-up on at boot",
+   "source": "arduino-boards-doc",
+   "locator": "Boot Messages and Modes, note (doc/boards.rst line 163)",
+   "quote": "note: - GPIO2 is used as TX output and the internal Pullup is enabled on boot."
+  },
+  {
+   "id": "F59",
+   "claim": "At power-up the ESP8266EX prints boot messages on UART0 at 74880 baud when its crystal is 26 MHz, as on the ESP-01S.",
+   "value": "74880 baud with a 26 MHz crystal (115200 with 40 MHz)",
+   "source": "esp8266ex-datasheet",
+   "locator": "Note in section 4.6/4.7, PDF page 21 (printed page 16)",
+   "quote": "By default, UART0 outputs some printed information when the device is powered on and booting up. The baud rate of the printed information is relevant to the frequency of the external crystal oscillator. If the frequency of the crystal oscillator is 40 MHz, then the baud rate for printing is 115200; if the frequency of the crystal oscillator is 26 MHz, then the baud rate for printing is 74880."
+  },
+  {
+   "id": "F60",
+   "claim": "In the Arduino core the board to choose is 'Generic ESP8266 Module', which uses the 'generic' variant.",
+   "value": "Generic ESP8266 Module; variant generic",
+   "source": "arduino-boards-txt",
+   "locator": "boards.txt lines 33 and 43",
+   "quote": "generic.name=Generic ESP8266 Module / generic.build.variant=generic"
+  },
+  {
+   "id": "F61",
+   "claim": "The core's Serial (UART0) receives on GPIO3 and transmits on GPIO1 unless GPIO2 is asked for.",
+   "value": "Serial: RX 3, TX 1 (TX 2 only on request)",
+   "source": "arduino-uart",
+   "locator": "uart.cpp uart_init(), case UART0, lines 638 and 662 to 670",
+   "quote": "uart->rx_pin = (uart->rx_enabled)?3:255; / if (tx_pin == 2) { uart->tx_pin = 2; … } else { uart->tx_pin = 1;"
+  },
+  {
+   "id": "F62",
+   "claim": "The core documentation says Serial uses UART0 on GPIO1 (TX) and GPIO3 (RX).",
+   "value": "Serial: TX GPIO1, RX GPIO3",
+   "source": "arduino-reference",
+   "locator": "Serial section (doc/reference.rst line 195)",
+   "quote": "Serial uses UART0, which is mapped to pins GPIO1 (TX) and GPIO3 (RX)."
+  },
+  {
+   "id": "F63",
+   "claim": "The core's Serial1 (UART1) transmits on GPIO2 and cannot receive.",
+   "value": "Serial1: TX 2, no RX",
+   "source": "arduino-uart",
+   "locator": "uart.cpp uart_init(), case UART1, lines 680 to 685",
+   "quote": "uart->rx_pin = 255; / uart->tx_pin = (uart->tx_enabled)?2:255;"
+  },
+  {
+   "id": "F64",
+   "claim": "The core documentation says Serial1 transmits on GPIO2 and cannot receive because its RX pin is taken by the flash.",
+   "value": "Serial1: TX GPIO2 only",
+   "source": "arduino-reference",
+   "locator": "Serial section (doc/reference.rst lines 200 to 202)",
+   "quote": "Serial1 uses UART1, TX pin is GPIO2. UART1 can not be used to receive data because normally it's RX pin is occupied for flash chip connection."
+  },
+  {
+   "id": "F65",
+   "claim": "The generic variant's default I2C pins are SDA 4 and SCL 5; neither GPIO is on the ESP-01S header.",
+   "value": "SDA 4, SCL 5",
+   "source": "arduino-generic-pins",
+   "locator": "pins_arduino.h lines 29 to 33",
+   "quote": "#define PIN_WIRE_SDA (4) / #define PIN_WIRE_SCL (5) / static const uint8_t SDA = PIN_WIRE_SDA; / static const uint8_t SCL = PIN_WIRE_SCL;"
+  },
+  {
+   "id": "F66",
+   "claim": "The core documentation gives Wire.begin(0, 2) as the way to use I2C on an ESP-01, putting SDA on GPIO0 and SCL on GPIO2.",
+   "value": "Wire.begin(0, 2): SDA 0, SCL 2 (not the default)",
+   "source": "arduino-libraries-doc",
+   "locator": "I2C (Wire library) (doc/libraries.rst line 37)",
+   "quote": "Before using I2C, pins for SDA and SCL need to be set by calling Wire.begin(int sda, int scl), i.e. Wire.begin(0, 2) on ESP-01, else they default to pins 4(SDA) and 5(SCL)."
+  },
+  {
+   "id": "F67",
+   "claim": "The generic variant's default SPI pins are SS 15, MOSI 13, MISO 12 and SCK 14; none is on the ESP-01S header.",
+   "value": "SS 15, MOSI 13, MISO 12, SCK 14",
+   "source": "arduino-generic-common",
+   "locator": "common.h lines 42 to 45",
+   "quote": "#define PIN_SPI_SS   (15) / #define PIN_SPI_MOSI (13) / #define PIN_SPI_MISO (12) / #define PIN_SPI_SCK  (14)"
+  },
+  {
+   "id": "F68",
+   "claim": "The generic variant file alone sets LED_BUILTIN to 1 when nothing else defines it.",
+   "value": "LED_BUILTIN 1 (fallback)",
+   "source": "arduino-generic-pins",
+   "locator": "pins_arduino.h lines 35 to 37",
+   "quote": "#ifndef LED_BUILTIN / #define LED_BUILTIN 1 / #endif"
+  },
+  {
+   "id": "F69",
+   "claim": "The Generic ESP8266 Module's Builtin Led menu lists 2 first, which defines LED_BUILTIN as 2.",
+   "value": "Builtin Led menu first entry 2: -DLED_BUILTIN=2",
+   "source": "arduino-boards-txt",
+   "locator": "boards.txt lines 323 to 324",
+   "quote": "generic.menu.led.2=2 / generic.menu.led.2.build.led=-DLED_BUILTIN=2"
+  },
+  {
+   "id": "F70",
+   "claim": "The core's boards.txt generator makes 2 the default built-in LED for generic boards and writes the default first in the menu.",
+   "value": "Default builtin LED for generic boards: 2",
+   "source": "arduino-boards-generator",
+   "locator": "tools/boards.txt.py lines 1669 to 1672, 1951 and 2000",
+   "quote": "def led (name, default, ledList): / ('.menu.led.' + str(default), str(default)), / print(\" --led             - preferred default builtin led for generic boards (default %d)\" % led_default) / led_default = 2"
+  },
+  {
+   "id": "F71",
+   "claim": "In the core, interrupts can be attached to any GPIO except GPIO16, so every signal pin on the ESP-01S header can interrupt.",
+   "value": "All GPIO except 16",
+   "source": "arduino-reference",
+   "locator": "Digital IO section (doc/reference.rst lines 75 to 77)",
+   "quote": "Interrupts may be attached to any GPIO pin, except GPIO16."
+  },
+  {
+   "id": "F72",
+   "claim": "In the core, analogWrite gives software PWM on pins 0 to 16, which covers GPIO0, 1, 2 and 3.",
+   "value": "PWM on pins 0 to 16 (software)",
+   "source": "arduino-reference",
+   "locator": "Analog output section (doc/reference.rst lines 115 to 116)",
+   "quote": "analogWrite(pin, value) enables software PWM on the given pin. PWM may be used on pins 0 to 16."
+  },
+  {
+   "id": "F73",
+   "claim": "In the generic variant every pin below 17 has PWM except the flash-interface pins GPIO6 to GPIO11.",
+   "value": "digitalPinHasPWM: p < 17 and not 6 to 11 (ESP8266)",
+   "source": "arduino-generic-common",
+   "locator": "common.h lines 30, 33 to 36 and 40",
+   "quote": "#define NUM_DIGITAL_PINS        17 / : ((p) >= 6 && (p) <= 11)) / #define digitalPinHasPWM(p)         (((p) < NUM_DIGITAL_PINS && !isFlashInterfacePin(p))? 1 : 0)"
+  },
+  {
+   "id": "F74",
+   "claim": "In the core, pins 0 to 15 can be INPUT, OUTPUT or INPUT_PULLUP, and every pin starts as an input.",
+   "value": "INPUT, OUTPUT, INPUT_PULLUP on 0 to 15; INPUT at startup",
+   "source": "arduino-reference",
+   "locator": "Digital IO section (doc/reference.rst lines 54 to 56)",
+   "quote": "Digital pins 0—15 can be INPUT, OUTPUT, or INPUT_PULLUP. Pin 16 can be INPUT, OUTPUT or INPUT_PULLDOWN_16. At startup, pins are configured as INPUT."
+  },
+  {
+   "id": "F75",
+   "claim": "Espressif's PWM pin table names four PWM outputs, on GPIO12, 15, 14 and 4, none of which is on the ESP-01S header.",
+   "value": "PWM0 IO12, PWM1 IO15, PWM2 IO14, PWM3 IO4",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 4-7 Pin Definitions of PWM, PDF page 21 (printed page 16)",
+   "quote": "MTDI 10 IO12 PWM0 / MTDO 13 IO15 PWM1 / MTMS 9 IO14 PWM2 / GPIO4 16 IO4 PWM3"
+  },
+  {
+   "id": "F76",
+   "claim": "Espressif's I2C pin table puts I2C_SCL on GPIO14 and I2C_SDA on GPIO2, with I2C done in software.",
+   "value": "I2C_SCL IO14, I2C_SDA IO2 (software I2C, 100 kHz max)",
+   "source": "esp8266ex-datasheet",
+   "locator": "Section 4.4 and Table 4-4, PDF pages 19 to 20 (printed 14 to 15)",
+   "quote": "ESP8266EX has one I2C, which is realized via software programming / MTMS 9 IO14 I2C_SCL / GPIO2 14 IO2 I2C_SDA"
+  },
+  {
+   "id": "F77",
+   "claim": "The core documentation tells users of bare modules to put the ESP8266 into bootloader mode before uploading, and to use a USB-serial adapter that works at 3.3 V.",
+   "value": "Enter bootloader mode before upload; adapter must work with 3.3 V IO",
+   "source": "arduino-boards-doc",
+   "locator": "Generic ESP8266 Module and Serial Adapter (doc/boards.rst lines 17 and 22)",
+   "quote": "Put ESP8266 into bootloader mode before uploading code. / Make sure the adapter can work with 3.3V IO voltage: it should have a jumper or a switch to select between 5V and 3.3V, or be marked as 3.3V only."
+  },
+  {
+   "id": "F78",
+   "claim": "The core documentation asks for a 3.3 V supply of at least 250 mA and warns that USB-serial adapters usually cannot supply enough current.",
+   "value": "3.3 V, >= 250 mA; USB-serial adapter power not recommended",
+   "source": "arduino-boards-doc",
+   "locator": "Generic ESP8266 Module (doc/boards.rst line 13)",
+   "quote": "For stable use of the ESP8266 a power supply with 3.3V and >= 250mA is required. Using the power available from USB to Serial adapter is not recommended, these adapters typically do not supply enough current to run ESP8266 reliably in every situation."
+  },
+  {
+   "id": "F79",
+   "claim": "The core documentation says bare ESP8266 modules usually have no boot resistors, no regulator, no reset circuit and no USB-serial adapter.",
+   "value": "Usually: no bootstrapping resistors, no regulator, no reset circuit, no USB-serial adapter",
+   "source": "arduino-boards-doc",
+   "locator": "Generic ESP8266 Module (doc/boards.rst line 9)",
+   "quote": "Usually these modules have no bootstrapping resistors on board, insufficient decoupling capacitors, no voltage regulator, no reset circuit, and no USB-serial adapter."
+  },
+  {
+   "id": "F80",
+   "claim": "Ai-Thinker's electrical table gives the ESP-01S supply as 3.0 V minimum, 3.3 V typical, 3.6 V maximum.",
+   "value": "VDD 3.0 / 3.3 / 3.6 V",
+   "source": "esp-01s-spec",
+   "locator": "Page 8, 二、电气参数 (electrical parameters), row 供电电压 (supply voltage)",
+   "quote": "供电电压 VDD 3.0 3.3 3.6 V"
+  },
+  {
+   "id": "F81",
+   "claim": "Ai-Thinker's input and output levels for the ESP-01S: low input up to 0.25 VIO, high input from 0.75 VIO to 3.6 V, low output at most 0.1 VIO, high output at least 0.8 VIO.",
+   "value": "VIL -0.3 to 0.25 VIO; VIH 0.75 VIO to 3.6 V; VOL max 0.1 VIO; VOH min 0.8 VIO",
+   "source": "esp-01s-spec",
+   "locator": "Page 8, electrical table, I/O rows",
+   "quote": "VIL/VIH - -0.3/0.75VIO - 0.25VIO/3.6 V / VOL/VOH - N/0.8VIO - 0.1VIO/N V"
+  },
+  {
+   "id": "F82",
+   "claim": "Ai-Thinker gives 12 mA as the maximum current of an ESP-01S IO pin.",
+   "value": "IMAX 12 mA",
+   "source": "esp-01s-spec",
+   "locator": "Page 8, electrical table, row IMAX",
+   "quote": "IMAX - - - 12 mA"
+  },
+  {
+   "id": "F83",
+   "claim": "Espressif gives the ESP8266EX working voltage as 2.5 V minimum, 3.3 V typical, 3.6 V maximum.",
+   "value": "2.5 / 3.3 / 3.6 V",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 5-1 Electrical Characteristics, PDF page 24 (printed page 19)",
+   "quote": "Working Voltage Value - 2.5 3.3 3.6 V"
+  },
+  {
+   "id": "F84",
+   "claim": "Espressif's ESP8266EX input and output levels: a high input is at most 3.6 V.",
+   "value": "VIL -0.3 to 0.25 VIO; VIH 0.75 VIO to 3.6 V; VOL max 0.1 VIO; VOH min 0.8 VIO",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 5-1, I/O rows, PDF page 24 (printed page 19)",
+   "quote": "VIL - –0.3 - 0.25 VIO / VIH 0.75 VIO 3.6 / VOL - - - 0.1 VIO / VOH 0.8 VIO -"
+  },
+  {
+   "id": "F85",
+   "claim": "Espressif gives 12 mA as the maximum current of an ESP8266EX IO pin.",
+   "value": "IMAX 12 mA",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 5-1, I/O row IMAX, PDF page 24 (printed page 19)",
+   "quote": "IMAX - - - 12 mA"
+  },
+  {
+   "id": "F86",
+   "claim": "Espressif rates the ESP8266EX for -40 °C to 125 °C and 2 kV ESD (human body model).",
+   "value": "-40 to 125 °C; ESD HBM 2 kV, CDM 0.5 kV; soldering 260 °C max",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 5-1, PDF page 24 (printed page 19)",
+   "quote": "Operating Temperature Range - –40 Normal 125 ℃ / Maximum Soldering Temperature IPC/JEDEC J- STD-020 - - 260 ℃ / Electrostatic Discharge (HBM) TAMB = 25 ℃ - - 2 KV / Electrostatic Discharge (CDM) TAMB = 25 ℃ - - 0.5 KV"
+  },
+  {
+   "id": "F87",
+   "claim": "Espressif's specification table gives the ESP8266EX an operating voltage of 2.5 V to 3.6 V and an average operating current of 80 mA.",
+   "value": "2.5 to 3.6 V; 80 mA average",
+   "source": "esp8266ex-datasheet",
+   "locator": "Table 1-1 Specifications, PDF page 7 (printed page 2)",
+   "quote": "Operating Voltage 2.5 V ~ 3.6 V / Operating Current Average value: 80 mA"
+  },
+  {
+   "id": "F88",
+   "claim": "Ai-Thinker measures the ESP-01S at 170 mA typical while transmitting 802.11b at +17 dBm, on a 3.3 V supply.",
+   "value": "TX 802.11b 11 Mbps +17 dBm: 170 mA typical; measured at 3.3 V, 25 °C",
+   "source": "esp-01s-spec",
+   "locator": "Page 9, 功耗 (power consumption) table and its first line",
+   "quote": "下列功耗数据是基于3.3V 的电源、25°C 的周围温度，并使用内部稳压器测得。 / 传送 802.11b, CCK 11Mbps, POUT=+17dBm - 170 - mA"
+  },
+  {
+   "id": "F89",
+   "claim": "Ai-Thinker's power design notes for the ESP-01S: 3.3 V with peaks above 500 mA, preferably from an LDO regulator; a DC-DC supply should keep ripple within 30 mV.",
+   "value": "3.3 V, peak > 500 mA; LDO recommended; DC-DC ripple <= 30 mV",
+   "source": "esp-01s-spec",
+   "locator": "Page 13, 3、供电 (power supply), items (1) and (2)",
+   "quote": "（1）、推荐 3.3V 电压，峰值 500mA 以上电流 / （2）、建议使用 LDO 供电；如使用DC-DC 建议纹波控制在 30mV 以内。"
+  },
+  {
+   "id": "F90",
+   "claim": "The ESP-01S's flash chip is in an SO8W package (8-pin small outline, wide).",
+   "value": "SO8W",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, left render (top view), text on the chip body, read from the image",
+   "quote": "SO8W"
+  },
+  {
+   "id": "F91",
+   "claim": "The ESP-01S's antenna is AN1, a 2.4 GHz printed antenna fed from the chip's LNA pin through a matching network.",
+   "value": "AN1, 2.4G; LNA (pin 2) - L1, C5, C6 - AN1 pin 1",
+   "source": "esp-01s-spec",
+   "locator": "Page 12, schematic upper figure, right side, read from the rendered image",
+   "quote": "LNA 2 / LAN / L1 / C5 / ANT / C6 / AN1 / 2.4G"
+  },
+  {
+   "id": "F92",
+   "claim": "Ai-Thinker's top-view render of the ESP-01S shows, from the antenna end: the printed antenna, the LED, a 4-pad crystal, the square QFN chip with the SO8W flash beside it, and the 2x4 header at the far end.",
+   "value": "Visible parts: antenna, LED, crystal, ESP8266EX (QFN), SO8W flash, 2x4 header; plus 0402 passives",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, left render (top view), read from the image",
+   "quote": "SO8W / ESP-01S / S Series / 0402"
+  },
+  {
+   "id": "F93",
+   "claim": "The header's holes are 0.8 mm with 1.5 mm pads.",
+   "value": "Pad outer diameter 1.5 mm, hole 0.8 mm",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, dimension drawing, label above the header",
+   "quote": "外径1.5mm 内孔 0.8mm"
+  },
+  {
+   "id": "F94",
+   "claim": "In Ai-Thinker's drawing and top render the square header pad is RXD (pin 4), not pin 1.",
+   "value": "Square pad = pin 4 RXD (top-right in the top view); pin 1 GND is marked with a dot",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, dimension drawing (RXD drawn as a square) and left render (square pad top-right of the header), read from the images",
+   "quote": "● 1 … 4 / RXD (square pad)"
+  },
+  {
+   "id": "F95",
+   "claim": "Ai-Thinker's dimension drawing gives the board as 14.4 mm wide and 24.7 mm long, with a 6.7 mm antenna area at the far end and 18 mm from the header end to the antenna area.",
+   "value": "14.4 x 24.7 mm; antenna area 6.7 mm deep (天线区域); 18 mm header end to antenna area",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, dimension drawing, read from the image",
+   "quote": "14.4mm / 24.7mm / 天线区域 / 6.7mm / 18mm"
+  },
+  {
+   "id": "F96",
+   "claim": "The drawing places the header columns 3.5 mm from the left edge (pins 1 and 5) and 3.28 mm from the right edge (pins 4 and 8), at 2.54 mm pitch; the rows are 2.54 mm apart, the edge row (pins 5 to 8) 1.5 mm from the header-end edge.",
+   "value": "Columns at 3.5, 6.04, 8.58, 11.12 mm from the left edge; rows at 1.5 mm (pins 5-8) and 4.04 mm (pins 1-4) from the header-end edge; pitch 2.54 mm both ways (3.5 + 3 x 2.54 + 3.28 = 14.4)",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, dimension drawing, read from the image",
+   "quote": "3.5mm / 2.54mm / 3.28mm / 2.54mm / 1.5mm"
+  },
+  {
+   "id": "F97",
+   "claim": "The dimension drawing shows no mounting holes: its only holes are the eight header holes.",
+   "value": "No mounting holes",
+   "source": "esp-01s-spec",
+   "locator": "Page 10, dimension drawing: every label on it, read from the image",
+   "quote": "14.4mm / 24.7mm / 6.7mm / 18mm / 外径1.5mm 内孔 0.8mm / 2.54mm / 1.5mm / 3.5mm / 3.28mm"
+  },
+  {
+   "id": "F98",
+   "claim": "Ai-Thinker's ESP-01 sheet is version 1.2 of 2017.",
+   "value": "ESP-01 product specification V1.2, 2017",
+   "source": "esp-01-spec",
+   "locator": "Page header and footer, both pages",
+   "quote": "ESP-01 802.11 b/g/n Wi-Fi Module V1.2 / Copyright © 2017 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved"
+  },
+  {
+   "id": "F99",
+   "claim": "Ai-Thinker gives the ESP-01's size as 24.7 x 14.4 x 11.0 mm (±0.2 mm).",
+   "value": "24.7 x 14.4 x 11.0 mm ±0.2",
+   "source": "esp-01-spec",
+   "locator": "Page 2, Product Specifications, row Size (quoted as the page shows it; the PDF text layer maps the brackets to other glyphs)",
+   "quote": "Size | 24.7*14.4*11.0（±0.2）mm"
+  },
+  {
+   "id": "F100",
+   "claim": "Ai-Thinker asks for a 3.0 V to 3.6 V supply of more than 300 mA for the ESP-01, which peaks at 300 mA while transmitting.",
+   "value": "3.0 to 3.6 V, > 300 mA; continuous transmission average about 71 mA, peak 300 mA",
+   "source": "esp-01-spec",
+   "locator": "Page 2, rows Power (Typical Values) and Power Supply (quoted as the page shows it; the text layer maps the full-width comma to another glyph)",
+   "quote": "Continuous Transmission => Average: ~ 71mA, Peak: 300mA / Power Supply | Voltage 3.0V ~ 3.6V，Current >300mA"
+  },
+  {
+   "id": "F101",
+   "claim": "Ai-Thinker rates the ESP-01 for -20 °C to 85 °C in use and -40 °C to 90 °C in storage.",
+   "value": "Operating -20 to 85 °C; storage -40 to 90 °C",
+   "source": "esp-01-spec",
+   "locator": "Page 2, rows Operating Temperature and Storage Environment (quoted as the page shows it; the text layer maps the degree sign to another glyph)",
+   "quote": "Operating Temperature | -20 ℃ ~ 85 ℃ / Storage Environment | -40 ℃ ~ 90 ℃ , < 90%RH"
+  },
+  {
+   "id": "F102",
+   "claim": "The ESP-01 is also DIP-8 with 8 Mbit flash by default and two IO ports.",
+   "value": "DIP-8; SPI flash default 8 Mbit; IO Port 2",
+   "source": "esp-01-spec",
+   "locator": "Page 2, rows Package, SPI Flash, IO Port",
+   "quote": "Package | DIP-8 / SPI Flash | Default 8Mbit / IO Port | 2"
+  },
+  {
+   "id": "F103",
+   "claim": "Ai-Thinker's ESP-01S specification is copyright Ai-Thinker, all rights reserved, and grants no licence.",
+   "value": "All rights reserved; no licence granted",
+   "source": "esp-01s-spec",
+   "locator": "Every page footer; page 2 免责申明和版权公告 (disclaimer and copyright notice)",
+   "quote": "Copyright © 2019 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved / 本文档在此未以禁止反言或其他方式授予任何知识产权使用许可，不管是明示许可还是暗示许可。"
+  },
+  {
+   "id": "F104",
+   "claim": "Ai-Thinker's ESP-01 sheet is copyright Ai-Thinker, all rights reserved.",
+   "value": "All rights reserved",
+   "source": "esp-01-spec",
+   "locator": "Footer of both pages",
+   "quote": "Copyright © 2017 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved"
+  },
+  {
+   "id": "F105",
+   "claim": "Ai-Thinker's documentation website states in its footer that it is released under the MIT License.",
+   "value": "Site footer: MIT License, copyright 2025 Shenzhen Ai-Thinker",
+   "source": "aithinker-esp8266-index",
+   "locator": "Page footer",
+   "quote": "Released under the MIT License. Copyright@ 2025 深圳市安信可科技有限公司"
+  },
+  {
+   "id": "F106",
+   "claim": "Espressif's ESP8266EX datasheet is copyright Espressif, all rights reserved, and grants no licence.",
+   "value": "All rights reserved; no licence granted",
+   "source": "esp8266ex-datasheet",
+   "locator": "Disclaimer and Copyright Notice, PDF page 31 (printed page 26)",
+   "quote": "No licenses express or implied, by estoppel or otherwise, to any intellectual property rights are granted herein. / Copyright © 2025 Espressif Systems (Shanghai) Co., Ltd. All rights reserved."
+  },
+  {
+   "id": "F107",
+   "claim": "The ESP8266 Arduino core is licensed under the GNU Lesser General Public License 2.1, as its variant files state.",
+   "value": "LGPL 2.1 (or later, per file headers)",
+   "source": "arduino-core-licence",
+   "locator": "LICENSE lines 1 to 2; pins_arduino.h and common.h lines 8 to 11",
+   "quote": "GNU LESSER GENERAL PUBLIC LICENSE / Version 2.1, February 1999"
+  },
+  {
+   "id": "F108",
+   "claim": "Ai-Thinker warns that pull-ups and pull-downs on the ESP-01S's special IO pins affect how the module starts, and refers to the specification's instructions for them.",
+   "value": "Pull-ups and pull-downs on the special IO pins affect the module's boot configuration (启动配置). The note names no pins; the specification's boot-mode table (page 11, F55) gives the levels of CH_PD(EN), RST, GPIO15, GPIO0, GPIO2 and TXD0 for download mode and for normal running",
+   "source": "esp-01s-spec",
+   "locator": "Page 14, 4、GPIO 口的使用 (use of the GPIO pins), item (2)",
+   "quote": "（2）、特殊 IO 口的上下拉，需参考规格书的使用说明，此处会影响到模组的启动配置。"
+  },
+  {
+   "id": "F109",
+   "claim": "The core documentation warns that wiring a pin straight to VCC or GND is no substitute for a pull-up or pull-down resistor: it can break uploading and the serial console, and instability has been seen in some cases.",
+   "value": "Pull-ups and pull-downs need a resistor; a direct wire to VCC or GND can break upload management and the serial console",
+   "source": "arduino-boards-doc",
+   "locator": "Minimal Hardware Setup for Bootloading and Usage, the note under the table (footnote [4], on CH_PD, on the page; [#ch_pd] in doc/boards.rst lines 65 to 68 at 7d5a4ce)",
+   "quote": "Directly connecting a pin to VCC or GND is not a substitute for a PullUp or PullDown resistor, doing this can break upload management and the serial console, instability has also been noted in some cases."
+  },
+  {
+   "id": "F110",
+   "claim": "For flashing only, the core documentation wires a bare module to a USB-serial adapter this way: VCC to the adapter's 3.3 V, GND to GND, the module's TX (or GPIO2) to the adapter's RX, the module's RX to the adapter's TX, GPIO0 to GND and Reset to RTS, with a pull-down on GPIO15 and a pull-up on CH_PD; an adapter without RTS means switching the power off and on by hand.",
+   "value": "VCC to VCC (3.3V); GND to GND; TX or GPIO2 to RX; RX to TX; GPIO0 to GND; Reset to RTS; GPIO15 PullDown; CH_PD PullUp; no RTS: manual power toggle",
+   "source": "arduino-boards-doc",
+   "locator": "Minimal Hardware Setup for Bootloading only, 'ESPxx Hardware' table and its note (footnote [5] on the page; [#rts] in doc/boards.rst lines 78 to 105 at 7d5a4ce)",
+   "quote": "PIN | Resistor | Serial Adapter / VCC | | VCC (3.3V) / GND | | GND / TX or GPIO2 | | RX / RX | | TX / GPIO0 | | GND / Reset | | RTS [5] / GPIO15 | PullDown | / CH_PD | PullUp | / [5] if no RTS is used a manual power toggle is needed"
+  }
+ ],
+ "conflictsBetweenSources": [
+  "Board length. esp-01s-spec page 7 (Table 1, row 尺寸, the row V1.1's revision note says was corrected: 'V1.1 2025.8.2 纠正尺寸描述', page 3) gives '24.6*14.4*11.2(±0.2)MM'. The same specification's page 10 dimension drawing labels the length '24.7mm' and its two partial dimensions add up to it (18 mm + 6.7 mm); the drawing is the same picture as the 2017 ESP-01 sheet's (esp-01-spec page 1, '24.7mm'), and esp-01-spec page 2 gives '24.7*14.4*11.0（±0.2）mm'. The page follows 24.6 mm, the recipe's Geometry anchor for esp-01 ('24.6 x 14.4 mm') and the value Ai-Thinker corrected in V1.1; 24.7 mm goes here. Banner item (two primary documents disagree): 'the length, 24.6 or 24.7 mm'.",
+  "Height with the header. esp-01s-spec page 7 gives 11.2 mm and says '11.2mm 为排针高度' (11.2 mm is the header height); esp-01-spec page 2 gives 11.0 mm for the ESP-01. The page follows 11.2 mm (the modelled ESP-01S).",
+  "Supply current. esp-01s-spec page 7 ('供电电流 >500mA'), page 11 row 8 ('外部供电电源输出电流建议在 500mA 以上') and page 13 ('峰值 500mA 以上电流') ask for more than 500 mA; esp-01-spec page 2 asks for '>300mA' with 'Peak: 300mA'; arduino-boards-doc (boards.rst line 13) asks for '3.3V and >= 250mA' for any bare ESP8266 module. The page follows 500 mA: it is the modelled ESP-01S's value and the safer one (README rule 3). Banner item: 'whether it is an ESP-01 (more than 300 mA) or an ESP-01S (more than 500 mA)'.",
+  "Supply voltage range. esp-01s-spec pages 7 and 8 give 3.0 V to 3.6 V for the module; esp8266ex-datasheet Table 1-1 (PDF page 7) and Table 5-1 (PDF page 24) give 2.5 V to 3.6 V for the chip. The page follows 3.0 V to 3.6 V, the narrower range (README rule 3).",
+  "Operating temperature. esp-01s-spec page 7: -20 °C to 70 °C; esp-01-spec page 2: -20 °C to 85 °C for the ESP-01; esp8266ex-datasheet Table 5-1: -40 °C to 125 °C for the chip. The page follows -20 °C to 70 °C (modelled board, narrower range).",
+  "LED_BUILTIN. arduino-generic-pins lines 35 to 37 fall back to '#define LED_BUILTIN 1' (GPIO1 is TXD); arduino-boards-txt lines 323 to 324 list 'generic.menu.led.2.build.led=-DLED_BUILTIN=2' first in the Builtin Led menu, and arduino-boards-generator (lines 1951, 2000) states the default for generic boards is 2. With the menu as installed, LED_BUILTIN is 2, which matches the ESP-01S schematic (esp-01s-spec page 12: LED1 on IO2). The page follows the code with the default menu: LED_BUILTIN = 2 (recipe Step 7, Pitfall 3); the variant's 1 goes here.",
+  "PWM pins. esp8266ex-datasheet Table 4-7 (PDF page 21) names four PWM outputs on IO12, IO15, IO14 and IO4, none on the header; arduino-reference ('PWM may be used on pins 0 to 16') and arduino-generic-common line 40 (digitalPinHasPWM) give software PWM on every pin 0 to 16 except the flash pins, which covers GPIO0 to GPIO3. The page follows the core (README rule 3: PWM pins come from the maker's code). esp-01s-spec page 7 lists PWM among the module's interfaces ('UART/GPIO/PWM').",
+  "I2C pins. esp8266ex-datasheet Table 4-4 (PDF pages 19 to 20) puts I2C_SCL on IO14 and I2C_SDA on IO2; arduino-generic-pins lines 29 to 33 make SDA 4 and SCL 5 the defaults (neither on the header); arduino-libraries-doc says 'Wire.begin(0, 2) on ESP-01'. The page follows the code: no header pin has a default I2C role; IO0 and IO2 can take SDA and SCL through Wire.begin(0, 2), shown without 'default'.",
+  "Pin names against printed labels. esp-01s-spec page 11 pin table (and the page 10 drawing) name pins 4, 5 and 8 'RXD', 'TXD' and 'VCC'; the printed labels in the page 11 pin picture read 'RX', 'TX' and '3V3'. The page uses the table for `name` and the picture for `printed` (README section 4).",
+  "Boot resistors. arduino-boards-doc (boards.rst line 9) says bare modules 'usually' have no bootstrapping resistors and no reset circuit; the ESP-01S schematic (esp-01s-spec page 12) shows R3 pulling IO0 up, R5 pulling GPIO15 down, R2 pulling EN up and R1 with C1 on reset. The page follows the ESP-01S schematic for this board.",
+  "Square pad against pin 1. esp-01s-spec page 10 marks pin 1 (GND) with a dot, but both the drawing and the top-view render draw the square pad at RXD, pin 4. There is no board file; the page numbers pins as Ai-Thinker's pin table and drawing do (pin 1 = GND) and does not take the square pad as pin 1.",
+  "The original ESP-01, sold under the same name and not modelled (recipe decision). What Ai-Thinker documents differently for it (esp-01-spec page 2): size 24.7 x 14.4 x 11.0 mm, supply current more than 300 mA (peak 300 mA), -20 °C to 85 °C operating, -40 °C to 90 °C storage, frequency 2412 to 2484 MHz, UART 300 to 4608000 bps (ESP-01S: 110 to 4608000, esp-01s-spec page 7). What it documents the same: DIP-8, 8 Mbit flash by default, 2 IO ports, and the same eight pin labels and numbering in the same drawing (esp-01-spec page 1). Its LED and pull-up resistors are not documented in esp-01-spec (2 pages, no pin table, no schematic), so the page says nothing about them (recipe answer 4).",
+  "Licence of Ai-Thinker's material. aithinker-esp8266-index footer: 'Released under the MIT License. Copyright@ 2025 深圳市安信可科技有限公司'; the specification PDFs it links say 'All Rights Reserved' (esp-01s-spec, esp-01-spec) and esp-01s-spec page 2 grants no licence. The page treats Ai-Thinker's files as all rights reserved (recipe decision: everything but NodeMCU and Digistump): read facts, link, copy nothing."
+ ],
+ "alsoWorthKnowing": [
+  "Ai-Thinker's default UART speed for the ESP-01S is 115200 bps (range 110 to 4608000), and it advertises general AT commands for a quick start. Source esp-01s-spec page 7 '串口速率 | 支持 110 ~ 4608000 bps ，默认 115200 bps' and page 6 '通用AT 指令可快速上手'. No source says AT firmware is preloaded.",
+  "The chip has one 10-bit ADC, but its pin (TOUT) is not on the ESP-01S header. Source esp-01s-spec page 6 '内置 1 路 10 bit 高精度ADC'; page 12 schematic net 'ADC 6 TOUT'; page 11 pin table lists no ADC pin.",
+  "Timed deep-sleep wake-up needs GPIO16 joined to reset, and the ESP-01S does not join them: on its schematic GPIO16 is a separate net 'IO16' (chip pin 8) not on the header, and reset is '#RESET' (pin 32). Source esp8266ex-datasheet Table 2-1 pin 8 '8 XPD_DCDC I/O Deep-sleep wakeup (need to be connected to EXT_RSTB); GPIO16'; esp-01s-spec page 12.",
+  "Ai-Thinker suggests a 10 to 100 ohm series resistor on each IO pin used, against overshoot, EMI and ESD. Source esp-01s-spec page 14 item (1) '模组外围引出了一些GPIO 口，如需使用建议在 IO 口上串联 10-100 欧姆的电阻。'",
+  "Ai-Thinker's antenna advice for a host board: put the module at the board edge with the antenna area sticking out, or cut away the host board under it, and keep metal away. Source esp-01s-spec page 12 '方案一：把模组放在主板边沿，且天线区域伸出主板边沿。'",
+  "Deep-sleep current is 20 uA, measured at 2.5 V. Source esp-01s-spec page 9 'Deep-Sleep③ - 20 - uA' and '电流值 20 μA 是在 2.5V 下测得的。'",
+  "GPIO15 must be low at boot (boot table) and the ESP-01S already pulls it down with R5, so it needs no wiring. Source esp-01s-spec pages 11 and 12.",
+  "The core's Generic ESP8266 Module menus list first: Flash Mode 'DOUT (compatible)' (boards.txt line 105 'generic.menu.FlashMode.dout=DOUT (compatible)'), Crystal Frequency '26 MHz' (line 94), Reset Method 'dtr (aka nodemcu)' (line 88 'generic.menu.ResetMethod.nodemcu=dtr (aka nodemcu)'). The ESP-01S has no DTR or RTS circuit of its own; the core docs map GPIO0 to DTR and Reset to RTS on an adapter (arduino-boards-doc, boards.rst lines 35 to 57). Source arduino-boards-txt.",
+  "Serial can be moved to GPIO15 and GPIO13 with Serial.swap(), but neither pin is on the ESP-01S header. Source arduino-reference 'Serial may be remapped to GPIO15 (TX) and GPIO13 (RX) by calling Serial.swap() after Serial.begin.'",
+  "No hardware revision of the ESP-01S is documented: the specification's revision table records document versions only (V0.9 2015, V1.0 2019, V1.1 2025). Source esp-01s-spec page 3.",
+  "Espressif's datasheet cover recommends an upgraded chip; the page must not name it (recipe Pitfall 11: say a board may carry a successor, never name one). Source esp8266ex-datasheet cover.",
+  "Ai-Thinker's documentation index also lists ESP-01D, ESP-01E, ESP-01F and ESP-01M modules, which are different modules and not covered by this page. Source aithinker-esp8266-index, 2. About Modules."
+ ],
+ "leftOut": [
+  "Absolute maximum ratings: neither Ai-Thinker (esp-01s-spec page 8 is '电气特性', electrical characteristics) nor Espressif (esp8266ex-datasheet Table 5-1 'Electrical Characteristics') publishes an absolute-maximum table for the ESP-01S or the ESP8266EX. Rows: 'Not specified by Ai-Thinker' / 'Not specified by Espressif'. The 3.6 V figures are maximum operating values (supply, VIH), not absolute maximums.",
+  "Total current of all IO pins together: not specified by Ai-Thinker or Espressif.",
+  "Flash chip part number and maker: not stated; only the package ('SO8W', page 10 render) and the size ('默认 8Mbit', page 7). The schematic draws no flash part.",
+  "Resistor and capacitor values (R1 to R5, C1 to C8), the LED's part number, package size and colour wavelength, and the crystal's package size and part number: not stated in esp-01s-spec.",
+  "Board thickness: no source states it. Use 1.6 mm, labelled an estimate (README section 4).",
+  "Heights of the ESP8266EX, the flash, the crystal and the LED: not stated (esp8266ex-datasheet gives 5 x 5 mm, no height). Estimates, labelled.",
+  "Positions of the chip, flash, crystal and LED: the drawing dimensions only the outline, antenna area and header; parts must be measured from the page 10 top render (header pitch as the ruler) and labelled 'measured'.",
+  "The original ESP-01's LED pin and pull-up resistors: Ai-Thinker's ESP-01 sheet (esp-01-spec, 2 pages) does not document them (recipe answer 4).",
+  "'Not a breadboard board' (the 2x4 header does not straddle a breadboard): no primary source states it (recipe Per-board note).",
+  "Whether the ESP-01S ships with AT firmware: esp-01s-spec only says AT commands can be used.",
+  "The 'PCB Footprint' download for ESP-01/ESP-01S on Ai-Thinker's index (SCHEMATIC_PCB_ESP8266.zip): no Wayback capture, live host timed out on 2026-11-24; not read."
+ ],
+ "notesForBuilder": [
+  "PIN ORDER (recipe text is wrong here): list the pins 1 to 8 in order with rows: 2, order: \"by-row\" and NO reversal. Ai-Thinker's drawing (esp-01s-spec p10, identical in esp-01-spec p1) puts pins 1-4 (GND, IO2, IO0, RXD) in one row and 5-8 (TXD, EN, RST, VCC) in the other, counting the same way: pin 5 is across from pin 1, pin 8 across from pin 4. pinPosition's by-row (src/lib/pins.ts) gives exactly that for pins listed 1..8. The recipe's '1 to 4 then 8, 7, 6, 5 ... pin 8 across from pin 1' does not match the drawing; the recipe decision itself says to put each pin where AI-Thinker's drawing does.",
+  "--top: recipe Geometry says `--top up` (antenna end at the top). Recipe answer 5, which overrides it and names this board, says x runs along the main pin rows (along the 14.4 mm width, 4 pins per row) and the top is the end nearer pin 1 where there is no plug: that is the drawing's LEFT edge (pin 1 column 3.5 mm from it), so `--top left`. With `--top up` the rows would run along z, against README section 2. Recommend `--top left`; the flat drawing comes out wider than tall, which answer 5 allows. Confirm with the coordinator if unsure.",
+  "Geometry source: esp-01s-spec page 10 (archived PDF, https://web.archive.org/web/20251231113237id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Specification/ESP-01S_specification.pdf), raster drawing 743 x 942 px. No tool-readable file exists: type the readings into a CSV in the drawing's own frame (origin bottom-left corner = header-end edge, left side; y up; mm) and run `python3 -I tools/positions/table.py <file.csv> --board 14.4 24.6 --top left --y up` (recipe gives `--top up`; see the note above). Header pin centres from the labelled dimensions: pin 1 (3.50, 4.04), 2 (6.04, 4.04), 3 (8.58, 4.04), 4 (11.12, 4.04), 5 (3.50, 1.50), 6 (6.04, 1.50), 7 (8.58, 1.50), 8 (11.12, 1.50). Antenna area: full width, 6.7 mm deep from the antenna-end edge (y 17.9 to 24.6 with the 24.6 mm outline). Pitch 2.54 mm along and across (rowPitch 2.54).",
+  "Outline length: use 24.6 mm (recipe anchor; Ai-Thinker's corrected Table 1). The drawing itself says 24.7 mm and 18 + 6.7 mm; keep the header measured from the header-end edge (1.5 mm) and the antenna area from the antenna-end edge (6.7 mm), so the 0.1 mm falls in the middle. Say so in the README and in conflicts.",
+  "Mirror check: the page 10 drawing is a TOP view (it matches the top render: antenna up, square pad top-right of the header). In it pin 1 GND is in the row farther from the header-end edge, at the left; pin 5 TXD is directly below it at the edge. The page 11 label picture shows GND on the RIGHT because it is the pin side; do not mirror the page to match it.",
+  "The square pad is pin 4 (RXD), not pin 1. Do not use it to find pin 1.",
+  "printed: only pins 4, 5 and 8 differ from the table names: RXD prints 'RX', TXD prints 'TX', VCC prints '3V3' (p11 picture). GND, IO2, IO0, EN, RST print as named. The labels are in the pin-side picture; the top render shows only 'ESP-01S' and 'S Series'.",
+  "code: IO2 2, IO0 0, RXD 3, TXD 1 (GPIO numbers; recipe decision). GND, EN, RST, VCC have no code number.",
+  "buses from the code: TXD Serial TX (UART0) default, RXD Serial RX default (uart.cpp, reference); IO2 Serial1 TX (UART1, transmit only) whenever Serial1 is used; I2C defaults SDA 4/SCL 5 and SPI defaults 12-15 are not on the header, so I2C on IO0 (SDA)/IO2 (SCL) via Wire.begin(0, 2) is a role without `default`.",
+  "tags: every header GPIO (0, 1, 2, 3) can interrupt, so tag none and say so in pinIntro (README rule); PWM per core on all four; no analog-in, touch, dac or 5v-tolerant on any header pin (VIH max 3.6 V).",
+  "Careful pins, all sourced: IO0 (boot: low for flashing, high or floating to run; R3 pull-up); IO2 (must be high at boot; blue LED1 to 3.3 V through R4, lit when low; LED_BUILTIN 2); TXD (high at boot per Ai-Thinker's table; Espressif: not pulled low at power-up; boot messages at 74880 baud; upload line); RXD (upload line). EN and RST carry on-board pull-ups (R2; R1 with C1). No do-not-use pins on the header (flash pins are not brought out).",
+  "Watch-outs, sourced: 3.0 to 3.6 V only, no regulator on the schematic, signal pins 3.3 V with VIH max 3.6 V and a level shifter for other logic (esp-01s-spec p7, p8, p12, p14); supply of more than 500 mA (ESP-01: more than 300 mA), USB-serial adapters usually too weak (core docs); flashing needs IO0 low at reset and a 3.3 V adapter; 12 mA per pin. Answer 4: the ESP-01 watch-out says only what esp-01-spec documents (supply current, size, temperature), nothing about its LED or pull-ups.",
+  "provenanceNote suggestion: 'This page follows the ESP-01S published by Ai-Thinker {esp-01s-spec}. Check these on the board in your hand: whether it is an ESP-01 or an ESP-01S (they need more than 300 mA and more than 500 mA), and its length (24.6 or 24.7 mm).' Both items rest on two primary documents that disagree.",
+  "Limits tables: absolute maximum rows 'Not specified by Ai-Thinker' / 'Not specified by Espressif'; recommended supply 3.0 to 3.6 V (ESP-01S) with the chip's 2.5 to 3.6 V in conflicts; drive 12 mA per pin (both); total current 'Not specified'. No regulator, so no regulator limit.",
+  "Parts: ESP8266EX (chip, QFN32 5 x 5 mm, U1), SO8W flash (chip-soic, no part number), Y1 26 MHz crystal (crystal-smd), LED1 blue on IO2 (led; no power LED exists on the schematic), AN1 printed antenna (antenna, 6.7 mm area), the 2x4 header. Passives (R1 to R5, C1) stay out unless a watch-out names them; R3 (IO0) and R1/R2 may be named in pin notes as pull-ups without values.",
+  "Appearance: Ai-Thinker's renders show a black board (mask #1B2333, silk #E9EDF5); its pads and antenna render gold-coloured. No text states the colour; say it comes from Ai-Thinker's render.",
+  "No mounting holes (write no `holes`). Header style male-down per recipe decision; height with header 11.2 mm (esp-01s-spec p7). Thickness 1.6 mm estimate.",
+  "The lower figure on esp-01s-spec page 12 ('应用电路', application circuit, with J1 UART DOWNLOAD and J2 BOOT OPTION) is drawn for a larger module (IO4, IO5, IO12-IO16, TOUT on its pins), not the ESP-01S: use only the upper schematic.",
+  "Spell the maker 'Ai-Thinker' (its own documents) and never name the ESP8266EX's successor (Pitfall 11)."
+ ],
+ "secondPass": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "note": "Cover reads 'ESP-01S 规格书 / 版本 V1.1'; p3 revision row 'V1.1 2025.8.2 纠正尺寸描述'. Modelling choice matches the recipe decision."
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "note": "p3 table has exactly three rows: V0.9 2015.06.08 首次制定, V1.0 2019.10.29 资料更新, V1.1 2025.8.2 纠正尺寸描述."
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "note": "Archived index (Wayback 20251206), '1. Product Introduction > Overview': sentence present verbatim; ESP-01 and ESP-01S are rows of the same series table."
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "note": "p5 first sentence 'ESP-01S 是由安信可科技开发的Wi-Fi 模块'."
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "note": "Index '2. About Modules' table: ESP-01 and ESP-01S rows each have Datasheet 'View', PCB Footprint 'Download', Schematic '-'. The footprint link is named SCHEMATIC_PCB_ESP8266.zip (not archived, CDX empty), so 'no separate schematic file' rests on the '-' column only."
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "note": "p12 upper schematic: block labelled U1 with 'ESP8266EX' under it."
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "note": "p5 overview sentence present verbatim (Tensilica L106, 32 位, 80 MHz 和 160 MHz)."
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "note": "Section 3.1.1, PDF p12 (footer 7): sentence verbatim."
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "note": "boards.txt lines 48 to 51 at 7d5a4ce exactly as quoted; 80 first."
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "note": "p12 upper schematic: 'Y1 26MHz' crystal between XTAL_OUT (27) and XTAL_IN (28)."
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "note": "p7 Table 1 'SPI Flash 默认 8Mbit'."
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "note": "boards.txt line 117 is the first eesz entry (1M64); lines 117 to 173 are the eight 1 MB layouts, 173 is '1MB (FS:none OTA:~502KB)'."
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "note": "Section 3.1.2, PDF p13 (footer 8): bullet verbatim."
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "note": "p5: 'ESP-01S Wi-Fi 模块支持标准的 IEEE802.11 b/g/n 协议，完整的 TCP/IP 协议栈。'"
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "note": "p7 Table 1 '频谱范围 2400 ~ 2483.5MHz' (also p8 工作频率)."
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "note": "p7 Table 1 '天线形式 板载PCB 天线'."
+  },
+  {
+   "id": "F17",
+   "verdict": "confirmed",
+   "note": "p7 Table 1 '封装 DIP-8' (p6 '采用DIP-8 封装'); eight 0.8 mm holes on the p10 drawing."
+  },
+  {
+   "id": "F18",
+   "verdict": "confirmed",
+   "note": "p7 Table 1 'IO 口数量 2'."
+  },
+  {
+   "id": "F19",
+   "verdict": "confirmed",
+   "note": "p7 Table 1 '供电电压 3.0V ~ 3.6V，供电电流 >500mA'."
+  },
+  {
+   "id": "F20",
+   "verdict": "confirmed",
+   "note": "p14 item (3) verbatim."
+  },
+  {
+   "id": "F21",
+   "verdict": "confirmed",
+   "note": "p7 Table 1 '24.6*14.4*11.2(±0.2)MM 注：11.2mm 为排针高度'."
+  },
+  {
+   "id": "F22",
+   "verdict": "confirmed",
+   "note": "p7 Table 1 rows 工作温度 and 存储环境 as quoted."
+  },
+  {
+   "id": "F23",
+   "verdict": "confirmed",
+   "note": "PDF p1 'NOT RECOMMENDED FOR NEW DESIGNS'; PDF p3 '2025.11 v7.1 Updated the product marketing status to Not Recommended for New Designs (NRND).'"
+  },
+  {
+   "id": "F24",
+   "verdict": "confirmed",
+   "note": "Table 1-1, PDF p7 (footer 2): 'Package Size QFN32-pin (5 mm x 5 mm)'."
+  },
+  {
+   "id": "F25",
+   "verdict": "confirmed",
+   "note": "p10 left render: black board, 'ESP-01S' along the left edge, 'S Series' along the right edge. Colour is read from the image (no text states it)."
+  },
+  {
+   "id": "F26",
+   "verdict": "confirmed",
+   "note": "p11 first sentence verbatim."
+  },
+  {
+   "id": "F27",
+   "verdict": "confirmed",
+   "note": "p11 pin table row 1 '1 GND 接地'."
+  },
+  {
+   "id": "F28",
+   "verdict": "confirmed",
+   "note": "p11 pin table row 2 '2 IO2 GPIO2/UART1_TXD'."
+  },
+  {
+   "id": "F29",
+   "verdict": "confirmed",
+   "note": "p11 pin table row 3 verbatim."
+  },
+  {
+   "id": "F30",
+   "verdict": "confirmed",
+   "note": "p11 pin table row 4 '4 RXD UART0_RXD/GPIO3'."
+  },
+  {
+   "id": "F31",
+   "verdict": "confirmed",
+   "note": "p11 pin table row 5 '5 TXD UART0_TXD/GPIO1'."
+  },
+  {
+   "id": "F32",
+   "verdict": "confirmed",
+   "note": "p11 pin table row 6 '6 EN 芯片使能端，高电平有效'."
+  },
+  {
+   "id": "F33",
+   "verdict": "confirmed",
+   "note": "p11 pin table row 7 '7 RST 复位'."
+  },
+  {
+   "id": "F34",
+   "verdict": "confirmed",
+   "note": "p11 pin table row 8 '3.3V 供电（VDD）；外部供电电源输出电流建议在 500mA 以上'. '以上' is 'or more'; p7 says '>500mA', so the wording holds."
+  },
+  {
+   "id": "F35",
+   "verdict": "confirmed",
+   "note": "p11 pin picture (same image as the p10 right render): upper row RX, IO0, IO2, GND; lower row 3V3, RST, EN, TX. Pairs GND/TX, IO2/EN, IO0/RST, RX/3V3 as claimed; it is the exact left-right mirror of the p10 top-view drawing."
+  },
+  {
+   "id": "F36",
+   "verdict": "confirmed",
+   "note": "p10 dimension drawing checked pin by pin: upper row (farther from the header-end edge) left to right 1 GND (dot), 2 IO2, 3 IO0, 4 RXD; edge row left to right 5 TXD, 6 EN, 7 RST, 8 VCC. Pin 5 is directly under pin 1 and pin 8 under pin 4. Matches the p11 pin table order 1 to 8."
+  },
+  {
+   "id": "F37",
+   "verdict": "confirmed",
+   "note": "esp-01-spec p1 drawing: same labels, same numbers 1-4 over 5-8, same dot at pin 1 and square RXD pad."
+  },
+  {
+   "id": "F38",
+   "verdict": "confirmed",
+   "note": "doc/reference.rst lines 50 to 52 verbatim; GPIO numbers follow from F28 to F31."
+  },
+  {
+   "id": "F39",
+   "verdict": "confirmed",
+   "note": "Table 2-1 pin 14 (PDF p10, footer 5); Table 4-6 'GPIO2 14 IO2 U1TXD', Table 4-5 'GPIO2 14 IO2 I2SO_WS', Table 4-4 continuation 'GPIO2 14 IO2 I2C_SDA' (PDF p20, footer 15)."
+  },
+  {
+   "id": "F40",
+   "verdict": "confirmed",
+   "note": "Table 2-1 pin 15, PDF p10: '15 GPIO0 I/O GPIO0; SPI_CS2'."
+  },
+  {
+   "id": "F41",
+   "verdict": "confirmed",
+   "note": "Table 2-1 pin 25 (PDF p10) and Table 4-5 'U0RXD 25 IO3 I2SO_DATA' (PDF p20)."
+  },
+  {
+   "id": "F42",
+   "verdict": "confirmed",
+   "note": "Table 2-1 pin 26, PDF p10: '26 U0TXD I/O UART TX during flash programming; GPIO1; SPI_CS1'."
+  },
+  {
+   "id": "F43",
+   "verdict": "confirmed",
+   "note": "Table 2-1 pin 7, PDF p10 verbatim."
+  },
+  {
+   "id": "F44",
+   "verdict": "confirmed",
+   "note": "Table 2-1 pin 32, PDF p10 verbatim."
+  },
+  {
+   "id": "F45",
+   "verdict": "confirmed",
+   "note": "p12 upper schematic: nets IO0-15, TX-26, IO2-14, RX-25, EN-7, #RESET-32 with no part in series. The schematic draws no header connector; the link from header pin to net is by name (RX/TX/#RESET against the table's RXD/TXD/RST)."
+  },
+  {
+   "id": "F46",
+   "verdict": "confirmed",
+   "note": "p12 upper schematic, zoomed: VDD3V3 node, R4, LED1 'Blue' with triangle pointing right and bar on the right, line continuing to the IO2 line (pin 14). Anode on R4, cathode on IO2: lit when IO2 is low."
+  },
+  {
+   "id": "F47",
+   "verdict": "confirmed",
+   "note": "p12: R3 sits on the line from the VDD3V3 node to the IO0 line (pin 15). No value printed."
+  },
+  {
+   "id": "F48",
+   "verdict": "confirmed",
+   "note": "p12: VDD3V3, R2, net EN, pin 7 CHIP_EN. No value printed."
+  },
+  {
+   "id": "F49",
+   "verdict": "confirmed",
+   "note": "p12: VDD3V3, R1 to the #RESET/EXT_RSTB (32) node, C1 from that node to GND. No values."
+  },
+  {
+   "id": "F50",
+   "verdict": "confirmed",
+   "note": "p12: GND, R5, line to IO15 (pin 13 GPIO15/MTDO/U2TXD), checked against the IO16 line below it."
+  },
+  {
+   "id": "F51",
+   "verdict": "confirmed",
+   "note": "p11 note under the boot table verbatim."
+  },
+  {
+   "id": "F52",
+   "verdict": "confirmed",
+   "note": "p12: VDDA 1, VDD3P3 3, 4, VDDD 29, VDDA 30 joined to VDD3V3 with C2, C3, C4 to GND; VDDPST 17 and 11 to VDD3V3. No regulator in the upper figure."
+  },
+  {
+   "id": "F53",
+   "verdict": "confirmed",
+   "note": "p12: net 'ADC' on pin 6 TOUT; p11 pin table has no ADC pin."
+  },
+  {
+   "id": "F54",
+   "verdict": "confirmed",
+   "note": "p12: CS-20 SD_CMD, CLK-21 SD_CLK, D0-22 SD_DATA_0, D1-23 SD_DATA_1; none in the p11 table."
+  },
+  {
+   "id": "F55",
+   "verdict": "confirmed",
+   "note": "p11 '表 模组启动模式说明' verbatim: 下载模式 高 高 低 低 高 高 / 运行模式 高 高 低 高 高 高."
+  },
+  {
+   "id": "F56",
+   "verdict": "confirmed",
+   "note": "Note under Table 2-1, PDF p11 (footer 6): both bullets verbatim."
+  },
+  {
+   "id": "F57",
+   "verdict": "confirmed",
+   "note": "doc/boards.rst lines 147 to 155 table as quoted (also on the readthedocs page)."
+  },
+  {
+   "id": "F58",
+   "verdict": "confirmed",
+   "note": "doc/boards.rst line 163 verbatim (also on the readthedocs page)."
+  },
+  {
+   "id": "F59",
+   "verdict": "confirmed",
+   "note": "Note on PDF p21 (footer 16), beside 4.6/4.7, verbatim; the 26 MHz crystal is F10."
+  },
+  {
+   "id": "F60",
+   "verdict": "confirmed",
+   "note": "boards.txt lines 33 and 43 verbatim."
+  },
+  {
+   "id": "F61",
+   "verdict": "confirmed",
+   "note": "uart.cpp uart_init() (line 619), case UART0: line 638 rx_pin 3; lines 662 to 670 tx_pin 2 only when tx_pin == 2, else 1."
+  },
+  {
+   "id": "F62",
+   "verdict": "confirmed",
+   "note": "doc/reference.rst lines 195 to 196 verbatim."
+  },
+  {
+   "id": "F63",
+   "verdict": "confirmed",
+   "note": "uart.cpp lines 682 to 685: rx_enabled false, rx_pin 255, tx_pin 2."
+  },
+  {
+   "id": "F64",
+   "verdict": "confirmed",
+   "note": "doc/reference.rst lines 200 to 202 verbatim."
+  },
+  {
+   "id": "F65",
+   "verdict": "confirmed",
+   "note": "pins_arduino.h lines 29 to 33 verbatim; GPIO4/5 not in the p11 pin table."
+  },
+  {
+   "id": "F66",
+   "verdict": "confirmed",
+   "note": "doc/libraries.rst line 37 verbatim; Wire.begin(int sda, int scl) so SDA 0, SCL 2."
+  },
+  {
+   "id": "F67",
+   "verdict": "confirmed",
+   "note": "common.h lines 42 to 45 verbatim."
+  },
+  {
+   "id": "F68",
+   "verdict": "confirmed",
+   "note": "pins_arduino.h lines 35 to 37 verbatim."
+  },
+  {
+   "id": "F69",
+   "verdict": "confirmed",
+   "note": "boards.txt lines 323 to 324 are the first led menu entry."
+  },
+  {
+   "id": "F70",
+   "verdict": "confirmed",
+   "note": "tools/boards.txt.py lines 1669 to 1672 (default written first), 1951 (usage text), 2000 'led_default = 2'."
+  },
+  {
+   "id": "F71",
+   "verdict": "confirmed",
+   "note": "doc/reference.rst lines 75 to 77 verbatim; common.h line 39 also gives interrupts for p < 16."
+  },
+  {
+   "id": "F72",
+   "verdict": "confirmed",
+   "note": "doc/reference.rst lines 115 to 116 verbatim."
+  },
+  {
+   "id": "F73",
+   "verdict": "confirmed",
+   "note": "common.h lines 30, 33 to 36, 40 as quoted (ESP8285 excludes only 6, 7, 8, 11, not relevant here)."
+  },
+  {
+   "id": "F74",
+   "verdict": "confirmed",
+   "note": "doc/reference.rst lines 54 to 56 verbatim."
+  },
+  {
+   "id": "F75",
+   "verdict": "confirmed",
+   "note": "Table 4-7, PDF p21 (footer 16): four rows as quoted."
+  },
+  {
+   "id": "F76",
+   "verdict": "confirmed",
+   "note": "Section 4.4 (PDF p19) and Table 4-4 (PDF p19 to 20); '100 kHz at maximum' on PDF p20."
+  },
+  {
+   "id": "F77",
+   "verdict": "confirmed",
+   "note": "doc/boards.rst lines 17 and 22 verbatim."
+  },
+  {
+   "id": "F78",
+   "verdict": "confirmed",
+   "note": "doc/boards.rst line 13 verbatim."
+  },
+  {
+   "id": "F79",
+   "verdict": "confirmed",
+   "note": "doc/boards.rst line 9 verbatim."
+  },
+  {
+   "id": "F80",
+   "verdict": "confirmed",
+   "note": "p8 electrical table '供电电压 VDD 3.0 3.3 3.6 V'."
+  },
+  {
+   "id": "F81",
+   "verdict": "confirmed",
+   "note": "p8 rows 'VIL/VIH - -0.3/0.75VIO - 0.25VIO/3.6 V' and 'VOL/VOH - N/0.8VIO - 0.1VIO/N V'."
+  },
+  {
+   "id": "F82",
+   "verdict": "confirmed",
+   "note": "p8 row 'IMAX - - - 12 mA'."
+  },
+  {
+   "id": "F83",
+   "verdict": "confirmed",
+   "note": "Table 5-1, PDF p24 (footer 19): 'Working Voltage Value - 2.5 3.3 3.6 V'."
+  },
+  {
+   "id": "F84",
+   "verdict": "confirmed",
+   "note": "Table 5-1, PDF p24: VIH 0.75 VIO to 3.6; VIL, VOL, VOH as quoted."
+  },
+  {
+   "id": "F85",
+   "verdict": "confirmed",
+   "note": "Table 5-1, PDF p24: 'IMAX - - - 12 mA'."
+  },
+  {
+   "id": "F86",
+   "verdict": "confirmed",
+   "note": "Table 5-1, PDF p24: -40 to 125 °C, 260 °C soldering, HBM 2 KV, CDM 0.5 KV."
+  },
+  {
+   "id": "F87",
+   "verdict": "confirmed",
+   "note": "Table 1-1, PDF p7: 'Operating Voltage 2.5 V ~ 3.6 V', 'Operating Current Average value: 80 mA'."
+  },
+  {
+   "id": "F88",
+   "verdict": "confirmed",
+   "note": "p9 power table and its first line as quoted (3.3 V, 25 °C, 170 mA typical)."
+  },
+  {
+   "id": "F89",
+   "verdict": "confirmed",
+   "note": "p13 3、供电 items (1) and (2) verbatim."
+  },
+  {
+   "id": "F90",
+   "verdict": "confirmed",
+   "note": "p10 left render: 'SO8W' on the 8-lead package beside the QFN."
+  },
+  {
+   "id": "F91",
+   "verdict": "confirmed",
+   "note": "p12: LNA pin 2 to node LAN (L1 to GND), C5 in series to node ANT (C6 to GND), AN1 pin 1; AN1 pin 2 to GND; '2.4G' beside AN1."
+  },
+  {
+   "id": "F92",
+   "verdict": "confirmed",
+   "note": "p10 left render, zoomed: antenna, white two-pad part (the LED), 4-corner-pad metal crystal, QFN, SO8W, 2x4 header, 0402 marks. LED and crystal are identified by shape; Y1 has pins 1 to 4 on p12."
+  },
+  {
+   "id": "F93",
+   "verdict": "confirmed",
+   "note": "p10 drawing label above the header '外径1.5mm 内孔 0.8mm'."
+  },
+  {
+   "id": "F94",
+   "verdict": "confirmed",
+   "note": "p10 drawing draws RXD (pin 4) as a square pad; the left render's square pad is top-right of the header; the dot is beside pin 1."
+  },
+  {
+   "id": "F95",
+   "verdict": "confirmed",
+   "note": "p10 drawing labels '14.4mm', '24.7mm', '天线区域', '6.7mm', '18mm' (18 from the header-end edge to the antenna-area line)."
+  },
+  {
+   "id": "F96",
+   "verdict": "confirmed",
+   "note": "p10 drawing: 3.5mm left edge to the pin 1/5 column, 2.54mm column pitch, 3.28mm pin 4/8 column to the right edge, 2.54mm between rows, 1.5mm edge row to the header-end edge. Pixel check agrees (about 27.4 px/mm)."
+  },
+  {
+   "id": "F97",
+   "verdict": "confirmed",
+   "note": "p10 drawing has no hole other than the eight header holes; all labels as listed."
+  },
+  {
+   "id": "F98",
+   "verdict": "confirmed",
+   "note": "Both page headers 'ESP-01 802.11 b/g/n Wi-Fi Module V1.2'; footers 'Copyright © 2017 ...' (PDF created 2017-12-19)."
+  },
+  {
+   "id": "F99",
+   "verdict": "confirmed",
+   "note": "esp-01-spec p2 'Size 24.7*14.4*11.0˄±0.2˅mm' (text layer glyphs as the locator says)."
+  },
+  {
+   "id": "F100",
+   "verdict": "confirmed",
+   "note": "esp-01-spec p2 'Continuous Transmission => Average: ~ 71mA, Peak: 300mA' and 'Power Supply Voltage 3.0V ~ 3.6VˈCurrent >300mA'."
+  },
+  {
+   "id": "F101",
+   "verdict": "confirmed",
+   "note": "esp-01-spec p2 'Operating Temperature -20 ć ~ 85 ć', 'Storage Environment -40 ć ~ 90 ć , < 90%RH'."
+  },
+  {
+   "id": "F102",
+   "verdict": "confirmed",
+   "note": "esp-01-spec p2 'Package DIP-8', 'SPI Flash Default 8Mbit', 'IO Port 2'."
+  },
+  {
+   "id": "F103",
+   "verdict": "confirmed",
+   "note": "Footer on all 16 pages; p2 disclaimer sentence present (line-wrapped after '禁止反')."
+  },
+  {
+   "id": "F104",
+   "verdict": "confirmed",
+   "note": "Footer on both pages verbatim."
+  },
+  {
+   "id": "F105",
+   "verdict": "confirmed",
+   "note": "Index page footer 'Released under the MIT License. Copyright@ 2025 深圳市安信可科技有限公司'."
+  },
+  {
+   "id": "F106",
+   "verdict": "confirmed",
+   "note": "PDF p31: both sentences verbatim."
+  },
+  {
+   "id": "F107",
+   "verdict": "confirmed",
+   "note": "LICENSE lines 1 to 2 'GNU LESSER GENERAL PUBLIC LICENSE / Version 2.1, February 1999'; pins_arduino.h and common.h lines 8 to 11 'version 2.1 of the License, or (at your option) any later version'."
+  },
+  {
+   "id": "F108",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: Ai-Thinker's own warning that pull-ups and pull-downs on the special IO pins decide how the module boots: anything a beginner wires to IO0, IO2 or TXD (a sensor, a button, an I2C pull-up held low) can stop it starting. The file has the boot tables but not this maker statement about external parts. Recheck round 1: confirmed. Fresh download of the same Wayback PDF (HTTP 200, 1,717,964 B, 16 pages). pypdf text of page 14 ('第 14 页 共 16 页') and a render of the page both show item (2) under '4、GPIO 口的使用' word for word as quoted. The claim says only what the item says (special IO pins, pull-ups and pull-downs, refer to the specification, affects the boot configuration). The value correctly says the item names no pins; the page 11 boot-mode table it points to lists CH_PD(EN), RST, GPIO15, GPIO0, GPIO2 and TXD0 for download and run modes as F55 states.",
+   "fix": "Correction round 1: ESP-01S specification V1.1 downloaded again from the same Wayback URL (HTTP 200, 1,717,964 B, %PDF-1.7, 16 pages); pypdf text of PDF page 14 ('第 14 页 共 16 页') under '4、GPIO 口的使用' reads item (2) exactly as quoted. The page names no pins, so the claim does not say which ones; the reader's IO0/IO2/TXD reading rests on the boot-mode table (F55) and Espressif's note (F56), which the value points to."
+  },
+  {
+   "id": "F109",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: The core docs' warning that wiring a pin straight to VCC or GND is not a substitute for a pull-up or pull-down resistor and can break uploading and the serial console. Beginners tie IO0 straight to GND or EN/RST straight to 3V3. Recheck round 1: confirmed. doc/boards.rst at 7d5a4cec (22,880 B) lines 65 to 68 hold the [#ch_pd] note, in bold, with the quoted words exactly. The live readthedocs page (54,755 B, fetched today) shows it as note [4], referenced from the CH_PD row of the 'Minimal Hardware Setup for Bootloading and Usage' table. 'break uploading' in the claim is a fair plain-English reading of 'break upload management'; the rest of the claim follows the sentence.",
+   "fix": "Correction round 1: doc/boards.rst downloaded at 7d5a4cec8f4639177995bd15f583a922ecd2f793 (HTTP 200, 22,880 B); lines 65 to 68 hold the [#ch_pd] note, bold in the source, with the quoted words. The live page (arduino-esp8266.readthedocs.io/en/latest/boards.html, fetched today) shows the same sentence as note [4] under the 'Minimal Hardware Setup for Bootloading and Usage' table."
+  },
+  {
+   "id": "F110",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: How a USB-serial adapter is wired for flashing a bare module: module TX to adapter RX, module RX to adapter TX (crossed), GPIO0 to GND, Reset to RTS, and a manual power toggle when the adapter has no RTS. The file says 'enter bootloader mode' and 'IO0 low' but not the crossover or the power toggle. Recheck round 1: confirmed. doc/boards.rst at 7d5a4cec lines 78 to 105 and the live page match the quote row by row (VCC / VCC (3.3V), GND / GND, TX or GPIO2 / RX, RX / TX, GPIO0 / GND, Reset / RTS [5], GPIO15 PullDown, CH_PD PullUp) and note [5] 'if no RTS is used a manual power toggle is needed'. For the builder: this table names the adapter's VCC (3.3V) as the supply, while line 13 of the same page (F78) says adapter power is not recommended; a wiring drawing built from F110 should carry the F78 warning.",
+   "fix": "Correction round 1: doc/boards.rst at the same commit, lines 78 to 105: heading 'Minimal Hardware Setup for Bootloading only', 'ESPxx Hardware', the table and the [#rts] note, as quoted (CH\\_PD unescaped). The live page shows the same table, with the note as [5]. The quote adds the header, VCC and GND rows to the reader's quote and gives the footnote as the page renders it; locator starts at line 78 so the heading is included."
+  }
+ ],
+ "missing": []
+}

@@ -1,0 +1,1906 @@
+{
+ "board": "esp32-cam",
+ "checkedOn": "2026-11-24",
+ "about": "Research file for the AI-Thinker ESP32-CAM as drawn in AI-Thinker's schematic ESP32_CAM revision 1.6 (2018/1/30), a community-provenance page whose AI-Thinker facts come from web.archive.org copies of AI-Thinker's own wiki, specification, schematic and pictures.",
+ "sources": {
+  "esp32cam-wiki": {
+   "label": "AI-Thinker ESP32-CAM camera development board, documentation wiki page (English), archived copy of 2025-01-22",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd (copy kept by web.archive.org)",
+   "url": "https://web.archive.org/web/20250122180807id_/https://docs.ai-thinker.com/en/esp32-cam",
+   "kind": "product-page",
+   "covers": "Board name, size, CPU, clock, SRAM and PSRAM, interfaces, camera support, the four usage notes (5 V 2 A supply, GPIO32 camera power, IO0 is camera XCLK, factory firmware), the pin-definition picture, links to the specification and schematic, wiki licence footer.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 15,066 bytes of DokuWiki HTML, page footer 'en/esp32-cam.txt · 最后更改: 2020/11/13 09:00'. Original URL: https://docs.ai-thinker.com/en/esp32-cam (timed out after 30 s from this machine today). The second picture on the page (/_media/esp32/spec/esp32_pin_definition.png) is a missing wiki file: HTTP 404 in every archived capture."
+  },
+  "esp32cam-spec": {
+   "label": "ESP32-CAM Wi-Fi+BT SoC 模组 V1.0, product specification (Chinese, 4 pages), archived copy of 2022-07-01",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd (copy kept by web.archive.org)",
+   "url": "https://web.archive.org/web/20220701131728id_/https://docs.ai-thinker.com/_media/esp32/docs/esp32-cam_product_specification_zh.pdf",
+   "kind": "datasheet",
+   "covers": "p1: dimensioned top-view drawing (27 x 40 mm, rows 22.86 mm apart, 2.54 mm pitch, 4.58 mm end margin, 6.218 mm antenna area, pin labels) and renders of both faces; p2: specification table (DIP-16, size, flash, RAM, radio, supply range, current, temperature); p3: weight, image rates, camera and SD pin tables; p4: minimal system diagram numbering the 16 pins.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 939,796 bytes, starts %PDF-1.7, 4 pages, footer 'Copyright © 2017 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved'. Byte-identical (SHA-256 b1d42b48...) to the 2021-09-19 capture. Original URL: https://docs.ai-thinker.com/_media/esp32/docs/esp32-cam_product_specification_zh.pdf (404 in archive captures from 2025-12 on). The map's capture 20250130145726 (and 20241227210258) differs only in its first 4,608 bytes, which hold unrelated wiki text ('GPRS A5/A6/A9/A9G series module topic'): its text still extracts but page images (the p1 drawing) do not render, so this intact capture is cited instead."
+  },
+  "esp32cam-schematic": {
+   "label": "ESP32_CAM schematic, Revision 1.6, dated 2018/1/30 (1 sheet, Altium), archived copy of 2025-01-30",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd (copy kept by web.archive.org)",
+   "url": "https://web.archive.org/web/20250130103004id_/https://docs.ai-thinker.com/_media/esp32/docs/esp32_cam_sch.pdf",
+   "kind": "schematic",
+   "covers": "Header P1 and P2 order and nets, module M1 pin-to-net map, every part with its designator and value (M1 ESP-32S, U2 AMS1117, U1 XC6206-2.8V, U3 XC6206-1.2V, U5 PSRAM, Cam1, SD1, K1, LED1, LED_FLASH1, Q1 S8050, Q2 P-MOS, C4 100uF, R1/R2 0R links, pull-ups).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 26,813 bytes, 1 page, PDF creator 'Altium Designer', creation date 2018-01-30; title block 'ESP32_CAM', Revision 1.6, Date 2018/1/30, File 'E:\\project2018\\..\\ESP32_CAM_V1.6.SchDoc'. Original URL: https://docs.ai-thinker.com/_media/esp32/docs/esp32_cam_sch.pdf. Net labels sit beside their wires: header order was read from wire x positions and the rendered symbol, not from text order."
+  },
+  "esp32cam-pin-picture": {
+   "label": "ESP32-CAM pin definition picture on the wiki page (render of the module face with both header columns labelled), archived copy of 2024-11-21",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd (copy kept by web.archive.org)",
+   "url": "https://web.archive.org/web/20241121111126im_/https://docs.ai-thinker.com/_media/esp32/boards/269b17ad-f1e6-4295-a407-45300983906e.png",
+   "kind": "pinout",
+   "covers": "Maker's pin names per header position (GPIO number, function name, I/O or POW type), which end is at the top (antenna), which column is on which side, module-face parts (RST button, LED1, regulator printed SOT-223, SO8W memory chip, tantalum capacitor printed '106 10V').",
+   "resolved": true,
+   "linkNote": "HTTP 200, PNG 1701 x 843 px (338,017 bytes). Embedded in the archived wiki page under 'Pin definition'. Original URL: https://docs.ai-thinker.com/_media/esp32/boards/269b17ad-f1e6-4295-a407-45300983906e.png. The board in it is a near-orthographic render: about 402 x 595 px for 27 x 40 mm, header pitch about 37.9 px."
+  },
+  "esp32cam-photo": {
+   "label": "ESP32-CAM renders of both faces (wiki overview image 'cam.65规格书.jpg', same picture as spec page 1), archived copy of 2022-07-01",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd (copy kept by web.archive.org)",
+   "url": "https://web.archive.org/web/20220701131737im_/https://docs.ai-thinker.com/_media/esp32/boards/cam.65%E8%A7%84%E6%A0%BC%E4%B9%A6.jpg",
+   "kind": "other",
+   "covers": "Silkscreen pin labels (printed on the microSD face), the 5V/3V3 link labels beside VCC, which parts are on which face (microSD socket, camera FPC connector, flash LED on one face; module, RST, LED1, regulator, memory chip on the other), module shield marking 'ESP32-S' with an antenna socket.",
+   "resolved": true,
+   "linkNote": "HTTP 200, JPEG 1267 x 877 px (229,254 bytes), JPEG comment 'Created using Luxion Technology' (a render). Original URL: https://docs.ai-thinker.com/_media/esp32/boards/cam.65%E8%A7%84%E6%A0%BC%E4%B9%A6.jpg. Only one capture exists."
+  },
+  "esp32-s-spec": {
+   "label": "ESP32-S 规格书 V1 (module specification, Chinese, 11 pages), archived copy of 2020-10-23",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd (copy kept by web.archive.org)",
+   "url": "https://web.archive.org/web/20201023001717id_/https://docs.ai-thinker.com/_media/esp32/docs/esp32-s_product_specification_zh.pdf",
+   "kind": "datasheet",
+   "covers": "The ESP-32S module carried as M1: core, clock, size 18.0 x 25.5 x 3.0 mm, SMD-38, antenna options, supply range, operating temperature, digital input and output levels, strapping table.",
+   "resolved": true,
+   "linkNote": "HTTP 200, starts %PDF-1.7, 11 pages, footer 'Copyright © 2019 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved'. Original URL: https://docs.ai-thinker.com/_media/esp32/docs/esp32-s_product_specification_zh.pdf."
+  },
+  "esp32-datasheet": {
+   "label": "ESP32 Series Datasheet v5.3, 78 pages",
+   "publisher": "Espressif Systems",
+   "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+   "kind": "datasheet",
+   "covers": "Chip-level authority: pin functions (Table 2-1), power domains, PSRAM wiring (Table 2-6), strapping pins and boot modes (Section 3, Tables 3-1 to 3-4), absolute maximum ratings (Table 5-1), recommended supply (Table 5-2), DC characteristics and drive current (Table 5-3), input-only pins (Appendix A.1).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 989,523 bytes, 78 pages, cover 'Datasheet Version 5.3', PDF created 2026-07-29. Printed page numbers equal PDF page numbers."
+  },
+  "idf-gpio": {
+   "label": "ESP-IDF Programming Guide (latest, ESP32): GPIO & RTC GPIO",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html",
+   "kind": "reference",
+   "covers": "GPIO Summary notes (#gpio-summary): strapping, SPI0/1 pins GPIO16-17 for PSRAM, JTAG GPIO12-15, input-only GPIO34-39, TXD and RXD for flashing, ADC2 unusable with Wi-Fi; any output signal can be routed to any IO pin.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 224,753 bytes, anchor gpio-summary present."
+  },
+  "idf-adc-oneshot": {
+   "label": "ESP-IDF Programming Guide (latest, ESP32): ADC Oneshot Mode Driver",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_oneshot.html",
+   "kind": "reference",
+   "covers": "Hardware Limitations (#hardware-limitations): ADC2 is also used by Wi-Fi.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 73,188 bytes, anchor hardware-limitations present."
+  },
+  "idf-sd-pullup": {
+   "label": "ESP-IDF Programming Guide (latest, ESP32): SD Pull-up Requirements",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sd_pullup_requirements.html",
+   "kind": "reference",
+   "covers": "SD bus pull-ups, the GPIO12 (MTDI) conflict with a DAT2 pull-up (#mtdi-strapping-pin), and GPIO2 pulled high blocking download mode (#download-mode-not-working-minor-issue).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 41,953 bytes, anchors mtdi-strapping-pin, download-mode-not-working-minor-issue, overview-of-compatibility present."
+  },
+  "idf-external-ram": {
+   "label": "ESP-IDF Programming Guide (latest, ESP32): Support for External RAM",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/external-ram.html",
+   "kind": "reference",
+   "covers": "How much external PSRAM the ESP32 maps (#introduction).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 49,269 bytes, anchor introduction present."
+  },
+  "esptool-boot-mode": {
+   "label": "esptool documentation (latest, ESP32): Boot Mode Selection",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html",
+   "kind": "reference",
+   "covers": "GPIO0 low at reset enters the serial bootloader (#gpio0), GPIO2 must be floating or low (#gpio2), GPIO12 and GPIO15 effects (#other-pins), manual download mode on boards without auto-reset (#manual-bootloader).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 33,547 bytes, anchors gpio0, gpio2, other-pins, manual-bootloader present."
+  },
+  "esp-faq-hardware": {
+   "label": "ESP-FAQ (latest): Hardware related > Hardware design",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html",
+   "kind": "reference",
+   "covers": "GPIO voltage tolerance 3.6 V (#what-is-the-voltage-tolerance-of-gpios-of-esp-chips); ESP32 pin notes incl. GPIO16/17 for PSRAM and GPIO1/3 as UART0 (#what-should-be-noted-when-i-configure-the-pins-of-esp32).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 92,152 bytes, both anchors present."
+  },
+  "ams1117-datasheet": {
+   "label": "AMS1117 1A Low Dropout Voltage Regulator datasheet (8 pages)",
+   "publisher": "Advanced Monolithic Systems, Inc.",
+   "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
+   "kind": "datasheet",
+   "covers": "Regulator U2's own ratings: 1 A output, 15 V absolute maximum input, 1.3 V maximum dropout, packages and the 'AMS1117' (no suffix) ordering name.",
+   "resolved": true,
+   "linkNote": "HTTP 200 (plain http; the site serves no https link for it), 95,151 bytes, 8 pages, PDF created 2009-08-27."
+  },
+  "ov2640-datasheet": {
+   "label": "OmniVision OV2640 Color CMOS UXGA (2.0 MegaPixel) CameraChip datasheet, Version 1.8, April 14, 2006 (45 pages), as linked from the AI-Thinker wiki, archived copy of 2024-12-27",
+   "publisher": "OmniVision Technologies (copy hosted by AI-Thinker, kept by web.archive.org)",
+   "url": "https://web.archive.org/web/20241227210258id_/https://docs.ai-thinker.com/_media/esp32/docs/ov2640_ds_1.8_.pdf",
+   "kind": "datasheet",
+   "covers": "The camera sensor the wiki names: array size, power supply rails, package.",
+   "resolved": true,
+   "linkNote": "HTTP 200, starts %PDF-1.6, 45 pages, scanned/image pages with no text layer (read from a render of page 1). PDF metadata names a third-party re-saver ('bingdian001.com'); the page content is OmniVision's, footer 'Proprietary to OmniVision Technologies'. Original URL: https://docs.ai-thinker.com/_media/esp32/docs/ov2640_ds_1.8_.pdf."
+  },
+  "arduino-pins": {
+   "label": "arduino-esp32 variants/esp32/pins_arduino.h at commit 58531a1",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/variants/esp32/pins_arduino.h",
+   "kind": "code",
+   "covers": "The generic esp32 variant the 'AI Thinker ESP32-CAM' board entry uses: TX/RX, SDA/SCL, SPI pins, A- and T-numbers, DAC pins; no LED_BUILTIN.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 1,194 bytes, 48 lines. Commit 58531a10123010af0b60921e7b537f77bfe032a0 (master on 2026-11-24)."
+  },
+  "arduino-camera-pins": {
+   "label": "arduino-esp32 CameraWebServer example camera_pins.h at commit 58531a1",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h",
+   "kind": "code",
+   "covers": "Block CAMERA_MODEL_AI_THINKER (lines 160-180): camera pin numbers, and the LED pin (4 flash LED or 33 normal LED).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 7,925 bytes, 338 lines. Commit 58531a10123010af0b60921e7b537f77bfe032a0."
+  },
+  "arduino-boards": {
+   "label": "arduino-esp32 boards.txt, entry esp32cam ('AI Thinker ESP32-CAM'), at commit 58531a1",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/boards.txt",
+   "kind": "code",
+   "covers": "Board menu entry: name, variant, flash size, PSRAM define, partition scheme, upload speed, DTR/RTS handling (lines 33941-34060).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 3,440,576 bytes; esp32cam entry at lines 33941-34060 (108 lines start with 'esp32cam.'). Commit 58531a10123010af0b60921e7b537f77bfe032a0."
+  },
+  "arduino-hardwareserial": {
+   "label": "arduino-esp32 cores/esp32/HardwareSerial.h at commit 58531a1",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/cores/esp32/HardwareSerial.h",
+   "kind": "code",
+   "covers": "Default pins of Serial (UART0), Serial1 and Serial2 on the ESP32.",
+   "resolved": true,
+   "linkNote": "HTTP 200; ESP32 defaults at lines 152, 176, 201, 227, 257, 265. Commit 58531a10123010af0b60921e7b537f77bfe032a0."
+  },
+  "arduino-esp32-licence": {
+   "label": "arduino-esp32 LICENSE.md at commit 58531a1",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/LICENSE.md",
+   "kind": "repository",
+   "covers": "Licence of the arduino-esp32 files cited (pins_arduino.h, camera_pins.h, boards.txt, HardwareSerial.h).",
+   "resolved": true,
+   "linkNote": "HTTP 200, 503 lines, first heading 'GNU LESSER GENERAL PUBLIC LICENSE', 'Version 2.1, February 1999'. Commit 58531a10123010af0b60921e7b537f77bfe032a0."
+  },
+  "aithinker-docs-2026": {
+   "label": "AI-Thinker documentation site at /en/esp32-cam, archived copy of 2026-10-09 (new site)",
+   "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd (copy kept by web.archive.org)",
+   "url": "https://web.archive.org/web/20261009082141id_/https://docs.ai-thinker.com/en/esp32-cam",
+   "kind": "other",
+   "covers": "Shows that the old ESP32-CAM URL now serves the new site's home page with no ESP32-CAM content, and the new site's licence footer.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 29,571 bytes; the text is the new site's home page (product series list), with no ESP32-CAM text. Original URL: https://docs.ai-thinker.com/en/esp32-cam (timed out live today)."
+  }
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "The board is AI-Thinker's ESP32-CAM, which the maker calls a camera development board.",
+   "value": "ESP32-CAM (AI-Thinker)",
+   "source": "esp32cam-wiki",
+   "locator": "Page title (h1, #esp32-cam_camera_development_board)",
+   "quote": "ESP32-CAM camera development board"
+  },
+  {
+   "id": "F2",
+   "claim": "The specification names the product model ESP32-CAM and is version V1.0, copyright 2017.",
+   "value": "Model ESP32-CAM; specification V1.0",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, first row; page header and footer of every page",
+   "quote": "模块型号 ESP32-CAM / ESP32-CAM Wi-Fi+BT SoC 模组 V1.0 / Copyright © 2017 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved"
+  },
+  {
+   "id": "F3",
+   "claim": "The page models the board drawn in AI-Thinker's schematic ESP32_CAM, revision 1.6, dated 2018/1/30.",
+   "value": "ESP32_CAM schematic revision 1.6, 2018/1/30",
+   "source": "esp32cam-schematic",
+   "locator": "Title block, bottom right (zone D4)",
+   "quote": "Title ESP32_CAM / Revision 1.6 / Date: 2018/1/30 / File: E:\\project2018\\..\\ESP32_CAM_V1.6.SchDoc"
+  },
+  {
+   "id": "F4",
+   "claim": "The main part is an AI-Thinker ESP-32S Wi-Fi and Bluetooth module, designator M1.",
+   "value": "M1 ESP-32S Module",
+   "source": "esp32cam-schematic",
+   "locator": "Module symbol, zones A1-B2",
+   "quote": "M1 ESP-32S Module"
+  },
+  {
+   "id": "F5",
+   "claim": "The ESP-32S module's processor is an ESP32 with two Xtensa 32-bit LX6 cores, clocked at 80, 160 or 240 MHz.",
+   "value": "ESP32, 2 x Xtensa LX6, 80/160/240 MHz",
+   "source": "esp32-s-spec",
+   "locator": "p3, section 一、产品概述 (product overview), paragraph 2",
+   "quote": "此款模组的核心是 ESP32芯片 ... 该模块核心处理器 ESP32内置两个低功耗 Xtensa®32-bit LX6 MCU，主频支持 80 MHz、160 MHz 和 240MHz"
+  },
+  {
+   "id": "F6",
+   "claim": "AI-Thinker gives the board a dual-core 32-bit CPU at up to 240 MHz, with up to 600 DMIPS.",
+   "value": "Dual-core 32-bit, up to 240 MHz, 600 DMIPS",
+   "source": "esp32cam-wiki",
+   "locator": "Product Features list, items 1-2",
+   "quote": "Using low-power dual-core 32-bit CPU, can be used as an application processor / Main frequency up to 240MHz, computing power up to 600 DMIPS"
+  },
+  {
+   "id": "F7",
+   "claim": "The board has 520 KB of SRAM inside the chip and 8 MB of external PSRAM.",
+   "value": "520 KB SRAM + 8 MB PSRAM",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row RAM",
+   "quote": "RAM 内部 520KB+外部 8MB PSRAM"
+  },
+  {
+   "id": "F8",
+   "claim": "The board's SPI flash is 32 Mbit (4 MB) by default.",
+   "value": "32 Mbit",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row SPI Flash",
+   "quote": "SPI Flash 默认 32Mbit"
+  },
+  {
+   "id": "F9",
+   "claim": "In the Arduino core for ESP32, the board is 'AI Thinker ESP32-CAM' (id esp32cam); it uses the generic esp32 variant, 4 MB flash and turns PSRAM support on.",
+   "value": "esp32cam: variant esp32, flash 4MB, -DBOARD_HAS_PSRAM",
+   "source": "arduino-boards",
+   "locator": "boards.txt lines 33941, 33965, 33967, 33969",
+   "quote": "esp32cam.name=AI Thinker ESP32-CAM / esp32cam.build.variant=esp32 / esp32cam.build.flash_size=4MB / esp32cam.build.defines=-DBOARD_HAS_PSRAM -mfix-esp32-psram-cache-issue -mfix-esp32-psram-cache-strategy=memw"
+  },
+  {
+   "id": "F10",
+   "claim": "The board's default partition scheme in the Arduino core is Huge APP, and its upload speed is 115200 baud.",
+   "value": "huge_app; 115200",
+   "source": "arduino-boards",
+   "locator": "boards.txt lines 33955, 33968, 33997",
+   "quote": "esp32cam.upload.speed=115200 / esp32cam.build.partitions=huge_app / esp32cam.menu.PartitionScheme.huge_app=Huge APP (3MB No OTA/1MB SPIFFS)"
+  },
+  {
+   "id": "F11",
+   "claim": "The radio supports Wi-Fi 802.11 b/g/n/e/i and Bluetooth 4.2 BR/EDR and Bluetooth LE.",
+   "value": "Wi-Fi 802.11 b/g/n/e/i; Bluetooth 4.2 BR/EDR + BLE",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, rows 蓝牙 and Wi-Fi",
+   "quote": "蓝牙 蓝牙 4.2 BR/EDR 和 BLE 标准 / Wi-Fi 802.11 b/g/n/e/i"
+  },
+  {
+   "id": "F12",
+   "claim": "The antenna is a printed antenna on the board with 2 dBi gain.",
+   "value": "On-board PCB antenna, 2 dBi",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 天线形式",
+   "quote": "天线形式 板载 PCB 天线 , 增益 2dBi"
+  },
+  {
+   "id": "F13",
+   "claim": "The ESP-32S module itself comes with either its printed antenna or an IPEX socket for an external antenna.",
+   "value": "On-board PCB antenna / external IPEX",
+   "source": "esp32-s-spec",
+   "locator": "p4, Table 1.1 主要参数说明, row 天线形式",
+   "quote": "天线形式 板载 PCB天线/外接IPEX"
+  },
+  {
+   "id": "F14",
+   "claim": "The specification table gives the board size as 27 x 40.5 x 4.5 mm, plus or minus 0.2 mm.",
+   "value": "27 x 40.5 x 4.5 mm (±0.2)",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 尺寸",
+   "quote": "尺寸 27*40.5*4.5（±0.2）mm"
+  },
+  {
+   "id": "F15",
+   "claim": "The wiki gives the same size, 27 x 40.5 x 4.5 mm, and a deep-sleep current as low as 6 mA.",
+   "value": "27 x 40.5 x 4.5 mm; deep sleep 6 mA",
+   "source": "esp32cam-wiki",
+   "locator": "Overview, paragraph 1",
+   "quote": "The module can work independently as the smallest system, with a size of only 27*40.5*4.5mm, and a deep sleep current as low as 6mA."
+  },
+  {
+   "id": "F16",
+   "claim": "The board is a DIP-16 part: it plugs into a base board through its pins.",
+   "value": "DIP-16",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 封装; p1 概述 (overview) paragraph 3",
+   "quote": "封装 DIP-16 / ESP-32CAM 采用 DIP 封装，直接插上底板即可使用"
+  },
+  {
+   "id": "F17",
+   "claim": "There is no USB socket and no USB-to-serial chip on the board: the schematic's parts are the module, camera connector, two 8-pin headers, microSD socket, three regulators, PSRAM, two LEDs, two transistors, one key, and passives.",
+   "value": "No USB connector or USB-serial chip",
+   "source": "esp32cam-schematic",
+   "locator": "Whole sheet: every designator with a value",
+   "quote": "M1 ESP-32S Module / Cam1 Cam_Connector / P1 Header 8 / P2 Header 8 / SD1 Micro SD Socket / U2 AMS1117 / U1 XC6206-2.8V / U3 XC6206-1.2V / U5 PSRAM / LED1 LED / LED_FLASH1 LED_FLASH / Q1 S8050 / Q2 P-MOS / K1 KEY"
+  },
+  {
+   "id": "F18",
+   "claim": "The ESP-32S module runs from 3.0 to 3.6 V, 3.3 V typical, and its signal pins read low below 0.25 x VDD and high above 0.75 x VDD.",
+   "value": "VDD 3.0 / 3.3 / 3.6 V; VIL max 0.25 VDD; VIH min 0.75 VDD; VOL max 0.1 VDD; VOH min 0.8 VDD",
+   "source": "esp32-s-spec",
+   "locator": "p8, 四、电气参数: 建议工作条件 and 数字端口特性 tables",
+   "quote": "供电电压 VDD 3.0 3.3 3.6 V / 输入逻辑电平低 VIL -0.3 - 0.25VDD V / 输人逻辑电平高 0.75VDD - VDD+0.3 V / 输出逻辑电平低 VOL N - 0.1VDD V / 输出逻辑电平高 0.8VDD - N V"
+  },
+  {
+   "id": "F19",
+   "claim": "The serial port runs at 115200 bps by default.",
+   "value": "115200 bps",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 串口速率",
+   "quote": "串口速率 默认 115200 bps"
+  },
+  {
+   "id": "F20",
+   "claim": "The board weighs 10 g.",
+   "value": "10 g",
+   "source": "esp32cam-spec",
+   "locator": "p3, top table row 重量",
+   "quote": "重量 10g"
+  },
+  {
+   "id": "F21",
+   "claim": "The board's operating temperature is -20 to 70 °C, and it is stored at -40 to 125 °C below 90 % relative humidity.",
+   "value": "Operating -20 to 70 °C; storage -40 to 125 °C, <90 %RH",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, rows 工作温度 and 存储环境",
+   "quote": "工作温度 -20 ℃~ 70 ℃ / 存储环境 -40 ℃~ 125 ℃, < 90%RH"
+  },
+  {
+   "id": "F22",
+   "claim": "The board supports a TF (microSD) card of up to 4 GB.",
+   "value": "microSD up to 4 GB",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 支持 TF 卡",
+   "quote": "支持 TF 卡 最大支持 4G"
+  },
+  {
+   "id": "F23",
+   "claim": "AI-Thinker lists the board's interfaces as UART, SPI, I2C and PWM in its specification table.",
+   "value": "UART, SPI, I2C, PWM",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 支持接口",
+   "quote": "支持接口 UART、SPI、I2C、PWM"
+  },
+  {
+   "id": "F24",
+   "claim": "The wiki says the board supports the OV2640 and OV7670 cameras and has a built-in flash.",
+   "value": "OV2640 and OV7670; built-in flash",
+   "source": "esp32cam-wiki",
+   "locator": "Product Features list, item 5",
+   "quote": "Support OV2640 and OV7670 cameras, built-in flash"
+  },
+  {
+   "id": "F25",
+   "claim": "Header P1 (8 pins) carries, from pin 1 to pin 8: GND, U0TXD, U0RXD, the junction of links R1 and R2 (VCC), GND, CSI_MCLK, U2RXD and 3V3.",
+   "value": "P1: 1 GND; 2 U0TXD; 3 U0RXD; 4 R1(0R to 3V3)/R2(0R to 5V) junction; 5 GND; 6 CSI_MCLK; 7 U2RXD; 8 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "Symbol P1 'Header 8', zone A3. Pin numbers at x 604.1, 611.3 ... 654.5 pt; each net label's right edge sits on its wire (U0TXD 611.4, U0RXD 618.6, CSI_MCLK 640.2, U2RXD 647.4); pin 1's wire ends in a ground symbol, pin 5's wire ends in a ground symbol, pin 4's wire runs to R1/R2, pin 8 to a 3V3 port. Checked on a rendered crop.",
+   "quote": "P1 Header 8 / 1 2 3 4 5 6 7 8 / U0TXD U0RXD CSI_MCLK U2RXD / 3V3 / R1 0R 3V3 / R2 0R 5V"
+  },
+  {
+   "id": "F26",
+   "claim": "Header P2 (8 pins) carries, from pin 1 to pin 8: HS2_DATA1, HS2_DATA0, HS2_CLK, HS2_CMD, HS2_DATA3, HS2_DATA2, GND and 5V.",
+   "value": "P2: 1 HS2_DATA1; 2 HS2_DATA0; 3 HS2_CLK; 4 HS2_CMD; 5 HS2_DATA3; 6 HS2_DATA2; 7 GND; 8 5V",
+   "source": "esp32cam-schematic",
+   "locator": "Symbol P2 'Header 8', zone A4, numbered 8 to 1 from left to right (x 719.4 ... 769.8 pt); label right edges on wires: HS2_DATA2 733.9, HS2_DATA3 741.1, HS2_CMD 748.2, HS2_CLK 755.4, HS2_DATA0 762.6, HS2_DATA1 769.8; pin 7's wire ends in a ground symbol, pin 8 in a 5V port. Checked on a rendered crop.",
+   "quote": "P2 / 8 7 6 5 4 3 2 1 / 5V / HS2_DATA2 HS2_DATA3 HS2_CMD HS2_CLK HS2_DATA0 HS2_DATA1"
+  },
+  {
+   "id": "F27",
+   "claim": "On the module, HS2_DATA1 is GPIO4, HS2_DATA0 is GPIO2, HS2_CLK is GPIO14, HS2_CMD is GPIO15, HS2_DATA3 is GPIO13, HS2_DATA2 is GPIO12, CSI_MCLK is GPIO0, U2RXD is GPIO16, and U0TXD and U0RXD are the module's U0TXD and U0RXD pins.",
+   "value": "GPIO4=HS2_DATA1 (M1-26); GPIO2=HS2_DATA0 (M1-24); GPIO14=HS2_CLK (M1-13); GPIO15=HS2_CMD (M1-23); GPIO13=HS2_DATA3 (M1-16); GPIO12=HS2_DATA2 (M1-14); GPIO0=CSI_MCLK (M1-25); GPIO16=U2RXD (M1-27); U0TXD (M1-35); U0RXD (M1-34)",
+   "source": "esp32cam-schematic",
+   "locator": "Module M1 pin rows, zones A1-B2 (right side pins 25-39, left side pins 1-14, bottom pins 15-24)",
+   "quote": "26 GPIO4 HS2_DATA1 / 24 GPIO2 HS2_DATA0 IO2 / 13 GPIO14 HS2_CLK / 23 GPIO15 HS2_CMD IO15 / 16 GPIO13 HS2_DATA3 IO13 / 14 GPIO12 HS2_DATA2 / 25 GPIO0 CSI_MCLK IO0 / 27 GPIO16 U2RXD IO16 / 35 U0TXD U0TXD / 34 U0RXD U0RXD"
+  },
+  {
+   "id": "F28",
+   "claim": "AI-Thinker's pin picture names the left column, top (antenna end) to bottom: GPIO4 (HS2_DATA1), GPIO2 (HS2_DATA0), GPIO14 (HS2_CLK), GPIO15 (HS2_CMD), GPIO13 (HS2_DATA3), GPIO12 (HS2_DATA2), GND and 5V.",
+   "value": "Left column top to bottom: GPIO4, GPIO2, GPIO14, GPIO15, GPIO13, GPIO12 (all I/O), GND (POW), 5V (POW)",
+   "source": "esp32cam-pin-picture",
+   "locator": "Left label column, rows 1-8 from the top; the antenna is at the top of the picture",
+   "quote": "I/O HS2_DATA1 GPIO4 / I/O HS2_DATA0 GPIO2 / I/O HS2_CLK GPIO14 / I/O HS2_CMD GPIO15 / I/O HS2_DATA3 GPIO13 / I/O HS2_DATA2 GPIO12 / POW GND / POW 5V"
+  },
+  {
+   "id": "F29",
+   "claim": "AI-Thinker's pin picture names the right column, top (antenna end) to bottom: GND, GPIO1 (U0TXD), GPIO3 (U0RXD), 3.3V/5V (power out), GND, GPIO0 (CSI_MCLK), GPIO16 (U2RXD) and 3.3V.",
+   "value": "Right column top to bottom: GND (POW), GPIO1 U0TXD (I/O), GPIO3 U0RXD (I/O), 3.3V/5V (P_OUT), GND (POW), GPIO0 CSI_MCLK (I/O), GPIO16 U2RXD (I/O), 3.3V (POW)",
+   "source": "esp32cam-pin-picture",
+   "locator": "Right label column, rows 1-8 from the top",
+   "quote": "GND POW / GPIO1 U0TXD I/O / GPIO3 U0RXD I/O / 3.3V/5V P_OUT / GND POW / GPIO0 CSI_MCLK I/O / GPIO16 U2RXD I/O / 3.3V POW"
+  },
+  {
+   "id": "F30",
+   "claim": "The board prints, along the 5V column from the 5V end: 5V, GND, IO12, IO13, IO15, IO14, IO2, IO4.",
+   "value": "5V, GND, IO12, IO13, IO15, IO14, IO2, IO4",
+   "source": "esp32cam-photo",
+   "locator": "Right-hand render (microSD face), silkscreen beside the left pin column, read top to bottom",
+   "quote": "5V GND IO12 IO13 IO15 IO14 IO2 IO4"
+  },
+  {
+   "id": "F31",
+   "claim": "The board prints, along the 3V3 column from the 3V3 end: 3V3, IO16, IO0, GND, VCC, U0R, U0T, GND.",
+   "value": "3V3, IO16, IO0, GND, VCC, U0R, U0T, GND",
+   "source": "esp32cam-photo",
+   "locator": "Right-hand render (microSD face), silkscreen beside the right pin column, read top to bottom",
+   "quote": "3V3 IO16 IO0 GND VCC U0R U0T GND"
+  },
+  {
+   "id": "F32",
+   "claim": "The board prints '5V' and '3V3' beside the two link pads next to the VCC pin.",
+   "value": "Link pads labelled 5V and 3V3, joined by a silk line to VCC",
+   "source": "esp32cam-photo",
+   "locator": "Right-hand render (microSD face), small pads between the microSD socket and the VCC/U0R pins",
+   "quote": "5V / 3V3"
+  },
+  {
+   "id": "F33",
+   "claim": "The specification's top-view drawing labels the pins with the antenna at the top: left column IO4, IO2, IO14, IO15, IO13, IO12, GND, 5V; right column GND, U0T, U0R, VCC, GND, IO0, IO16, 3V3.",
+   "value": "Left: IO4 IO2 IO14 IO15 IO13 IO12 GND 5V; right: GND U0T U0R VCC GND IO0 IO16 3V3; ANT at top",
+   "source": "esp32cam-spec",
+   "locator": "p1 dimension drawing (embedded image, 665 x 797 px)",
+   "quote": "ANT / IO4 IO2 IO14 IO15 IO13 IO12 GND 5V / GND U0T U0R VCC GND IO0 IO16 3V3"
+  },
+  {
+   "id": "F34",
+   "claim": "In the specification's drawing (and its renders on the same page) the square pads, the usual pin-1 mark, are at the 5V and 3V3 positions, the end away from the antenna.",
+   "value": "Square pads at 5V and 3V3 (schematic pin 8 of P2 and P1)",
+   "source": "esp32cam-spec",
+   "locator": "p1 dimension drawing: the 5V and 3V3 pads are drawn as squares, the other 14 as circles",
+   "quote": "5V [square pad] / 3V3 [square pad]"
+  },
+  {
+   "id": "F35",
+   "claim": "The specification's minimal-system diagram numbers the 16 pins round the board: 1 IO4, 2 IO2, 3 IO14, 4 IO15, 5 IO13, 6 IO12, 7 GND, 8 5V, 9 3V3, 10 IO16, 11 IO0, 12 GND, 13 VCC, 14 U0RXD, 15 U0TXD, 16 GND, and marks IO0 as left floating.",
+   "value": "DIP numbering 1-16 as listed; IO0 floating",
+   "source": "esp32cam-spec",
+   "locator": "p4, 最小系统图 (minimal system diagram), symbol M1 ESP32-CAM",
+   "quote": "1 IO4 / 2 IO2 / 3 IO14 / 4 IO15 / 5 IO13 / 6 IO12 / 7 GND / 8 5V / 9 3V3 / 10 IO16 / 11 IO0 / 12 GND / 13 VCC / 14 U0RXD / 15 U0TXD / 16 GND / IO0悬空"
+  },
+  {
+   "id": "F36",
+   "claim": "The minimal-system diagram powers the board from a supply called VCC on pin 8 (5V), with 10 µF and 0.1 µF capacitors to GND.",
+   "value": "Supply into pin 8 (5V)",
+   "source": "esp32cam-spec",
+   "locator": "p4, 最小系统图",
+   "quote": "VCC / C1 10uF / C2 0.1uF / 8 5V / GND"
+  },
+  {
+   "id": "F37",
+   "claim": "In the Arduino core's generic esp32 variant used by this board, Serial is TX 1 and RX 3, I2C is SDA 21 and SCL 22, and SPI is SS 5, MOSI 23, MISO 19, SCK 18.",
+   "value": "TX=1, RX=3, SDA=21, SCL=22, SS=5, MOSI=23, MISO=19, SCK=18",
+   "source": "arduino-pins",
+   "locator": "variants/esp32/pins_arduino.h lines 6-15",
+   "quote": "static const uint8_t TX = 1; / static const uint8_t RX = 3; / static const uint8_t SDA = 21; / static const uint8_t SCL = 22; / static const uint8_t SS = 5; / static const uint8_t MOSI = 23; / static const uint8_t MISO = 19; / static const uint8_t SCK = 18;"
+  },
+  {
+   "id": "F38",
+   "claim": "The same variant maps analog names A10=4, A11=0, A12=2, A13=15, A14=13, A15=12, A16=14 and touch names T0=4, T1=0, T2=2, T3=15, T4=13, T5=12, T6=14; DAC1 and DAC2 are GPIO25 and GPIO26; it defines no LED_BUILTIN.",
+   "value": "A10=4 A11=0 A12=2 A13=15 A14=13 A15=12 A16=14; T0=4 T1=0 T2=2 T3=15 T4=13 T5=12 T6=14; DAC1=25 DAC2=26; no LED_BUILTIN in the 48-line file",
+   "source": "arduino-pins",
+   "locator": "variants/esp32/pins_arduino.h lines 23-29, 34-40, 45-46",
+   "quote": "static const uint8_t A10 = 4; / A11 = 0; / A12 = 2; / A13 = 15; / A14 = 13; / A15 = 12; / A16 = 14; / static const uint8_t T0 = 4; / T1 = 0; / T2 = 2; / T3 = 15; / T4 = 13; / T5 = 12; / T6 = 14; / static const uint8_t DAC1 = 25; / static const uint8_t DAC2 = 26;"
+  },
+  {
+   "id": "F39",
+   "claim": "The core's default pins are Serial RX 3 and TX 1, Serial1 RX 26 and TX 27, and Serial2 RX 4 and TX 25 on the ESP32.",
+   "value": "UART0 RX 3 / TX 1; UART1 RX 26 / TX 27; UART2 RX 4 / TX 25",
+   "source": "arduino-hardwareserial",
+   "locator": "cores/esp32/HardwareSerial.h lines 152, 176, 201, 227, 257, 265 (CONFIG_IDF_TARGET_ESP32 branches)",
+   "quote": "#define SOC_RX0 (gpio_num_t)3 / #define SOC_TX0 (gpio_num_t)1 / #define RX1 (gpio_num_t)26 / #define TX1 (gpio_num_t)27 / #define RX2 (gpio_num_t)4 / #define TX2 (gpio_num_t)25"
+  },
+  {
+   "id": "F40",
+   "claim": "The core's camera example maps the AI-Thinker board's camera to PWDN 32, no reset pin, XCLK 0, SIOD 26, SIOC 27, Y9-Y2 35, 34, 39, 36, 21, 19, 18, 5, VSYNC 25, HREF 23, PCLK 22, and uses 4 for the flash LED (or 33 for the normal LED).",
+   "value": "PWDN 32; RESET -1; XCLK 0; SIOD 26; SIOC 27; Y9 35; Y8 34; Y7 39; Y6 36; Y5 21; Y4 19; Y3 18; Y2 5; VSYNC 25; HREF 23; PCLK 22; LED 4 (or 33)",
+   "source": "arduino-camera-pins",
+   "locator": "camera_pins.h lines 160-180, block CAMERA_MODEL_AI_THINKER",
+   "quote": "#define PWDN_GPIO_NUM  32 / #define RESET_GPIO_NUM -1 / #define XCLK_GPIO_NUM  0 / #define SIOD_GPIO_NUM  26 / #define SIOC_GPIO_NUM  27 / #define Y9_GPIO_NUM    35 ... #define Y2_GPIO_NUM    5 / #define VSYNC_GPIO_NUM 25 / #define HREF_GPIO_NUM  23 / #define PCLK_GPIO_NUM  22 / // 4 for flash led or 33 for normal led / #define LED_GPIO_NUM   4"
+  },
+  {
+   "id": "F41",
+   "claim": "AI-Thinker's own camera table gives the same camera pins: D0-D7 on 5, 18, 19, 21, 36, 39, 34, 35, XCLK 0, PCLK 22, VSYNC 25, HREF 23, SDA 26, SCL 27, power pin 32.",
+   "value": "D0 5; D1 18; D2 19; D3 21; D4 36; D5 39; D6 34; D7 35; XCLK 0; PCLK 22; VSYNC 25; HREF 23; SDA 26; SCL 27; POWER PIN 32",
+   "source": "esp32cam-spec",
+   "locator": "p3, 管脚定义 (pin definition) table, columns CAM and ESP32",
+   "quote": "CAM ESP32 / D0 PIN5 / D1 PIN18 / D2 PIN19 / D3 PIN21 / D4 PIN36 / D5 PIN39 / D6 PIN34 / D7 PIN35 / XCLK PIN0 / PCLK PIN22 / VSYNC PIN25 / HREF PIN23 / SDA PIN26 / SCL PIN27 / POWER PIN PIN32"
+  },
+  {
+   "id": "F42",
+   "claim": "AI-Thinker's SD table puts the card on CLK 14, CMD 15, DATA0 2, DATA1 4 (shared with the flash LED), DATA2 12 and DATA3 13.",
+   "value": "CLK 14; CMD 15; DATA0 2; DATA1/flash 4; DATA2 12; DATA3 13",
+   "source": "esp32cam-spec",
+   "locator": "p3, 管脚定义 table, columns SD and ESP32",
+   "quote": "SD ESP32 / CLK PIN14 / CMD PIN15 / DATA0 PIN2 / DATA1/闪光灯 PIN4 / DATA2 PIN12 / DATA3 PIN13"
+  },
+  {
+   "id": "F43",
+   "claim": "The core's default I2C and SPI pins and the Serial1 pins are camera lines on this board with no header pad: GPIO21 is CSI_D3, GPIO22 CSI_PCLK, GPIO5 CSI_D0, GPIO23 CSI_HSYNC, GPIO19 CSI_D2, GPIO18 CSI_D1, GPIO26 TWI_SDA and GPIO27 TWI_SCK; GPIO25 (Serial2 TX) is CSI_VSYNC.",
+   "value": "21 CSI_D3; 22 CSI_PCLK; 5 CSI_D0; 23 CSI_HSYNC; 19 CSI_D2; 18 CSI_D1; 26 TWI_SDA; 27 TWI_SCK; 25 CSI_VSYNC",
+   "source": "esp32cam-schematic",
+   "locator": "Module M1 pins 33, 36, 29, 37, 31, 30, 11, 12, 10",
+   "quote": "33 GPIO21 CSI_D3 / 36 GPIO22 CSI_PCLK / 29 GPIO5 CSI_D0 / 37 GPIO23 CSI_HSYNC / 31 GPIO19 CSI_D2 / 30 GPIO18 CSI_D1 / 11 GPIO26 TWI_SDA / 12 GPIO27 TWI_SCK / 10 GPIO25 CSI_VSYNC"
+  },
+  {
+   "id": "F44",
+   "claim": "The other module pins go to the camera (GPIO34, 35, 36, 39 as CSI_D6, D7, D4, D5), the camera power switch (GPIO32 CAM_PWR), the LED (GPIO33), the PSRAM clock (GPIO17) and the PSRAM data (SD0-SD3); module pin 32 is NC.",
+   "value": "GPIO36 CSI_D4; GPIO39 CSI_D5; GPIO34 CSI_D6; GPIO35 CSI_D7; GPIO32 CAM_PWR; GPIO33 LED; GPIO17 PSRAM_CLK; SD0-SD3 to U5; pin 32 NC",
+   "source": "esp32cam-schematic",
+   "locator": "Module M1 pins 4-9, 28, 32 and bottom pins 17-22",
+   "quote": "4 SENSOR_VP CSI_D4 / 5 SENSOR_VN CSI_D5 / 6 GPIO34 CSI_D6 / 7 GPIO35 CSI_D7 / 8 GPIO32 CAM_PWR / 9 GPIO33 LED / 28 GPIO17 PSRAM_CLK / 32 NC / SHD/SD2 SWP/SD3 SCS/CMD SCK/CLK SDO/SD0 SDI/SD1"
+  },
+  {
+   "id": "F45",
+   "claim": "The ESP32 chip's functions on GPIO4 are GPIO4, ADC2_CH0, RTC_GPIO10, TOUCH0, EMAC_TX_ER, HSPIHD, HS2_DATA1, SD_DATA1.",
+   "value": "GPIO4, ADC2_CH0, RTC_GPIO10, TOUCH0, EMAC_TX_ER, HSPIHD, HS2_DATA1, SD_DATA1",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "GPIO4 24 I/O GPIO4, ADC2_CH0, RTC_GPIO10, TOUCH0, EMAC_TX_ER, HSPIHD, HS2_DATA1, SD_DATA1"
+  },
+  {
+   "id": "F46",
+   "claim": "The ESP32 chip's functions on GPIO2 are GPIO2, ADC2_CH2, RTC_GPIO12, TOUCH2, HSPIWP, HS2_DATA0, SD_DATA0.",
+   "value": "GPIO2, ADC2_CH2, RTC_GPIO12, TOUCH2, HSPIWP, HS2_DATA0, SD_DATA0",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "GPIO2 22 I/O GPIO2, ADC2_CH2, RTC_GPIO12, TOUCH2, HSPIWP, HS2_DATA0, SD_DATA0"
+  },
+  {
+   "id": "F47",
+   "claim": "The ESP32 chip's functions on GPIO14 are GPIO14, ADC2_CH6, RTC_GPIO16, TOUCH6, EMAC_TXD2, HSPICLK, HS2_CLK, SD_CLK, MTMS.",
+   "value": "GPIO14, ADC2_CH6, RTC_GPIO16, TOUCH6, EMAC_TXD2, HSPICLK, HS2_CLK, SD_CLK, MTMS",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "MTMS 17 I/O GPIO14, ADC2_CH6, RTC_GPIO16, TOUCH6, EMAC_TXD2, HSPICLK, HS2_CLK, SD_CLK, MTMS"
+  },
+  {
+   "id": "F48",
+   "claim": "The ESP32 chip's functions on GPIO15 are GPIO15, ADC2_CH3, RTC_GPIO13, TOUCH3, EMAC_RXD3, HSPICS0, HS2_CMD, SD_CMD, MTDO.",
+   "value": "GPIO15, ADC2_CH3, RTC_GPIO13, TOUCH3, EMAC_RXD3, HSPICS0, HS2_CMD, SD_CMD, MTDO",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "MTDO 21 I/O GPIO15, ADC2_CH3, RTC_GPIO13, TOUCH3, EMAC_RXD3, HSPICS0, HS2_CMD, SD_CMD, MTDO"
+  },
+  {
+   "id": "F49",
+   "claim": "The ESP32 chip's functions on GPIO13 are GPIO13, ADC2_CH4, RTC_GPIO14, TOUCH4, EMAC_RX_ER, HSPID, HS2_DATA3, SD_DATA3, MTCK.",
+   "value": "GPIO13, ADC2_CH4, RTC_GPIO14, TOUCH4, EMAC_RX_ER, HSPID, HS2_DATA3, SD_DATA3, MTCK",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "MTCK 20 I/O GPIO13, ADC2_CH4, RTC_GPIO14, TOUCH4, EMAC_RX_ER, HSPID, HS2_DATA3, SD_DATA3, MTCK"
+  },
+  {
+   "id": "F50",
+   "claim": "The ESP32 chip's functions on GPIO12 are GPIO12, ADC2_CH5, RTC_GPIO15, TOUCH5, EMAC_TXD3, HSPIQ, HS2_DATA2, SD_DATA2, MTDI.",
+   "value": "GPIO12, ADC2_CH5, RTC_GPIO15, TOUCH5, EMAC_TXD3, HSPIQ, HS2_DATA2, SD_DATA2, MTDI",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "MTDI 18 I/O GPIO12, ADC2_CH5, RTC_GPIO15, TOUCH5, EMAC_TXD3, HSPIQ, HS2_DATA2, SD_DATA2, MTDI"
+  },
+  {
+   "id": "F51",
+   "claim": "The ESP32 chip's functions on GPIO0 are GPIO0, ADC2_CH1, RTC_GPIO11, TOUCH1, EMAC_TX_CLK, CLK_OUT1.",
+   "value": "GPIO0, ADC2_CH1, RTC_GPIO11, TOUCH1, EMAC_TX_CLK, CLK_OUT1",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "GPIO0 23 I/O GPIO0, ADC2_CH1, RTC_GPIO11, TOUCH1, EMAC_TX_CLK, CLK_OUT1,"
+  },
+  {
+   "id": "F52",
+   "claim": "The ESP32 chip's functions on GPIO16 are GPIO16, HS1_DATA4, U2RXD, EMAC_CLK_OUT.",
+   "value": "GPIO16, HS1_DATA4, U2RXD, EMAC_CLK_OUT",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "GPIO16 25 I/O GPIO16, HS1_DATA4, U2RXD, EMAC_CLK_OUT"
+  },
+  {
+   "id": "F53",
+   "claim": "The ESP32 chip's functions on GPIO3 (U0RXD) are GPIO3, U0RXD, CLK_OUT2.",
+   "value": "GPIO3, U0RXD, CLK_OUT2",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "U0RXD 40 I/O GPIO3, U0RXD, CLK_OUT2"
+  },
+  {
+   "id": "F54",
+   "claim": "The ESP32 chip's functions on GPIO1 (U0TXD) are GPIO1, U0TXD, CLK_OUT3, EMAC_RXD2.",
+   "value": "GPIO1, U0TXD, CLK_OUT3, EMAC_RXD2",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15 (row for the chip pin named first in the quote)",
+   "quote": "U0TXD 41 I/O GPIO1, U0TXD, CLK_OUT3, EMAC_RXD2"
+  },
+  {
+   "id": "F55",
+   "claim": "In the chip's pin table, GPIO0, 2, 4 and 12-15 belong to the VDD3P3_RTC power domain, GPIO16 to the VDD_SDIO domain, and GPIO1 and GPIO3 to the VDD3P3_CPU domain.",
+   "value": "RTC: GPIO0, 2, 4, 12, 13, 14, 15; SDIO: GPIO16; CPU: GPIO1, GPIO3",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15: rows grouped under the domain headings VDD3P3_RTC, VDD_SDIO, VDD3P3_CPU",
+   "quote": "VDD3P3_RTC / ... MTMS 17 ... GPIO4 24 / VDD_SDIO / GPIO16 25 ... / VDD3P3_CPU / ... U0RXD 40 ... U0TXD 41"
+  },
+  {
+   "id": "F56",
+   "claim": "GPIO0 (CSI_MCLK) also goes to the camera connector's XCLK pin and has a 10 kΩ pull-up (R19) to 3V3.",
+   "value": "CSI_MCLK to Cam1 pin 12 XCLK1; R19 10K to 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "M1 pin 25 with R19 (zone B2); Cam1 pin 12 (zone A3)",
+   "quote": "25 GPIO0 CSI_MCLK IO0 / R19 10K 3V3 / 12 XCLK1 CSI_MCLK"
+  },
+  {
+   "id": "F57",
+   "claim": "GPIO4 (HS2_DATA1) drives the flash LED through transistor Q1 (S8050, base resistor R13 1 kΩ, R12 10 kΩ to ground), goes to the microSD socket's DATA1 pin, and has a 47 kΩ pull-up (R11).",
+   "value": "Q1 S8050 base via R13 1K from HS2_DATA1; R12 10K; SD1 pin 8 DATA1; R11 47K to 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "Flash LED block (zone D1-D2); SD1 block (zone B4)",
+   "quote": "LED_FLASH1 / Q1 S8050 / R13 1K HS2_DATA1 / R12 10K / R11 47K HS2_DATA1 8 DATA1"
+  },
+  {
+   "id": "F58",
+   "claim": "The flash LED's + side is on 3V3 and its - side on Q1's collector, so GPIO4 high switches it on through Q1.",
+   "value": "LED_FLASH1 pin 1 (+) to 3V3; pin 2 (-) to Q1 collector; Q1 emitter to GND",
+   "source": "esp32cam-schematic",
+   "locator": "Flash LED block, zone D1",
+   "quote": "3V3 1 + LED_FLASH1 - 2 / Q1 S8050 / LED_FLASH"
+  },
+  {
+   "id": "F59",
+   "claim": "GPIO2 (HS2_DATA0) goes to the microSD socket's DATA0 pin and has a 47 kΩ pull-up (R10) to 3V3.",
+   "value": "SD1 pin 7 DATA0; R10 47K to 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "SD1 block, zone B4",
+   "quote": "R10 47K HS2_DATA0 7 DATA0"
+  },
+  {
+   "id": "F60",
+   "claim": "GPIO14 (HS2_CLK) goes to the microSD socket's CLK pin, with no pull-up.",
+   "value": "SD1 pin 5 CLK",
+   "source": "esp32cam-schematic",
+   "locator": "SD1 block, zone B4",
+   "quote": "HS2_CLK 5 CLK"
+  },
+  {
+   "id": "F61",
+   "claim": "GPIO15 (HS2_CMD) goes to the microSD socket's CMD pin and has a 47 kΩ pull-up (R9).",
+   "value": "SD1 pin 3 CMD; R9 47K to 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "SD1 block, zone B4",
+   "quote": "R9 47K HS2_CMD 3 CMD"
+  },
+  {
+   "id": "F62",
+   "claim": "GPIO13 (HS2_DATA3) goes to the microSD socket's CD/DATA3 pin and has a 47 kΩ pull-up (R8).",
+   "value": "SD1 pin 2 CD/DATA3; R8 47K to 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "SD1 block, zone B4",
+   "quote": "R8 47K HS2_DATA3 2 CD/DATA3"
+  },
+  {
+   "id": "F63",
+   "claim": "GPIO12 (HS2_DATA2) goes to the microSD socket's DATA2 pin; its pull-up position R7 is marked NC (not fitted).",
+   "value": "SD1 pin 1 DATA2; R7 'NC'",
+   "source": "esp32cam-schematic",
+   "locator": "SD1 block, zone B4 (checked on a rendered crop)",
+   "quote": "3V3 R7 NC HS2_DATA2 1 DATA2"
+  },
+  {
+   "id": "F64",
+   "claim": "GPIO16 (U2RXD, net IO16) goes to the PSRAM chip's CS# pin and has a 10 kΩ pull-up (R5) to 3V3.",
+   "value": "U5 pin 1 CS# = IO16; R5 10K to 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "PSRAM block U5, zone C3",
+   "quote": "3V3 R5 10K IO16 1 CS# / U5 PSRAM"
+  },
+  {
+   "id": "F65",
+   "claim": "The P1 pin 4 (VCC) joins two 0 Ω links: R1 to 3V3 and R2 to 5V.",
+   "value": "R1 0R to 3V3; R2 0R to 5V",
+   "source": "esp32cam-schematic",
+   "locator": "Below symbol P1, zone A3-B3",
+   "quote": "R1 0R 3V3 / R2 0R 5V"
+  },
+  {
+   "id": "F66",
+   "claim": "The 5V net feeds regulator U2 (AMS1117) input pin 3, whose output pin 2 is the 3V3 net; C5 10 µF sits on the input and C4 100 µF and C10 10 µF on the output.",
+   "value": "5V -> U2 IN (3); U2 OUT (2) -> 3V3; C5 10uF; C4 100uF; C10 10uF",
+   "source": "esp32cam-schematic",
+   "locator": "Regulator block, zone C1-C2",
+   "quote": "5V 3 IN U2 AMS1117 OUT 2 3V3 / C5 10uF / C4 100uF / C10 10uF"
+  },
+  {
+   "id": "F67",
+   "claim": "The reset key K1 pulls E32_RST (the module's CHP_PU enable pin) to GND; R6 10 kΩ pulls it up and C7 0.1 µF holds it at power-up.",
+   "value": "K1 KEY: E32_RST to GND; R6 10K pull-up; C7 0.1uF",
+   "source": "esp32cam-schematic",
+   "locator": "Key block zone C4; M1 pin 3",
+   "quote": "K1 KEY / R6 10K / E32_RST / C7 0.1uF / 3 CHP_PU E32_RST"
+  },
+  {
+   "id": "F68",
+   "claim": "The board's own LED (LED1) runs from 3V3 through R4 1 kΩ to the LED net on GPIO33, with its anode toward 3V3, so it lights when GPIO33 is driven low.",
+   "value": "3V3 - R4 1K - LED1 anode; cathode - LED net - GPIO33 (M1 pin 9)",
+   "source": "esp32cam-schematic",
+   "locator": "LED1 block zone C2 (symbol direction checked on a rendered crop); M1 pin 9",
+   "quote": "3V3 R4 1K LED1 LED / 9 GPIO33 LED"
+  },
+  {
+   "id": "F69",
+   "claim": "GPIO32 (CAM_PWR) drives the gate of P-MOS Q2 through R15 1 kΩ (R14 10 kΩ pulls the gate to 3V3); Q2 switches 3V3 to the camera regulators U1 XC6206-2.8V (CSI_2.8V) and U3 XC6206-1.2V (CSI_1.2V).",
+   "value": "Q2 P-MOS; R15 1K from CAM_PWR; R14 10K; U1 XC6206-2.8V -> CSI_2.8V; U3 XC6206-1.2V -> CSI_1.2V",
+   "source": "esp32cam-schematic",
+   "locator": "Camera power block, zone C2-C3",
+   "quote": "Q2 P-MOS / R14 10K / R15 1K CAM_PWR / U1 XC6206-2.8V CSI_2.8V / U3 XC6206-1.2V CSI_1.2V"
+  },
+  {
+   "id": "F70",
+   "claim": "The camera connector Cam1 has 24 pins plus two mounting pads: Y2-Y9 on CSI_D0-D7, PCLK, XCLK1 (CSI_MCLK), HREF (CSI_HSYNC), VSYNC, SIO_C/SIO_D (TWI_SCK/TWI_SDA), RESET (CAM_RST, held by R16 4.7 kΩ and C12), PWDN to GND through R3 1 kΩ, and supplies DOVDD 3V3, DVDD CSI_1.2V, AVDD CSI_2.8V.",
+   "value": "Cam1 Cam_Connector, pins 1-24 + Pad1/Pad2",
+   "source": "esp32cam-schematic",
+   "locator": "Symbol Cam1, zone A3-B3 (checked on a rendered crop)",
+   "quote": "Cam1 Cam_Connector / 6 Y2 CSI_D0 / 12 XCLK1 CSI_MCLK / 14 DOVDD 3V3 / 15 DVDD CSI_1.2V / 16 HREF CSI_HSYNC / 17 PWDN R3 1K / 18 VSYNC CSI_VSYNC / 19 RESET CAM_RST / 20 SIO_C TWI_SCK / 21 AVDD CSI_2.8V / 22 SIO_D TWI_SDA / 24 NC / 25 Pad1 / 26 Pad2"
+  },
+  {
+   "id": "F71",
+   "claim": "The PSRAM U5 is an 8-pin part named only 'PSRAM': CS# on IO16, SCLK on PSRAM_CLK, data on SD0-SD3, VDD on 3V3.",
+   "value": "U5 PSRAM: 1 CS# IO16; 2 SO/SIO1 SD0; 3 SIO2 SD3; 4 VSS; 5 SI/SIO0 SD1; 6 SCLK PSRAM_CLK; 7 SIO3 SD2; 8 VDD 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "PSRAM block, zone C3",
+   "quote": "U5 PSRAM / 1 CS# IO16 / 2 SO/SIO1 SD0 / 3 SIO2 SD3 / 4 VSS / 5 SI/SIO0 SD1 / 6 SCLK PSRAM_CLK / 7 SIO3 SD2 / 8 VDD"
+  },
+  {
+   "id": "F72",
+   "claim": "The microSD socket SD1 is a 'Micro SD Socket' (Micro SD TF) with 9 signal pins and 4 shell pads; its VDD is 3V3.",
+   "value": "SD1 Micro SD Socket, pins 1-9 + PAD 10-13; pin 4 VDD = 3V3",
+   "source": "esp32cam-schematic",
+   "locator": "SD1 block, zone B4",
+   "quote": "SD1 Micro SD Socket / Micro SD TF / 4 VDD 3V3 / 6 VSS / 9 SD / PAD PAD PAD PAD"
+  },
+  {
+   "id": "F73",
+   "claim": "The I2C lines to the camera (TWI_SCK, TWI_SDA) have 4.7 kΩ pull-ups (R17, R18) to 3V3.",
+   "value": "R17 4.7K TWI_SCK; R18 4.7K TWI_SDA",
+   "source": "esp32cam-schematic",
+   "locator": "Zone C3",
+   "quote": "TWI_SCK R17 4.7K 3V3 / TWI_SDA R18 4.7K"
+  },
+  {
+   "id": "F74",
+   "claim": "AI-Thinker says the supply must give at least 5 V and 2 A, or the picture may show lines.",
+   "value": "At least 5 V 2 A",
+   "source": "esp32cam-wiki",
+   "locator": "Note section (#note), item 1",
+   "quote": "1. Please make sure that the input power of the module is at least 5V 2A, otherwise the picture may have water lines."
+  },
+  {
+   "id": "F75",
+   "claim": "AI-Thinker says GPIO32 switches the camera's power, and must be pulled low while the camera works.",
+   "value": "GPIO32 low = camera on",
+   "source": "esp32cam-wiki",
+   "locator": "Note section, item 2",
+   "quote": "2. The ESP32 GPIO32 pin controls the camera power. When the camera is working, please pull GPIO32 low."
+  },
+  {
+   "id": "F76",
+   "claim": "AI-Thinker says IO0 is the camera's XCLK and must be left unconnected, not tied high or low, in use.",
+   "value": "Leave IO0 floating",
+   "source": "esp32cam-wiki",
+   "locator": "Note section, item 3",
+   "quote": "3. Since IO0 is connected to the camera XCLK, please leave IO0 in the air when using it, and do not connect it to high or low level."
+  },
+  {
+   "id": "F77",
+   "claim": "AI-Thinker says the board ships with factory firmware and offers no separate download of it.",
+   "value": "Factory firmware, no download",
+   "source": "esp32cam-wiki",
+   "locator": "Note section, item 4",
+   "quote": "4. The default firmware is already included in the factory, and no additional download is provided. Please be careful if you need to re-burn other firmware."
+  },
+  {
+   "id": "F78",
+   "claim": "The ESP32's strapping pins are GPIO0 (default pull-up), GPIO2 (pull-down), MTDI/GPIO12 (pull-down), MTDO/GPIO15 (pull-up) and GPIO5 (pull-up); they are sampled at reset.",
+   "value": "GPIO0 up 1; GPIO2 down 0; MTDI down 0; MTDO up 1; GPIO5 up 1",
+   "source": "esp32-datasheet",
+   "locator": "Section 3 Boot Configurations, Table 3-1 Default Configuration of Strapping Pins, p. 22",
+   "quote": "GPIO0 Pull-up 1 / GPIO2 Pull-down 0 / MTDI Pull-down 0 / MTDO Pull-up 1 / GPIO5 Pull-up 1"
+  },
+  {
+   "id": "F79",
+   "claim": "GPIO0 and GPIO2 both low at reset select download mode; GPIO0 high selects normal boot from flash.",
+   "value": "SPI Boot: GPIO0 1, GPIO2 any; Joint Download Boot: GPIO0 0, GPIO2 0",
+   "source": "esp32-datasheet",
+   "locator": "Section 3.1, Table 3-3 Chip Boot Mode Control, p. 23",
+   "quote": "SPI Boot Mode 1 Any value / Joint Download Boot Mode 2 0 0"
+  },
+  {
+   "id": "F80",
+   "claim": "GPIO12 (MTDI) high at reset makes the chip power its flash at 1.8 V instead of 3.3 V.",
+   "value": "MTDI 0 = 3.3 V (default); MTDI 1 = 1.8 V",
+   "source": "esp32-datasheet",
+   "locator": "Section 3.2 Internal LDO (VDD_SDIO) Voltage Control, p. 24",
+   "quote": "MTDI = 0 (by default), VDD_SDIO pin is powered directly from VDD3P3_RTC. Typically this voltage is 3.3 V. ... MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO."
+  },
+  {
+   "id": "F81",
+   "claim": "esptool's guide: the ESP32 enters the serial bootloader when GPIO0 is held low on reset, and GPIO2 must be floating or low for that.",
+   "value": "GPIO0 low at reset = bootloader; GPIO2 floating or low",
+   "source": "esptool-boot-mode",
+   "locator": "#gpio0 and #gpio2",
+   "quote": "The ESP32 will enter the serial bootloader when GPIO0 is held low on reset. Otherwise it will run the program in flash. / GPIO2 must also be either left unconnected/floating, or driven Low, in order to enter the serial bootloader."
+  },
+  {
+   "id": "F82",
+   "claim": "esptool's guide: GPIO12 driven high may stop flashing or booting with 3.3 V flash; GPIO15 driven low silences boot messages.",
+   "value": "GPIO12 high: 1.8 V flash, brownout; GPIO15 low: no boot log",
+   "source": "esptool-boot-mode",
+   "locator": "#other-pins table",
+   "quote": "12 (MTDI) | If driven High, flash voltage (VDD_SDIO) is 1.8V not default 3.3V. Has internal pull-down, so unconnected = Low = 3.3V. May prevent flashing and/or booting if 3.3V flash is used and this pin is pulled high, causing the flash to brownout. / 15 (MTDO) | If driven Low, silences boot messages printed by the ROM bootloader."
+  },
+  {
+   "id": "F83",
+   "claim": "esptool's guide: on hardware without the USB-serial DTR/RTS lines wired to GPIO0 and EN, pull GPIO0 down while resetting to enter download mode.",
+   "value": "Manual download mode: GPIO0 low during reset",
+   "source": "esptool-boot-mode",
+   "locator": "#manual-bootloader",
+   "quote": "Your hardware does not have the DTR and RTS lines connected to GPIO0 and EN (CHIP_PU) ... For other types of hardware, try pulling GPIO0 down."
+  },
+  {
+   "id": "F84",
+   "claim": "ESP-IDF: when GPIO2 is pulled high for an SD card, download mode cannot be entered, because GPIO2 must then be low.",
+   "value": "GPIO2 pull-up blocks download mode",
+   "source": "idf-sd-pullup",
+   "locator": "#download-mode-not-working-minor-issue",
+   "quote": "When the GPIO2 pin is pulled high in accordance with the SD pull-up requirements, you can not enter download mode because GPIO2 is a bootstrapping pin which in this case must be pulled low."
+  },
+  {
+   "id": "F85",
+   "claim": "ESP-IDF: on boards with 3.3 V flash powered by the internal regulator, GPIO12 must be low at reset, which conflicts with an SD DAT2 pull-up.",
+   "value": "GPIO12 must be low at reset with 3.3 V flash; incompatible with a DAT2 pull-up",
+   "source": "idf-sd-pullup",
+   "locator": "#mtdi-strapping-pin",
+   "quote": "On boards using the internal regulator and a 3.3 V flash chip, GPIO12 must be pulled low at reset. This is incompatible with the SD card operation."
+  },
+  {
+   "id": "F86",
+   "claim": "ESP-IDF: ADC2 pins cannot be used while Wi-Fi is on.",
+   "value": "ADC2 unusable with Wi-Fi",
+   "source": "idf-gpio",
+   "locator": "GPIO Summary > Note (#gpio-summary), bullet ADC2",
+   "quote": "ADC2: ADC2 pins cannot be used when Wi-Fi is used."
+  },
+  {
+   "id": "F87",
+   "claim": "ESP-IDF: GPIO16 and GPIO17 are usually connected to the module's flash or PSRAM and should not be used for other purposes.",
+   "value": "GPIO16-17 reserved for PSRAM",
+   "source": "idf-gpio",
+   "locator": "GPIO Summary > Note, bullet SPI0/1",
+   "quote": "SPI0/1: GPIO6-11 and GPIO16-17 are usually connected to the SPI flash and PSRAM integrated on the module and therefore should not be used for other purposes."
+  },
+  {
+   "id": "F88",
+   "claim": "ESP-IDF: TXD and RXD are usually used for flashing and debugging.",
+   "value": "GPIO1/GPIO3 used for upload and serial monitor",
+   "source": "idf-gpio",
+   "locator": "GPIO Summary > Note, bullet TXD & RXD",
+   "quote": "TXD & RXD are usually used for flashing and debugging."
+  },
+  {
+   "id": "F89",
+   "claim": "ESP-IDF: GPIO12-15 are usually used for JTAG debugging.",
+   "value": "GPIO12-15 JTAG",
+   "source": "idf-gpio",
+   "locator": "GPIO Summary > Note, bullet JTAG",
+   "quote": "JTAG: GPIO12-15 are usually used for inline debug."
+  },
+  {
+   "id": "F90",
+   "claim": "ESP-IDF: any peripheral output signal, PWM included, can be routed to any IO pin through the GPIO matrix.",
+   "value": "Outputs routable to any GPIO",
+   "source": "idf-gpio",
+   "locator": "Overview paragraph above the GPIO Summary table",
+   "quote": "peripheral input signals can be from any IO pins, and peripheral output signals can be routed to any IO pins."
+  },
+  {
+   "id": "F91",
+   "claim": "The ESP32 datasheet wires an off-package PSRAM's CE# to GPIO16 and its SCLK to GPIO17, and asks for a pull-up on GPIO16 when it is the PSRAM chip select.",
+   "value": "PSRAM CE# = GPIO16, SCLK = GPIO17; pull-up on GPIO16",
+   "source": "esp32-datasheet",
+   "locator": "Section 2.6, Table 2-6 (cont'd) and Note 2, pp. 20-21",
+   "quote": "SD_CLK/GPIO17 SCLK / GPIO16 CE# / 2. If GPIO16 is used to connect to PSRAM's CE# signal, please add a pull-up resistor at the GPIO16 pin."
+  },
+  {
+   "id": "F92",
+   "claim": "ESP-FAQ: GPIO16 and GPIO17 are saved for PSRAM if there is any; GPIO1 and GPIO3 are UART0's TX and RX.",
+   "value": "GPIO16/17 for PSRAM; GPIO1/3 UART0",
+   "source": "esp-faq-hardware",
+   "locator": "#what-should-be-noted-when-i-configure-the-pins-of-esp32, Note",
+   "quote": "GPIO1 and GPIO3 are the TX and RX pins for UART0, which cannot be configured. / GPIO16 and GPIO17 are saved for PSRAM if there is any."
+  },
+  {
+   "id": "F93",
+   "claim": "ESP32 GPIO34-39 are input only, with no output driver or internal pull resistors.",
+   "value": "GPIO34-39 input only",
+   "source": "esp32-datasheet",
+   "locator": "Appendix A.1, Table 6-1 Notes on ESP32 Pin Lists, note 2, p. 61",
+   "quote": "GPIO pins 34-39 are input-only. These pins do not feature an output driver or internal pull-up/pull-down circuitry."
+  },
+  {
+   "id": "F94",
+   "claim": "ESP-IDF: the ESP32 can use up to 4 MB of virtual addresses for external PSRAM.",
+   "value": "Up to 4 MB PSRAM mapped",
+   "source": "idf-external-ram",
+   "locator": "#introduction",
+   "quote": "ESP32 has the ability to use up to 4 MB of virtual addresses for external PSRAM (pseudo-static RAM) memory."
+  },
+  {
+   "id": "F95",
+   "claim": "AI-Thinker gives the board's supply range as 4.75 to 5.25 V.",
+   "value": "4.75-5.25 V",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 供电范围",
+   "quote": "供电范围 4.75-5.25V"
+  },
+  {
+   "id": "F96",
+   "claim": "AI-Thinker gives the board's current as 180 mA at 5 V with the flash LED off and 310 mA with the flash at full brightness.",
+   "value": "180 mA @ 5 V flash off; 310 mA @ 5 V flash max",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 功耗",
+   "quote": "关闭闪光灯:180mA@5V / 开启闪光灯并且亮度调到最大:310mA@5V"
+  },
+  {
+   "id": "F97",
+   "claim": "AI-Thinker gives the board's sleep currents at 5 V: deep sleep from 6 mA, modem sleep from 20 mA, light sleep from 6.7 mA.",
+   "value": "Deep-sleep 6 mA; Modem-sleep 20 mA; Light-sleep 6.7 mA (all @5 V)",
+   "source": "esp32cam-spec",
+   "locator": "p2 specification table, row 功耗",
+   "quote": "Deep-sleep:最低功耗可以达到 6mA@5V / Moderm-sleep:最低可达到 20mA@5V / Light-sleep:最低可达到 6.7mA@5V"
+  },
+  {
+   "id": "F98",
+   "claim": "ESP-FAQ: ESP GPIOs tolerate at most 3.6 V; above that a voltage divider is needed.",
+   "value": "3.6 V",
+   "source": "esp-faq-hardware",
+   "locator": "#what-is-the-voltage-tolerance-of-gpios-of-esp-chips",
+   "quote": "The voltage tolerance of GPIO is 3.6 V. If the voltage exceeds 3.6 V, please add a voltage divider to protect GPIO pins from damage."
+  },
+  {
+   "id": "F99",
+   "claim": "ESP32 absolute maximum ratings: supply pins -0.3 to 3.6 V; cumulative IO output current 1200 mA.",
+   "value": "VDD -0.3 to 3.6 V; Ioutput 1200 mA",
+   "source": "esp32-datasheet",
+   "locator": "Section 5.1, Table 5-1 Absolute Maximum Ratings, p. 51",
+   "quote": "VDDA, VDD3P3, VDD3P3_RTC, VDD3P3_CPU, VDD_SDIO Allowed input voltage −0.3 3.6 V / Ioutput1 Cumulative IO output current — 1200 mA"
+  },
+  {
+   "id": "F100",
+   "claim": "ESP32 per-pin drive at 3.3 V: about 40 mA source in the VDD3P3_CPU and VDD3P3_RTC domains, 20 mA in the VDD_SDIO domain, and 28 mA sink; source current falls as more pins source at once.",
+   "value": "IOH 40 mA (CPU, RTC domains), 20 mA (SDIO domain); IOL 28 mA; all typical",
+   "source": "esp32-datasheet",
+   "locator": "Section 5.3, Table 5-3 DC Characteristics (3.3 V, 25 °C) and notes 2-3, p. 52",
+   "quote": "VDD3P3_CPU power domain 1, 2 — 40 — mA / VDD3P3_RTC power domain 1, 2 — 40 — mA / VDD_SDIO power domain 1, 3 — 20 — mA / IOL ... — 28 — mA / per-pin current sourced in the same domain is gradually reduced from around 40 mA to around 29 mA"
+  },
+  {
+   "id": "F101",
+   "claim": "ESP32 input thresholds at 3.3 V: high above 0.75 x VDD, low below 0.25 x VDD; internal pull resistors about 45 kΩ.",
+   "value": "VIH min 0.75 VDD; VIL max 0.25 VDD; RPU/RPD 45 kΩ",
+   "source": "esp32-datasheet",
+   "locator": "Table 5-3, p. 52",
+   "quote": "VIH High-level input voltage 0.75 × VDD — VDD + 0.3 V / VIL Low-level input voltage −0.3 — 0.25 × VDD V / RP U Resistance of internal pull-up resistor — 45 — kΩ"
+  },
+  {
+   "id": "F102",
+   "claim": "The ESP-32S module's limit and recommended supply is 3.0 to 3.6 V, and it asks for a supply able to give more than 500 mA.",
+   "value": "3.0-3.6 V; >500 mA",
+   "source": "esp32-s-spec",
+   "locator": "Table 1.1 row 供电范围 (p5); 极限参数 table (p8)",
+   "quote": "供电范围 供电电压 3.0V ~ 3.6V，供电电流 >500mA / 极限参数 ... 供电电压 IPC/JEDEC J-STD-020 +3.0~+3.6 V"
+  },
+  {
+   "id": "F103",
+   "claim": "The AMS1117 regulator is rated for 1 A output and a 15 V absolute maximum input, with at most 1.3 V dropout.",
+   "value": "1 A; 15 V abs max input; dropout ≤1.3 V",
+   "source": "ams1117-datasheet",
+   "locator": "p1 Features and General Description; p2 Absolute Maximum Ratings",
+   "quote": "Output Current of  1A / The dropout voltage of the device is guaranteed maximum 1.3V / Input Voltage               15V"
+  },
+  {
+   "id": "F104",
+   "claim": "In AMS's ordering table, 'AMS1117' with no suffix is the adjustable SOT-223 version; the 3.3 V fixed SOT-223 part is AMS1117-3.3.",
+   "value": "AMS1117 = adjustable; AMS1117-3.3 = 3.3 V fixed",
+   "source": "ams1117-datasheet",
+   "locator": "p1 Ordering Information, SOT-223 column",
+   "quote": "TO-252 SOT-223 8L SOIC / AMS1117CD  AMS1117  AMS1117CS / AMS1117CD-3.3  AMS1117-3.3  AMS1117CS-3.3"
+  },
+  {
+   "id": "F105",
+   "claim": "The ESP-32S module measures 18.0 x 25.5 x 3.0 mm (±0.2 mm) and is an SMD-38 part.",
+   "value": "18.0 x 25.5 x 3.0 mm; SMD-38",
+   "source": "esp32-s-spec",
+   "locator": "p4, Table 1.1 主要参数说明, rows 封装 and 尺寸",
+   "quote": "封装 SMD-38 / 尺寸 18.0*25.5*3.0（±0.2）mm"
+  },
+  {
+   "id": "F106",
+   "claim": "The maker's pin picture shows the regulator body printed 'SOT-223' and the 8-pin memory chip printed 'SO8W'.",
+   "value": "Regulator package SOT-223; memory chip SO8W",
+   "source": "esp32cam-pin-picture",
+   "locator": "Render, lower half of the module face, between RST and the right pin column",
+   "quote": "SOT-223 / SO8W"
+  },
+  {
+   "id": "F107",
+   "claim": "The maker's pin picture shows the board's reset button printed 'RST' and its LED printed 'LED1' with a '+' mark.",
+   "value": "RST button; LED1",
+   "source": "esp32cam-pin-picture",
+   "locator": "Render, lower left and centre of the module face",
+   "quote": "RST / LED1 / +"
+  },
+  {
+   "id": "F108",
+   "claim": "The left-hand render shows the module face: shield marked 'ESP32-S Ai-Thinker', an antenna socket beside the printed antenna, an orange capacitor marked 'Case B', LED1, a SOT-223 regulator, an SO8W chip and the RST button.",
+   "value": "Module face parts as listed",
+   "source": "esp32cam-photo",
+   "locator": "Left-hand render",
+   "quote": "ESP32-S / Ai-Thinker / FCC ID: 2AHMR-ESP32S / WiFi+BT SoC Inside / Case B / LED1 / SOT-223 / SO8W / RST"
+  },
+  {
+   "id": "F109",
+   "claim": "The right-hand render shows the other face: the microSD socket at the 5V/3V3 end, the camera ribbon connector across the middle, the flash LED near the U0T/GND corner, and 'ESP32-CAM' printed near the antenna end.",
+   "value": "microSD face parts as listed",
+   "source": "esp32cam-photo",
+   "locator": "Right-hand render",
+   "quote": "[microSD socket] / [FPC connector] / [flash LED, '- +'] / ESP32-CAM"
+  },
+  {
+   "id": "F110",
+   "claim": "The OV2640 named by the wiki is a 2.0 megapixel (UXGA, 1600 x 1200) camera sensor; its core needs 1.3 V ±5 %, analog 2.5-3.0 V, I/O 1.7-3.3 V.",
+   "value": "UXGA 1600 x 1200, 2.0 MP; core 1.3 V ±5 %; analog 2.5-3.0 V; I/O 1.7-3.3 V",
+   "source": "ov2640-datasheet",
+   "locator": "p1 title and Key Specifications table (read from a render; no text layer)",
+   "quote": "OV2640 Color CMOS UXGA (2.0 MegaPixel) CameraChip / Array Size UXGA 1600 x 1200 / Power Supply Core 1.3VDC ± 5% / Analog 2.5 ~ 3.0VDC / I/O 1.7V to 3.3V"
+  },
+  {
+   "id": "F111",
+   "claim": "AI-Thinker's image-rate test used an OV2640 camera with a 20 MHz XCLK, sending pictures over Wi-Fi to a browser.",
+   "value": "OV2640, XCLK 20 MHz",
+   "source": "esp32cam-spec",
+   "locator": "p3, note under the image output table",
+   "quote": "测试环境：摄像头型号：OV2640 XCLK:20MHz,模块通过 WiFi 传输图片到电脑浏览器"
+  },
+  {
+   "id": "F112",
+   "claim": "The specification's top-view drawing gives the board 27 mm wide and 40 mm long, with the antenna end at the top.",
+   "value": "27 x 40 mm",
+   "source": "esp32cam-spec",
+   "locator": "p1 dimension drawing (embedded image 665 x 797 px): bottom dimension and left outer dimension",
+   "quote": "27 (mm) / 40 (mm) / ANT"
+  },
+  {
+   "id": "F113",
+   "claim": "The drawing puts the two pin rows 22.86 mm apart, centre to centre, with 2.54 mm between pins.",
+   "value": "Rows 22.86 mm apart; pitch 2.54 mm",
+   "source": "esp32cam-spec",
+   "locator": "p1 dimension drawing: dimension between the row centres, and the right-hand pitch dimension",
+   "quote": "22.86 (mm) / 2.54 (mm)"
+  },
+  {
+   "id": "F114",
+   "claim": "The drawing puts the centre of the last pins (5V and 3V3) 4.58 mm from the edge away from the antenna.",
+   "value": "4.58 mm",
+   "source": "esp32cam-spec",
+   "locator": "p1 dimension drawing, lower right dimension",
+   "quote": "4.58 (mm)"
+  },
+  {
+   "id": "F115",
+   "claim": "The drawing marks the antenna area as the last 6.218 mm at the top, with 33.782 mm from the other edge to the antenna line.",
+   "value": "Antenna area 6.218 mm; 33.782 mm to the antenna line",
+   "source": "esp32cam-spec",
+   "locator": "p1 dimension drawing, upper right and left inner dimensions",
+   "quote": "6.218 (mm) / 33.782 (mm) / ANT"
+  },
+  {
+   "id": "F116",
+   "claim": "The AI-Thinker wiki states that, except where noted, its content is licensed CC Attribution 4.0 International.",
+   "value": "CC BY 4.0 (wiki content)",
+   "source": "esp32cam-wiki",
+   "locator": "Page footer",
+   "quote": "除额外注明的地方外，本维基上的内容按下列许可协议发布： CC Attribution 4.0 International"
+  },
+  {
+   "id": "F117",
+   "claim": "The ESP32-CAM specification states All Rights Reserved.",
+   "value": "All Rights Reserved",
+   "source": "esp32cam-spec",
+   "locator": "Footer of every page",
+   "quote": "Copyright © 2017 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved"
+  },
+  {
+   "id": "F118",
+   "claim": "The ESP32-S module specification states All Rights Reserved and grants no licence to any intellectual property.",
+   "value": "All Rights Reserved; no licence granted",
+   "source": "esp32-s-spec",
+   "locator": "Footer of every page; p2 免责申明和版权公告",
+   "quote": "Copyright © 2019 Shenzhen Ai-Thinker Technology Co., Ltd All Rights Reserved / 本文档在此未以禁止反言或其他方式授予任何知识产权使⽤许可"
+  },
+  {
+   "id": "F119",
+   "claim": "The ESP32_CAM schematic carries no licence or copyright text.",
+   "value": "No licence text (treat as all rights reserved)",
+   "source": "esp32cam-schematic",
+   "locator": "Whole sheet, title block",
+   "quote": "Title ESP32_CAM / Size A4 / Number / Revision 1.6 / Date: 2018/1/30 / Sheet of / File: ... / Drawn By:"
+  },
+  {
+   "id": "F120",
+   "claim": "AI-Thinker's new documentation site is released under the MIT License (site footer, 2026 capture).",
+   "value": "MIT (new site)",
+   "source": "aithinker-docs-2026",
+   "locator": "Page footer",
+   "quote": "Released under the MIT License. Build Time 2026-09-30 17:31:25 / Copyright@ 2025 深圳市安信可科技有限公司"
+  },
+  {
+   "id": "F121",
+   "claim": "The arduino-esp32 repository is licensed under the GNU Lesser General Public License 2.1.",
+   "value": "LGPL-2.1",
+   "source": "arduino-esp32-licence",
+   "locator": "LICENSE.md lines 1-3",
+   "quote": "### GNU LESSER GENERAL PUBLIC LICENSE / Version 2.1, February 1999"
+  },
+  {
+   "id": "F122",
+   "claim": "Espressif's ESP32 datasheet grants no licence and is all rights reserved.",
+   "value": "All rights reserved",
+   "source": "esp32-datasheet",
+   "locator": "Disclaimer and Copyright Notice, p. 78",
+   "quote": "No licenses express or implied, by estoppel or otherwise, to any intellectual property rights are granted herein. / Copyright © 2026 Espressif Systems (Shanghai) Co., Ltd. All rights reserved."
+  },
+  {
+   "id": "F123",
+   "claim": "The OV2640 datasheet is marked proprietary to OmniVision.",
+   "value": "Proprietary to OmniVision Technologies",
+   "source": "ov2640-datasheet",
+   "locator": "p1 footer",
+   "quote": "Version 1.8, April 14, 2006 / Proprietary to OmniVision Technologies"
+  },
+  {
+   "id": "F124",
+   "claim": "ESP-IDF: when an SD card runs in SPI mode or 1-bit SD mode, the CMD and DAT0-DAT3 lines of the SD bus must be pulled up by 10 kΩ resistors.",
+   "value": "CMD and DAT0-DAT3: 10 kΩ pull-ups required (SPI or 1-bit SD mode)",
+   "source": "idf-sd-pullup",
+   "locator": "Second paragraph under the page title (#sd-pull-up-requirements), above #overview-of-compatibility",
+   "quote": "When an SD card is operating in SPI mode or 1-bit SD mode, the CMD and DATA (DAT0 - DAT3) lines of the SD bus must be pulled up by 10 kΩ resistors."
+  },
+  {
+   "id": "F125",
+   "claim": "The 5V pin (P2 pin 8) is wired straight to regulator U2's input pin 3, with only C5 10 µF to GND beside it; the 5V net reaches nothing else but link R2, and it has no protection diode or fuse: no part on the sheet has a D or F designator, and the only diodes on the sheet are the LEDs LED1 and LED_FLASH1, both fed from 3V3 and not on the 5V net, so no part stands between the 5V pin and the regulator.",
+   "value": "P2 pin 8 -> U2 AMS1117 IN (3), C5 10uF to GND, R2 link; no D or F part; no diode on the 5V net",
+   "source": "esp32cam-schematic",
+   "locator": "Regulator block, zone C1 (U2, C5); header P2 pin 8 (5V port), zone A4; the 5V port under link R2, zone B3 (on the B4 line; R2 sits on the A3/A4/B3/B4 corner); LED1 with R4 from 3V3, zone C2; LED_FLASH1 from 3V3 to Q1, zone D1; designators of the whole sheet (no D or F parts)",
+   "quote": "5V 3 IN U2 AMS1117 / C5 10uF / P2 Header 8: 8 5V / R2 0R 5V / 3V3 R4 1K LED1 LED / 3V3 1 LED_FLASH1 LED_FLASH 2 Q1 S8050"
+  }
+ ],
+ "conflictsBetweenSources": [
+  "Board length. esp32cam-spec p2 table (row 尺寸) and esp32cam-wiki overview say 27*40.5*4.5 mm; the dimensioned drawing on esp32cam-spec p1 says 27 x 40 mm, and a pixel check of that drawing agrees (outline 467 x 692 px at 17.29 px/mm = 27.0 x 40.0 mm, scaled by the 2.54 mm pitch). The page's outline follows the drawing (partial-makers Pitfall 8: geometry comes from the drawing; the other value is a conflict). 4.5 mm is the overall height, which the drawing does not give.",
+  "Pin numbering. esp32cam-schematic numbers each header 1-8 with pin 1 at the antenna end (P1: GND ... 3V3; P2: HS2_DATA1 ... 5V). esp32cam-spec p4 minimal-system diagram numbers all 16 pins round the board (1 IO4 ... 8 5V, 9 3V3 ... 16 GND), and the esp32cam-spec p1 drawing and the esp32cam-photo renders put square pads at 5V and 3V3, i.e. at schematic pin 8 of each header (the esp32cam-pin-picture render draws all 16 pads round). The page follows the schematic's P1/P2 numbering (README section 4, settled rule 'Numbering': follow the board file; the schematic is the only file that numbers the pads here).",
+  "Capacitor C4. esp32cam-schematic labels C4 (on 3V3) '100uF'; esp32cam-pin-picture shows that tantalum capacitor printed '106 10V' (10 µF); esp32cam-photo shows it printed 'Case B' with no value. The page follows the schematic (README rule 3: the schematic of the revision modelled beats other documents for part values) and only names C4 if a watch-out needs it.",
+  "Module marking and antenna socket. esp32cam-schematic names M1 'ESP-32S Module'. The esp32cam-photo render shows a shield marked 'ESP32-S Ai-Thinker ... FCC ID: 2AHMR-ESP32S' with an antenna socket next to the printed antenna; the esp32cam-pin-picture render shows a shield marked 'Ai-Thinker ESP32-CAM' with no socket. esp32-s-spec Table 1.1 says the ESP32-S comes with 'on-board PCB antenna / external IPEX'. The page names the ESP-32S (schematic) and puts 'module marking and antenna socket' in provenanceNote as something to check on the board in hand.",
+  "Licence. esp32cam-wiki footer: CC Attribution 4.0 International (wiki content, 'except where otherwise noted'); esp32cam-spec and esp32-s-spec footers: 'All Rights Reserved'; esp32cam-schematic: no licence text; aithinker-docs-2026 (the new site): 'Released under the MIT License'. Each file is treated by what it states; the schematic and specifications as all rights reserved (partial-makers decision 'Licences': files with no licence are all rights reserved). Nothing is copied.",
+  "Revisions. esp32cam-schematic is revision 1.6 dated 2018/1/30; esp32cam-spec is V1.0 with a 2017 copyright. Neither AI-Thinker document lists revisions, and none says which revision is sold today; neither render prints a version on the board. The page models schematic 1.6 (partial-makers Boards table).",
+  "Number of IO pins. esp32cam-spec p2 says 'IO 口 9 个' (9 IO); the schematic's headers carry ten GPIO numbers (P1: GPIO1, GPIO3, GPIO0, GPIO16; P2: GPIO4, GPIO2, GPIO14, GPIO15, GPIO13, GPIO12). The page lists the header pins as the schematic shows them and does not repeat the count of 9.",
+  "Interfaces. esp32cam-wiki and esp32cam-spec p1 features say 'UART/SPI/I2C/PWM/ADC/DAC'; esp32cam-spec p2 table says 'UART、SPI、I2C、PWM'. The ESP32's DAC pins are GPIO25 and GPIO26 (arduino-pins lines 45-46), which esp32cam-schematic wires to CSI_VSYNC and TWI_SDA with no header pad; the header's analog-capable pins are all ADC2 (esp32-datasheet Table 2-1), unusable with Wi-Fi (idf-gpio). The page does not claim DAC on the header and tags analog inputs as limited.",
+  "Core default buses against the board. arduino-pins puts SDA 21, SCL 22, SS 5, MOSI 23, MISO 19, SCK 18 and arduino-hardwareserial puts Serial1 on 26/27 and Serial2 TX on 25: esp32cam-schematic wires all of them to the camera with no pad. arduino-hardwareserial's Serial2 RX default (4) is header P2 pin 1, which drives the flash LED and is SD DATA1. Per the partial-makers decision on defaults, the code values stand and the pins/parts are named: camera defaults go in the camera part's text, GPIO4 is Careful.",
+  "PSRAM size. esp32cam-spec and esp32cam-wiki say 8 MB PSRAM; idf-external-ram says the ESP32 uses up to 4 MB of virtual addresses for external PSRAM. The page states the 8 MB fitted (maker) and may add that software maps 4 MB of it at a time (Espressif).",
+  "Operating temperature. esp32cam-spec p2: board -20 to 70 °C. esp32-s-spec: module -20 to 85 °C (Table 1.1, p5) and -40 to 85 °C (recommended conditions, p8), which disagree with each other. The page gives the board's -20 to 70 °C (the narrower range and the board's own figure, README rule 3 limits).",
+  "5V pin maximum. esp32cam-spec gives a supply range of 4.75-5.25 V; ams1117-datasheet gives the regulator U2 a 15 V absolute maximum input. The page uses 4.75-5.25 V as the recommended range and gives no absolute maximum for the board (README rule 3: the narrower range wins; the regulator's 15 V is a part rating and the 5V net also reaches the VCC pin through R2 when that link is fitted).",
+  "Camera core supply. esp32cam-schematic powers the camera connector's DVDD from U3 XC6206-1.2V (net CSI_1.2V); ov2640-datasheet p1 gives the OV2640 core supply as 1.3 VDC ±5 %. Recorded only; the page does not state a camera supply voltage."
+ ],
+ "alsoWorthKnowing": [
+  "AI-Thinker's image-rate table (esp32cam-spec p3, '模块图片输出格式速率') gives JPEG 6/7/7/8 at QQVGA/QVGA/VGA/SVGA, BMP 9/9 at QQVGA/QVGA, GRAYSCALE 9/8; the table states no unit.",
+  "The archived wiki page links a usage tutorial on a personal GitHub account (github.com/donny681/ESP32_CAMERA_QR) and a 'camera instruction manual' RAR (/_media/esp32-cam_instruction_manual.rar); the RAR has no archived copy (warc revisit and 404 only), and the tutorial is not a maker document.",
+  "The camera's PWDN pin is tied to GND through R3 1 kΩ and its RESET is held by an RC (R16 4.7 kΩ, C12 0.1 µF), which matches camera_pins.h RESET_GPIO_NUM -1 (esp32cam-schematic Cam1 pins 17 and 19; arduino-camera-pins line 162).",
+  "GPIO34, 35, 36 and 39 (camera data D6, D7, D4, D5 on this board) are input-only on the ESP32 (esp32-datasheet Appendix A.1 note 2); none reaches a header.",
+  "GPIO15's strapping role: low at reset silences the ROM boot messages (esptool-boot-mode #other-pins); the board pulls GPIO15 up with R9 47 kΩ (esp32cam-schematic), the same as the chip default (esp32-datasheet Table 3-1).",
+  "The board's GPIO2 has a 47 kΩ pull-up R10 (esp32cam-schematic), while the chip needs GPIO2 low or floating to enter download mode (esp32-datasheet Table 3-3; esptool-boot-mode #gpio2) and ESP-IDF says a pulled-up GPIO2 blocks download mode (idf-sd-pullup). No AI-Thinker document says whether this affects uploads on this board; the chip's internal pull-down is about 45 kΩ (esp32-datasheet Table 5-3).",
+  "The board leaves GPIO12's SD pull-up R7 unfitted ('NC', esp32cam-schematic), and ESP-IDF says a DAT2 pull-up on GPIO12 conflicts with 3.3 V flash at reset (idf-sd-pullup #mtdi-strapping-pin). AI-Thinker gives no reason for the NC.",
+  "In the core's boards.txt, the esp32cam entry sets serial.disableDTR=true and serial.disableRTS=true (arduino-boards lines 33957-33958), and offers CPU 240/160/80 MHz with Wi-Fi (lines 33973-33977).",
+  "The ESP32 Series datasheet v5.3 cover lists ESP32-D0WDQ6, ESP32-D0WD and ESP32-D0WDQ6-V3 as Not Recommended for New Designs; no AI-Thinker document opened names which ESP32 chip the ESP-32S carries (esp32-datasheet p1; esp32-s-spec).",
+  "The AI-Thinker wiki page was last edited 2020/11/13 (esp32cam-wiki footer); the old docs.ai-thinker.com URLs for the spec and schematic return 404 in archive captures from 2025-12 on, and /en/esp32-cam now serves the new site's home page (aithinker-docs-2026).",
+  "Flash size agrees between sources: 32 Mbit in esp32cam-spec p2 and 4MB in arduino-boards line 33967.",
+  "Two ground pins are on each side: P1 pins 1 and 5, P2 pin 7 (esp32cam-schematic).",
+  "The ESP-32S module's SMD-38 pads are soldered to this board; its datasheet also lists a deep-sleep current of 6.5 µA for the module alone (esp32-s-spec p3 features), against 6 mA at 5 V for the whole board (esp32cam-spec p2)."
+ ],
+ "leftOut": [
+  "Exact ESP32 chip in the ESP-32S module (for example D0WDQ6 or D0WD-V3): no AI-Thinker document opened names it.",
+  "PSRAM part number: the schematic says only 'PSRAM' (U5); the render prints only the package 'SO8W'.",
+  "Flash LED part number, colour, current and series resistance: the schematic names it only 'LED_FLASH' and shows no series resistor; nothing states its current.",
+  "Colour of LED1: no AI-Thinker text states it (the schematic says 'LED'). Do not call it red on the page.",
+  "Part numbers of the camera connector (Cam1 'Cam_Connector'), microSD socket (SD1 'Micro SD Socket'), reset key (K1 'KEY') and Q2 ('P-MOS'): the schematic gives only these generic names.",
+  "Which 0 Ω link (R1 to 3V3 or R2 to 5V) is fitted at the factory, so what voltage the VCC pin gives: the schematic shows both as 0R and no document says which is fitted; the pin picture only says '3.3V/5V'.",
+  "Current available from the 3V3 pin and from the VCC pin: not specified by AI-Thinker. The AMS1117's 1 A rating is the regulator's own and the same rail feeds the module, PSRAM, camera, microSD card and flash LED.",
+  "Absolute maximum voltage on the 5V pin: not specified by AI-Thinker (only the 4.75-5.25 V supply range).",
+  "Whether the 3V3 pin may be used to power the board: no AI-Thinker document says so either way; the minimal-system diagram powers it through the 5V pin.",
+  "Per-pin and total current limits from AI-Thinker: none published; the page uses Espressif's chip values (esp32-datasheet Tables 5-1 and 5-3).",
+  "Board (PCB) thickness: no source states it; README rule: 1.6 mm, labelled as an estimate. Only the overall height 4.5 mm (esp32cam-spec) and the module's 3.0 mm (esp32-s-spec) are given.",
+  "Corner radius of the outline: the drawing shows rounded corners but does not dimension them; it must be measured from the drawing and labelled measured.",
+  "Mounting holes: none are drawn on the dimension drawing and no document mentions any; the page has no holes.",
+  "Heights of every part other than the module (3.0 mm) and the whole board (4.5 mm): not published.",
+  "Whether the OV2640 camera ships with the board, and where it sits when fitted: the wiki says the board 'supports' OV2640 and OV7670, the spec tested with an OV2640, but no document says one is included, and both renders show the connector empty.",
+  "Which face the header pins leave from: no AI-Thinker picture shows the pins (the renders show bare pads); 'DIP-16' and 'plug into the base board' are the only statements.",
+  "How to upload a sketch to this board (adapter wiring, IO0 to GND while resetting): no AI-Thinker document opened describes it; the instruction-manual RAR was not archived. Only Espressif's generic boot-mode documents (esp32-datasheet Table 3-3, esptool-boot-mode) cover it.",
+  "ESP32-CAM-MB USB base board: no AI-Thinker document for it could be opened.",
+  "Hardware revision history of the ESP32-CAM: none published.",
+  "Printed labels on the module face's header pads: none are visible in the renders (the labels are on the microSD face)."
+ ],
+ "notesForBuilder": [
+  "Provenance: partial-makers answer 6 makes this a community board: provenance 'community', maker 'community', and provenanceNote names AI-Thinker's design, in the community recipe's form: 'This page follows the ESP32-CAM (schematic ESP32_CAM revision 1.6) published by AI-Thinker {esp32cam-schematic}. Check these on the board in your hand: <items>.' Sourced items: the VCC pin voltage (R1/R2 option F65, pin picture '3.3V/5V' F29); the module marking and antenna socket (two maker renders differ, conflicts entry 4); the board length 40 or 40.5 mm (conflicts entry 1). modelNote also needs partial-makers' sentence: 'Copies of this board sold by other makers may differ. This page models AI-Thinker ESP32_CAM revision 1.6.'",
+  "Archived sources: cite the web.archive.org URLs in sources; each linkNote records the original docs.ai-thinker.com URL (the recipe asks for it beside the archive URL; research.json's shape has no separate field). Use the 2022-07-01 capture of the specification: the map's 2025-01-30 capture is damaged in its first 4,608 bytes and its page-1 drawing does not render.",
+  "Header order is fixed by F25 and F26 (module net map F27), read from the rendered schematic and the wire geometry. The research map's P1 order is wrong at positions 5 and 6: the map says '... VCC, CSI_MCLK/IO0, GND, U2RXD ...'; the schematic, pin picture (F29), silkscreen (F31) and drawing (F33) all say pin 5 GND, pin 6 IO0. Do not copy the map.",
+  "Per pin, P1 from the antenna end: 1 GND (ground); 2 U0TXD = GPIO1, printed U0T, code 1, Serial TX (F37), Careful (upload and serial-monitor line F88; no USB on the board F17); 3 U0RXD = GPIO3, printed U0R, code 3, Serial RX, Careful (same); 4 VCC, printed VCC, pin picture '3.3V/5V' P_OUT, power, Careful (3.3 V or 5 V by link R1 or R2 F65); 5 GND; 6 GPIO0 (CSI_MCLK), printed IO0, code 0, A11/T1 (F38), Careful (camera XCLK and R19 10 kΩ pull-up F56, F40; boot pin F78, F79, F81, F83; maker note F76); 7 GPIO16 (U2RXD), printed IO16, code 16, recommended do-not-use as a PSRAM pin (PSRAM CS# F64; F87, F91, F92; espressif.md step 11 makes PSRAM pins do-not-use), 20 mA source (VDD_SDIO domain F55, F100); 8 3V3 (power, regulator output).",
+  "Per pin, P2 from the antenna end: 1 GPIO4 (HS2_DATA1), printed IO4, code 4, A10/T0, Careful (flash LED via Q1 and SD DATA1 F57, F58; Serial2 RX default F39; camera example LED 4 F40); 2 GPIO2 (HS2_DATA0), printed IO2, code 2, A12/T2, Careful (SD DATA0 with 47 kΩ pull-up F59; must be low for download F79, F81, F84); 3 GPIO14 (HS2_CLK), printed IO14, code 14, A16/T6, Careful (SD CLK F60); 4 GPIO15 (HS2_CMD), printed IO15, code 15, A13/T3, Careful (SD CMD F61; strapping MTDO F78, F82); 5 GPIO13 (HS2_DATA3), printed IO13, code 13, A14/T4, Careful (SD CD/DATA3 F62); 6 GPIO12 (HS2_DATA2), printed IO12, code 12, A15/T5, Careful (SD DATA2, pull-up R7 not fitted F63, ESP-IDF asks for 10 kΩ F124; high at reset gives 1.8 V flash F80, F82, F85); 7 GND; 8 5V (power input, 4.75-5.25 V F95; wired straight to the regulator with no diode or fuse F125). Names from the pin picture: F28, F29; printed from the silkscreen: F30, F31.",
+  "Pin names: the README wants 'the name in the maker's pin table'. AI-Thinker has no pin table, only pictures: the wiki pin picture gives GPIO names plus function names (GPIO4 / HS2_DATA1; GPIO1 / U0TXD), the drawing and silkscreen give IO4 / U0T. Suggested: name = the pin picture's GPIO label (GPIO4 ... GPIO16; U0TXD and U0RXD for the serial pins, which the picture labels GPIO1/U0TXD and GPIO3/U0RXD), printed = the silkscreen (IO4, U0T, VCC, 3V3), code = the GPIO number. U0TXD/U0RXD as names make them category 'bus'; as GPIO1/GPIO3 they are 'digital'. The worked example names its serial pins TX/RX with category 'bus'.",
+  "GPIO12: the recipe's per-board note ('GPIO12 is a strapping pin (Espressif) with an SD pull-up') and the map's trap ('has an SD pull-up on the board') are contradicted by the schematic: R7, the pull-up position, is marked NC (F63, checked on a rendered crop). Follow the schematic: GPIO12 is Careful for the microSD card and as a strapping pin, without claiming a pull-up.",
+  "Analog: every analog-capable header pin (GPIO0, 2, 4, 12, 13, 14, 15) is ADC2, unusable with Wi-Fi (F86): tag analog-in with limited: true and one tagFootnote, as the worked example does for IO12. GPIO0 drives the camera clock: whether to tag it analog-in follows espressif.md's 'analog inputs the board itself blocks' decision; no document states that the camera blocks its ADC, so it is the builder's call (the worked example's IO0 has touch only). GPIO16, GPIO1 and GPIO3 have no ADC. No header pin has a DAC.",
+  "Interrupts and PWM: every ESP32 GPIO can interrupt and drive PWM through the GPIO matrix (F90): tag none and say so once in pinIntro.",
+  "Default buses: SDA 21, SCL 22, SS 5, MOSI 23, MISO 19, SCK 18 (F37), Serial1 26/27 and Serial2 TX 25 (F39) are camera lines with no pad (F43): name them in the camera part's text, not as pins (partial-makers decision on defaults). Serial TX 1 / RX 3 are P1 pins 2 and 3. Serial2 RX's default 4 lands on P2 pin 1 (flash LED, SD DATA1): give it at least a note. LED_BUILTIN is not defined (F38); the camera example uses 4 for the flash LED and 33 for LED1 (F40).",
+  "Geometry source: there IS a maker drawing, which the recipe and the map missed: esp32cam-spec page 1, an embedded raster image (PDF image xref 20, 665 x 797 px). Format: a bitmap inside the PDF; no position tool reads it directly. It gives the outline 27 x 40 mm (F112), rows 22.86 mm apart and 2.54 mm pitch (F113), last pins 4.58 mm from the non-antenna edge (F114), antenna area 6.218 mm (F115). Type readings into a CSV in the drawing's own frame and run `python3 -I tools/positions/table.py <file.csv> --board 27 40 --top up --y down` (y counted downward from the drawing's top edge). The recipe gives no --top value for this board (answer 1: apply README section 2): the antenna end is at the top of AI-Thinker's pin picture and of the drawing, so --top up. Anchors to check against: outline 27.0 x 40.0 mm; rows centred across the width (pixel check: row centres 2.06 mm in from each long edge); pin 8 centres 4.58 mm and pin 1 centres 22.36 mm from the non-antenna edge; scale about 17.29 px/mm on the extracted image.",
+  "Orientation: -x is the antenna end (top of the pin picture and of the drawing), so pin 1 of both headers is at -x. With the module face drawn, P2 (IO4 ... 5V) is on the left of the pin picture, so +z; P1 (GND ... 3V3) at -z. Mirror check: P2's 5V and P1's 3V3 (the square pads) must sit at the +x end, with P2 on the left.",
+  "Faces: the dimension drawing and the pin picture show the module face. Module face (top in that view): M1 ESP-32S, U2 AMS1117 (SOT-223), U5 PSRAM (SO8W), K1 RST, LED1, C4. Other face: SD1 microSD socket, Cam1 camera FPC connector, LED_FLASH1, and the small three-lead parts (U1, U3, Q1, Q2 by the schematic; the renders do not label them). README 'face: bottom' then applies to the microSD-face parts. The header style decision is male-down (answer 3) while no picture shows which face the pins leave from (leftOut): make sure 'down' and the drawn top face agree, and say in the README which face is the top.",
+  "Part positions: no file gives them. Module-face parts can be measured from esp32cam-pin-picture (near-orthographic render, about 14.9 px/mm, pitch about 37.9 px) and microSD-face parts from the right half of esp32cam-photo, scaled by the 2.54 mm pitch and labelled measured. Trap: the microSD-face render is the underside seen from below, flipped top-to-bottom relative to the drawing (5V and 3V3 at its top edge, IO4 and GND at its bottom; the 5V column stays on the left). table.py has no option for a picture of the underside, and a plain --top down would turn the readings 180 degrees and swap left and right. Report this to the coordinator rather than converting by hand (README rule 6).",
+  "Shapes and sizes: module 18.0 x 25.5 x 3.0 mm (F105) with can and antenna areas; the drawing's antenna area is 6.218 mm deep across the full 27 mm width at the top (F115). Regulator package: the pin picture prints 'SOT-223' on U2 (F106), so the package is sourced, not an estimate as the recipe's Shapes table assumed; the schematic's 'AMS1117' has no voltage suffix (F104). C4 is an orange tantalum block in both renders ('Case B' / '106 10V'), not a cylinder: shape 'capacitor' if a watch-out names it. Every other height is an estimate.",
+  "Camera: the recipe's Shapes table asks for a `camera` shape and an `fpc` shape. No source says the OV2640 ships with the board or shows where it sits when fitted (leftOut). The FPC connector is sourced (schematic Cam1, renders); the camera module is not. Decide with the coordinator before drawing it.",
+  "Limits rows (each with its source): absolute maximum: signal pins 3.6 V (F98), ESP32 supply -0.3 to 3.6 V and all signal pins together 1200 mA (F99); recommended: 5V pin 4.75-5.25 V (F95), supply able to give 2 A at 5 V (F74), operating temperature -20 to 70 °C (F21), logic levels (F18); drive: about 40 mA source and 28 mA sink per pin, 20 mA source on GPIO16 (F100, F55). 'Not specified by AI-Thinker' rows: 3V3 pin current, VCC pin current, 5V absolute maximum.",
+  "Watch-outs, most damaging first: signal pins are 3.3 V, 3.6 V maximum (F98, F18); power from the 5V pin, 4.75-5.25 V, at least 2 A, and nothing on the board protects that pin: it goes straight to the regulator with no diode or fuse (F95, F74, F125); no USB: upload through U0TXD/U0RXD (P1 2-3) with GPIO0 (P1 6) low at reset, and GPIO0 is the camera clock (F17, F81, F83, F76, F56); GPIO4 (P2 1) lights the flash LED and is SD DATA1 (F57); GPIO16 (P1 7) is the PSRAM chip select (F64); the VCC pin (P1 4) gives 3.3 V or 5 V (F65); ADC2 pins do not read with Wi-Fi on (F86).",
+  "Parts' pins (sharedWith): microSD SD1 = GPIO2, 4, 12, 13, 14, 15 (P2 1-6); flash LED = GPIO4 (P2 1); camera Cam1 = GPIO0 (P1 6) plus pad-less camera pins; PSRAM U5 = GPIO16 (P1 7) plus GPIO17 and the module's SD0-SD3; LED1 = GPIO33 (no pad); reset K1 = module enable (no pad); camera power Q2 = GPIO32 (no pad); regulator U2 = 5V (P2 8) in, 3V3 (P1 8) out.",
+  "microSD pull-ups (second reader, correction round 1): ESP-IDF asks for 10 kΩ pull-ups on CMD and DAT0-DAT3 in SPI or 1-bit SD mode (F124). This board fits 47 kΩ on CMD, DAT0, DAT1 and DAT3 (R9, R10, R11, R8: F61, F59, F57, F62) and none on DAT2/GPIO12 (R7 'NC', F63). The microSD part's text says so and cites F124; it and the GPIO12/GPIO13 pins do not promise 4-bit SD use. No AI-Thinker document gives a reason for the values.",
+  "Code sources are cited at arduino-esp32 commit 58531a10123010af0b60921e7b537f77bfe032a0 (community recipe: cite a commit, not master).",
+  "Fact quotes from Chinese documents are kept in Chinese; the claims give the English meaning. The OV2640 datasheet has no text layer; its quotes were read from a render of page 1. Quotes from pictures (pin picture, renders, drawing) are the labels as read on the image."
+ ],
+ "secondPass": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "note": "Checked on the 2020-10-23 archived module specification: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "note": "Checked in boards.txt at commit 58531a1: lines and values as quoted."
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "note": "Checked in boards.txt at commit 58531a1: lines and values as quoted."
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "note": "Checked on the 2020-10-23 archived module specification: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F17",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F18",
+   "verdict": "confirmed",
+   "note": "Checked on the 2020-10-23 archived module specification: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F19",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F20",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F21",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F22",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F23",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F24",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F25",
+   "verdict": "confirmed",
+   "note": "Confirmed pin by pin from the schematic's wire geometry, not the file's list: P1 pin wires at x 604.1 ... 654.5 pt; rotated net labels end on the wire to their right (U0TXD 611.4 = pin 2, U0RXD 618.6 = pin 3, CSI_MCLK 640.2 = pin 6, U2RXD 647.4 = pin 7); pin 1 and pin 5 wires end in ground symbols, pin 4 joins R1 (to 3V3) and R2 (to 5V), pin 8 a 3V3 port. Same order in the pin picture right column, the p1 drawing and the silkscreen read from the antenna end."
+  },
+  {
+   "id": "F26",
+   "verdict": "confirmed",
+   "note": "Confirmed pin by pin from the wire geometry: P2 pin numbers 8 ... 1 sit over wires at x 719.4 ... 769.8 pt; label right edges HS2_DATA2 733.9 (pin 6), HS2_DATA3 741.1 (5), HS2_CMD 748.3 (4), HS2_CLK 755.5 (3), HS2_DATA0 762.7 (2), HS2_DATA1 769.9 (1); pin 7 ends in a ground symbol, pin 8 in a 5V port. Matches the pin picture left column and the p1 drawing top to bottom."
+  },
+  {
+   "id": "F27",
+   "verdict": "confirmed",
+   "note": "Confirmed on a rendered crop of M1: pins 26, 24, 13, 23, 16, 14, 25, 27, 35, 34 carry the quoted nets (bottom pins 16, 23, 24 also carry IO13, IO15, IO2 labels)."
+  },
+  {
+   "id": "F28",
+   "verdict": "confirmed",
+   "note": "Checked on the archived 1701 x 843 PNG: labels read as quoted, antenna at the top."
+  },
+  {
+   "id": "F29",
+   "verdict": "confirmed",
+   "note": "Checked on the archived 1701 x 843 PNG: labels read as quoted, antenna at the top."
+  },
+  {
+   "id": "F30",
+   "verdict": "confirmed",
+   "note": "Checked on the archived 1267 x 877 render: labels and parts as quoted."
+  },
+  {
+   "id": "F31",
+   "verdict": "confirmed",
+   "note": "Checked on the archived 1267 x 877 render: labels and parts as quoted."
+  },
+  {
+   "id": "F32",
+   "verdict": "confirmed",
+   "note": "Confirmed: '5V' and '3V3' are printed beside the top two footprints of a silk box joined by a line to the VCC pin. The box holds four footprint outlines, two of them labelled; 'two link pads' is a simplification, not an error."
+  },
+  {
+   "id": "F33",
+   "verdict": "confirmed",
+   "note": "Confirmed on the embedded drawing image (xref 20, 665 x 797 px): labels as quoted, ANT at the top."
+  },
+  {
+   "id": "F34",
+   "verdict": "confirmed",
+   "note": "Confirmed: the drawing draws the 5V and 3V3 pads square and the other 14 round; the p1 renders (same image as esp32cam-photo) also show square pads at those two positions on both faces."
+  },
+  {
+   "id": "F35",
+   "verdict": "confirmed",
+   "note": "Confirmed on the p4 diagram (embedded image xref 43): numbering and 'IO0悬空' as quoted. The diagram ties only pin 16 to GND; pins 7 and 12 are left unconnected in it."
+  },
+  {
+   "id": "F36",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F37",
+   "verdict": "confirmed",
+   "note": "Checked in variants/esp32/pins_arduino.h at commit 58531a1 (48 lines): lines and values as quoted."
+  },
+  {
+   "id": "F38",
+   "verdict": "confirmed",
+   "note": "Checked in variants/esp32/pins_arduino.h at commit 58531a1 (48 lines): lines and values as quoted."
+  },
+  {
+   "id": "F39",
+   "verdict": "confirmed",
+   "note": "Checked in HardwareSerial.h at commit 58531a1: CONFIG_IDF_TARGET_ESP32 defines at the lines given, values as quoted."
+  },
+  {
+   "id": "F40",
+   "verdict": "confirmed",
+   "note": "Checked in camera_pins.h at commit 58531a1: block CAMERA_MODEL_AI_THINKER starts at line 160, LED_GPIO_NUM at line 180, values as quoted."
+  },
+  {
+   "id": "F41",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F42",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F43",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F44",
+   "verdict": "confirmed",
+   "note": "Confirmed in substance. The schematic labels M1 pins 4 and 5 SENSOR_VP and SENSOR_VN, not GPIO36/GPIO39; the GPIO numbers come from ESP32 datasheet Table 2-1 (SENSOR_VP = GPIO36, SENSOR_VN = GPIO39) and agree with F41 (D4 PIN36, D5 PIN39). Builder may cite F41 or the datasheet beside the schematic for those two numbers."
+  },
+  {
+   "id": "F45",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F46",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F47",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F48",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F49",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F50",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F51",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F52",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F53",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F54",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F55",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F56",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F57",
+   "verdict": "confirmed",
+   "note": "Confirmed on a rendered crop: R13 1K from HS2_DATA1 to Q1 base, R12 10K from base to the emitter/ground node, R11 47K from the 3V3 bus to the HS2_DATA1 line at SD1 pin 8."
+  },
+  {
+   "id": "F58",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F59",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F60",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F61",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F62",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F63",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F64",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F65",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F66",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F67",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F68",
+   "verdict": "confirmed",
+   "note": "Confirmed on a rendered crop: 3V3 - R4 1K - LED1 anode, cathode bar toward the LED net (M1 pin 9 GPIO33)."
+  },
+  {
+   "id": "F69",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F70",
+   "verdict": "confirmed",
+   "note": "Confirmed on a rendered crop: PWDN pin 17 goes through R3 1K to the ground bus shared with DGND, AGND and Pad2; DOVDD on 3V3, DVDD on CSI_1.2V, AVDD on CSI_2.8V."
+  },
+  {
+   "id": "F71",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F72",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F73",
+   "verdict": "confirmed",
+   "note": "Checked on the archived schematic (rendered crop and pymupdf word/line positions): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F74",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F75",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F76",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F77",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F78",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F79",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F80",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F81",
+   "verdict": "confirmed",
+   "note": "Checked on the live esptool boot-mode page: quote present under the anchor given and supports the claim."
+  },
+  {
+   "id": "F82",
+   "verdict": "confirmed",
+   "note": "Checked on the live esptool boot-mode page: quote present under the anchor given and supports the claim."
+  },
+  {
+   "id": "F83",
+   "verdict": "confirmed",
+   "note": "Confirmed. The quote joins two places on the page: the list under 'esptool is not able to reset your hardware automatically in the following cases' and the #manual-bootloader paragraph; the page's Note there says to keep GPIO0 down during reset, which supports 'while resetting'."
+  },
+  {
+   "id": "F84",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-IDF SD pull-up page: quote present under the anchor given and supports the claim."
+  },
+  {
+   "id": "F85",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-IDF SD pull-up page: quote present under the anchor given and supports the claim."
+  },
+  {
+   "id": "F86",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-IDF GPIO page (#gpio-summary present): quote present and supports the claim."
+  },
+  {
+   "id": "F87",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-IDF GPIO page (#gpio-summary present): quote present and supports the claim."
+  },
+  {
+   "id": "F88",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-IDF GPIO page (#gpio-summary present): quote present and supports the claim."
+  },
+  {
+   "id": "F89",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-IDF GPIO page (#gpio-summary present): quote present and supports the claim."
+  },
+  {
+   "id": "F90",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-IDF GPIO page (#gpio-summary present): quote present and supports the claim."
+  },
+  {
+   "id": "F91",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F92",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-FAQ hardware-design page: quote present under the anchor given and supports the claim."
+  },
+  {
+   "id": "F93",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F94",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-IDF external RAM page (#introduction): quote present and supports the claim."
+  },
+  {
+   "id": "F95",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F96",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F97",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F98",
+   "verdict": "confirmed",
+   "note": "Checked on the live ESP-FAQ hardware-design page: quote present under the anchor given and supports the claim."
+  },
+  {
+   "id": "F99",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F100",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F101",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F102",
+   "verdict": "confirmed",
+   "note": "Checked on the 2020-10-23 archived module specification: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F103",
+   "verdict": "confirmed",
+   "note": "Checked in the AMS1117 datasheet (8 pages): quote present on the page given and supports the claim."
+  },
+  {
+   "id": "F104",
+   "verdict": "confirmed",
+   "note": "Checked in the AMS1117 datasheet (8 pages): quote present on the page given and supports the claim."
+  },
+  {
+   "id": "F105",
+   "verdict": "confirmed",
+   "note": "Confirmed as the page shows it: the rendered p4 table reads '18.0*25.5*3.0（±0.2）mm' and the drawn glyphs are 3.0. Caution: the PDF's extractable text (pypdf/pymupdf get_text) reads '18.0*25.5*2.8', so a script matching the quote against extracted text will fail; cite it as read from the rendered page."
+  },
+  {
+   "id": "F106",
+   "verdict": "confirmed",
+   "note": "Checked on the archived 1701 x 843 PNG: labels read as quoted, antenna at the top."
+  },
+  {
+   "id": "F107",
+   "verdict": "confirmed",
+   "note": "Checked on the archived 1701 x 843 PNG: labels read as quoted, antenna at the top."
+  },
+  {
+   "id": "F108",
+   "verdict": "confirmed",
+   "note": "Checked on the archived 1267 x 877 render: labels and parts as quoted."
+  },
+  {
+   "id": "F109",
+   "verdict": "confirmed",
+   "note": "Checked on the archived 1267 x 877 render: labels and parts as quoted."
+  },
+  {
+   "id": "F110",
+   "verdict": "confirmed",
+   "note": "Checked on a render of page 1 of the archived OV2640 datasheet v1.8: values as quoted."
+  },
+  {
+   "id": "F111",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F112",
+   "verdict": "confirmed",
+   "note": "Confirmed on the drawing image; pixel check: outline 467.5 x 692 px with pad pitch 43.93 px (17.29 px/mm) = 27.0 x 40.0 mm."
+  },
+  {
+   "id": "F113",
+   "verdict": "confirmed",
+   "note": "Confirmed: 22.86 dimension runs between pad-column centres (395.5 px = 22.87 mm); 2.54 dimension spans one pitch (GND to IO0 rows)."
+  },
+  {
+   "id": "F114",
+   "verdict": "confirmed",
+   "note": "Confirmed: the 4.58 dimension runs from the 3V3/5V pad centre row to the non-antenna edge (79 px = 4.57 mm)."
+  },
+  {
+   "id": "F115",
+   "verdict": "confirmed",
+   "note": "Confirmed: antenna line 107.5 px (6.22 mm) from the top edge; 33.782 runs from that line to the bottom edge."
+  },
+  {
+   "id": "F116",
+   "verdict": "confirmed",
+   "note": "Checked on the 2025-01-22 archived wiki page: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F117",
+   "verdict": "confirmed",
+   "note": "Checked on the 2022-07-01 archived specification (text layer and page renders): quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F118",
+   "verdict": "confirmed",
+   "note": "Checked on the 2020-10-23 archived module specification: quote present at the locator and supports the claim as written."
+  },
+  {
+   "id": "F119",
+   "verdict": "confirmed",
+   "note": "Confirmed: no licence or copyright word in the schematic's text layer; title block fields as quoted."
+  },
+  {
+   "id": "F120",
+   "verdict": "confirmed",
+   "note": "Checked the 2026-10-09 capture (gzip body, 29,571 bytes decoded): footer text as quoted; no ESP32-CAM content on the page."
+  },
+  {
+   "id": "F121",
+   "verdict": "confirmed",
+   "note": "Checked LICENSE.md at commit 58531a1: lines 1-3 as quoted."
+  },
+  {
+   "id": "F122",
+   "verdict": "confirmed",
+   "note": "Checked in ESP32 Series Datasheet v5.3 (78 pages): quote present on the page given and supports the claim as written."
+  },
+  {
+   "id": "F123",
+   "verdict": "confirmed",
+   "note": "Checked on a render of page 1 of the archived OV2640 datasheet v1.8: values as quoted."
+  },
+  {
+   "id": "F124",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: SD bus pull-ups below what Espressif asks for: ESP-IDF says CMD and DAT0-DAT3 must be pulled up by 10 kΩ in SPI or 1-bit SD mode; this board fits 47 kΩ (R8-R11) and leaves DAT2/GPIO12 with none (R7 'NC', F63). The microSD part text and the GPIO12/GPIO13 pins should not promise 4-bit SD use, and should cite this. (reader's locator: Introduction, paragraph 2 (above #overview-of-compatibility); compare esp32cam-schematic SD1 block zone B4)",
+   "fix": "Correction round 1: idf-sd-pullup downloaded again (HTTP 200, 41,953 B, same size as its linkNote). The sentence is word for word the second paragraph under the page title (#sd-pull-up-requirements), before #overview-of-compatibility; the page has no heading named Introduction, so the locator names the title anchor. The fact states only what ESP-IDF says. The comparison with this board (47 kΩ R8-R11 on DAT3, CMD, DAT0, DAT1; R7 'NC' on DAT2, checked again on the rendered SD1 block, zone B4) rests on F57, F59, F61, F62 and F63 and is in notesForBuilder.",
+   "recheck": "Round 1 recheck (2026-11-24): idf-sd-pullup (latest, ESP32) downloaded again (HTTP 200, 41,953 B). The quote is word for word in the raw HTML, in the <p> that starts 'SD pull-up requirements apply to cases where ESP32 uses the SPI or SDMMC controller', under h1 'SD Pull-up Requirements' (#sd-pull-up-requirements) and before #overview-of-compatibility. It is the second prose paragraph; the only <p> before the first is the '[中文]' language link, so 'second paragraph' holds. The claim and value say only what the sentence says (CMD and DAT0-DAT3, 10 kΩ, SPI or 1-bit SD mode). The builder note's board comparison was checked on the fresh schematic render too: R8 HS2_DATA3, R9 HS2_CMD, R10 HS2_DATA0, R11 HS2_DATA1 all 47K, R7 'NC' on HS2_DATA2, as F57, F59, F61, F62 and F63 say."
+  },
+  {
+   "id": "F125",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: Nothing protects the 5V pin: the 5V net runs from P2 pin 8 straight to the AMS1117 input with only C5 10 µF beside it, and the sheet's designator list (F17) has no diode or fuse. A reversed or over-voltage supply reaches the regulator directly; a watch-out or the 5V pin's text should say so, sourced to the schematic. (reader's locator: Regulator block zone C1-C2 (U2, C5) and header P2 pin 8 (5V port), zone A4)",
+   "fix": "Correction round 1: schematic downloaded again (HTTP 200, 26,813 B, 1 page) and the U2 block and the P1/P2 area rendered at 5x. The 5V port appears three times on the sheet: on U2 IN pin 3, with C5 10uF from that node to GND; on P2 pin 8; and under link R2. The sheet's designators are M1, Cam1, P1, P2, SD1, U1, U2, U3, U5, Q1, Q2, K1, LED1, LED_FLASH1, R1-R19 and C1-C14: no D or F part, so no diode or fuse. U2 and C5 sit in zone C1 (the 3V3 port of its output just crosses into C2); P2 is in zone A4. Correction round 2 (2026-11-24): schematic downloaded again into a new folder (HTTP 200, 26,813 B, 1 page, Altium, 2018-01-30). Both points of the recheck hold and are fixed. (1) LED1 is drawn as a diode with two arrows (3V3, R4 1K, LED1, net LED; zone C2) and LED_FLASH1 is an LED fed from 3V3 on its pin 1 and switched by Q1 S8050 on pin 2 (zone D1); the sheet has only three '5V' texts (U2 IN, P2 pin 8, under R2), so neither LED is on the 5V net. The claim and value now say 'no protection diode or fuse' on the 5V net, 'no D or F part' and 'no diode on the 5V net', and the quote adds the two LED lines. (2) Zone dividers from the border ticks are x 213.3, 420.4, 627.5 pt and y 160.4, 297.1, 433.8 pt. R2's wire is at x 625.7 pt, its body spans y 156.1-164.7 pt across the A/B line, and its lower end meets the 5V port at y 182.0 pt; the port's '5V' text is at x 621.6-629.6, y 182.9-189.3 pt. The locator now says zone B3 (on the B4 line; R2 sits on the A3/A4/B3/B4 corner).",
+   "recheck": "Round 1 recheck (2026-11-24): esp32cam-schematic downloaded again (HTTP 200, 26,813 B, 1 page); text layer read with pymupdf and the U2, P2, P1/R1/R2 and LED1 areas rendered at 5-6x. The wiring is right: the 5V port feeds U2 AMS1117 IN pin 3 with C5 10uF from that node to GND (zone C1); P2 pin 8 has the 5V port (zone A4); the third and last '5V' text on the sheet is the port under R2 0R, whose other end joins P1 pin 4 and R1 0R to 3V3. Designators: M1, Cam1, P1, P2, SD1, U1, U2, U3, U5, Q1, Q2, K1, LED1, LED_FLASH1, R1-R19, C1-C14, no D or F part. Two things are not exact. (1) 'the sheet has no diode or fuse' is not true as written: LED1 is drawn with a diode symbol (triangle, bar and two arrows, zone C2, '3V3 R4 1K LED1 LED'), and LED_FLASH1 is an LED too. Neither is on the 5V net. Say 'no protection diode or fuse: no part has a D or F designator; the only diodes are the LEDs LED1 and LED_FLASH1, which are not on the 5V net', and the same in value ('no D or F part; no diode on the 5V net'). (2) The locator 'the 5V port under link R2, zone A4' is wrong. The zone dividers are at x 213.3, 420.4, 627.5 pt and y 160.4, 297.1, 433.8 pt (page 842 x 595). R2's wire runs at x about 625.5 pt, and the port bar and its '5V' text (bbox 621.6-629.6, 182.9-189.3) sit below y 160.4, so the port is in zone B3, on the B3/B4 line. R2's body straddles the A/B line (y about 156-165) and only its 'R2' text (x 627.9-635.5, y 153.4-159.9) falls in A4. Fix: 'the 5V port under link R2, zone B3 (on the B4 line; R2 sits on the A3/A4/B3/B4 corner)'. The builder notes ('no diode or fuse' on the 5V pin, F125) read correctly once the fact says 'on the 5V net'. Round 2 recheck (2026-11-24): esp32cam-schematic downloaded again into a new folder (HTTP 200, 26,813 B, PDF 1.3, 1 page, creator Altium Designer, created 2018-01-30); text layer and drawing paths read with pymupdf, U2, P2, R1/R2, LED1, LED_FLASH1/Q1 and Q2 rendered at 5-7x. Confirmed as the fact now stands. The sheet has exactly three '5V' texts: the port on U2 AMS1117 IN pin 3, whose node carries only C5 10uF to GND (zone C1); the port on P2 pin 8 (x 702.7, y 92.8 pt, zone A4); the port under R2 0R (bar y 182.0 pt, x 622.1-629.3; text 621.6-629.6, 182.9-189.3), whose other end joins R1 0R and P1 pin 4. Zone dividers from the border ticks are x 213.3, 420.4, 627.5 and y 160.4, 297.1, 433.8 pt; R2's wire is at x 625.7 and its zigzag spans y 156.1-164.7 across the A/B line, its 'R2' text in A4, so 'zone B3 (on the B4 line; R2 sits on the A3/A4/B3/B4 corner)' holds. Every word on the sheet was listed: designators M1, Cam1, P1, P2, SD1, U1, U2, U3, U5, Q1, Q2, K1, LED1, LED_FLASH1, R1-R19, C1-C14, no D or F part. LED1 (diode symbol with two arrows) is fed 3V3, R4 1K, LED1, net LED (zone C2); LED_FLASH1 (box marked + and -, value LED_FLASH) has 3V3 on pin 1 and Q1 S8050 on pin 2 (zone D1). Q2 P-MOS is drawn without a body diode and U1/U3 VIN come from the Q2 (CAM_PWR) line, not 5V, so the LEDs are the only diodes and neither is on the 5V net. Every fragment of the quote is on the sheet."
+  }
+ ],
+ "missing": []
+}
