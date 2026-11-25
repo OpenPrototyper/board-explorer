@@ -1,0 +1,2377 @@
+{
+  "board": "arduino-nano",
+  "checkedOn": "2026-11-24",
+  "about": "Research file for the classic Arduino Nano, SKU A000005 (ATmega328P, FT232RL USB-serial chip, Mini-B USB socket), modelled on Arduino's only published design files, Eagle NanoV3.3 (schematic title block dated 23/01/19); every source was opened on 2026-11-24.",
+  "sources": {
+    "product-page": {
+      "label": "Arduino Nano hardware page (Features and Tech Specs tabs)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/nano/",
+      "kind": "product-page",
+      "covers": "Product name, SKU, Arduino core, feature text and the Tech Specs tab (microcontroller, USB connector, pin counts, bus pins, I/O voltage, nominal input voltage, current per pin, clock, memory, size, weight). Parent page of every download.",
+      "resolved": true,
+      "linkNote": "HTTP 200 today (415058 bytes, client-rendered); its text was read from https://docs.arduino.cc/page-data/hardware/nano/page-data.json (HTTP 200, 206403 bytes, Last-Modified 24 Nov 2026). Frontmatter title \"Nano\", sku [\"A000005\"], core \"arduino:avr\"; datasheet identifier A000005; pageContext.directory hardware/nano/boards/nano; downloads A000005-schematics.pdf (/static/db0f6fb34615a7bc6c558815dbd35812/), A000005-cad-files.zip (/static/e3c4fe1f9bee7ec63df398422b3257f4/), A000005-full-pinout.pdf (/static/11f0c2880b9a2f2add7890e0de0ff192/); interactive A000005-pinout.png, A000005-altium.zip. The same Tech Specs text is content/hardware/nano/boards/nano/tech-specs.yml in github.com/arduino/docs-content (raw.githubusercontent.com, HTTP 200, 565 bytes, identical)."
+    },
+    "nano-datasheet": {
+      "label": "Arduino Nano User Manual (datasheet), SKU A000005",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf",
+      "kind": "datasheet",
+      "covers": "Description, features list, recommended operating conditions, block diagram, power tree (LM1117IMPX-5.0, ATMEGA328P-32MUR, LED part numbers, FT232RL LDO 50 mA), connector tables, mechanical drawing with side view (p11), company information, revision history. Weakest source for pin facts (recipe).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1271870 bytes, 14 pages, footer \"Modified: 19/11/2026\", revision history ends \"20/10/2026 5 Added note for Intended Use, and divided language\". Built from content/hardware/nano/boards/nano/datasheet/en-datasheet.md in github.com/arduino/docs-content (HTTP 200, 16748 bytes, same text); its drawings are the PNG assets nano_mechanical_dimension.png (1006 x 702 px, dated 2020/11/19 in the image), nano_power_tree.png (1926 x 1768 px, \"Last update: 12 June, 2025\") and nano_block_diagram.png, all HTTP 200. The PDF prints no licence."
+    },
+    "nano-schematic": {
+      "label": "Arduino Nano schematic (A000005-schematics.pdf), title block NanoV3.3",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf",
+      "kind": "schematic",
+      "covers": "The NanoV3.3 circuit: header J1/J2 pin order, part values, the USB, +5V REG, +5V AUTO SELECTOR and ICSP blocks; page 2 carries the CC BY-SA 4.0 licence line. Page 1 has no text layer: read on 60 dpi and 220 dpi renders.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 106373 bytes, 2 pages, Last-Modified 17 Aug 2026. Title block \"NanoV3.3\", \"23/01/19 15:50\", \"Sheet: 1/1\" with a CC BY SA mark."
+    },
+    "cad-files": {
+      "label": "A000005-cad-files.zip: Eagle 7.7.0 files NanoV3.3.brd and NanoV3.3.sch, with License.txt",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/static/e3c4fe1f9bee7ec63df398422b3257f4/A000005-cad-files.zip",
+      "kind": "schematic",
+      "covers": "Board outline, mounting holes, header pads and their order, part designators, values, packages, positions, rotations and sides, silk text and the netlist. Linked from the hardware page Downloads; the /static/HASH/ part of the URL changes when Arduino updates the file, so cite the hardware page as its parent.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 197483 bytes, Last-Modified 05 Oct 2026. Zip lists A00005-cad-files/NanoV3.3.brd (625103 bytes, dated 2019-01-23), A00005-cad-files/NanoV3.3.sch (1103213 bytes), A00005-cad-files/License.txt (211 bytes) and __MACOSX entries (skipped). Note the folder name has one zero less than the SKU. Both Eagle files start <eagle version=\"7.7.0\">; the .sch has the malformed attribute on line 177 (<schematic xreflabel=...>), so it was read with line-based regex, not an XML parser."
+    },
+    "altium-zip": {
+      "label": "A000005-altium.zip (interactive download; holds Eagle files, not Altium)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/static/ff9ce2fdf99a97ea77234e37d8fdcda8/A000005-altium.zip",
+      "kind": "other",
+      "covers": "Only to confirm it is the same NanoV3.3 design as the CAD zip (recipe: use the CAD zip).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 179229 bytes, Last-Modified 05 Oct 2026. Lists NanoV3.3.brd (625546 bytes) and NanoV3.3.sch (1109906 bytes), both dated 2020-12-01 and starting <eagle version=\"9.2.2\">. Compared today with the CAD zip files: identical element positions, values and packages (only 'smashed' flags differ on DNP items), identical contactrefs (nets), identical outline, holes and silk, identical .sch part list; the rest is attribute order and Eagle settings."
+    },
+    "nano-pinout": {
+      "label": "Arduino Nano full pinout (A000005-full-pinout.pdf)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf",
+      "kind": "pinout",
+      "covers": "Pin labels with port names and default buses (page 1), alternate functions (page 2), bottom view with FT232RL signals and the ICSP table (page 3); notes box: 20 mA per I/O pin, 50 mA on +3.3V, VIN 7-12 V, CIPO/COPI naming; CC BY-SA 4.0 line on every page.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 235594 bytes, 3 pages, \"Last update: 30/06/2021\" (PDF CreationDate 2021-06-30). Text layer read with pypdf; pages rendered at 100 dpi and clips at 170 dpi to read label order and the ~ marks."
+    },
+    "pins-arduino-h": {
+      "label": "ArduinoCore-avr variants/standard/pins_arduino.h",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h",
+      "kind": "code",
+      "covers": "Pin numbers used in code (digital and analog), PWM pins, SPI and I2C pins, LED_BUILTIN, external interrupt pins, port and bit of each pin, default Serial. Included by the Nano's eightanaloginputs variant.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 6437 bytes. Byte-identical to tag 1.8.8 (raw.githubusercontent.com/arduino/ArduinoCore-avr/1.8.8/variants/standard/pins_arduino.h, HTTP 200). Header: GNU Lesser General Public License 2.1 or later."
+    },
+    "pins-arduino-h-eight": {
+      "label": "ArduinoCore-avr variants/eightanaloginputs/pins_arduino.h",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/eightanaloginputs/pins_arduino.h",
+      "kind": "code",
+      "covers": "The Nano's variant: includes the standard pin file and sets NUM_ANALOG_INPUTS to 8.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 969 bytes, 25 lines. Byte-identical to tag 1.8.8. LGPL 2.1 or later header."
+    },
+    "boards-txt": {
+      "label": "ArduinoCore-avr boards.txt, nano.* entries",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+      "kind": "code",
+      "covers": "IDE board name, variant, clock, Processor menu choices (ATmega328P, ATmega328P (Old Bootloader), ATmega168) with sketch and RAM limits, upload speeds and bootloader files.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 40230 bytes. nano.* keys on lines 193 to 255."
+    },
+    "optiboot-c": {
+      "label": "ArduinoCore-avr bootloaders/optiboot/optiboot.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/bootloaders/optiboot/optiboot.c",
+      "kind": "code",
+      "covers": "Source of the Optiboot bootloader, which the IDE's \"ATmega328P\" choice burns (boards-txt: optiboot/optiboot_atmega328.hex): the reset-source check, the LED pin set as an output and flashed on entry; the hardware UART set-up, the watchdog set to WATCHDOG_1S while it waits for an upload, and the start of the sketch through a watchdog reset (F153).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 22374 bytes, 672 lines (opened 2026-11-24 in correction rounds 1 and 2, same size both times). Header: GNU General Public License version 2 or later. Facts and links only."
+    },
+    "optiboot-pin-defs": {
+      "label": "ArduinoCore-avr bootloaders/optiboot/pin_defs.h",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/bootloaders/optiboot/pin_defs.h",
+      "kind": "code",
+      "covers": "Optiboot's LED pin for the ATmega168/328 family (PB5).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1962 bytes, 80 lines (opened 2026-11-24 in correction round 1). No licence header in the file."
+    },
+    "optiboot-makefile": {
+      "label": "ArduinoCore-avr bootloaders/optiboot/Makefile",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/bootloaders/optiboot/Makefile",
+      "kind": "code",
+      "covers": "Build settings of each Optiboot .hex: target atmega328 makes optiboot_atmega328.hex for the atmega328p at 16 MHz, 115200 baud, LED_START_FLASHES=3.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 13187 bytes, 450 lines (opened 2026-11-24 in correction round 1). No licence header in the file."
+    },
+    "atmegaboot-c": {
+      "label": "ArduinoCore-avr bootloaders/atmega/ATmegaBOOT_168.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/bootloaders/atmega/ATmegaBOOT_168.c",
+      "kind": "code",
+      "covers": "Source of the old bootloader, which the IDE's \"ATmega328P (Old Bootloader)\" choice burns (boards-txt: atmega/ATmegaBOOT_168_atmega328.hex): LED on PB5, set as an output and flashed on entry; reset-source check only with WATCHDOG_MODS.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 30245 bytes, 1057 lines (opened 2026-11-24 in correction round 1). Header: GNU General Public License version 2 or later. Facts and links only."
+    },
+    "atmegaboot-makefile": {
+      "label": "ArduinoCore-avr bootloaders/atmega/Makefile",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/bootloaders/atmega/Makefile",
+      "kind": "code",
+      "covers": "Build settings of each ATmegaBOOT .hex: target atmega328 makes ATmegaBOOT_168_atmega328.hex for the atmega328p at 16 MHz, 57600 baud, NUM_LED_FLASHES=1, without WATCHDOG_MODS.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 6647 bytes, 238 lines (opened 2026-11-24 in correction round 1). No licence header in the file."
+    },
+    "wire-cpp": {
+      "label": "ArduinoCore-avr libraries/Wire/src/Wire.cpp",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/libraries/Wire/src/Wire.cpp",
+      "kind": "code",
+      "covers": "Wire.begin() calls twi_init().",
+      "resolved": true,
+      "linkNote": "HTTP 200, 10677 bytes, 378 lines (opened 2026-11-24 in correction round 1). Header: GNU Lesser General Public License 2.1 or later."
+    },
+    "wire-twi-c": {
+      "label": "ArduinoCore-avr libraries/Wire/src/utility/twi.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/libraries/Wire/src/utility/twi.c",
+      "kind": "code",
+      "covers": "twi_init() turns on the internal pull-ups on SDA and SCL.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 21073 bytes (opened 2026-11-24 in correction round 1). Header: GNU Lesser General Public License 2.1 or later."
+    },
+    "atmega328p-datasheet": {
+      "label": "ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet Complete, DS40002061B",
+      "publisher": "Microchip",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+      "kind": "datasheet",
+      "covers": "The ATmega328P: 8-bit AVR, 8-channel ADC in TQFP and VQFN, operating voltage and speed grades, pin configurations (32 TQFP/VQFN), ADC7:6 analog-only pins, absolute maximum ratings, port current sums, SPI SS behaviour, ordering codes (ATmega328P-MUR = 32M1-A VQFN, ATmega328P-AU = 32A TQFP), package drawings 32A and 32M1-A. Pin states during reset (p.13), External Reset and the EXTRF flag (pp.58, 63). Port pin configuration and register initial values (pp.85-86, 100-101); watchdog time-out, system reset and the WDRF flag (pp.59, 63-64).",
+      "resolved": true,
+      "linkNote": "HTTP 200, 33319446 bytes, 653 pages, \"DS40002061B\", (c) 2020, Last-Modified 09 Sep 2020. Pages cited: 1, 2, 12, 13, 14, 58, 59, 63, 64, 85, 86, 100, 101, 174, 308, 322, 323, 635, 636 (rendered), 641, 642. No open licence printed: facts and links only."
+    },
+    "attachinterrupt-ref": {
+      "label": "attachInterrupt() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/",
+      "kind": "reference",
+      "covers": "Which pins can trigger an interrupt on the Nano (the source recipe answer 7 names for the interrupt tag)",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/external-interrupts/attachInterrupt/page-data.json (HTTP 200), result.data.file: source en/01.functions/06.external-interrupts/attachInterrupt/function.md, gitLogLatestDate 2025-04-24."
+    },
+    "serial-ref": {
+      "label": "Serial language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/serial/",
+      "kind": "reference",
+      "covers": "Serial pins for the Nano (classic) (0 RX, 1 TX), the warning about pins 0 and 1 on the Nano, TTL levels and RS232",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/communication/serial/page-data.json (HTTP 200), gitLogLatestDate 2024-11-20."
+    },
+    "wire-ref": {
+      "label": "Wire language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/wire/",
+      "kind": "reference",
+      "covers": "Default I2C pins on Nano boards (A4 SDA, A5 SCL); the Notes and Warnings line that SDA and SCL need pull-up resistors",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/communication/wire/page-data.json (HTTP 200), gitLogLatestDate 2026-01-24."
+    },
+    "spi-ref": {
+      "label": "SPI language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/SPI/",
+      "kind": "reference",
+      "covers": "Default SPI pins on Nano boards (11 COPI, 12 CIPO, 13 SCK)",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/communication/SPI/page-data.json (HTTP 200), gitLogLatestDate 2026-01-23."
+    },
+    "analogwrite-ref": {
+      "label": "analogWrite() language reference (English)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
+      "kind": "reference",
+      "covers": "analogWrite() duty range 0 to 255 and the pins 5 and 6 duty-cycle caveat; it no longer lists PWM pins or frequencies per board",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogWrite/page-data.json (HTTP 200), gitLogLatestDate 2025-05-09."
+    },
+    "analogwrite-ref-de": {
+      "label": "analogWrite() language reference (German)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/de/funktionen/analog-io/analogWrite/",
+      "kind": "reference",
+      "covers": "Per-board table of PWM pins and PWM frequency, row \"Uno, Nano, Mini\"",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/de/funktionen/analog-io/analogWrite/page-data.json (HTTP 200), gitLogLatestDate 2024-05-17."
+    },
+    "analogread-ref": {
+      "label": "analogRead() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+      "kind": "reference",
+      "covers": "analogRead() default 10-bit result 0 to 1023; floating inputs",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogRead/page-data.json (HTTP 200), gitLogLatestDate 2025-05-09."
+    },
+    "analogreference-ref": {
+      "label": "analogReference() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/",
+      "kind": "reference",
+      "covers": "AREF options on AVR boards (DEFAULT 5 V, INTERNAL 1.1 V on the ATmega328P, EXTERNAL 0 to 5 V) and the AREF damage warning",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogReference/page-data.json (HTTP 200), gitLogLatestDate 2025-05-09."
+    },
+    "tone-ref": {
+      "label": "tone() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/",
+      "kind": "reference",
+      "covers": "tone() interferes with PWM output on pins 3 and 11 on boards other than the Mega",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/advanced-io/tone/page-data.json (HTTP 200), gitLogLatestDate 2025-04-29."
+    },
+    "servo-library-docs": {
+      "label": "Servo library documentation (docs/readme.md)",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/docs/readme.md",
+      "kind": "reference",
+      "covers": "The Servo library disables analogWrite() on pins 9 and 10 on boards other than the Mega",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1703 bytes. Raw file cited because GitHub blob pages refuse scripted requests (recipe pitfall 14)."
+    },
+    "power-pins-guide": {
+      "label": "Powering Alternatives for Arduino Boards (Learn article)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/learn/electronics/power-pins/",
+      "kind": "user-guide",
+      "covers": "VIN range for the Nano (7-12 V), VIN has no reverse-polarity protection, advice against powering through 3V3 or 5V, USB 500 mA, and the 3V3/5V maximum output-current table, row \"Nano\" (5V pin 0.8 A, 3V3 pin 0.15 A)",
+      "resolved": true,
+      "linkNote": "HTTP 200 (374194 bytes, client-rendered). Text read from https://docs.arduino.cc/page-data/learn/electronics/power-pins/page-data.json (HTTP 200), source learn/04.electronics/10.power-pins/power-pins.md, gitLogLatestDate 2024-04-16. Re-opened in correction round 1: page-data.json HTTP 200, 357573 bytes, Last-Modified 24 Nov 2026; the Nano row of the 3V3/5V output-current table was read then."
+    },
+    "lm1117-datasheet": {
+      "label": "LM1117 800-mA low-dropout linear regulator datasheet, SNOS412Q",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
+      "kind": "datasheet",
+      "covers": "IC2 LM1117IMPX-5.0: 800 mA output, input 20 V absolute maximum and 15 V recommended maximum, SOT-223 (DCY) body size and 1.8 mm maximum height, orderable part LM1117IMPX-5.0/NOPB; thermal resistance (61.6 °C/W for the SOT-223, 136 °C/W with the least copper in Table 9-2), the 125 °C junction limit and the power-dissipation equations (F151)",
+      "resolved": true,
+      "linkNote": "HTTP 200, 2920491 bytes, 47 pages, \"SNOS412Q - FEBRUARY 2000 - REVISED JANUARY 2023\" (package addendum dated 8-Jun-2026). Pages 1, 4, 18, 25, 44 (p.18 added in correction round 2, same 2920491 bytes). No open licence."
+    },
+    "ss1p3l-datasheet": {
+      "label": "SS1P3L, SS1P4L Schottky barrier rectifiers datasheet, document 88915",
+      "publisher": "Vishay General Semiconductor",
+      "url": "https://www.vishay.com/docs/88915/ss1p3l.pdf",
+      "kind": "datasheet",
+      "covers": "D1 SS1P3L: 1.0 A, 30 V Schottky in SMP (DO-220AA); package size and height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 136045 bytes, 5 pages, \"Revision: 08-Mar-2022\". Product page https://www.vishay.com/en/product/88915/ HTTP 200. Pages 1 and 4 (4 rendered). No open licence."
+    },
+    "mf-fsmf-datasheet": {
+      "label": "MF-FSMF Series PTC resettable fuses datasheet",
+      "publisher": "Bourns",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/mffsmf.pdf",
+      "kind": "datasheet",
+      "covers": "F1 (.sch value MFFSMF050): MF-FSMF050X hold 0.50 A, trip 1.00 A, 6 V maximum, 0603 size, dimensions and height",
+      "resolved": true,
+      "linkNote": "HTTP 200 after redirect to https://www.bourns.com/docs/product-datasheets/mf-fsmf.pdf, 412133 bytes, 7 pages. Pages 1 to 3 (2 rendered). The Bourns product page answers 403 to scripts. No open licence."
+    },
+    "docs-content-licence": {
+      "label": "Arduino docs-content repository LICENSE.md",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/LICENSE.md",
+      "kind": "repository",
+      "covers": "Licence of the Arduino documentation text (the datasheet Markdown, tech-specs.yml and drawing assets live in this repository)",
+      "resolved": true,
+      "linkNote": "HTTP 200, 18788 bytes."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The board's name is Arduino Nano.",
+      "value": "Arduino® Nano (hardware page title \"Nano\")",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Board block; frontmatter title",
+      "quote": "Board:\n  Name: Arduino® Nano\n  SKU: A000005"
+    },
+    {
+      "id": "F2",
+      "claim": "The SKU is A000005, and the hardware page lists no other SKU.",
+      "value": "A000005",
+      "source": "product-page",
+      "locator": "page-data.json result.data.product.childMdx.frontmatter.sku",
+      "quote": "\"sku\": [\"A000005\"]"
+    },
+    {
+      "id": "F3",
+      "claim": "The hardware page names the Arduino core arduino:avr for this board.",
+      "value": "arduino:avr",
+      "source": "product-page",
+      "locator": "page-data.json result.data.product.childMdx.frontmatter.core",
+      "quote": "\"core\": \"arduino:avr\""
+    },
+    {
+      "id": "F4",
+      "claim": "The design Arduino publishes for this board is NanoV3.3, dated 23/01/19 on the schematic title block.",
+      "value": "NanoV3.3, 23/01/19",
+      "source": "nano-schematic",
+      "locator": "Page 1, title block bottom right (stroke text, read on a 220 dpi render)",
+      "quote": "NanoV3.3 | 23/01/19 15:50 | Sheet: 1/1"
+    },
+    {
+      "id": "F5",
+      "claim": "The maker is Arduino S.r.l.",
+      "value": "Arduino S.r.l., Monza, Italy",
+      "source": "nano-datasheet",
+      "locator": "Section 8 Company Information, p.14",
+      "quote": "Company name Arduino S.r.l.\nCompany Address Via Andrea Appiani 25, 20900 MONZA MB, Italy"
+    },
+    {
+      "id": "F6",
+      "claim": "Tech Specs give the microcontroller as the ATmega328 and its memory under the name ATmega328P.",
+      "value": "ATmega328 (Microcontroller line); ATmega328P (Memory line)",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Microcontroller and Memory",
+      "quote": "Microcontroller: ATmega328\n...\nMemory:\n  ATmega328P: 2KB SRAM, 32KB Flash, 1KB EEPROM"
+    },
+    {
+      "id": "F7",
+      "claim": "The Arduino core builds Nano sketches for the ATmega328P at 16 MHz in both ATmega328P menu choices.",
+      "value": "build.mcu atmega328p, F_CPU 16000000",
+      "source": "boards-txt",
+      "locator": "Lines 207, 225 and 240",
+      "quote": "nano.build.f_cpu=16000000L\nnano.menu.cpu.atmega328.build.mcu=atmega328p\nnano.menu.cpu.atmega328old.build.mcu=atmega328p"
+    },
+    {
+      "id": "F8",
+      "claim": "The ATmega328P is an 8-bit AVR microcontroller.",
+      "value": "8-bit AVR",
+      "source": "atmega328p-datasheet",
+      "locator": "p.1 Features, first line",
+      "quote": "High Performance, Low Power AVR® 8-Bit Microcontroller Family"
+    },
+    {
+      "id": "F9",
+      "claim": "The processor runs at 16 MHz.",
+      "value": "16 MHz",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Clock speed",
+      "quote": "Clock speed:\n  Processor: ATmega328 16 MHz"
+    },
+    {
+      "id": "F10",
+      "claim": "The ATmega328P has 2 KB SRAM, 32 KB flash and 1 KB EEPROM.",
+      "value": "2 KB SRAM, 32 KB flash, 1 KB EEPROM",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Memory",
+      "quote": "ATmega328P: 2KB SRAM, 32KB Flash, 1KB EEPROM"
+    },
+    {
+      "id": "F11",
+      "claim": "A sketch can use up to 30720 bytes of flash and 2048 bytes of RAM with either ATmega328P menu choice.",
+      "value": "30720 bytes program, 2048 bytes data",
+      "source": "boards-txt",
+      "locator": "Lines 216-217 and 231-232",
+      "quote": "nano.menu.cpu.atmega328.upload.maximum_size=30720\nnano.menu.cpu.atmega328.upload.maximum_data_size=2048\n...\nnano.menu.cpu.atmega328old.upload.maximum_size=30720\nnano.menu.cpu.atmega328old.upload.maximum_data_size=2048"
+    },
+    {
+      "id": "F12",
+      "claim": "Arduino's datasheet says 2 KB of the 32 KB flash is used by the bootloader.",
+      "value": "2 KB bootloader",
+      "source": "nano-datasheet",
+      "locator": "Features, ATmega328 Microcontroller list, p.2",
+      "quote": "32 kB of which 2 KB used by bootloader"
+    },
+    {
+      "id": "F13",
+      "claim": "The I/O pins work at 5 V.",
+      "value": "5 V logic",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Power",
+      "quote": "I/O Voltage: 5V"
+    },
+    {
+      "id": "F14",
+      "claim": "The USB connector is Mini-B.",
+      "value": "Mini-B USB",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), USB connector",
+      "quote": "USB connector: Mini-B USB"
+    },
+    {
+      "id": "F15",
+      "claim": "The board has 14 digital I/O pins, 8 analog input pins, 6 PWM pins and a built-in LED on pin 13.",
+      "value": "14 digital, 8 analog in, 6 PWM, LED on 13",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Pins",
+      "quote": "Pins:\n  Built-in LED Pin: 13\n  Digital I/O Pins: 14\n  Analog input pins: 8\n  PWM pins: 6"
+    },
+    {
+      "id": "F16",
+      "claim": "Tech Specs list UART on RX/TX, I2C on A4 (SDA) and A5 (SCL), and SPI on D11 (COPI), D12 (CIPO) and D13 (SCK), with any pin usable as chip select.",
+      "value": "UART RX/TX; I2C A4/A5; SPI D11/D12/D13, CS any GPIO",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Communication",
+      "quote": "Communication:\n  UART: RX/TX \n  I2C: A4 (SDA), A5 (SCL)\n  SPI: D11 (COPI), D12 (CIPO), D13 (SCK). Use any GPIO for Chip Select (CS)."
+    },
+    {
+      "id": "F17",
+      "claim": "Arduino describes the classic Nano as the oldest Nano, similar to the Duemilanove, made for breadboards and without a dedicated power jack.",
+      "value": "oldest Nano; breadboard; no power jack",
+      "source": "product-page",
+      "locator": "Features tab, FeatureDescription (page-data.json result.data.features.childMdx.body)",
+      "quote": "The classic Nano is the oldest member of the Arduino Nano family boards. It is similar to the Arduino Duemilanove but made for the use of a breadboard and has no dedicated power jack."
+    },
+    {
+      "id": "F18",
+      "claim": "Tech Specs give the board as 45 mm long, 18 mm wide and 7 g.",
+      "value": "45 x 18 mm, 7 g",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Dimensions",
+      "quote": "Dimensions:\n  Weight: 7 g\n  Width: 18 mm\n  Length: 45 mm"
+    },
+    {
+      "id": "F19",
+      "claim": "In the IDE the board is \"Arduino Nano\", built against the eightanaloginputs variant.",
+      "value": "nano.name Arduino Nano; variant eightanaloginputs; build.board AVR_NANO",
+      "source": "boards-txt",
+      "locator": "Lines 193, 208, 210",
+      "quote": "nano.name=Arduino Nano\nnano.build.board=AVR_NANO\nnano.build.variant=eightanaloginputs"
+    },
+    {
+      "id": "F20",
+      "claim": "The IDE's Processor menu for the Nano offers ATmega328P (Optiboot, uploads at 115200 baud), ATmega328P (Old Bootloader, 57600 baud) and ATmega168.",
+      "value": "atmega328 115200 optiboot; atmega328old 57600 ATmegaBOOT; atmega168 19200",
+      "source": "boards-txt",
+      "locator": "Lines 214, 218, 223, 229, 233, 238, 244",
+      "quote": "nano.menu.cpu.atmega328=ATmega328P\nnano.menu.cpu.atmega328.upload.speed=115200\nnano.menu.cpu.atmega328.bootloader.file=optiboot/optiboot_atmega328.hex\nnano.menu.cpu.atmega328old=ATmega328P (Old Bootloader)\nnano.menu.cpu.atmega328old.upload.speed=57600\nnano.menu.cpu.atmega328old.bootloader.file=atmega/ATmegaBOOT_168_atmega328.hex\nnano.menu.cpu.atmega168=ATmega168"
+    },
+    {
+      "id": "F21",
+      "claim": "J1 (1x15 male strip, Eagle element J1) pads 1 to 15 carry D1/TX, D0/RX, RESET, ground (net COM), D2, D3, D4, D5, D6, D7, D8, D9, D10, D11/MOSI and D12/MISO; pad 1 is square and sits at the end away from the USB socket.",
+      "value": "1 D1/TX, 2 D0/RX, 3 RESET, 4 GND (COM), 5 D2, 6 D3, 7 D4, 8 D5, 9 D6, 10 D7, 11 D8, 12 D9, 13 D10, 14 D11/MOSI, 15 D12/MISO; pitch 2.54 mm; pad 1 at Eagle (17.78, 7.62) mm from the outline centre, pad 15 at (-17.78, 7.62)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd element J1 (line 7260, R180) and package HEAD15-NOSS (line 490, pad 1 line 495); contactrefs on lines 7574, 8064, 7525, 7836, 7508, 7497, 7486, 7474, 7600, 7610, 7619, 7629, 7637, 7646, 7663",
+      "quote": "<element name=\"J1\" library=\"Connettori\" package=\"HEAD15-NOSS\" value=\"XXXX_STRIPNANO\" x=\"39.37\" y=\"16.51\" smashed=\"yes\" rot=\"R180\"> | <pad name=\"1\" x=\"0\" y=\"0\" drill=\"0.9144\" diameter=\"1.778\" shape=\"square\"/> | <signal name=\"D1/TX\"> ... <contactref element=\"J1\" pad=\"1\"/> | <signal name=\"D0/RX\"> ... <contactref element=\"J1\" pad=\"2\"/> | <signal name=\"RESET\"> ... <contactref element=\"J1\" pad=\"3\"/> | <signal name=\"COM\"> ... <contactref element=\"J1\" pad=\"4\"/> | <signal name=\"D2\"> ... <contactref element=\"J1\" pad=\"5\"/> | <signal name=\"D3\"> ... <contactref element=\"J1\" pad=\"6\"/> | <signal name=\"D4\"> ... <contactref element=\"J1\" pad=\"7\"/> | <signal name=\"D5\"> ... <contactref element=\"J1\" pad=\"8\"/> | <signal name=\"D6\"> ... <contactref element=\"J1\" pad=\"9\"/> | <signal name=\"D7\"> ... <contactref element=\"J1\" pad=\"10\"/> | <signal name=\"D8\"> ... <contactref element=\"J1\" pad=\"11\"/> | <signal name=\"D9\"> ... <contactref element=\"J1\" pad=\"12\"/> | <signal name=\"D10\"> ... <contactref element=\"J1\" pad=\"13\"/> | <signal name=\"D11/MOSI\"> ... <contactref element=\"J1\" pad=\"14\"/> | <signal name=\"D12/MISO\"> ... <contactref element=\"J1\" pad=\"15\"/>"
+    },
+    {
+      "id": "F22",
+      "claim": "The schematic numbers J1 1 to 15 as D1/TX, D0/RX, RESET, ground, D2 to D10, D11/MOSI and D12/MISO.",
+      "value": "J1: 1 D1/TX, 2 D0/RX, 3 RESET, 4 GND, 5-13 D2-D10, 14 D11/MOSI, 15 D12/MISO",
+      "source": "nano-schematic",
+      "locator": "Page 1, J1 symbol top left (read on a 220 dpi render)",
+      "quote": "D1/TX 1 | D0/RX 2 | RESET 3 | 4 (ground symbol) | D2 5 | D3 6 | D4 7 | D5 8 | D6 9 | D7 10 | D8 11 | D9 12 | D10 13 | D11/MOSI 14 | D12/MISO 15 | XXXX_STRIPNANO"
+    },
+    {
+      "id": "F23",
+      "claim": "The top silk beside J1 prints TX1, RX0, RST, GND and D2 to D12, one label per pad, and a * PWM mark over D3, D5, D6, D9, D10 and D11.",
+      "value": "pad 1 TX1; 2 RX0; 3 RST; 4 GND; 5-15 D2..D12; * over pads 6, 8, 9, 12, 13, 14",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd plain text on layer 21 (top silk), lines 201-215 and 241-246",
+      "quote": "<text x=\"38.354\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">TX1</text>\n<text x=\"35.814\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">RX0</text>\n<text x=\"33.2994\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">RST</text>\n<text x=\"30.7594\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">GND</text>\n<text x=\"28.5242\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D2</text>\n<text x=\"26.035\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D3</text>\n<text x=\"23.4696\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D4</text>\n<text x=\"20.9804\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D5</text>\n<text x=\"18.3896\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D6</text>\n<text x=\"15.8242\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D7</text>\n<text x=\"13.335\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D8</text>\n<text x=\"10.7696\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D9</text>\n<text x=\"7.8232\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D10</text>\n<text x=\"5.3086\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D11</text>\n<text x=\"2.7686\" y=\"14.5288\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D12</text>\n<text x=\"10.4902\" y=\"15.2908\" size=\"0.508\" layer=\"21\" ratio=\"12\">*</text>\n<text x=\"7.9248\" y=\"15.2908\" size=\"0.508\" layer=\"21\" ratio=\"12\">*</text>\n<text x=\"5.4102\" y=\"15.2908\" size=\"0.508\" layer=\"21\" ratio=\"12\">*</text>\n<text x=\"18.1102\" y=\"15.2908\" size=\"0.508\" layer=\"21\" ratio=\"12\">*</text>\n<text x=\"20.6756\" y=\"15.2908\" size=\"0.508\" layer=\"21\" ratio=\"12\">*</text>\n<text x=\"25.7302\" y=\"15.2908\" size=\"0.508\" layer=\"21\" ratio=\"12\">*</text>"
+    },
+    {
+      "id": "F24",
+      "claim": "Arduino's pinout labels the J1 side, from the USB end, D12, ~D11, ~D10, ~D9, D8, D7, ~D6, ~D5, D4, ~D3, D2, GND, RESET, D0/RX and D1/TX, on ports PB4 to PB0, PD7 to PD2, PC6, PD0 and PD1, with CIPO on D12 and COPI on D11 as defaults.",
+      "value": "D12 PB4 CIPO; ~D11 PB3 COPI; ~D10 PB2; ~D9 PB1; D8 PB0; D7 PD7; ~D6 PD6; ~D5 PD5; D4 PD4; ~D3 PD3; D2 PD2; GND; RESET PC6; D0/RX PD0; D1/TX PD1",
+      "source": "nano-pinout",
+      "locator": "Page 1, right column, top (USB end) to bottom (read on a 100 dpi render and the text layer)",
+      "quote": " D12 | ~D11 | ~D10 |  ~D9 |   D8 |   D7 |  ~D6 |  ~D5 |   D4 |  ~D3 |   D2 | GND | RESET | D0/RX | D1/TX | PB4 CIPO | PB3 COPI | PB2 | PB1 | PB0 | PD7 | PD6 | PD5 | PD4 | PD3 | PD2 | PC6 | PD0 | PD1"
+    },
+    {
+      "id": "F25",
+      "claim": "Arduino's pinout gives the J1 pins these alternate functions: D12 CIPO PCINT[4]; D11 COPI OC2A PCINT[3]; D10 SS OC1B PCINT[2]; D9 OC1A PCINT[1]; D8 CLKO/ICP1 PCINT[0]; D7 AIN[1] PCINT[23]; D6 AIN[0] OC0A PCINT[22]; D5 OC0B/T1 PCINT[21]; D4 T0/XCK PCINT[20]; D3 OC2B PCINT[19]/INT[1]; D2 PCINT[18]/INT[0]; RESET PCINT[14]; D0 RXD PCINT[16]; D1 TXD PCINT[17].",
+      "value": "as claimed",
+      "source": "nano-pinout",
+      "locator": "Page 2, right side (text layer; row alignment checked on a 170 dpi render)",
+      "quote": "CIPO PCINT[4] PB4 CIPO | OC2ACOPI PCINT[3] PB3 COPI | OC1BSS PCINT[2] PB2 | OC1A PCINT[1] PB1 | CLKO/ICP1 PCINT[0] PB0 | AIN[1] PCINT[23]PD7 | AIN[0] OC0A PCINT[22]PD6 | OC0B/T1 PCINT[21]PD5 | T0/XCK PCINT[20]PD4 | OC2B PCINT[19]/INT[1]PD3 | PCINT[18]/INT[0]PD2 | RESET PCINT[14]PC6 | RXD PCINT[16]PD0 | TXD PCINT[17] | PD1"
+    },
+    {
+      "id": "F26",
+      "claim": "J2 (1x15 male strip, Eagle element J2) pads 1 to 15 carry VIN, ground (net COM), RESET, +5V, A7, A6, A5, A4, A3, A2, A1, A0, AREF, 3V3 and D13/SCK; pad 1 is square and sits at the end away from the USB socket.",
+      "value": "1 VIN, 2 GND (COM), 3 RESET, 4 +5V, 5 A7, 6 A6, 7 A5, 8 A4, 9 A3, 10 A2, 11 A1, 12 A0, 13 AREF, 14 3V3, 15 D13/SCK; pitch 2.54 mm; pad 1 at Eagle (17.78, -7.62), pad 15 at (-17.78, -7.62)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd element J2 (line 7264, R180), package HEAD15-NOSS; contactrefs on lines 8025, 7835, 7524, 7914, 7754, 7741, 7730, 7719, 7686, 7694, 7702, 7708, 7772, 8032, 7782",
+      "quote": "<element name=\"J2\" library=\"Connettori\" package=\"HEAD15-NOSS\" value=\"XXXX_STRIPNANO\" x=\"39.37\" y=\"1.27\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"VIN\"> ... <contactref element=\"J2\" pad=\"1\"/> | <signal name=\"COM\"> ... <contactref element=\"J2\" pad=\"2\"/> | <signal name=\"RESET\"> ... <contactref element=\"J2\" pad=\"3\"/> | <signal name=\"+5V\"> ... <contactref element=\"J2\" pad=\"4\"/> | <signal name=\"A7\"> ... <contactref element=\"J2\" pad=\"5\"/> | <signal name=\"A6\"> ... <contactref element=\"J2\" pad=\"6\"/> | <signal name=\"A5\"> ... <contactref element=\"J2\" pad=\"7\"/> | <signal name=\"A4\"> ... <contactref element=\"J2\" pad=\"8\"/> | <signal name=\"A3\"> ... <contactref element=\"J2\" pad=\"9\"/> | <signal name=\"A2\"> ... <contactref element=\"J2\" pad=\"10\"/> | <signal name=\"A1\"> ... <contactref element=\"J2\" pad=\"11\"/> | <signal name=\"A0\"> ... <contactref element=\"J2\" pad=\"12\"/> | <signal name=\"AREF\"> ... <contactref element=\"J2\" pad=\"13\"/> | <signal name=\"3V3\"> ... <contactref element=\"J2\" pad=\"14\"/> | <signal name=\"D13/SCK\"> ... <contactref element=\"J2\" pad=\"15\"/>"
+    },
+    {
+      "id": "F27",
+      "claim": "The schematic numbers J2 1 to 15 as VIN, ground, RESET, +5V, A7 down to A0, AREF, 3V3 and D13/SCK.",
+      "value": "J2: 1 VIN, 2 GND, 3 RESET, 4 +5V, 5 A7 ... 12 A0, 13 AREF, 14 3V3, 15 D13/SCK",
+      "source": "nano-schematic",
+      "locator": "Page 1, J2 symbol top left (read on a 220 dpi render)",
+      "quote": "1 VIN | 2 (ground symbol) | 3 RESET | 4 +5V | 5 A7 | 6 A6 | 7 A5 | 8 A4 | 9 A3 | 10 A2 | 11 A1 | 12 A0 | 13 AREF | 14 3V3 | 15 D13/SCK | XXXX_STRIPNANO"
+    },
+    {
+      "id": "F28",
+      "claim": "The top silk beside J2 prints VIN, GND, RST, 5V, A7 to A0, REF, 3V3 and D13, one label per pad.",
+      "value": "pad 1 VIN; 2 GND; 3 RST; 4 5V; 5 A7; 6 A6; 7 A5; 8 A4; 9 A3; 10 A2; 11 A1; 12 A0; 13 REF; 14 3V3; 15 D13",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd plain text on layer 21 (top silk), lines 216-230",
+      "quote": "<text x=\"2.7686\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">D13</text>\n<text x=\"5.334\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">3V3</text>\n<text x=\"7.8486\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">REF</text>\n<text x=\"10.7442\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">A0</text>\n<text x=\"13.3096\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">A1</text>\n<text x=\"15.8242\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">A2</text>\n<text x=\"18.3642\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">A3</text>\n<text x=\"20.8788\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">A4</text>\n<text x=\"23.4442\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">A5</text>\n<text x=\"25.9842\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">A6</text>\n<text x=\"28.4988\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">A7</text>\n<text x=\"31.0388\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">5V</text>\n<text x=\"33.5788\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">RST</text>\n<text x=\"36.195\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">GND</text>\n<text x=\"38.7096\" y=\"2.4384\" size=\"0.8128\" layer=\"21\" ratio=\"15\">VIN</text>"
+    },
+    {
+      "id": "F29",
+      "claim": "Arduino's pinout labels the J2 side, from the USB end, D13, +3V3, AREF, A0 to A7, +5V, RESET, GND and VIN; A0 to A5 are also D14 to D19 on PC0 to PC5 with ADC[0] to ADC[5]; A6 and A7 show ADC[6] and ADC[7] and no port; D13 is PB5; RESET is PC6.",
+      "value": "D13 PB5; +3V3; AREF; A0/D14 PC0 ADC[0] ... A5/D19 PC5 ADC[5]; A6 ADC[6]; A7 ADC[7]; +5V; RESET PC6; GND; VIN",
+      "source": "nano-pinout",
+      "locator": "Page 1, left column, top (USB end) to bottom (100 dpi render and 170 dpi clip of page 2; text layer)",
+      "quote": "D13 | +3V3 | AREF | +5V | RESET | GND | VIN | PB5 | PC0ADC[0] | PC1ADC[1] | PC2ADC[2] | PC3ADC[3] | PC4ADC[4] | PC5ADC[5] | ADC[6]ADC[6] | ADC[7]ADC[7] | PC6 | D14A0 | D15A1 | D16A2 | D17A3 | D18A4 | D19A5 | A6 | A7"
+    },
+    {
+      "id": "F30",
+      "claim": "Arduino's pinout gives the J2 pins these alternate functions: D13 SCK PCINT[5]; A0 to A3 PCINT[8] to PCINT[11]; A4 SDA PCINT[12]; A5 SCL PCINT[13]; A6 and A7 ADC only; RESET PCINT[14]; +3V3 and +5V drawn as outputs and VIN as an input.",
+      "value": "as claimed",
+      "source": "nano-pinout",
+      "locator": "Page 2, left side (text layer; arrows read on a 170 dpi render)",
+      "quote": "PB5PCINT[5] SCK | PC0PCINT[8] ADC[0] | PC1PCINT[9] ADC[1] | PC2PCINT[10] ADC[2] | PC3PCINT[11] ADC[3] | PC4PCINT[12] SDA ADC[4] | PC5PCINT[13] SCL ADC[5] | ADC[6]ADC[6] | ADC[7]ADC[7] | PC6PCINT[14] RESET"
+    },
+    {
+      "id": "F31",
+      "claim": "J4 (2x3 male header, Eagle element J4, at the end away from the USB socket) pads 1 to 6 carry D12/MISO, +5V, D13/SCK, D11/MOSI, RESET and ground; the odd pads are the column nearer the board edge and pad 1 is on the J2 side.",
+      "value": "1 MISO (= D12), 2 +5V, 3 SCK (= D13), 4 MOSI (= D11), 5 RESET, 6 GND; centre Eagle (18.95, 0.00); pad 1 (20.218, -2.540), pad 2 (17.678, -2.540), pad 5 (20.218, 2.540), pad 6 (17.678, 2.540); drill 1.016 mm, octagon pads",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd element J4 (line 7268, R90), package 2X03 (line 451, pad 1 line 481); contactrefs on lines 7664, 7915, 7783, 7647, 7526, 7837",
+      "quote": "<element name=\"J4\" library=\"Connettori\" package=\"2X03\" value=\"\" x=\"40.5384\" y=\"8.89\" smashed=\"yes\" rot=\"R90\"> | <pad name=\"1\" x=\"-2.54\" y=\"-1.27\" drill=\"1.016\" diameter=\"1.55\" shape=\"octagon\"/> | <signal name=\"D12/MISO\"> ... <contactref element=\"J4\" pad=\"1\"/> | <signal name=\"+5V\"> ... <contactref element=\"J4\" pad=\"2\"/> | <signal name=\"D13/SCK\"> ... <contactref element=\"J4\" pad=\"3\"/> | <signal name=\"D11/MOSI\"> ... <contactref element=\"J4\" pad=\"4\"/> | <signal name=\"RESET\"> ... <contactref element=\"J4\" pad=\"5\"/> | <signal name=\"COM\"> ... <contactref element=\"J4\" pad=\"6\"/>"
+    },
+    {
+      "id": "F32",
+      "claim": "The schematic draws J4 under the heading ICSP with pins 1 D12/MISO, 2 +5V, 3 D13/SCK, 4 D11/MOSI, 5 RESET and 6 ground; its part is 0114_PH254-203DF118A00V.",
+      "value": "ICSP J4: 1 D12/MISO, 2 +5V, 3 D13/SCK, 4 D11/MOSI, 5 RESET, 6 GND",
+      "source": "nano-schematic",
+      "locator": "Page 1, ICSP block (220 dpi render); deviceset from NanoV3.3.sch line 14453",
+      "quote": "ICSP | J4 | D12/MISO 1 | 2 +5V | D13/SCK 3 | 4 D11/MOSI | RESET 5 | 6 (ground symbol) || <part name=\"J4\" library=\"Connettori\" deviceset=\"0114_PH254-203DF118A00V\" device=\"\"/>"
+    },
+    {
+      "id": "F33",
+      "claim": "Arduino's pinout names the ICSP pins 1 CIPO (PB4), 2 +5V, 3 SCK (PB5), 4 COPI (PB3), 5 RESET and 6 GND, and draws pins 1, 3, 5 in the row nearer the board end.",
+      "value": "1 CIPO PB4 PCINT[4]; 2 +5V; 3 SCK PB5 PCINT[5]; 4 COPI PB3 OC2A PCINT[3]; 5 RESET; 6 GND",
+      "source": "nano-pinout",
+      "locator": "Page 3, ICSP table and header drawing (100 dpi render, text layer)",
+      "quote": "ICSP | 1CIPO | 2+5V | 3SCK | 4COPI | 5RESET | 6GND | PB4 | PB5 | PB3 | 531 | 642"
+    },
+    {
+      "id": "F34",
+      "claim": "The top silk prints ICSP beside J4 and a 1 beside its pad 1.",
+      "value": "\"ICSP\" and \"1\"",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd plain text on layer 21, lines 231-232",
+      "quote": "<text x=\"41.2242\" y=\"4.7752\" size=\"1.397\" layer=\"21\" ratio=\"15\" rot=\"R270\">1</text> | <text x=\"40.4622\" y=\"12.954\" size=\"0.8128\" layer=\"21\" ratio=\"15\">ICSP</text>"
+    },
+    {
+      "id": "F35",
+      "claim": "Arduino's datasheet numbers the J2 side as a 13-row \"Analog\" table starting at +3V3 (with two rows numbered 12) and the J1 side as a 16-row \"Digital\" table that includes D13 and puts RESET and GND last.",
+      "value": "Analog: 1 +3V3 '5V USB Power', 2-9 A0-A7, 10 +5V, 11 Reset, 12 GND, 12 VIN. Digital: 1 D1/TX1, 2 D0/RX0, 3-14 D2-D13, 15 Reset, 16 GND",
+      "source": "nano-datasheet",
+      "locator": "Section 5.1 Analog and 5.2 Digital tables, p.10",
+      "quote": "1 +3V3 Power 5V USB Power | 2 A0 Analog Analog input 0 /GPIO | ... | 9 A7 Analog Analog input 7 /GPIO | 10 +5V Power +5V Power Rail | 11 Reset Reset Reset | 12 GND Power Ground | 12 VIN Power Voltage Input || 1 D1/TX1 Digital Digital Input 1 /GPIO | 2 D0/RX0 ... | 14 D13 Digital Digital Input 13 /GPIO | 15 Reset Reset Reset | 16 GND Power Ground"
+    },
+    {
+      "id": "F36",
+      "claim": "Arduino's datasheet lists PB0 to PB5 of the ATmega328 as \"Serial Wire Debug\" pins.",
+      "value": "PB0-PB5 'Serial Wire Debug'",
+      "source": "nano-datasheet",
+      "locator": "Section 5.3 ATmega328 table, p.11",
+      "quote": "1 PB0 Internal Serial Wire Debug | ... | 6 PB5 Internal Serial Wire Debug"
+    },
+    {
+      "id": "F37",
+      "claim": "The Nano's variant includes the standard pin file and raises the number of analog inputs to 8.",
+      "value": "NUM_ANALOG_INPUTS 8",
+      "source": "pins-arduino-h-eight",
+      "locator": "Lines 23-25",
+      "quote": "#include \"../standard/pins_arduino.h\"\n#undef NUM_ANALOG_INPUTS\n#define NUM_ANALOG_INPUTS           8"
+    },
+    {
+      "id": "F38",
+      "claim": "The core defines 20 digital pin numbers (0 to 19).",
+      "value": "NUM_DIGITAL_PINS 20",
+      "source": "pins-arduino-h",
+      "locator": "Line 28",
+      "quote": "#define NUM_DIGITAL_PINS            20"
+    },
+    {
+      "id": "F39",
+      "claim": "In code A0 to A7 are pin numbers 14 to 21.",
+      "value": "A0 14, A1 15, A2 16, A3 17, A4 18, A5 19, A6 20, A7 21",
+      "source": "pins-arduino-h",
+      "locator": "Lines 56-63",
+      "quote": "#define PIN_A0   (14)\n#define PIN_A1   (15)\n#define PIN_A2   (16)\n#define PIN_A3   (17)\n#define PIN_A4   (18)\n#define PIN_A5   (19)\n#define PIN_A6   (20)\n#define PIN_A7   (21)"
+    },
+    {
+      "id": "F40",
+      "claim": "Pins 0 to 7 are port D bits 0 to 7, pins 8 to 13 port B bits 0 to 5, and pins 14 to 19 (A0 to A5) port C bits 0 to 5; the port tables stop at pin 19, so A6 (20) and A7 (21) have no digital port.",
+      "value": "0-7 PD0-PD7; 8-13 PB0-PB5; 14-19 PC0-PC5; no entry for 20, 21",
+      "source": "pins-arduino-h",
+      "locator": "Lines 150-171 (digital_pin_to_port_PGM) and 173-194 (digital_pin_to_bit_mask_PGM)",
+      "quote": "PD, /* 0 */ ... PB, /* 8 */ ... PC, /* 14 */ PC, PC, PC, PC, PC, }; | _BV(0), /* 0, port D */ ... _BV(0), /* 8, port B */ ... _BV(0), /* 14, port C */ _BV(1), _BV(2), _BV(3), _BV(4), _BV(5), };"
+    },
+    {
+      "id": "F41",
+      "claim": "ADC6 and ADC7 of the ATmega328P in the TQFP and VQFN packages are analog inputs to the ADC only.",
+      "value": "ADC6, ADC7 analog only",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 1.1.9 ADC7:6, p.14; Figure 1-1 32 TQFP / 32 VQFN pinout, p.12 (ADC6 pin 19, ADC7 pin 22, no port name)",
+      "quote": "In the TQFP and VQFN package, ADC7:6 serve as analog inputs to the A/D converter. These pins are powered from the analog supply and serve as 10-bit ADC channels."
+    },
+    {
+      "id": "F42",
+      "claim": "The schematic wires A6 to ADC6 (IC3 pin 19) and A7 to ADC7 (IC3 pin 22).",
+      "value": "A6 IC3.19 ADC6; A7 IC3.22 ADC7",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd signals A6 (line 7740) and A7 (line 7753)",
+      "quote": "<signal name=\"A6\"> ... <contactref element=\"J2\" pad=\"6\"/> ... <contactref element=\"IC3\" pad=\"19\"/> | <signal name=\"A7\"> ... <contactref element=\"J2\" pad=\"5\"/> ... <contactref element=\"IC3\" pad=\"22\"/>"
+    },
+    {
+      "id": "F43",
+      "claim": "PWM (analogWrite) works on pins 3, 5, 6, 9, 10 and 11.",
+      "value": "3, 5, 6, 9, 10, 11",
+      "source": "pins-arduino-h",
+      "locator": "Line 35",
+      "quote": "#define digitalPinHasPWM(p)         ((p) == 3 || (p) == 5 || (p) == 6 || (p) == 9 || (p) == 10 || (p) == 11)"
+    },
+    {
+      "id": "F44",
+      "claim": "The default SPI pins are 10 (SS), 11 (MOSI), 12 (MISO) and 13 (SCK).",
+      "value": "SS 10, MOSI 11, MISO 12, SCK 13",
+      "source": "pins-arduino-h",
+      "locator": "Lines 38-46",
+      "quote": "#define PIN_SPI_SS    (10)\n#define PIN_SPI_MOSI  (11)\n#define PIN_SPI_MISO  (12)\n#define PIN_SPI_SCK   (13)"
+    },
+    {
+      "id": "F45",
+      "claim": "Arduino's SPI reference gives the Nano's default SPI pins as 11 (COPI), 12 (CIPO) and 13 (SCK).",
+      "value": "11 COPI, 12 CIPO, 13 SCK",
+      "source": "spi-ref",
+      "locator": "Section Default SPI Pins, table row \"Nano boards\"",
+      "quote": "Nano boards | 11(COPI), 12(CIPO), 13(SCK)"
+    },
+    {
+      "id": "F46",
+      "claim": "The default I2C pins are 18 (SDA) and 19 (SCL), which are A4 and A5.",
+      "value": "SDA 18 = A4, SCL 19 = A5",
+      "source": "pins-arduino-h",
+      "locator": "Lines 48-52 and 60-61",
+      "quote": "#define PIN_WIRE_SDA        (18)\n#define PIN_WIRE_SCL        (19)\n...\n#define PIN_A4   (18)\n#define PIN_A5   (19)"
+    },
+    {
+      "id": "F47",
+      "claim": "Arduino's Wire reference gives the Nano's default I2C pins as A4 (SDA) and A5 (SCL).",
+      "value": "A4 SDA, A5 SCL",
+      "source": "wire-ref",
+      "locator": "Section Default I2C Pins, table row \"Nano boards\"",
+      "quote": "Nano boards | A4(SDA), A5(SCL)"
+    },
+    {
+      "id": "F140",
+      "claim": "Arduino's Wire reference says a pull-up resistor is needed when connecting the SDA and SCL pins, and that some boards (such as the Mega 2560) have them on the board.",
+      "value": "I2C needs pull-up resistors",
+      "source": "wire-ref",
+      "locator": "Section Notes and Warnings, paragraph \"Pull-up resistors\" (page-data.json result.data.file.childMdx.body)",
+      "quote": "Pull-up resistors: A pull-up resistor is needed when connecting the SDA and SCL pins. Some boards (such as the Mega 2560) have pull-up resistors on pins 20 and 21 onboard."
+    },
+    {
+      "id": "F141",
+      "claim": "The A4 (SDA) and A5 (SCL) nets join only J2 and the ATmega328P, so the board has no I2C pull-up resistors.",
+      "value": "A4: J2 pad 8, IC3 pin 27 (PC4/ADC4/SDA); A5: J2 pad 7, IC3 pin 28 (PC5/ADC5/SCL); nothing else",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd signals A4 (lines 7718-7728) and A5 (lines 7729-7739); NanoV3.3.sch nets A4 (line 14843) and A5 (line 14855)",
+      "quote": "<signal name=\"A4\"> <contactref element=\"J2\" pad=\"8\"/> ... <contactref element=\"IC3\" pad=\"27\"/> ... </signal> | <signal name=\"A5\"> <contactref element=\"J2\" pad=\"7\"/> ... <contactref element=\"IC3\" pad=\"28\"/> ... </signal> || <net name=\"A4\" class=\"0\"> ... <pinref part=\"J2\" gate=\"G$1\" pin=\"8\"/> ... <pinref part=\"IC3\" gate=\"G$1\" pin=\"PC4(ADC4/SDA)\"/> | <net name=\"A5\" class=\"0\"> ... <pinref part=\"J2\" gate=\"G$1\" pin=\"7\"/> ... <pinref part=\"IC3\" gate=\"G$1\" pin=\"PC5(ADC5/SCL)\"/>"
+    },
+    {
+      "id": "F142",
+      "claim": "The core's Wire code turns on the ATmega328P's internal pull-up resistors on SDA and SCL when it sets up the I2C hardware (twi_init).",
+      "value": "twi_init(): digitalWrite(SDA, 1); digitalWrite(SCL, 1)",
+      "source": "wire-twi-c",
+      "locator": "Function twi_init, lines 75-89",
+      "quote": " * Function twi_init\n * Desc     readys twi pins and sets twi bitrate\n ...\nvoid twi_init(void)\n{\n ...\n  // activate internal pullups for twi.\n  digitalWrite(SDA, 1);\n  digitalWrite(SCL, 1);"
+    },
+    {
+      "id": "F143",
+      "claim": "Wire.begin() calls twi_init().",
+      "value": "TwoWire::begin() -> twi_init()",
+      "source": "wire-cpp",
+      "locator": "Lines 56-64",
+      "quote": "void TwoWire::begin(void)\n{\n  rxBufferIndex = 0;\n ...\n  twi_init();"
+    },
+    {
+      "id": "F48",
+      "claim": "LED_BUILTIN is pin 13.",
+      "value": "13",
+      "source": "pins-arduino-h",
+      "locator": "Line 54",
+      "quote": "#define LED_BUILTIN 13"
+    },
+    {
+      "id": "F49",
+      "claim": "Only pins 2 and 3 have external interrupt numbers in the core (2 is interrupt 0, 3 is interrupt 1).",
+      "value": "2 -> 0, 3 -> 1",
+      "source": "pins-arduino-h",
+      "locator": "Line 79",
+      "quote": "#define digitalPinToInterrupt(p)  ((p) == 2 ? 0 : ((p) == 3 ? 1 : NOT_AN_INTERRUPT))"
+    },
+    {
+      "id": "F50",
+      "claim": "Arduino's attachInterrupt() reference lists pins 2 and 3 as the interrupt pins of the Nano.",
+      "value": "2, 3",
+      "source": "attachinterrupt-ref",
+      "locator": "Section Digital Pins With Interrupts, table row 1",
+      "quote": "UNO R3, Nano, Mini, other 328-based | 2, 3"
+    },
+    {
+      "id": "F51",
+      "claim": "The Serial port of the classic Nano is on pins 0 (RX) and 1 (TX).",
+      "value": "0 RX, 1 TX",
+      "source": "serial-ref",
+      "locator": "Description, first table, row \"Nano (classic)\"",
+      "quote": "Nano (classic) | 0(RX), 1(TX)"
+    },
+    {
+      "id": "F52",
+      "claim": "In the core, Serial is both the monitor port and the hardware serial port.",
+      "value": "SERIAL_PORT_MONITOR = SERIAL_PORT_HARDWARE = Serial",
+      "source": "pins-arduino-h",
+      "locator": "Lines 251-252",
+      "quote": "#define SERIAL_PORT_MONITOR   Serial\n#define SERIAL_PORT_HARDWARE  Serial"
+    },
+    {
+      "id": "F53",
+      "claim": "On the Nano, pins 0 and 1 carry the connection to the computer, and anything connected to them can disturb it, including uploads.",
+      "value": "pins 0 and 1",
+      "source": "serial-ref",
+      "locator": "Description, paragraph after the tables",
+      "quote": "On older boards (Uno, Nano, Mini, and Mega), pins 0 and 1 are used for communication with the computer. Connecting anything to these pins can interfere with that communication, including causing failed uploads to the board."
+    },
+    {
+      "id": "F54",
+      "claim": "The serial pins use TTL levels and must not go straight to an RS232 port.",
+      "value": "TTL, not RS232",
+      "source": "serial-ref",
+      "locator": "Description",
+      "quote": "Serial communication on pins TX/RX uses TTL logic levels (5V or 3.3V depending on the board). Don’t connect these pins directly to an RS232 serial port; they operate at +/- 12V and can damage your Arduino board."
+    },
+    {
+      "id": "F55",
+      "claim": "Arduino's pinout names the SPI data pins CIPO and COPI and says these were previously called MISO and MOSI.",
+      "value": "CIPO/COPI = MISO/MOSI",
+      "source": "nano-pinout",
+      "locator": "Notes box, every page",
+      "quote": "NOTE: CIPO/COPI have previously been referred to as MISO/MOSI"
+    },
+    {
+      "id": "F56",
+      "claim": "analogWrite() takes a duty value from 0 (always off) to 255 (always on).",
+      "value": "0-255",
+      "source": "analogwrite-ref",
+      "locator": "Parameters",
+      "quote": "value: the duty cycle: between 0 (always off) and 255 (always on). Allowed data types: int"
+    },
+    {
+      "id": "F57",
+      "claim": "PWM runs at about 490 Hz on pins 3, 9, 10 and 11 and about 980 Hz on pins 5 and 6 on the Nano.",
+      "value": "490 Hz; 980 Hz on 5 and 6",
+      "source": "analogwrite-ref-de",
+      "locator": "Beschreibung, board table, row \"Uno, Nano, Mini\"",
+      "quote": "Uno, Nano, Mini | 3, 5, 6, 9, 10, 11 | 490 Hz (Pins 5 und 6: 980 Hz)"
+    },
+    {
+      "id": "F58",
+      "claim": "PWM on pins 5 and 6 can have a higher duty cycle than set, because millis() and delay() share their timer.",
+      "value": "pins 5 and 6",
+      "source": "analogwrite-ref",
+      "locator": "Notes and Warnings",
+      "quote": "The PWM outputs generated on pins 5 and 6 may have higher-than-expected duty cycles. This is because of interactions with the millis() and delay() functions, which share the same internal timer used to generate those PWM outputs."
+    },
+    {
+      "id": "F59",
+      "claim": "tone() interferes with PWM output on pins 3 and 11 on boards other than the Mega.",
+      "value": "pins 3 and 11",
+      "source": "tone-ref",
+      "locator": "Description",
+      "quote": "Use of the tone() function will interfere with PWM output on pins 3 and 11 (on boards other than the Mega)."
+    },
+    {
+      "id": "F60",
+      "claim": "The Servo library disables PWM on pins 9 and 10 on boards other than the Mega, whether or not a servo is on those pins.",
+      "value": "pins 9 and 10",
+      "source": "servo-library-docs",
+      "locator": "docs/readme.md line 6",
+      "quote": "On boards other than the Mega, use of the library disables `analogWrite()` (PWM) functionality on pins 9 and 10, whether or not there is a Servo on those pins."
+    },
+    {
+      "id": "F61",
+      "claim": "The ATmega328P in TQFP and VQFN packages has an 8-channel 10-bit ADC.",
+      "value": "8 channels, 10 bit",
+      "source": "atmega328p-datasheet",
+      "locator": "p.2 Features, Peripheral Features",
+      "quote": "8-channel 10-bit ADC in TQFP and VQFN package"
+    },
+    {
+      "id": "F62",
+      "claim": "analogRead() returns 10-bit values by default and a pin with nothing connected reads a fluctuating value.",
+      "value": "0-1023; floating",
+      "source": "analogread-ref",
+      "locator": "Description and Notes and Warnings",
+      "quote": "The default analogRead() resolution on Arduino boards is set to 10 bits, for compatibility. | If the analog input pin is not connected to anything, the value returned by analogRead() will fluctuate based on a number of factors"
+    },
+    {
+      "id": "F63",
+      "claim": "On AVR boards analogReference() offers DEFAULT (5 V), INTERNAL (1.1 V on the ATmega328P) and EXTERNAL (the AREF pin, 0 to 5 V).",
+      "value": "DEFAULT 5 V; INTERNAL 1.1 V; EXTERNAL 0-5 V",
+      "source": "analogreference-ref",
+      "locator": "Description, section \"Arduino AVR Boards (UNO, Mega, Leonardo, etc.)\"",
+      "quote": "DEFAULT: the default analog reference of 5 volts (on 5 VDC Arduino boards) ... INTERNAL: a built-in reference, equal to 1.1 volts on the ATmega168 or ATmega328P ... EXTERNAL: the voltage applied to the AREF pin (0 to 5 VDC only) is used as the reference."
+    },
+    {
+      "id": "F64",
+      "claim": "Voltage on AREF must stay between 0 and 5 V, and analogReference(EXTERNAL) must be set before analogRead() when something drives AREF, or the chip can be damaged.",
+      "value": "0-5 V; set EXTERNAL first",
+      "source": "analogreference-ref",
+      "locator": "Notes and Warnings",
+      "quote": "Don’t use anything less than 0V or more than 5 VDC for external reference voltage on the AREF pin! If you’re using an external reference on the AREF pin, you must set the analog reference to EXTERNAL before calling analogRead(). Otherwise, you will short together the active reference voltage (internally generated) and the AREF pin, possibly damaging the microcontroller on your Arduino board."
+    },
+    {
+      "id": "F65",
+      "claim": "While the SPI runs as master, pin 10 (SS) set as an input must be held high or the SPI switches to slave mode; set as an output it does not affect the SPI.",
+      "value": "keep pin 10 an output for SPI",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 19.3.2 Master Mode, DS40002061B-page 174",
+      "quote": "If SS is configured as an output, the pin is a general output pin which does not affect the SPI system. ... If SS is configured as an input, it must be held high to ensure Master SPI operation."
+    },
+    {
+      "id": "F66",
+      "claim": "Pins 0 and 1 are wired to the FT232RL USB-serial chip through 1 kOhm resistors: D0/RX to the FT232RL's TXD (pin 1) through RP1A, D1/TX to its RXD (pin 5) through RP1B.",
+      "value": "D0 - RP1A 1K - IC1 TXD; D1 - RP1B 1K - IC1 RXD",
+      "source": "nano-schematic",
+      "locator": "Page 1, IC3 right side and IC1 left side (220 dpi render)",
+      "quote": "D1/TX 2 RP1B 1K 7 TX | D0/RX 1 RP1A 1K 8 RX | IC1: RX 1 TXD | TX 5 RXD | FT232RL"
+    },
+    {
+      "id": "F67",
+      "claim": "The board file confirms the same nets: D0/RX joins J1 pad 2, IC3 pin 30 and RP1 pad 1; RP1 pad 8 joins FT232RL pin 1; D1/TX joins J1 pad 1, IC3 pin 31 and RP1 pad 2; RP1 pad 7 joins FT232RL pin 5.",
+      "value": "as claimed",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd signals D0/RX (line 8063), D1/TX (7573), RX (8134), TX (8145)",
+      "quote": "<signal name=\"D0/RX\"> ... <contactref element=\"J1\" pad=\"2\"/> ... <contactref element=\"IC3\" pad=\"30\"/> ... <contactref element=\"RP1\" pad=\"1\"/> | <signal name=\"D1/TX\"> ... <contactref element=\"J1\" pad=\"1\"/> ... <contactref element=\"IC3\" pad=\"31\"/> ... <contactref element=\"RP1\" pad=\"2\"/> | <signal name=\"RX\"> ... <contactref element=\"IC1\" pad=\"1\"/> ... <contactref element=\"RP1\" pad=\"8\"/> | <signal name=\"TX\"> ... <contactref element=\"RP1\" pad=\"7\"/> ... <contactref element=\"IC1\" pad=\"5\"/>"
+    },
+    {
+      "id": "F68",
+      "claim": "Pin 13 (D13/SCK) drives the yellow L LED directly through a 1 kOhm resistor (RP2A); there is no buffer.",
+      "value": "D13 - RP2A 1K - L LED (yellow) - GND",
+      "source": "nano-schematic",
+      "locator": "Page 1, right of IC3 (220 dpi render); board file signals D13/SCK (line 7781) and N$7 (8267)",
+      "quote": "17 D13/SCK | 1K RP2A | L Yellow || <signal name=\"D13/SCK\"> ... <contactref element=\"J2\" pad=\"15\"/> ... <contactref element=\"J4\" pad=\"3\"/> ... <contactref element=\"IC3\" pad=\"17\"/> ... <contactref element=\"RP2\" pad=\"1\"/> | <signal name=\"N$7\"> ... <contactref element=\"L\" pad=\"A\"/> ... <contactref element=\"RP2\" pad=\"8\"/>"
+    },
+    {
+      "id": "F69",
+      "claim": "Arduino's pinout marks LED_BUILTIN on PB5 (pin 13), and the TX and RX LEDs on the FT232RL's CBUS1 (pin 22) and CBUS0 (pin 23).",
+      "value": "LED_BUILTIN PB5; TX LED 22-CBUS1; RX LED 23-CBUS0",
+      "source": "nano-pinout",
+      "locator": "Page 1, below the board drawing",
+      "quote": "TX LED | RX LED | Power | FT23RL | LED_BUILTIN PB5 | 22-CBUS1 | 23-CBUS0"
+    },
+    {
+      "id": "F70",
+      "claim": "The TX and RX LEDs are driven by the FT232RL (TX through RP2D from CBUS1, RX through RP2B from CBUS0) with their anodes on +5V, not by pins 0 and 1.",
+      "value": "TX: +5V - LED - RP2D 1K - CBUS1; RX: +5V - LED - RP2B 1K - CBUS0",
+      "source": "nano-schematic",
+      "locator": "Page 1, USB block (220 dpi render)",
+      "quote": "RX Red | TX Green | RP2B 1K | RP2D 1K | 23 CBUS0 | 22 CBUS1"
+    },
+    {
+      "id": "F71",
+      "claim": "The green PWR LED is lit from +5V through RP1C (1 kOhm).",
+      "value": "+5V - RP1C 1K - PWR (green) - GND",
+      "source": "nano-schematic",
+      "locator": "Page 1, +5V REG block (220 dpi render)",
+      "quote": "+5V | 1K RP1C | PWR Green"
+    },
+    {
+      "id": "F72",
+      "claim": "RESET (J1 pad 3, J2 pad 3, J4 pad 5) is wired to the ATmega328P reset (IC3 pin 29), the reset button SW1, a 1 kOhm pull-up to +5V (RP1D) and capacitor C4 (100 nF) from the FT232RL's DTR# (pin 2).",
+      "value": "RESET: IC3.29, SW1.2, RP1.4 (RP1D to +5V), C4.1 (C4.2 to IC1.2 DTR#), J1.3, J2.3, J4.5",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd signals RESET (line 7521) and N$4 (line 8124); schematic p.1 shows RP1D 1K to +5V and C4 100nF to DTR#",
+      "quote": "<signal name=\"RESET\"> ... <contactref element=\"C4\" pad=\"1\"/> ... <contactref element=\"SW1\" pad=\"2\"/> ... <contactref element=\"J2\" pad=\"3\"/> ... <contactref element=\"J1\" pad=\"3\"/> ... <contactref element=\"J4\" pad=\"5\"/> ... <contactref element=\"RP1\" pad=\"4\"/> ... <contactref element=\"IC3\" pad=\"29\"/> | <signal name=\"N$4\"> ... <contactref element=\"C4\" pad=\"2\"/> ... <contactref element=\"IC1\" pad=\"2\"/>"
+    },
+    {
+      "id": "F73",
+      "claim": "Arduino's pinout shows the FT232RL's DTR (pin 2) on RESET, its TXD (pin 1) on PD0 and its RXD (pin 5) on PD1.",
+      "value": "2-DTR RESET; 1-TXD PD0; 5-RXD PD1",
+      "source": "nano-pinout",
+      "locator": "Page 3, FT232RL table",
+      "quote": "PCINT[16] 1-TXDPD0RXD | 2-DTRRESET | PCINT[17] 5-RXDPD1TXD"
+    },
+    {
+      "id": "F74",
+      "claim": "A low level on the ATmega328P RESET pin longer than the minimum pulse resets the chip.",
+      "value": "active low",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 1.1.5 PC6/RESET, p.13",
+      "quote": "If the RSTDISBL Fuse is unprogrammed, PC6 is used as a Reset input. A low level on this pin for longer than the minimum pulse length will generate a Reset, even if the clock is not running."
+    },
+    {
+      "id": "F150",
+      "claim": "On the ATmega328P an External Reset is a low level on the RESET pin, and it sets the EXTRF flag in the MCU Status Register.",
+      "value": "RESET pin low -> External Reset -> MCUSR bit 1 EXTRF set (the flag Optiboot checks, F144)",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 11.4 External Reset, DS40002061B-page 58; section 11.9.1 MCUSR, DS40002061B-page 63",
+      "quote": "An External Reset is generated by a low level on the RESET pin. ... • Bit 1 – EXTRF: External Reset Flag\nThis bit is set if an External Reset occurs. The bit is reset by a Power-on Reset, or by writing a logic zero to the flag."
+    },
+    {
+      "id": "F144",
+      "claim": "The Optiboot bootloader starts the sketch at once unless the reset was an external reset; after an external reset it sets the LED pin as an output and, when built with LED_START_FLASHES above 0, toggles it LED_START_FLASHES x 2 times before it listens for an upload.",
+      "value": "no EXTRF -> appStart(); EXTRF -> LED_DDR |= _BV(LED), then flash_led(LED_START_FLASHES * 2) if LED_START_FLASHES > 0 (default 0; 3 for the atmega328 build, F145)",
+      "source": "optiboot-c",
+      "locator": "Lines 170-171 (LED_START_FLASHES default), 287-290 (reset-source check), 313-314 (LED pin as output), 321-324 (flash on entry), 630-643 (flash_led toggles the LED pin)",
+      "quote": "#ifndef LED_START_FLASHES\n#define LED_START_FLASHES 0\n#endif ... // Adaboot no-wait mod\n  ch = MCUSR;\n  MCUSR = 0;\n  if (!(ch & _BV(EXTRF))) appStart(); ... /* Set LED pin as output */\n  LED_DDR |= _BV(LED); ... #if LED_START_FLASHES > 0\n  /* Flash onboard LED to signal entering of bootloader */\n  flash_led(LED_START_FLASHES * 2);\n#endif ... void flash_led(uint8_t count) { ... LED_PIN |= _BV(LED); ... } while (--count);"
+    },
+    {
+      "id": "F145",
+      "claim": "Arduino's Optiboot Makefile builds optiboot_atmega328.hex for the ATmega328P at 16 MHz and 115200 baud with LED_START_FLASHES set to 3.",
+      "value": "optiboot_atmega328.hex: LED_START_FLASHES=3 (the file boards-txt names for the \"ATmega328P\" choice, F20); 6 toggles = 3 flashes",
+      "source": "optiboot-makefile",
+      "locator": "Line 19 (PROGRAM) and lines 219-225 (target atmega328)",
+      "quote": "PROGRAM    = optiboot ... atmega328: TARGET = atmega328\natmega328: MCU_TARGET = atmega328p\natmega328: CFLAGS += '-DLED_START_FLASHES=3' '-DBAUD_RATE=115200'\natmega328: AVR_FREQ = 16000000L\n...\natmega328: $(PROGRAM)_atmega328.hex"
+    },
+    {
+      "id": "F146",
+      "claim": "For the ATmega328P, Optiboot's LED is pin PB5 of port B.",
+      "value": "LED = PINB5 (PB5 is D13: pins-arduino-h F40, nano-pinout F69)",
+      "source": "optiboot-pin-defs",
+      "locator": "Lines 1-6",
+      "quote": "#if defined(__AVR_ATmega168__) || defined(__AVR_ATmega328P__) || defined(__AVR_ATmega328__) || defined(__AVR_ATmega88) || defined(__AVR_ATmega8__) || defined(__AVR_ATmega88__)\n/* Onboard LED is connected to pin PB5 in Arduino NG, Diecimila, and Duemilanove */ \n#define LED_DDR     DDRB\n#define LED_PORT    PORTB\n#define LED_PIN     PINB\n#define LED         PINB5"
+    },
+    {
+      "id": "F147",
+      "claim": "The old bootloader uses PB5 as its LED on the ATmega328P, sets it as an output and flashes it NUM_LED_FLASHES times when it starts; its check that skips the bootloader after a non-external reset is compiled only with WATCHDOG_MODS.",
+      "value": "LED PINB5; LED_DDR |= _BV(LED); flash_led(NUM_LED_FLASHES); EXTRF check only under #ifdef WATCHDOG_MODS",
+      "source": "atmegaboot-c",
+      "locator": "Lines 136-141 (LED on PB5, non-ATmega128/1280 branch), 282-294 (reset-source check), 419-428 (LED as output and flash on entry), 1046-1053 (flash_led)",
+      "quote": "/* Onboard LED is connected to pin PB5 in Arduino NG, Diecimila, and Duomilanuove */ ... #define LED      PINB5 ... #ifdef WATCHDOG_MODS ... if (! (ch &  _BV(EXTRF))) // if its a not an external reset...\n\t\tapp_start();  // skip bootloader\n#else\n\tasm volatile(\"nop\\n\\t\");\n#endif ... /* set LED pin as output */\n\tLED_DDR |= _BV(LED); ... /* flash onboard LED to signal entering of bootloader */ ... flash_led(NUM_LED_FLASHES);"
+    },
+    {
+      "id": "F148",
+      "claim": "Arduino's old-bootloader Makefile builds ATmegaBOOT_168_atmega328.hex for the ATmega328P at 16 MHz and 57600 baud with NUM_LED_FLASHES=1 and without WATCHDOG_MODS.",
+      "value": "ATmegaBOOT_168_atmega328.hex: 1 flash, no reset-source check (the file boards-txt names for \"ATmega328P (Old Bootloader)\", F20)",
+      "source": "atmegaboot-makefile",
+      "locator": "Line 19 (PROGRAM) and lines 153-158 (target atmega328)",
+      "quote": "PROGRAM    = ATmegaBOOT_168 ... atmega328: TARGET = atmega328\natmega328: MCU_TARGET = atmega328p\natmega328: CFLAGS += '-DMAX_TIME_COUNT=F_CPU>>4' '-DNUM_LED_FLASHES=1' -DBAUD_RATE=57600\natmega328: AVR_FREQ = 16000000L\natmega328: LDSECTION  = --section-start=.text=0x7800\natmega328: $(PROGRAM)_atmega328.hex"
+    },
+    {
+      "id": "F149",
+      "claim": "While a reset is active, the ATmega328P's Port B, C and D pins are tri-stated (left floating), even if the clock is not running.",
+      "value": "all I/O pins floating during reset",
+      "source": "atmega328p-datasheet",
+      "locator": "Sections 1.1.3 Port B, 1.1.4 Port C and 1.1.6 Port D, DS40002061B-page 13",
+      "quote": "The Port B pins are tri-stated when a reset condition becomes active, even if the clock is not running. ... The Port C pins are tri-stated when a reset condition becomes active, even if the clock is not running. ... The Port D pins are tri-stated when a reset condition becomes active, even if the clock is not running."
+    },
+    {
+      "id": "F152",
+      "claim": "Every bit of the ATmega328P's DDRB, PORTB, DDRC, PORTC, DDRD and PORTD registers starts at 0, so after any reset every port pin is an input with its pull-up off (tri-state) and stays so after the reset ends, until the bootloader or the sketch sets it.",
+      "value": "DDxn = 0 and PORTxn = 0 after reset: \"Input, No [pull-up], Tri-state (Hi-Z)\" (Table 14-1). F149 covers the time while reset is active; this covers the time after it. A relay module, MOSFET gate or motor-driver input on such a pin is undriven until the sketch sets the pin, unless it has its own pull resistor.",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 14.2.1 Configuring the Pin, DS40002061B-page 85; Table 14-1 Port Pin Configurations, page 86; sections 14.4.2 PORTB, 14.4.3 DDRB, 14.4.5 PORTC, 14.4.6 DDRC (page 100), 14.4.8 PORTD and 14.4.9 DDRD (page 101), Initial Value rows",
+      "quote": "If DDxn is written logic zero, Pxn is configured as an input pin. If PORTxn is written logic one when the pin is configured as an input pin, the pull-up resistor is activated. ... The port pins are tri-stated when reset condition becomes active, even if no clocks are running. ... 0 0 X Input No Tri-state (Hi-Z) ... 0x05 (0x25) PORTB7 PORTB6 PORTB5 PORTB4 PORTB3 PORTB2 PORTB1 PORTB0 PORTB Read/Write R/W R/W R/W R/W R/W R/W R/W R/W Initial Value 0 0 0 0 0 0 0 0 ... 0x04 (0x24) DDB7 DDB6 DDB5 DDB4 DDB3 DDB2 DDB1 DDB0 DDRB Read/Write R/W R/W R/W R/W R/W R/W R/W R/W Initial Value 0 0 0 0 0 0 0 0 ... 0x08 (0x28) – PORTC6 PORTC5 PORTC4 PORTC3 PORTC2 PORTC1 PORTC0 PORTC Read/Write R R/W R/W R/W R/W R/W R/W R/W Initial Value00000000 ... 0x07 (0x27) – DDC6 DDC5 DDC4 DDC3 DDC2 DDC1 DDC0 DDRC Read/Write R R/W R/W R/W R/W R/W R/W R/W Initial Value 0 0 0 0 0 0 0 0 ... 0x0B (0x2B) PORTD7 PORTD6 PORTD5 PORTD4 PORTD3 PORTD2 PORTD1 PORTD0 PORTD Read/Write R/W R/W R/W R/W R/W R/W R/W R/W Initial Value00000000 ... 0x0A (0x2A) DDD7 DDD6 DDD5 DDD4 DDD3 DDD2 DDD1 DDD0 DDRD Read/Write R/W R/W R/W R/W R/W R/W R/W R/W Initial Value 0 0 0 0 0 0 0 0"
+    },
+    {
+      "id": "F153",
+      "claim": "After an external reset (the reset button or the USB auto-reset), Optiboot sets up only the hardware UART on D0 and D1, Timer 1, the watchdog at WATCHDOG_1S and the LED pin D13 before it waits for an upload, and with no upload the watchdog resets the chip and the sketch starts, so every other pin stays undriven through the LED flashes and the watchdog time.",
+      "value": "Lines 287-324 write only MCUSR, TCCR1B, UCSR0A, UCSR0B, UCSR0C, UBRR0L, WDTCSR (through watchdogConfig) and LED_DDR; flash_led writes TCNT1, TIFR1 and LED_PIN. The hardware UART is used because 16 MHz / 115200 = 138 is not above 280 (lines 191-196; build settings F145). getch() resets the watchdog only on a character without a framing error (lines 569-581), so with no upload the watchdog (about 1.0 s, F154) resets the chip; MCUSR was cleared at line 289, so EXTRF is not set and line 290 starts the sketch. The comment on line 310 says 500ms; the code uses WATCHDOG_1S. Worked from the code, not stated in it: the 3 flashes are 6 toggles of 1/16 s each (line 633), about 0.4 s, so the sketch starts about 1.4 s after the reset. This covers the IDE's \"ATmega328P\" choice; the old bootloader (F147, F148) is a different program.",
+      "source": "optiboot-c",
+      "locator": "Lines 191-196 (soft UART only above 280), 206 (WATCHDOG_1S), 287-324 (reset-source check, Timer 1, UART, watchdog, LED pin, flashes), 326-329 (upload loop), 569-581 (getch resets the watchdog), 630-643 (flash_led), 658-659 (appStart)",
+      "quote": "#if (F_CPU/BAUD_RATE) > 280 // > 57600 for 16MHz\n#ifndef SOFT_UART\n#define SOFT_UART ... #define WATCHDOG_1S     (_BV(WDP2) | _BV(WDP1) | _BV(WDE)) ... // Adaboot no-wait mod\n  ch = MCUSR;\n  MCUSR = 0;\n  if (!(ch & _BV(EXTRF))) appStart(); ... TCCR1B = _BV(CS12) | _BV(CS10); // div 1024 ... UCSR0A = _BV(U2X0); //Double speed mode USART0\n  UCSR0B = _BV(RXEN0) | _BV(TXEN0);\n  UCSR0C = _BV(UCSZ00) | _BV(UCSZ01); ... // Set up watchdog to trigger after 500ms\n  watchdogConfig(WATCHDOG_1S);\n\n  /* Set LED pin as output */\n  LED_DDR |= _BV(LED); ... /* Forever loop */\n  for (;;) {\n    /* get character from UART */\n    ch = getch(); ... if (!(UCSR0A & _BV(FE0))) { ... watchdogReset();\n  } ... TCNT1 = -(F_CPU/(1024*16)); ... void appStart() {\n  watchdogConfig(WATCHDOG_OFF);"
+    },
+    {
+      "id": "F154",
+      "claim": "On the ATmega328P, watchdog prescaler bits WDP2 and WDP1 (WDP3:0 = 0110) give a typical time-out of 1.0 s at VCC = 5.0 V; with WDE set the watchdog resets the chip when it times out and sets the WDRF flag, not EXTRF.",
+      "value": "0110 = 128K cycles, 1.0 s typical at 5.0 V; WDTON unprogrammed, WDE 1, WDIE 0 = System Reset Mode (Optiboot's WATCHDOG_1S, F153)",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 11.6 Watchdog System Reset, DS40002061B-page 59; section 11.9.1 MCUSR (Bit 3 WDRF), page 63; section 11.9.2 WDTCSR, Table 11-1 Watchdog Timer Configuration and Table 11-2 Watchdog Timer Prescale Select, page 64",
+      "quote": "When the Watchdog times out, it will generate a short reset pulse of one CK cycle duration. ... Bit 3 – WDRF: Watchdog System Reset Flag This bit is set if a Watchdog System Reset occurs. ... 1 1 0 System Reset Mode Reset ... Table 11-2. Watchdog Timer Prescale Select ... Typical Time-out at VCC = 5.0V ... 0 1 1 0 128K (131072) cycles 1.0 s"
+    },
+    {
+      "id": "F75",
+      "claim": "AREF (J2 pad 13) has a 100 nF capacitor (C1) to ground on the board.",
+      "value": "C1 100nF AREF to GND",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd element C1 (line 7170, bottom) and signal AREF (line 7770)",
+      "quote": "<element name=\"C1\" library=\"Condensatori\" package=\"C0603-ROUND\" value=\"100nF\" x=\"7.035\" y=\"3.0226\" smashed=\"yes\" rot=\"MR0\"> | <signal name=\"AREF\"> ... <contactref element=\"C1\" pad=\"1\"/> ... <contactref element=\"J2\" pad=\"13\"/> ... <contactref element=\"IC3\" pad=\"20\"/>"
+    },
+    {
+      "id": "F76",
+      "claim": "The ICSP pins MISO, SCK and MOSI are the same nets as D12, D13 and D11 on the side headers.",
+      "value": "J4.1 = J1.15 (D12); J4.3 = J2.15 (D13); J4.4 = J1.14 (D11)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd signals D12/MISO (line 7662), D13/SCK (7781), D11/MOSI (7645)",
+      "quote": "<signal name=\"D11/MOSI\"> ... <contactref element=\"J1\" pad=\"14\"/> ... <contactref element=\"J4\" pad=\"4\"/> ... <contactref element=\"IC3\" pad=\"15\"/> | <signal name=\"D12/MISO\"> ... <contactref element=\"J1\" pad=\"15\"/> ... <contactref element=\"J4\" pad=\"1\"/> ... <contactref element=\"IC3\" pad=\"16\"/> | <signal name=\"D13/SCK\"> ... <contactref element=\"J2\" pad=\"15\"/> ... <contactref element=\"J4\" pad=\"3\"/> ... <contactref element=\"IC3\" pad=\"17\"/> ... <contactref element=\"RP2\" pad=\"1\"/>"
+    },
+    {
+      "id": "F77",
+      "claim": "The VIN pin goes straight to the input (pin 3) of the 5 V regulator IC2, with nothing else on that net.",
+      "value": "VIN: J2.1, IC2.3 only",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd signal VIN (line 8024)",
+      "quote": "<signal name=\"VIN\"> ... <contactref element=\"J2\" pad=\"1\"/> ... <contactref element=\"IC2\" pad=\"3\"/>"
+    },
+    {
+      "id": "F78",
+      "claim": "The 3V3 pin is wired only to the FT232RL's 3V3OUT (pin 17) and its capacitor C6; the board has no separate 3.3 V regulator.",
+      "value": "3V3: J2.14, IC1.17 (3V3OUT), C6.2",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd signal 3V3 (line 8031); schematic p.1 USB block shows 3V3 on 17 3V3OUT",
+      "quote": "<signal name=\"3V3\"> ... <contactref element=\"J2\" pad=\"14\"/> ... <contactref element=\"IC1\" pad=\"17\"/> ... <contactref element=\"C6\" pad=\"2\"/>"
+    },
+    {
+      "id": "F79",
+      "claim": "USB power reaches the 5 V rail through fuse F1 and diode D1: the socket's VBUS goes through F1 to the VUSB net, and D1 (anode VUSB, cathode +5V) joins it to +5V; the schematic titles this \"+5V AUTO SELECTOR\".",
+      "value": "J3 VBUS - F1 MFFSMF050 - VUSB - D1 SS1P3L - +5V",
+      "source": "nano-schematic",
+      "locator": "Page 1, USB block and +5V AUTO SELECTOR block (220 dpi render); board file signals N$26 (8297), VUSB (8096), +5V (7913)",
+      "quote": "VUSB | F1 MFFSMF050 | J3 5 VBUS || +5V K SS1P3L A VUSB D1 | +5V AUTO SELECTOR"
+    },
+    {
+      "id": "F80",
+      "claim": "The +5V net joins the regulator output (IC2 pins 2 and 4), D1's cathode, J2 pad 4, J4 pad 2 and the supply pins of both chips.",
+      "value": "+5V: J2.4, J4.2, IC2.2, IC2.4, D1.P$1, IC1.4, IC1.20, IC3.4, IC3.6, IC3.18, ...",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd signal +5V (line 7913)",
+      "quote": "<signal name=\"+5V\"> ... <contactref element=\"J2\" pad=\"4\"/> ... <contactref element=\"J4\" pad=\"2\"/> ... <contactref element=\"RP1\" pad=\"5\"/> ... <contactref element=\"RX\" pad=\"A\"/> ... <contactref element=\"TX\" pad=\"A\"/> ... <contactref element=\"IC1\" pad=\"20\"/> ... <contactref element=\"IC1\" pad=\"4\"/> ... <contactref element=\"IC2\" pad=\"2\"/> ... <contactref element=\"IC2\" pad=\"4\"/> ... <contactref element=\"RP1\" pad=\"6\"/> ... <contactref element=\"IC3\" pad=\"4\"/> ... <contactref element=\"IC3\" pad=\"18\"/> ... <contactref element=\"C3\" pad=\"1\"/> ... <contactref element=\"C5\" pad=\"1\"/> ... <contactref element=\"IC3\" pad=\"6\"/> ... <contactref element=\"D1\" pad=\"P$1\"/> ... <contactref element=\"C7\" pad=\"1\"/> ... <contactref element=\"C8\" pad=\"1\"/>"
+    },
+    {
+      "id": "F81",
+      "claim": "Tech Specs give the nominal input voltage as 7 to 12 V.",
+      "value": "7-12 V",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Power",
+      "quote": "Input voltage (nominal): 7-12V"
+    },
+    {
+      "id": "F82",
+      "claim": "Tech Specs give 20 mA DC current per I/O pin.",
+      "value": "20 mA",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content), Power",
+      "quote": "DC Current per I/O Pin: 20 mA"
+    },
+    {
+      "id": "F83",
+      "claim": "Arduino's pinout gives VIN as a 7-12 V input, 20 mA as the maximum per I/O pin and 50 mA as the maximum on the +3.3V pin.",
+      "value": "VIN 7-12 V; 20 mA per I/O; 50 mA on 3V3",
+      "source": "nano-pinout",
+      "locator": "Notes box, page 1 (repeated on pages 2 and 3)",
+      "quote": "VIN 7-12 V input to the board. | MAXIMUM current per +3.3V pin is 50mA | MAXIMUM current per I/O pin is 20mA"
+    },
+    {
+      "id": "F84",
+      "claim": "Arduino's datasheet features list gives a 7-15 V unregulated supply on \"pin 30\" and a 5 V regulated supply on \"pin 27\".",
+      "value": "7-15 V (pin 30); 5 V (pin 27)",
+      "source": "nano-datasheet",
+      "locator": "Features, Power list, p.2",
+      "quote": "7-15V unregulated external power supply (pin 30)\n5V regulated external power supply (pin 27)"
+    },
+    {
+      "id": "F85",
+      "claim": "Arduino's datasheet power tree gives VIN a 7-12 V range and USB 5 V, names the 5 V regulator LM1117IMPX-5.0 (LDO, 800 mA maximum) and shows +3V3 coming from an LDO inside the FT232RL with 50 mA maximum.",
+      "value": "VIN 7V-12V; V USB 5V; LM1117IMPX-5.0 MAX 800mA; FT232RL LDO MAX 50mA -> +3V3",
+      "source": "nano-datasheet",
+      "locator": "Section 3.3 Power Tree, p.7 (image nano_power_tree.png, \"Last update: 12 June, 2025\", read at full size)",
+      "quote": "VIN RANGE 7V-12V | V USB RANGE 5V | PMIC LM1117IMPX-5.0 LDO MAX 800mA | +5V | FT232RL LDO MAX 50mA | +3V3"
+    },
+    {
+      "id": "F86",
+      "claim": "Arduino's datasheet power text says VIN is regulated to 5 V by an LDO and that another regulator limits a supply to 3.3 V.",
+      "value": "LDO to 5 V; 'another regulator' 3.3 V",
+      "source": "nano-datasheet",
+      "locator": "Section 3.3 Power Tree, text under the figure, p.7",
+      "quote": "The Nano can be powered by either the USB port or alternatively via VIN. The input supply of VIN is regulated by an LDO so the supply is limited to 5 V for the optimal functioning of the board. There is also another regulator which limits the voltage to 3.3V for powering the components with low voltage requirements."
+    },
+    {
+      "id": "F87",
+      "claim": "Arduino's power guide gives the Nano's VIN range as 7-12 V.",
+      "value": "7-12 V",
+      "source": "power-pins-guide",
+      "locator": "Section VIN Pin, VIN voltage table, row \"Nano\"",
+      "quote": "Board | VIN Voltage (V) | ... | Nano | 7-12"
+    },
+    {
+      "id": "F88",
+      "claim": "The VIN pin has no reverse-polarity protection.",
+      "value": "no reverse-polarity protection",
+      "source": "power-pins-guide",
+      "locator": "Section VIN Pin",
+      "quote": "An important consideration is that the VIN pin is connected directly to the input pin of the onboard voltage regulator on Arduino boards. Since the VIN pin is directly connected to the voltage regulator, the VIN pin does not have reverse polarity protection."
+    },
+    {
+      "id": "F89",
+      "claim": "Powering the board through the 3V3 or 5V pins is not recommended, as it can damage the voltage regulator.",
+      "value": "do not feed 3V3/5V",
+      "source": "power-pins-guide",
+      "locator": "Introduction, after the list of powering options; section 3V3/5V Pin",
+      "quote": "Powering your board via the 3V3/5V pins is not recommended, as it can damage your board's voltage regulator."
+    },
+    {
+      "id": "F90",
+      "claim": "Current from a computer's USB port is usually limited to 500 mA.",
+      "value": "500 mA",
+      "source": "power-pins-guide",
+      "locator": "Section USB Connector",
+      "quote": "Current from USB ports of computers is usually limited to 500mA."
+    },
+    {
+      "id": "F139",
+      "claim": "Arduino's power guide gives the Nano's maximum output current as 0.8 A from the 5V pin and 0.15 A from the 3V3 pin, current that can come from the onboard regulators or from the power source connected to the board.",
+      "value": "5V pin 0.8 A; 3V3 pin 0.15 A",
+      "source": "power-pins-guide",
+      "locator": "Section 3V3/5V Pin, maximum output current table, row \"Nano\" (page-data.json result.data.file.childMdx.body)",
+      "quote": "The maximum current that can be drawn from the 3V3 and 5V pins when working as power outputs are summarized below. Notice that these currents can be provided by the 3V3 and 5V onboard voltage regulators, or from the power source connected to the board: ... Board | 5V Pin Output Current (A) | 3V3 Pin Output Current (A) ... Nano | 0.8 | 0.15"
+    },
+    {
+      "id": "F151",
+      "claim": "On VIN power the LM1117 turns the voltage it drops times the current it gives into heat, and with its SOT-223 package rated 61.6 °C/W junction to ambient (136 °C/W with the least copper in TI's Table 9-2) and its junction kept at or below 125 °C, the current it can give falls as VIN rises: at 25 °C ambient about 0.8 A at 7 V, 0.4 A at 9 V and 0.23 A at 12 V, and about 0.37 A, 0.18 A and 0.1 A with the least copper.",
+      "value": "RθJA 61.6 °C/W (Thermal Information, DCY (SOT-223) column); 136 °C/W with 0.0123 in² of top copper and none below (Table 9-2 row 1); TJ(max) 125 °C; PD = (VIN - VOUT) x IL + VIN x IG. Worked here, not printed in the datasheet: PD(max) = (125 - 25) / 61.6 = 1.62 W, so IL = 1.62 / (VIN - 5 V) = 0.81 A at 7 V (the part is rated 800 mA, F96), 0.41 A at 9 V, 0.23 A at 12 V; with 136 °C/W, 0.74 W gives 0.37 A, 0.18 A, 0.105 A. The small VIN x IG term is left out, so the true figures are a little lower, and IL includes the board's own use, so the 5V pin gets less. No source states the copper area under IC2 on the Nano, so its own figure is not known. The 0.8 A of F139 holds only where VIN is low; on USB power the 5 V rail is fed through F1 and D1, not the regulator (F79; F97 and F117 cover that case).",
+      "source": "lm1117-datasheet",
+      "locator": "Section 7.1 Absolute Maximum Ratings note (2), p.4; section 7.4 Thermal Information, p.4 (RθJA row, DCY (SOT-223) column); section 9.5.1.1 Heat Sink Requirements, p.18 (equations 3 to 5 and Table 9-2, row 1)",
+      "quote": "The maximum allowable power dissipation at any ambient temperature is PD = (TJ(max)–TA)/RθJA. All numbers apply for packages soldered directly into a PCB. ... RθJA Junction-to-ambient thermal resistance 61.6 [first column: DCY (SOT-223)] ... The LM1117 regulators have internal thermal shutdown to protect the device from over-heating. Under all possible operating conditions, the junction temperature of the LM1117 must be within the range of 0°C to +125°C. ... PD = (VIN-VOUT)I L + VINIG (3) ... TJ(max) is the maximum allowable junction temperature (125°C) which is encountered in the application ... Table 9-2. RθJA Different Heat Sink Area ... 1 0.0123 0 136 103"
+    },
+    {
+      "id": "F91",
+      "claim": "Arduino's datasheet gives conservative thermal limits of -40 C to 85 C for the whole board.",
+      "value": "-40 to 85 C",
+      "source": "nano-datasheet",
+      "locator": "Section 2.1 Recommended Operating Conditions, p.5",
+      "quote": "Conservative thermal limits for the whole board: -40 °C 85 °C"
+    },
+    {
+      "id": "F92",
+      "claim": "Arduino's datasheet also says the operating temperature must not exceed 80 C or go below -20 C.",
+      "value": "-20 to 80 C",
+      "source": "nano-datasheet",
+      "locator": "Section 7.4 FCC Caution, end, p.14",
+      "quote": "Important: The operating temperature of the EUT can’t exceed 80 ℃  and shouldn’t be lower than -20 ℃ ."
+    },
+    {
+      "id": "F93",
+      "claim": "The ATmega328P's absolute maximum DC current is 40 mA per I/O pin and 200 mA through the VCC and GND pins.",
+      "value": "40 mA per pin; 200 mA VCC/GND",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 29.1 Absolute Maximum Ratings, p.308 (same values in 30.1, p.322)",
+      "quote": "DC Current per I/O Pin . . . . . . . . . . . . . . . . . . 40.0mA\nDC Current VCC and GND Pins. . . . . . . . . . . 200.0mA"
+    },
+    {
+      "id": "F94",
+      "claim": "No pin of the ATmega328P except RESET may go below -0.5 V or above VCC + 0.5 V (5.5 V on this 5 V board); RESET may take -0.5 V to 13 V; the maximum operating voltage is 6.0 V.",
+      "value": "-0.5 V to VCC+0.5 V; RESET to 13 V; 6.0 V",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 29.1 Absolute Maximum Ratings, p.308",
+      "quote": "Voltage on any Pin except RESET\nwith respect to Ground  . . . . . . . . . .-0.5V to VCC+0.5V\nVoltage on RESET with respect to Ground-0.5V to +13.0V\nMaximum Operating Voltage . . . . . . . . . . . . . . . . .6.0V"
+    },
+    {
+      "id": "F95",
+      "claim": "The ATmega328P operates from 1.8 V to 5.5 V and is rated up to 20 MHz at 4.5 V to 5.5 V, from -40 C to 85 C.",
+      "value": "1.8-5.5 V; 20 MHz at 4.5-5.5 V",
+      "source": "atmega328p-datasheet",
+      "locator": "p.2 Features",
+      "quote": "Operating Voltage:\n̶ 1.8 - 5.5V\n Temperature Range:\n̶ -40°C to 85°C\n Speed Grade:\n̶ 0 - 4MHz@1.8 - 5.5V, 0 - 10MHz@2.7 - 5.5.V, 0 - 20MHz @ 4.5 - 5.5V"
+    },
+    {
+      "id": "F96",
+      "claim": "The LM1117 regulator takes at most 20 V at its input (absolute maximum) and 15 V in recommended operation, and supplies up to 800 mA.",
+      "value": "abs max 20 V; recommended max 15 V; 800 mA",
+      "source": "lm1117-datasheet",
+      "locator": "Section 7.1 Absolute Maximum Ratings and 7.3 Recommended Operating Conditions, p.4; Features p.1",
+      "quote": "Maximum input voltage (VIN to GND) 20 V | Input voltage (VIN to GND) 15 V | Output current: 800 mA"
+    },
+    {
+      "id": "F97",
+      "claim": "The MF-FSMF050X fuse holds 0.50 A and trips at 1.00 A at 23 C, and is rated for 6 V maximum.",
+      "value": "Ihold 0.50 A, Itrip 1.00 A, Vmax 6 V",
+      "source": "mf-fsmf-datasheet",
+      "locator": "p.1 Electrical Characteristic table, row MF-FSMF050X",
+      "quote": "MF-FSMF050X  6 40 0.50 1.00 0.10 0.80 8.00 0.1 0.5"
+    },
+    {
+      "id": "F98",
+      "claim": "The main chip is IC3, part 328P-MUR, on the VQFN32 (\"mlf-32\") footprint, on the top side at Eagle (-6.10, -0.05) mm from the outline centre, turned 225 degrees.",
+      "value": "IC3 328P-MUR, VQFN32, R225, top",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd line 7401 and package VQFN32 (line 6928, description line 6929); NanoV3.3.sch line 14472",
+      "quote": "<element name=\"IC3\" library=\"Arduino-ucs&amp;SoCs\" package=\"VQFN32\" value=\"328P-MUR\" x=\"15.494\" y=\"8.8392\" smashed=\"yes\" rot=\"R225\"> | <package name=\"VQFN32\"> <description>mlf-32</description> | <part name=\"IC3\" library=\"Arduino-ucs&amp;SoCs\" deviceset=\"ATMEGA328P-32\" device=\"MUR\" value=\"328P-MUR\"/>"
+    },
+    {
+      "id": "F99",
+      "claim": "The schematic library offers the ATmega328P in two devices, AU (TQFP32-08) and MUR (VQFN32); the Nano design uses MUR.",
+      "value": "devices AU and MUR; MUR chosen",
+      "source": "cad-files",
+      "locator": "NanoV3.3.sch deviceset ATMEGA328P-32 (line 14303), devices on lines 14309 and 14355; part line 14472",
+      "quote": "<deviceset name=\"ATMEGA328P-32\" prefix=\"U\" uservalue=\"yes\"> | <device name=\"AU\" package=\"TQFP32-08\"> | <device name=\"MUR\" package=\"VQFN32\"> | device=\"MUR\" value=\"328P-MUR\""
+    },
+    {
+      "id": "F100",
+      "claim": "Arduino's datasheet power tree names the microcontroller ATMEGA328P-32MUR.",
+      "value": "ATMEGA328P-32MUR",
+      "source": "nano-datasheet",
+      "locator": "Section 3.3 Power Tree, p.7 (nano_power_tree.png)",
+      "quote": "Microcontroller ATMEGA328P-32MUR MAX 8mA"
+    },
+    {
+      "id": "F101",
+      "claim": "Arduino's datasheet drawing shows the main chip as a square chip with leads on all four sides, turned 45 degrees.",
+      "value": "leaded (TQFP-style) chip at 45 degrees; marking too coarse to read reliably",
+      "source": "nano-datasheet",
+      "locator": "Section 6 Mechanical Information, p.11, top view (image nano_mechanical_dimension.png, 1006 x 702 px, dated 2020/11/19; viewed at 4x)",
+      "quote": "Mechanical dimensions of Arduino Nano (caption) | 2020/11/19 (drawing date)"
+    },
+    {
+      "id": "F102",
+      "claim": "Microchip's ordering code ATmega328P-MUR is the 32M1-A package, a 32-pad 5 x 5 x 1.0 mm VQFN, tape and reel; ATmega328P-AU is the 32A TQFP.",
+      "value": "-MUR 32M1-A VQFN 5x5x1.0; -AU 32A TQFP",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 38.8 Ordering Information ATmega328P, p.635",
+      "quote": "ATmega328P-AU ... ATmega328P-MU ATmega328P-MUR(5) ... 32A 32A ... 32M1-A 32M1-A ... 5. Tape & Reel. ... 32A 32-lead, (1.0 mm) Plastic Thin Quad Flat Package (TQFP) ... 32M1-A 32-pad, 5 x 5 x 1.0 body, Lead Pitch 0.50 mm Thin Plastic Quad Flat No-Lead (VQFN)"
+    },
+    {
+      "id": "F103",
+      "claim": "The 32M1-A VQFN is 5.00 mm square and at most 1.00 mm high.",
+      "value": "5.00 x 5.00 mm, A max 1.00 mm (nom 0.85)",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 39.3 32M1-A, drawing C04-21400 sheet 2, p.642 (table cells, read on a 120 dpi render)",
+      "quote": "Overall Height A 0.80 0.85 1.00 | Overall Width E 5.00 BSC | Overall Length D 5.00 BSC"
+    },
+    {
+      "id": "F104",
+      "claim": "The 32A TQFP has a 7.00 mm square body, measures 9.00 mm across the leads and is at most 1.20 mm high.",
+      "value": "body 7.00 x 7.00; 9.00 x 9.00 over leads; A max 1.20 mm",
+      "source": "atmega328p-datasheet",
+      "locator": "Section 39.1 32A, p.636 (title and table cells, read on a 130 dpi render; the page text layer is glyph-encoded)",
+      "quote": "32-Lead Plastic Thin Quad Flatpack (PT) – 7x7x1.0 mm Body, 2.00 mm [TQFP] | Overall Height A – – 1.20 | Overall Width E 9.00 BSC | Overall Length D 9.00 BSC | Molded Package Width E1 7.00 BSC | Molded Package Length D1 7.00 BSC"
+    },
+    {
+      "id": "F105",
+      "claim": "IC1, the FT232RL USB-serial chip (SSOP28 footprint), is on the underside; its element origin is a package corner at Eagle (-6.98, -3.58), and its footprint centre is (-11.18, -0.03).",
+      "value": "IC1 FT232RL, SSOP28, MR0 (bottom); footprint box 9.91 x 9.14 mm centred (-11.18, -0.03); layer-51 outline 9.91 x 5.97 mm",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd line 7322; package SSOP28 lines 293-333 (layer 51 outline lines 294-297); .sch line 14464",
+      "quote": "<element name=\"IC1\" library=\"IntegratedCircuits\" package=\"SSOP28\" value=\"FT232RL\" x=\"14.605\" y=\"5.3086\" smashed=\"yes\" rot=\"MR0\"> | <wire x1=\"-0.762\" y1=\"0.635\" x2=\"-0.762\" y2=\"6.604\" width=\"0.127\" layer=\"51\"/> <wire x1=\"-0.762\" y1=\"6.604\" x2=\"9.144\" y2=\"6.604\" width=\"0.127\" layer=\"51\"/> | <part name=\"IC1\" library=\"IntegratedCircuits\" deviceset=\"0226_FT232RL\" device=\"\" value=\"FT232RL\"/>"
+    },
+    {
+      "id": "F106",
+      "claim": "The FT232RL uses its TXD (1), RXD (5), DTR# (2), CBUS0 (23), CBUS1 (22), USBDP (15), USBDM (16) and 3V3OUT (17) pins on this board, with VCC (20) and VCCIO (4) on +5V.",
+      "value": "as claimed",
+      "source": "nano-schematic",
+      "locator": "Page 1, USB block, IC1 symbol (220 dpi render)",
+      "quote": "1 TXD | 2 DTR# | 4 VCCIO | 5 RXD | 20 VCC | 23 CBUS0 | 22 CBUS1 | 17 3V3OUT | 16 USBDM | 15 USBDP | FT232RL"
+    },
+    {
+      "id": "F107",
+      "claim": "IC2, the 5 V regulator LM1117IMPX-5.0 (SOT-223 footprint), is on the underside at Eagle (11.56, -2.41).",
+      "value": "IC2 LM1117IMPX-5.0, LINEAR_SOT223, MR270 (bottom)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd line 7381; .sch line 14470",
+      "quote": "<element name=\"IC2\" library=\"IntegratedCircuits\" package=\"LINEAR_SOT223\" value=\"LM1117IMPX-5.0\" x=\"33.147\" y=\"6.477\" smashed=\"yes\" rot=\"MR270\"> | <part name=\"IC2\" library=\"IntegratedCircuits\" deviceset=\"0022_LM1117IMPX-5.0\" device=\"\" value=\"LM1117IMPX-5.0\"/>"
+    },
+    {
+      "id": "F108",
+      "claim": "The regulator's pins are IN (3) from VIN, OUT (2 and the tab 4) to +5V, and ground (1).",
+      "value": "3 IN, 2/4 OUT, 1 GND",
+      "source": "nano-schematic",
+      "locator": "Page 1, +5V REG block (220 dpi render)",
+      "quote": "+5V REG | VIN 3 IC2 LM1117IMPX-5.0 IN OUT 4 | 2 | 1"
+    },
+    {
+      "id": "F109",
+      "claim": "The LM1117IMPX-5.0 is the 5 V SOT-223 (DCY) version; the SOT-223 body is 6.50 x 3.50 mm, 6.7 to 7.3 mm across the leads and at most 1.8 mm high.",
+      "value": "body 6.50 x 3.50 mm; 6.7-7.3 mm over leads; 1.8 mm max",
+      "source": "lm1117-datasheet",
+      "locator": "p.1 Package Information; p.25 package option addendum; p.44 DCY0004A outline",
+      "quote": "DCY (SOT-223, 4) 6.50 mm × 3.50 mm | LM1117IMPX-5.0/NOPB Active Production SOT-223 (DCY) | 4 | SOT-223 - 1.8 mm max height DCY0004A | 7.3 6.7"
+    },
+    {
+      "id": "F110",
+      "claim": "J3 is the Mini-B USB socket (footprint USB-MINI-B_2) on the top side at the USB end; its pads carry VBUS (pad 5, through F1), D- (pad 4), D+ (pad 3) and ground (pad 1 and shell pads 6 to 9); pad 2 (ID) is not connected.",
+      "value": "J3 USB-MINI-B_2, R90, top; pads 1 GND, 2 none, 3 D+ (IC1.15), 4 D- (IC1.16), 5 VBUS (F1), 6-9 GND; footprint centre (-17.31, 0.00)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd line 7240; signals N$26 (8297), N$5 (8156), N$6 (8178), COM (7828); schematic p.1 J3 symbol",
+      "quote": "<element name=\"J3\" library=\"Connettori\" package=\"USB-MINI-B_2\" value=\"\" x=\"7.0612\" y=\"7.2898\" smashed=\"yes\" rot=\"R90\"> | <signal name=\"N$26\"> ... <contactref element=\"F1\" pad=\"2\"/> ... <contactref element=\"J3\" pad=\"5\"/> | <signal name=\"N$5\"> ... <contactref element=\"J3\" pad=\"3\"/> ... <contactref element=\"IC1\" pad=\"15\"/> ... <contactref element=\"D+\" pad=\"X\"/> | <signal name=\"N$6\"> ... <contactref element=\"J3\" pad=\"4\"/> ... <contactref element=\"IC1\" pad=\"16\"/> ... <contactref element=\"D-\" pad=\"X\"/> || schematic p.1: 5 VBUS | 4 D- | 3 D+ | 2 ID | 1 GND | SH1 6 | SH2 7 | SH3 8 | SH4 9"
+    },
+    {
+      "id": "F111",
+      "claim": "The socket's outline drawn in the footprint (layer 51) reaches 1.83 mm past the board edge at the USB end.",
+      "value": "layer-51 outline x from -23.42 to -13.00 mm against the edge at -21.59",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd package USB-MINI-B_2 lines 426-450 (layer 51 wires 427-434), placed by element J3 R90",
+      "quote": "<wire x1=\"-1.397\" y1=\"8.89\" x2=\"4.572\" y2=\"8.89\" width=\"0.127\" layer=\"51\"/> | <wire x1=\"7.239\" y1=\"-1.524\" x2=\"-4.064\" y2=\"-1.524\" width=\"0.127\" layer=\"51\"/>"
+    },
+    {
+      "id": "F112",
+      "claim": "The schematic gives J3 no part number: its part is 0219_14850 with an empty value.",
+      "value": "deviceset 0219_14850, no value",
+      "source": "cad-files",
+      "locator": "NanoV3.3.sch line 14449",
+      "quote": "<part name=\"J3\" library=\"Connettori\" deviceset=\"0219_14850\" device=\"\"/>"
+    },
+    {
+      "id": "F113",
+      "claim": "SW1 is the reset button, part IT-1185AP1C-160G-G, on the top side, wired between RESET and ground; the silk prints RST beside it.",
+      "value": "SW1 IT-1185AP1C-160G-G, SMD_157SW, R270, top; footprint centre (2.92, 0.03)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd line 7210 and silk line 236; .sch line 14438; signals RESET (SW1.2) and COM (SW1.1)",
+      "quote": "<element name=\"SW1\" library=\"Switches\" package=\"SMD_157SW\" value=\"RESET\" x=\"24.511\" y=\"10.922\" smashed=\"yes\" rot=\"R270\"> | <text x=\"26.0096\" y=\"9.4234\" size=\"0.8128\" layer=\"21\" ratio=\"15\" rot=\"R270\">RST</text> | <part name=\"SW1\" library=\"Switches\" deviceset=\"0173_IT-1185AP1C-160G-G_T&amp;R\" device=\"\" value=\"RESET\"/>"
+    },
+    {
+      "id": "F114",
+      "claim": "Y1, a CSTCE16M0V53-R0 16 MHz ceramic resonator, clocks the ATmega328P from the top side, fitted at 315 degrees.",
+      "value": "Y1 CSTCE16M0V53-R0 16MHz, RESONATOR, R315, top, (-0.74, 4.32); pins to IC3 7 and 8, middle to GND",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd line 7250; .sch line 14450; signals N$2 (8240), N$1 (8250)",
+      "quote": "<element name=\"Y1\" library=\"Cristalli\" package=\"RESONATOR\" value=\"16MHz\" x=\"20.8534\" y=\"13.2064\" smashed=\"yes\" rot=\"R315\"> | <part name=\"Y1\" library=\"Cristalli\" deviceset=\"0011_CSTCE16M0V53-R0\" device=\"\" value=\"16MHz\"/> | <signal name=\"N$2\"> ... <contactref element=\"Y1\" pad=\"1\"/> ... <contactref element=\"IC3\" pad=\"7\"/> | <signal name=\"N$1\"> ... <contactref element=\"Y1\" pad=\"3\"/> ... <contactref element=\"IC3\" pad=\"8\"/>"
+    },
+    {
+      "id": "F115",
+      "claim": "D1 is an SS1P3L Schottky diode (DO220AAL footprint) on the underside, between VUSB and +5V.",
+      "value": "D1 SS1P3L, MR90 (bottom), (6.98, 3.43)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd line 7410; .sch line 14475",
+      "quote": "<element name=\"D1\" library=\"Diodi\" package=\"DO220AAL\" value=\"SS1P3L\" x=\"28.575\" y=\"12.319\" smashed=\"yes\" rot=\"MR90\"> | <part name=\"D1\" library=\"Diodi\" deviceset=\"0025_SS1P3L-M3/84A\" device=\"\" value=\"SS1P3L\"/>"
+    },
+    {
+      "id": "F116",
+      "claim": "The SS1P3L is a 1.0 A, 30 V Schottky rectifier in the SMP (DO-220AA) package: body 3.19-3.61 x 1.88-2.18 mm, 3.70-4.00 mm with leads, 0.85-1.15 mm high.",
+      "value": "1.0 A, 30 V; SMP body 3.19-3.61 x 1.88-2.18 mm; height 0.85-1.15 mm (typ 1.0)",
+      "source": "ss1p3l-datasheet",
+      "locator": "p.1 Primary characteristics and Maximum ratings; p.4 Package outline (rendered)",
+      "quote": "IF(AV) 1.0 A | Maximum repetive peak reverse voltage VRRM 30 | Package SMP (DO-220AA) | Very low profile - typical height of 1.0 mm | 0.142 (3.61) 0.126 (3.19) | 0.086 (2.18) 0.074 (1.88) | 0.158 (4.00) 0.146 (3.70) | 0.045 (1.15) 0.033 (0.85)"
+    },
+    {
+      "id": "F117",
+      "claim": "F1, the USB fuse (value MFFSMF050, 0603 footprint), is on the underside at the USB end, between the socket's VBUS and the VUSB net.",
+      "value": "F1 MFFSMF050, 0603-1608X90N, MR180 (bottom), (-19.51, -4.39)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd line 7332; .sch line 14465; signals N$26 (8297), VUSB (8096)",
+      "quote": "<element name=\"F1\" library=\"Arduino-rcl\" package=\"0603-1608X90N\" value=\"MFFSMF050\" x=\"2.0828\" y=\"4.4958\" smashed=\"yes\" rot=\"MR180\"> | <part name=\"F1\" library=\"Arduino-rcl\" deviceset=\"PTC\" device=\"\" value=\"MFFSMF050\"/>"
+    },
+    {
+      "id": "F118",
+      "claim": "The MF-FSMF050X is an 0603 PTC fuse 1.45-1.85 mm long, 0.65-1.05 mm wide and 0.65-1.00 mm high.",
+      "value": "1.45-1.85 x 0.65-1.05 x 0.65-1.00 mm",
+      "source": "mf-fsmf-datasheet",
+      "locator": "p.2 Product Dimensions table, row MF-FSMF050X (rendered); p.3 How To Order",
+      "quote": "MF-FSMF050X 1.45 (0.057) 1.85 (0.073) 0.65 (0.026) 1.05 (0.041) 0.65 (0.026) 1.00 (0.039) 0.20 (0.008) | FSMF = 0603 Surface Mount"
+    },
+    {
+      "id": "F119",
+      "claim": "The board has four 0805 LEDs on the top side: RX red (KTP-2012SURCK), TX green (KPT-2012SGC), PWR green (KPT-2012SGC) and L yellow (KPT-2012YC).",
+      "value": "RX red, TX green, PWR green, L yellow",
+      "source": "cad-files",
+      "locator": "NanoV3.3.sch lines 14462, 14463, 14467, 14468; NanoV3.3.brd lines 7302, 7312, 7351, 7361 (package CHIPLED_0805)",
+      "quote": "<part name=\"RX\" library=\"Opto\" deviceset=\"0181_KTP-2012SURCK\" device=\"\" value=\"Red\"/> | <part name=\"TX\" library=\"Opto\" deviceset=\"0043_KPT-2012SGC\" device=\"\" value=\"Green\"/> | <part name=\"PWR\" library=\"Opto\" deviceset=\"0043_KPT-2012SGC\" device=\"\" value=\"Green\"/> | <part name=\"L\" library=\"Opto\" deviceset=\"0044_KPT-2012YC\" device=\"\" value=\"Yellow\"/>"
+    },
+    {
+      "id": "F120",
+      "claim": "The LEDs sit in a column at Eagle x = 7.37: TX at y 4.57, RX at 1.52, PWR at -1.52 and L at -4.57, and the silk prints TX, RX, PWR and L beside them.",
+      "value": "TX (7.37, 4.57); RX (7.37, 1.52); PWR (7.37, -1.52); L (7.37, -4.57)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd elements RX, TX, PWR, L (lines 7302, 7312, 7351, 7361); silk lines 233-235 and 237",
+      "quote": "<element name=\"RX\" ... value=\"Red\" x=\"28.956\" y=\"10.414\" ... rot=\"R90\"> | <element name=\"TX\" ... value=\"Green\" x=\"28.956\" y=\"13.462\" ... rot=\"R90\"> | <element name=\"PWR\" ... value=\"Green\" x=\"28.956\" y=\"7.366\" ... rot=\"R270\"> | <element name=\"L\" ... value=\"Yellow\" x=\"28.956\" y=\"4.318\" ... rot=\"R270\"> | >TX</text> | >RX</text> | >PWR</text> | >L</text>"
+    },
+    {
+      "id": "F121",
+      "claim": "Arduino's datasheet power tree labels all four LEDs yellow and gives the RX LED as KPT-2012SURCK.",
+      "value": "L, PWR, RX, TX all '(Yellow)'",
+      "source": "nano-datasheet",
+      "locator": "Section 3.3 Power Tree, p.7 (nano_power_tree.png)",
+      "quote": "L LED (Yellow) KPT-2012YC | PWR LED (Yellow) KPT-2012SGC | RX LED (Yellow) KPT-2012SURCK | TX LED (Yellow) KPT-2012SGC"
+    },
+    {
+      "id": "F122",
+      "claim": "Besides IC1, IC2, D1 and F1, these parts are also on the underside: tantalum capacitors C2 and C5 (4.7 uF 16 V), resistor arrays RP1 and RP2 (4 x 1 kOhm), and capacitors C1, C3, C4, C6, C7, C8 and C9.",
+      "value": "bottom (rot contains M)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd elements C2 (line 7371, MR90), C5 (7341, MR180), RP1 (7220, MR270), RP2 (7230, MR90), C1, C3, C4, C9, C6, C7, C8 (MR0/MR180/MR270)",
+      "quote": "<element name=\"C2\" library=\"Condensatori\" package=\"TAN-A\" value=\"4,7uF_16V\" x=\"2.54\" y=\"7.62\" smashed=\"yes\" rot=\"MR90\"> | <element name=\"C5\" library=\"Condensatori\" package=\"TAN-A\" value=\"4,7uF_16V\" x=\"31.5214\" y=\"11.1506\" smashed=\"yes\" rot=\"MR180\"> | <element name=\"RP1\" library=\"Resistenze\" package=\"CAY16\" value=\"1K\" x=\"23.622\" y=\"5.7912\" smashed=\"yes\" rot=\"MR270\"> | <element name=\"RP2\" library=\"Resistenze\" package=\"CAY16\" value=\"1K\" x=\"23.622\" y=\"12.192\" smashed=\"yes\" rot=\"MR90\">"
+    },
+    {
+      "id": "F123",
+      "claim": "Parts on the top side are IC3, J3, SW1, Y1, the four LEDs and the headers J1, J2 and J4.",
+      "value": "top: IC3 R225, J3 R90, SW1 R270, Y1 R315, RX/TX R90, PWR/L R270, J1/J2 R180, J4 R90",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd element lines 7210, 7240, 7250, 7260, 7264, 7268, 7302, 7312, 7351, 7361, 7401 (no M in rot)",
+      "quote": "<element name=\"IC3\" library=\"Arduino-ucs&amp;SoCs\" package=\"VQFN32\" value=\"328P-MUR\" x=\"15.494\" y=\"8.8392\" smashed=\"yes\" rot=\"R225\"> | <element name=\"J3\" library=\"Connettori\" package=\"USB-MINI-B_2\" value=\"\" x=\"7.0612\" y=\"7.2898\" smashed=\"yes\" rot=\"R90\"> | <element name=\"SW1\" library=\"Switches\" package=\"SMD_157SW\" value=\"RESET\" x=\"24.511\" y=\"10.922\" smashed=\"yes\" rot=\"R270\"> | <element name=\"Y1\" library=\"Cristalli\" package=\"RESONATOR\" value=\"16MHz\" x=\"20.8534\" y=\"13.2064\" smashed=\"yes\" rot=\"R315\"> | <element name=\"RX\" library=\"Opto\" package=\"CHIPLED_0805\" value=\"Red\" x=\"28.956\" y=\"10.414\" smashed=\"yes\" rot=\"R90\"> | <element name=\"TX\" library=\"Opto\" package=\"CHIPLED_0805\" value=\"Green\" x=\"28.956\" y=\"13.462\" smashed=\"yes\" rot=\"R90\"> | <element name=\"PWR\" library=\"Opto\" package=\"CHIPLED_0805\" value=\"Green\" x=\"28.956\" y=\"7.366\" smashed=\"yes\" rot=\"R270\"> | <element name=\"L\" library=\"Opto\" package=\"CHIPLED_0805\" value=\"Yellow\" x=\"28.956\" y=\"4.318\" smashed=\"yes\" rot=\"R270\"> | <element name=\"J1\" library=\"Connettori\" package=\"HEAD15-NOSS\" value=\"XXXX_STRIPNANO\" x=\"39.37\" y=\"16.51\" smashed=\"yes\" rot=\"R180\"> | <element name=\"J2\" library=\"Connettori\" package=\"HEAD15-NOSS\" value=\"XXXX_STRIPNANO\" x=\"39.37\" y=\"1.27\" smashed=\"yes\" rot=\"R180\"> | <element name=\"J4\" library=\"Connettori\" package=\"2X03\" value=\"\" x=\"40.5384\" y=\"8.89\" smashed=\"yes\" rot=\"R90\">"
+    },
+    {
+      "id": "F124",
+      "claim": "Arduino's block diagram shows VIN going into the LM1117IMPX-5.0, whose +5V line feeds the ATmega328P and the FT232RL; Y1 16 MHz on the ATmega328P; a UART link between the ATmega328P and the FT232RL; USB between the FT232RL and J3 USB; and an arrow labelled VUSB from J3 USB straight into the ATmega328P, not joined to the +5V line.",
+      "value": "VIN -> LM1117IMPX-5.0 -> +5V -> ATMEGA328P and FT232RL; Y1 16MHz - ATMEGA328P; ATMEGA328P -UART- FT232RL; FT232RL -USB- J3 USB; J3 USB -VUSB-> ATMEGA328P",
+      "source": "nano-datasheet",
+      "locator": "Section 3.1 Block Diagram, p.6 (image nano_block_diagram.png, 871 x 747 px; lines traced on the image and on a 70 dpi render of p.6)",
+      "quote": "VIN | LM1117IMPX-5.0 | +5V | ATMEGA328P | UART | FT232RL | Y1 16MHz | USB | J3 USB | VUSB | Block Diagram of Arduino Nano"
+    },
+    {
+      "id": "F125",
+      "claim": "The J1 and J2 pads have 0.9144 mm drills on 1.778 mm pads (pad 1 square); J4 has 1.016 mm drills on 1.55 mm octagon pads.",
+      "value": "J1/J2 drill 0.9144 mm; J4 drill 1.016 mm",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd package HEAD15-NOSS pads (lines 495-496) and 2X03 pad 1 (line 481)",
+      "quote": "<pad name=\"1\" x=\"0\" y=\"0\" drill=\"0.9144\" diameter=\"1.778\" shape=\"square\"/> | <pad name=\"2\" x=\"2.54\" y=\"0\" drill=\"0.9144\" diameter=\"1.778\"/> | <pad name=\"1\" x=\"-2.54\" y=\"-1.27\" drill=\"1.016\" diameter=\"1.55\" shape=\"octagon\"/>"
+    },
+    {
+      "id": "F126",
+      "claim": "The Eagle board outline is a plain rectangle of four straight wires, 43.18 mm by 17.78 mm.",
+      "value": "43.18 x 17.78 mm, 4 straight layer-20 wires",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd lines 180-183 (layer 20)",
+      "quote": "<wire x1=\"0\" y1=\"17.78\" x2=\"0\" y2=\"0\" width=\"0\" layer=\"20\"/>\n<wire x1=\"0\" y1=\"0\" x2=\"43.18\" y2=\"0\" width=\"0\" layer=\"20\"/>\n<wire x1=\"43.18\" y1=\"0\" x2=\"43.18\" y2=\"17.78\" width=\"0\" layer=\"20\"/>\n<wire x1=\"43.18\" y1=\"17.78\" x2=\"0\" y2=\"17.78\" width=\"0\" layer=\"20\"/>"
+    },
+    {
+      "id": "F127",
+      "claim": "The board has four mounting holes with a 1.651 mm drill at Eagle (+-20.32, +-7.62) mm from the outline centre, in line with the two header rows.",
+      "value": "4 x 1.651 mm at (-20.32, 7.62), (-20.32, -7.62), (20.32, -7.62), (20.32, 7.62)",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd lines 247-250",
+      "quote": "<hole x=\"1.27\" y=\"16.51\" drill=\"1.651\"/>\n<hole x=\"1.27\" y=\"1.27\" drill=\"1.651\"/>\n<hole x=\"41.91\" y=\"1.27\" drill=\"1.651\"/>\n<hole x=\"41.91\" y=\"16.51\" drill=\"1.651\"/>"
+    },
+    {
+      "id": "F128",
+      "claim": "The two 1x15 rows are 15.24 mm apart (Eagle y = +7.62 and -7.62) with pads on a 2.54 mm pitch from x = -17.78 to +17.78.",
+      "value": "row spacing 15.24 mm; pitch 2.54 mm",
+      "source": "cad-files",
+      "locator": "NanoV3.3.brd elements J1, J2 (lines 7260, 7264) with package HEAD15-NOSS pad spacing (lines 495-496)",
+      "quote": "<element name=\"J1\" ... x=\"39.37\" y=\"16.51\" ... rot=\"R180\"> | <element name=\"J2\" ... x=\"39.37\" y=\"1.27\" ... rot=\"R180\"> | <pad name=\"2\" x=\"2.54\" y=\"0\" drill=\"0.9144\" diameter=\"1.778\"/>"
+    },
+    {
+      "id": "F129",
+      "claim": "Arduino's drawing gives the board as 43.2 mm by 18 mm with Ø1.8 mm holes 40.64 mm apart along the board and 15.24 mm across it.",
+      "value": "43.2 x 18 mm; holes Ø1.8 at 40.64 x 15.24 mm",
+      "source": "nano-datasheet",
+      "locator": "Section 6 Mechanical Information, p.11, top view (rendered at 300 dpi and the source PNG)",
+      "quote": "43.2 | 40.64 | Ø1.8 | 15.24 | 18"
+    },
+    {
+      "id": "F130",
+      "claim": "Arduino's side view gives a 1.6 mm board, a 2.5 mm plastic header spacer under it, a 2.54 mm pin pitch and 18.6 mm from the header pin tips below to the ICSP pin tips above.",
+      "value": "board 1.6 mm; spacer 2.5 mm; overall 18.6 mm; pitch 2.54 mm",
+      "source": "nano-datasheet",
+      "locator": "Section 6 Mechanical Information, p.11, side view (source PNG enlarged 4x)",
+      "quote": "18.6 | 2.5 | 1.6 | 2.54 | 2020/11/19"
+    },
+    {
+      "id": "F131",
+      "claim": "Arduino's drawing shows the ICSP block at the end away from the USB socket as six pins on a 2.54 mm grid (detail A, 4:1), and the side view shows its pins standing up above the board.",
+      "value": "ICSP fitted, pins up; detail A 2.54 grid",
+      "source": "nano-datasheet",
+      "locator": "Section 6 Mechanical Information, p.11, detail A and side view",
+      "quote": "A | 4:1 | 2.54 | 7.62 | 5"
+    },
+    {
+      "id": "F132",
+      "claim": "The board file for the position tool is NanoV3.3.brd, Eagle 7.7.0 XML, in the folder A00005-cad-files of A000005-cad-files.zip; the recipe gives --top left (USB socket on the left in the Eagle file).",
+      "value": "NanoV3.3.brd, Eagle 7.7.0 XML, --top left",
+      "source": "cad-files",
+      "locator": "Zip listing; NanoV3.3.brd line 3",
+      "quote": "A00005-cad-files/NanoV3.3.brd 625103 | <eagle version=\"7.7.0\">"
+    },
+    {
+      "id": "F133",
+      "claim": "The Eagle design files are licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "cad-files",
+      "locator": "A00005-cad-files/License.txt",
+      "quote": "This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    },
+    {
+      "id": "F134",
+      "claim": "The schematic PDF is licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "nano-schematic",
+      "locator": "Page 2 (text layer); page 1 title block carries a CC BY SA mark",
+      "quote": "This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License."
+    },
+    {
+      "id": "F135",
+      "claim": "The full-pinout PDF is licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "nano-pinout",
+      "locator": "Page 1 licence box (on every page)",
+      "quote": "This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License."
+    },
+    {
+      "id": "F136",
+      "claim": "Arduino's documentation repository, which holds the datasheet text, Tech Specs and drawing images, states a Creative Commons licence whose link and full text are CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0 (opening sentence says 'Attribution 4.0')",
+      "source": "docs-content-licence",
+      "locator": "LICENSE.md, lines 1-5",
+      "quote": "The Arduino Documentation is licensed under a [Creative Commons Attribution 4.0 International Licence](http://creativecommons.org/licenses/by-sa/4.0/).\n\n# Creative Commons Attribution-ShareAlike 4.0 International"
+    },
+    {
+      "id": "F137",
+      "claim": "Arduino's second download, A000005-altium.zip, holds the same NanoV3.3 Eagle files re-saved in Eagle 9.2.2, not Altium files.",
+      "value": "NanoV3.3.brd and .sch, Eagle 9.2.2, dated 2020-12-01",
+      "source": "altium-zip",
+      "locator": "Zip listing; NanoV3.3.brd line 3",
+      "quote": "NanoV3.3.brd 625546 | NanoV3.3.sch 1109906 | <eagle version=\"9.2.2\">"
+    },
+    {
+      "id": "F138",
+      "claim": "The core's pin files are licensed LGPL 2.1 or later.",
+      "value": "LGPL 2.1+",
+      "source": "pins-arduino-h",
+      "locator": "Lines 7-10 (same header in the eightanaloginputs file)",
+      "quote": "This library is free software; you can redistribute it and/or\n  modify it under the terms of the GNU Lesser General Public\n  License as published by the Free Software Foundation; either\n  version 2.1 of the License, or (at your option) any later version."
+    }
+  ],
+  "conflictsBetweenSources": [
+    "MCU package. cad-files IC3 is \"328P-MUR\" on the VQFN32 footprint (description \"mlf-32\"), and the .sch library offers AU (TQFP32-08) and MUR (VQFN32) devices with MUR chosen; nano-datasheet power tree (p.7, 12 June 2025) also names \"ATMEGA328P-32MUR\". nano-datasheet mechanical drawing (p.11, dated 2020/11/19) shows a chip with gull-wing leads on four sides (TQFP style; its marking is too coarse at 1006 px to read reliably). product-page Tech Specs say only \"ATmega328\". atmega328p-datasheet p.635: -MUR is the 32M1-A VQFN, -AU the 32A TQFP. The page follows the recipe decision: `chip-leaded` at the board file's position, with this conflict shown.",
+    "Board size. cad-files outline 43.18 x 17.78 mm; nano-datasheet drawing p.11 \"43.2\" x \"18\"; product-page Tech Specs \"Width: 18 mm\", \"Length: 45 mm\" and the Features text \"With a length of 45 mm and a width of 18 mm\". 43.2 is 43.18 rounded; 18 is 0.22 mm more than 17.78; 45 is 1.82 mm more. The page uses the Eagle outline (recipe decision \"Board size\") and shows 45 x 18 here.",
+    "Mounting hole size. cad-files drill=\"1.651\" for all four holes; nano-datasheet drawing p.11 \"Ø1.8\". Hole centres agree (40.64 x 15.24 mm in both). The page follows the board file (recipe: positions and holes from the .brd).",
+    "VIN range. product-page \"Input voltage (nominal): 7-12V\", nano-pinout \"VIN 7-12 V input to the board.\", nano-datasheet power tree \"VIN RANGE 7V-12V\" (p.7) and power-pins-guide \"Nano | 7-12\" against nano-datasheet features (p.2) \"7-15V unregulated external power supply (pin 30)\". lm1117-datasheet gives the regulator a 15 V recommended maximum and 20 V absolute maximum. The page uses 7-12 V as the recommended range (README rule 3: the narrower range wins).",
+    "Pin numbering in the datasheet text. nano-datasheet p.2 says \"(pin 30)\" for VIN and \"(pin 27)\" for 5 V. No Arduino document read today defines a 1-30 numbering; the numbers fit cad-files only if J1 is 1-15 and J2 is counted 16 (D13) to 30 (VIN), which is an inference. The page uses the .brd pad numbers (README settled rule \"Numbering\").",
+    "Connector tables. nano-datasheet p.10 numbers the J2 side as a 13-row \"Analog\" table from +3V3 (row 1 described \"5V USB Power\", two rows numbered 12, AREF and D13 missing) and the J1 side as a 16-row \"Digital\" table (D1/TX1, D0/RX0, D2 to D13, Reset, GND) that puts D13 on the wrong side and RESET and GND at the end. cad-files J1: D1/TX, D0/RX, RESET, GND, D2 to D12; J2: VIN, GND, RESET, +5V, A7 to A0, AREF, 3V3, D13/SCK (pad 1 at the end away from USB), confirmed by nano-schematic and nano-pinout. The page follows the .brd element names and pad order (recipe step 8, pitfalls 1 and 4).",
+    "USB connector type. product-page \"USB connector: Mini-B USB\", nano-datasheet p.1 \"a mini-USB port\" and p.2 \"Mini-B USB connection\", cad-files footprint USB-MINI-B_2, against nano-datasheet p.8 \"you’ll need a Micro-B USB cable\". The page says Mini-B (recipe pitfall 1).",
+    "Digital pin count. product-page \"Digital I/O Pins: 14\" against nano-datasheet p.1 \"The board offers 20 digital input/output pins\" and p.2 \"20 Digital\". pins-arduino-h \"NUM_DIGITAL_PINS 20\" counts D0-D13 plus A0-A5 used as digital pins. The page says 14 digital pins, with A0 to A5 also usable as digital pins 14 to 19.",
+    "Port B description. nano-datasheet p.11 lists PB0 to PB5 as \"Serial Wire Debug\"; the ATmega328P has no SWD (atmega328p-datasheet p.12 names PB3/PB4/PB5 MOSI/MISO/SCK), and nano-pinout p.3 and nano-schematic name the header ICSP. nano-pinout also colours the ICSP numbers with its legend's \"SWD Pin\" colour. The page calls J4 the ICSP header and gives SPI names.",
+    "3.3 V supply. nano-datasheet p.7 text says \"There is also another regulator which limits the voltage to 3.3V\"; the same page's power tree draws it as \"FT232RL LDO MAX 50mA\" and cad-files shows the 3V3 pin only on IC1 pin 17 (3V3OUT) and C6: there is no separate 3.3 V regulator part. The page follows the schematic and power tree: the 3V3 pin comes from the FT232RL.",
+    "LED colours. cad-files (.sch values) RX \"Red\", TX \"Green\", PWR \"Green\", L \"Yellow\"; nano-schematic p.1 prints \"RX Red\", \"TX Green\", \"PWR Green\", \"L Yellow\"; nano-datasheet power tree labels all four \"(Yellow)\". The page follows the schematic (README rule 3: schematic of the revision modelled). The .sch deviceset spells the RX LED \"KTP-2012SURCK\" where the power tree has \"KPT-2012SURCK\".",
+    "Current per I/O pin. product-page \"DC Current per I/O Pin: 20 mA\" and nano-pinout \"MAXIMUM current per I/O pin is 20mA\" against atmega328p-datasheet p.308 absolute maximum \"DC Current per I/O Pin ... 40.0mA\". The drive table uses 20 mA; 40 mA goes only in the absolute-maximum table (README rule 3).",
+    "Operating temperature. nano-datasheet p.5 \"Conservative thermal limits for the whole board: -40 °C 85 °C\" against nano-datasheet p.14 \"The operating temperature of the EUT can’t exceed 80 ℃ and shouldn’t be lower than -20 ℃\" (printed after the FCC and IC radio notices). README rule 3 (narrower range wins) gives -20 C to 80 C; the -40 to 85 C line is shown here.",
+    "Microcontroller name. product-page \"Microcontroller: ATmega328\" and \"Processor: ATmega328 16 MHz\", nano-datasheet \"ATmega328 Microcontroller\", against product-page \"ATmega328P: 2KB SRAM...\", boards-txt \"build.mcu=atmega328p\", cad-files \"328P-MUR\". The page says ATmega328P.",
+    "SPI chip select. product-page \"Use any GPIO for Chip Select (CS)\" and spi-ref (\"Nano boards | 11(COPI), 12(CIPO), 13(SCK)\", no CS) against pins-arduino-h \"#define PIN_SPI_SS (10)\". Default bus pins follow the core (README rule 3): SS is 10 by default; atmega328p-datasheet p.174 says it must stay an output (or be held high) for SPI master mode.",
+    "SPI pin names. nano-pinout, product-page and spi-ref use CIPO/COPI; pins-arduino-h and nano-schematic use MISO/MOSI (\"D11/MOSI\", \"D12/MISO\"). Same pins; the page uses one name and mentions the other (recipe pitfall 12).",
+    "PWM mark. cad-files silk marks PWM with \"*\" (layer 21, lines 241-246) over D3, D5, D6, D9, D10 and D11; nano-pinout marks them \"~\". Both match pins-arduino-h digitalPinHasPWM. Per recipe answer 3 the pwm tag comes from digitalPinHasPWM and the mark goes in no field.",
+    "Number of PWM pins usable at once. analogwrite-ref (English, no board named) \"Only 4 different pins can be used at the same time. Enabling PWM on more than 4 pins will abort the running sketch\"; product-page \"PWM pins: 6\", analogwrite-ref-de \"Uno, Nano, Mini | 3, 5, 6, 9, 10, 11\" and pins-arduino-h digitalPinHasPWM give six. The page follows the Nano sources and the core (README rule 3).",
+    "FT232RL name on the pinout. nano-pinout prints \"FT23RL\" (pages 1 to 3); nano-schematic, cad-files and nano-datasheet print \"FT232RL\". The page uses FT232RL.",
+    "Licence of the docs-content repository. docs-content-licence opens \"The Arduino Documentation is licensed under a [Creative Commons Attribution 4.0 International Licence](http://creativecommons.org/licenses/by-sa/4.0/)\" while the link and full text are CC BY-SA 4.0. The CAD files, schematic and pinout print CC BY-SA 4.0; the datasheet PDF prints no licence. Nothing Arduino drew is copied, so this does not change the page.",
+    "Path of USB power. nano-datasheet block diagram (p.6) draws an arrow labelled VUSB from J3 USB straight into the ATMEGA328P block, with no fuse or diode and not joined to the +5V line. nano-schematic and cad-files put F1 (MFFSMF050) between the socket's VBUS and the VUSB net and D1 (SS1P3L) between VUSB and +5V, the rail that feeds the ATmega328P and the FT232RL (F79, F80, F115, F117). The page follows the schematic (README rule 3: schematic of the revision modelled).",
+    "Current from the 3V3 pin. power-pins-guide (section 3V3/5V Pin, row \"Nano | 0.8 | 0.15\") gives 0.15 A, against nano-pinout \"MAXIMUM current per +3.3V pin is 50mA\" and nano-datasheet power tree \"FT232RL LDO MAX 50mA\" (p.7); cad-files shows the 3V3 pin fed only by the FT232RL's 3V3OUT (F78). The drive table uses 50 mA (README rule 3: the lower current wins) and this entry shows 0.15 A."
+  ],
+  "alsoWorthKnowing": [
+    "altium-zip is not Altium: it holds NanoV3.3.brd and .sch re-saved in Eagle 9.2.2 (dated 2020-12-01). Compared today with the CAD zip: same element positions, values and packages, same nets, same outline, holes and silk, same .sch parts. Use the CAD zip (recipe).",
+    "Current limits also apply per group of port pins: atmega328p-datasheet Table 30-1 notes (p.323): \"The sum of all IOH, for ports C0 - C5, D0- D4, ADC7, RESET should not exceed 150mA.\" \"The sum of all IOH, for ports B0 - B5, D5 - D7, ADC6, XTAL1, XTAL2 should not exceed 150mA.\" Sinking: \"ports C0 - C5, ADC7, ADC6 ... 100mA\", \"B0 - B5, D5 - D7, XTAL1, XTAL2 ... 100mA\", \"D0 - D4, RESET ... 100mA\".",
+    "Every digital and analog pin from D0 to A5 can raise a pin-change interrupt (PCINT numbers on nano-pinout p.2), but attachInterrupt() works only on pins 2 and 3 (attachinterrupt-ref, pins-arduino-h line 79).",
+    "pins-arduino-h also defines pin-change macros up to pin 21 (\"#define digitalPinToPCICR(p) (((p) >= 0 && (p) <= 21) ? (&PCICR) : ((uint8_t *)0))\", line 74), but A6 and A7 have no port bit (see the A6/A7 facts), so no pin-change interrupt is possible on them.",
+    "boards-txt: the IDE's Processor menu also offers ATmega168 (\"nano.menu.cpu.atmega168.upload.maximum_size=14336\", line 246) for older Nanos with that chip; the NanoV3.3 design fitted with the ATmega328P is the one modelled.",
+    "nano-datasheet power tree gives \"MAX 8mA\" for the microcontroller and \"MAX 5.6mA\" for each LED; these are not limits a beginner works to, so they are left off the limits tables.",
+    "lm1117-datasheet p.1: \"A minimum of 10-µF tantalum capacitor is required at the output\"; the Nano's 5 V rail has C5 (4.7 uF tantalum) plus 1 uF ceramics (C3, C7, C8) per cad-files. No Arduino document comments on this, so it stays off the page.",
+    "The design file prints logo and wordmark text on the silk (\"ARDUINO.CC\", \"ARDUINO\", \"NANO\", NanoV3.3.brd lines 238-240) and the schematic title block names the designer; recipe decision: none of it goes in the data.",
+    "RP2C (one quarter of resistor array RP2) has both ends on ground: unused (nano-schematic \"1K RP2C\"; cad-files COM net has RP2.3 and RP2.6).",
+    "nano-datasheet section 7.4 carries FCC and IC radio-transmitter notices (\"This Transmitter must not be co-located...\"), though the NanoV3.3 parts list (cad-files .sch) has no radio part.",
+    "Two test points D+ and D- (value DNP) and four fiducials (U$4, U$5, U$53, U$54, value DNP) and FRAME1 (DNP) are in the board file; they are not fitted parts (recipe step 7).",
+    "nano-pinout draws +3V3 and +5V with arrows pointing out of the board (outputs) and VIN with an arrow pointing in (input), page 1.",
+    "Every I/O pin of the ATmega328P floats while a reset is held (F149) and stays an input with its pull-up off after the reset ends, until the sketch sets it (F152). After the reset button or the USB auto-reset, Optiboot touches only D0, D1 and D13 and waits about 1 s for an upload before the sketch starts (F153, F154), so something driven from a pin, such as a relay module, a MOSFET gate or a motor-driver input, is undriven for that time too unless it has its own pull resistor."
+  ],
+  "leftOut": [
+    "Wireless: no Arduino document for the Nano states in words that it has no radio. Tech Specs list only UART, I2C and SPI under Communication, and the .sch has no radio part; the page can say what it has, not quote a 'no wireless' line.",
+    "Absolute maximum VIN for the board: Arduino states none for the Nano (no 20 V note as on the Uno datasheet). Only the regulator's own ratings exist (lm1117-datasheet: 20 V absolute maximum, 15 V recommended). The absolute-maximum table should say \"Not specified by Arduino\" for VIN and may cite the LM1117 values as the regulator's.",
+    "USB input maximum voltage: the power tree gives only \"V USB RANGE 5V\"; no maximum like the Uno's VUSB 5.5 V is stated for the Nano.",
+    "Total current through all I/O pins of the board: Arduino states none. Only the chip's \"DC Current VCC and GND Pins ... 200.0mA\" (atmega328p-datasheet p.308) exists; use it with that wording, and \"Not specified by Arduino\" for a board figure.",
+    "Current limits for AREF and RESET: not specified by Arduino.",
+    "Power consumption: nano-datasheet p.5 rows \"USB VCC Input supply from USB TBC mW\" and \"VIN Input from VIN pad TBC mW\" are placeholders.",
+    "FT232RL ratings (3V3OUT current, absolute maximums) and its SSOP-28 body size and height: FTDI's datasheet is barred by the recipe (ftdichip.com refuses scripts). The 50 mA on 3V3 comes from nano-pinout and the nano-datasheet power tree. The board file's layer-51 outline (9.91 x 5.97 mm) is a drawing, not a maker figure: height is an estimate.",
+    "Body sizes and heights with no maker datasheet opened for the exact .sch part: CSTCE16M0V53-R0 resonator (Murata, not opened; the Uno pilot found Murata's link redirects to a JavaScript page), IT-1185AP1C-160G-G reset button (no maker datasheet found for this exact suffix), the Mini-B socket J3 (no part number: deviceset 0219_14850), the LEDs KPT-2012SGC/KPT-2012YC/KTP-2012SURCK (Kingbright's PDF host failed TLS verification from this machine; not opened), C2/C5 TAJA475M016RNJ, the 2x3 ICSP header 0114_PH254-203DF118A00V and the J1/J2 strips (XXXX_STRIPNANO; height above the board not dimensioned, only the 2.5 mm spacer below and 18.6 mm overall). These are estimates and the README must say so.",
+    "Differences between Nano hardware revisions (earlier V2.x, V3.0 and so on): no allowed source describes them; Arduino publishes only NanoV3.3. The only dated changes found are to documents (datasheet revision history p.14; pinout 30/06/2021; power tree 12 June 2025; drawing 2020/11/19).",
+    "Which bootloader a given board carries (and so which of \"ATmega328P\" or \"ATmega328P (Old Bootloader)\" to pick in the IDE): boards-txt lists both; no Arduino document read today says which one shipping boards use.",
+    "What the auto-reset does in use and the fuse's behaviour in words: the mechanism is sourced (C4 from the FT232RL's DTR# to RESET; F1 MF-FSMF050X between VBUS and the board) but no allowed Nano source describes the behaviour in a sentence.",
+    "Pins read at reset: no Arduino or Microchip document names any pin of this board as sampled at reset, so none gets that warning. A pin driven at reset is a different matter and is sourced: after a reset the bootloader sets D13 as an output and flashes the L LED (F144 to F148), which goes in D13's Careful note; and every I/O pin floats while reset is held (F149).",
+    "Weight 7 g is from Tech Specs and the Features text only.",
+    "Board colour: no Arduino text states it; the pinout drawing shows a teal board. Pick mask by the board as sold (README).",
+    "What D1 protects against in words: nano-schematic titles its block \"+5V AUTO SELECTOR\" and power-pins-guide says VIN has no reverse-polarity protection; no source says D1 stops a VIN supply feeding back into the USB port. The part text can say where D1 sits."
+  ],
+  "notesForBuilder": [
+    "The position tool named in README section 6 (tools/positions/eagle.py) does not exist in the repository on 2026-11-24 (tools/positions/ is missing). Run it on A00005-cad-files/NanoV3.3.brd (note the folder name has one zero less than the SKU) with --top left once it exists; do not convert positions by hand. Anchors checked today in the Eagle frame (mm from the outline centre, +y up, USB at -x): outline 43.18 x 17.78 (4 straight wires); holes (+-20.32, +-7.62) drill 1.651; J1 pad 1 (TX1) at (17.78, 7.62). All match the recipe. With --top left, site x = Eagle x and site z = minus Eagle y, so J1 (Eagle y +7.62) lands at site z -7.62, the right side, and J2 on the left.",
+    "Mirror check against nano-pinout page 1 (top view, USB at the top): right column is J1 (D12 at the top down to D1/TX at the bottom, square pad), left column is J2 (D13 at the top down to VIN at the bottom, square pad); ICSP at the bottom end with pin 1 on the left (J2) side and pins 1, 3, 5 in the row nearer the board end (page 3).",
+    "Element origins are not always part centres. IC1 FT232RL's origin (-6.98, -3.58) is a package corner; its footprint centre is (-11.18, -0.03) and the layer-51 body outline is 9.91 x 5.97 mm (long side along x). Also offset: SW1 origin (2.92, 2.03) vs centre (2.92, 0.03); J3 origin (-14.53, -1.60) vs pad centre (-17.31, 0.00); C5 (9.93 -> 11.20, 2.26); C2 (-1.27 -> -2.54 in y). The map's IC1 position is the origin. Take body centres (README settled rule), and check the tool's output against these.",
+    "Pad 1 of each header: J1 pad 1 = D1/TX at Eagle (17.78, 7.62); J2 pad 1 = VIN at (17.78, -7.62); J4 pad 1 = MISO at (20.218, -2.540). List pins in pad order (J1 1-15, J2 1-15, J4 1-6), not the datasheet's table order. J1/J2 are male-down, J4 male-up rows 2 (recipe).",
+    "Code values (recipe: what a sketch types): J1 pads 1, 2 -> 1, 0; pads 5-15 -> 2 to 12. J2 pads 5-12 -> A7 down to A0; pad 15 -> 13. J4 pads 1, 3, 4 -> 12, 13, 11 (constants MISO, SCK, MOSI); note \"Same pin as D12/D13/D11\" (README settled rule). VIN, GND, RESET, 5V, AREF and 3V3 have no code value. The two RESET pads (J1 pad 3, J2 pad 3) and J4 pad 5 are one net: note \"Same pin as ...\" on each.",
+    "Buses with default: true: Serial RX on 0 and TX on 1 (serial-ref, pins-arduino-h lines 251-252); SPI SS 10, MOSI 11, MISO 12, SCK 13 (pins-arduino-h), also on J4 pads 4, 1, 3; I2C SDA on A4 and SCL on A5 (pins-arduino-h, wire-ref). Interrupt tag: 2 and 3 only (attachinterrupt-ref, recipe answer 7). PWM tag: 3, 5, 6, 9, 10, 11 (digitalPinHasPWM, recipe answer 3).",
+    "Categories: A0 to A7 are `analog` (recipe decision). A6 and A7 also get the `input-only` tag (recipe per-board note; sources: the pins-arduino-h port-table fact, the atmega328p-datasheet ADC7:6 fact and the nano-pinout J2 fact): digitalRead/digitalWrite do not work on them. D0 and D1 are `digital` (names D0/RX, D1/TX carry more than a bus role). VIN, 5V, 3V3 `power`; GND `ground`; RESET, AREF `control`.",
+    "printed values, from the top silk (layer 21; there is no bottom silk text): J1 'TX1', 'RX0', 'RST', 'GND', 'D2'...'D12'; J2 'VIN', 'GND', 'RST', '5V', 'A7'...'A0', 'REF', '3V3', 'D13'; J4 'ICSP' and '1'. Printed differs from the name on TX1/RX0, RST, REF, 5V and the Dn labels. Leave out 'ARDUINO.CC', 'ARDUINO', 'NANO' and any designer name. The `*` PWM marks go in no field (recipe answer 3).",
+    "Careful pins with a sourced reason: D0, D1 (to the FT232RL through 1 kOhm; serial-ref warning); D13 (drives the L LED through 1 kOhm, no buffer; also SCK on ICSP; after a reset from the button or the USB auto-reset the bootloader sets it as an output and flashes the L LED before the sketch starts: Optiboot 3 flashes (F144, F145, F146, F150), the old bootloader 1 flash and no reset-source check (F147, F148)); D11, D12 (also on ICSP); A4/A5 (default I2C; I2C needs pull-up resistors and the board has none, F140, F141; Wire.begin() turns on the chip's internal pull-ups, F142, F143); A6/A7 (input only); AREF (0 to 5 V, set EXTERNAL first, 100 nF C1 on board); RESET (button, 1 kOhm pull-up, auto-reset capacitor C4 from DTR#, ICSP); VIN (straight to the LM1117 input, no reverse-polarity protection, 7-12 V); 5V and 3V3 (do not feed power in; 3V3 is only 50 mA from the FT232RL).",
+    "Watch-out candidates: 5 V logic (Tech Specs, atmega328p-datasheet VCC+0.5 V); VIN 7-12 V and no reverse-polarity protection; 3V3 pin only 50 mA; A6/A7 analog-only; pins 0/1 shared with USB; Mini-B cable (the datasheet's 'Micro-B' is wrong); I2C on A4 and A5 needs pull-up resistors, none on the board (F140, F141); D13 is driven and flashed by the bootloader at reset (F144 to F148); all pins float while reset is held and stay undriven until the sketch sets them, about 1.4 s after the button or the USB auto-reset with Optiboot (F149, F152, F153, F154); on VIN power the regulator heats up, so the 5V pin gives far less than 0.8 A at 9 to 12 V (F151).",
+    "Parts: IC3 (chip-leaded, square to the board; README says it is fitted at 45 degrees, recipe answer 2), IC1 FT232RL (chip-soic, bottom), IC2 LM1117IMPX-5.0 (regulator, bottom), J3 Mini-B (usb-mini, top, overhang: true), SW1 (button, top), Y1 (crystal-smd, top; it is a resonator, and it is fitted at 315 degrees: draw square and say so), D1 SS1P3L (diode, bottom), F1 (fuse, bottom: the recipe's watch list omits it), LEDs RX/TX/PWR/L (led, top), J1/J2/J4 headers. C2/C5 tantalums and RP1/RP2 are bottom passives; leave out unless a watch-out mentions them. Leave out D+, D- test points, fiducials, FRAME1.",
+    "MCU body size is not settled by the recipe: the decision draws `chip-leaded` (TQFP), but the .sch part is 328P-MUR (VQFN 5.00 x 5.00 mm, at most 1.00 mm high, atmega328p-datasheet p.642). If the TQFP is drawn, Microchip's 32A drawing gives a 7.00 mm body, 9.00 mm over the leads, at most 1.20 mm high (p.636). Ask the coordinator which to use; either way say which in the README.",
+    "Heights and bodies: board 1.6 mm (nano-datasheet p.11, so no estimate needed); header spacer 2.5 mm below the board, 18.6 mm from pin tips below to ICSP tips above; LM1117 SOT-223 6.50 x 3.50 mm body, 1.8 mm max; SS1P3L 3.19-3.61 x 1.88-2.18 mm body, 0.85-1.15 mm high; F1 1.45-1.85 x 0.65-1.05 x 0.65-1.00 mm. Everything else is an estimate (leftOut).",
+    "J3 overhang: its layer-51 outline reaches Eagle x -23.42 against the board edge at -21.59 (1.83 mm out), and the drawing's top and side views show the socket past the board end. Use overhang: true (recipe step 15) and a body size, not the footprint box.",
+    "Limits rows: absolute maximum: any I/O pin -0.5 V to VCC+0.5 V and 40 mA, 200 mA through VCC/GND, RESET to 13 V (atmega328p-datasheet); VIN not specified by Arduino (LM1117 20 V as the regulator's own rating, see leftOut). Recommended: VIN 7 to 12 V; I/O 5 V; temperature -20 to 80 C per README rule 3 (conflict entry) unless the coordinator rules the EUT line out. Drive: 20 mA per pin; 50 mA on 3V3 (nano-pinout, nano-datasheet power tree; power-pins-guide's 0.15 A goes in its conflict entry); 0.8 A from the 5V pin (power-pins-guide, F139), with a note that on USB power the supply passes F1, which holds 0.50 A (F97, F117), and that computer USB ports usually give 500 mA (F90), and a second note for VIN power: the LM1117 turns (VIN - 5 V) x current into heat, which at 25 °C allows about 0.8 A at 7 V, 0.4 A at 9 V and 0.23 A at 12 V, and less with little copper (F151). The store page is not a source for any row.",
+    "intro text: the datasheet's description says '20 digital input/output pins' and 'ATmega328': do not repeat either on the page (conflict entries).",
+    "Colour: no Arduino text states the board colour; the pinout drawing is teal. Pick mask by the board as sold (README)."
+  ],
+  "secondPass": [
+    {
+      "id": "F1",
+      "verdict": "confirmed",
+      "note": "page-data.json techspecs content opens \"Board:\\n  Name: Arduino® Nano\\n  SKU: A000005\"; frontmatter title \"Nano\"."
+    },
+    {
+      "id": "F2",
+      "verdict": "confirmed",
+      "note": "frontmatter sku is [\"A000005\"], one entry."
+    },
+    {
+      "id": "F3",
+      "verdict": "confirmed",
+      "note": "frontmatter core \"arduino:avr\"."
+    },
+    {
+      "id": "F4",
+      "verdict": "confirmed",
+      "note": "Schematic p.1 title block (220 dpi render) reads NanoV3.3, 23/01/19 15:50, Sheet: 1/1."
+    },
+    {
+      "id": "F5",
+      "verdict": "confirmed",
+      "note": "Datasheet p.14, section 8 Company Information, word for word."
+    },
+    {
+      "id": "F6",
+      "verdict": "confirmed",
+      "note": "Tech Specs text has \"Microcontroller: ATmega328\" and \"ATmega328P: 2KB SRAM, 32KB Flash, 1KB EEPROM\"."
+    },
+    {
+      "id": "F7",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 207, 225, 240 as quoted."
+    },
+    {
+      "id": "F8",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.1 Features, first line."
+    },
+    {
+      "id": "F9",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"Processor: ATmega328 16 MHz\"."
+    },
+    {
+      "id": "F10",
+      "verdict": "confirmed",
+      "note": "Tech Specs Memory line as quoted."
+    },
+    {
+      "id": "F11",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 216-217 and 231-232 as quoted."
+    },
+    {
+      "id": "F12",
+      "verdict": "confirmed",
+      "note": "Datasheet p.2 Features list, word for word."
+    },
+    {
+      "id": "F13",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"I/O Voltage: 5V\"."
+    },
+    {
+      "id": "F14",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"USB connector: Mini-B USB\"."
+    },
+    {
+      "id": "F15",
+      "verdict": "confirmed",
+      "note": "Tech Specs Pins block as quoted."
+    },
+    {
+      "id": "F16",
+      "verdict": "confirmed",
+      "note": "Tech Specs Communication block as quoted (trailing space after RX/TX is in the source)."
+    },
+    {
+      "id": "F17",
+      "verdict": "confirmed",
+      "note": "features.childMdx.body FeatureDescription, word for word."
+    },
+    {
+      "id": "F18",
+      "verdict": "confirmed",
+      "note": "Tech Specs Dimensions block as quoted."
+    },
+    {
+      "id": "F19",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 193, 208, 210."
+    },
+    {
+      "id": "F20",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 214, 218, 223, 229, 233, 238, 244; the atmega168 19200 baud in the value is line 248, not in the locator."
+    },
+    {
+      "id": "F21",
+      "verdict": "confirmed",
+      "note": "Pin order checked pad by pad from the .brd: J1 R180 at (17.78, 7.62); pads 1-15 nets D1/TX, D0/RX, RESET, COM, D2..D10, D11/MOSI, D12/MISO; pad 1 square; every contactref line number matches."
+    },
+    {
+      "id": "F22",
+      "verdict": "confirmed",
+      "note": "Schematic p.1 J1 symbol (220 dpi render): 1 D1/TX ... 15 D12/MISO, pin 4 to a ground symbol."
+    },
+    {
+      "id": "F23",
+      "verdict": "confirmed",
+      "note": ".brd lines 201-215 and 241-246; the six * sit over D3, D5, D6, D9, D10, D11 (J1 pads 6, 8, 9, 12, 13, 14)."
+    },
+    {
+      "id": "F24",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 right column (90 dpi render and text layer), USB end first, matches."
+    },
+    {
+      "id": "F25",
+      "verdict": "confirmed",
+      "note": "Pinout p.2 right side (render and text layer) matches."
+    },
+    {
+      "id": "F26",
+      "verdict": "confirmed",
+      "note": "Pin order checked pad by pad from the .brd: J2 R180 at (17.78, -7.62); pads 1-15 VIN, COM, RESET, +5V, A7..A0, AREF, 3V3, D13/SCK; pad 1 square; contactref lines match."
+    },
+    {
+      "id": "F27",
+      "verdict": "confirmed",
+      "note": "Schematic p.1 J2 symbol: 1 VIN, 2 ground, 3 RESET, 4 +5V, 5-12 A7..A0, 13 AREF, 14 3V3, 15 D13/SCK."
+    },
+    {
+      "id": "F28",
+      "verdict": "confirmed",
+      "note": ".brd lines 216-230; each label sits beside its J2 pad."
+    },
+    {
+      "id": "F29",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 left column, USB end first: D13, +3V3, AREF, A0/D14..A5/D19, A6, A7, +5V, RESET, GND, VIN; A6/A7 show ADC[6]/ADC[7] in the port column."
+    },
+    {
+      "id": "F30",
+      "verdict": "confirmed",
+      "note": "Pinout p.2 left side; +3V3 and +5V arrows point away from the board, VIN arrow points in."
+    },
+    {
+      "id": "F31",
+      "verdict": "confirmed",
+      "note": ".brd J4 R90, pads 1-6 nets D12/MISO, +5V, D13/SCK, D11/MOSI, RESET, COM; pads 1, 3, 5 at x 20.218 (board end), pad 1 at y -2.54 (J2 side)."
+    },
+    {
+      "id": "F32",
+      "verdict": "confirmed",
+      "note": "Schematic p.1 ICSP block and .sch line 14453."
+    },
+    {
+      "id": "F33",
+      "verdict": "confirmed",
+      "note": "Pinout p.3 ICSP table and drawing: row 1 3 5 nearer the board end, pin 1 on the J2 (VIN) side."
+    },
+    {
+      "id": "F34",
+      "verdict": "confirmed",
+      "note": ".brd lines 231-232."
+    },
+    {
+      "id": "F35",
+      "verdict": "confirmed",
+      "note": "Datasheet p.10 tables 5.1 and 5.2 as described."
+    },
+    {
+      "id": "F36",
+      "verdict": "confirmed",
+      "note": "Datasheet p.11 table 5.3."
+    },
+    {
+      "id": "F37",
+      "verdict": "confirmed",
+      "note": "eightanaloginputs/pins_arduino.h lines 23-25."
+    },
+    {
+      "id": "F38",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h line 28."
+    },
+    {
+      "id": "F39",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h lines 56-63."
+    },
+    {
+      "id": "F40",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h lines 150-171 and 173-194: tables end at pin 19."
+    },
+    {
+      "id": "F41",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.14 section 1.1.9; p.12 Figure 1-1 32 TQFP pin 19 ADC6, pin 22 ADC7."
+    },
+    {
+      "id": "F42",
+      "verdict": "confirmed",
+      "note": ".brd signals A6 (line 7740: J2.6, IC3.19) and A7 (line 7753: J2.5, IC3.22)."
+    },
+    {
+      "id": "F43",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h line 35."
+    },
+    {
+      "id": "F44",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h lines 38-41 (constants on 43-46)."
+    },
+    {
+      "id": "F45",
+      "verdict": "confirmed",
+      "note": "SPI reference page-data, Default SPI Pins table row \"Nano boards\"."
+    },
+    {
+      "id": "F46",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h lines 48-49 and 60-61."
+    },
+    {
+      "id": "F47",
+      "verdict": "confirmed",
+      "note": "Wire reference page-data, row \"Nano boards | A4(SDA), A5(SCL)\"."
+    },
+    {
+      "id": "F48",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h line 54."
+    },
+    {
+      "id": "F49",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h line 79."
+    },
+    {
+      "id": "F50",
+      "verdict": "confirmed",
+      "note": "attachInterrupt() reference page-data, table row as quoted."
+    },
+    {
+      "id": "F51",
+      "verdict": "confirmed",
+      "note": "Serial reference table, row \"Nano (classic)\" under the \"Serial pins\" column."
+    },
+    {
+      "id": "F52",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h lines 251-252."
+    },
+    {
+      "id": "F53",
+      "verdict": "confirmed",
+      "note": "Serial reference, word for word."
+    },
+    {
+      "id": "F54",
+      "verdict": "confirmed",
+      "note": "Serial reference, word for word."
+    },
+    {
+      "id": "F55",
+      "verdict": "confirmed",
+      "note": "Pinout notes box on pages 1-3."
+    },
+    {
+      "id": "F56",
+      "verdict": "confirmed",
+      "note": "analogWrite() reference Parameters, word for word."
+    },
+    {
+      "id": "F57",
+      "verdict": "confirmed",
+      "note": "German analogWrite() table row \"Uno, Nano, Mini | 3, 5, 6, 9, 10, 11 | 490 Hz (Pins 5 und 6: 980 Hz)\"."
+    },
+    {
+      "id": "F58",
+      "verdict": "confirmed",
+      "note": "analogWrite() Notes and Warnings, word for word."
+    },
+    {
+      "id": "F59",
+      "verdict": "confirmed",
+      "note": "tone() reference description, word for word."
+    },
+    {
+      "id": "F60",
+      "verdict": "confirmed",
+      "note": "Servo docs/readme.md line 6, word for word."
+    },
+    {
+      "id": "F61",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.2 Peripheral Features."
+    },
+    {
+      "id": "F62",
+      "verdict": "confirmed",
+      "note": "analogRead() reference, both sentences present."
+    },
+    {
+      "id": "F63",
+      "verdict": "confirmed",
+      "note": "analogReference() AVR section, values as quoted."
+    },
+    {
+      "id": "F64",
+      "verdict": "confirmed",
+      "note": "analogReference() Notes and Warnings, word for word."
+    },
+    {
+      "id": "F65",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.174 section 19.3.2 Master Mode."
+    },
+    {
+      "id": "F66",
+      "verdict": "confirmed",
+      "note": "Schematic p.1: RP1B 1K between D1/TX (2) and TX (7), RP1A 1K between D0/RX (1) and RX (8); IC1 pin 1 TXD on RX, pin 5 RXD on TX."
+    },
+    {
+      "id": "F67",
+      "verdict": "confirmed",
+      "note": ".brd signals D0/RX (8063), D1/TX (7573), RX (8134), TX (8145) with the members claimed."
+    },
+    {
+      "id": "F68",
+      "verdict": "confirmed",
+      "note": "Schematic p.1 (17 D13/SCK, 1K RP2A, L Yellow); .brd D13/SCK net is J2.15, J4.3, IC3.17, RP2.1 only; N$7 is L.A and RP2.8."
+    },
+    {
+      "id": "F69",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 below the board drawing."
+    },
+    {
+      "id": "F70",
+      "verdict": "confirmed",
+      "note": "Schematic USB block: RX Red via RP2B (2-7) from 23 CBUS0, TX Green via RP2D (4-5) from 22 CBUS1, anodes on +5V; .brd agrees (RX.A, TX.A on +5V)."
+    },
+    {
+      "id": "F71",
+      "verdict": "confirmed",
+      "note": "Schematic +5V REG block: +5V, RP1C 1K (6-3), PWR Green to ground."
+    },
+    {
+      "id": "F72",
+      "verdict": "confirmed",
+      "note": ".brd RESET net (line 7521) and N$4 (C4.2, IC1.2); schematic shows RP1D 1K to +5V and C4 100nF from DTR#."
+    },
+    {
+      "id": "F73",
+      "verdict": "confirmed",
+      "note": "Pinout p.3 FT232RL table."
+    },
+    {
+      "id": "F74",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.13 section 1.1.5, word for word."
+    },
+    {
+      "id": "F75",
+      "verdict": "confirmed",
+      "note": ".brd C1 line 7170 (MR0, 100nF); AREF net C1.1, J2.13, IC3.20; C1.2 on COM."
+    },
+    {
+      "id": "F76",
+      "verdict": "confirmed",
+      "note": ".brd signals as quoted."
+    },
+    {
+      "id": "F77",
+      "verdict": "confirmed",
+      "note": ".brd VIN net is J2.1 and IC2.3 only."
+    },
+    {
+      "id": "F78",
+      "verdict": "confirmed",
+      "note": ".brd 3V3 net is J2.14, IC1.17, C6.2; schematic 17 3V3OUT; the .sch part list has no other regulator."
+    },
+    {
+      "id": "F79",
+      "verdict": "confirmed",
+      "note": "Schematic USB and +5V AUTO SELECTOR blocks (D1: K on +5V, A on VUSB); .brd N$26 = F1.2, J3.5; VUSB = C9.1, F1.1, C2.1, D1.P$2."
+    },
+    {
+      "id": "F80",
+      "verdict": "confirmed",
+      "note": ".brd +5V net members as quoted; D1.P$1 is the cathode per the schematic."
+    },
+    {
+      "id": "F81",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"Input voltage (nominal): 7-12V\"."
+    },
+    {
+      "id": "F82",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"DC Current per I/O Pin: 20 mA\"."
+    },
+    {
+      "id": "F83",
+      "verdict": "confirmed",
+      "note": "Pinout notes box, pages 1-3."
+    },
+    {
+      "id": "F84",
+      "verdict": "confirmed",
+      "note": "Datasheet p.2 Power list, word for word."
+    },
+    {
+      "id": "F85",
+      "verdict": "confirmed",
+      "note": "Power tree image (1926 x 1768, \"Last update: 12 June, 2025\") read at full size."
+    },
+    {
+      "id": "F86",
+      "verdict": "confirmed",
+      "note": "Datasheet p.7 text under the power tree, word for word."
+    },
+    {
+      "id": "F87",
+      "verdict": "confirmed",
+      "note": "Power guide VIN table row \"Nano | 7-12\"."
+    },
+    {
+      "id": "F88",
+      "verdict": "confirmed",
+      "note": "Power guide VIN Pin section, word for word."
+    },
+    {
+      "id": "F89",
+      "verdict": "confirmed",
+      "note": "Power guide introduction footnote, word for word."
+    },
+    {
+      "id": "F90",
+      "verdict": "confirmed",
+      "note": "Power guide USB Connector section, word for word."
+    },
+    {
+      "id": "F91",
+      "verdict": "confirmed",
+      "note": "Datasheet p.5 section 2.1."
+    },
+    {
+      "id": "F92",
+      "verdict": "confirmed",
+      "note": "Datasheet p.14, first line (end of the 7.4 FCC/IC notices)."
+    },
+    {
+      "id": "F93",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.308 section 29.1; same on p.322 section 30.1."
+    },
+    {
+      "id": "F94",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.308 section 29.1."
+    },
+    {
+      "id": "F95",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.2."
+    },
+    {
+      "id": "F96",
+      "verdict": "confirmed",
+      "note": "SNOS412Q p.4 sections 7.1 and 7.3; p.1 \"Output current: 800 mA\"."
+    },
+    {
+      "id": "F97",
+      "verdict": "confirmed",
+      "note": "Bourns MF-FSMF p.1 Electrical Characteristic row MF-FSMF050X."
+    },
+    {
+      "id": "F98",
+      "verdict": "confirmed",
+      "note": ".brd line 7401, package VQFN32 line 6928 with description mlf-32 on 6929; .sch line 14472. Origin (-6.096, -0.051)."
+    },
+    {
+      "id": "F99",
+      "verdict": "confirmed",
+      "note": ".sch lines 14303, 14309, 14355, 14472."
+    },
+    {
+      "id": "F100",
+      "verdict": "confirmed",
+      "note": "Power tree image, Microcontroller box."
+    },
+    {
+      "id": "F101",
+      "verdict": "confirmed",
+      "note": "Datasheet p.11 drawing (1006 x 702 image): leaded chip at 45 degrees. Enlarged 6x, the marking looks like \"MEGA328P AU 1228\", which would point to the TQFP (AU); not certain at this resolution."
+    },
+    {
+      "id": "F102",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.635 section 38.8."
+    },
+    {
+      "id": "F103",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.642 (C04-21400 sheet 2): A 0.80/0.85/1.00, D and E 5.00 BSC."
+    },
+    {
+      "id": "F104",
+      "verdict": "confirmed",
+      "note": "DS40002061B p.636 rendered at 130 dpi: A max 1.20, D/E 9.00 BSC, D1/E1 7.00 BSC."
+    },
+    {
+      "id": "F105",
+      "verdict": "confirmed",
+      "note": ".brd line 7322 MR0, origin (-6.985, -3.581) at pad 1; layer-51 outline 9.906 x 5.969 mm; .sch line 14464."
+    },
+    {
+      "id": "F106",
+      "verdict": "confirmed",
+      "note": "Schematic USB block IC1 symbol."
+    },
+    {
+      "id": "F107",
+      "verdict": "confirmed",
+      "note": ".brd line 7381 MR270, origin (11.557, -2.413); .sch line 14470."
+    },
+    {
+      "id": "F108",
+      "verdict": "confirmed",
+      "note": "Schematic +5V REG block; .brd IC2 pads 1 COM, 2 +5V, 3 VIN, 4 +5V."
+    },
+    {
+      "id": "F109",
+      "verdict": "confirmed",
+      "note": "SNOS412Q p.1 (6.50 x 3.50 mm), p.25 (LM1117IMPX-5.0/NOPB SOT-223 DCY), p.44 (7.3/6.7, 1.8 mm max)."
+    },
+    {
+      "id": "F110",
+      "verdict": "confirmed",
+      "note": ".brd J3 pads 1 COM, 2 no net, 3 N$5, 4 N$6, 5 N$26, 6-9 COM; pad box centre computed (-17.31, 0.00); schematic J3 symbol 1 GND .. 5 VBUS."
+    },
+    {
+      "id": "F111",
+      "verdict": "confirmed",
+      "note": "Layer-51 y from -1.524 to 8.89 placed R90 at x -14.529 gives x -23.419 to -13.005; edge at -21.59."
+    },
+    {
+      "id": "F112",
+      "verdict": "confirmed",
+      "note": ".sch line 14449."
+    },
+    {
+      "id": "F113",
+      "verdict": "confirmed",
+      "note": ".brd line 7210 R270; pads at y 2.032 (COM) and -1.968 (RESET), centre (2.92, 0.03); silk RST line 236; .sch line 14438."
+    },
+    {
+      "id": "F114",
+      "verdict": "confirmed",
+      "note": ".brd line 7250 R315 at (-0.74, 4.32); Y1.1 to IC3.7, Y1.3 to IC3.8, Y1.2 to COM; .sch line 14450."
+    },
+    {
+      "id": "F115",
+      "verdict": "confirmed",
+      "note": ".brd line 7410 MR90 at (6.985, 3.429); .sch line 14475."
+    },
+    {
+      "id": "F116",
+      "verdict": "confirmed",
+      "note": "Vishay 88915 p.1 and p.4 (rendered): body 3.19-3.61 x 1.88-2.18, 3.70-4.00 with leads, 0.85-1.15 high."
+    },
+    {
+      "id": "F117",
+      "verdict": "confirmed",
+      "note": ".brd line 7332 MR180 at (-19.507, -4.394); .sch line 14465."
+    },
+    {
+      "id": "F118",
+      "verdict": "confirmed",
+      "note": "Bourns p.2 drawing rendered: A length, B width, C side-view height; row MF-FSMF050X as quoted."
+    },
+    {
+      "id": "F119",
+      "verdict": "confirmed",
+      "note": ".sch lines 14462, 14463, 14467, 14468; package CHIPLED_0805; no M in rot."
+    },
+    {
+      "id": "F120",
+      "verdict": "confirmed",
+      "note": ".brd elements and silk lines 233-235, 237."
+    },
+    {
+      "id": "F121",
+      "verdict": "confirmed",
+      "note": "Power tree image: all four boxes say (Yellow); RX part KPT-2012SURCK."
+    },
+    {
+      "id": "F122",
+      "verdict": "confirmed",
+      "note": "Every element named has M in its rot (C2 MR90, C5 MR180, RP1 MR270, RP2 MR90, C1/C4/C7/C8 MR0, C3/C9 MR180, C6 MR270)."
+    },
+    {
+      "id": "F123",
+      "verdict": "confirmed",
+      "note": "Rotations as listed, none with M (DNP test points and fiducials left aside)."
+    },
+    {
+      "id": "F124",
+      "verdict": "confirmed",
+      "note": "Re-checked in round 1 on a 220 dpi render of datasheet p.6 (embedded image 871 x 747 px, as the locator says). VIN enters LM1117IMPX-5.0 from the top; the regulator's output line runs through a junction dot (also joined by the +5V label) to the FT232RL and, with an arrowhead, to the ATMEGA328P. The VUSB arrow leaves J3 USB, runs left and up and enters the ATMEGA328P on its own, joining no other line. UART line ATMEGA328P-FT232RL, USB line FT232RL-J3 USB, Y1 16MHz below the ATMEGA328P. Claim, value and quote match the image."
+    },
+    {
+      "id": "F125",
+      "verdict": "confirmed",
+      "note": ".brd lines 481, 495, 496."
+    },
+    {
+      "id": "F126",
+      "verdict": "confirmed",
+      "note": ".brd lines 180-183."
+    },
+    {
+      "id": "F127",
+      "verdict": "confirmed",
+      "note": ".brd lines 247-250; centre (21.59, 8.89)."
+    },
+    {
+      "id": "F128",
+      "verdict": "confirmed",
+      "note": "J1 and J2 rows at y +7.62 and -7.62, pads x -17.78..17.78 at 2.54 mm."
+    },
+    {
+      "id": "F129",
+      "verdict": "confirmed",
+      "note": "Datasheet p.11 drawing: 43.2, 40.64, Ø1.8, 15.24, 18."
+    },
+    {
+      "id": "F130",
+      "verdict": "confirmed",
+      "note": "Datasheet p.11 side view: 18.6 spans bottom pin tips to ICSP tips; 2.5, 1.6, 2.54."
+    },
+    {
+      "id": "F131",
+      "verdict": "confirmed",
+      "note": "Datasheet p.11 detail A 4:1 (2.54, 7.62, 5) and side view with ICSP pins up, at the end away from the USB socket."
+    },
+    {
+      "id": "F132",
+      "verdict": "confirmed",
+      "note": "Zip listing and .brd line 3."
+    },
+    {
+      "id": "F133",
+      "verdict": "confirmed",
+      "note": "License.txt in the zip, word for word."
+    },
+    {
+      "id": "F134",
+      "verdict": "confirmed",
+      "note": "Schematic PDF p.2 text layer."
+    },
+    {
+      "id": "F135",
+      "verdict": "confirmed",
+      "note": "Pinout licence box on pages 1-3."
+    },
+    {
+      "id": "F136",
+      "verdict": "confirmed",
+      "note": "LICENSE.md lines 1-5."
+    },
+    {
+      "id": "F137",
+      "verdict": "confirmed",
+      "note": "altium zip lists NanoV3.3.brd 625546 and .sch 1109906 dated 2020-12-01, eagle version 9.2.2; element positions and contactrefs identical to the CAD zip."
+    },
+    {
+      "id": "F138",
+      "verdict": "confirmed",
+      "note": "standard/pins_arduino.h lines 7-10; same header in the eightanaloginputs file."
+    },
+    {
+      "id": "F139",
+      "verdict": "confirmed",
+      "note": "page-data.json (HTTP 200, 357573 bytes, Last-Modified 24 Nov 2026), section 3V3/5V Pin: the sentence as quoted, table header \"Board | 5V Pin Output Current (A) | 3V3 Pin Output Current (A)\", row \"Nano | 0.8 | 0.15\"."
+    },
+    {
+      "id": "F140",
+      "verdict": "confirmed",
+      "note": "page-data.json (gitLogLatestDate 2026-01-24), h2 \"Notes and Warnings\", paragraph \"Pull-up resistors: A pull-up resistor is needed when connecting the SDA and SCL pins. Some boards (such as the Mega 2560) have pull-up resistors on pins 20 and 21 onboard.\" Matches."
+    },
+    {
+      "id": "F141",
+      "verdict": "confirmed",
+      "note": "NanoV3.3.brd lines 7718-7728 signal A4 has contactrefs J2 pad 8 and IC3 pad 27 only; lines 7729-7739 A5 has J2 pad 7 and IC3 pad 28 only; IC3 pads 27 and 28 appear in no other signal. NanoV3.3.sch net A4 (line 14843) pinrefs J2 pin 8 and IC3 PC4(ADC4/SDA); A5 (line 14855) J2 pin 7 and IC3 PC5(ADC5/SCL). No resistor on either net."
+    },
+    {
+      "id": "F142",
+      "verdict": "confirmed",
+      "note": "twi.c (21073 bytes, 666 lines) lines 75-89: header comment, void twi_init(void), \"// activate internal pullups for twi.\", digitalWrite(SDA, 1); digitalWrite(SCL, 1);. (twi_disable, lines 116-118, turns them off again.)"
+    },
+    {
+      "id": "F143",
+      "verdict": "confirmed",
+      "note": "Wire.cpp (10677 bytes, 378 lines): TwoWire::begin(void) at line 56, twi_init(); at line 64."
+    },
+    {
+      "id": "F144",
+      "verdict": "confirmed",
+      "note": "optiboot.c (22374 bytes, 672 lines): lines 170-171 default 0; 287-290 MCUSR read and appStart() unless EXTRF; 313-314 LED_DDR |= _BV(LED); 321-324 flash_led(LED_START_FLASHES * 2) under #if LED_START_FLASHES > 0; 630-643 flash_led toggles via LED_PIN |= _BV(LED) once per count. The UART loop starts at line 326, after the flash; appStart (line 658) jumps to the reset vector. Matches."
+    },
+    {
+      "id": "F145",
+      "verdict": "confirmed",
+      "note": "Makefile (13187 bytes, 450 lines) line 19 PROGRAM = optiboot; lines 219-225 target atmega328: MCU_TARGET atmega328p, CFLAGS '-DLED_START_FLASHES=3' '-DBAUD_RATE=115200', AVR_FREQ 16000000L, $(PROGRAM)_atmega328.hex. boards.txt line 223 names optiboot/optiboot_atmega328.hex for the Nano's ATmega328P choice."
+    },
+    {
+      "id": "F146",
+      "verdict": "confirmed",
+      "note": "pin_defs.h (1962 bytes, 80 lines) lines 1-6 as quoted: the ATmega168/328P branch defines LED_DDR DDRB, LED_PORT PORTB, LED_PIN PINB, LED PINB5."
+    },
+    {
+      "id": "F147",
+      "verdict": "confirmed",
+      "note": "ATmegaBOOT_168.c (30245 bytes, 1057 lines, CRLF): 136-141 LED PINB5 in the #else branch (not ATmega128/1280); 282-294 EXTRF check inside #ifdef WATCHDOG_MODS, #else nop; 419-420 LED_DDR |= _BV(LED); 428 flash_led(NUM_LED_FLASHES) for chips other than 128/1280; flash_led starts at 1046 and does one on/off per count (its closing brace is on line 1054, the locator says 1053; the body is covered). The bootloader-pin skip is commented out, so the 328 has no other skip path."
+    },
+    {
+      "id": "F148",
+      "verdict": "confirmed",
+      "note": "Makefile (6647 bytes, 238 lines) line 19 PROGRAM = ATmegaBOOT_168; lines 153-158 target atmega328 as quoted (NUM_LED_FLASHES=1, BAUD_RATE=57600, 16 MHz, ATmegaBOOT_168_atmega328.hex). WATCHDOG_MODS appears only in the pro8, pro16 and pro20 targets (lines 94, 106, 118). boards.txt line 238 names atmega/ATmegaBOOT_168_atmega328.hex for \"ATmega328P (Old Bootloader)\"."
+    },
+    {
+      "id": "F149",
+      "verdict": "confirmed",
+      "note": "DS40002061B-page 13 (PDF p.13), sections 1.1.3, 1.1.4 and 1.1.6: \"The Port B/C/D pins are tri-stated when a reset condition becomes active, even if the clock is not running.\" \"(left floating)\" is the plain reading of tri-stated; section 14.2.1, page 85, repeats it for all port pins."
+    },
+    {
+      "id": "F150",
+      "verdict": "confirmed",
+      "note": "DS40002061B-page 58, section 11.4: \"An External Reset is generated by a low level on the RESET pin.\" Page 63, section 11.9.1 MCUSR: \"Bit 1 - EXTRF: External Reset Flag. This bit is set if an External Reset occurs. The bit is reset by a Power-on Reset, or by writing a logic zero to the flag.\" Matches."
+    },
+    {
+      "id": "F151",
+      "verdict": "confirmed",
+      "note": "Re-downloaded lm1117.pdf (HTTP 200, 2920491 bytes, 47 pages, SNOS412Q). p.4: 7.1 note (2) \"The maximum allowable power dissipation at any ambient temperature is PD = (TJ(max)–TA)/RθJA. All numbers apply for packages soldered directly into a PCB.\"; 7.4 Thermal Information RθJA row, DCY (SOT-223) column 61.6 °C/W (rendered). Section 9.5.1.1 Heat Sink Requirements starts on p.17; p.18 has the thermal-shutdown and 0°C to +125°C sentences, equation (3) PD = (VIN-VOUT)IL + VINIG, \"TJ(max) is the maximum allowable junction temperature (125°C)\" and Table 9-2 row 1: top 0.0123 in², bottom 0, 136 °C/W SOT-223 (rendered; the smallest copper of the 7 rows). Worked figures recomputed: 100/61.6 = 1.62 W gives 0.81, 0.41, 0.23 A at 7, 9, 12 V; 100/136 = 0.735 W gives 0.37, 0.18, 0.105 A. They are labelled as worked in value. All quote fragments found."
+    },
+    {
+      "id": "F152",
+      "verdict": "confirmed",
+      "note": "Re-downloaded DS40002061B (33319446 bytes, 653 pages). Page 85, 14.2.1: \"If DDxn is written logic zero, Pxn is configured as an input pin. If PORTxn is written logic one when the pin is configured as an input pin, the pull-up resistor is activated.\" and \"The port pins are tri-stated when reset condition becomes active, even if no clocks are running.\" Page 86 Table 14-1 row \"0 0 X Input No Tri-state (Hi-Z)\" (PUD = X; MCUCR initial value is 0 anyway, p.100). Page 100: PORTB, DDRB, PORTC, DDRC Initial Value all 0; page 101: PORTD, DDRD Initial Value all 0. All quote fragments found. (PB6/PB7 are the crystal pins and PC6 is RESET, used by their alternate functions on the Nano; every header I/O pin is covered as stated.)"
+    },
+    {
+      "id": "F153",
+      "verdict": "confirmed",
+      "note": "Re-downloaded optiboot.c (HTTP 200, 22374 bytes, 672 lines, identical to round 1). 191-196 soft UART only when F_CPU/BAUD_RATE > 280 (16000000/115200 = 138); 206 WATCHDOG_1S = WDP2|WDP1|WDE; 288-290 MCUSR read, cleared, appStart() unless EXTRF; 294 TCCR1B; 303-306 UCSR0A/B/C, UBRR0L; 310 comment \"500ms\" with 311 watchdogConfig(WATCHDOG_1S); 314 LED_DDR; 323 flash_led(LED_START_FLASHES * 2); 326-329 loop and getch(); 569-581 watchdogReset() only without FE0; 630-643 flash_led writes TCNT1 = -(F_CPU/(1024*16)), TIFR1, LED_PIN and calls watchdogReset() each toggle; 658-659 appStart turns the watchdog off. No other DDR/PORT write in 287-324 (SOFT_UART branch not compiled). 6 x 62.5 ms = 0.375 s, then the 1 s watchdog: about 1.4 s, labelled as worked (the chip's reset start-up delays are not counted and add a little). All quote fragments found."
+    },
+    {
+      "id": "F154",
+      "verdict": "confirmed",
+      "note": "DS40002061B-page 59, 11.6: \"When the Watchdog times out, it will generate a short reset pulse of one CK cycle duration.\" Page 63, 11.9.1: \"Bit 3 – WDRF: Watchdog System Reset Flag This bit is set if a Watchdog System Reset occurs.\"; EXTRF is set only \"if an External Reset occurs\". Page 64 Table 11-1 row \"1 1 0 System Reset Mode Reset\" (WDTON 0 also gives System Reset Mode); Table 11-2 \"Typical Time-out at VCC = 5.0V\", row \"0 1 1 0 128K (131072) cycles 1.0 s\". All quote fragments found."
+    }
+  ],
+  "missing": []
+}

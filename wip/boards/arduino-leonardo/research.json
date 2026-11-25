@@ -1,0 +1,2174 @@
+{
+  "board": "arduino-leonardo",
+  "checkedOn": "2026-11-24",
+  "about": "Research file for the Arduino Leonardo, SKU A000057 (with headers), the ATmega32U4 board drawn in the Eagle design Leonardo_Rev3d with the TQFP U2 fitted and the QFN U1 footprint not used; every source was opened on 2026-11-24.",
+  "sources": {
+    "product-page": {
+      "label": "Arduino Leonardo hardware page (Overview, Features and Tech Specs tabs)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/leonardo/",
+      "kind": "product-page",
+      "covers": "Product name, SKU list, Arduino core, product and feature text, the Keyboard and Mouse note, and the Tech Specs tab (microcontroller, USB connector, pin counts, I/O voltage, nominal input voltage, current per pin, clock, memory, size, weight). Parent page of every download, including the CAD zip.",
+      "resolved": true,
+      "linkNote": "HTTP 200 today (411285 bytes, client-rendered shell). Text read from https://docs.arduino.cc/page-data/hardware/leonardo/page-data.json (HTTP 200, 150165 bytes, Last-Modified 24 Nov 2026). Frontmatter title \"Leonardo\", sku [\"A000052\", \"A000057\"], core \"arduino:avr\"; datasheet identifier null; pageContext.directory \"hardware/hero/boards/leonardo\"; downloads A000057-schematics.pdf, A000057-full-pinout.pdf, A000057-cad-files.zip (/static/fd50e8f3be44a3217bbfd5d123295bdf/); interactive A000057-pinout.png, A000057-altium.zip.gpg. The same text is tech-specs.yml, tech-specs.md, product.md and features.md in github.com/arduino/docs-content/tree/main/content/hardware/hero/boards/leonardo (raw files HTTP 200, identical; the folder has no datasheet folder). https://docs.arduino.cc/resources/datasheets/A000057-datasheet.pdf and A000052-datasheet.pdf both return HTTP 404 today."
+    },
+    "leonardo-schematic": {
+      "label": "Arduino Leonardo schematic (A000057-schematics.pdf), title block Leonardo_Rev3d",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/schematics/A000057-schematics.pdf",
+      "kind": "schematic",
+      "covers": "Circuit of the Rev3d design: part numbers, the \"NOT USED\" mark on U1, the +5V auto selector, the LED drive, the jack and VIN wiring; page 2 carries the CC BY-SA 4.0 licence line",
+      "resolved": true,
+      "linkNote": "HTTP 200, 166631 bytes, 2 pages, Last-Modified 13 Nov 2026. Page 1 has no text layer (pypdf returns nothing) and was read on 200 to 220 dpi renders; title block \"Leonardo_Rev3d\", \"28/01/19 14:17\", \"Sheet: 1/1\". Page 2 is the licence text only."
+    },
+    "cad-files": {
+      "label": "A000057-cad-files.zip: Eagle 9.3.0 files Leonardo_Rev3d.brd and Leonardo_Rev3d.sch, with License.txt",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/static/fd50e8f3be44a3217bbfd5d123295bdf/A000057-cad-files.zip",
+      "kind": "schematic",
+      "covers": "Board outline, mounting holes, header pads and their order, part designators, values, packages, positions, rotations and sides, silk text, and the netlist. Linked from the hardware page Downloads; the /static/HASH/ part of the URL changes when Arduino updates the file, so cite the hardware page as its parent.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 414486 bytes, Last-Modified 05 Oct 2026. Zip lists A000057-cad-files/Leonardo_Rev3d.sch (2205890 bytes), Leonardo_Rev3d.brd (1715692 bytes, 22756 lines), License.txt (211 bytes) and a __MACOSX entry (skipped). Both Eagle files start <eagle version=\"9.3.0\">."
+    },
+    "leonardo-pinout": {
+      "label": "Arduino Leonardo full pinout (A000057-full-pinout.pdf)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/pinouts/A000057-full-pinout.pdf",
+      "kind": "pinout",
+      "covers": "Pin names, port names and ADC channels (page 1), alternate functions including JTAG, timer, communication and interrupt names (page 2), the ICSP header, micro-USB pins and jack voltage (page 3); notes box: 20 mA per I/O pin, 50 mA on +3.3V, VIN 6-20 V, CIPO/COPI naming; CC BY-SA 4.0 line",
+      "resolved": true,
+      "linkNote": "HTTP 200, 253625 bytes, 3 pages, Last-Modified 06 Nov 2026, \"Last update: 25/11/2025\" on every page. Pages 1 to 3 rendered at 80 dpi and cropped at 220 dpi to read the labels and the ~ marks."
+    },
+    "pins-arduino-h": {
+      "label": "ArduinoCore-avr variants/leonardo/pins_arduino.h",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/leonardo/pins_arduino.h",
+      "kind": "code",
+      "covers": "Pin numbers used in code: digital and analog numbers, PWM pins, external-interrupt pins, SPI and I2C pins, LED_BUILTIN and the RX and TX LED pins, port and bit of each pin, timer of each PWM pin, analog channel of each analog pin, default Serial ports",
+      "resolved": true,
+      "linkNote": "HTTP 200, 9870 bytes, 392 lines. Byte-identical to tag 1.8.8 (raw.githubusercontent.com/arduino/ArduinoCore-avr/1.8.8/variants/leonardo/pins_arduino.h, HTTP 200). Header: GNU Lesser General Public License 2.1 or later."
+    },
+    "boards-txt": {
+      "label": "ArduinoCore-avr boards.txt, leonardo.* entries",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+      "kind": "code",
+      "covers": "IDE board name, USB IDs, sketch and RAM size limits, upload method, bootloader file and fuses, clock, variant name; the leonardo entries have no menu.cpu options",
+      "resolved": true,
+      "linkNote": "HTTP 200, 40230 bytes. leonardo.* keys on lines 381 to 428."
+    },
+    "wiring-c": {
+      "label": "ArduinoCore-avr cores/arduino/wiring.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/wiring.c",
+      "kind": "code",
+      "covers": "millis() runs from the timer 0 overflow interrupt; timer set-up for PWM, including timer 4 of the ATmega32U4",
+      "resolved": true,
+      "linkNote": "HTTP 200, 11951 bytes. Lines 42-46 (timer 0 overflow ISR) and 326-345 (timers 3 and 4). LGPL 2.1 or later header."
+    },
+    "tone-cpp": {
+      "label": "ArduinoCore-avr cores/arduino/Tone.cpp",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/Tone.cpp",
+      "kind": "code",
+      "covers": "Which timer tone() uses on the ATmega32U4 (timer 3)",
+      "resolved": true,
+      "linkNote": "HTTP 200, 15022 bytes. Lines 107-112. LGPL 2.1 or later header."
+    },
+    "usbcore-cpp": {
+      "label": "ArduinoCore-avr cores/arduino/USBCore.cpp",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/USBCore.cpp",
+      "kind": "code",
+      "covers": "The core lights the RX and TX LEDs for USB traffic",
+      "resolved": true,
+      "linkNote": "HTTP 200. Lines 126-133 (RXLED1 on USB receive), 333-334 (TXLED1 on USB transmit). Header: permission notice (copyright 2010 Peter Barrett), not LGPL."
+    },
+    "atmega32u4-datasheet": {
+      "label": "ATmega16U4/32U4 datasheet, Atmel-7766J-USB-ATmega16U4/32U4-Datasheet_04/2016",
+      "publisher": "Microchip (Atmel)",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
+      "kind": "datasheet",
+      "covers": "The ATmega32U4 main chip: features, memory, operating voltage, pin configuration, port C alternate functions, fuse bytes, absolute maximum ratings, DC characteristics, ordering codes and the TQFP44 package drawing",
+      "resolved": true,
+      "linkNote": "HTTP 200, 5610594 bytes, 438 pages, footer \"Atmel-7766J-USB-ATmega16U4/32U4-Datasheet_04/2016\". Pages cited: 1, 2, 3, 77, 340, 354, 355, 383, 384, 385, 422, 423 (354, 355, 422 and 423 rendered at 100 to 110 dpi). No open licence printed: facts and links only."
+    },
+    "attachinterrupt-ref": {
+      "label": "attachInterrupt() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/",
+      "kind": "reference",
+      "covers": "Which pins can trigger an interrupt on the Leonardo, and their interrupt numbers (the source the recipe names for the interrupt tag)",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell, 359771 bytes). Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/external-interrupts/attachInterrupt/page-data.json (HTTP 200), source en/01.functions/06.external-interrupts/attachInterrupt/function.md, last git date 2025-04-24."
+    },
+    "serial-ref": {
+      "label": "Serial language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/serial/",
+      "kind": "reference",
+      "covers": "The Leonardo hardware serial port Serial1 on pins 0 (RX) and 1 (TX); TTL levels and RS232",
+      "resolved": true,
+      "linkNote": "Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/communication/serial/page-data.json (HTTP 200), source en/01.functions/12.communication/serial/function.md, last git date 2024-11-20. Table cells read from the compiled MDX (the Leonardo row has an empty Serial cell and \"0(RX), 1(TX)\" in the Serial1 cell)."
+    },
+    "analogwrite-ref": {
+      "label": "analogWrite() language reference (English)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
+      "kind": "reference",
+      "covers": "analogWrite() duty range 0 to 255; its generic notes (pins 5 and 6, four pins at once) are recorded as conflicts only",
+      "resolved": true,
+      "linkNote": "Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogWrite/page-data.json (HTTP 200), last git date 2025-05-09."
+    },
+    "analogwrite-ref-de": {
+      "label": "analogWrite() language reference (German)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/de/funktionen/analog-io/analogWrite/",
+      "kind": "reference",
+      "covers": "Per-board table of PWM pins and PWM frequency; row \"Leonardo, Micro, Yún\"",
+      "resolved": true,
+      "linkNote": "Text read from https://docs.arduino.cc/language-reference/page-data/de/funktionen/analog-io/analogWrite/page-data.json (HTTP 200), last git date 2024-05-17."
+    },
+    "analogreference-ref": {
+      "label": "analogReference() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/",
+      "kind": "reference",
+      "covers": "AREF options on AVR boards including the Leonardo (DEFAULT 5 V, INTERNAL 2.56 V on the ATmega32U4, EXTERNAL 0 to 5 V) and the AREF damage warning",
+      "resolved": true,
+      "linkNote": "Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogReference/page-data.json (HTTP 200), last git date 2025-05-09."
+    },
+    "analogread-ref": {
+      "label": "analogRead() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+      "kind": "reference",
+      "covers": "Default 10-bit analogRead() resolution, 0 to 1023 readings, floating inputs",
+      "resolved": true,
+      "linkNote": "Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/analog-io/analogRead/page-data.json (HTTP 200), last git date 2025-05-09."
+    },
+    "tone-ref": {
+      "label": "tone() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/",
+      "kind": "reference",
+      "covers": "Conflict only: generic statement that tone() interferes with PWM on pins 3 and 11 on boards other than the Mega",
+      "resolved": true,
+      "linkNote": "Text read from https://docs.arduino.cc/language-reference/page-data/en/functions/advanced-io/tone/page-data.json (HTTP 200), last git date 2025-04-29."
+    },
+    "servo-library-docs": {
+      "label": "Servo library documentation (docs/readme.md)",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/docs/readme.md",
+      "kind": "reference",
+      "covers": "The Servo library disables analogWrite() on pins 9 and 10 on boards other than the Mega",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1703 bytes. Raw file cited because GitHub blob pages refuse scripted requests (recipe pitfall 14). The readme prints no licence."
+    },
+    "servo-timers-h": {
+      "label": "Servo library src/avr/ServoTimers.h",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/src/avr/ServoTimers.h",
+      "kind": "code",
+      "covers": "The Servo library uses timer 1 on the ATmega32U4",
+      "resolved": true,
+      "linkNote": "HTTP 200, 2174 bytes. Lines 41-43. LGPL 2.1 or later header."
+    },
+    "power-pins-guide": {
+      "label": "Powering Alternatives for Arduino Boards (Learn article)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/learn/electronics/power-pins/",
+      "kind": "user-guide",
+      "covers": "Leonardo rows: barrel-jack supply 7-12 V and 1 A, VIN 7-12 V, 5V pin 1 A and 3V3 pin 0.15 A output; jack polarity and plug size; VIN has no reverse-polarity protection; advice against powering through 3V3 or 5V; USB 500 mA; VIN also works as an output when the barrel jack is powered",
+      "resolved": true,
+      "linkNote": "HTTP 200 (client-rendered shell, 374194 bytes). Text read from https://docs.arduino.cc/page-data/learn/electronics/power-pins/page-data.json (HTTP 200), source learn/04.electronics/10.power-pins/power-pins.md, last git date 2024-04-16."
+    },
+    "leonardo-micro-guide": {
+      "label": "Getting Started with the Arduino Leonardo, Leonardo ETH and Micro (retired guide)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/retired/getting-started-guides/ArduinoLeonardoMicro/",
+      "kind": "user-guide",
+      "covers": "Behaviour of this board itself (not a sibling): Serial is the USB virtual port and pins 0 and 1 are Serial1; the USB port re-enumerates on every reset; no reset when the serial port opens; upload by the 1200-baud touch and the reset-button method; Keyboard and Mouse caution",
+      "resolved": true,
+      "linkNote": "HTTP 200 (374217 bytes). Text read from https://docs.arduino.cc/page-data/retired/getting-started-guides/ArduinoLeonardoMicro/page-data.json (HTTP 200, 343814 bytes), source retired/06.getting-started-guides/ArduinoLeonardoMicro/ArduinoLeonardoMicro.md, last git date 2024-07-17. Text licensed CC BY-SA 3.0 (its last paragraph)."
+    },
+    "retired-leonardo-eth": {
+      "label": "Arduino Leonardo ETH (retired page, a sibling board)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/retired/boards/arduino-leonardo-eth/",
+      "kind": "product-page",
+      "covers": "Conflict only (recipe: a retired page for a sibling board never stands alone): 6-20 V external supply, 7-12 V recommended, 40 mA per pin, the reserved pin beside IOREF",
+      "resolved": true,
+      "linkNote": "Text read from https://docs.arduino.cc/page-data/retired/boards/arduino-leonardo-eth/page-data.json (HTTP 200, 340511 bytes), source retired/01.boards/arduino-leonardo-eth/content.md, last git date 2024-03-14."
+    },
+    "ce-declaration": {
+      "label": "EU Declaration of Conformity, Arduino Leonardo (with/without headers)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/static/06571661754cc82f0e3d5290a8b996cd/Arduino_A000052-DoC_CE_with%20or%20without%20headers.pdf",
+      "kind": "other",
+      "covers": "The maker (Arduino S.r.l., Monza) and the two SKUs A000052 and A000057 covered by one declaration",
+      "resolved": true,
+      "linkNote": "HTTP 200, 95584 bytes, Last-Modified 05 Oct 2026. Listed under certificationFiles in the hardware page-data.json; the /static/HASH/ URL can change, so cite the hardware page as its parent."
+    },
+    "ncp1117-datasheet": {
+      "label": "NCP1117 1.0 A low-dropout regulator datasheet, NCP1117/D Rev. 31",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+      "kind": "datasheet",
+      "covers": "IC1 NCP1117ST50T3G: 5.0 V SOT-223 ordering code, 20 V input maximum, 1.0 A output, SOT-223 (case 318H) body size and height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 1750668 bytes, 20 pages, \"August, 2021 - Rev. 31\". Pages 1, 2, 12, 17 (17 rendered at 110 dpi). No open licence."
+    },
+    "lp2985-datasheet": {
+      "label": "LP2985 150 mA low-noise LDO datasheet, SLVS522S",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
+      "kind": "datasheet",
+      "covers": "U3 LP2985-33DBVR: 150 mA output, SOT-23 (DBV) package size and 1.45 mm maximum height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 10385978 bytes, 43 pages, \"SLVS522S - JULY 2004 - REVISED MAY 2025\". Pages 1, 4, 40. No open licence."
+    },
+    "lmv358-datasheet": {
+      "label": "LMV3xx low-voltage rail-to-rail output op amp datasheet, SLOS263Y",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lmv358.pdf",
+      "kind": "datasheet",
+      "covers": "IC2 LMV358IDGKR: VSSOP (DGK) package size and 1.1 mm maximum height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 2605711 bytes, 53 pages, \"SLOS263Y - AUGUST 1999 - REVISED AUGUST 2023\". Pages 24, 34. No open licence."
+    },
+    "fdn340p-datasheet": {
+      "label": "FDN340P P-channel MOSFET datasheet, FDN340P/D Rev. 9",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/fdn340p-d.pdf",
+      "kind": "datasheet",
+      "covers": "T1 FDN340P: SuperSOT-3 (case 527AG) package size and 1.12 mm maximum height",
+      "resolved": true,
+      "linkNote": "HTTP 200, 332263 bytes, 6 pages, \"May, 2025 - Rev. 9\". Page 5 rendered at 100 dpi. No open licence."
+    },
+    "mf-msmf-datasheet": {
+      "label": "MF-MSMF Series PTC resettable fuses datasheet",
+      "publisher": "Bourns",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/mfmsmf.pdf",
+      "kind": "datasheet",
+      "covers": "F1 MF-MSMF050-2: hold and trip current, size and height of the MF-MSMF050, meaning of the -2 suffix",
+      "resolved": true,
+      "linkNote": "HTTP 200 after redirect to https://www.bourns.com/docs/product-datasheets/mf-msmf.pdf, 1327051 bytes, 16 pages. Pages 1, 4, 11. No open licence."
+    },
+    "docs-content-licence": {
+      "label": "Arduino docs-content repository LICENSE.md",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/LICENSE.md",
+      "kind": "repository",
+      "covers": "Licence of the Arduino documentation text (tech-specs.yml and product.md live in this repository)",
+      "resolved": true,
+      "linkNote": "HTTP 200, 18788 bytes."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The board's name is Arduino Leonardo.",
+      "value": "Arduino Leonardo (Tech Specs \"Arduino® Leonardo\"; hardware page title \"Leonardo\")",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Board block; frontmatter title",
+      "quote": "Board:\n  Name: Arduino® Leonardo\n  SKU: A000057"
+    },
+    {
+      "id": "F2",
+      "claim": "The SKU modelled is A000057, the SKU the Tech Specs tab names.",
+      "value": "A000057",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Board block",
+      "quote": "SKU: A000057"
+    },
+    {
+      "id": "F3",
+      "claim": "The hardware page lists two SKUs, A000052 and A000057, and its shop link names the version with headers.",
+      "value": "sku [A000052, A000057]; url_shop .../arduino-leonardo-with-headers",
+      "source": "product-page",
+      "locator": "page-data.json result.data.product.childMdx.frontmatter (same lines in docs-content product.md)",
+      "quote": "url_shop: https://store.arduino.cc/arduino-leonardo-with-headers | sku: [A000052, A000057]"
+    },
+    {
+      "id": "F4",
+      "claim": "Arduino's EU declaration covers the Leonardo with and without headers under SKUs A000052 and A000057.",
+      "value": "Arduino Leonardo (with/without headers), SKU A000052, A000057",
+      "source": "ce-declaration",
+      "locator": "Page 1, product block",
+      "quote": "Arduino Leonardo (with/without headers) \nSKU:  A000052, A000057"
+    },
+    {
+      "id": "F5",
+      "claim": "The maker is Arduino S.r.l. of Monza, Italy.",
+      "value": "Arduino S.r.l., Via Andrea Appiani 25, 20121 Monza (MB), Italy",
+      "source": "ce-declaration",
+      "locator": "Page 1, header",
+      "quote": "ARDUINO S. R. L. \nVia Andrea Appiani n. 25 \n20121 Monza (MB) - Italy"
+    },
+    {
+      "id": "F6",
+      "claim": "The design modelled is the one drawn in the Eagle files Leonardo_Rev3d, dated 28/01/19 on the schematic title block.",
+      "value": "Leonardo_Rev3d, 28/01/19 14:17, sheet 1/1",
+      "source": "leonardo-schematic",
+      "locator": "Page 1, title block bottom right (stroke text, read on a 220 dpi render)",
+      "quote": "Leonardo_Rev3d | 28/01/19 14:17 | Sheet: 1/1"
+    },
+    {
+      "id": "F7",
+      "claim": "The board file is Eagle 9.3.0 XML and carries the text \"2017-REV3d\" in the bottom copper layer.",
+      "value": "eagle version 9.3.0; layer-16 text 2017-REV3d",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 3 and line 236",
+      "quote": "<eagle version=\"9.3.0\"> | <text x=\"1.459\" y=\"24.3622\" size=\"1.016\" layer=\"16\" font=\"vector\" ratio=\"12\" rot=\"MR270\">2017-REV3d</text>"
+    },
+    {
+      "id": "F8",
+      "claim": "The main chip is the ATmega32U4.",
+      "value": "ATmega32U4",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Microcontroller",
+      "quote": "Microcontroller: ATmega32u4"
+    },
+    {
+      "id": "F9",
+      "claim": "The ATmega32U4 is an 8-bit AVR microcontroller with a built-in USB 2.0 full-speed device controller.",
+      "value": "8-bit AVR; USB 2.0 full-speed/low-speed device",
+      "source": "atmega32u4-datasheet",
+      "locator": "p.1 Features",
+      "quote": "• High Performance, Low Power AVR® 8-Bit Microcontroller | • USB 2.0 Full-speed/Low Speed Device Module with Interrupt on Transfer Completion"
+    },
+    {
+      "id": "F10",
+      "claim": "Arduino says the ATmega32U4 handles USB itself, so the board needs no second processor and can appear to a computer as a mouse, a keyboard and a virtual serial port.",
+      "value": "Native USB; HID mouse/keyboard and CDC serial",
+      "source": "product-page",
+      "locator": "Overview text (page-data.json result.data.product.childMdx.body; docs-content product.md)",
+      "quote": "The Leonardo differs from all preceding boards in that the ATmega32u4 has built-in USB communication, eliminating the need for a secondary processor. This allows the Leonardo to appear to a connected computer as a mouse and keyboard, in addition to a virtual (CDC) serial / COM port."
+    },
+    {
+      "id": "F11",
+      "claim": "Arduino describes the board as an ATmega32u4 board with 20 digital I/O pins (7 PWM, 12 analog inputs), a 16 MHz crystal oscillator, a micro USB connection, a power jack, an ICSP header and a reset button.",
+      "value": "Feature summary",
+      "source": "product-page",
+      "locator": "Features tab, first paragraph (page-data.json result.data.features.childMdx.body; docs-content features.md)",
+      "quote": "The Arduino Leonardo is a microcontroller board based on the ATmega32u4. It has 20 digital input/output pins (of which 7 can be used as PWM outputs and 12 as analog inputs), a 16 MHz crystal oscillator, a micro USB connection, a power jack, an ICSP header, and a reset button."
+    },
+    {
+      "id": "F12",
+      "claim": "The ATmega32U4 runs at 16 MHz.",
+      "value": "16 MHz",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Clock speed",
+      "quote": "Clock speed:\n  Processor: ATmega32U4 16 MHz"
+    },
+    {
+      "id": "F13",
+      "claim": "In the AVR core the board is named Arduino Leonardo and builds for a 16 MHz ATmega32U4 against the leonardo variant.",
+      "value": "name \"Arduino Leonardo\"; build.mcu atmega32u4; F_CPU 16000000; variant leonardo",
+      "source": "boards-txt",
+      "locator": "Lines 381, 420, 421, 427",
+      "quote": "leonardo.name=Arduino Leonardo | leonardo.build.mcu=atmega32u4 | leonardo.build.f_cpu=16000000L | leonardo.build.variant=leonardo"
+    },
+    {
+      "id": "F14",
+      "claim": "The hardware page names the Arduino core arduino:avr for this board.",
+      "value": "arduino:avr",
+      "source": "product-page",
+      "locator": "page-data.json result.data.product.childMdx.frontmatter",
+      "quote": "core: arduino:avr"
+    },
+    {
+      "id": "F15",
+      "claim": "The ATmega32U4 has 2.5 KB SRAM, 32 KB flash and 1 KB EEPROM.",
+      "value": "2.5 KB SRAM, 32 KB flash, 1 KB EEPROM",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Memory",
+      "quote": "Memory:\n  ATmega32U4: 2.5KB SRAM, 32KB FLASH, 1KB EEPROM"
+    },
+    {
+      "id": "F16",
+      "claim": "A sketch can use up to 28672 bytes of flash and 2560 bytes of RAM.",
+      "value": "28672 bytes program, 2560 bytes data",
+      "source": "boards-txt",
+      "locator": "Lines 404-405",
+      "quote": "leonardo.upload.maximum_size=28672 | leonardo.upload.maximum_data_size=2560"
+    },
+    {
+      "id": "F17",
+      "claim": "The I/O pins work at 5 V.",
+      "value": "5 V logic",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Power",
+      "quote": "I/O Voltage: 5V"
+    },
+    {
+      "id": "F18",
+      "claim": "The Communication section of Tech Specs lists only UART, I2C and SPI.",
+      "value": "UART, I2C, SPI",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Communication",
+      "quote": "Communication:\n  UART: Yes\n  I2C: Yes\n  SPI: Yes"
+    },
+    {
+      "id": "F19",
+      "claim": "Tech Specs give 20 digital I/O pins, 12 analog inputs, 7 PWM pins and the built-in LED on pin 13.",
+      "value": "20 digital, 12 analog, 7 PWM, LED on 13",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Pins",
+      "quote": "Pins:\n  Built-in LED Pin: 13\n  Digital I/O Pins: 20\n  Analog input pins: 12\n  PWM pins: 7"
+    },
+    {
+      "id": "F20",
+      "claim": "Tech Specs give the USB connector as \"Micro USB (USB-B)\" and the power connector as a barrel plug.",
+      "value": "Micro USB (USB-B); Barrel Plug",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), USB connector and Power",
+      "quote": "USB connector: Micro USB (USB-B) | Power Supply Connector: Barrel Plug"
+    },
+    {
+      "id": "F21",
+      "claim": "The ATmega32U4 operates from 2.7 V to 5.5 V, runs at 16 MHz from 4.5 V, has 26 programmable I/O lines and a 12-channel 10-bit ADC.",
+      "value": "2.7-5.5 V; 16 MHz at 4.5 V; 26 I/O lines; 12-channel 10-bit ADC",
+      "source": "atmega32u4-datasheet",
+      "locator": "p.2 Features",
+      "quote": "– 12-channels, 10-bit ADC (features Differential Channels with Programmable Gain) | – 26 Programmable I/O Lines | – 2.7 - 5.5V | – 16MHz at 4.5V - Industrial range"
+    },
+    {
+      "id": "F22",
+      "claim": "The Eagle board outline measures 68.58 mm by 53.34 mm.",
+      "value": "68.58 x 53.34 mm; 12 outline wires on layer 20, 3 of them 1 mm arcs",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd lines 178-189 (layer 20 wires)",
+      "quote": "<wire x1=\"65.04\" y1=\"0\" x2=\"1\" y2=\"0\" width=\"0.254\" layer=\"20\"/> | <wire x1=\"68.58\" y1=\"37.846\" x2=\"68.58\" y2=\"5.08\" width=\"0.254\" layer=\"20\"/> | <wire x1=\"0\" y1=\"1\" x2=\"0\" y2=\"52.34\" width=\"0.254\" layer=\"20\"/> | <wire x1=\"1\" y1=\"53.34\" x2=\"64.516\" y2=\"53.34\" width=\"0.254\" layer=\"20\"/>"
+    },
+    {
+      "id": "F23",
+      "claim": "Tech Specs give the board as 68.6 mm long, 53.3 mm wide and 20 g.",
+      "value": "68.6 x 53.3 mm, 20 g",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Dimensions",
+      "quote": "Dimensions:\n  Weight: 20 g\n  Width: 53.3 mm\n  Length: 68.6 mm"
+    },
+    {
+      "id": "F24",
+      "claim": "The core defines 31 digital pin numbers and 12 analog inputs.",
+      "value": "NUM_DIGITAL_PINS 31; NUM_ANALOG_INPUTS 12",
+      "source": "pins-arduino-h",
+      "locator": "Lines 91-92",
+      "quote": "#define NUM_DIGITAL_PINS  31 | #define NUM_ANALOG_INPUTS 12"
+    },
+    {
+      "id": "F25",
+      "claim": "A0 to A5 are numbers 18 to 23 in code; A6 to A11 are numbers 24 to 29 and are the same pins as D4, D6, D8, D9, D10 and D12.",
+      "value": "A0=18 ... A5=23; A6=24 (D4), A7=25 (D6), A8=26 (D8), A9=27 (D9), A10=28 (D10), A11=29 (D12)",
+      "source": "pins-arduino-h",
+      "locator": "Lines 121-147",
+      "quote": "// A6-A11 share with digital pins | #define PIN_A0   (18) | #define PIN_A5   (23) | #define PIN_A6   (24) | #define PIN_A11  (29) | static const uint8_t A6 = PIN_A6;\t// D4 | static const uint8_t A7 = PIN_A7;\t// D6 | static const uint8_t A8 = PIN_A8;\t// D8 | static const uint8_t A9 = PIN_A9;\t// D9 | static const uint8_t A10 = PIN_A10;\t// D10 | static const uint8_t A11 = PIN_A11;\t// D12"
+    },
+    {
+      "id": "F26",
+      "claim": "PWM (analogWrite) works on pins 3, 5, 6, 9, 10, 11 and 13.",
+      "value": "3, 5, 6, 9, 10, 11, 13",
+      "source": "pins-arduino-h",
+      "locator": "Line 158",
+      "quote": "#define digitalPinHasPWM(p)         ((p) == 3 || (p) == 5 || (p) == 6 || (p) == 9 || (p) == 10 || (p) == 11 || (p) == 13)"
+    },
+    {
+      "id": "F27",
+      "claim": "Pins 0, 1, 2, 3 and 7 have external interrupt numbers in the core (0 is 2, 1 is 3, 2 is 1, 3 is 0, 7 is 4).",
+      "value": "0->2, 1->3, 2->1, 3->0, 7->4",
+      "source": "pins-arduino-h",
+      "locator": "Line 160",
+      "quote": "#define digitalPinToInterrupt(p) ((p) == 0 ? 2 : ((p) == 1 ? 3 : ((p) == 2 ? 1 : ((p) == 3 ? 0 : ((p) == 7 ? 4 : NOT_AN_INTERRUPT)))))"
+    },
+    {
+      "id": "F28",
+      "claim": "Arduino's attachInterrupt() reference lists pins 0, 1, 2, 3 and 7 as the Leonardo's interrupt pins.",
+      "value": "0, 1, 2, 3, 7",
+      "source": "attachinterrupt-ref",
+      "locator": "Section Digital Pins With Interrupts, table row \"Micro, Leonardo\"; section Interrupt Numbers, row \"32u4 based\"",
+      "quote": "Micro, Leonardo | 0, 1, 2, 3, 7 | ... | 32u4 based (e.g Leonardo, Micro) | 3 | 2 | 0 | 1 | 7"
+    },
+    {
+      "id": "F29",
+      "claim": "The default I2C pins are 2 (SDA) and 3 (SCL).",
+      "value": "SDA = 2; SCL = 3",
+      "source": "pins-arduino-h",
+      "locator": "Lines 100-104",
+      "quote": "#define PIN_WIRE_SDA         (2) | #define PIN_WIRE_SCL         (3) | static const uint8_t SDA = PIN_WIRE_SDA; | static const uint8_t SCL = PIN_WIRE_SCL;"
+    },
+    {
+      "id": "F30",
+      "claim": "The SPI pins are numbers 14 (MISO), 15 (SCK), 16 (MOSI) and 17 (SS), numbers the core added for the SPI port.",
+      "value": "MISO 14, SCK 15, MOSI 16, SS 17",
+      "source": "pins-arduino-h",
+      "locator": "Lines 110-119",
+      "quote": "// Map SPI port to 'new' pins D14..D17 | #define PIN_SPI_SS    (17) | #define PIN_SPI_MOSI  (16) | #define PIN_SPI_MISO  (14) | #define PIN_SPI_SCK   (15)"
+    },
+    {
+      "id": "F31",
+      "claim": "The SPI pins are port pins PB3 (MISO), PB1 (SCK), PB2 (MOSI) and PB0 (SS), and PB0 is also the RX LED.",
+      "value": "D14 PB3, D15 PB1, D16 PB2, D17 PB0 = RXLED",
+      "source": "pins-arduino-h",
+      "locator": "Lines 193-201 (comment table)",
+      "quote": "// MISO\t\tD14\t\tPB3\t\t\t\t\tMISO,PCINT3 | // SCK\t\tD15\t\tPB1\t\t\t\t\tSCK,PCINT1 | // MOSI\t\tD16\t\tPB2\t\t\t\t\tMOSI,PCINT2 | // SS\t\tD17\t\tPB0\t\t\t\t\tRXLED,SS/PCINT0 | // TXLED\tD30\t\tPD5\t\t\t\t\tXCK1"
+    },
+    {
+      "id": "F32",
+      "claim": "LED_BUILTIN is pin 13; the RX LED is pin 17 and the TX LED is pin 30 in code.",
+      "value": "LED_BUILTIN 13; LED_BUILTIN_RX 17; LED_BUILTIN_TX 30",
+      "source": "pins-arduino-h",
+      "locator": "Lines 106-108",
+      "quote": "#define LED_BUILTIN 13 | #define LED_BUILTIN_RX 17 | #define LED_BUILTIN_TX 30"
+    },
+    {
+      "id": "F33",
+      "claim": "In the core, Serial is the USB virtual serial port and the monitor port; Serial1 is the hardware serial port.",
+      "value": "SERIAL_PORT_MONITOR = SERIAL_PORT_USBVIRTUAL = Serial; SERIAL_PORT_HARDWARE = SERIAL_PORT_HARDWARE_OPEN = Serial1",
+      "source": "pins-arduino-h",
+      "locator": "Lines 383-386",
+      "quote": "#define SERIAL_PORT_MONITOR        Serial | #define SERIAL_PORT_USBVIRTUAL     Serial | #define SERIAL_PORT_HARDWARE       Serial1 | #define SERIAL_PORT_HARDWARE_OPEN  Serial1"
+    },
+    {
+      "id": "F34",
+      "claim": "Arduino's Serial reference puts the Leonardo's Serial1 on pins 0 (RX) and 1 (TX) and lists no Serial pins for it.",
+      "value": "Serial: none; Serial1: 0 RX, 1 TX",
+      "source": "serial-ref",
+      "locator": "Description, first table, row \"Leonardo, Micro, Yún Rev2\"",
+      "quote": "Leonardo, Micro, Yún Rev2 | (empty Serial pins cell) | 0(RX), 1(TX)"
+    },
+    {
+      "id": "F35",
+      "claim": "On the Leonardo, Serial talks to the computer over USB and is not connected to pins 0 and 1; the hardware serial port on pins 0 and 1 is Serial1.",
+      "value": "Serial = USB; Serial1 = pins 0 and 1",
+      "source": "leonardo-micro-guide",
+      "locator": "Section Differences from the Arduino Uno, \"Separation of USB and serial communication.\"",
+      "quote": "On the Leonardo, Leonardo ETH and Micro, the main Serial class refers to the virtual serial driver on the board for connection to your computer over USB. It's not connected to the physical pins 0 and 1 as it is on the Uno and earlier boards. To use the hardware serial port (pins 0 and 1, RX and TX), use Serial1."
+    },
+    {
+      "id": "F138",
+      "claim": "The TX and RX pins (on the Leonardo pins 0 and 1, Serial1, F34) use TTL logic levels, and connecting them directly to an RS232 serial port, which works at +/- 12 V, can damage the board.",
+      "value": "TTL levels; RS232 at +/- 12 V can damage the board",
+      "source": "serial-ref",
+      "locator": "Description section, third paragraph after the second board table, beginning \"Serial communication on pins TX/RX\" (page-data.json, en/01.functions/12.communication/serial/function.md)",
+      "quote": "Serial communication on pins TX/RX uses TTL logic levels (5V or 3.3V depending on the board). Don’t connect these pins directly to an RS232 serial port; they operate at +/- 12V and can damage your Arduino board."
+    },
+    {
+      "id": "F36",
+      "claim": "Pins 0 to 13 and A0 to A5 map to these ATmega32U4 port pins: 0 PD2, 1 PD3, 2 PD1, 3 PD0, 4 PD4, 5 PC6, 6 PD7, 7 PE6, 8 PB4, 9 PB5, 10 PB6, 11 PB7, 12 PD6, 13 PC7, A0 PF7, A1 PF6, A2 PF5, A3 PF4, A4 PF1, A5 PF0.",
+      "value": "D0 PD2; D1 PD3; D2 PD1; D3 PD0; D4 PD4; D5 PC6; D6 PD7; D7 PE6; D8 PB4; D9 PB5; D10 PB6; D11 PB7; D12 PD6; D13 PC7; A0 PF7; A1 PF6; A2 PF5; A3 PF4; A4 PF1; A5 PF0",
+      "source": "pins-arduino-h",
+      "locator": "Lines 237-264 (digital_pin_to_port_PGM) and 275-302 (digital_pin_to_bit_mask_PGM)",
+      "quote": "PD, // D0 - PD2 | PD,\t// D1 - PD3 | PD, // D2 - PD1 | PD,\t// D3 - PD0 | PD,\t// D4 - PD4 | PC, // D5 - PC6 | PD, // D6 - PD7 | PE, // D7 - PE6 | PB, // D8 - PB4 | PB,\t// D9 - PB5 | PB, // D10 - PB6 | PB,\t// D11 - PB7 | PD, // D12 - PD6 | PC, // D13 - PC7 | PF,\t// D18 - A0 - PF7 | ... | PF, // D23 - A5 - PF0"
+    },
+    {
+      "id": "F37",
+      "claim": "The analog inputs use these ADC channels: A0 ADC7, A1 ADC6, A2 ADC5, A3 ADC4, A4 ADC1, A5 ADC0, A6 ADC8, A7 ADC10, A8 ADC11, A9 ADC12, A10 ADC13, A11 ADC9.",
+      "value": "A0 7, A1 6, A2 5, A3 4, A4 1, A5 0, A6 8, A7 10, A8 11, A9 12, A10 13, A11 9",
+      "source": "pins-arduino-h",
+      "locator": "Lines 351-364 (analog_pin_to_channel_PGM)",
+      "quote": "7,\t// A0\t\t\t\tPF7\t\t\t\t\tADC7 | ... | 0,\t// A5\t\t\t\tPF0\t\t\t\t\tADC0 | 8,\t// A6\t\tD4\t\tPD4\t\t\t\t\tADC8 | 10,\t// A7\t\tD6\t\tPD7\t\t\t\t\tADC10 | 11,\t// A8\t\tD8\t\tPB4\t\t\t\t\tADC11 | 12,\t// A9\t\tD9\t\tPB5\t\t\t\t\tADC12 | 13,\t// A10\t\tD10\t\tPB6\t\t\t\t\tADC13 | 9\t// A11\t\tD12\t\tPD6\t\t\t\t\tADC9"
+    },
+    {
+      "id": "F38",
+      "claim": "Each PWM pin runs from its own timer output: 3 timer 0B, 5 timer 3A, 6 timer 4D, 9 timer 1A, 10 timer 1B, 11 timer 0A, 13 timer 4A.",
+      "value": "3 TIMER0B; 5 TIMER3A; 6 TIMER4D; 9 TIMER1A; 10 TIMER1B; 11 TIMER0A; 13 TIMER4A",
+      "source": "pins-arduino-h",
+      "locator": "Lines 313-329 (digital_pin_to_timer_PGM)",
+      "quote": "TIMER0B,\t\t/* 3 */ | TIMER3A,\t\t/* 5 */ | TIMER4D,\t\t/* 6 */ | TIMER1A,\t\t/* 9 */ | TIMER1B,\t\t/* 10 */ | TIMER0A,\t\t/* 11 */ | TIMER4A,\t\t/* 13 */"
+    },
+    {
+      "id": "F39",
+      "claim": "Arduino's German analogWrite() reference gives the Leonardo PWM pins 3, 5, 6, 9, 10, 11 and 13 at 490 Hz, and 980 Hz on pins 3 and 11.",
+      "value": "490 Hz; 980 Hz on 3 and 11",
+      "source": "analogwrite-ref-de",
+      "locator": "Beschreibung, board table, row \"Leonardo, Micro, Yún\"",
+      "quote": "Leonardo, Micro, Yún | 3, 5, 6, 9, 10, 11, 13 | 490 Hz (Pins 3 und 11: 980 Hz)"
+    },
+    {
+      "id": "F40",
+      "claim": "analogWrite() takes a duty value from 0 (always off) to 255 (always on).",
+      "value": "0 to 255",
+      "source": "analogwrite-ref",
+      "locator": "Parameters",
+      "quote": "value: the duty cycle: between 0 (always off) and 255 (always on). Allowed data types: int"
+    },
+    {
+      "id": "F41",
+      "claim": "analogRead() returns 10-bit readings by default, 0 to 1023.",
+      "value": "10 bits, 0-1023",
+      "source": "analogread-ref",
+      "locator": "Description and Returns",
+      "quote": "The default analogRead() resolution on Arduino boards is set to 10 bits, for compatibility. | 0-1023 for 10 bits"
+    },
+    {
+      "id": "F42",
+      "claim": "On AVR boards such as the Leonardo, analogReference() offers DEFAULT (5 V), INTERNAL (2.56 V on the ATmega32U4) and EXTERNAL (the AREF pin, 0 to 5 V).",
+      "value": "DEFAULT 5 V; INTERNAL 2.56 V; EXTERNAL = AREF 0-5 V",
+      "source": "analogreference-ref",
+      "locator": "Description, section \"Arduino AVR Boards (UNO, Mega, Leonardo, etc.)\"",
+      "quote": "DEFAULT: the default analog reference of 5 volts (on 5 VDC Arduino boards) or 3.3 volts (on 3.3 VDC Arduino boards). | INTERNAL: a built-in reference, equal to 1.1 volts on the ATmega168 or ATmega328P and 2.56 volts on the ATmega32U4 and ATmega8 (not available on the Arduino Mega). | EXTERNAL: the voltage applied to the AREF pin (0 to 5 VDC only) is used as the reference."
+    },
+    {
+      "id": "F43",
+      "claim": "Voltage on AREF must stay between 0 and 5 V, and analogReference(EXTERNAL) must be set before analogRead() when something drives AREF, or the chip can be damaged.",
+      "value": "AREF 0 to 5 V; set EXTERNAL first",
+      "source": "analogreference-ref",
+      "locator": "Notes and Warnings",
+      "quote": "Don't use anything less than 0V or more than 5 VDC for external reference voltage on the AREF pin! If you're using an external reference on the AREF pin, you must set the analog reference to EXTERNAL before calling analogRead(). Otherwise, you will short together the active reference voltage (internally generated) and the AREF pin, possibly damaging the microcontroller on your Arduino board."
+    },
+    {
+      "id": "F44",
+      "claim": "J3, the power header (1x8 female, Eagle element J3), has pads 1 to 8 on: no net, +5V, RESET, +3V3, +5V, GND, GND, VIN.",
+      "value": "1 NC (no signal), 2 +5V (IOREF), 3 RESET, 4 +3V3, 5 +5V, 6 GND, 7 GND, 8 VIN; pad 1 at Eagle (-6.35, -24.13) mm from outline centre (USB end), pad 8 at (11.43, -24.13); pitch 2.54 mm",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd element J3 (line 20868); contactrefs on lines 20975, 21300, 21476, 20974, 21148, 21149, 21380; pad 1 is in no signal",
+      "quote": "<element name=\"J3\" library=\"SmartPrj\" package=\"1X08\" value=\"8x1F-H8.5\" x=\"36.83\" y=\"2.54\" smashed=\"yes\"> | <signal name=\"+5V\" class=\"3\"> ... <contactref element=\"J3\" pad=\"2\"/> | <signal name=\"RESET\"> ... <contactref element=\"J3\" pad=\"3\"/> | <signal name=\"+3V3\"> ... <contactref element=\"J3\" pad=\"4\"/> | <contactref element=\"J3\" pad=\"5\"/> (+5V) | <signal name=\"GND\" class=\"2\"> ... <contactref element=\"J3\" pad=\"6\"/> <contactref element=\"J3\" pad=\"7\"/> | <signal name=\"VIN\" class=\"1\"> ... <contactref element=\"J3\" pad=\"8\"/>"
+    },
+    {
+      "id": "F45",
+      "claim": "The schematic labels J3 pin 1 RFU and pin 2 IOREF, and draws pin 2 tied to +5V.",
+      "value": "J3.1 RFU; J3.2 IOREF on +5V",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.sch lines 33232-33233 (texts beside J3); page 1 of the schematic PDF shows the same labels",
+      "quote": "<text x=\"-58.42\" y=\"0\" size=\"1.778\" layer=\"91\" rot=\"R90\">IOREF</text> | <text x=\"-60.96\" y=\"0\" size=\"1.778\" layer=\"91\" rot=\"R90\">RFU</text>"
+    },
+    {
+      "id": "F46",
+      "claim": "Arduino's pinout names the power header pins, from the USB end, NC, IOREF, RESET, +3V3, +5V, GND, GND and VIN; +3V3 and +5V are drawn as outputs and VIN as an input, and RESET's port column reads RESET with a bar (active low).",
+      "value": "NC; IOREF; RESET; +3V3 (out); +5V (out); GND; GND; VIN (in)",
+      "source": "leonardo-pinout",
+      "locator": "Page 1, left side labels (read on a 220 dpi crop; arrows show direction)",
+      "quote": "NC | IOREF | RESET RESET | +3V3 | +5V | GND | GND | VIN"
+    },
+    {
+      "id": "F47",
+      "claim": "The silk beside J3 prints IOREF, RST, 3V3, 5V, GND, GND and VIN over pads 2 to 8; pad 1 has no label.",
+      "value": "pad 1: none; 2: IOREF; 3: RST; 4: 3V3; 5: 5V; 6: GND; 7: GND; 8: VIN",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd plain text on layer 25, lines 273, 238, 239, 224, 248, 274, 247",
+      "quote": "<text x=\"31.2122\" y=\"4.3048\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">IOREF</text> | <text x=\"33.7522\" y=\"4.3048\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">RST</text> | <text x=\"36.2922\" y=\"4.3048\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">3V3</text> | <text x=\"38.8752\" y=\"4.3264\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">5V</text> | <text x=\"41.4152\" y=\"4.3264\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">GND</text> | <text x=\"43.9552\" y=\"4.3264\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">GND</text> | <text x=\"46.4952\" y=\"4.3264\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">VIN</text>"
+    },
+    {
+      "id": "F48",
+      "claim": "J4, the analog header (1x6 female, Eagle element J4), has pads 1 to 6 on A0, A1, A2, A3, A4 and A5.",
+      "value": "1 A0, 2 A1, 3 A2, 4 A3, 5 A4, 6 A5; pad 1 at Eagle (16.51, -24.13), pad 6 at (29.21, -24.13)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd element J4 (line 20705); contactrefs on lines 21922, 21909, 21896, 21885, 21935, 21948",
+      "quote": "<element name=\"J4\" library=\"SmartPrj\" package=\"1X06\" value=\"6x1F-H8.5\" x=\"57.15\" y=\"2.54\" locked=\"yes\" smashed=\"yes\"> | <signal name=\"A0\"> <contactref element=\"J4\" pad=\"1\"/> | A1 pad 2 | A2 pad 3 | A3 pad 4 | A4 pad 5 | A5 pad 6"
+    },
+    {
+      "id": "F49",
+      "claim": "Arduino's pinout names the analog header pins A0 to A5, also D18 to D23, on port pins PF7, PF6, PF5, PF4, PF1 and PF0 with analog channels ADC[7], ADC[6], ADC[5], ADC[4], ADC[1] and ADC[0].",
+      "value": "A0/D18 PF7 ADC[7]; A1/D19 PF6 ADC[6]; A2/D20 PF5 ADC[5]; A3/D21 PF4 ADC[4]; A4/D22 PF1 ADC[1]; A5/D23 PF0 ADC[0]",
+      "source": "leonardo-pinout",
+      "locator": "Page 1, lower left labels (220 dpi crop)",
+      "quote": "ADC[7] PF7 A0 D18 | ADC[6] PF6 A1 D19 | ADC[5] PF5 A2 D20 | ADC[4] PF4 A3 D21 | ADC[1] PF1 A4 D22 | ADC[0] PF0 A5 D23"
+    },
+    {
+      "id": "F50",
+      "claim": "Arduino's pinout lists the JTAG signals TDI, TDO, TMS and TCK on A0 to A3.",
+      "value": "A0 TDI; A1 TDO; A2 TMS; A3 TCK",
+      "source": "leonardo-pinout",
+      "locator": "Page 2, lower left (220 dpi crop)",
+      "quote": "TDI JTAG DATA INPUT ADC[7] PF7 A0 D18 | TDO JTAG DATA OUTPUT ADC[6] PF6 A1 D19 | TMS JTAG TEST MODE SLECT ADC[5] PF5 A2 D20 | TCK JTAG TEST CLOCK ADC[4] PF4 A3 D21"
+    },
+    {
+      "id": "F51",
+      "claim": "The silk beside J4 prints A0 to A5 and the title ANALOG IN.",
+      "value": "A0, A1, A2, A3, A4, A5; ANALOG IN",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd plain text on layer 25, lines 225-226 and 242-246",
+      "quote": "<text x=\"49.9886\" y=\"4.3302\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\">A0</text> | ... | <text x=\"62.6886\" y=\"4.3302\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\">A5</text> | <text x=\"50.546\" y=\"6.096\" size=\"1.6764\" layer=\"25\" font=\"vector\" ratio=\"15\">ANALOG IN</text>"
+    },
+    {
+      "id": "F52",
+      "claim": "J2, the lower digital header (1x8 female, Eagle element J2), has pads 1 to 8 on D0/RX, D1/TX, D2/SDA, D3/SCL, D4, D5*, D6* and D7, with pad 1 at the end away from the USB socket.",
+      "value": "1 D0, 2 D1, 3 D2, 4 D3, 5 D4, 6 D5, 7 D6, 8 D7; pad 1 at Eagle (29.21, 24.13), pad 8 at (11.43, 24.13)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd element J2 (line 20701, R180); contactrefs on lines 21991, 21794, 21707, 21764, 22297, 21963, 22116, 22194",
+      "quote": "<element name=\"J2\" library=\"SmartPrj\" package=\"1X08\" value=\"8x1F-H8.5\" x=\"54.61\" y=\"50.8\" locked=\"yes\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"D0/RX\"> <contactref element=\"J2\" pad=\"1\"/> | <signal name=\"D1/TX\"> pad 2 | <signal name=\"D2/SDA\"> pad 3 | <signal name=\"D3/SCL\"> pad 4 | <signal name=\"D4\"> pad 5 | <signal name=\"D5*\"> pad 6 | <signal name=\"D6*\"> pad 7 | <signal name=\"D7\"> pad 8"
+    },
+    {
+      "id": "F53",
+      "claim": "Arduino's pinout names the J2 pins D0/RX (PD2), D1/TX (PD3), D2 (PD1), ~D3 (PD0), D4/A6 (PD4), ~D5 (PC6), ~D6/A7 (PD7) and D7 (PE6).",
+      "value": "D0/RX PD2; D1/TX PD3; D2 PD1; ~D3 PD0; D4 A6 PD4; ~D5 PC6; ~D6 A7 PD7; D7 PE6",
+      "source": "leonardo-pinout",
+      "locator": "Page 1, right side lower block (220 dpi crop)",
+      "quote": "D7 PE6 | ~D6 A7 PD7 | ~D5 PC6 | D4 A6 PD4 | ~D3 PD0 | D2 PD1 | D1/TX PD3 | D0/RX PD2"
+    },
+    {
+      "id": "F54",
+      "claim": "Arduino's pinout gives the J2 pins these alternate functions: D0 RXD1 and INT[2]; D1 TXD1 and INT[3]; D2 SDA and INT[1]; D3 SCL, OC0B and INT[0]; D4 ADC[8] and ICP1; D5 ICP3/OC3A/OC4A(bar); D6 ADC[10] and T0/OC4D(bar); D7 AIN[0] and INT[6].",
+      "value": "D0 RXD1 INT[2]; D1 TXD1 INT[3]; D2 SDA INT[1]; D3 SCL OC0B INT[0]; D4 ADC[8] ICP1; D5 ICP3/OC3A/OC4A; D6 ADC[10] T0/OC4D; D7 AIN[0] INT[6]",
+      "source": "leonardo-pinout",
+      "locator": "Page 2, right side lower block (220 dpi crop)",
+      "quote": "D7 PE6 AIN[0] INT[6] | ~D6 A7 PD7 ADC[10] T0/OC4D | ~D5 PC6 ICP3/OC3A/OC4A | D4 A6 PD4 ADC[8] ICP1 | ~D3 PD0 SCL OC0B INT[0] | D2 PD1 SDA INT[1] | D1/TX PD3 TXD1 INT[3] | D0/RX PD2 RXD1 INT[2]"
+    },
+    {
+      "id": "F55",
+      "claim": "The silk beside J2 prints 0 to 7, TX1 beside pin 1, RX1 beside pin 0, and a PWM mark (#, legend \"[#=PWM]\") over 3, 5 and 6; the texts A6, A7 and (AIN0) meant for pins 4, 6 and 7 lie outside the board outline.",
+      "value": "pad 1: 0 (RX1); 2: 1 (TX1); 3: 2; 4: 3 #; 5: 4; 6: 5 #; 7: 6 #; 8: 7. A6, A7, (AIN0) anchored at Eagle y 53.7986 (R90, running further up), beyond the board edge at y 53.34",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd plain text, layer 21 lines 255-262 (digits), layer 25 lines 233-235 (TX1, RX1, [#=PWM]), 266-268 (#), 277, 279, 285 (A6, A7, (AIN0)); outline top edge line 188",
+      "quote": "<text x=\"62.738\" y=\"49.022\" size=\"1.27\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">0</text> | <text x=\"61.7176\" y=\"42.1762\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">TX1</text> | <text x=\"64.262\" y=\"42.164\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">RX1</text> | <text x=\"40.259\" y=\"42.926\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\">[#=PWM]</text> | <text x=\"56.642\" y=\"46.736\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\" rot=\"R90\">#</text> | <text x=\"53.4548\" y=\"53.7986\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">A6</text> | <text x=\"49.0098\" y=\"53.7986\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">A7</text> | <text x=\"46.4698\" y=\"53.7986\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">(AIN0)</text> | <wire x1=\"1\" y1=\"53.34\" x2=\"64.516\" y2=\"53.34\" width=\"0.254\" layer=\"20\"/>"
+    },
+    {
+      "id": "F56",
+      "claim": "JP1, the upper digital header (1x10 female, Eagle element JP1), has pads 1 to 10 on IO8, IO9*, IO10*, IO11*, IO12, IO13*, GND, AREF, D2/SDA and D3/SCL, with pad 10 nearest the USB socket.",
+      "value": "1 D8, 2 D9, 3 D10, 4 D11, 5 D12, 6 D13, 7 GND, 8 AREF, 9 SDA (= D2), 10 SCL (= D3); pad 1 at Eagle (7.366, 24.13), pad 10 at (-15.494, 24.13)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd element JP1 (line 20872, R180); contactrefs on lines 22176, 21840, 21862, 21810, 21734, 22135, 21150, 21265, 21708, 21765",
+      "quote": "<element name=\"JP1\" library=\"SmartPrj\" package=\"1X10\" value=\"10x1F-H8.5\" x=\"30.226\" y=\"50.8\" locked=\"yes\" smashed=\"yes\" rot=\"R180\"> | <signal name=\"IO8\"> pad 1 | <signal name=\"IO9*\"> pad 2 | <signal name=\"IO10*\"> pad 3 | <signal name=\"IO11*\"> pad 4 | <signal name=\"IO12\"> pad 5 | <signal name=\"IO13*\"> pad 6 | <signal name=\"GND\" class=\"2\"> pad 7 | <signal name=\"AREF\" class=\"4\"> pad 8 | <signal name=\"D2/SDA\"> ... <contactref element=\"JP1\" pad=\"9\"/> | <signal name=\"D3/SCL\"> ... <contactref element=\"JP1\" pad=\"10\"/>"
+    },
+    {
+      "id": "F57",
+      "claim": "Arduino's pinout names the JP1 pins D8/A8 (PB4), ~D9/A9 (PB5), ~D10/A10 (PB6), ~D11 (PB7), D12/A11 (PD6), ~D13 (PC7), GND, AREF, D2/SDA and ~D3/SCL, with SDA and SCL marked as the default I2C pins.",
+      "value": "D8 A8 PB4; ~D9 A9 PB5; ~D10 A10 PB6; ~D11 PB7; D12 A11 PD6; ~D13 PC7; GND; AREF; D2/SDA (SDA default); ~D3/SCL (SCL default)",
+      "source": "leonardo-pinout",
+      "locator": "Page 1, right side upper block (220 dpi crop; yellow = Default in the legend)",
+      "quote": "~D3/SCL SCL | D2/SDA SDA | AREF AREF | GND | ~D13 PC7 | D12 A11 PD6 | ~D11 PB7 | ~D10 A10 PB6 | ~D9 A9 PB5 | D8 A8 PB4"
+    },
+    {
+      "id": "F58",
+      "claim": "Arduino's pinout gives the JP1 pins these alternate functions: D8 ADC[11] and PCINT[4]; D9 ADC[12], OC1A/OC4B(bar) and PCINT[5]; D10 ADC[13], OC4B/OC1B and PCINT[6]; D11 RTS(bar), OC1C/OC0A and PCINT[7]; D12 ADC[9] and T1/OC4D(bar); D13 CLKO/OC4A.",
+      "value": "D8 ADC[11] PCINT[4]; D9 ADC[12] OC1A/OC4B PCINT[5]; D10 ADC[13] OC4B/OC1B PCINT[6]; D11 RTS OC1C/OC0A PCINT[7]; D12 ADC[9] T1/OC4D; D13 CLKO/OC4A",
+      "source": "leonardo-pinout",
+      "locator": "Page 2, right side upper block (220 dpi crop)",
+      "quote": "~D13 PC7 CLK0/OC4A | D12 A11 PD6 ADC[9] T1/OC4D | ~D11 PB7 RTS OC1C/0C0A PCINT[7] | ~D10 A10 PB6 ADC[13] 0C4B/OC1B PCINT[6] | ~D9 A9 PB5 ADC[12] OC1A/OC4B PCINT[5] | D8 A8 PB4 ADC[11] PCINT[4]"
+    },
+    {
+      "id": "F59",
+      "claim": "The silk beside JP1 prints 8 to 13, GND and AREF, with PWM marks (#) over 9, 10, 11 and 13; the texts SDA, SCL, A8, A9, A10 and A11 meant for pads 9, 10, 1, 2, 3 and 5 lie outside the board outline, so pads 9 and 10 have no printed label.",
+      "value": "pad 1: 8; 2: 9 #; 3: 10 #; 4: 11 #; 5: 12; 6: 13 #; 7: GND; 8: AREF; 9: none; 10: none. SDA (y 53.9618), SCL (y 54.0888), A8-A11 (y 53.7986), all R90, beyond the edge at y 53.34",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd plain text, layer 21 lines 249-254 (digits), layer 25 lines 230, 232 (AREF, GND), 263-265 and 272 (#), 275-276 (SDA, SCL), 278, 280-282 (A11, A8, A9, A10)",
+      "quote": "<text x=\"28.194\" y=\"49.022\" size=\"1.27\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">13</text> | <text x=\"40.894\" y=\"49.022\" size=\"1.27\" layer=\"21\" font=\"vector\" ratio=\"12\" rot=\"R270\">8</text> | <text x=\"24.4812\" y=\"44.1828\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">AREF</text> | <text x=\"26.905\" y=\"45.4782\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">GND</text> | <text x=\"29.591\" y=\"45.466\" size=\"1.1176\" layer=\"25\" font=\"vector\" ratio=\"13\" rot=\"R90\">#</text> | <text x=\"22.4492\" y=\"53.9618\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">SDA</text> | <text x=\"19.6552\" y=\"54.0888\" size=\"1.4224\" layer=\"25\" font=\"vector\" ratio=\"10\" rot=\"R90\">SCL</text> | <text x=\"42.0248\" y=\"53.7986\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">A8</text> | <text x=\"31.8648\" y=\"53.7986\" size=\"1.016\" layer=\"25\" font=\"vector\" ratio=\"12\" rot=\"R90\">A11</text>"
+    },
+    {
+      "id": "F60",
+      "claim": "The gap between J2 pad 8 (D7) and JP1 pad 1 (D8) is 4.064 mm (160 mil), not the 2.54 mm pitch.",
+      "value": "J2.8 at Eagle x 11.43, JP1.1 at x 7.366: 4.064 mm apart",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd J2 and JP1 pad positions (element origins lines 20701 and 20872 plus package 1X08 and 1X10 pad offsets)",
+      "quote": "<element name=\"J2\" ... x=\"54.61\" y=\"50.8\" ... rot=\"R180\"> with package 1X08 <pad name=\"8\" x=\"8.89\" .../> -> raw x 45.72 | <element name=\"JP1\" ... x=\"30.226\" y=\"50.8\" ... rot=\"R180\"> with package 1X10 <pad name=\"1\" x=\"-11.43\" .../> -> raw x 41.656"
+    },
+    {
+      "id": "F61",
+      "claim": "ICSP (2x3 male, Eagle element ICSP, at the end away from the USB socket) has pads 1 to 6 on MISO, +5V, SCK, MOSI, RESET and GND of the ATmega32U4.",
+      "value": "1 MISO (= 14), 2 +5V, 3 SCK (= 15), 4 MOSI (= 16), 5 RESET, 6 GND; pad 1 at Eagle (29.337, 3.810), odd pads on the x 29.337 column, even pads on x 31.877",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd element ICSP (line 20697, R270); contactrefs on lines 21516, 20957, 21414, 21533, 21295, 21117",
+      "quote": "<element name=\"ICSP\" library=\"SmartPrj\" package=\"2X03\" value=\"ICSP\" x=\"64.897\" y=\"27.94\" locked=\"yes\" smashed=\"yes\" rot=\"R270\"> | <signal name=\"MISO\"> <contactref element=\"ICSP\" pad=\"1\"/> | <signal name=\"+5V\" class=\"3\"> <contactref element=\"ICSP\" pad=\"2\"/> | <signal name=\"SCK\"> <contactref element=\"ICSP\" pad=\"3\"/> | <signal name=\"MOSI\"> <contactref element=\"ICSP\" pad=\"4\"/> | <signal name=\"RESET\"> <contactref element=\"ICSP\" pad=\"5\"/> | <signal name=\"GND\" class=\"2\"> <contactref element=\"ICSP\" pad=\"6\"/>"
+    },
+    {
+      "id": "F62",
+      "claim": "Arduino's pinout names the ICSP pins 1 CIPO (PB3), 2 +5V, 3 SCK (PB1), 4 COPI (PB2), 5 RESET and 6 GND, with pins 1, 3 and 5 in one row.",
+      "value": "1 CIPO PB3 PCINT[3]; 2 +5V; 3 SCK PB1 SCLK PCINT[1]; 4 COPI PB2 PCINT[2]; 5 RESET; 6 GND; rows \"5 3 1\" and \"6 4 2\"",
+      "source": "leonardo-pinout",
+      "locator": "Page 3, ICSP table and header drawing (80 dpi render)",
+      "quote": "ICSP | 1 CIPO | 2 +5V | 3 SCK | 4 COPI | 5 RESET | 6 GND | PB3 CIPO PCINT[3] | PB1 SCLK PCINT[1] | PB2 COPI PCINT[2] | 5 3 1 | 6 4 2"
+    },
+    {
+      "id": "F63",
+      "claim": "The silk prints ICSP beside the header and a 1 beside its pad 1.",
+      "value": "\"ICSP\" (element NAME on layer 25) and \"1\"",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 231 and the ICSP NAME attribute (element line 20697, next line)",
+      "quote": "<text x=\"63.1514\" y=\"31.8494\" size=\"1.27\" layer=\"25\" font=\"vector\" ratio=\"15\">1</text> | <attribute name=\"NAME\" x=\"61.272\" y=\"29.25\" size=\"0.8128\" layer=\"25\" ratio=\"10\" rot=\"R270\"/>"
+    },
+    {
+      "id": "F64",
+      "claim": "The I2C pins SDA and SCL beside AREF (JP1 pads 9 and 10) are the same electrical pins as D2 and D3 on J2.",
+      "value": "JP1.9 and J2.3 share net D2/SDA; JP1.10 and J2.4 share D3/SCL",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signals D2/SDA (lines 21704-21708) and D3/SCL (lines 21761-21765)",
+      "quote": "<signal name=\"D2/SDA\"> <contactref element=\"U1\" pad=\"19\"/> <contactref element=\"U2\" pad=\"19\"/> <contactref element=\"J2\" pad=\"3\"/> <contactref element=\"JP1\" pad=\"9\"/> | <signal name=\"D3/SCL\"> <contactref element=\"U1\" pad=\"18\"/> <contactref element=\"U2\" pad=\"18\"/> <contactref element=\"J2\" pad=\"4\"/> <contactref element=\"JP1\" pad=\"10\"/>"
+    },
+    {
+      "id": "F65",
+      "claim": "The SPI signals MISO, SCK and MOSI reach only the ICSP header and the chip; they are separate nets from D11, D12 and D13, so SPI is not on the digital headers.",
+      "value": "MISO: ICSP.1, U1.11, U2.11; SCK: ICSP.3, U1.9, U2.9; MOSI: ICSP.4, U1.10, U2.10; IO11* is JP1.4, IO12 is JP1.5, IO13* is JP1.6",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signals SCK (lines 21413-21416), MISO (21515-21518), MOSI (21532-21535), IO11* (21807-21810), IO12 (21733-21736), IO13* (22132-22136)",
+      "quote": "<signal name=\"SCK\"> <contactref element=\"ICSP\" pad=\"3\"/> <contactref element=\"U1\" pad=\"9\"/> <contactref element=\"U2\" pad=\"9\"/> | <signal name=\"MISO\"> <contactref element=\"ICSP\" pad=\"1\"/> ... | <signal name=\"MOSI\"> <contactref element=\"ICSP\" pad=\"4\"/> ... | <signal name=\"IO11*\"> <contactref element=\"U1\" pad=\"12\"/> <contactref element=\"U2\" pad=\"12\"/> <contactref element=\"JP1\" pad=\"4\"/>"
+    },
+    {
+      "id": "F66",
+      "claim": "Pins 0 and 1 are wired only to the header and the ATmega32U4; no USB-serial chip sits on them.",
+      "value": "D0/RX: J2.1, U1.20, U2.20; D1/TX: J2.2, U1.21, U2.21",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signals D0/RX (lines 21990-21993) and D1/TX (lines 21793-21796)",
+      "quote": "<signal name=\"D0/RX\"> <contactref element=\"J2\" pad=\"1\"/> <contactref element=\"U1\" pad=\"20\"/> <contactref element=\"U2\" pad=\"20\"/> | <signal name=\"D1/TX\"> <contactref element=\"J2\" pad=\"2\"/> <contactref element=\"U1\" pad=\"21\"/> <contactref element=\"U2\" pad=\"21\"/>"
+    },
+    {
+      "id": "F67",
+      "claim": "Pin 13 drives the yellow L LED through one half of an LMV358 op amp (IC2A, wired as a follower) and a 1 kOhm resistor (RN2B).",
+      "value": "IO13* -> IC2A pin 3 (+in); pins 1-2 (out, -in) net LL -> RN2 1K -> LED L -> GND",
+      "source": "leonardo-schematic",
+      "locator": "Page 1, IC2A and LED block upper right (220 dpi render)",
+      "quote": "IO13* 3 + | IC2A | LMV358IDGKR | 2 - | 1 | LL | 1K RN2B | L Yellow | GND"
+    },
+    {
+      "id": "F68",
+      "claim": "In the board file the same LED path is IO13* to IC2 pad 3, IC2 pads 1 and 2 on net LL to RN2 pad 2, and RN2 pad 7 to the anode of LED L.",
+      "value": "IO13*: IC2.3; LL: IC2.1, IC2.2, RN2.2; N$2: L.A, RN2.7; L.C on GND",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signals IO13* (line 22136), LL (lines 22391-22394), N$2 (lines 21507-21509), GND (line 21123)",
+      "quote": "<contactref element=\"IC2\" pad=\"3\"/> | <signal name=\"LL\"> <contactref element=\"IC2\" pad=\"1\"/> <contactref element=\"IC2\" pad=\"2\"/> <contactref element=\"RN2\" pad=\"2\"/> | <contactref element=\"L\" pad=\"A\"/> <contactref element=\"RN2\" pad=\"7\"/> | <contactref element=\"L\" pad=\"C\"/>"
+    },
+    {
+      "id": "F69",
+      "claim": "Arduino's pinout marks LED_BUILTIN on PC7 (pin 13), the TX LED on PD5 and the RX LED on PB0, and labels the Power LED; it states no LED colour (the colours are in F116).",
+      "value": "LED_BUILTIN PC7; TX LED PD5; RX LED PB0; Power",
+      "source": "leonardo-pinout",
+      "locator": "Page 1, upper left labels (220 dpi crop)",
+      "quote": "Power | PC7 LED_BUILTIN | PD5 TX LED | PB0 RX LED"
+    },
+    {
+      "id": "F70",
+      "claim": "The TX and RX LEDs hang from +5V through 1 kOhm (RN2C, RN2D) and are switched on by the chip pulling TXLED (pin 22, PD5) or RXLED (pin 8, PB0) low; the green ON LED is lit from +5V through RN2A.",
+      "value": "TX: +5V -> RN2.3/RN2.6 -> TX.A, TX.C on TXLED (U2.22); RX: +5V -> RN2.4/RN2.5 -> RX.A, RX.C on RXLED (U2.8); ON: +5V -> RN2.1/RN2.8 -> ON.A, ON.C GND",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signals TXLED (lines 22313-22316), RXLED (22079-22082), N$6 (22339-22341), N$8 (22346-22348), N$3 (21428-21430), +5V (lines 20971-20973)",
+      "quote": "<signal name=\"TXLED\"> <contactref element=\"TX\" pad=\"C\"/> <contactref element=\"U2\" pad=\"22\"/> | <signal name=\"RXLED\"> <contactref element=\"U1\" pad=\"8\"/> <contactref element=\"U2\" pad=\"8\"/> <contactref element=\"RX\" pad=\"C\"/> | <contactref element=\"TX\" pad=\"A\"/> <contactref element=\"RN2\" pad=\"6\"/> | <contactref element=\"RX\" pad=\"A\"/> <contactref element=\"RN2\" pad=\"5\"/> | <contactref element=\"ON\" pad=\"A\"/> <contactref element=\"RN2\" pad=\"8\"/>"
+    },
+    {
+      "id": "F71",
+      "claim": "The core lights the RX LED when USB data arrives and the TX LED when USB data is sent.",
+      "value": "RXLED1 on USB receive; TXLED1 on USB transmit; 100 ms pulse",
+      "source": "usbcore-cpp",
+      "locator": "Lines 27, 126-127, 333-334",
+      "quote": "#define TX_RX_LED_PULSE_MS 100 | RXLED1;\t\t\t\t\t// light the RX LED | TXLED1;\t\t\t\t\t// light the TX LED"
+    },
+    {
+      "id": "F72",
+      "claim": "IOREF (J3 pad 2) is wired to the 5 V rail.",
+      "value": "J3.2 on +5V",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signal +5V, line 20975",
+      "quote": "<signal name=\"+5V\" class=\"3\"> ... <contactref element=\"J3\" pad=\"2\"/>"
+    },
+    {
+      "id": "F73",
+      "claim": "AREF (JP1 pad 8) has a 100 nF capacitor (C6) to the analog ground pin of the chip.",
+      "value": "AREF net: C6.2, U1.42, U2.42, JP1.8; C6 100n other pad on AGND (U2.43)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd element C6 (line 20753), signal AREF (lines 21261-21265), signal AGND (lines 22056-22060)",
+      "quote": "<element name=\"C6\" library=\"SmartPrj\" package=\"C0603-ROUND\" value=\"100n\" x=\"55.075\" y=\"10.45\" smashed=\"yes\"> | <signal name=\"AREF\" class=\"4\"> <contactref element=\"C6\" pad=\"2\"/> <contactref element=\"U1\" pad=\"42\"/> <contactref element=\"U2\" pad=\"42\"/> <contactref element=\"JP1\" pad=\"8\"/> | <signal name=\"AGND\"> <contactref element=\"R2\" pad=\"1\"/> <contactref element=\"C6\" pad=\"1\"/> <contactref element=\"U1\" pad=\"43\"/> <contactref element=\"U2\" pad=\"43\"/>"
+    },
+    {
+      "id": "F74",
+      "claim": "RESET (J3 pad 3, ICSP pad 5) is wired to the chip reset, the RESET button, a 10 kOhm pull-up to +5V (RN1, pads 4-5) and diode D2 (anode on RESET, cathode on +5V).",
+      "value": "RESET net: ICSP.5, U1.13, U2.13, RESET.1, RESET.2, J3.3, RN1.4, D2.A; RN1.5 and D2.C on +5V",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signal RESET (lines 21294-21302); +5V lines 20976 and 20982",
+      "quote": "<signal name=\"RESET\"> <contactref element=\"ICSP\" pad=\"5\"/> <contactref element=\"U1\" pad=\"13\"/> <contactref element=\"U2\" pad=\"13\"/> <contactref element=\"RESET\" pad=\"1\"/> <contactref element=\"RESET\" pad=\"2\"/> <contactref element=\"J3\" pad=\"3\"/> <contactref element=\"RN1\" pad=\"4\"/> <contactref element=\"D2\" pad=\"A\"/> | <contactref element=\"RN1\" pad=\"5\"/> | <contactref element=\"D2\" pad=\"C\"/>"
+    },
+    {
+      "id": "F75",
+      "claim": "To upload, the IDE resets the board by opening the USB serial port at 1200 baud and closing it, then waits for a new virtual serial port (the bootloader's) to appear and uploads on that port.",
+      "value": "Auto-reset by 1200-baud open and close; upload on the newly appeared port",
+      "source": "leonardo-micro-guide",
+      "locator": "Section \"Uploading Code to the Leonardo, Leonardo ETH and Micro\", second paragraph and the note at the end of the third (last) paragraph",
+      "quote": "In particular, after initiating the auto-reset of the Leonardo, Leonardo ETH or Micro (using the serial port selected in the Tools > Serial Port menu), the Arduino software waits for a new virtual (CDC) serial / COM port to appear - one that it assumes represents the bootloader. It then performs the upload on this newly-appeared port. | (Note that the auto-reset is initiated when the computer opens the serial port at 1200 baud and then closes it;"
+    },
+    {
+      "id": "F76",
+      "claim": "Every reset breaks and re-creates the USB serial connection, so the board disappears from the list of serial ports and any open serial program loses its connection.",
+      "value": "Port re-enumerates on reset",
+      "source": "leonardo-micro-guide",
+      "locator": "Section Differences from the Arduino Uno, \"Serial re-enumeration on reset.\"",
+      "quote": "This means that every time you reset the board, the USB serial connection will be broken and re-established. The board will disappear from the list of serial ports, and the list will re-enumerate. Any program that has an open serial connection to the Leonardo will lose its connection."
+    },
+    {
+      "id": "F77",
+      "claim": "Opening the serial port does not restart the sketch, so text printed in setup() is missed unless the sketch waits with while (!Serial).",
+      "value": "No reset on port open; use while (!Serial)",
+      "source": "leonardo-micro-guide",
+      "locator": "Section Differences from the Arduino Uno, \"No reset when you open the serial port.\"",
+      "quote": "Unlike the Arduino Uno, the Leonardo and Micro won't restart your sketch when you open a serial port on the computer. That means you won't see serial data that's already been sent to the computer by the board, including, for example, most data sent in the setup() function. | while (!Serial) ;"
+    },
+    {
+      "id": "F78",
+      "claim": "If the automatic reset fails, hold the reset button, start the upload, and release the button once \"Uploading...\" appears.",
+      "value": "Reset-button upload",
+      "source": "leonardo-micro-guide",
+      "locator": "Section Uploading Code to the Leonardo, Leonardo ETH and Micro",
+      "quote": "Press and hold the reset button on the Leonardo or Micro, then hit the upload button in the Arduino software. Only release the reset button after you see the message \"Uploading...\" appear in the software's status bar."
+    },
+    {
+      "id": "F139",
+      "claim": "The automatic upload reset does not work if something interferes with the board's USB communication, for example a sketch that disables interrupts; the reset-button method (F78) is then the way to upload.",
+      "value": "Auto-reset fails when USB is disturbed (e.g. interrupts disabled)",
+      "source": "leonardo-micro-guide",
+      "locator": "Section \"Uploading Code to the Leonardo, Leonardo ETH and Micro\", note at the end of the third (last) paragraph",
+      "quote": "(Note that the auto-reset is initiated when the computer opens the serial port at 1200 baud and then closes it; this won't work if something interferes with the board's USB communication - e.g. disabling interrupts.)"
+    },
+    {
+      "id": "F79",
+      "claim": "A sketch that runs the Mouse or Keyboard library all the time makes the board hard to program, so Arduino advises a switch or other control to turn it on.",
+      "value": "Keyboard/Mouse lock-out caution",
+      "source": "product-page",
+      "locator": "Tech Specs tab note (page-data.json result.data.techSpecInfo.childMdx.body; docs-content tech-specs.md)",
+      "quote": "If the Mouse or Keyboard library is constantly running, it will be difficult to program your board. Functions such as Mouse.move() and Keyboard.print() will move your cursor or send keystrokes to a connected computer and should only be called when you are ready to handle them. It is recommended to use a control system to turn this functionality on, like a physical switch or only responding to specific input you can control."
+    },
+    {
+      "id": "F80",
+      "claim": "The power jack feeds VIN directly: jack pad 2 is on VIN with the J3 VIN pin and the 5 V regulator input, and diode D1 sits across the supply with its anode on GND and its cathode on VIN.",
+      "value": "EXTPOWER.2 = VIN = J3.8 = IC1.3; D1.A on GND, D1.C on VIN; EXTPOWER pads 1 and 3 GND",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signal VIN (lines 21375-21381) and GND (lines 21120-21121, 21147)",
+      "quote": "<signal name=\"VIN\" class=\"1\"> <contactref element=\"D1\" pad=\"C\"/> <contactref element=\"IC1\" pad=\"3\"/> <contactref element=\"C10\" pad=\"+\"/> <contactref element=\"EXTPOWER\" pad=\"2\"/> <contactref element=\"J3\" pad=\"8\"/> <contactref element=\"RN1\" pad=\"1\"/> | <contactref element=\"EXTPOWER\" pad=\"1\"/> <contactref element=\"EXTPOWER\" pad=\"3\"/> | <contactref element=\"D1\" pad=\"A\"/>"
+    },
+    {
+      "id": "F81",
+      "claim": "The schematic draws the same: EXTPOWER pin 2 on VIN, D1 (M7) from VIN to GND, and IC1 (NCP1117ST50T3G) from VIN to +5V.",
+      "value": "Jack -> VIN; D1 VIN to GND; IC1 VIN -> +5V",
+      "source": "leonardo-schematic",
+      "locator": "Page 1, top left power block (220 dpi render)",
+      "quote": "EXTPOWER POWERSUPPLY_DC21MMX | 2 VIN | D1 M7 | GND | C10 10u | IC1 3 IN OUT 2/4 +5V | NCP1117ST50T3G | 1 GND"
+    },
+    {
+      "id": "F82",
+      "claim": "The VIN pin has no reverse-polarity protection.",
+      "value": "VIN not protected",
+      "source": "power-pins-guide",
+      "locator": "Section VIN Pin",
+      "quote": "Since the VIN pin is directly connected to the voltage regulator, the VIN pin does not have reverse polarity protection. Use the VIN pin carefully to avoid damaging your Arduino board since it does not have reverse polarity protection."
+    },
+    {
+      "id": "F140",
+      "claim": "The VIN pin also works as a voltage output when an external power supply is connected to the barrel jack (on this board the jack feeds VIN directly, F80).",
+      "value": "VIN is an output when the barrel jack is powered",
+      "source": "power-pins-guide",
+      "locator": "Section \"VIN Pin\", first paragraph (page-data.json, learn/04.electronics/10.power-pins/power-pins.md)",
+      "quote": "This pin can also work as a voltage output when an external power supply is connected to the barrel jack connector present in some Arduino boards."
+    },
+    {
+      "id": "F83",
+      "claim": "Powering the board through the 3V3 or 5V pins is not recommended, as it can damage the voltage regulator.",
+      "value": "Do not feed 3V3 or 5V",
+      "source": "power-pins-guide",
+      "locator": "Introduction, after the list of powering options",
+      "quote": "Powering your board via the 3V3/5V pins is not recommended, as it can damage your board's voltage regulator."
+    },
+    {
+      "id": "F84",
+      "claim": "The 3V3 and 5V pins connect straight to the regulator outputs, have no reverse-polarity protection, and a voltage on them above the regulator input can drive a large current backwards through the regulator and damage it.",
+      "value": "No protection on 3V3/5V; back-feed damages the regulator",
+      "source": "power-pins-guide",
+      "locator": "Section 3V3/5V Pin, second and third paragraphs",
+      "quote": "Since 3V3 and 5V pins are directly connected to the onboard's 3V3 and 5V voltage regulators outputs, these pins have no reverse polarity protection. | Suppose the voltage in the voltage regulator output pin becomes higher than the input voltage of the voltage regulator. In that case, a large current may flow into the voltage regulator from its output pin to its input pin. That large current can permanently damage your board's voltage regulator."
+    },
+    {
+      "id": "F85",
+      "claim": "Arduino's power guide recommends a 7 to 12 V, 1 A supply on the Leonardo barrel jack and gives 7 to 12 V for its VIN pin.",
+      "value": "Jack: 7-12 V, 1 A; VIN: 7-12 V",
+      "source": "power-pins-guide",
+      "locator": "Section Barrel Jack Connector, table row \"Arduino Leonardo\"; section VIN Pin, table row \"Leonardo\"",
+      "quote": "Arduino Leonardo | 7-12 | 1 | ... | Leonardo | 7-12"
+    },
+    {
+      "id": "F86",
+      "claim": "Arduino's power guide gives the Leonardo 5V pin an output current of 1 A and the 3V3 pin 0.15 A.",
+      "value": "5V pin 1 A; 3V3 pin 0.15 A",
+      "source": "power-pins-guide",
+      "locator": "Section 3V3/5V Pin, output current table, row \"Leonardo\"",
+      "quote": "Leonardo | 1 | 0.15"
+    },
+    {
+      "id": "F87",
+      "claim": "The barrel jack is centre positive, for a plug with a 5.5 mm sleeve and a 2.1 mm pin, and the Leonardo is in the guide's list of boards with this jack.",
+      "value": "Centre positive, 5.5 mm / 2.1 mm",
+      "source": "power-pins-guide",
+      "locator": "Section Barrel Jack Connector",
+      "quote": "Arduino Leonardo | Arduino boards with onboard barrel jacks are configured with positive polarity; this means a negative sleeve and a positive pin. Boards with an onboard barreljack use a negative 5.5mm sleeve and a 2.1mm positive pin"
+    },
+    {
+      "id": "F88",
+      "claim": "Current from a computer's USB port is usually limited to 500 mA.",
+      "value": "500 mA",
+      "source": "power-pins-guide",
+      "locator": "Section USB Connector",
+      "quote": "Current from USB ports of computers is usually limited to 500mA."
+    },
+    {
+      "id": "F89",
+      "claim": "Tech Specs give the nominal input voltage as 7 to 12 V and 10 mA DC current per I/O pin.",
+      "value": "7-12 V nominal; 10 mA per I/O pin",
+      "source": "product-page",
+      "locator": "Tech Specs tab (page-data.json result.data.techspecs.fields.content; same text in docs-content tech-specs.yml), Power",
+      "quote": "Input voltage (nominal): 7-12V\n  DC Current per I/O Pin: 10 mA"
+    },
+    {
+      "id": "F90",
+      "claim": "Arduino's pinout gives VIN as a 6-20 V input, 20 mA as the maximum per I/O pin and 50 mA as the maximum on the +3.3V pin, and labels the jack 6-20 V.",
+      "value": "VIN 6-20 V; 20 mA per I/O pin; 50 mA on 3V3; jack 6-20 V",
+      "source": "leonardo-pinout",
+      "locator": "Notes box, every page; page 3 jack label",
+      "quote": "VIN 6-20 V input to the board. | MAXIMUM current per I/O pin is 20mA | MAXIMUM current per +3.3V pin is 50mA | 6-20 V"
+    },
+    {
+      "id": "F91",
+      "claim": "The ATmega32U4's absolute maximum ratings: any pin except RESET and VBUS -0.5 V to VCC + 0.5 V, RESET -0.5 V to 13.0 V, VBUS -0.5 V to 6.0 V, 6.0 V maximum operating voltage, 40.0 mA per I/O pin and 200.0 mA through the VCC and GND pins.",
+      "value": "-0.5 V to VCC+0.5 V; RESET 13.0 V; VBUS 6.0 V; 6.0 V; 40.0 mA per pin; 200.0 mA VCC/GND",
+      "source": "atmega32u4-datasheet",
+      "locator": "Section 29.1 Absolute Maximum Ratings, p.383",
+      "quote": "Voltage on any Pin except RESET and VBUS with respect to Ground(8) . . . . . . . . -0.5V to VCC+0.5V | Voltage on RESET with respect to Ground-0.5V to +13.0V | Voltage on VBUS with respect to Ground-0.5V to +6.0V | Maximum Operating Voltage . . . . 6.0V | DC Current per I/O Pin . . . . 40.0mA | DC Current VCC and GND Pins . . . . 200.0mA"
+    },
+    {
+      "id": "F92",
+      "claim": "At 5 V an ATmega32U4 output holds at least 4.2 V while sourcing 10 mA and at most 0.7 V while sinking 10 mA; the internal pull-up on an I/O pin is 20 to 50 kOhm.",
+      "value": "VOH 4.2 V min at -10 mA; VOL 0.7 V max at 10 mA; RPU 20-50 kOhm",
+      "source": "atmega32u4-datasheet",
+      "locator": "Section 29.2 DC Characteristics, Table 29-1, p.383-384",
+      "quote": "VOL Output Low Voltage(3), IOL = 10mA, VCC = 5V ... 0.7 | VOH Output High Voltage(4), IOH = -10mA, VCC = 5V ... 4.2 | RPU I/O Pin Pull-up Resistor 20 50"
+    },
+    {
+      "id": "F93",
+      "claim": "USB power runs from the micro-USB VBUS through fuse F1 to VUSB, then through P-MOSFET T1 to +5V; the other half of the LMV358 (IC2B) compares VIN, halved by RN1, with 3.3 V and drives T1's gate. The schematic calls this block \"+5V AUTO SELECTOR\".",
+      "value": "J1 VBUS (XUSB) -> F1 -> VUSB -> T1 -> +5V; IC2B: +in CMP (VIN/2 via RN1A/RN1B 10K), -in +3V3, out GATE_CMD",
+      "source": "leonardo-schematic",
+      "locator": "Page 1, bottom middle (220 dpi render) and the USB block bottom left",
+      "quote": "XUSB | F1 MF-MSMF050-2 500mA | VUSB | VIN | RN1A 10K | RN1B 10K | CMP 5 + | +3V3 6 - | IC2B LMV358IDGKR | 7 GATE_CMD | T1 FDN340P | +5V AUTO SELECTOR"
+    },
+    {
+      "id": "F94",
+      "claim": "The 3.3 V rail comes from U3, an LP2985-33DBVR fed from +5V, and reaches J3 pad 4 and the comparator input IC2 pad 6.",
+      "value": "U3 pins 1 and 3 on +5V, 2 GND, 5 +3V3; +3V3: C14, U3.5, J3.4, IC2.6",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signals +5V (lines 20969-20970), GND (21142), +3V3 (lines 21473-21477)",
+      "quote": "<contactref element=\"U3\" pad=\"3\"/> <contactref element=\"U3\" pad=\"1\"/> (+5V) | <contactref element=\"U3\" pad=\"2\"/> (GND) | <signal name=\"+3V3\"> <contactref element=\"C14\" pad=\"2\"/> <contactref element=\"U3\" pad=\"5\"/> <contactref element=\"J3\" pad=\"4\"/> <contactref element=\"IC2\" pad=\"6\"/>"
+    },
+    {
+      "id": "F95",
+      "claim": "The main chip is U2, an ATmega32U4 in the 44-lead TQFP (device AU), at Eagle (12.70, -10.16) mm, turned 180 degrees, on top.",
+      "value": "U2 ATMEGA32U4-XUAU, package TQFP44-PAD, centre (12.70, -10.16), R180, top",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20821; Leonardo_Rev3d.sch line 33140",
+      "quote": "<element name=\"U2\" library=\"SmartPrj\" package=\"TQFP44-PAD\" value=\"ATMEGA32U4-XUAU\" x=\"46.99\" y=\"16.51\" smashed=\"yes\" rot=\"R180\"> | <part name=\"U2\" library=\"SmartPrj\" deviceset=\"ATMEGA32U4-XU\" device=\"AU\"/>"
+    },
+    {
+      "id": "F96",
+      "claim": "A second footprint, U1 (ATmega32U4 in a 44-pad QFN, device MU), sits at the same spot and is marked NOT USED on the schematic.",
+      "value": "U1 ATMEGA32U4-XUMU, QFN44ML7X7, centre (12.70, -10.16), R180; \"NOT USED\"",
+      "source": "leonardo-schematic",
+      "locator": "Page 1, under the U1 symbol (220 dpi render); same text in Leonardo_Rev3d.sch line 33206",
+      "quote": "ATMEGA32U4-XUMU | NOT USED"
+    },
+    {
+      "id": "F97",
+      "claim": "The ATmega32U4-AU ordering code is the 44ML package: a 44-lead TQFP with a 10 x 10 mm body, 1.0 mm body thickness and 0.8 mm lead pitch.",
+      "value": "44ML: 10 x 10 mm body, 1.0 mm thick, 0.8 mm pitch",
+      "source": "atmega32u4-datasheet",
+      "locator": "Section 33.2 ATmega32U4 ordering table and Package Type table, p.422 (rendered)",
+      "quote": "ATmega32U4-AU | External XTAL | 44ML | 44ML | ML, 44 - Lead, 10 x 10mm Body Size, 1.0mm Body Thickness 0.8mm Lead Pitch, Thin Profile Plastic Quad Flat Package (TQFP)"
+    },
+    {
+      "id": "F98",
+      "claim": "The TQFP44 package is 12.00 mm across the leads (nominal), 10.00 mm body, and at most 1.20 mm high.",
+      "value": "D/E 11.75/12.00/12.25; D1/E1 9.90/10.00/10.10; A max 1.20; A2 0.95/1.00/1.05; e 0.80 mm",
+      "source": "atmega32u4-datasheet",
+      "locator": "Section 34.1 TQFP44, common dimensions table, p.423 (rendered)",
+      "quote": "A ----- ----- 1.20 | A2 0.95 1.00 1.05 | D/E 11.75 12.00 12.25 | D1/E1 9.90 10.00 10.10 | e 0.80 TYP"
+    },
+    {
+      "id": "F99",
+      "claim": "IC1 is the 5 V regulator, an NCP1117ST50T3G (SOT-223), fed from VIN.",
+      "value": "IC1 NCP1117ST50T3G, package SOT223, centre (-17.78, -9.53), R90, top; pad 3 VIN in, pads 2 and 4 +5V out, pad 1 GND",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20749; Leonardo_Rev3d.sch line 33110; contactrefs lines 21377, 20967-20968, 21122",
+      "quote": "<element name=\"IC1\" library=\"linear\" package=\"SOT223\" value=\"NCP1117ST50T3G\" x=\"16.51\" y=\"17.145\" smashed=\"yes\" rot=\"R90\"> | <part name=\"IC1\" library=\"linear\" deviceset=\"MC33269ST*\" device=\"\" technology=\"-3.3T3\" value=\"NCP1117ST50T3G\"/>"
+    },
+    {
+      "id": "F100",
+      "claim": "The NCP1117ST50T3G is the 5.0 V SOT-223 version of a regulator that supplies more than 1.0 A and takes up to 20 V input.",
+      "value": "5.0 V; >1.0 A; 20 V max input",
+      "source": "ncp1117-datasheet",
+      "locator": "p.1 title and Features; p.2 Maximum Ratings; p.12 Ordering Information",
+      "quote": "1.0 A Low-Dropout Positive Fixed and Adjustable Voltage Regulators | Output Current in Excess of 1.0 A | Input Voltage (Note 1) Vin 20 V | NCP1117ST50T3G 5.0"
+    },
+    {
+      "id": "F101",
+      "claim": "The SOT-223 package of IC1 is 6.50 x 3.50 mm (body), 7.00 mm across the leads, and at most 1.80 mm high.",
+      "value": "D 6.30/6.50/6.70; E1 3.30/3.50/3.70; E 6.70/7.00/7.30; A max 1.80 mm",
+      "source": "ncp1117-datasheet",
+      "locator": "p.17 SOT-223 case 318H outline (rendered)",
+      "quote": "A --- --- 1.80 | D 6.30 6.50 6.70 | E 6.70 7.00 7.30 | E1 3.30 3.50 3.70"
+    },
+    {
+      "id": "F102",
+      "claim": "U3 is the 3.3 V regulator, an LP2985-33DBVR (SOT-23-5).",
+      "value": "U3 LP2985-33DBVR, package SOT23-DBV, centre (-9.52, -9.53), R270, top",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20841; Leonardo_Rev3d.sch line 33145",
+      "quote": "<element name=\"U3\" library=\"SmartPrj\" package=\"SOT23-DBV\" value=\"LP2985-33DBVR\" x=\"24.765\" y=\"17.145\" smashed=\"yes\" rot=\"R270\"> | <part name=\"U3\" library=\"SmartPrj\" deviceset=\"LP2985-XXDBVR\" device=\"\" technology=\"33\" value=\"LP2985-33DBVR\"/>"
+    },
+    {
+      "id": "F103",
+      "claim": "The LP2985 supplies up to 150 mA, and its DBV package is about 2.9 x 1.6 mm and at most 1.45 mm high.",
+      "value": "150 mA; body 2.75-3.05 x 1.45-1.75 mm; 1.45 mm max height",
+      "source": "lp2985-datasheet",
+      "locator": "p.1 Features; p.4 Recommended Operating Conditions; p.40 DBV0005A outline",
+      "quote": "Output current: Up to 150mA | IOUT Output current 0 150 mA | 3.05 / 2.75 | B1.75 1.45 | SOT-23 - 1.45 mm max heightDBV0005A"
+    },
+    {
+      "id": "F104",
+      "claim": "IC2 is an LMV358IDGKR dual op amp: one half buffers pin 13 to the L LED, the other drives the USB power switch.",
+      "value": "IC2 LMV358IDGKR, package MSOP08, centre (-13.34, 7.62), R0, top; pads 1-2 LL, 3 IO13*, 4 GND, 5 CMP, 6 +3V3, 7 GATE_CMD, 8 +5V",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20892; Leonardo_Rev3d.sch line 33171",
+      "quote": "<element name=\"IC2\" library=\"linear\" package=\"MSOP08\" value=\"LMV358IDGKR\" x=\"20.955\" y=\"34.29\" smashed=\"yes\"> | <part name=\"IC2\" library=\"linear\" deviceset=\"LMV358?*\" device=\"MM\" technology=\"X\" value=\"LMV358IDGKR\"/>"
+    },
+    {
+      "id": "F105",
+      "claim": "The LMV358IDGKR is a VSSOP-8 (DGK) package, 3 x 3 mm body, about 4.9 mm across the leads and at most 1.1 mm high.",
+      "value": "DGK0008A: body 2.9-3.1 x 2.9-3.1; 4.75-5.05 over leads; 1.1 max",
+      "source": "lmv358-datasheet",
+      "locator": "p.24 orderable LMV358IDGKR VSSOP (DGK); p.34 DGK0008A outline",
+      "quote": "LMV358IDGKR Active Production VSSOP (DGK) | 8 | 5.05 / 4.75 TYP | 1.1 MAX | B 3.1 2.9 | A 3.1 2.9 | VSSOP - 1.1 mm max heightDGK0008A"
+    },
+    {
+      "id": "F106",
+      "claim": "T1 is an FDN340P P-channel MOSFET between USB power (VUSB) and the 5 V rail.",
+      "value": "T1 FDN340P, package SOT-23, centre (-16.51, 1.90), R270, top; pad 1 VUSB, 2 +5V, 3 GATE_CMD",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20884; Leonardo_Rev3d.sch line 33166; contactrefs lines 22011, 20979, 22353",
+      "quote": "<element name=\"T1\" library=\"zetex\" package=\"SOT-23\" value=\"FDN340P\" x=\"17.78\" y=\"28.575\" smashed=\"yes\" rot=\"R270\">"
+    },
+    {
+      "id": "F107",
+      "claim": "The FDN340P package (SuperSOT-3) is about 2.92 x 1.40 mm body and at most 1.12 mm high.",
+      "value": "D 2.92 nom; E1 1.40 nom; E 2.51 nom; A max 1.12 mm",
+      "source": "fdn340p-datasheet",
+      "locator": "p.5 case 527AG outline (rendered)",
+      "quote": "A 0.85 0.95 1.12 | D 2.80 2.92 3.04 | E 2.31 2.51 2.71 | E1 1.20 1.40 1.52"
+    },
+    {
+      "id": "F108",
+      "claim": "F1, an MF-MSMF050-2 500 mA resettable fuse, sits between the micro-USB VBUS (net XUSB) and the board's USB supply net VUSB.",
+      "value": "F1 MF-MSMF050-2 500mA, package L1812, centre (-21.59, 17.14), R180, top; pad 1 VUSB, pad 2 XUSB",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20757; Leonardo_Rev3d.sch line 33112; contactrefs lines 22006, 21687",
+      "quote": "<element name=\"F1\" library=\"rcl\" package=\"L1812\" value=\"MF-MSMF050-2 500mA\" x=\"12.7\" y=\"43.815\" smashed=\"yes\" rot=\"R180\">"
+    },
+    {
+      "id": "F109",
+      "claim": "The MF-MSMF050 holds 0.50 A and trips at 1.00 A (23 C), is 4.37-4.73 x 3.07-3.41 mm and 0.55-0.85 mm high; the -2 suffix means tape and reel.",
+      "value": "Ihold 0.50 A; Itrip 1.00 A; Vmax 15 V; A 4.37-4.73, B 3.07-3.41, C 0.55-0.85 mm",
+      "source": "mf-msmf-datasheet",
+      "locator": "p.1 Electrical Characteristics row MF-MSMF050; p.4 Product Dimensions row MF-MSMF050; p.11 How to Order",
+      "quote": "MF-MSMF050 15 100 0.50 1.00 | MF-MSMF050 4.37 (0.172) 4.73 (0.186) 3.07 (0.121) 3.41 (0.134) 0.55 (0.022) 0.85 (0.033) | -2 = Tape and Reel Packaged per EIA-481"
+    },
+    {
+      "id": "F110",
+      "claim": "J1 is the micro-USB socket (device USB-MICRO-LEGACY, footprint CON2_USB_MICRO_B_AT): P1 VBUS (XUSB), P2 D-, P3 D+, P4 USBID (no other connection), P5 UGND, shield pads S1-S6 on GND.",
+      "value": "J1 \"USB Micro\", centre (-32.84, 11.43), R270, top",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20900; Leonardo_Rev3d.sch line 33173; contactrefs lines 21688, 21440, 21456, 22054, 21652, 21161-21166",
+      "quote": "<element name=\"J1\" library=\"Arduino-connectors\" package=\"CON2_USB_MICRO_B_AT\" value=\"USB Micro\" x=\"1.4478\" y=\"38.1\" smashed=\"yes\" rot=\"R270\"> | <part name=\"J1\" library=\"Arduino-connectors\" deviceset=\"USB-MICRO-LEGACY\" device=\"\" value=\"USB Micro\"/>"
+    },
+    {
+      "id": "F111",
+      "claim": "J1's silk outline reaches about 0.84 mm past the USB-end board edge.",
+      "value": "Package silk wires at local y -2.286 (layer 21); element at raw x 1.4478, R270 -> raw x -0.838; the board edge is raw x 0",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd package CON2_USB_MICRO_B_AT (starts line 20413), layer-21 wires",
+      "quote": "<wire x1=\"3.556\" y1=\"-2.286\" x2=\"-3.556\" y2=\"-2.286\" width=\"0.254\" layer=\"21\"/> | <wire x1=\"-4.064\" y1=\"-1.4478\" x2=\"7.366\" y2=\"-1.4478\" width=\"0.0508\" layer=\"21\"/>"
+    },
+    {
+      "id": "F112",
+      "claim": "Arduino's pinout names the micro-USB pins GND, USB ID, USB D+, USB D- and +5V (an input).",
+      "value": "GND; USB ID; USB D+; USB D-; +5V in",
+      "source": "leonardo-pinout",
+      "locator": "Page 3, top labels (80 dpi render)",
+      "quote": "GND | USB ID | USB D+ | USB D- | +5V"
+    },
+    {
+      "id": "F113",
+      "claim": "EXTPOWER is the 2.1 mm power jack (value POWERSUPPLY_DC21MMX); its pad 2 is VIN and pads 1 and 3 are ground, and its silk outline reaches about 1.80 mm past the USB-end edge.",
+      "value": "EXTPOWER, package POWERSUPPLY_DC-21MM (\"DC 2.1mm Jack\"), origin (-28.96, -18.29), R90, top; silk local y up to 7.1374 -> raw x -1.80",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20725; package POWERSUPPLY_DC-21MM lines 13902-13923",
+      "quote": "<element name=\"EXTPOWER\" library=\"SmartPrj\" package=\"POWERSUPPLY_DC-21MM\" value=\"POWERSUPPLY_DC21MMX\" x=\"5.334\" y=\"8.382\" locked=\"yes\" smashed=\"yes\" rot=\"R90\"> | <description>DC 2.1mm Jack</description> | <wire x1=\"3.9116\" y1=\"7.1374\" x2=\"-5.08\" y2=\"7.1374\" width=\"0.127\" layer=\"21\"/>"
+    },
+    {
+      "id": "F114",
+      "claim": "The reset button (package TS42) is wired between RESET (pads 1 and 2) and ground (pads 3 and 4), and its name RESET is printed on the top silk.",
+      "value": "RESET, value TS42, centre (-27.94, 22.73), R180, top; pad 5 on its own net 5-GND",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20845 (NAME on layer 21); signals RESET (21298-21299), GND (21143-21144), 5-GND (22275-22276); Leonardo_Rev3d.sch line 33148 (no value)",
+      "quote": "<element name=\"RESET\" library=\"SmartPrj\" package=\"TS42\" value=\"TS42\" x=\"6.35\" y=\"49.403\" smashed=\"yes\" rot=\"R180\"> | <attribute name=\"NAME\" x=\"4.65\" y=\"51.097\" size=\"0.8128\" layer=\"21\"/> | <part name=\"RESET\" library=\"SmartPrj\" deviceset=\"TS42\" device=\"\"/>"
+    },
+    {
+      "id": "F115",
+      "claim": "Y1, a 16 MHz crystal in a 3.2 x 2.5 mm package, clocks the ATmega32U4.",
+      "value": "Y1 \"16MHz KX-7\", package CRYSTAL-3.2-2.5, centre (14.61, 1.90), R270, top; pads 1 XTAL1, 3 XTAL2, 2 and 4 GND",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20880; Leonardo_Rev3d.sch line 33165; contactrefs 21569, 21552, 21152-21153",
+      "quote": "<element name=\"Y1\" library=\"SmartPrj\" package=\"CRYSTAL-3.2-2.5\" value=\"16MHz KX-7\" x=\"48.895\" y=\"28.575\" smashed=\"yes\" rot=\"R270\">"
+    },
+    {
+      "id": "F116",
+      "claim": "The board has four 0805 LEDs: ON (green), and L, TX and RX (yellow), in a column near the USB end.",
+      "value": "ON Green (-29.84, -10.16) R90; L Yellow (-29.84, -6.35) R90; TX Yellow (-29.84, -2.54) R90; RX Yellow (-29.84, 1.27) R90; all CHIPLED_0805, top",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd lines 20717, 20761, 20860, 20864",
+      "quote": "<element name=\"ON\" library=\"led\" package=\"CHIPLED_0805\" value=\"Green\" x=\"4.445\" y=\"16.51\" smashed=\"yes\" rot=\"R90\"> | <element name=\"L\" library=\"led\" package=\"CHIPLED_0805\" value=\"Yellow\" x=\"4.445\" y=\"20.32\" smashed=\"yes\" rot=\"R90\"> | <element name=\"TX\" ... value=\"Yellow\" x=\"4.445\" y=\"24.13\" ...> | <element name=\"RX\" ... value=\"Yellow\" x=\"4.445\" y=\"27.94\" ...>"
+    },
+    {
+      "id": "F117",
+      "claim": "The silk prints ON, L, TX and RX beside the four LEDs.",
+      "value": "NAME attributes on layer 25",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd the NAME attribute line after each LED element (20718, 20762, 20861, 20865)",
+      "quote": "<attribute name=\"NAME\" x=\"5.985\" y=\"16.16\" size=\"0.8128\" layer=\"25\"/> (ON) | <attribute name=\"NAME\" x=\"5.885\" y=\"19.95\" size=\"0.8128\" layer=\"25\"/> (L) | <attribute name=\"NAME\" x=\"5.885\" y=\"23.74\" size=\"0.8128\" layer=\"25\"/> (TX) | <attribute name=\"NAME\" x=\"5.785\" y=\"27.53\" size=\"0.8128\" layer=\"25\"/> (RX)"
+    },
+    {
+      "id": "F118",
+      "claim": "D1 (value M7, SMB package) sits beside the jack, across VIN and ground.",
+      "value": "D1 M7, SMB, centre (-12.70, -19.05), R270, top; anode GND, cathode VIN",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20721; Leonardo_Rev3d.sch line 33104",
+      "quote": "<element name=\"D1\" library=\"diode\" package=\"SMB\" value=\"M7\" x=\"21.59\" y=\"7.62\" smashed=\"yes\" rot=\"R270\"> | <part name=\"D1\" library=\"diode\" deviceset=\"DIODE-\" device=\"SMB\" value=\"M7\"/>"
+    },
+    {
+      "id": "F119",
+      "claim": "Three 10 uF polarised capacitors in case B (SMC_B) sit on VUSB (C8), VIN (C10) and +5V (C12).",
+      "value": "C8 (-21.59, 1.90) R180; C10 (-16.51, -19.05) R270; C12 (-8.89, -19.05) R270; all 10u SMC_B, top",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd lines 20825, 20833, 20837; library description line 13285; contactrefs 22009, 21378, 20966",
+      "quote": "<element name=\"C8\" library=\"rcl\" package=\"SMC_B\" value=\"10u\" x=\"12.7\" y=\"28.575\" smashed=\"yes\" rot=\"R180\"> | <description>&lt;b&gt;Chip Capacitor &lt;/b&gt; Polar tantalum capacitors with solid electrolyte&lt;p&gt;"
+    },
+    {
+      "id": "F120",
+      "claim": "The shield headers are 8.5 mm tall female headers (values 8x1F-H8.5, 10x1F-H8.5, 6x1F-H8.5).",
+      "value": "8.5 mm",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.sch lines 33090, 33091, 33162, 33163",
+      "quote": "<part name=\"J2\" library=\"SmartPrj\" deviceset=\"PINHD-1X8\" device=\"\" value=\"8x1F-H8.5\"/> | <part name=\"J4\" library=\"SmartPrj\" deviceset=\"PINHD-1X6\" device=\"\" value=\"6x1F-H8.5\"/> | <part name=\"J3\" library=\"SmartPrj\" deviceset=\"PINHD-1X8\" device=\"\" value=\"8x1F-H8.5\"/> | <part name=\"JP1\" library=\"SmartPrj\" deviceset=\"PINHD-1X10\" device=\"\" value=\"10x1F-H8.5\"/>"
+    },
+    {
+      "id": "F121",
+      "claim": "The only parts on the underside are R2 and R3, both valued NM (not mounted).",
+      "value": "R2, R3: value NM, R0402, MR90 (bottom)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd lines 20793 and 20797",
+      "quote": "<element name=\"R2\" library=\"SmartPrj\" package=\"R0402\" value=\"NM\" x=\"55.88\" y=\"14.3256\" smashed=\"yes\" rot=\"MR90\"> | <element name=\"R3\" library=\"SmartPrj\" package=\"R0402\" value=\"NM\" x=\"55.88\" y=\"14.9606\" smashed=\"yes\" rot=\"MR90\">"
+    },
+    {
+      "id": "F122",
+      "claim": "The board has four 3.2 mm mounting holes at Eagle (31.75, 8.89), (31.75, -19.05), (-19.05, 24.13) and (-20.32, -24.13) mm from the outline centre.",
+      "value": "4 x 3.2 mm drill; raw (66.04, 35.56), (66.04, 7.62), (15.24, 50.8), (13.97, 2.54)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd lines 13264-13267",
+      "quote": "<hole x=\"66.04\" y=\"35.56\" drill=\"3.2\"/> | <hole x=\"66.04\" y=\"7.62\" drill=\"3.2\"/> | <hole x=\"15.24\" y=\"50.8\" drill=\"3.2\"/> | <hole x=\"13.97\" y=\"2.54\" drill=\"3.2\"/>"
+    },
+    {
+      "id": "F123",
+      "claim": "The outline has three 1 mm rounded corners and a stepped, chamfered end away from the USB socket.",
+      "value": "Arcs at (0,0), (0,53.34) and (66.04,0); chamfers (64.516,53.34)-(66.04,51.816), (66.04,40.386)-(68.58,37.846), (68.58,5.08)-(66.04,2.54)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd lines 178-189",
+      "quote": "<wire x1=\"66.04\" y1=\"1\" x2=\"65.04\" y2=\"0\" width=\"0.254\" layer=\"20\" curve=\"-90\"/> | <wire x1=\"1\" y1=\"0\" x2=\"0\" y2=\"1\" width=\"0.254\" layer=\"20\" curve=\"-90\"/> | <wire x1=\"0\" y1=\"52.34\" x2=\"1\" y2=\"53.34\" width=\"0.254\" layer=\"20\" curve=\"-90\"/> | <wire x1=\"64.516\" y1=\"53.34\" x2=\"66.04\" y2=\"51.816\" width=\"0.254\" layer=\"20\"/> | <wire x1=\"66.04\" y1=\"40.386\" x2=\"68.58\" y2=\"37.846\" width=\"0.254\" layer=\"20\"/> | <wire x1=\"68.58\" y1=\"5.08\" x2=\"66.04\" y2=\"2.54\" width=\"0.254\" layer=\"20\"/>"
+    },
+    {
+      "id": "F124",
+      "claim": "Header pads are on a 2.54 mm pitch; shield-header pads have a 0.85 mm drill and ICSP pads a 0.95 mm drill.",
+      "value": "2.54 mm; drill 0.85 mm (1X06/1X08/1X10), 0.95 mm (2X03)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd packages 2X03 (line 13629), 1X08 (line 13668), 1X06 (line 13746), 1X10 (line 13806)",
+      "quote": "<pad name=\"1\" x=\"-8.89\" y=\"0\" drill=\"0.85\" diameter=\"1.4224\" shape=\"long\" rot=\"R90\"/> | <pad name=\"2\" x=\"-6.35\" y=\"0\" drill=\"0.85\" .../> | <pad name=\"1\" x=\"-2.54\" y=\"-1.27\" drill=\"0.95\" diameter=\"1.55\" shape=\"octagon\"/>"
+    },
+    {
+      "id": "F125",
+      "claim": "The board file for the position tool is Leonardo_Rev3d.brd, Eagle 9.3.0 XML, inside A000057-cad-files.zip.",
+      "value": "A000057-cad-files/Leonardo_Rev3d.brd (recipe: run tools/positions/eagle.py with --top left)",
+      "source": "cad-files",
+      "locator": "Zip listing; .brd line 3",
+      "quote": "A000057-cad-files/Leonardo_Rev3d.brd 1715692 | <eagle version=\"9.3.0\">"
+    },
+    {
+      "id": "F126",
+      "claim": "The Eagle design files are licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "cad-files",
+      "locator": "A000057-cad-files/License.txt",
+      "quote": "This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    },
+    {
+      "id": "F127",
+      "claim": "The schematic PDF is licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "leonardo-schematic",
+      "locator": "Page 2 (text layer) and the CC BY SA mark in the page 1 title block",
+      "quote": "This project's hardware is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License."
+    },
+    {
+      "id": "F128",
+      "claim": "The full-pinout PDF is licensed CC BY-SA 4.0.",
+      "value": "CC BY-SA 4.0",
+      "source": "leonardo-pinout",
+      "locator": "Licence box, every page",
+      "quote": "This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License."
+    },
+    {
+      "id": "F129",
+      "claim": "pins_arduino.h is licensed LGPL 2.1 or later (wiring.c and Tone.cpp carry the same licence).",
+      "value": "LGPL 2.1+",
+      "source": "pins-arduino-h",
+      "locator": "Lines 7-10",
+      "quote": "This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version."
+    },
+    {
+      "id": "F130",
+      "claim": "The text of the retired Leonardo and Micro getting-started guide is licensed CC BY-SA 3.0.",
+      "value": "CC BY-SA 3.0",
+      "source": "leonardo-micro-guide",
+      "locator": "Last paragraph",
+      "quote": "The text of the Arduino getting started guide is licensed under a Creative Commons Attribution-ShareAlike 3.0 License. Code samples in the guide are released into the public domain."
+    },
+    {
+      "id": "F131",
+      "claim": "On the ATmega32U4, tone() uses timer 3.",
+      "value": "USE_TIMER3; tone_pin_to_timer_PGM { 3 }",
+      "source": "tone-cpp",
+      "locator": "Lines 107-112",
+      "quote": "#elif defined(__AVR_ATmega32U4__) | #define AVAILABLE_TONE_PINS 1 | #define USE_TIMER3 | const uint8_t PROGMEM tone_pin_to_timer_PGM[] = { 3 /*, 1 */ };"
+    },
+    {
+      "id": "F132",
+      "claim": "millis() counts in the timer 0 overflow interrupt.",
+      "value": "ISR(TIMER0_OVF_vect)",
+      "source": "wiring-c",
+      "locator": "Lines 42-46",
+      "quote": "#if defined(TIM0_OVF_vect) | ISR(TIM0_OVF_vect) | #else | ISR(TIMER0_OVF_vect)"
+    },
+    {
+      "id": "F133",
+      "claim": "On the ATmega32U4 the Servo library uses timer 1.",
+      "value": "_useTimer1",
+      "source": "servo-timers-h",
+      "locator": "Lines 41-43",
+      "quote": "#elif defined(__AVR_ATmega32U4__) | #define _useTimer1 | typedef enum { _timer1, _Nbr_16timers } timer16_Sequence_t;"
+    },
+    {
+      "id": "F134",
+      "claim": "The Servo library documentation says that on boards other than the Mega it disables analogWrite() on pins 9 and 10, whether or not a servo is on those pins.",
+      "value": "pins 9 and 10 (timer 1A and 1B on the Leonardo, F38)",
+      "source": "servo-library-docs",
+      "locator": "docs/readme.md, second paragraph",
+      "quote": "On boards other than the Mega, use of the library disables `analogWrite()` (PWM) functionality on pins 9 and 10, whether or not there is a Servo on those pins."
+    },
+    {
+      "id": "F135",
+      "claim": "The board is listed in the IDE with USB vendor ID 0x2341 (also 0x2A03) and product IDs 0x0036 (bootloader) and 0x8036 (sketch), uploads with the Caterina bootloader, and its fuses are low 0xff, high 0xd8, extended 0xcb.",
+      "value": "vid 0x2341/0x2A03; pid 0x0036/0x8036; Caterina-Leonardo.hex; fuses ff/d8/cb",
+      "source": "boards-txt",
+      "locator": "Lines 382-389, 413-416, 422-423",
+      "quote": "leonardo.vid.0=0x2341 | leonardo.pid.0=0x0036 | leonardo.pid.1=0x8036 | leonardo.bootloader.low_fuses=0xff | leonardo.bootloader.high_fuses=0xd8 | leonardo.bootloader.extended_fuses=0xcb | leonardo.bootloader.file=caterina/Caterina-Leonardo.hex | leonardo.build.pid=0x8036"
+    },
+    {
+      "id": "F136",
+      "claim": "In the ATmega32U4 fuse bytes, high-fuse bit 6 is JTAGEN (enable JTAG) and extended-fuse bit 3 is HWBE (hardware boot enable); a 1 means unprogrammed.",
+      "value": "JTAGEN = high bit 6; HWBE = extended bit 3; 1 = unprogrammed",
+      "source": "atmega32u4-datasheet",
+      "locator": "Table 28-3 Extended Fuse Byte (p.354) and Table 28-4 Fuse High Byte (p.355), both rendered",
+      "quote": "HWBE 3 Hardware Boot Enable | JTAGEN 6 Enable JTAG 0 (programmed, JTAG enabled) | \"1\" means unprogrammed, \"0\" means programmed."
+    },
+    {
+      "id": "F137",
+      "claim": "The Microchip datasheet places ICP3 on PC7 (pin 13) and OC3A with the inverted OC4A on PC6 (pin 5).",
+      "value": "PC7: ICP3/CLKO/OC4A; PC6: OC.3A/OC4A(bar)",
+      "source": "atmega32u4-datasheet",
+      "locator": "Table 10-6 Port C Pins Alternate Functions, p.77",
+      "quote": "PC7 ICP3/CLKO/OC4A(Input Capture Timer 3 or CLK0 (Divided System Clock) or Output Compare and direct PWM output A for Timer 4) / PC6 OC.3A/OC4A (Output Compare and PWM output A for Timer/Counter3 or Output Compare and complementary PWM output A for Timer 4)"
+    }
+  ],
+  "conflictsBetweenSources": [
+    "Current per I/O pin. product-page Tech Specs (Power) \"DC Current per I/O Pin: 10 mA\" against leonardo-pinout notes box (every page) \"MAXIMUM current per I/O pin is 20mA\" against atmega32u4-datasheet p.383 \"DC Current per I/O Pin ... 40.0mA\" (absolute maximum) and retired-leonardo-eth (a sibling board, conflict only) \"Each pin can provide or receive a maximum of 40 mA\". The page puts 10 mA in the drive table (README rule 3: the lower current wins; the recipe names Tech Specs and the ATmega32U4 datasheet for Leonardo limits), 40 mA only in the absolute-maximum table, and shows 20 mA here.",
+    "Input voltage range. product-page Tech Specs \"Input voltage (nominal): 7-12V\" and power-pins-guide (\"Arduino Leonardo | 7-12 | 1\" for the jack, \"Leonardo | 7-12\" for VIN) against leonardo-pinout \"VIN 6-20 V input to the board.\" (notes box) and the page 3 jack label \"6-20 V\"; retired-leonardo-eth (sibling) says \"The board can operate on an external supply of 6 to 20 volts ... The recommended range is from 7 to 12 volts.\" The page uses 7 to 12 V as the recommended range (README rule 3: the narrower range wins) and shows 6-20 V here. No Arduino document for this board gives a VIN absolute maximum in those words; ncp1117-datasheet p.2 gives the regulator \"Input Voltage (Note 1) Vin 20 V\".",
+    "Current on the 3V3 pin. leonardo-pinout \"MAXIMUM current per +3.3V pin is 50mA\" against power-pins-guide output-current table \"Leonardo | 1 | 0.15\" (0.15 A on 3V3); lp2985-datasheet rates the regulator \"IOUT Output current 0 150 mA\". The page uses 50 mA (README rule 3: the lower current wins; recipe answer 5 lets the pinout fill a limits row).",
+    "Two MCU footprints. cad-files has U1 (value ATMEGA32U4-XUMU, package QFN44ML7X7) and U2 (ATMEGA32U4-XUAU, TQFP44-PAD) at the same place, (12.70, -10.16) R180, sharing every net; leonardo-schematic prints \"NOT USED\" under the U1 symbol. The page models U2 only and leaves U1 out (recipe decision on empty footprints and pitfall 8).",
+    "USB connector name. product-page Tech Specs \"USB connector: Micro USB (USB-B)\" against cad-files J1 deviceset \"USB-MICRO-LEGACY\", package \"CON2_USB_MICRO_B_AT\" and the Features text \"a micro USB connection\". The page calls it a micro-USB B socket (recipe per-board note).",
+    "SKU and headers. product-page Tech Specs name one SKU, \"SKU: A000057\", and the frontmatter shop link is \".../arduino-leonardo-with-headers\"; the frontmatter lists \"sku: [A000052, A000057]\"; ce-declaration p.1 reads \"Arduino Leonardo (with/without headers) SKU: A000052, A000057\", which, read in order, would pair A000052 with \"with headers\", the opposite of the recipe's reading. No document opened today says in words which SKU has headers. The page follows the recipe decision (variant A000057, with headers) and the Tech Specs SKU.",
+    "Pin 1 of the power header. leonardo-pinout page 1 labels it \"NC\"; cad-files puts J3 pad 1 in no signal; the schematic text beside it reads \"RFU\" (Leonardo_Rev3d.sch line 33233, reserved for future use); retired-leonardo-eth (sibling) says \"Next to the IOREF pin you can find another (currently not in use) pin, that is reserved for future usage.\" All agree it is unconnected; the page uses the pinout name NC.",
+    "SPI pin names. leonardo-pinout uses CIPO and COPI (\"NOTE: CIPO/COPI have previously been referred to as MISO/MOSI\"); pins-arduino-h constants and cad-files nets use MISO and MOSI. Same pins; the page uses one name and mentions the other (recipe pitfall 12).",
+    "The schematic's own pin-function table. leonardo-schematic (Leonardo_Rev3d.sch layer-98 texts, lines 33208-33243) prints an IO/ALT1/ALT2/ALT3 table whose ALT2 column pairs \"+A11\" with \"10#\", \"+A10\" with \"9#\", \"+A9\" with \"8\", \"+A8\" with \"6#\", \"+A7\" with \"12\" and \"+AIN0\" with \"7\"; pins-arduino-h says A7 = D6, A8 = D8, A9 = D9, A10 = D10, A11 = D12 (\"static const uint8_t A11 = PIN_A11;\\t// D12\"), and leonardo-pinout and the .brd silk agree with the code. Only \"+A6\" beside \"4\" and \"+AIN0\" beside \"7\" match. The page follows pins_arduino.h (README rule 3: code beats any PDF). The same table also leaves the # PWM mark off \"13\" (its ALT1 says \"#PWM 10bit\"), and the net for pin 3 is named \"D3/SCL\" without the \"*\" the other PWM nets carry; code (digitalPinHasPWM), silk and pinout all make 3 and 13 PWM pins.",
+    "ICP3 on pin 5 or pin 13. leonardo-pinout page 2 lists \"ICP3/OC3A/OC4A\" for ~D5 (PC6) and \"CLK0/OC4A\" for ~D13 (PC7); atmega32u4-datasheet Table 10-6 (p.77) gives \"PC7 ICP3/CLKO/OC4A\" and \"PC6 OC.3A/OC4A\", so ICP3 is on pin 13, not pin 5; pins-arduino-h comments agree with Microchip that D5 is \"OC3A/#OC4A\" and D13 \"CLK0/OC4A\" (neither lists ICP3). README rule 3 has no row for alternate-function names, and its default (the newer dated document) would pick the pinout (25/11/2025) over the datasheet (04/2016). Recommended: follow Microchip (the chip maker) for these two pins, or leave ICP3 off both; the coordinator should confirm (listed as a recipe gap).",
+    "tone() and PWM. tone-ref says \"Use of the tone() function will interfere with PWM output on pins 3 and 11 (on boards other than the Mega).\" On the ATmega32U4 the core's tone() uses timer 3 (tone-cpp lines 107-112, \"#define USE_TIMER3\"), and timer 3 drives PWM pin 5 only (\"TIMER3A,\\t\\t/* 5 */\", pins-arduino-h line 319). The page follows the code (README rule 3): on the Leonardo tone() disturbs PWM on pin 5, not on 3 and 11.",
+    "analogWrite() caveats written for other boards. analogwrite-ref (English) says \"The PWM outputs generated on pins 5 and 6 may have higher-than-expected duty cycles. This is because of interactions with the millis() and delay() functions, which share the same internal timer\" and, with no board named, \"Only 4 different pins can be used at the same time.\" On the Leonardo millis() runs on timer 0 (wiring-c lines 42-46) and timer 0 drives pins 3 and 11 (pins-arduino-h lines 317 and 326), not 5 and 6; product-page \"PWM pins: 7\", the Features text \"of which 7 can be used as PWM outputs\" and digitalPinHasPWM give seven PWM pins. The page does not put the pins 5 and 6 caveat on 5 and 6 and does not repeat the four-pin limit.",
+    "Board size. cad-files outline 68.58 x 53.34 mm against product-page Tech Specs \"Width: 53.3 mm\", \"Length: 68.6 mm\". Both Tech Specs figures are the Eagle numbers rounded, so this is not a conflict (recipe decision \"Board size\"); the page uses the Eagle outline.",
+    "Licence of the docs-content repository. docs-content-licence opens \"The Arduino Documentation is licensed under a [Creative Commons Attribution 4.0 International Licence](http://creativecommons.org/licenses/by-sa/4.0/).\" while the link and the full text that follows are CC BY-SA 4.0. The CAD files, schematic and pinout each print CC BY-SA 4.0. No Arduino text or drawing is copied, so this does not change the page."
+  ],
+  "alsoWorthKnowing": [
+    "JTAG is off on a board with Arduino's bootloader fuses. leonardo-pinout page 2 lists \"TDI JTAG DATA INPUT\", \"TDO JTAG DATA OUTPUT\", \"TMS JTAG TEST MODE SLECT\" and \"TCK JTAG TEST CLOCK\" on A0 to A3; boards-txt line 414 sets \"leonardo.bootloader.high_fuses=0xd8\", whose bit 6 (JTAGEN, atmega32u4-datasheet Table 28-4 p.355) is 1, \"unprogrammed\", so JTAG is disabled and A0 to A3 work as ordinary pins. The page need not warn about JTAG on A0 to A3.",
+    "The HWB pin (PE2, chip pin 33) is pulled to ground through a 10 kOhm resistor (cad-files: \"<signal name=\\\"HWB\\\">\" with \"<contactref element=\\\"RN1\\\" pad=\\\"6\\\"/>\", RN1 pad 3 on GND; leonardo-schematic note \"USB boot En\"). With Arduino's extended fuse 0xcb (boards-txt line 415) bit 3, HWBE, is 1, unprogrammed, so per atmega32u4-datasheet Table 27-5 (p.340) \"ALE/HWB pin can not be used to force Boot Loader execution after reset\". HWB is on no header, so no header pin is read at reset.",
+    "Every digital pin 8 to 11, the SPI pins 14 to 17 and A8 to A10 can raise a pin-change interrupt (pins-arduino-h lines 149-152, \"digitalPinToPCICR(p) ((((p) >= 8 && (p) <= 11) || ((p) >= 14 && (p) <= 17) || ((p) >= A8 && (p) <= A10)) ? (&PCICR) ...\"), but attachInterrupt() works only on 0, 1, 2, 3 and 7 (attachinterrupt-ref).",
+    "NUM_DIGITAL_PINS is 31 (pins-arduino-h line 91) because the core numbers the SPI pins 14 to 17, gives A6 to A11 second numbers 24 to 29 and gives the TX LED number 30 (port table lines 254-272); Tech Specs count 20 digital I/O pins (0 to 13 plus A0 to A5).",
+    "The ATmega32U4 datasheet's per-port current-sum notes (p.384-385, \"The sum of all IOL, for ports A0-A7, G2, C4-C7 should not exceed 100mA.\" and similar) name ports A and G, which the ATmega32U4 does not have, so they give no usable group limit for this board; the only total figure is \"DC Current VCC and GND Pins . . . 200.0mA\" (p.383). The same datasheet notes that its DC characteristics \"are based on simulation and characterization of other AVR microcontrollers\" (p.385, note 5).",
+    "The schematic's \"+5V AUTO SELECTOR\" switches USB power off when an external supply is present: IC2B compares VIN, halved by two 10 kOhm resistors (RN1A, RN1B), with the 3.3 V rail and drives the gate of T1 (leonardo-schematic page 1). No Arduino document states the switching voltage.",
+    "Serial output can fill the computer's buffer faster than on the Uno; the retired guide suggests a short delay in loop(): \"Since serial is going through only one processor, the board is capable of filling your computer's serial buffer faster than the Uno or earlier boards. ... Even a millisecond delay will help\" (leonardo-micro-guide, \"Using the serial monitor effectively\").",
+    "The Features tab heads the barrel jack \"Battery Connector\" and says it \"works great with a standard 9V battery to give extra power to your projects\" (product-page, Features list).",
+    "The micro-USB ID pin (J1 P4, net USBID) is connected to nothing else (cad-files signal USBID, line 22053-22055).",
+    "pins-arduino-h comment lines 181 and 182 also spell timer outputs with a zero (\"0C0A/OC1C/#RTS/PCINT7\", \"OC1B/0c4B/ADC13/PCINT6\"), as does the pinout (\"0C0A\", \"0C4B\", \"CLK0\"); the chip names are OC0A, OC4B and CLKO (atmega32u4-datasheet p.3 and Table 10-6 p.77).",
+    "The design file prints a logo text, \"www.arduino.cc\", \"LEONARDO\", a \"TM\" mark and, on the bottom silk, \"MADE IN ITALY\" (Leonardo_Rev3d.brd lines 228-229, 237, 241, 270-271), and lists a designer name in the schematic title block; recipe decision: none of it goes in the data. Two texts \"PWM COMPL1\" and \"PWM COMPL2\" (layer 21, lines 283-284) lie outside the outline.",
+    "A0 to A5 can also be used as digital pins 18 to 23 (pins-arduino-h lines 123-128; leonardo-pinout page 1 \"A0 D18\" ... \"A5 D23\").",
+    "The IDE's upload settings for the Leonardo match the guide's 1200-baud reset (F75). boards-txt lines 403, 408-409: \"leonardo.upload.protocol=avr109\", \"leonardo.upload.use_1200bps_touch=true\", \"leonardo.upload.wait_for_upload_port=true\"."
+  ],
+  "leftOut": [
+    "An Arduino datasheet or user manual for the Leonardo: none exists (datasheet identifier null in page-data.json; A000057-datasheet.pdf and A000052-datasheet.pdf return HTTP 404 today; the docs-content folder has no datasheet folder). So there is no Arduino operating-temperature range, no Arduino VIN absolute maximum in those words, no mechanical drawing and no side views. Rows nobody states say \"Not specified by Arduino\" (recipe decision).",
+    "Board thickness: no Leonardo source gives it. Use 1.6 mm labelled as an estimate (README settled rule).",
+    "Board operating and storage temperature: not specified by Arduino. atmega32u4-datasheet p.383 gives the chip's \"Operating Temperature . . . -40C to +85C\"; it is the chip's, not the board's.",
+    "Total current the board can supply from the 5V pin when powered from USB: not specified by Arduino. The sources give F1 MF-MSMF050 hold 0.50 A (mf-msmf-datasheet), \"usually limited to 500mA\" for computer ports and 1 A for the Leonardo 5V pin (power-pins-guide). The drive table should say \"Not specified by Arduino\" for USB power and cite those facts in a note.",
+    "Total current through all I/O pins of the board: Arduino states none. Only the chip's \"DC Current VCC and GND Pins . . . 200.0mA\" (atmega32u4-datasheet p.383) exists.",
+    "Current limits for IOREF and AREF: not specified by Arduino.",
+    "USB connector voltage maximum for the board: not specified by Arduino; the chip's \"Voltage on VBUS with respect to Ground-0.5V to +6.0V\" (atmega32u4-datasheet p.383) is the chip's rating.",
+    "Bootloader size in words: no allowed source states it; boards-txt gives 28672 bytes for sketches out of 32 KB, which the page can state instead.",
+    "Differences between board revisions (Rev1, Rev2, Rev3, and what changed up to the \"d\" in Leonardo_Rev3d): no allowed source describes them. The only revision marks are the file name, the title block date 28/01/19 and the bottom-copper text \"2017-REV3d\".",
+    "Part numbers and body sizes with no maker data in the files: the micro-USB socket J1 (only \"USB-MICRO-LEGACY\", value \"USB Micro\"), the power jack (only \"POWERSUPPLY_DC21MMX\"), the reset button (deviceset TS42, no value, no full part number on this board), the four LEDs (\"Green\", \"Yellow\" only), Y1 (\"16MHz KX-7\", no full ordering code, so no maker datasheet was opened), D1 (\"M7\"), C8, C10 and C12 (\"10u\", case SMC_B), and the 2x3 male ICSP header (value \"ICSP\"). Their sizes and heights are estimates.",
+    "What D1 is for: no allowed source says in words why a diode sits across VIN and ground. The page can say where it is wired (anode on ground, cathode on VIN), not what it protects.",
+    "Pins read at reset or input-only pins: no Arduino or Microchip document names any header pin of this board as either (HWB is on no header and HWBE is unprogrammed), so no pin gets such a tag.",
+    "That the board has no radio is not stated in words; product-page lists only UART, I2C and SPI under Communication.",
+    "Printed labels for JP1 pads 9 and 10 (SDA, SCL) and the A6 to A11 and (AIN0) labels beside 4, 6, 7, 8, 9, 10 and 12: the texts in the .brd lie outside the board outline (silk text facts), and no other allowed picture of this board's silk was read, so those labels go in no printed field.",
+    "The switching voltage of the +5V auto selector (when USB power is cut off by an external supply): no document states it.",
+    "Weight 20 g is from Tech Specs only; no other source to cross-check.",
+    "The store page was not used (recipe decision: it refuses scripted requests)."
+  ],
+  "notesForBuilder": [
+    "Position tool: tools/positions/eagle.py is not in the main repository today; it exists in the worktree .worktrees/tools/tools/positions/eagle.py. It was run read-only on A000057-cad-files/Leonardo_Rev3d.brd with --top left: it prints size x 68.58, z 53.34, the curved corners (arc points such as [31.716, 25.929]), the four 3.2 mm holes at site (31.75, -8.89), (31.75, 19.05), (-19.05, -24.13), (-20.32, 24.13), and site x = Eagle x, z = minus Eagle y as the recipe requires (JP1 pad 1 Eagle (7.366, 24.13) -> site (7.366, -24.13); U2 Eagle (12.70, -10.16) -> site (12.7, 10.16)). Warnings: none. Its part x and z are footprint-box centres, not element origins (EXTPOWER (-25.603, 20.866), J1 (-31.547, -11.43), IC1 (-17.771, 9.525)).",
+    "Anchors checked today against the recipe: outline 68.58 x 53.34 mm; JP1 1x10 centre (-4.06, 24.13); U2 TQFP-44 (12.70, -10.16) R180; J1 R270; four 3.2 mm holes at the Uno positions. All match.",
+    "Mirror check against leonardo-pinout page 1: USB socket and jack at the top (jack top left), digital headers (J2, JP1) on the right with SCL nearest the top and D0 at the bottom, power (J3) and analog (J4) headers on the left with NC at the top and A5 at the bottom, ICSP at the bottom centre with pad 1 at the right end of its upper row (\"5 3 1\" over \"6 4 2\"). In Eagle the digital headers are at +y, so with --top left they land at site z = -24.13, the right side.",
+    "Header order (pad 1 first): J3 1 NC, 2 IOREF, 3 RESET, 4 3V3, 5 5V, 6 GND, 7 GND, 8 VIN (pad 1 at the USB end); J4 1 A0 ... 6 A5; J2 1 D0 at the far end ... 8 D7; JP1 1 D8 ... 6 D13, 7 GND, 8 AREF, 9 SDA, 10 SCL (pad 10 nearest the USB); ICSP 1 MISO, 2 +5V, 3 SCK, 4 MOSI, 5 RESET, 6 GND. That is 38 pin entries.",
+    "Code values (recipe: what a sketch types): J2 0 to 7; JP1 8 to 13; J4 A0 to A5 (18 to 23); JP1 pads 9 and 10 are the same pins as 2 and 3 (`SDA` = 2, `SCL` = 3), so give them code 2 and 3 with the note \"Same pin as D2.\" / \"Same pin as D3.\"; ICSP pads 1, 3 and 4 are 14, 15 and 16 (constants `MISO`, `SCK`, `MOSI`). For D4, D6, D8, D9, D10 and D12 the code is the digital number; their analog names A6 to A11 are separate numbers 24 to 29 in code (pins_arduino.h), so say \"use `A6` with analogRead()\" in the note rather than putting A6 in code. Recipe answer 4: these six are category digital with an analog-in tag; A0 to A5 on J4 are category analog.",
+    "Buses with default: true: Serial1 RX on 0 and TX on 1 (Serial is USB, not these pins); I2C SDA on 2 and SCL on 3, also on JP1 pads 9 and 10; SPI MISO, SCK and MOSI on ICSP pads 1, 3 and 4 only (SS, pin 17, is the RX LED and is on no header). Interrupt tag: 0, 1, 2, 3 and 7 (attachinterrupt-ref, recipe answer 7). PWM tag: 3, 5, 6, 9, 10, 11 and 13 (digitalPinHasPWM, recipe answer 3).",
+    "Watch-out the recipe requires: SPI comes out only on the 2x3 ICSP header, not on D11 to D13, so Uno shields that use 11 to 13 for SPI do not work (F65, F30). Others worth a watch-out: I2C is on 2 and 3, not A4 and A5; Serial is USB and pins 0 and 1 are Serial1; the USB port disappears on every reset; 5 V logic, 40 mA absolute maximum per pin.",
+    "printed values come from the silk text in the .brd (layers 21 and 25), matched to the nearest pad: J3 none, IOREF, RST, 3V3, 5V, GND, GND, VIN; J4 A0 to A5; J2 0 to 7 (RX1 and TX1 are printed a few mm inboard beside 0 and 1); JP1 8 to 13, GND, AREF, and nothing on pads 9 and 10. Do not print A6 to A11, SDA, SCL or (AIN0): those texts lie past the board edge (the recipe per-board note \"A6-A11 ... printed beside the digital numbers\" and the map are not borne out by the .brd). The pin name for J3 pad 3 is RESET (pinout); printed is RST.",
+    "Careful pins with a sourced reason: 13 (drives the L LED through IC2A and 1 kOhm); 2 and 3 (also on JP1 9 and 10, same pins twice); AREF (0 to 5 V, set EXTERNAL first, 100 nF on board); RESET (button, 10 kOhm pull-up, D2, ICSP pad 5); VIN (no reverse-polarity protection; it carries the jack voltage directly); 5V and 3V3 (do not feed power in). Pins 0 and 1 are NOT wired to a USB chip on this board (unlike the Uno): do not copy the Uno warning. IOREF is tied to +5V.",
+    "Power path differs from the Uno: the jack goes straight to VIN (no series diode), and D1 (M7) sits from ground to VIN. Do not copy the Uno text that says VIN skips a diode. Recommended limits rows: absolute maximum: any I/O pin -0.5 V to VCC + 0.5 V and 40 mA, 200 mA through VCC/GND (atmega32u4-datasheet), VIN \"Not specified by Arduino\" with a note citing the NCP1117 20 V input maximum and the pinout 6-20 V; recommended: VIN 7 to 12 V (product-page, power-pins-guide), I/O 5 V, temperature \"Not specified by Arduino\"; drive: 10 mA per pin (product-page), 50 mA on 3V3 (leonardo-pinout), 1 A on 5V (power-pins-guide), USB \"Not specified by Arduino\".",
+    "Parts to draw: U2 (chip-leaded, TQFP 10 x 10 mm body, 12 mm over leads, 1.20 mm max), IC1 (regulator, SOT-223 6.5 x 3.5 mm body, 1.80 mm max), U3 (LP2985, about 2.9 x 1.6 mm, 1.45 mm max), IC2 (LMV358 VSSOP 3 x 3 mm, 1.1 mm max), T1 (2.92 x 1.40 mm, 1.12 mm max), F1 (fuse, 4.37-4.73 x 3.07-3.41 x 0.55-0.85 mm), J1 (usb-micro, overhang), EXTPOWER (barrel-jack, overhang), RESET (button), Y1 (crystal-smd), LEDs ON, L, TX, RX (led), D1 (diode), C8, C10, C12 (capacitor), the four shield headers (female-up, 8.5 mm) and ICSP (male-up, rows 2). Everything else is an estimate (leftOut).",
+    "Parts to leave out: U1 (QFN, \"NOT USED\"), R2 and R3 (NM, the only bottom-side parts, so nothing goes on the bottom), FID1 to FID3 (DNP fiducials), the test points D-, D+, VUSB and GND (DNP, TP-1.00MM), FRAME1, and the passives (R1, R4, C1 to C7, C9, C11, C13, C14, C22, RN1 to RN3, L1, L2, Z1, Z2, D2).",
+    "J1 overhang: recipe step 15 names the USB-B, the jack and the Nano mini-USB but not the Leonardo micro-USB; the .brd silk puts J1 about 0.84 mm past the edge (fact), so set overhang: true under README section 4 (\"A part that sticks out past the board's edge gets overhang: true\"). The jack silk reaches about 1.80 mm past the edge.",
+    "Part numbers: take them from the .sch values. IC1's Eagle device is an MC33269 symbol (deviceset \"MC33269ST*\", technology \"-3.3T3\") with the value set to NCP1117ST50T3G; the value is the part. U2's .sch part has no value attribute (deviceset ATMEGA32U4-XU, device AU); the .brd value is ATMEGA32U4-XUAU, the ordering code is ATmega32U4-AU (atmega32u4-datasheet p.422).",
+    "Function names: the pinout misspells some timer outputs with a zero (0C0A, 0C4B, CLK0); write OC0A, OC4B and CLKO as Microchip prints them. For pin 5 and pin 13 see the ICP3 conflict entry before copying the pinout's page 2 functions.",
+    "The research map says the schematic title block is dated 20/01/19; the rendered title block and the zip timestamps (2019-01-28) read 28/01/19.",
+    "The schematic PDF prints \"3x2M_NM\" beside the ICSP header; in Leonardo_Rev3d.sch line 33089 that is the value of the ground symbol GND1 tied to ICSP pin 6, not of the ICSP part (value \"ICSP\"). The Features text names \"an ICSP header\" and leonardo-pinout page 3 draws it fitted, so draw the ICSP header (recipe decision).",
+    "Mask colour: no Arduino text states it; leonardo-pinout page 1 draws the board teal. Pick mask by the board as sold (README).",
+    "retired-leonardo-eth, tone-ref and analogwrite-ref's pin notes appear only in conflict entries. Do not cite them for a page fact."
+  ],
+  "secondPass": [
+    {
+      "id": "F1",
+      "verdict": "confirmed",
+      "note": "Tech Specs text in page-data.json (result.data.techspecs.fields.content) reads \"Name: Arduino® Leonardo\"; frontmatter title \"Leonardo\"."
+    },
+    {
+      "id": "F2",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"SKU: A000057\" present."
+    },
+    {
+      "id": "F3",
+      "verdict": "confirmed",
+      "note": "Frontmatter sku [\"A000052\",\"A000057\"] and url_shop .../arduino-leonardo-with-headers present."
+    },
+    {
+      "id": "F4",
+      "verdict": "confirmed",
+      "note": "CE DoC page 1 text layer matches."
+    },
+    {
+      "id": "F5",
+      "verdict": "confirmed",
+      "note": "CE DoC page 1 header matches."
+    },
+    {
+      "id": "F6",
+      "verdict": "confirmed",
+      "note": "Title block rendered at 300 dpi reads Leonardo_Rev3d, 28/01/19 14:17, Sheet: 1/1."
+    },
+    {
+      "id": "F7",
+      "verdict": "confirmed",
+      "note": ".brd line 3 and line 236 (layer 16, MR270) match."
+    },
+    {
+      "id": "F8",
+      "verdict": "confirmed",
+      "note": "Tech Specs \"Microcontroller: ATmega32u4\"."
+    },
+    {
+      "id": "F9",
+      "verdict": "confirmed",
+      "note": "Atmel-7766J p.1 Features matches."
+    },
+    {
+      "id": "F10",
+      "verdict": "confirmed",
+      "note": "Overview body in page-data.json matches word for word."
+    },
+    {
+      "id": "F11",
+      "verdict": "confirmed",
+      "note": "Features body in page-data.json matches word for word."
+    },
+    {
+      "id": "F12",
+      "verdict": "confirmed",
+      "note": "Tech Specs Clock speed block matches."
+    },
+    {
+      "id": "F13",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 381, 420, 421, 427 match."
+    },
+    {
+      "id": "F14",
+      "verdict": "confirmed",
+      "note": "Frontmatter core arduino:avr."
+    },
+    {
+      "id": "F15",
+      "verdict": "confirmed",
+      "note": "Tech Specs Memory block matches."
+    },
+    {
+      "id": "F16",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 404-405 match."
+    },
+    {
+      "id": "F17",
+      "verdict": "confirmed",
+      "note": "Tech Specs Power block \"I/O Voltage: 5V\"."
+    },
+    {
+      "id": "F18",
+      "verdict": "confirmed",
+      "note": "Tech Specs Communication block lists UART, I2C, SPI only."
+    },
+    {
+      "id": "F19",
+      "verdict": "confirmed",
+      "note": "Tech Specs Pins block matches."
+    },
+    {
+      "id": "F20",
+      "verdict": "confirmed",
+      "note": "Tech Specs USB connector and Power Supply Connector lines match."
+    },
+    {
+      "id": "F21",
+      "verdict": "confirmed",
+      "note": "Atmel-7766J p.2 Features lines present."
+    },
+    {
+      "id": "F22",
+      "verdict": "confirmed",
+      "note": ".brd lines 178-189: 12 layer-20 wires, 3 with curve=\"-90\"; extents 0..68.58 x 0..53.34."
+    },
+    {
+      "id": "F23",
+      "verdict": "confirmed",
+      "note": "Tech Specs Dimensions block matches."
+    },
+    {
+      "id": "F24",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 91-92."
+    },
+    {
+      "id": "F25",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 121-147."
+    },
+    {
+      "id": "F26",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h line 158."
+    },
+    {
+      "id": "F27",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h line 160."
+    },
+    {
+      "id": "F28",
+      "verdict": "confirmed",
+      "note": "attachInterrupt page-data body: table row \"Micro, Leonardo | 0, 1, 2, 3, 7\" and \"32u4 based (e.g Leonardo, Micro) | 3 | 2 | 0 | 1 | 7\"."
+    },
+    {
+      "id": "F29",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 100-104."
+    },
+    {
+      "id": "F30",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 110-119."
+    },
+    {
+      "id": "F31",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h comment lines 195-200 (inside the cited 193-201)."
+    },
+    {
+      "id": "F32",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 106-108."
+    },
+    {
+      "id": "F33",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 383-386."
+    },
+    {
+      "id": "F34",
+      "verdict": "confirmed",
+      "note": "Serial page-data body: Leonardo row has empty Serial cell and \"0(RX), 1(TX)\" under Serial1."
+    },
+    {
+      "id": "F35",
+      "verdict": "confirmed",
+      "note": "Retired guide body, \"Separation of USB and serial communication.\" matches."
+    },
+    {
+      "id": "F138",
+      "verdict": "confirmed",
+      "note": "Pins 0 and 1 (Serial1) use TTL levels: wiring them straight to an RS232 port (+/-12 V) can damage the board. A Careful note for D0/RX and D1/TX needs this; serial-ref is already a source but no fact uses this sentence.",
+      "correction": "Added from the reader's missing list; quote re-read from the source on 2026-11-24 (reader's locator: Description, paragraph after the board tables (page-data.json for en/01.functions/12.communication/serial/function.md)).",
+      "recheck": "Round 1 recheck (new fact): serial-ref page-data.json downloaded again (git date 2024-11-20, en/01.functions/12.communication/serial/function.md). The quoted paragraph matches word for word (curly apostrophe in 'Don’t'), and the claim and value say only what it says; pins 0 and 1 as Serial1 come from F34 (first table, Leonardo row). Nit, locator: it is the FOURTH paragraph after the second (Nano ESP32) table, not the third: 'You can read more about configuring the Nano ESP32’s...', 'On older boards (Uno, Nano, Mini, and Mega)...', 'You can use the Arduino environment’s built-in serial monitor...', then 'Serial communication on pins TX/RX...'. The opening words given in the locator find it unambiguously; change 'third' to 'fourth'."
+    },
+    {
+      "id": "F36",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h port and bit tables lines 237-302 match pin by pin."
+    },
+    {
+      "id": "F37",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 351-364 match."
+    },
+    {
+      "id": "F38",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 313-329 match."
+    },
+    {
+      "id": "F39",
+      "verdict": "confirmed",
+      "note": "German analogWrite body: \"Leonardo, Micro, Yún | 3, 5, 6, 9, 10, 11, 13 | 490 Hz (Pins 3 und 11: 980 Hz)\"."
+    },
+    {
+      "id": "F40",
+      "verdict": "confirmed",
+      "note": "analogWrite Parameters line matches."
+    },
+    {
+      "id": "F41",
+      "verdict": "confirmed",
+      "note": "analogRead Description and Returns match."
+    },
+    {
+      "id": "F42",
+      "verdict": "confirmed",
+      "note": "analogReference AVR section matches."
+    },
+    {
+      "id": "F43",
+      "verdict": "confirmed",
+      "note": "Notes and Warnings match; the source prints curly apostrophes (Don’t, you’re) where the quote has straight ones."
+    },
+    {
+      "id": "F44",
+      "verdict": "confirmed",
+      "note": ".brd netlist: J3 pad 1 in no signal; pads 2-8 on +5V, RESET, +3V3, +5V, GND, GND, VIN at the cited lines; pad positions from element (36.83, 2.54) and 1X08 offsets give (-6.35, -24.13) to (11.43, -24.13). Order matches pinout p.1 (NC at the USB end) and the schematic PDF."
+    },
+    {
+      "id": "F45",
+      "verdict": "confirmed",
+      "note": ".sch lines 33232-33233; the schematic PDF shows RFU over J3 pin 1 (unwired) and IOREF over pin 2 joined to +5V."
+    },
+    {
+      "id": "F46",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 crop at 220 dpi: NC, IOREF, RESET (port label RESET with overbar), +3V3 and +5V with outward arrows, GND, GND, VIN with inward arrow."
+    },
+    {
+      "id": "F47",
+      "verdict": "confirmed",
+      "note": ".brd layer-25 texts at lines 273, 238, 239, 224, 248, 274, 247 sit over pads 2-8 (pad x 30.48 ... 45.72); none over pad 1."
+    },
+    {
+      "id": "F48",
+      "verdict": "confirmed",
+      "note": ".brd netlist: J4 pads 1-6 on A0-A5 at the cited lines; pad positions from element (57.15, 2.54)."
+    },
+    {
+      "id": "F49",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 lower-left labels match pin by pin."
+    },
+    {
+      "id": "F50",
+      "verdict": "confirmed",
+      "note": "Pinout p.2 crop: TDI/TDO/TMS/TCK beside A0-A3 (with the misspelling SLECT)."
+    },
+    {
+      "id": "F51",
+      "verdict": "confirmed",
+      "note": ".brd lines 225-226 and 242-246; A0-A5 over J4 pads 1-6."
+    },
+    {
+      "id": "F52",
+      "verdict": "confirmed",
+      "note": ".brd netlist: J2 pads 1-8 on D0/RX ... D7 at the cited lines; R180 element puts pad 1 at (29.21, 24.13), the far end."
+    },
+    {
+      "id": "F53",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 right lower block, bottom to top D0/RX PD2 ... D7 PE6, ~ on 3, 5, 6."
+    },
+    {
+      "id": "F54",
+      "verdict": "confirmed",
+      "note": "Pinout p.2 crop matches pin by pin."
+    },
+    {
+      "id": "F55",
+      "verdict": "confirmed",
+      "note": ".brd lines 255-262, 233-235, 266-268, 277, 279, 285 match; # marks fall over J2 pads 4, 6, 7 (D3, D5, D6); A6/A7/(AIN0) anchored at y 53.7986 with R90, beyond the edge at y 53.34."
+    },
+    {
+      "id": "F56",
+      "verdict": "confirmed",
+      "note": ".brd netlist: JP1 pads 1-10 on IO8, IO9*, IO10*, IO11*, IO12, IO13*, GND, AREF, D2/SDA, D3/SCL at the cited lines; pad 10 at (-15.494, 24.13), nearest the USB end. Order matches pinout p.1 (SCL at the top) and the schematic PDF."
+    },
+    {
+      "id": "F57",
+      "verdict": "confirmed",
+      "note": "Pinout p.1 right upper block matches; SDA/SCL tags are yellow (Default)."
+    },
+    {
+      "id": "F58",
+      "verdict": "confirmed",
+      "note": "Pinout p.2 crop matches pin by pin, including the 0C0A and 0C4B spellings."
+    },
+    {
+      "id": "F59",
+      "verdict": "confirmed",
+      "note": ".brd texts at the cited lines; # marks over JP1 pads 2, 3, 4, 6 (D9, D10, D11, D13); SDA/SCL/A8-A11 anchored above y 53.34 with R90."
+    },
+    {
+      "id": "F60",
+      "verdict": "confirmed",
+      "note": "J2 pad 8 raw x 54.61 - 8.89 = 45.72; JP1 pad 1 raw x 30.226 + 11.43 = 41.656; gap 4.064 mm."
+    },
+    {
+      "id": "F61",
+      "verdict": "confirmed",
+      "note": ".brd netlist ICSP pads 1-6 on MISO, +5V, SCK, MOSI, RESET, GND at the cited lines; 2X03 pad offsets with R270 give pad 1 (29.337, 3.810), odd pads x 29.337, even pads x 31.877. Pin order matches pinout p.3 table and its \"5 3 1 / 6 4 2\" drawing."
+    },
+    {
+      "id": "F62",
+      "verdict": "confirmed",
+      "note": "Pinout p.3 text layer and render match."
+    },
+    {
+      "id": "F63",
+      "verdict": "confirmed",
+      "note": ".brd line 231 (\"1\" just above pad 1 at raw (63.627, 30.48)) and ICSP NAME attribute on layer 25."
+    },
+    {
+      "id": "F64",
+      "verdict": "confirmed",
+      "note": ".brd lines 21704-21708 and 21761-21765 match."
+    },
+    {
+      "id": "F65",
+      "verdict": "confirmed",
+      "note": ".brd SCK/MISO/MOSI nets hold only ICSP, U1, U2; IO11*, IO12, IO13* nets are separate."
+    },
+    {
+      "id": "F66",
+      "verdict": "confirmed",
+      "note": ".brd D0/RX and D1/TX nets hold only J2, U1, U2."
+    },
+    {
+      "id": "F67",
+      "verdict": "confirmed",
+      "note": "Schematic PDF upper-right block (rendered 200 dpi) shows IO13* into IC2A +in, output LL to RN2B 1K to LED L Yellow to GND."
+    },
+    {
+      "id": "F68",
+      "verdict": "confirmed",
+      "note": ".brd nets at the cited lines match (L.C on GND line 21123)."
+    },
+    {
+      "id": "F69",
+      "verdict": "confirmed",
+      "note": "Unsupported in part: leonardo-pinout page 1 has a \"Power\" label in the legend's LED colour and draws all four LED markers the same yellow; it states no LED colour, so \"a green Power LED\" is not in this source. The colour comes from cad-files (Leonardo_Rev3d.brd line 20717, element ON value \"Green\"; schematic page 1 \"ON Green\"), already F116. Drop \"green\" from F69 or cite cad-files for it. The rest (LED_BUILTIN PC7, TX LED PD5, RX LED PB0, Power) is confirmed.",
+      "correction": "Dropped \"green\" from the claim; the colour stays only in F116 (cad-files). Value, locator and quote unchanged.",
+      "recheck": "Round 1 recheck: A000057-full-pinout.pdf downloaded again (253625 bytes, Last-Modified 06 Nov 2026, 'Last update: 25/11/2025'). Page 1 rendered at 220 dpi, upper left: 'Power', 'PC7 | LED_BUILTIN', 'PD5 | TX LED', 'PB0 | RX LED' match the quote, and the right header reads '~D13 PC7', so pin 13 holds. No text on the page names an LED colour (the four LED markers are drawn in the same amber and the labels use the legend's LED category colour), so 'states no LED colour' is right and 'green' is gone from the claim."
+    },
+    {
+      "id": "F70",
+      "verdict": "confirmed",
+      "note": "Nets at the cited lines match; \"pin 22\" and \"pin 8\" are ATmega32U4 package pins (U2 pads), not numbers used in code (22 is A4 in code), so the page text must say chip pin."
+    },
+    {
+      "id": "F71",
+      "verdict": "confirmed",
+      "note": "USBCore.cpp lines 27, 126-127, 333-334 match."
+    },
+    {
+      "id": "F72",
+      "verdict": "confirmed",
+      "note": ".brd +5V net line 20975 holds J3 pad 2."
+    },
+    {
+      "id": "F73",
+      "verdict": "confirmed",
+      "note": ".brd C6 (line 20753, 100n), AREF and AGND nets match."
+    },
+    {
+      "id": "F74",
+      "verdict": "confirmed",
+      "note": ".brd RESET net lines 21294-21302; RN1 pad 5 and D2 cathode on +5V (lines 20976, 20982)."
+    },
+    {
+      "id": "F75",
+      "verdict": "confirmed",
+      "note": "Unsupported as worded: boards-txt lines 403, 408-409 give only the keys use_1200bps_touch=true and wait_for_upload_port=true; they do not say the port is opened at 1200 baud and then closed, or that the IDE waits for a new port. Those words are in leonardo-micro-guide, section \"Uploading Code to the Leonardo, Leonardo ETH and Micro\": \"the Arduino software waits for a new virtual (CDC) serial / COM port to appear - one that it assumes represents the bootloader\" and \"(Note that the auto-reset is initiated when the computer opens the serial port at 1200 baud and then closes it; this won't work if something interferes with the board's USB communication - e.g. disabling interrupts.)\". Add that source and quote.",
+      "correction": "Source changed from boards-txt to leonardo-micro-guide with the reader's locator and quotes (re-read 2026-11-24 from the page-data.json). The boards.txt keys moved to alsoWorthKnowing.",
+      "recheck": "Round 1 recheck: leonardo-micro-guide page-data.json downloaded again (343814 bytes, git date 2024-07-17). h4 'Uploading Code to the Leonardo, Leonardo ETH and Micro': the first quote is the second half of the second paragraph and the second quote opens the note at the end of the third paragraph; both match word for word once the bold 'Tools > Serial Port' markup is removed. The claim says only what they say (1200-baud open and close by the computer, then wait for and upload on the new virtual CDC port the software assumes is the bootloader). The alsoWorthKnowing entry is right too: boards.txt (downloaded again, 40230 bytes) line 403 'leonardo.upload.protocol=avr109', 408 'leonardo.upload.use_1200bps_touch=true', 409 'leonardo.upload.wait_for_upload_port=true'. Nit: a fourth paragraph (the CC BY-SA 3.0 licence line) follows under the same heading, so '(last)' means last paragraph of guide text, not of the section."
+    },
+    {
+      "id": "F76",
+      "verdict": "confirmed",
+      "note": "Retired guide \"Serial re-enumeration on reset.\" matches."
+    },
+    {
+      "id": "F77",
+      "verdict": "confirmed",
+      "note": "Retired guide \"No reset when you open the serial port.\" matches, including while (!Serial) ;."
+    },
+    {
+      "id": "F78",
+      "verdict": "confirmed",
+      "note": "Retired guide Uploading section matches."
+    },
+    {
+      "id": "F139",
+      "verdict": "confirmed",
+      "note": "The automatic reset for an upload is the 1200-baud open-and-close of the USB port, and it fails if the sketch interferes with USB (for example by disabling interrupts); the reset-button method (F78) is then the way back. Beginners otherwise think the board is dead. This is also the wording F75 needs.",
+      "correction": "Added from the reader's missing list; quote re-read from the source on 2026-11-24 (reader's locator: Section \"Uploading Code to the Leonardo, Leonardo ETH and Micro\", last paragraph).",
+      "recheck": "Round 1 recheck (new fact): leonardo-micro-guide page-data.json downloaded again. Same h4, third paragraph: the quoted note closes it and matches word for word. The source says 'e.g. disabling interrupts' without naming the sketch; on this board only running code can disable interrupts, so 'a sketch that disables interrupts' is a fair reading. The fallback is in the same paragraph ('the way you use the physical reset button to perform an upload if the auto-reset isn't working'), so pointing to F78 is supported. Same '(last)' nit as F75."
+    },
+    {
+      "id": "F79",
+      "verdict": "confirmed",
+      "note": "techSpecInfo body in page-data.json matches across its two paragraphs."
+    },
+    {
+      "id": "F80",
+      "verdict": "confirmed",
+      "note": ".brd VIN net lines 21375-21381; EXTPOWER pads 1, 3 and D1 anode on GND."
+    },
+    {
+      "id": "F81",
+      "verdict": "confirmed",
+      "note": "Schematic PDF top-left power block (220 dpi) matches."
+    },
+    {
+      "id": "F82",
+      "verdict": "confirmed",
+      "note": "Power guide VIN Pin section matches."
+    },
+    {
+      "id": "F140",
+      "verdict": "confirmed",
+      "note": "VIN is also an output: with a supply in the barrel jack, the VIN pin carries that supply voltage (on this board the jack pad goes straight to VIN, F80), so a VIN Careful note should say it is not a 5 V pin. Only VIN-as-input facts are in the file.",
+      "correction": "Added from the reader's missing list; quote re-read from the source on 2026-11-24 (reader's locator: Section \"VIN Pin\", first paragraph).",
+      "recheck": "Round 1 recheck (new fact): power-pins-guide page-data.json downloaded again (git date 2024-04-16, learn/04.electronics/10.power-pins/power-pins.md). h2 'VIN Pin', first paragraph, third sentence matches word for word once the bold 'voltage output' markup is removed. The guide's 'Barrel Jack Connector' list names the Arduino Leonardo, so the sentence applies to this board. The parenthesis rests on F80 (confirmed): Leonardo_Rev3d.brd signal VIN (lines 21375-21381) has EXTPOWER pad 2 with J3 pad 8 and IC1 pad 3, no series part. The 'covers' text for power-pins-guide now lists VIN as an output."
+    },
+    {
+      "id": "F83",
+      "verdict": "confirmed",
+      "note": "Power guide introduction footnote matches."
+    },
+    {
+      "id": "F84",
+      "verdict": "confirmed",
+      "note": "Power guide 3V3/5V Pin section matches."
+    },
+    {
+      "id": "F85",
+      "verdict": "confirmed",
+      "note": "Power guide tables: \"Arduino Leonardo | 7-12 | 1\" and \"Leonardo | 7-12\"."
+    },
+    {
+      "id": "F86",
+      "verdict": "confirmed",
+      "note": "Power guide output-current table row \"Leonardo | 1 | 0.15\"."
+    },
+    {
+      "id": "F87",
+      "verdict": "confirmed",
+      "note": "Power guide Barrel Jack section matches; Leonardo is in the list."
+    },
+    {
+      "id": "F88",
+      "verdict": "confirmed",
+      "note": "Power guide USB Connector section matches."
+    },
+    {
+      "id": "F89",
+      "verdict": "confirmed",
+      "note": "Tech Specs Power block matches."
+    },
+    {
+      "id": "F90",
+      "verdict": "confirmed",
+      "note": "Pinout notes box on every page and p.3 jack label \"6-20 V\"."
+    },
+    {
+      "id": "F91",
+      "verdict": "confirmed",
+      "note": "Atmel-7766J p.383 Absolute Maximum Ratings match."
+    },
+    {
+      "id": "F92",
+      "verdict": "confirmed",
+      "note": "Table 29-1 p.383-384: VOL 0.7 at 10 mA/5 V, VOH 4.2 at -10 mA/5 V, RPU 20-50 k."
+    },
+    {
+      "id": "F93",
+      "verdict": "confirmed",
+      "note": "Schematic PDF bottom-middle +5V AUTO SELECTOR and USB block (200 dpi) match."
+    },
+    {
+      "id": "F94",
+      "verdict": "confirmed",
+      "note": ".brd nets at the cited lines match."
+    },
+    {
+      "id": "F95",
+      "verdict": "confirmed",
+      "note": ".brd line 20821 and .sch line 33140 match; centre (12.70, -10.16)."
+    },
+    {
+      "id": "F96",
+      "verdict": "confirmed",
+      "note": "Schematic PDF shows ATMEGA32U4-XUMU and NOT USED under U1; .sch line 33206; .brd line 20817 U1 QFN44ML7X7 at the same origin."
+    },
+    {
+      "id": "F97",
+      "verdict": "confirmed",
+      "note": "Atmel-7766J p.422 section 33.2 matches."
+    },
+    {
+      "id": "F98",
+      "verdict": "confirmed",
+      "note": "p.423 TQFP44 table rendered at 110 dpi matches."
+    },
+    {
+      "id": "F99",
+      "verdict": "confirmed",
+      "note": ".brd line 20749 and .sch line 33110 match; pads 3 VIN, 2/4 +5V, 1 GND."
+    },
+    {
+      "id": "F100",
+      "verdict": "confirmed",
+      "note": "NCP1117/D Rev. 31: p.1 title and Features, p.2 \"Input Voltage (Note 1) Vin 20 V\", p.12 NCP1117ST50T3G 5.0."
+    },
+    {
+      "id": "F101",
+      "verdict": "confirmed",
+      "note": "p.17 SOT-223 case 318H table rendered at 130 dpi matches."
+    },
+    {
+      "id": "F102",
+      "verdict": "confirmed",
+      "note": ".brd line 20841 and .sch line 33145 match."
+    },
+    {
+      "id": "F103",
+      "verdict": "confirmed",
+      "note": "SLVS522S p.1, p.4 and p.40 DBV0005A match."
+    },
+    {
+      "id": "F104",
+      "verdict": "confirmed",
+      "note": ".brd line 20892, .sch line 33171; pad nets match."
+    },
+    {
+      "id": "F105",
+      "verdict": "confirmed",
+      "note": "SLOS263Y p.24 orderable row and p.34 DGK0008A match."
+    },
+    {
+      "id": "F106",
+      "verdict": "confirmed",
+      "note": ".brd line 20884; pad 1 VUSB, 2 +5V, 3 GATE_CMD."
+    },
+    {
+      "id": "F107",
+      "verdict": "confirmed",
+      "note": "p.5 case 527AG table rendered at 110 dpi matches."
+    },
+    {
+      "id": "F108",
+      "verdict": "confirmed",
+      "note": ".brd line 20757; pad 1 VUSB, pad 2 XUSB."
+    },
+    {
+      "id": "F109",
+      "verdict": "confirmed",
+      "note": "Bourns p.1 row MF-MSMF050 (15 V, 100 A, 0.50, 1.00 at 23 C), p.4 dimensions, p.11 \"-2 = Tape and Reel\"."
+    },
+    {
+      "id": "F110",
+      "verdict": "confirmed",
+      "note": ".brd line 20900, .sch line 33173; J1 pad nets match."
+    },
+    {
+      "id": "F111",
+      "verdict": "confirmed",
+      "note": "Package CON2_USB_MICRO_B_AT at line 20413; layer-21 wire at local y -2.286 maps to raw x -0.838 with R270."
+    },
+    {
+      "id": "F112",
+      "verdict": "confirmed",
+      "note": "Pinout p.3 top labels match; +5V arrow points into the board."
+    },
+    {
+      "id": "F113",
+      "verdict": "confirmed",
+      "note": ".brd line 20725 and package lines 13902-13923 match; local y 7.1374 maps to raw x -1.80 with R90."
+    },
+    {
+      "id": "F114",
+      "verdict": "confirmed",
+      "note": ".brd line 20845 (NAME on layer 21), nets RESET.1/.2, GND .3/.4, 5-GND .5; .sch line 33148 has no value."
+    },
+    {
+      "id": "F115",
+      "verdict": "confirmed",
+      "note": ".brd line 20880, .sch line 33165; pads 1 XTAL1, 3 XTAL2, 2/4 GND."
+    },
+    {
+      "id": "F116",
+      "verdict": "confirmed",
+      "note": ".brd lines 20717, 20761, 20860, 20864 match."
+    },
+    {
+      "id": "F117",
+      "verdict": "confirmed",
+      "note": "NAME attributes on layer 25 after each LED element."
+    },
+    {
+      "id": "F118",
+      "verdict": "confirmed",
+      "note": ".brd line 20721 and .sch line 33104 match."
+    },
+    {
+      "id": "F119",
+      "verdict": "confirmed",
+      "note": ".brd lines 20825, 20833, 20837; SMC_B description at line 13285."
+    },
+    {
+      "id": "F120",
+      "verdict": "confirmed",
+      "note": ".sch lines 33090, 33091, 33162, 33163 match."
+    },
+    {
+      "id": "F121",
+      "verdict": "confirmed",
+      "note": "Only R2 and R3 carry an M rotation among the 57 elements."
+    },
+    {
+      "id": "F122",
+      "verdict": "confirmed",
+      "note": ".brd lines 13264-13267; centre (34.29, 26.67)."
+    },
+    {
+      "id": "F123",
+      "verdict": "confirmed",
+      "note": ".brd lines 178-189 match."
+    },
+    {
+      "id": "F124",
+      "verdict": "confirmed",
+      "note": "Packages 2X03, 1X08, 1X06, 1X10 at the cited lines; drills 0.95 and 0.85."
+    },
+    {
+      "id": "F125",
+      "verdict": "confirmed",
+      "note": "Zip listing shows A000057-cad-files/Leonardo_Rev3d.brd 1715692; .brd line 3."
+    },
+    {
+      "id": "F126",
+      "verdict": "confirmed",
+      "note": "License.txt in the zip matches."
+    },
+    {
+      "id": "F127",
+      "verdict": "confirmed",
+      "note": "Schematic PDF page 2 text layer and the CC BY SA mark in the page 1 title block."
+    },
+    {
+      "id": "F128",
+      "verdict": "confirmed",
+      "note": "Licence box text on every pinout page."
+    },
+    {
+      "id": "F129",
+      "verdict": "confirmed",
+      "note": "pins_arduino.h lines 7-10; wiring.c and Tone.cpp carry the same LGPL 2.1-or-later text."
+    },
+    {
+      "id": "F130",
+      "verdict": "confirmed",
+      "note": "Last paragraph of the retired guide matches."
+    },
+    {
+      "id": "F131",
+      "verdict": "confirmed",
+      "note": "Tone.cpp lines 107-112 match."
+    },
+    {
+      "id": "F132",
+      "verdict": "confirmed",
+      "note": "wiring.c lines 42-46 match."
+    },
+    {
+      "id": "F133",
+      "verdict": "confirmed",
+      "note": "ServoTimers.h lines 41-43 match."
+    },
+    {
+      "id": "F134",
+      "verdict": "confirmed",
+      "note": "docs/readme.md second paragraph matches."
+    },
+    {
+      "id": "F135",
+      "verdict": "confirmed",
+      "note": "boards.txt lines 382-389, 413-416, 422-423 match; \"bootloader\" for 0x0036 is inferred from build.pid=0x8036 being the sketch PID."
+    },
+    {
+      "id": "F136",
+      "verdict": "confirmed",
+      "note": "Table 28-3 p.354 and Table 28-4 p.355 match."
+    },
+    {
+      "id": "F137",
+      "verdict": "confirmed",
+      "note": "Table 10-6 p.77 matches."
+    }
+  ],
+  "missing": []
+}
