@@ -228,6 +228,15 @@
       "resolved": false,
       "linkNote": "The rendered page answers HTTP 403 to scripted requests (recipe Pitfall 7), so the wording was read in the copy on GitHub: https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/configuration/interfaces.adoc (HTTP 200, 26,089 bytes; last commit to the file 55a300825f68 on 2026-11-02). Page URL per coordinator answer 7; anchor #uarts is declared in the .adoc."
     },
+    "docs-interfaces": {
+      "label": "Enable or disable SPI and I2C (interfaces.adoc, configuration page)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/configuration.html#spi",
+      "kind": "user-guide",
+      "covers": "How to turn on the SPI and I2C interfaces: the desktop's Control Centre (Interfaces tab) or raspi-config (3 Interface Options). Added by the builder in fix round 2 (2026-11-25).",
+      "resolved": false,
+      "linkNote": "The rendered page answers HTTP 403 to scripted requests (checked again 2026-11-25; recipe Pitfall 7), so the wording was read in the copy on GitHub: https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/configuration/interfaces.adoc (HTTP 200, 26,089 bytes on 2026-11-25; last commit to the file 55a300825f68 on 2026-11-02), the same file as docs-uarts. Page URL per coordinator answer 7; anchor #spi is declared in the .adoc, and the I2C section (anchor #i2c) follows it on the same page."
+    },
     "docs-config-reference": {
       "label": "Further reference (reference.adoc, configuration page)",
       "publisher": "Raspberry Pi Ltd",
@@ -2368,12 +2377,84 @@
       "source": "product-brief",
       "locator": "PDF page 5 (printed page 4), Safety warnings, last bullet",
       "quote": "While it is powered, avoid handling the printed circuit board, or handle it only by the edges, to minimise the risk of electrostatic discharge damage."
+    },
+    {
+      "id": "F256",
+      "claim": "The A/V jack is drawn as two outlines on PARTS_TOP: its body, x 50.5 to 57.5 and y 0 to 12.5, and in front of it a narrower 6.0 x 2.5 mm outline, x 51 to 57 and y -2.5 to 0, which reaches 2.5 mm past the board's bottom edge (y 0). Together they span 7.0 x 15.0 mm, centred at (54.0, 5.0).",
+      "value": "body x 50.5..57.5, y 0..12.5; front outline x 51..57, y -2.5..0; together centre (54.0, 5.0), 7.0 x 15.0",
+      "source": "mechanical-dxf",
+      "locator": "layer PARTS_TOP, LWPOLYLINE handles 2D7 (body) and 2D8 (front outline); both are open polylines whose last vertex repeats the first",
+      "quote": "2D7: (50.5, 0.0) (57.5, 0.0) (57.5, 12.5) (50.5, 12.5) (50.5, 0.0) ; 2D8: (51.0, -2.5) (57.0, -2.5) (57.0, 0.0) (51.0, 0.0) (51.0, -2.5)"
+    },
+    {
+      "id": "F257",
+      "claim": "Each USB stack is drawn as a body outline plus two front lips at the board's right edge, and one lip of each stack is a separate polyline. With both lips, USB3 spans y 19.75 to 34.25 (centre 27.0) and USB2 y 1.65 to 16.35 (centre 9.0), the centres the drawing prints (F221).",
+      "value": "USB3 body x 70.5..88.0, y 20.43..33.57, lips x 87.7..88.0 to y 19.75 and 34.25, centre (79.25, 27.0), 17.5 x 14.5; USB2 body x 70.3..88.0, y 2.43..15.57, lips x 87.5..88.0 to y 1.65 and 16.35, centre (79.15, 9.0), 17.7 x 14.7",
+      "source": "mechanical-dxf",
+      "locator": "layer PARTS_TOP, open LWPOLYLINEs: USB3 handles A4 (body and upper lip) and A5 (lower lip); USB2 handles 348 (body and lower lip) and 349 (upper lip)",
+      "quote": "A4: (88.0, 33.57) (88.0, 20.43) (70.5, 20.43) (70.5, 33.57) (88.0, 33.57) (88.0, 34.25) (87.7, 34.25) (87.7, 33.57) ; A5: (88.0, 20.43) (88.0, 19.75) (87.7, 19.75) (87.7, 20.43) ; 348: (88.0, 2.43) (70.3, 2.43) (70.3, 15.57) (88.0, 15.57) (88.0, 1.65) (87.5, 1.65) (87.5, 2.43) ; 349: (88.0, 15.57) (88.0, 16.35) (87.5, 16.35) (87.5, 15.57)"
+    },
+    {
+      "id": "F258",
+      "claim": "The datasheet's feature list says the board supports dual HDMI display output up to 4Kp60, and that its two micro-HDMI ports support dual displays up to 4Kp60 resolution.",
+      "value": "two displays at up to 4Kp60 (sections 2.1 and 2.2)",
+      "source": "datasheet",
+      "locator": "PDF page 7 (printed page 6), section 2 \"Features\": 2.1 Hardware, sixth bullet; 2.2 Interfaces, fourth bullet",
+      "quote": "Supports dual HDMI display output up to 4Kp60 ; 2x micro-HDMI ports supporting dual displays up to 4Kp60 resolution"
+    },
+    {
+      "id": "F259",
+      "claim": "Turning SPI on, in the desktop's Control Centre (Interfaces tab) or in raspi-config (3 Interface Options > I4 SPI), turns on the SPI interface and loads the SPI kernel module at boot.",
+      "value": "Control Centre > Interfaces > SPI; raspi-config 3 Interface Options > I4 SPI",
+      "source": "docs-interfaces",
+      "locator": "interfaces.adoc lines 98-119, section \"Enable or disable SPI\" (anchor spi)",
+      "quote": "Enabling SPI (Serial Peripheral Interface) allows your Raspberry Pi to communicate with compatible devices using a high-speed synchronous protocol. Specifically, enabling SPI does two things: / * Turns on the SPI interface on your Raspberry Pi. / * Loads the SPI kernel module at boot so that connected devices can communicate. / You can enable SPI from the desktop and using the interactive `raspi-config` TUI. / . Select the Raspberry Pi icon in the top-left corner of the system tray and then go to *Preferences > Control Centre*. / . Open the *Interfaces* tab in the left-side menu. / . Use the toggle next to *SPI* to turn it on or off. / . Use the keyboard to navigate to and select `3 Interface Options > I4 SPI`."
+    },
+    {
+      "id": "F260",
+      "claim": "Turning I2C on, in the desktop's Control Centre (Interfaces tab) or in raspi-config (3 Interface Options > I5 I2C), turns on the I2C interface and loads the I2C kernel module at boot.",
+      "value": "Control Centre > Interfaces > I2C; raspi-config 3 Interface Options > I5 I2C",
+      "source": "docs-interfaces",
+      "locator": "interfaces.adoc lines 121-142, section \"Enable or disable I2C\" (anchor i2c)",
+      "quote": "Enabling I2C (Inter-Integrated Circuit) allows your Raspberry Pi to communicate with low-speed peripherals, such as sensors and real-time clocks. Specifically, enabling I2C does two things: / * Turns on the I2C interface on your Raspberry Pi. / * Loads the I2C kernel module at boot so that connected devices can communicate. / You can enable I2C from the desktop and using the interactive `raspi-config` TUI. / . Open the *Interfaces* tab in the left-side menu. / . Use the toggle next to *I2C* to turn it on or off. / . Use the keyboard to navigate to and select `3 Interface Options > I5 I2C`."
+    },
+    {
+      "id": "F261",
+      "claim": "SPI0 is disabled by default; raspi-config, or a dtparam=spi=on line that is not commented out in /boot/firmware/config.txt, enables it.",
+      "value": "SPI0 off by default; raspi-config or dtparam=spi=on",
+      "source": "docs-spi",
+      "locator": "spi-bus-on-raspberry-pi.adoc line 363, section \"Linux driver\"",
+      "quote": "SPI0 is disabled by default. To enable it, use xref:configuration.adoc#raspi-config[raspi-config], or ensure the line `dtparam=spi=on` is not commented out in xref:config_txt.adoc#what-is-config-txt[`/boot/firmware/config.txt`]."
+    },
+    {
+      "id": "F262",
+      "claim": "The safe current is the most current that can be drawn from (sourced) or sunk into a GPIO pin without damaging the device, whatever the drive setting, and a separate limit applies to the total across all GPIO pins.",
+      "value": "safe current covers sourcing and sinking; per-pin and total limits",
+      "source": "docs-gpio-pads",
+      "locator": "gpio-pad-controls.adoc line 64, section \"Safe current\" (the table under it is F155)",
+      "quote": "The safe current is the maximum current you can draw from (source) or sink into a GPIO pin without damaging the device, regardless of the drive strength setting. There's also a limit on the total current across all GPIO pins combined. Stay within both limits."
+    },
+    {
+      "id": "F263",
+      "claim": "The PCN 30 board photo shows a green board with white printed text, and gold-coloured rings round the mounting holes and round J2's three plated holes.",
+      "value": "green board; white print; gold-coloured hole rings",
+      "source": "pcn-30",
+      "locator": "PDF page 6 (printed page 5) board photo, top-left corner (read from a 2x raster)",
+      "quote": "(photo: green board; white silk text \"GPIO\", \"Raspberry Pi 4 Model B\", \"DISPLAY\", \"RUN GLOBAL_EN J2\"; gold-coloured rings round the mounting holes and round J2's three plated holes)"
+    },
+    {
+      "id": "F264",
+      "claim": "The datasheet lists up to two PWM channels among the interface options of the 28 user GPIO pins.",
+      "value": "up to 2 PWM channels",
+      "source": "datasheet",
+      "locator": "PDF page 7 (printed page 6), section 2.2 \"Interfaces\", list under \"28x user GPIO\" (the same line as alsoWorthKnowing 15)",
+      "quote": "28x user GPIO supporting various interface options: ... – Up to 2x PWM channels"
     }
   ],
   "conflictsBetweenSources": [
     "CPU clock: product-brief (page 3, Processor row) \"SoC @ 1.8GHz\" and docs-sbc-models (sbc-models.adoc line 139, 165) \"1.8 GHz\" against datasheet (page 7, 2.1) \"running at 1.5GHz\" and docs-bcm2711 (bcm2711.adoc lines 5, 9) \"up to 1.5 GHz\" / \"@ 1.5 GHz\". docs-overclocking (overclocking.adoc lines 113-123) explains part of it: default arm_freq is 1500 on \"Pi 4B <= R1.3\" and \"1500 or 1800 if `arm_boost`=1\" on \"Pi 4B R1.4\", with no column for 1.5. The page follows the brief (the recipe makes the brief the identity authority; it is also the newest dated document) and should show this disagreement.",
     "RAM options: product-brief (page 3) \"1GB, 2GB, 3GB, 4GB or 8GB\" and docs-sbc-models (line 168) \"1, 2, 3, 4, or 8 GB\" against datasheet introduction (page 6) \"1, 2, 4, or 8 gigabytes\" and datasheet 2.1 (page 7) \"1, 2 and 4 Gigabyte LPDDR4 RAM options\"; docs-revision-codes has no 3 GB and no 1 GB rev 1.2/1.4/1.5 rows while pcn-rev9 lists 1 GB at rev 1.5, pcn-34 covers 1 GB R11 boards and pcn-30 lists a 3 GB part (Rayson RS768M32LP4D2BDS-46BT). The page follows the brief (identity authority, newest).",
-    "Dual 4K: product-brief \"2 × micro HDMI ports (up to 4Kp60 supported)\" and datasheet 5.4 \"both of which support ... up to 4Kp60\" against docs-sbc-models lines 145 and 205 \"two 4K displays at 30 Hz or one 4K display at 60 Hz\". The brief does not say both at once; the page follows the brief and shows the models-page limit as the disagreement (README rule 3: newer dated document; the brief is October 2026).",
+    "Dual 4K: product-brief \"2 × micro HDMI ports (up to 4Kp60 supported)\" and datasheet 5.4 \"both of which support ... up to 4Kp60\" against docs-sbc-models lines 145 and 205 \"two 4K displays at 30 Hz or one 4K display at 60 Hz\". The brief does not say both at once; the page follows the brief and shows the models-page limit as the disagreement (README rule 3: newer dated document; the brief is October 2026). Builder note, fix round 2 (2026-11-25): the datasheet's feature list does say two displays at once, \"Supports dual HDMI display output up to 4Kp60\" and \"2x micro-HDMI ports supporting dual displays up to 4Kp60 resolution\" (F258, sections 2.1 and 2.2), so the datasheet and the models page disagree directly. The second-pass note on F186 found the models page newer than the brief. The page shows the models page's 30 Hz for two displays as the safer value (README rule 3, limits) and gives the datasheet's claim under \"Where sources disagree\".",
     "RAM speed: docs-sbc-models line 141 and 168 \"LPDDR4 ... 3200 MHz\" against docs-bcm2711 line 11 \"LPDDR4-2400\". The brief gives no speed. README rule 3 (newer: sbc-models.adoc last changed 2026-10-12, bcm2711.adoc 2026-06-17) favours 3200 MHz; simplest is to leave RAM speed off the page.",
     "USB current: datasheet 5.3 \"approximately 1.1A in aggregate over the four sockets\" against docs-power-supplies line 75 \"1.2A\" maximum total USB peripheral current. Limits rule (README 3): the lower 1.1 A goes in the limits table; 1.2 A goes under \"Where sources disagree\".",
     "Supply voltage and current: product-brief page 3 \"5V DC via USB-C connector (minimum 3A)\" and datasheet 4.1 \"5V at 3A\" against docs-power-supplies line 3 \"All models require a 5.1V supply\" and line 74 \"3.0A\"; the brief's own safety page says \"5V/3A DC or 5.1V/3A DC minimum\". The recipe makes the brief the authority for input power: the page says 5 V, at least 3 A, and shows the 5.1 V wording here.",
@@ -2388,7 +2469,7 @@
     "PCN cross-reference: pcn-45 page 5 sends readers to \"PCN 46, Raspberry Pi 4 Model B, Alternative sources of RAM\", but the RAM PCN in the Pi 4 PCN category is PCN 30 (RP-008919-PC). Use PCN 30.",
     "PCN 30 dates: page 3 version history gives release 4 as \"30 Apr 2026\" and page 4 notification table as \"30 Aug 2026\"; page 5 says \"The new devices will start to be used from Jan 2026\" while its transition table gives release 1 as \"Jan 2025\". No page fact depends on these dates.",
     "PoE wording: docs-sbc-models lines 196 and 199 speak of a \"PoE+ HAT\" for the Pi 4B, while docs-power-supplies line 24 says the Pi 4B jack supports IEEE 802.3af PoE and line 26 recommends the PoE HAT for PoE models and the PoE+ HAT for PoE+ models; product-brief says \"requires separate PoE HAT\". Both HAT briefs fit the Pi 4: poe-hat-brief page 2 \"for the Raspberry Pi 3 Model B+ (and later boards)\", 802.3af (page 3); poe-plus-hat-brief page 2 \"including Raspberry Pi 3B+ and Raspberry Pi 4\", 802.3at (page 3). The page should say \"a PoE HAT\" (brief, identity authority) and may name both HATs in the J14 part text.",
-    "USB socket positions: mechanical-drawing dimensions the USB stack centres at 27 and 9 mm from the bottom edge, while the DXF PARTS_TOP outline bounding boxes centre at y 27.34 (USB3) and 8.61 (USB2) because the outlines include flanges. The recipe makes the DXF (through the position tool) the position authority; the difference is under 0.4 mm.",
+    "USB socket positions: mechanical-drawing dimensions the USB stack centres at 27 and 9 mm from the bottom edge, while the DXF PARTS_TOP outline bounding boxes centre at y 27.34 (USB3) and 8.61 (USB2) because the outlines include flanges. The recipe makes the DXF (through the position tool) the position authority; the difference is under 0.4 mm. Builder note, fix rounds 1 and 2 (2026-11-25): each stack is drawn as two open polylines, the body with one front lip and the other lip on its own (F257). Counted together they centre at y 27.0 (USB3) and 9.0 (USB2), the drawing's figures, so the DXF and the drawing agree. The USB centres in F217 are those of one polyline each; the page uses F257 and shows no conflict here.",
     "UART pins in code: dts-pi4 lines 264-269 give uart1 the pin group uart1_gpio14 (GPIO 14, 15 ALT5 per dts-bcm283x lines 278-281), but the downstream section (lines 319-321, 421-425) replaces it with uart1_pins, which lists no pins. docs-uarts lines 244-247 put the primary UART (UART1 on the Pi 4) on GPIO 14/15, pins 8/10. Default bus pins in `buses` follow the docs and the upstream DTS group; both say 14/15."
   ],
   "alsoWorthKnowing": [
@@ -2450,7 +2531,7 @@
     "Answer 6 (PMIC): no PCN text says the DA9090 uses U2's place, and the DXF names no U2. Two PCN photos bear on it: the pcn-rev9 photos show the old PMIC and the DA9090 in the same spot beside the PWR silk (F29), and the PCN 30 production photo shows the DA9090 marking on the DXF's unnamed 5 x 5 outline at (9.9, 12.2) (F243). Whether photos count as \"a PCN says\" is for the coordinator. Until it rules, leave the PMIC out and say so in modelNote.",
     "Naming chips at places (recipe step 14, \"Name a chip only where a source ties that name to that place\"): SoC at (29.25, 32.5) is tied by the drawing (Z=2.4, dimensions 25.75/32.5) and the pcn-30 lid photo; RAM at (44.8, 32.5) by the pcn-30 highlight; VL805 at (59.5, 24.0) by sbc-models \"behind the USB ports\" plus the pcn-30 photo marking. The shield at (12.0, 42.6) is a part with the `can` shape named \"Metal shield\" (README 4: a shield the maker's photo shows, F238; outline F217), height a labelled estimate; its text must not say what is under it (leftOut). The 6 x 6 chip at (58.5, 38.0) is tied to no name by any text (only the photo marking BCM54213PE), so it is not named; as an unnamed small chip it is left out (README 4: small support chips are left out), and the Ethernet PHY is described only in text (F177) with no shape. The 5 x 5 outline at (9.9, 12.2) near PWR is left out until the coordinator rules on Answer 6 for it (the PCN 30 photo shows the DA9090 marking there, F243).",
     "LEDs: ACT (green, D5) outline at (1.1, 11.5) under silk \"ACT\"; PWR (red, D3) at (1.1, 7.9) beside silk \"PWR\". The ACT LED is on GPIO 42 and PWR on the GPIO expander, so neither shares a header pin.",
-    "Overhang: USB stacks and RJ45 reach x = 88.0, micro-HDMI to y = -1.43, USB-C to y = -1.25, the microSD card area to x = -2.27 (bottom). Set `overhang: true` on USB, Ethernet and microSD (recipe step 15); the A/V jack outline reaches y 0.0 on PARTS_TOP.",
+    "Overhang: USB stacks and RJ45 reach x = 88.0, micro-HDMI to y = -1.43, USB-C to y = -1.25, the microSD card area to x = -2.27 (bottom). Set `overhang: true` on USB, Ethernet and microSD (recipe step 15); the A/V jack outline reaches y 0.0 on PARTS_TOP. Builder note, fix round 1 (2026-11-25): the A/V jack also has a 6.0 x 2.5 mm front outline on PARTS_TOP reaching y -2.5 (F256), so the page draws the jack with it and sets overhang on it too.",
     "Holes: four, d 2.7, centres 3.5 mm in from the edges at (3.5, 3.5), (3.5, 52.5), (61.5, 3.5), (61.5, 52.5) file frame; keep-out rings d 6.0 are not holes.",
     "Revision: name rev 1.5 (PCB R9, R11 or R13a) in `variant`; modelNote must say positions are from the rev 1.1 (PCB R4) DXF and list what changed: R5/1.2 USB-C CC fix, U4 and Q1 moved; R6/1.4 DA9121 added, AP3429KTTR-G1 removed, SD power switch; R9/1.5 DA9090 PMIC; R11 = R9 for 1/2 GB; R13a optional underside RAM site, passives moved, \"2025\" silk. No PCN reports a connector or large-chip move.",
     "Citations: docs-* sources link the rendered raspberrypi.com pages (coordinator answer 7), which refuse scripts (HTTP 403), so they carry resolved: false; the GitHub .adoc each was read from, with its commit, is in the source linkNote, and every fact locator gives the .adoc file and line. DTS citations carry the rpi-6.18.y commit in linkNote because the branch moves.",
