@@ -374,3 +374,19 @@ test('no sideways scroll and no axe violations on the fixture board', async ({ p
 
 - [ ] **Step 1:** failing tests for each rule. **Step 2:** run, expect FAIL. **Step 3:** implement. **Step 4:** `npm test`, `npm run check`, `npm run build`, `npm run test:e2e`. Expect PASS.
 - [ ] **Step 5: Commit** `feat: checks that hold for every board`.
+
+---
+
+### Task 9: Mark labels that never cover pins, and two small check fixes (after the final review's re-review)
+
+**Files:**
+- Modify: `src/lib/poster.ts`, `tests/unit/drawing-issues.ts`, `src/schema/validate.ts`, `tools/board-check.mjs`
+- Test: `tests/unit/poster.test.ts`, `tests/unit/validate.test.ts`, `tests/unit/board-tools.test.ts`
+
+**Rules:**
+- A mark label (top or underside) is placed at the first of these that overlaps no pad and no other mark label and stays on the drawing: outside the mark above it, outside below it, inside the mark at its top, inside at its bottom. Label boxes are measured with the same text-width estimate the layout already uses. If none fits, the layout keeps the first position and `drawingIssues` reports `label of <header id> covers pins; shorten the header's label`. Labels may overlap parts (the part outlines stay readable under text).
+- `inside` (validate.ts) accepts points within 1e-6 mm of an edge, so rounding (25.400000000000002 against 25.4) never fails a shape that touches the edge.
+- `board:check`'s lock path comes from `BX_CHECK_LOCK` (default `.board-check/.lock`), and the tests use a temporary path. The lock holds the process id; a lock whose process no longer runs is taken over with a warning.
+
+- [ ] **Step 1:** failing tests: the wip Teensy 4.0 layout (copy its board.json into a fixture under `tests/fixtures/boards/zz-test-crowded/` with id renamed and `provenance` kept valid) has no label covering a pad; a label that cannot fit is reported; the 25.400000000000002 corner passes; a stale lock is taken over; the tests never touch the real lock. **Step 2:** run, expect FAIL. **Step 3:** implement. **Step 4:** `npm test`, `npm run check`, `npm run build`, `npm run test:e2e`; then every `wip/boards/*/board.json` through `npm run board:validate -- <id> --dir wip/boards/<id>` (report the results, never edit wip).
+- [ ] **Step 5: Commit** `fix: mark labels never cover pins`.
