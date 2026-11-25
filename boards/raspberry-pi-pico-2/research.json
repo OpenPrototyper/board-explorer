@@ -1596,7 +1596,7 @@
       "value": "GPIO23 -> U2 PS (pin 7), R8 100K pull-down, TP4.",
       "source": "pico2-datasheet",
       "locator": "p. 15 section 5.4 Powerchain",
-      "quote": "GPIO23 controls the RT6150 PS (Power Save) pin. When PS is low (the default on Pico 2) the regulator is in Pulse Frequency Modulation mode ... Setting PS high forces the regulator into Pulse Width Modulation (PWM) mode."
+      "quote": "GPIO23 controls the RT6150 PS (Power Save) pin. When PS is low (the default on Pico 2) the regulator is in Pulse Frequency Modulation mode, which, at light loads, saves considerable power by only turning on the switching MOSFETs occasionally to keep the output capacitor topped up. Setting PS high forces the regulator into Pulse Width Modulation (PWM) mode. PWM mode forces the SMPS to switch continuously, which reduces the output ripple considerably at light loads (which can be good for some use cases) but at the expense of much worse efficiency."
     },
     {
       "id": "F182",
@@ -1949,6 +1949,30 @@
       "source": "rp2350-datasheet",
       "locator": "p. 17 section 1.2.2 Pin descriptions, Table 2, row RUN (PDF page 18)",
       "quote": "Global asynchronous reset pin, which has an internal (on-chip) pull-up resistor to IOVDD of about 50 kΩ. Reset when driven low, run when driven high. If no external reset is required, this pin can left floating, or be tied directly to IOVDD."
+    },
+    {
+      "id": "F226",
+      "claim": "Going beyond the RP2350's absolute maximum ratings in Table 1680 (F149), which cover the standard pins (GPIO26 to GPIO29) and the fault-tolerant pins (GPIO0 to GPIO25) and so every header GPIO (F107), can cause permanent damage to the chip.",
+      "value": "Beyond the absolute maximum ratings: can cause permanent damage. Stress ratings only, not operating conditions.",
+      "source": "rp2350-datasheet",
+      "locator": "Section 14.9.1 Absolute maximum ratings, the two sentences directly above the Table 1680 'Absolute maximum ratings' caption (printed p. 1335, PDF page 1336)",
+      "quote": "Stresses beyond the absolute maximum ratings listed in the following table can cause permanent damage to the device. These are stress ratings only and do not refer to the functional operation of the device."
+    },
+    {
+      "id": "F227",
+      "claim": "For much better ADC performance, a 3.0 V shunt reference such as an LM4040 can be connected from ADC_VREF (pin 35) to ground; the ADC range is then 0 V to 3.0 V instead of 0 V to 3.3 V, and the reference draws about 1.5 mA all the time through the board's 200 Ohm filter resistor from 3.3 V.",
+      "value": "External 3.0 V shunt reference on ADC_VREF: range 0 to 3.0 V; about 1.5 mA continuous through the 200 Ohm resistor ((3.3 V - 3.0 V) / 200).",
+      "source": "pico2-datasheet",
+      "locator": "p. 14 section 5.3 Using the ADC, the paragraph after the ADC-offset paragraph (PDF page 15)",
+      "quote": "For much improved ADC performance, an external 3.0 V shunt reference, such as LM4040, can be connected from the ADC_VREF pin to ground. Note that if doing this the ADC range is limited to 0-3.0 V signals (rather than 0-3.3 V), and the shunt reference will draw continuous current through the 200 Ω filter resistor (3.3 V-3.0 V)/200 = ~1.5 mA."
+    },
+    {
+      "id": "F228",
+      "claim": "The RP2350's ADC has been qualified only with 3.0 V or 3.3 V as its supply, though it should work down to about 2 V; to power the ADC from a separate voltage, R7 (the resistor from 3.3 V to ADC_VREF, F183) can be removed.",
+      "value": "ADC qualified at 3.0 V and 3.3 V only; should work down to about 2 V; remove R7 to isolate ADC_VREF.",
+      "source": "pico2-datasheet",
+      "locator": "p. 14 section 5.3 Using the ADC, last two sentences of the section (PDF page 15)",
+      "quote": "Finally, R7 can be relatively easily removed if a user wants to isolate ADC_VREF and do their own thing with the ADC voltage, for example powering it from an entirely separate voltage (e.g. 2.5 V). Note that the ADC on RP2350 has only been qualified at 3.0/3.3 V but should work down to about 2 V."
     }
   ],
   "conflictsBetweenSources": [
@@ -1968,7 +1992,9 @@
     "Pin functions shown. pico2-datasheet Figure 2 and pico2-pinout show only some functions (for example GP20: \"I2C0 SDA\" only; GP26: \"ADC0\", \"I2C1 SDA\" only), while rp2350-datasheet Table 3 lists HSTX (F0, GP12-19), SPI, UART (including CTS/RTS and a second TX/RX in F11), I2C, PWM, SIO, PIO0-2, trace, QMI CS1n, clock and USB functions for every GPIO. A difference in completeness, not a contradiction; the page takes functions from Table 3 as the recipe says.",
     "Board thickness. pico2-datasheet section 3 and p. 3: \"1 mm thick PCB\". pico2-step: PCB solid 0.91 mm (z 0 to 0.91), soldermask to z 0.96 and silkscreen to z 0.99, where the part bodies start. The page follows the datasheet (recipe: 'PCB 1 mm thick (the datasheet's value, not the STEP's)').",
     "Part numbers of L1, L2 and D2. pico2-datasheet Appendix B schematic gives values only: \"L1 2u2\", \"L2 3u3\", \"D2 Green\". pico2-step names the models \"bourns_srn2512-2r2mh\", \"abracon_aota-b201610s3r3-101-t\" and \"avago_qsme-c194\". The recipe forbids part numbers from STEP model names and no BOM is published for the Pico 2, so the page gives value and function only for these three parts.",
-    "Clock wording. pico2-datasheet p. 4: \"at up to 150 MHz\"; rp2350-datasheet p. 13: \"Dual Cortex-M33 or Hazard3 processors at 150 MHz\"; pico2-product-brief p. 3: \"@ 150MHz\"; pico-sdk-platform-defs line 123: default SYS_CLK_HZ 150000000. All agree on 150 MHz; the page says 'up to 150 MHz' (board datasheet)."
+    "Clock wording. pico2-datasheet p. 4: \"at up to 150 MHz\"; rp2350-datasheet p. 13: \"Dual Cortex-M33 or Hazard3 processors at 150 MHz\"; pico2-product-brief p. 3: \"@ 150MHz\"; pico-sdk-platform-defs line 123: default SYS_CLK_HZ 150000000. All agree on 150 MHz; the page says 'up to 150 MHz' (board datasheet).",
+    "ADC_VREF voltage (fix round 1, finding 1). rp2350-datasheet Table 1688 (printed pp. 1340-1341, F158) gives the ADC supply ADC_AVDD \"1.62 | 3.3 | 3.63 | V\" with note c \"ADC performance will be compromised at voltages below 2.97V\". pico2-datasheet p. 14 section 5.3 (F228): \"the ADC on RP2350 has only been qualified at 3.0/3.3 V but should work down to about 2 V\"; the reference it suggests is a 3.0 V shunt reference (F227); ADC_VREF is fed from 3V3 through R7 200 Ohm and reaches ADC_AVDD through R9 1 Ohm (F183). The page follows the board datasheet, the narrower guidance (README rule 3): 3.0 V or 3.3 V on ADC_VREF. The 1.62 V to 3.63 V range appears only in this conflict.",
+    "Highest voltage on GP26 to GP28 (fix round 1, finding 2). pico2-datasheet p. 14 section 5.2 (F137): \"the input voltage must not exceed IOVDD plus about 300 mV\", 3.6 V with the board's 3.3 V supply. rp2350-datasheet Table 1680 (F149): \"Voltage at IO (Standard) | VPIN | | −0.5 | IOVDD + 0.5 | V\", 3.8 V at 3.3 V by arithmetic. The page's absolute-maximum row follows the lower value (README rule 3, limits: the safer value wins); it keeps rp2350-datasheet for the −0.5 V minimum."
   ],
   "alsoWorthKnowing": [
     "Test points TP1 to TP7 are on the underside (left out of the page by decision): TP1 ground, TP2 USB DM, TP3 USB DP, TP4 GPIO23/SMPS PS pin (do not use), TP5 GPIO25/LED (not recommended), TP6 BOOTSEL, TP7 1V1 (do not use). Source pico2-datasheet p. 9: \"TP6 can be used to drive the system into mass-storage USB programming mode (by shorting it low at power-up).\" TP7 is new on Pico 2 (the core supply made by the RP2350's own regulator).",
@@ -2939,7 +2965,7 @@
     {
       "id": "F181",
       "verdict": "confirmed",
-      "note": "Read from Appendix B rendered at 450 to 600 dpi; part number, value and connections match the claim."
+      "note": "Fix round 2 (review finding 7): the earlier note here ('Read from Appendix B rendered at 450 to 600 dpi; part number, value and connections match the claim') was the schematic facts' note and did not describe this section 5.4 prose fact, and the quote cut out (with '...') the words that carry the claim. The quote now gives the four sentences in full. The builder re-read them in a fresh copy of pico2-datasheet release 5 (3,016,817 bytes, SHA-256 cbcfaf88...f675, the same file as on 2026-11-24) with pymupdf, PDF page 16 (printed 15), section 5.4: word for word. They support the claim: PS low, the default, is PFM mode, which saves considerable power at light loads; PS high is PWM mode, which reduces the output ripple considerably at light loads at the expense of much worse efficiency. The value's schematic connections were read from Appendix B (PDF page 21) at 600 dpi: GPIO23 goes to U2 PS (pin 7), to TP4 and through R8 100K to ground; the schematic's note beside U2 reads 'PS=0: PFM mode (default, best efficiency) / PS=1: PWM mode (improved ripple but much worse efficiency at light loads)'. Not yet read by the second reader."
     },
     {
       "id": "F182",
@@ -3160,6 +3186,21 @@
       "id": "F225",
       "verdict": "confirmed",
       "note": "Recheck (correction round 1): rp2350-datasheet p. 17 (PDF page 18), section 1.2.2 Table 2 (table starts on p. 16), RUN row matches the quote word for word, including the source's 'can left floating'. IOVDD as the 3.3 V rail on this board is backed by F167's quote ('fixed 3.3 V output for the RP2350 device and its IO')."
+    },
+    {
+      "id": "F226",
+      "verdict": "confirmed",
+      "note": "Fix round 1 (new fact, at the reviewer's request, finding 4): the reviewer quoted the first sentence from RP2350 datasheet 14.9.1. The builder re-read it in a fresh copy (release 9, build date 19/11/2026, build version f6dffdf503a8, 11,097,563 bytes, the size this file's source entry records) with pymupdf: both sentences match word for word, directly above the Table 1680 caption on PDF page 1336 (printed 1335). Table 1680's rows are 'Voltage at IO (Standard)' and 'Voltage at IO (FT)', and F107 types GPIO0 to GPIO25 as FT and GPIO26 to GPIO29 as standard, so the table covers every header GPIO. Fix round 2: the fix round 2 reviewer read it in a fresh download of rp2350-datasheet RP-008373-DS (11,097,563 bytes), PDF page 1336, section 14.9.1, and it matches word for word (review finding 8). Not yet marked read by the second reader: the reviewer left that to the coordinator."
+    },
+    {
+      "id": "F227",
+      "verdict": "confirmed",
+      "note": "Fix round 1 (new fact, for finding 1; the same sentence was only in alsoWorthKnowing[3]): the builder re-read it in the round 1 copy of pico2-datasheet release 5 (3,016,817 bytes, SHA-256 cbcfaf88...f675, the same file as on 2026-11-24) with pymupdf, PDF page 15, section 5.3: matches word for word. Fix round 2: the fix round 2 reviewer read it in a fresh download of pico2-datasheet RP-008299-DS (3,016,817 bytes, SHA-256 cbcfaf88...), PDF page 15, section 5.3, and it matches word for word (review finding 8). Not yet marked read by the second reader: the reviewer left that to the coordinator."
+    },
+    {
+      "id": "F228",
+      "verdict": "confirmed",
+      "note": "Fix round 1 (new fact, for finding 1; the second sentence was only in alsoWorthKnowing[4]): same copy and page as F227; both sentences match word for word and end section 5.3. R7 is the 200 Ohm resistor from 3V3 to ADC_VREF in the schematic (F183). Fix round 2: the fix round 2 reviewer read it in a fresh download of pico2-datasheet RP-008299-DS (3,016,817 bytes, SHA-256 cbcfaf88...), PDF page 15, section 5.3, and it matches word for word (review finding 8). Not yet marked read by the second reader: the reviewer left that to the coordinator."
     }
   ],
   "missing": []
