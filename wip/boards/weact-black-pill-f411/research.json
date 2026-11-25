@@ -1,0 +1,2863 @@
+{
+ "board": "weact-black-pill-f411",
+ "checkedOn": "2026-11-24",
+ "about": "Research file for WeAct Studio's STM32F4x1 MiniF4 core board ('Black Pill') in hardware version V3.1 with the STM32F411CEU6, as sold with its headers loose, with every source opened on 2026-11-24 and the quote behind each fact.",
+ "sources": {
+  "weact-readme": {
+   "label": "WeAct Studio STM32F4x1 MiniF4 README (repository main page)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/README.md",
+   "kind": "product-page",
+   "covers": "Product name, chip variants and sale status, clock/ROM/RAM table, crystals, three keys on V3.1, Arduino core named (stm32duino), packaging photo, statement on boards without the WeAct logo and version, HID bootloader and ISP (BOOT0) procedures, gold (immersion gold) finish.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200 (235,541 bytes); raw README.md HTTP 200, 4,475 bytes, 117 lines, branch master. Line numbers below are raw README.md lines."
+  },
+  "weact-hardware-notes": {
+   "label": "WeAct MiniSTM32F4x1 Hardware release notes (Hardware/README.md)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/README.md",
+   "kind": "user-guide",
+   "covers": "Revision history V1.2 to V3.1: LDO ME6231A33M3G and USB-C 5 V output pad (V3.1), KEY 330R and D4 B5819WS (V3.0, V2.2), flash MISO moves (V2.0, V2.1), 1.6 mm board (V2.0), user KEY on PA0 (V1.3), BOOT jumper to button (V1.2).",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw Hardware/README.md HTTP 200, 1,820 bytes, 50 lines."
+  },
+  "weact-repo": {
+   "label": "WeActStudio/WeActStudio.MiniSTM32F4x1 repository file listing",
+   "publisher": "WeAct Studio (GitHub)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1",
+   "kind": "repository",
+   "covers": "Which files exist (Hardware/ V3.1 Board Shape PDF, SchDoc PDF, 3D STEP, Altium IntLib; Hardware/legacy version V1.3-V3.0; Datasheet/; General document/; images/) and that the repository root has no LICENSE file.",
+   "resolved": true,
+   "linkNote": "Tree pages HTTP 200 for the root, Hardware, Hardware/legacy version, Datasheet, General document, images, Soft, SDK (default branch master). Root lists: Datasheet, General document, Hardware, SDK, Soft, images, .gitattributes, .gitignore, README-zh.md, README.md."
+  },
+  "weact-hid-bootloader": {
+   "label": "WeAct HID bootloader README (Soft/WeAct_HID_FW_Bootloader/README.md)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Soft/WeAct_HID_FW_Bootloader/README.md",
+   "kind": "user-guide",
+   "covers": "How KEY and the C13 LED are used to enter and leave WeAct's HID bootloader; bootloader at 0x8000000 (16 KB), application at 0x8004000.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw file HTTP 200, 2,180 bytes."
+  },
+  "st-stm32f411-datasheet": {
+   "label": "STM32F411xC/xE datasheet, DocID026289 Rev 7 (December 2017), copy in WeAct's repository",
+   "publisher": "STMicroelectronics (file hosted by WeAct Studio)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Datasheet/STM32F411CEU6_Datasheet.pdf",
+   "kind": "datasheet",
+   "covers": "Chip features (Cortex-M4F, 100 MHz, 512 KB flash, 128 KB SRAM, 12-bit ADC, USB OTG FS), Table 7 I/O legend (FT, TC), Table 8 pin definitions with alternate functions (UFQFPN48 column), note 2 on PC13-PC15, note 3 on PC13 and PC14, note 4 on FT pins, section 3.11 EXTI, 3.13 boot modes, Table 11 and 12 absolute maximum, Table 14 operating conditions, Table 53 and 54 I/O characteristics, Table 65 ADC, Table 87 ordering code.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PDF HTTP 200, 2,127,027 bytes, 149 pages, metadata Revision 7, footer 'December 2017 DocID026289 Rev 7'. ST's own copy (www.st.com/resource/en/datasheet/stm32f411ce.pdf) and product page timed out three times today (urllib twice, context fetch once), so the current revision could not be checked. Page numbers are the printed n/149 numbers."
+  },
+  "st-rm0383": {
+   "label": "STM32F411xC/E reference manual RM0383 Rev 3 (November 2018), copy in WeAct's repository",
+   "publisher": "STMicroelectronics (file hosted by WeAct Studio)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Datasheet/STM32F411CEU6_ReferenceManual.pdf",
+   "kind": "reference",
+   "covers": "Table 2 boot modes and BOOT1 sampling (p. 41), debug pin states after reset (section 8.3.1, p. 147), external interrupt line mapping (section 10.2.5, Figure 30, p. 207), SWJ debug port pins after reset and their release as GPIO (section 23.4.2, Table 135, p. 810).",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PDF HTTP 200, 10,188,357 bytes, 844 pages, metadata RM0383 Revision 3, footer 'November 2018 RM0383 Rev 3'."
+  },
+  "st-an2606": {
+   "label": "AN2606 STM32 microcontroller system memory boot mode, Rev 40 (October 2019), copy in WeAct's repository",
+   "publisher": "STMicroelectronics (file hosted by WeAct Studio)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/General%20document/AN2606%20STM32%20microcontroller%20system%20memory%20boot%20mode.pdf",
+   "kind": "reference",
+   "covers": "Bootloader activation pattern 1 (Boot0 = 1, Boot1 = 0) used by the STM32F411 (p. 22, p. 127); pins used by the F411 system bootloader (USART1 PA9/PA10, DFU PA11/PA12, HSE 4-26 MHz for DFU) (pp. 127-130); hardware connection requirements: keep unused bootloader RX pins at a known level, no USB host on the USB port during the selection phase when another interface (USART, I2C, SPI) is to be used (section 4.3, p. 33).",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PDF HTTP 200, 4,212,768 bytes, 335 pages, footer 'October 2019 AN2606 Rev 40'."
+  },
+  "microne-me6231": {
+   "label": "ME6231 LDO regulator datasheet V03, copy in WeAct's repository (Datasheet/ME6231A33M3G.PDF)",
+   "publisher": "Microne (Nanjing Micro One Electronics), file hosted by WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Datasheet/ME6231A33M3G.PDF",
+   "kind": "datasheet",
+   "covers": "The 3.3 V regulator's maximum output current, input voltage range, absolute maximum ratings and SOT23-3 pin order.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PDF HTTP 200, 663,160 bytes, 11 pages, header 'V03 www.microne.com.cn'. Microne's own site was not tried (the pilot found it unreachable); this is Microne's document as WeAct ships it."
+  },
+  "weact-v31-schematic": {
+   "label": "MiniF4x1Cx V3.1 schematic (Hardware/MiniF4x1Cx_V31 SchDoc.pdf)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/MiniF4x1Cx_V31%20SchDoc.pdf",
+   "kind": "schematic",
+   "covers": "Header symbols P1 and P2 (Header 20) and P3 (Header 4H, SWD) with nets; every part and value: U1 STM32F4X1CXU6, U2 SOT23-3 LDO, U3 W25QxxJVSSIQ (buy and solder yourself), J1 USB type C, D1 BAT54C, D2 BLUE LED, D3 RED LED, D4, SB1, SW1 (KEY), SW2 (BOOT0), SW3 (reset), Y1 32.768K, Y2 25MHZ, L1, R1-R8; title block MiniF4 V3.1.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PDF HTTP 200, 190,443 bytes, 1 page (A3, 842 x 595 pt), Altium, created 2021-04-17. Read with pymupdf words plus rendered crops; Altium's hidden pin words (PIP101...) give each header pin's position."
+  },
+  "weact-v30-schematic": {
+   "label": "MiniF4x1Cx V3.0 schematic (Hardware/legacy version/MiniF4x1Cx_V30 SchDoc.pdf)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/legacy%20version/MiniF4x1Cx_V30%20SchDoc.pdf",
+   "kind": "schematic",
+   "covers": "Previous revision: revision notes printed on the sheet (V1.1 pin 18 GND to 5V, V1.2 BOOT1 10K pull-down, V1.3 KEY, V2.0-V2.2 flash MISO and D4, V3.0 R1 330R); V3.0 LDO (5-pin with EN and EP), LED resistor 1K.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PDF HTTP 200, 267,082 bytes, 1 page, Altium, created 2020-03-10."
+  },
+  "weact-legacy-schematics": {
+   "label": "Legacy schematics V2.2, V2.1, V2.0, V1.3 (Hardware/legacy version/)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/tree/master/Hardware/legacy%20version",
+   "kind": "schematic",
+   "covers": "Header nets and flash wiring in older revisions (compared with V3.1).",
+   "resolved": true,
+   "linkNote": "Folder HTTP 200; MiniF4x1Cx_V22, V21, V20, V13 SchDoc.pdf each HTTP 200, 1 page, Altium (created 2020-02-29, 2020-01-13, 2019-11-22, 2019-09-14)."
+  },
+  "weact-v31-board-shape": {
+   "label": "MiniF4x1Cx V3.1 Board Shape drawing (Hardware/MiniF4x1Cx_V31 Board Shape 外形.pdf)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/MiniF4x1Cx_V31%20Board%20Shape%20%E5%A4%96%E5%BD%A2.pdf",
+   "kind": "dimensions",
+   "covers": "Page 1: vector top view with outline, drill holes, dimensions 52.81 mm, 20.78 mm, 15.22 mm, every pad, silkscreen pin labels, buttons, LEDs, SWD header; Altium's hidden pad names (PAP101 ... PAP304, PASW101 ...) sit on each pad. Page 2: rendered top view. Page 3: rendered bottom view (V3.1, WeAct Studio logo, empty U3 SOIC-8 footprint).",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PDF HTTP 200, 1,021,804 bytes, 3 pages (842 x 595 pt), Altium, created 2021-04-21. Page 1 has 656 vector drawings and only hidden designator words; pages 2 and 3 are single images. Read by rendering (pymupdf zoom 1.6) and by vector extraction."
+  },
+  "weact-v30-board-shape": {
+   "label": "MiniF4x1Cx V3.0 Board Shape drawing (Hardware/legacy version/MiniF4x1Cx_V30 Board Shape 外形.pdf)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/legacy%20version/MiniF4x1Cx_V30%20Board%20Shape%20%E5%A4%96%E5%BD%A2.pdf",
+   "kind": "dimensions",
+   "covers": "Previous revision drawing: dimensions printed 52.38 mm, 20.78 mm and 599 mil (the same picture is images/STM32F4x1_V30_BoardShape.png shown in Hardware/README.md).",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PDF HTTP 200, 1,017,195 bytes, 3 pages, created 2020-06-17. Page 1 rendered."
+  },
+  "weact-v31-step": {
+   "label": "MiniF4x1Cx V3.1 3D model (Hardware/MiniF4x1Cx_V31_3D.step)",
+   "publisher": "WeAct Studio",
+   "url": "https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/Hardware/MiniF4x1Cx_V31_3D.step",
+   "kind": "dimensions",
+   "covers": "Board solid 52.81 x 20.78 x 1.49 mm with origin at the lower-left corner; part boxes by designator (S = the QFN48 MCU, U2, Y1, Y2, D1-D4, LEDs, SB1 and C17 on the bottom); USB-C and the three buttons as one 'Free-Models' group; no header pins, no SWD header.",
+   "resolved": true,
+   "linkNote": "Raw file HTTP 200, 5,095,700 bytes, ISO-10303-21 AP214 ('AUTOMOTIVE_DESIGN'), written by 'Open CASCADE STEP processor 6.8' on 2022-09-25. GitHub page https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/MiniF4x1Cx_V31_3D.step offers only the download. Read with the scout's steplist.py and with tools/positions/step.py (cadquery-ocp 7.7.2, Python 3.11)."
+  },
+  "weact-packing-photo": {
+   "label": "WeAct packaging photo (images/STM32F4x1_pack.png, README section 'Our Board Packaging')",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/images/STM32F4x1_pack.png",
+   "kind": "other",
+   "covers": "How the board ships: board in an anti-static bag, and two long pin headers plus one short 4-pin right-angle header loose in a second bag.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PNG HTTP 200, 155,058 bytes, 426 x 411 px. Read by eye (enlarged crop)."
+  },
+  "weact-logo-version-image": {
+   "label": "WeAct logo and version picture (images/STM32F4x1C_Logo&Version.png)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/images/STM32F4x1C_Logo%26Version.png",
+   "kind": "other",
+   "covers": "Rendered top and bottom of the V3.1 board with arrows to 'Version' (V3.1) and 'Logo' (WeAct Studio) on the underside.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PNG HTTP 200, 773,496 bytes, 955 x 878 px. Read by eye."
+  },
+  "weact-copy-image": {
+   "label": "WeAct picture of a copied board (images/F4x1Copy-1.png)",
+   "publisher": "WeAct Studio",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/images/F4x1Copy-1.png",
+   "kind": "other",
+   "covers": "WeAct's statement that a board using its data but not made by it is a copy.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw PNG HTTP 200, 710,700 bytes, 1000 x 1000 px. Read by eye."
+  },
+  "stm32duino-variant-h": {
+   "label": "STM32duino variant_BLACKPILL_F411CE.h",
+   "publisher": "STMicroelectronics (stm32duino/Arduino_Core_STM32)",
+   "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32F4xx/F411C(C-E)(U-Y)/variant_BLACKPILL_F411CE.h",
+   "kind": "code",
+   "covers": "Pin names PA0...PH1 and their Arduino numbers, LED_BUILTIN, USER_BTN, default SPI, I2C and Serial pins, HSE_VALUE, licence header.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw file HTTP 200, 5,761 bytes, 180 lines (branch main)."
+  },
+  "stm32duino-variant-cpp": {
+   "label": "STM32duino variant_BLACKPILL_F411CE.cpp",
+   "publisher": "STMicroelectronics (stm32duino/Arduino_Core_STM32)",
+   "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32F4xx/F411C(C-E)(U-Y)/variant_BLACKPILL_F411CE.cpp",
+   "kind": "code",
+   "covers": "digitalPin[] order (Arduino pin numbers 0-35), analogInputPin[] (A0-A9), clock set-up (PLL from the 25 MHz crystal).",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw file HTTP 200, 3,750 bytes, 128 lines."
+  },
+  "stm32duino-peripheral-pins": {
+   "label": "STM32duino PeripheralPins_BLACKPILL_F411CE.c",
+   "publisher": "STMicroelectronics (stm32duino/Arduino_Core_STM32)",
+   "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32F4xx/F411C(C-E)(U-Y)/PeripheralPins_BLACKPILL_F411CE.c",
+   "kind": "code",
+   "covers": "Which pins the core uses for ADC, PWM (TIM), I2C, UART, SPI and USB on this board; no DAC.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw file HTTP 200, 14,358 bytes, 307 lines."
+  },
+  "stm32duino-boards-txt": {
+   "label": "STM32duino boards.txt",
+   "publisher": "STMicroelectronics (stm32duino/Arduino_Core_STM32)",
+   "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/boards.txt",
+   "kind": "code",
+   "covers": "Board menu: 'Generic STM32F4 series' > 'BlackPill F411CE (HSE 25Mhz)', its variant, flash and RAM sizes; upload methods and USB menu.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw file HTTP 200, 1,040,581 bytes. BLACKPILL_F411CE entry at lines 5836-5848."
+  },
+  "stm32duino-supported-boards": {
+   "label": "STM32duino supported boards list (docs/supported-boards/index.md)",
+   "publisher": "STMicroelectronics (stm32duino/Arduino_Core_STM32)",
+   "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/docs/supported-boards/index.md",
+   "kind": "reference",
+   "covers": "That the core's 'BlackPill F411CE' entries point to WeAct's MiniSTM32F4x1 repository.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw file HTTP 200, 216,588 bytes; rows at lines 508-509."
+  },
+  "stm32duino-license": {
+   "label": "STM32duino License.md",
+   "publisher": "STMicroelectronics (stm32duino/Arduino_Core_STM32)",
+   "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/License.md",
+   "kind": "repository",
+   "covers": "Licences used in the core repository (the variant files carry their own BSD 3-Clause header).",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw License.md HTTP 200, 47,311 bytes. The repository has no LICENSE or LICENSE.md file (both HTTP 404)."
+  },
+  "weact-kicad-readme-contributed": {
+   "label": "KiCad library README in WeAct's repository (Hardware/KiCAD/README.md), contributed",
+   "publisher": "Contributor to WeAct's repository (not WeAct-authored)",
+   "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/KiCAD/README.md",
+   "kind": "other",
+   "covers": "NOT A SOURCE for any fact (recipe: contributed files are not sources; Pitfall 5). Cited only in conflictsBetweenSources, for its pin numbering 1-44, 'DIP-40_W15.24mm' and its flash note.",
+   "resolved": true,
+   "linkNote": "Page HTTP 200; raw file HTTP 200, 6,105 bytes, 105 lines."
+  }
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "WeAct Studio names the board 'STM32F4x1 MiniF4' and calls it a core board for the STM32F401CCU6, STM32F401CEU6 or STM32F411CEU6.",
+   "value": "STM32F4x1 MiniF4, by WeAct Studio (微行工作室)",
+   "source": "weact-readme",
+   "locator": "README.md lines 1 and 5",
+   "quote": "# STM32F4x1 MiniF4 / WeAct Studio 微行工作室 出品 / > `STM32F401CCU6` / `STM32F401CEU6` / `STM32F411CEU6` Core Board",
+   "note": "WeAct's own documents never say 'Black Pill'; that name comes from STM32duino (see the boards.txt fact). The repository is named WeActStudio.MiniSTM32F4x1."
+  },
+  {
+   "id": "F2",
+   "claim": "Of the three chip versions, only the STM32F411CEU6 board is still sold; both STM32F401 versions are discontinued.",
+   "value": "STM32F411CEU6: In the sale; STM32F401CCU6 and STM32F401CEU6: discontinued",
+   "source": "weact-readme",
+   "locator": "README.md 'The parameters of the board chip we produced are compared' table, lines 46-51",
+   "quote": "||STM32F401CCU6|STM32F401CEU6|STM32F411CEU6| / |Sale situation|**discontinued**|**discontinued**|In the sale|"
+  },
+  {
+   "id": "F3",
+   "claim": "The current version of the board is V3.1, which has three keys: reset, BOOT0 and a user key.",
+   "value": "V3.1; keys: reset, BOOT0, user",
+   "source": "weact-readme",
+   "locator": "README.md 'Our Boards' list, line 34",
+   "quote": "* Version V3.1, there are three keys, reset key, BOOT0 key, user key"
+  },
+  {
+   "id": "F4",
+   "claim": "The V3.1 schematic's title block reads MiniF4, revision V3.1, dated 17 April 2021, with the note that the underside carries the text V3.1.",
+   "value": "Title 'MiniF4  Bottom有V3.1字样 V3.1'; Revision V3.1; Date 4/17/2021",
+   "source": "weact-v31-schematic",
+   "locator": "Title block, bottom right (zone D7-D8)",
+   "quote": "Title MiniF4 Bottom有V3.1字样 V3.1 / Revision V3.1 / Date: 4/17/2021 / File: D:\\AD_Projects\\..\\MiniF4x1Cx.SchDoc / Drawn By: zhuyix",
+   "note": "'Bottom有V3.1字样' means 'the bottom has the text V3.1'."
+  },
+  {
+   "id": "F5",
+   "claim": "The V3.1 board prints its version V3.1 and the WeAct Studio logo on its underside.",
+   "value": "Underside silkscreen 'V3.1' and 'WeAct Studio'",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 3 (rendered bottom view), right end near the USB-C shell pads",
+   "quote": "V3.1 / WeAct Studio",
+   "note": "Read by eye. The same marks are pointed out as 'Version' and 'Logo' in weact-logo-version-image."
+  },
+  {
+   "id": "F6",
+   "claim": "WeAct says boards without the WeAct Studio logo and a version number are not made by WeAct.",
+   "value": "No 'WeAct Studio' logo and version number = not a WeAct board",
+   "source": "weact-readme",
+   "locator": "README.md 'Where to buy', lines 14 and 18",
+   "quote": "> None of the boards received without Logo `WeAct Studio` && `version number` are produced by us. If there are any quality problems or technical problems, please find the seller to solve them by yourself. It is best to report them and comment on them, so as not to deceive others!! / We do not produce the boards that we received without the Logo `WeAct Studio` && `version number`."
+  },
+  {
+   "id": "F7",
+   "claim": "WeAct shows a copied board and says it did not make it although it uses WeAct's data.",
+   "value": "Copies exist that use WeAct's design data",
+   "source": "weact-copy-image",
+   "locator": "Picture text below the two board photos",
+   "quote": "We didn't make this core board / But the data is ours / So we conclude that it is a copy / If you can, please don't buy it",
+   "note": "Read by eye. WeAct names no specific difference in text; the copy pictured has a different layout (by eye). Per recipe, modelNote: 'Copies of this board sold by other makers may differ. This page models WeAct MiniSTM32F4x1 V3.1.'"
+  },
+  {
+   "id": "F8",
+   "claim": "Version 3.1 added a pad on the underside so the USB-C socket can output 5 V (USB host), changed the 3.3 V regulator to the ME6231A33M3G, and kept the size and pin definitions of V3.0.",
+   "value": "V3.1: USB-C 5 V output / USB Host via bottom short pad; LDO ME6231A33M3G; metallised logo; size and pins unchanged",
+   "source": "weact-hardware-notes",
+   "locator": "Hardware/README.md section 'V3.1', lines 7-15",
+   "quote": "> Bottom add short circuit pad, welding pad, `USB C` support output `5V`, support `USB Host` / > Change LDO to `ME6231A33M3G` for easy maintenance / > Metallized Logo / > Size unchanged, pin definition unchanged"
+  },
+  {
+   "id": "F9",
+   "claim": "WeAct points Arduino users to the STM32duino core (stm32duino/Arduino_Core_STM32).",
+   "value": "Arduino core: stm32duino/Arduino_Core_STM32",
+   "source": "weact-readme",
+   "locator": "README.md 'Our Boards' list, line 32",
+   "quote": "* Support for Arduino programming, see details[Github](https://github.com/stm32duino/Arduino_Core_STM32)"
+  },
+  {
+   "id": "F10",
+   "claim": "In STM32duino the board is chosen as 'Generic STM32F4 series' with board part number 'BlackPill F411CE (HSE 25Mhz)', which uses the F411C(C-E)(U-Y) variant folder.",
+   "value": "Board: Generic STM32F4 series; Board part number: BlackPill F411CE (HSE 25Mhz); build.board=BLACKPILL_F411CE",
+   "source": "stm32duino-boards-txt",
+   "locator": "boards.txt lines 5724, 5836, 5839 and 5841",
+   "quote": "GenF4.name=Generic STM32F4 series / GenF4.menu.pnum.BLACKPILL_F411CE=BlackPill F411CE (HSE 25Mhz) / GenF4.menu.pnum.BLACKPILL_F411CE.build.board=BLACKPILL_F411CE / GenF4.menu.pnum.BLACKPILL_F411CE.build.variant=STM32F4xx/F411C(C-E)(U-Y)",
+   "note": "Aliases from this source: 'Black Pill', 'BlackPill F411CE'. A second entry 'BlackPill F411CE (HSE 8Mhz)' (line 5849) exists for boards with an 8 MHz crystal; WeAct's V3.1 has 25 MHz."
+  },
+  {
+   "id": "F11",
+   "claim": "STM32duino's supported-boards list links its BlackPill F411CE entries to WeAct's MiniSTM32F4x1 repository.",
+   "value": "BlackPill F411CE (HSE 25Mhz) -> More info: github.com/WeActStudio/WeActStudio.MiniSTM32F4x1",
+   "source": "stm32duino-supported-boards",
+   "locator": "docs/supported-boards/index.md line 508",
+   "quote": "| [BlackPill F411CE (HSE 25Mhz)](https://stm32-base.org/boards/STM32F411CEU6-WeAct-Black-Pill-V2.0) | [STM32F411CE](https://www.st.com/en/microcontrollers-microprocessors/stm32f411ce.html) | `BLACKPILL_F411CE` | 1.9.0 | [More info](https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1) |",
+   "note": "The first link in that row goes to a third-party site (stm32-base.org) and is not a source."
+  },
+  {
+   "id": "F12",
+   "claim": "The main chip is the STMicroelectronics STM32F411CEU6, drawn as U1 'STM32F4X1CXU6' on the schematic.",
+   "value": "STM32F411CEU6 (schematic U1A/U1B 'STM32F4X1CXU6')",
+   "source": "weact-v31-schematic",
+   "locator": "U1A (zone B-C4) and U1B (zone A-B7)",
+   "quote": "U1A STM32F4X1CXU6 / U1B STM32F4X1CXU6",
+   "note": "The schematic symbol is shared by F401CC/CE and F411CE builds; weact-readme lines 5 and 46-51 name the F411CEU6 as the board on sale."
+  },
+  {
+   "id": "F13",
+   "claim": "ST's part code STM32F411CEU6 means: 48 pins, 512 KB of flash, UFQFPN package, industrial temperature range -40 to 85 °C.",
+   "value": "C = 48/49 pins; E = 512 Kbytes flash; U = UFQFPN; 6 = -40 to 85 °C",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Section 8, Table 87 Ordering information scheme, p. 141",
+   "quote": "Pin count / C = 48/49 pins / Flash memory size / C = 256 Kbytes of Flash memory / E = 512 Kbytes of Flash memory / Package / ... / U = UFQFPN / ... / Temperature range / 6 = Industrial temperature range, - 40 to 85 °C"
+  },
+  {
+   "id": "F14",
+   "claim": "The STM32F411 has an Arm Cortex-M4 processor with a floating-point unit, running at up to 100 MHz.",
+   "value": "Arm 32-bit Cortex-M4 with FPU, up to 100 MHz",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Features, p. 1",
+   "quote": "Core: Arm® 32-bit Cortex®-M4 CPU with FPU, Adaptive real-time accelerator (ART Accelerator™) allowing 0-wait state execution from Flash memory, frequency up to 100 MHz"
+  },
+  {
+   "id": "F15",
+   "claim": "WeAct gives the STM32F411CEU6 board 100 MHz, 512 KB of flash (ROM) and 128 KB of RAM.",
+   "value": "100 MHz; ROM 512KB; RAM 128KB",
+   "source": "weact-readme",
+   "locator": "README.md table lines 46-50 (column STM32F411CEU6)",
+   "quote": "||STM32F401CCU6|STM32F401CEU6|STM32F411CEU6| / |Freq.|84Mhz|84Mhz|100Mhz| / |ROM|256KB|512KB|512KB| / |RAM|64KB|96KB|128KB|",
+   "note": "ST agrees: 'Up to 512 Kbytes of Flash memory – 128 Kbytes of SRAM' (st-stm32f411-datasheet p. 1)."
+  },
+  {
+   "id": "F16",
+   "claim": "The STM32F411CE in the 48-pin package has 36 general I/O pins and 10 analog input channels on its single 12-bit ADC.",
+   "value": "UFQFPN48: 36 GPIOs; 12-bit ADC, 1 unit, 10 channels",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 2 STM32F411xC/xE features and peripheral counts, p. 12",
+   "quote": "GPIOs 36 50 81 36 50 81 / 12-bit ADC Number of channels 1 10 16 10 16 / Package WLCSP49 UFQFPN48 LQFP64 UFBGA100 LQFP100",
+   "note": "The first value in each group is for the 48/49-pin packages."
+  },
+  {
+   "id": "F17",
+   "claim": "The board makes 3.3 V from 5 V with regulator U2, and that 3.3 V supplies the chip's VDD pins, so the I/O pins work at 3.3 V.",
+   "value": "Logic level 3.3 V (U2 5V -> 3.3V; VDD pins 24, 36, 48 on 3.3V)",
+   "source": "weact-v31-schematic",
+   "locator": "Block '5V -> 3.3V Power conversion' (zone D7) and U1B power pins (zone A7)",
+   "quote": "5V -> 3.3V 电源转换 / 5V -> 3.3V Power conversion / U2 SOT23-3 LDO VIN 3 VOUT 2 GND 1 / 3.3V VDD 24 VDD 36 VDD 48"
+  },
+  {
+   "id": "F18",
+   "claim": "The chip has no radio: its communication interfaces are I2C, USART, SPI/I2S, SDIO and USB.",
+   "value": "No Wi-Fi or Bluetooth; up to 13 interfaces: 3 x I2C, 3 USARTs, 5 SPI/I2S, SDIO, USB 2.0 full-speed OTG",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Features, p. 1",
+   "quote": "Up to 13 communication interfaces – Up to 3 x I2C interfaces (SMBus/PMBus) – Up to 3 USARTs (2 x 12.5 Mbit/s, 1 x 6.25 Mbit/s) ... – Up to 5 SPI/I2Ss ... – SDIO interface (SD/MMC/eMMC) – Advanced connectivity: USB 2.0 full-speed device/host/OTG controller with on-chip PHY",
+   "note": "No radio is listed anywhere in the feature list."
+  },
+  {
+   "id": "F19",
+   "claim": "The board has a 25 MHz main crystal and a 32.768 kHz crystal for the real-time clock, both in metal cans.",
+   "value": "Y2 25 MHz (9 pF); Y1 32.768 kHz (6 pF)",
+   "source": "weact-readme",
+   "locator": "README.md line 26; schematic Y1/Y2",
+   "quote": "* 25MHZ high speed crystal vibration & 32.768khz low speed crystal vibration adopt high quality metal shell crystal vibration, the starting effect is better",
+   "note": "Schematic weact-v31-schematic zone B-C4: 'Y1 32.768K 6pF' on PC14/PC15 with C9/C10 1.5pF, and 'Y2 25MHZ 9PF' on PH0/PH1 with C11/C12 8pF."
+  },
+  {
+   "id": "F20",
+   "claim": "The V3.1 board measures 52.81 mm by 20.78 mm.",
+   "value": "52.81 x 20.78 mm",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 1, dimension lines below and to the right of the board",
+   "quote": "52.81mm / 20.78mm",
+   "note": "Dimension text is vector strokes, read from the render. The outline drawn on page 1 measures 722.44 x 283.97 pt; at the pad pitch's scale (34.75 pt per 2.54 mm) that is 52.81 x 20.76 mm. The STEP board solid is 52.81 x 20.78 mm."
+  },
+  {
+   "id": "F21",
+   "claim": "The V3.1 3D model's board is 1.49 mm thick.",
+   "value": "1.49 mm",
+   "source": "weact-v31-step",
+   "locator": "Board solid ('Open CASCADE STEP translator 6.8' body), steplist.py and step.py output",
+   "quote": "1 Open CASCADE STEP translator 6 c=( 26.40, 10.39, -0.75) size=( 52.81 x 20.78 x 1.49) / step.py warning: \"board: solid '1', 1.491 thick; its box is taken as the outline's box\"",
+   "note": "Hardware/README.md says V2.0 'changed to 1.6mm' (see conflicts). Geometry follows the STEP."
+  },
+  {
+   "id": "F22",
+   "claim": "WeAct's F411 boards use a lead-free immersion-gold finish and gold-plated header pins.",
+   "value": "Immersion gold (ENIG) pads; gold-plated pins",
+   "source": "weact-readme",
+   "locator": "README.md lines 7 and 22",
+   "quote": "![\"STM32F411 Immersion Gold Board 3D View\"](./images/STM32F4x1-V22-3D.jpg ) / * 411 adopts lead-free gold-sinking process, 401 adopts lead-free process, and the needles are gold-plated. All materials conform to ROHS standard, and lead is harmful to health, while piracy USES lead for profit",
+   "note": "Board colour: black solder mask, white silkscreen, gold pads, as in weact-v31-board-shape pages 2-3 (renders) and weact-logo-version-image."
+  },
+  {
+   "id": "F23",
+   "claim": "Header P1 ('Header 20') carries, from pin 1 to pin 20: 5V, GND, 3.3V, PB10, PB2, PB1, PB0, PA7, PA6, PA5, PA4, PA3, PA2, PA1, PA0, NRST, PC15, PC14, PC13, VB.",
+   "value": "1 5V; 2 GND; 3 3.3V; 4 PB10; 5 PB2; 6 PB1; 7 PB0; 8 PA7; 9 PA6; 10 PA5; 11 PA4; 12 PA3; 13 PA2; 14 PA1; 15 PA0; 16 NRST; 17 PC15; 18 PC14; 19 PC13; 20 VB",
+   "source": "weact-v31-schematic",
+   "locator": "Symbol P1 'Header 20', zone B-C2 (rendered crop at zoom 6)",
+   "quote": "P1 Header 20 / 1 5V / 2 GND / 3 3.3V / 4 PB10 / 5 PB2 / 6 PB1 / 7 PB0 / 8 PA7 / 9 PA6 / 10 PA5 / 11 PA4 / 12 PA3 / 13 PA2 / 14 PA1 / 15 PA0 / 16 NRST / 17 PC15 / 18 PC14 / 19 PC13 / 20 VB",
+   "note": "Hidden pin words PIP101-PIP1020 confirm the numbering; net labels read from the render. The same nets are on V3.0 P1 (weact-v30-schematic)."
+  },
+  {
+   "id": "F24",
+   "claim": "Header P2 ('Header 20') carries, from pin 1 to pin 20: PB12, PB13, PB14, PB15, PA8, PA9, PA10, PA11, PA12, PA15, PB3, PB4, PB5, PB6, PB7, PB8, PB9, 5V, GND, 3.3V.",
+   "value": "1 PB12; 2 PB13; 3 PB14; 4 PB15; 5 PA8; 6 PA9; 7 PA10; 8 PA11; 9 PA12; 10 PA15; 11 PB3; 12 PB4; 13 PB5; 14 PB6; 15 PB7; 16 PB8; 17 PB9; 18 5V; 19 GND; 20 3.3V",
+   "source": "weact-v31-schematic",
+   "locator": "Symbol P2 'Header 20', zone B-C1 (rendered crop at zoom 6)",
+   "quote": "P2 Header 20 / 1 PB12 / 2 PB13 / 3 PB14 / 4 PB15 / 5 PA8 / 6 PA9 / 7 PA10 / 8 PA11 / 9 PA12 / 10 PA15 / 11 PB3 / 12 PB4 / 13 PB5 / 14 PB6 / 15 PB7 / 16 PB8 / 17 PB9 / 18 5V / 19 GND / 20 3.3V",
+   "note": "5V, GND and 3.3V appear on both P1 (pins 1-3) and P2 (pins 18-20) as the same nets."
+  },
+  {
+   "id": "F25",
+   "claim": "Header P3 ('Header 4H', the SW debug download interface) carries 3.3V, SWDIO, SWCLK and GND on pins 1 to 4; SWDIO is PA13 and SWCLK is PA14.",
+   "value": "P3: 1 3.3V; 2 SWDIO (PA13); 3 SWCLK (PA14); 4 GND",
+   "source": "weact-v31-schematic",
+   "locator": "Symbol P3 'Header 4H' and net labels below it, zone C-D5",
+   "quote": "P3 Header 4H / 3.3V 1 / SWDIO 2 / SWCLK 3 / GND 4 / SWDIO PA13 / SWCLK PA14 / SW 调试下载接口 / SW debug download interface"
+  },
+  {
+   "id": "F26",
+   "claim": "The board file numbers the pads the same way: P1 pad 1 and P2 pad 1 are at the USB-C end, and P3 pad 1 is the SWD pad nearest the P2 row.",
+   "value": "P1 pads 1-20 from the USB end (5V) to VB; P2 pads 1-20 from the USB end (B12) to 3V3; P3 pad 1 = 3V3, pad 4 = GND",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 1, Altium hidden pad words (centre in PDF points, y down)",
+   "quote": "PAP101 (71.0, 163.6) ... PAP1020 (731.5, 163.6) / PAP201 (71.0, 371.6) ... PAP2020 (731.5, 371.6) / PAP301 (679.5, 319.5) PAP302 (679.5, 284.6) PAP303 (679.5, 250.3) PAP304 (679.5, 215.6)",
+   "note": "Per README 'Settled', pin 1 is pad 1 of the board file. This PDF is the only board-file output WeAct publishes (no PcbDoc). The USB-C socket (PAJ1 pads) is at x 137-158 pt, the left end."
+  },
+  {
+   "id": "F27",
+   "claim": "Pin 1 of each header has a square pad: 5V on the P1 row, B12 on the P2 row, and the 3V3 pad of the SWD header.",
+   "value": "Square pads: P1-1 (5V), P2-1 (B12), P3-1 (3V3)",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 1, grey pad fills",
+   "quote": "square pad 23.25 x 23.23 pt at (71.58, 166.25) and (71.58, 374.18); square pad 20.52 x 20.50 pt at (680.04, 321.76); all other pads round",
+   "note": "Read from the vector drawing; also visible as square gold pads in the renders (pages 2 and 3)."
+  },
+  {
+   "id": "F28",
+   "claim": "The top silkscreen labels the P1 row, from the USB-C end, 5V, G, 3V3, B10, B2, B1, B0, A7, A6, A5, A4, A3, A2, A1, A0, R, C15, C14, C13, VB.",
+   "value": "5V G 3V3 B10 B2 B1 B0 A7 A6 A5 A4 A3 A2 A1 A0 R C15 C14 C13 VB",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 1, label row above the upper pad row (USB-C at the left)",
+   "quote": "5V G 3V3 B10 B2 B1 B0 A7 A6 A5 A4 A3 A2 A1 A0 R C15 C14 C13 VB",
+   "note": "Read by eye from the render; page 2 (3D render, top) and page 3 (bottom, mirrored order VB ... 5V) agree."
+  },
+  {
+   "id": "F29",
+   "claim": "The top silkscreen labels the P2 row, from the USB-C end, B12, B13, B14, B15, A8, A9, A10, A11, A12, A15, B3, B4, B5, B6, B7, B8, B9, 5V, G, 3V3.",
+   "value": "B12 B13 B14 B15 A8 A9 A10 A11 A12 A15 B3 B4 B5 B6 B7 B8 B9 5V G 3V3",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 1, label row below the lower pad row",
+   "quote": "B12 B13 B14 B15 A8 A9 A10 A11 A12 A15 B3 B4 B5 B6 B7 B8 B9 5V G 3V3",
+   "note": "Page 3 (bottom) prints the same row mirrored: 3V3 G 5V B9 ... B13 B12."
+  },
+  {
+   "id": "F30",
+   "claim": "The SWD header is labelled SW on top, with GND, SCK, DIO, 3V3 from the P1 side to the P2 side; the underside labels the same pads GND, SWSCK, SWDIO, 3V3.",
+   "value": "Top: GND, SCK, DIO, 3V3 (heading 'SW'); bottom: GND, SWSCK, SWDIO, 3V3",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 1 (top silk beside the right-angle header outline) and page 3 (bottom render)",
+   "quote": "GND / SCK / DIO / 3V3 / SW || GND / SWSCK / SWDIO / 3V3",
+   "note": "Read by eye. Pad 1 (3V3, square) is nearest the P2 row; pad 4 (GND) nearest the P1 row."
+  },
+  {
+   "id": "F31",
+   "claim": "In STM32duino a sketch types PA0 for the pin at P1 pin 15, printed A0; it is Arduino pin 0 and analog input A0.",
+   "value": "PA0 (Arduino 0, A0)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 18",
+   "quote": "#define PA0                     PIN_A0",
+   "note": "stm32duino-variant-cpp line 18: 'PA_0,  // Digital pin 0'; line 61: '0,  // A0,  PA0'."
+  },
+  {
+   "id": "F32",
+   "claim": "In STM32duino a sketch types PA1 for the pin at P1 pin 14, printed A1; it is Arduino pin 1 and analog input A1.",
+   "value": "PA1 (Arduino 1, A1)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 19",
+   "quote": "#define PA1                     PIN_A1",
+   "note": "stm32duino-variant-cpp line 19: 'PA_1,  // Digital pin 1'; line 62: '1,  // A1,  PA1'."
+  },
+  {
+   "id": "F33",
+   "claim": "In STM32duino a sketch types PA2 for the pin at P1 pin 13, printed A2; it is Arduino pin 2 and analog input A2.",
+   "value": "PA2 (Arduino 2, A2)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 20",
+   "quote": "#define PA2                     PIN_A2",
+   "note": "stm32duino-variant-cpp line 20: 'PA_2,  // Digital pin 2'; line 63: '2,  // A2,  PA2'."
+  },
+  {
+   "id": "F34",
+   "claim": "In STM32duino a sketch types PA3 for the pin at P1 pin 12, printed A3; it is Arduino pin 3 and analog input A3.",
+   "value": "PA3 (Arduino 3, A3)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 21",
+   "quote": "#define PA3                     PIN_A3",
+   "note": "stm32duino-variant-cpp line 21: 'PA_3,  // Digital pin 3'; line 64: '3,  // A3,  PA3'."
+  },
+  {
+   "id": "F35",
+   "claim": "In STM32duino a sketch types PA4 for the pin at P1 pin 11, printed A4; it is Arduino pin 4 and analog input A4.",
+   "value": "PA4 (Arduino 4, A4)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 22",
+   "quote": "#define PA4                     PIN_A4",
+   "note": "stm32duino-variant-cpp line 22: 'PA_4,  // Digital pin 4'; line 65: '4,  // A4,  PA4'."
+  },
+  {
+   "id": "F36",
+   "claim": "In STM32duino a sketch types PA5 for the pin at P1 pin 10, printed A5; it is Arduino pin 5 and analog input A5.",
+   "value": "PA5 (Arduino 5, A5)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 23",
+   "quote": "#define PA5                     PIN_A5",
+   "note": "stm32duino-variant-cpp line 23: 'PA_5,  // Digital pin 5'; line 66: '5,  // A5,  PA5'."
+  },
+  {
+   "id": "F37",
+   "claim": "In STM32duino a sketch types PA6 for the pin at P1 pin 9, printed A6; it is Arduino pin 6 and analog input A6.",
+   "value": "PA6 (Arduino 6, A6)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 24",
+   "quote": "#define PA6                     PIN_A6",
+   "note": "stm32duino-variant-cpp line 24: 'PA_6,  // Digital pin 6'; line 67: '6,  // A6,  PA6'."
+  },
+  {
+   "id": "F38",
+   "claim": "In STM32duino a sketch types PA7 for the pin at P1 pin 8, printed A7; it is Arduino pin 7 and analog input A7.",
+   "value": "PA7 (Arduino 7, A7)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 25",
+   "quote": "#define PA7                     PIN_A7",
+   "note": "stm32duino-variant-cpp line 25: 'PA_7,  // Digital pin 7'; line 68: '7,  // A7,  PA7'."
+  },
+  {
+   "id": "F39",
+   "claim": "In STM32duino a sketch types PA8 for the pin at P2 pin 5, printed A8; it is Arduino pin 8.",
+   "value": "PA8 (Arduino 8)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 26",
+   "quote": "#define PA8                     8",
+   "note": "stm32duino-variant-cpp line 26: 'PA_8,  // Digital pin 8'."
+  },
+  {
+   "id": "F40",
+   "claim": "In STM32duino a sketch types PA9 for the pin at P2 pin 6, printed A9; it is Arduino pin 9.",
+   "value": "PA9 (Arduino 9)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 27",
+   "quote": "#define PA9                     9",
+   "note": "stm32duino-variant-cpp line 27: 'PA_9,  // Digital pin 9'."
+  },
+  {
+   "id": "F41",
+   "claim": "In STM32duino a sketch types PA10 for the pin at P2 pin 7, printed A10; it is Arduino pin 10.",
+   "value": "PA10 (Arduino 10)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 28",
+   "quote": "#define PA10                    10",
+   "note": "stm32duino-variant-cpp line 28: 'PA_10, // Digital pin 10'."
+  },
+  {
+   "id": "F42",
+   "claim": "In STM32duino a sketch types PA11 for the pin at P2 pin 8, printed A11; it is Arduino pin 11.",
+   "value": "PA11 (Arduino 11)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 29",
+   "quote": "#define PA11                    11",
+   "note": "stm32duino-variant-cpp line 29: 'PA_11, // Digital pin 11'."
+  },
+  {
+   "id": "F43",
+   "claim": "In STM32duino a sketch types PA12 for the pin at P2 pin 9, printed A12; it is Arduino pin 12.",
+   "value": "PA12 (Arduino 12)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 30",
+   "quote": "#define PA12                    12",
+   "note": "stm32duino-variant-cpp line 30: 'PA_12, // Digital pin 12'."
+  },
+  {
+   "id": "F44",
+   "claim": "In STM32duino a sketch types PA13 for the pin at P3 pin 2 (SWDIO), printed DIO; it is Arduino pin 13.",
+   "value": "PA13 (Arduino 13)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 31",
+   "quote": "#define PA13                    13",
+   "note": "stm32duino-variant-cpp line 31: 'PA_13, // Digital pin 13'."
+  },
+  {
+   "id": "F45",
+   "claim": "In STM32duino a sketch types PA14 for the pin at P3 pin 3 (SWCLK), printed SCK; it is Arduino pin 14.",
+   "value": "PA14 (Arduino 14)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 32",
+   "quote": "#define PA14                    14",
+   "note": "stm32duino-variant-cpp line 32: 'PA_14, // Digital pin 14'."
+  },
+  {
+   "id": "F46",
+   "claim": "In STM32duino a sketch types PA15 for the pin at P2 pin 10, printed A15; it is Arduino pin 15.",
+   "value": "PA15 (Arduino 15)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 33",
+   "quote": "#define PA15                    15",
+   "note": "stm32duino-variant-cpp line 33: 'PA_15, // Digital pin 15'."
+  },
+  {
+   "id": "F47",
+   "claim": "In STM32duino a sketch types PB0 for the pin at P1 pin 7, printed B0; it is Arduino pin 16 and analog input A8.",
+   "value": "PB0 (Arduino 16, A8)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 34",
+   "quote": "#define PB0                     PIN_A8",
+   "note": "stm32duino-variant-cpp line 35: 'PB_0,  // Digital pin 16'; line 69: '16, // A8,  PB0'."
+  },
+  {
+   "id": "F48",
+   "claim": "In STM32duino a sketch types PB1 for the pin at P1 pin 6, printed B1; it is Arduino pin 17 and analog input A9.",
+   "value": "PB1 (Arduino 17, A9)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 35",
+   "quote": "#define PB1                     PIN_A9",
+   "note": "stm32duino-variant-cpp line 36: 'PB_1,  // Digital pin 17'; line 70: '17  // A9,  PB1'."
+  },
+  {
+   "id": "F49",
+   "claim": "In STM32duino a sketch types PB2 for the pin at P1 pin 5, printed B2; it is Arduino pin 18.",
+   "value": "PB2 (Arduino 18)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 36",
+   "quote": "#define PB2                     18",
+   "note": "stm32duino-variant-cpp line 37: 'PB_2,  // Digital pin 18'."
+  },
+  {
+   "id": "F50",
+   "claim": "In STM32duino a sketch types PB3 for the pin at P2 pin 11, printed B3; it is Arduino pin 19.",
+   "value": "PB3 (Arduino 19)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 37",
+   "quote": "#define PB3                     19",
+   "note": "stm32duino-variant-cpp line 38: 'PB_3,  // Digital pin 19'."
+  },
+  {
+   "id": "F51",
+   "claim": "In STM32duino a sketch types PB4 for the pin at P2 pin 12, printed B4; it is Arduino pin 20.",
+   "value": "PB4 (Arduino 20)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 38",
+   "quote": "#define PB4                     20",
+   "note": "stm32duino-variant-cpp line 39: 'PB_4,  // Digital pin 20'."
+  },
+  {
+   "id": "F52",
+   "claim": "In STM32duino a sketch types PB5 for the pin at P2 pin 13, printed B5; it is Arduino pin 21.",
+   "value": "PB5 (Arduino 21)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 39",
+   "quote": "#define PB5                     21",
+   "note": "stm32duino-variant-cpp line 40: 'PB_5,  // Digital pin 21'."
+  },
+  {
+   "id": "F53",
+   "claim": "In STM32duino a sketch types PB6 for the pin at P2 pin 14, printed B6; it is Arduino pin 22.",
+   "value": "PB6 (Arduino 22)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 40",
+   "quote": "#define PB6                     22",
+   "note": "stm32duino-variant-cpp line 41: 'PB_6,  // Digital pin 22'."
+  },
+  {
+   "id": "F54",
+   "claim": "In STM32duino a sketch types PB7 for the pin at P2 pin 15, printed B7; it is Arduino pin 23.",
+   "value": "PB7 (Arduino 23)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 41",
+   "quote": "#define PB7                     23",
+   "note": "stm32duino-variant-cpp line 42: 'PB_7,  // Digital pin 23'."
+  },
+  {
+   "id": "F55",
+   "claim": "In STM32duino a sketch types PB8 for the pin at P2 pin 16, printed B8; it is Arduino pin 24.",
+   "value": "PB8 (Arduino 24)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 42",
+   "quote": "#define PB8                     24",
+   "note": "stm32duino-variant-cpp line 43: 'PB_8,  // Digital pin 24'."
+  },
+  {
+   "id": "F56",
+   "claim": "In STM32duino a sketch types PB9 for the pin at P2 pin 17, printed B9; it is Arduino pin 25.",
+   "value": "PB9 (Arduino 25)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 43",
+   "quote": "#define PB9                     25",
+   "note": "stm32duino-variant-cpp line 44: 'PB_9,  // Digital pin 25'."
+  },
+  {
+   "id": "F57",
+   "claim": "In STM32duino a sketch types PB10 for the pin at P1 pin 4, printed B10; it is Arduino pin 26.",
+   "value": "PB10 (Arduino 26)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 44",
+   "quote": "#define PB10                    26",
+   "note": "stm32duino-variant-cpp line 45: 'PB_10, // Digital pin 26'."
+  },
+  {
+   "id": "F58",
+   "claim": "In STM32duino a sketch types PB12 for the pin at P2 pin 1, printed B12; it is Arduino pin 27.",
+   "value": "PB12 (Arduino 27)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 45",
+   "quote": "#define PB12                    27",
+   "note": "stm32duino-variant-cpp line 46: 'PB_12, // Digital pin 27'."
+  },
+  {
+   "id": "F59",
+   "claim": "In STM32duino a sketch types PB13 for the pin at P2 pin 2, printed B13; it is Arduino pin 28.",
+   "value": "PB13 (Arduino 28)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 46",
+   "quote": "#define PB13                    28",
+   "note": "stm32duino-variant-cpp line 47: 'PB_13, // Digital pin 28'."
+  },
+  {
+   "id": "F60",
+   "claim": "In STM32duino a sketch types PB14 for the pin at P2 pin 3, printed B14; it is Arduino pin 29.",
+   "value": "PB14 (Arduino 29)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 47",
+   "quote": "#define PB14                    29",
+   "note": "stm32duino-variant-cpp line 48: 'PB_14, // Digital pin 29'."
+  },
+  {
+   "id": "F61",
+   "claim": "In STM32duino a sketch types PB15 for the pin at P2 pin 4, printed B15; it is Arduino pin 30.",
+   "value": "PB15 (Arduino 30)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 48",
+   "quote": "#define PB15                    30",
+   "note": "stm32duino-variant-cpp line 49: 'PB_15, // Digital pin 30'."
+  },
+  {
+   "id": "F62",
+   "claim": "In STM32duino a sketch types PC13 for the pin at P1 pin 19, printed C13; it is Arduino pin 31.",
+   "value": "PC13 (Arduino 31)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 49",
+   "quote": "#define PC13                    31",
+   "note": "stm32duino-variant-cpp line 51: 'PC_13, // Digital pin 31'."
+  },
+  {
+   "id": "F63",
+   "claim": "In STM32duino a sketch types PC14 for the pin at P1 pin 18, printed C14; it is Arduino pin 32.",
+   "value": "PC14 (Arduino 32)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 50",
+   "quote": "#define PC14                    32",
+   "note": "stm32duino-variant-cpp line 52: 'PC_14, // Digital pin 32'."
+  },
+  {
+   "id": "F64",
+   "claim": "In STM32duino a sketch types PC15 for the pin at P1 pin 17, printed C15; it is Arduino pin 33.",
+   "value": "PC15 (Arduino 33)",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h line 51",
+   "quote": "#define PC15                    33",
+   "note": "stm32duino-variant-cpp line 53: 'PC_15, // Digital pin 33'."
+  },
+  {
+   "id": "F65",
+   "claim": "ST lists PA0 (chip pin 10) as a standard 3.3 V pin (TC), not 5 V tolerant, with alternate functions TIM2_CH1/TIM2_ET, TIM5_CH1, USART2_CTS, EVENTOUT and additional functions ADC1_0, WKUP1.",
+   "value": "I/O structure TC; AF: TIM2_CH1/TIM2_ET, TIM5_CH1, USART2_CTS, EVENTOUT; additional: ADC1_0, WKUP1",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 10, p. 40",
+   "quote": "10 | PA0-WKUP | I/O | TC | (5) | TIM2_CH1/TIM2_ET, TIM5_CH1, USART2_CTS, EVENTOUT | ADC1_0, WKUP1",
+   "note": "Row checked on a rendered crop."
+  },
+  {
+   "id": "F66",
+   "claim": "ST lists PA1 (chip pin 11) as 5 V tolerant (FT), with alternate functions TIM2_CH2, TIM5_CH2, SPI4_MOSI/I2S4_SD, USART2_RTS, EVENTOUT and additional functions ADC1_1.",
+   "value": "I/O structure FT; AF: TIM2_CH2, TIM5_CH2, SPI4_MOSI/I2S4_SD, USART2_RTS, EVENTOUT; additional: ADC1_1",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 11, p. 40",
+   "quote": "11 | PA1 | I/O | FT | - | TIM2_CH2, TIM5_CH2, SPI4_MOSI/I2S4_SD, USART2_RTS, EVENTOUT | ADC1_1"
+  },
+  {
+   "id": "F67",
+   "claim": "ST lists PA2 (chip pin 12) as 5 V tolerant (FT), with alternate functions TIM2_CH3, TIM5_CH3, TIM9_CH1, I2S2_CKIN, USART2_TX, EVENTOUT and additional functions ADC1_2.",
+   "value": "I/O structure FT; AF: TIM2_CH3, TIM5_CH3, TIM9_CH1, I2S2_CKIN, USART2_TX, EVENTOUT; additional: ADC1_2",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 12, p. 40",
+   "quote": "12 | PA2 | I/O | FT | - | TIM2_CH3, TIM5_CH3, TIM9_CH1, I2S2_CKIN, USART2_TX, EVENTOUT | ADC1_2"
+  },
+  {
+   "id": "F68",
+   "claim": "ST lists PA3 (chip pin 13) as 5 V tolerant (FT), with alternate functions TIM2_CH4, TIM5_CH4, TIM9_CH2, I2S2_MCK, USART2_RX, EVENTOUT and additional functions ADC1_3.",
+   "value": "I/O structure FT; AF: TIM2_CH4, TIM5_CH4, TIM9_CH2, I2S2_MCK, USART2_RX, EVENTOUT; additional: ADC1_3",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 13, p. 40",
+   "quote": "13 | PA3 | I/O | FT | - | TIM2_CH4, TIM5_CH4, TIM9_CH2, I2S2_MCK, USART2_RX, EVENTOUT | ADC1_3"
+  },
+  {
+   "id": "F69",
+   "claim": "ST lists PA4 (chip pin 14) as 5 V tolerant (FT), with alternate functions SPI1_NSS/I2S1_WS, SPI3_NSS/I2S3_WS, USART2_CK, EVENTOUT and additional functions ADC1_4.",
+   "value": "I/O structure FT; AF: SPI1_NSS/I2S1_WS, SPI3_NSS/I2S3_WS, USART2_CK, EVENTOUT; additional: ADC1_4",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 14, p. 40",
+   "quote": "14 | PA4 | I/O | FT | - | SPI1_NSS/I2S1_WS, SPI3_NSS/I2S3_WS, USART2_CK, EVENTOUT | ADC1_4"
+  },
+  {
+   "id": "F70",
+   "claim": "ST lists PA5 (chip pin 15) as 5 V tolerant (FT), with alternate functions TIM2_CH1/TIM2_ET, SPI1_SCK/I2S1_CK, EVENTOUT and additional functions ADC1_5.",
+   "value": "I/O structure FT; AF: TIM2_CH1/TIM2_ET, SPI1_SCK/I2S1_CK, EVENTOUT; additional: ADC1_5",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 15, p. 40",
+   "quote": "15 | PA5 | I/O | FT | - | TIM2_CH1/TIM2_ET, SPI1_SCK/I2S1_CK, EVENTOUT | ADC1_5"
+  },
+  {
+   "id": "F71",
+   "claim": "ST lists PA6 (chip pin 16) as 5 V tolerant (FT), with alternate functions TIM1_BKIN, TIM3_CH1, SPI1_MISO, I2S2_MCK, SDIO_CMD, EVENTOUT and additional functions ADC1_6.",
+   "value": "I/O structure FT; AF: TIM1_BKIN, TIM3_CH1, SPI1_MISO, I2S2_MCK, SDIO_CMD, EVENTOUT; additional: ADC1_6",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 16, p. 40",
+   "quote": "16 | PA6 | I/O | FT | - | TIM1_BKIN, TIM3_CH1, SPI1_MISO, I2S2_MCK, SDIO_CMD, EVENTOUT | ADC1_6"
+  },
+  {
+   "id": "F72",
+   "claim": "ST lists PA7 (chip pin 17) as 5 V tolerant (FT), with alternate functions TIM1_CH1N, TIM3_CH2, SPI1_MOSI/I2S1_SD, EVENTOUT and additional functions ADC1_7.",
+   "value": "I/O structure FT; AF: TIM1_CH1N, TIM3_CH2, SPI1_MOSI/I2S1_SD, EVENTOUT; additional: ADC1_7",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 17, p. 40",
+   "quote": "17 | PA7 | I/O | FT | - | TIM1_CH1N, TIM3_CH2, SPI1_MOSI/I2S1_SD, EVENTOUT | ADC1_7"
+  },
+  {
+   "id": "F73",
+   "claim": "ST lists PA8 (chip pin 29) as 5 V tolerant (FT), with alternate functions MCO_1, TIM1_CH1, I2C3_SCL, USART1_CK, USB_FS_SOF, SDIO_D1, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: MCO_1, TIM1_CH1, I2C3_SCL, USART1_CK, USB_FS_SOF, SDIO_D1, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 29, p. 43",
+   "quote": "29 | PA8 | I/O | FT | - | MCO_1, TIM1_CH1, I2C3_SCL, USART1_CK, USB_FS_SOF, SDIO_D1, EVENTOUT | -"
+  },
+  {
+   "id": "F74",
+   "claim": "ST lists PA9 (chip pin 30) as 5 V tolerant (FT), with alternate functions TIM1_CH2, I2C3_SMBA, USART1_TX, USB_FS_VBUS, SDIO_D2, EVENTOUT and additional functions OTG_FS_VBUS.",
+   "value": "I/O structure FT; AF: TIM1_CH2, I2C3_SMBA, USART1_TX, USB_FS_VBUS, SDIO_D2, EVENTOUT; additional: OTG_FS_VBUS",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 30, p. 43",
+   "quote": "30 | PA9 | I/O | FT | - | TIM1_CH2, I2C3_SMBA, USART1_TX, USB_FS_VBUS, SDIO_D2, EVENTOUT | OTG_FS_VBUS"
+  },
+  {
+   "id": "F75",
+   "claim": "ST lists PA10 (chip pin 31) as 5 V tolerant (FT), with alternate functions TIM1_CH3, SPI5_MOSI/I2S5_SD, USART1_RX, USB_FS_ID, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM1_CH3, SPI5_MOSI/I2S5_SD, USART1_RX, USB_FS_ID, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 31, p. 44",
+   "quote": "31 | PA10 | I/O | FT | - | TIM1_CH3, SPI5_MOSI/I2S5_SD, USART1_RX, USB_FS_ID, EVENTOUT | -"
+  },
+  {
+   "id": "F76",
+   "claim": "ST lists PA11 (chip pin 32) as 5 V tolerant (FT), with alternate functions TIM1_CH4, SPI4_MISO, USART1_CTS, USART6_TX, USB_FS_DM, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM1_CH4, SPI4_MISO, USART1_CTS, USART6_TX, USB_FS_DM, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 32, p. 44",
+   "quote": "32 | PA11 | I/O | FT | - | TIM1_CH4, SPI4_MISO, USART1_CTS, USART6_TX, USB_FS_DM, EVENTOUT | -"
+  },
+  {
+   "id": "F77",
+   "claim": "ST lists PA12 (chip pin 33) as 5 V tolerant (FT), with alternate functions TIM1_ETR, SPI5_MISO, USART1_RTS, USART6_RX, USB_FS_DP, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM1_ETR, SPI5_MISO, USART1_RTS, USART6_RX, USB_FS_DP, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 33, p. 44",
+   "quote": "33 | PA12 | I/O | FT | - | TIM1_ETR, SPI5_MISO, USART1_RTS, USART6_RX, USB_FS_DP, EVENTOUT | -"
+  },
+  {
+   "id": "F78",
+   "claim": "ST lists PA13 (chip pin 34) as 5 V tolerant (FT), with alternate functions JTMS-SWDIO, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: JTMS-SWDIO, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 34, p. 44",
+   "quote": "34 | PA13 | I/O | FT | - | JTMS-SWDIO, EVENTOUT | -"
+  },
+  {
+   "id": "F79",
+   "claim": "ST lists PA14 (chip pin 37) as 5 V tolerant (FT), with alternate functions JTCK-SWCLK, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: JTCK-SWCLK, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 37, p. 44",
+   "quote": "37 | PA14 | I/O | FT | - | JTCK-SWCLK, EVENTOUT | -"
+  },
+  {
+   "id": "F80",
+   "claim": "ST lists PA15 (chip pin 38) as 5 V tolerant (FT), with alternate functions JTDI, TIM2_CH1/TIM2_ETR, SPI1_NSS/I2S1_WS, SPI3_NSS/I2S3_WS, USART1_TX, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: JTDI, TIM2_CH1/TIM2_ETR, SPI1_NSS/I2S1_WS, SPI3_NSS/I2S3_WS, USART1_TX, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 38, p. 44",
+   "quote": "38 | PA15 | I/O | FT | - | JTDI, TIM2_CH1/TIM2_ETR, SPI1_NSS/I2S1_WS, SPI3_NSS/I2S3_WS, USART1_TX, EVENTOUT | -"
+  },
+  {
+   "id": "F81",
+   "claim": "ST lists PB0 (chip pin 18) as 5 V tolerant (FT), with alternate functions TIM1_CH2N, TIM3_CH3, SPI5_SCK/I2S5_CK, EVENTOUT and additional functions ADC1_8.",
+   "value": "I/O structure FT; AF: TIM1_CH2N, TIM3_CH3, SPI5_SCK/I2S5_CK, EVENTOUT; additional: ADC1_8",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 18, p. 41",
+   "quote": "18 | PB0 | I/O | FT | - | TIM1_CH2N, TIM3_CH3, SPI5_SCK/I2S5_CK, EVENTOUT | ADC1_8"
+  },
+  {
+   "id": "F82",
+   "claim": "ST lists PB1 (chip pin 19) as 5 V tolerant (FT), with alternate functions TIM1_CH3N, TIM3_CH4, SPI5_NSS/I2S5_WS, EVENTOUT and additional functions ADC1_9.",
+   "value": "I/O structure FT; AF: TIM1_CH3N, TIM3_CH4, SPI5_NSS/I2S5_WS, EVENTOUT; additional: ADC1_9",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 19, p. 41",
+   "quote": "19 | PB1 | I/O | FT | - | TIM1_CH3N, TIM3_CH4, SPI5_NSS/I2S5_WS, EVENTOUT | ADC1_9"
+  },
+  {
+   "id": "F83",
+   "claim": "ST lists PB2 (chip pin 20) as 5 V tolerant (FT), with alternate functions EVENTOUT and additional functions BOOT1.",
+   "value": "I/O structure FT; AF: EVENTOUT; additional: BOOT1",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 20, p. 41",
+   "quote": "20 | PB2 | I/O | FT | - | EVENTOUT | BOOT1"
+  },
+  {
+   "id": "F84",
+   "claim": "ST lists PB3 (chip pin 39) as 5 V tolerant (FT), with alternate functions JTDO-SWO, TIM2_CH2, SPI1_SCK/I2S1_CK, SPI3_SCK/I2S3_CK, USART1_RX, I2C2_SDA, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: JTDO-SWO, TIM2_CH2, SPI1_SCK/I2S1_CK, SPI3_SCK/I2S3_CK, USART1_RX, I2C2_SDA, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 39, p. 45",
+   "quote": "39 | PB3 | I/O | FT | - | JTDO-SWO, TIM2_CH2, SPI1_SCK/I2S1_CK, SPI3_SCK/I2S3_CK, USART1_RX, I2C2_SDA, EVENTOUT | -"
+  },
+  {
+   "id": "F85",
+   "claim": "ST lists PB4 (chip pin 40) as 5 V tolerant (FT), with alternate functions JTRST, TIM3_CH1, SPI1_MISO, SPI3_MISO, I2S3ext_SD, I2C3_SDA, SDIO_D0, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: JTRST, TIM3_CH1, SPI1_MISO, SPI3_MISO, I2S3ext_SD, I2C3_SDA, SDIO_D0, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 40, p. 45",
+   "quote": "40 | PB4 | I/O | FT | - | JTRST, TIM3_CH1, SPI1_MISO, SPI3_MISO, I2S3ext_SD, I2C3_SDA, SDIO_D0, EVENTOUT | -"
+  },
+  {
+   "id": "F86",
+   "claim": "ST lists PB5 (chip pin 41) as a standard 3.3 V pin (TC), not 5 V tolerant, with alternate functions TIM3_CH2, I2C1_SMBA, SPI1_MOSI/I2S1_SD, SPI3_MOSI/I2S3_SD, SDIO_D3, EVENTOUT and no additional functions.",
+   "value": "I/O structure TC; AF: TIM3_CH2, I2C1_SMBA, SPI1_MOSI/I2S1_SD, SPI3_MOSI/I2S3_SD, SDIO_D3, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 41, p. 45",
+   "quote": "41 | PB5 | I/O | TC | - | TIM3_CH2, I2C1_SMBA, SPI1_MOSI/I2S1_SD, SPI3_MOSI/I2S3_SD, SDIO_D3, EVENTOUT | -",
+   "note": "Row checked on a rendered crop."
+  },
+  {
+   "id": "F87",
+   "claim": "ST lists PB6 (chip pin 42) as 5 V tolerant (FT), with alternate functions TIM4_CH1, I2C1_SCL, USART1_TX, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM4_CH1, I2C1_SCL, USART1_TX, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 42, p. 45",
+   "quote": "42 | PB6 | I/O | FT | - | TIM4_CH1, I2C1_SCL, USART1_TX, EVENTOUT | -"
+  },
+  {
+   "id": "F88",
+   "claim": "ST lists PB7 (chip pin 43) as 5 V tolerant (FT), with alternate functions TIM4_CH2, I2C1_SDA, USART1_RX, SDIO_D0, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM4_CH2, I2C1_SDA, USART1_RX, SDIO_D0, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 43, p. 46",
+   "quote": "43 | PB7 | I/O | FT | - | TIM4_CH2, I2C1_SDA, USART1_RX, SDIO_D0, EVENTOUT | -"
+  },
+  {
+   "id": "F89",
+   "claim": "ST lists PB8 (chip pin 45) as 5 V tolerant (FT), with alternate functions TIM4_CH3, TIM10_CH1, I2C1_SCL, SPI5_MOSI/I2S5_SD, I2C3_SDA, SDIO_D4, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM4_CH3, TIM10_CH1, I2C1_SCL, SPI5_MOSI/I2S5_SD, I2C3_SDA, SDIO_D4, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 45, p. 46",
+   "quote": "45 | PB8 | I/O | FT | - | TIM4_CH3, TIM10_CH1, I2C1_SCL, SPI5_MOSI/I2S5_SD, I2C3_SDA, SDIO_D4, EVENTOUT | -"
+  },
+  {
+   "id": "F90",
+   "claim": "ST lists PB9 (chip pin 46) as 5 V tolerant (FT), with alternate functions TIM4_CH4, TIM11_CH1, I2C1_SDA, SPI2_NSS/I2S2_WS, I2C2_SDA, SDIO_D5, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM4_CH4, TIM11_CH1, I2C1_SDA, SPI2_NSS/I2S2_WS, I2C2_SDA, SDIO_D5, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 46, p. 46",
+   "quote": "46 | PB9 | I/O | FT | - | TIM4_CH4, TIM11_CH1, I2C1_SDA, SPI2_NSS/I2S2_WS, I2C2_SDA, SDIO_D5, EVENTOUT | -"
+  },
+  {
+   "id": "F91",
+   "claim": "ST lists PB10 (chip pin 21) as 5 V tolerant (FT), with alternate functions TIM2_CH3, I2C2_SCL, SPI2_SCK/I2S2_CK, I2S3_MCK, SDIO_D7, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM2_CH3, I2C2_SCL, SPI2_SCK/I2S2_CK, I2S3_MCK, SDIO_D7, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 21, p. 42",
+   "quote": "21 | PB10 | I/O | FT | - | TIM2_CH3, I2C2_SCL, SPI2_SCK/I2S2_CK, I2S3_MCK, SDIO_D7, EVENTOUT | -"
+  },
+  {
+   "id": "F92",
+   "claim": "ST lists PB12 (chip pin 25) as 5 V tolerant (FT), with alternate functions TIM1_BKIN, I2C2_SMBA, SPI2_NSS/I2S2_WS, SPI4_NSS/I2S4_WS, SPI3_SCK/I2S3_CK, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM1_BKIN, I2C2_SMBA, SPI2_NSS/I2S2_WS, SPI4_NSS/I2S4_WS, SPI3_SCK/I2S3_CK, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 25, p. 42",
+   "quote": "25 | PB12 | I/O | FT | - | TIM1_BKIN, I2C2_SMBA, SPI2_NSS/I2S2_WS, SPI4_NSS/I2S4_WS, SPI3_SCK/I2S3_CK, EVENTOUT | -"
+  },
+  {
+   "id": "F93",
+   "claim": "ST lists PB13 (chip pin 26) as 5 V tolerant (FT), with alternate functions TIM1_CH1N, SPI2_SCK/I2S2_CK, SPI4_SCK/I2S4_CK, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM1_CH1N, SPI2_SCK/I2S2_CK, SPI4_SCK/I2S4_CK, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 26, p. 42",
+   "quote": "26 | PB13 | I/O | FT | - | TIM1_CH1N, SPI2_SCK/I2S2_CK, SPI4_SCK/I2S4_CK, EVENTOUT | -"
+  },
+  {
+   "id": "F94",
+   "claim": "ST lists PB14 (chip pin 27) as 5 V tolerant (FT), with alternate functions TIM1_CH2N, SPI2_MISO, I2S2ext_SD, SDIO_D6, EVENTOUT and no additional functions.",
+   "value": "I/O structure FT; AF: TIM1_CH2N, SPI2_MISO, I2S2ext_SD, SDIO_D6, EVENTOUT; additional: -",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 27, p. 42",
+   "quote": "27 | PB14 | I/O | FT | - | TIM1_CH2N, SPI2_MISO, I2S2ext_SD, SDIO_D6, EVENTOUT | -"
+  },
+  {
+   "id": "F95",
+   "claim": "ST lists PB15 (chip pin 28) as 5 V tolerant (FT), with alternate functions RTC_50Hz, TIM1_CH3N, SPI2_MOSI/I2S2_SD, SDIO_CK, EVENTOUT and additional functions RTC_REFIN.",
+   "value": "I/O structure FT; AF: RTC_50Hz, TIM1_CH3N, SPI2_MOSI/I2S2_SD, SDIO_CK, EVENTOUT; additional: RTC_REFIN",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 28, p. 42",
+   "quote": "28 | PB15 | I/O | FT | - | RTC_50Hz, TIM1_CH3N, SPI2_MOSI/I2S2_SD, SDIO_CK, EVENTOUT | RTC_REFIN"
+  },
+  {
+   "id": "F96",
+   "claim": "ST lists PC13 (chip pin 2) as 5 V tolerant (FT), with no alternate functions and additional functions RTC_AMP1, RTC_OUT, RTC_TS.",
+   "value": "I/O structure FT; AF: -; additional: RTC_AMP1, RTC_OUT, RTC_TS",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 2, p. 39",
+   "quote": "2 | PC13-ANTI_TAMP | I/O | FT | (2)(3) | - | RTC_AMP1, RTC_OUT, RTC_TS",
+   "note": "Row checked on a rendered crop."
+  },
+  {
+   "id": "F97",
+   "claim": "ST lists PC14 (chip pin 3) as 5 V tolerant (FT), with no alternate functions and additional functions OSC32_IN.",
+   "value": "I/O structure FT; AF: -; additional: OSC32_IN",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 3, p. 39",
+   "quote": "3 | PC14-OSC32_IN | I/O | FT | (2)(3)(4) | - | OSC32_IN",
+   "note": "Row checked on a rendered crop."
+  },
+  {
+   "id": "F98",
+   "claim": "ST lists PC15 (chip pin 4) as 5 V tolerant (FT), with no alternate functions and additional functions OSC32_OUT.",
+   "value": "I/O structure FT; AF: -; additional: OSC32_OUT",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 STM32F411xC/xE pin definitions, UFQFPN48 row 4, p. 39",
+   "quote": "4 | PC15-OSC32_OUT | I/O | FT | - | - | OSC32_OUT",
+   "note": "Row checked on a rendered crop."
+  },
+  {
+   "id": "F99",
+   "claim": "ST lists NRST (chip pin 7) as the reset pin; the legend calls the NRST structure a bidirectional reset pin with an embedded weak pull-up.",
+   "value": "NRST: reset, internal weak pull-up",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 row 7, p. 39; Table 7 legend, p. 38",
+   "quote": "7 | NRST | I/O | FT | - | EVENTOUT | - || NRST Bidirectional reset pin with embedded weak pull-up resistor",
+   "note": "Rev 7's row prints 'FT' and 'EVENTOUT' for NRST, which disagrees with its own legend; the page treats it as the reset pin only."
+  },
+  {
+   "id": "F100",
+   "claim": "ST's legend: FT means a 5 V tolerant I/O, TC a standard 3.3 V I/O, and B the dedicated BOOT0 pin; all I/Os are floating inputs during and after reset unless a note says otherwise.",
+   "value": "FT = 5 V tolerant I/O; TC = Standard 3.3 V I/O; B = dedicated BOOT0 pin",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 7 Legend/abbreviations used in the pinout table, p. 38",
+   "quote": "FT 5 V tolerant I/O / TC Standard 3.3 V I/O / B Dedicated BOOT0 pin / NRST Bidirectional reset pin with embedded weak pull-up resistor / Notes Unless otherwise specified by a note, all I/Os are set as floating inputs during and after reset"
+  },
+  {
+   "id": "F101",
+   "claim": "FT pins are not 5 V tolerant while in analog mode, and PC14, PC15, PH0 and PH1 are not 5 V tolerant in oscillator mode.",
+   "value": "FT except analog mode; PC14/PC15/PH0/PH1 except oscillator mode",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 note 4, p. 46",
+   "quote": "4. FT = 5 V tolerant except when in analog mode or oscillator mode (for PC14, PC15, PH0 and PH1).",
+   "note": "So a header pin used as an analog input (PA1-PA7, PB0, PB1 while read with analogRead) must stay at or below 3.3 V; PA0 is TC and never 5 V tolerant."
+  },
+  {
+   "id": "F102",
+   "claim": "PC13, PC14 and PC15 are powered through a switch that sinks only 3 mA: as outputs they must run at 2 MHz or less with at most 30 pF, and must not source current, for example to drive an LED.",
+   "value": "Sink max 3 mA; no current source; <= 2 MHz, <= 30 pF",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 note 2, p. 46",
+   "quote": "2. PC13, PC14 and PC15 are supplied through the power switch. Since the switch only sinks a limited amount of current (3 mA), the use of GPIOs PC13 to PC15 in output mode is limited: - The speed should not exceed 2 MHz with a maximum load of 30 pF. - These I/Os must not be used as a current source (e.g. to drive an LED)."
+  },
+  {
+   "id": "F103",
+   "claim": "STM32duino's default SPI pins on this board are SS PA4, MOSI PA7, MISO PA6 and SCK PA5 (SPI1).",
+   "value": "SS PA4; MOSI PA7; MISO PA6; SCK PA5",
+   "source": "stm32duino-variant-h",
+   "locator": "lines 90, 105, 108, 111",
+   "quote": "#define PIN_SPI_SS            PA4 / #define PIN_SPI_MOSI          PA7 / #define PIN_SPI_MISO          PA6 / #define PIN_SPI_SCK           PA5",
+   "note": "Header P1 pins 11, 8, 9, 10 (printed A4, A7, A6, A5). The empty U3 flash footprint is wired to the same four pins (schematic)."
+  },
+  {
+   "id": "F104",
+   "claim": "STM32duino also defines extra SPI chip-select defaults: SS1 PA4, SS2 PB12, SS3 PA15 and SS5 PB1.",
+   "value": "PIN_SPI_SS1 PA4; PIN_SPI_SS2 PB12; PIN_SPI_SS3 PA15; PIN_SPI_SS5 PB1",
+   "source": "stm32duino-variant-h",
+   "locator": "lines 93-102",
+   "quote": "#define PIN_SPI_SS1           PA4 / #define PIN_SPI_SS2           PB12 / #define PIN_SPI_SS3           PA15 / #define PIN_SPI_SS5           PB1"
+  },
+  {
+   "id": "F105",
+   "claim": "STM32duino's default I2C pins (Wire) are SDA PB7 and SCL PB6 (I2C1).",
+   "value": "SDA PB7; SCL PB6",
+   "source": "stm32duino-variant-h",
+   "locator": "lines 116 and 119",
+   "quote": "#define PIN_WIRE_SDA          PB7 / #define PIN_WIRE_SCL          PB6",
+   "note": "Header P2 pins 15 (B7) and 14 (B6). The board has no I2C pull-up resistors (none on the schematic)."
+  },
+  {
+   "id": "F106",
+   "claim": "STM32duino's default Serial is USART1 on RX PA10 and TX PA9.",
+   "value": "Serial: USART1, RX PA10, TX PA9",
+   "source": "stm32duino-variant-h",
+   "locator": "lines 133, 139, 142",
+   "quote": "#define SERIAL_UART_INSTANCE  1 / #define PIN_SERIAL_RX         PA10 / #define PIN_SERIAL_TX         PA9",
+   "note": "Header P2 pins 7 (A10) and 6 (A9). The board has no USB-to-serial chip: Serial over the USB-C socket needs the core's USB menu set to CDC (see alsoWorthKnowing)."
+  },
+  {
+   "id": "F107",
+   "claim": "STM32duino's LED_BUILTIN is PC13.",
+   "value": "LED_BUILTIN PC13",
+   "source": "stm32duino-variant-h",
+   "locator": "lines 78-81",
+   "quote": "// On-board LED pin number / #define LED_BUILTIN           PC13"
+  },
+  {
+   "id": "F108",
+   "claim": "STM32duino's USER_BTN is PA0.",
+   "value": "USER_BTN PA0",
+   "source": "stm32duino-variant-h",
+   "locator": "lines 83-86",
+   "quote": "// On-board user button / #define USER_BTN              PA0"
+  },
+  {
+   "id": "F109",
+   "claim": "STM32duino uses PA11 as USB D- and PA12 as USB D+ for the chip's USB OTG FS port.",
+   "value": "PA11 USB_OTG_FS_DM; PA12 USB_OTG_FS_DP",
+   "source": "stm32duino-peripheral-pins",
+   "locator": "PinMap_USB_OTG_FS, lines 228-229",
+   "quote": "{PA_11, USB_OTG_FS, STM_PIN_DATA(STM_MODE_AF_PP, LL_GPIO_PULL_UP, GPIO_AF10_OTG_FS)}, // USB_OTG_FS_DM / {PA_12, USB_OTG_FS, STM_PIN_DATA(STM_MODE_AF_PP, LL_GPIO_PULL_UP, GPIO_AF10_OTG_FS)}, // USB_OTG_FS_DP"
+  },
+  {
+   "id": "F110",
+   "claim": "In STM32duino, A0 to A7 are PA0 to PA7, but A8 is PB0 and A9 is PB1.",
+   "value": "A0-A7 = PA0-PA7; A8 = PB0; A9 = PB1",
+   "source": "stm32duino-variant-cpp",
+   "locator": "analogInputPin[], lines 60-71",
+   "quote": "0,  // A0,  PA0 / 7,  // A7,  PA7 / 16, // A8,  PB0 / 17  // A9,  PB1",
+   "note": "The board prints 'A8' on PA8 (P2 pin 5) and 'B0' on PB0 (P1 pin 7): a sketch's A8 is the pin printed B0, not the pin printed A8. NUM_ANALOG_INPUTS is 10 (variant .h line 76)."
+  },
+  {
+   "id": "F111",
+   "claim": "STM32duino reads analog input on PA0-PA7, PB0 and PB1 (ADC1 channels 0-9).",
+   "value": "ADC: PA0-PA7 (IN0-IN7), PB0 (IN8), PB1 (IN9)",
+   "source": "stm32duino-peripheral-pins",
+   "locator": "PinMap_ADC, lines 35-47",
+   "quote": "{PA_0, ADC1, STM_PIN_DATA_EXT(STM_MODE_ANALOG, LL_GPIO_PULL_NO, 0, 0, 0)}, // ADC1_IN0 / {PA_7, ADC1, STM_PIN_DATA_EXT(STM_MODE_ANALOG, LL_GPIO_PULL_NO, 0, 7, 0)}, // ADC1_IN7 / {PB_0, ADC1, STM_PIN_DATA_EXT(STM_MODE_ANALOG, LL_GPIO_PULL_NO, 0, 8, 0)}, // ADC1_IN8 / {PB_1, ADC1, STM_PIN_DATA_EXT(STM_MODE_ANALOG, LL_GPIO_PULL_NO, 0, 9, 0)}, // ADC1_IN9"
+  },
+  {
+   "id": "F112",
+   "claim": "This chip has no DAC (no true analog output).",
+   "value": "No DAC",
+   "source": "stm32duino-peripheral-pins",
+   "locator": "line 50",
+   "quote": "//*** No DAC ***"
+  },
+  {
+   "id": "F113",
+   "claim": "STM32duino can make PWM (analogWrite) on these header pins: PA0, PA1, PA2, PA3, PA5, PA6, PA7, PA8, PA9, PA10, PA11, PA15, PB0, PB1, PB3, PB4, PB5, PB6, PB7, PB8, PB9, PB10, PB13, PB14, PB15.",
+   "value": "PA0, PA1, PA2, PA3, PA5, PA6, PA7, PA8, PA9, PA10, PA11, PA15, PB0, PB1, PB3, PB4, PB5, PB6, PB7, PB8, PB9, PB10, PB13, PB14, PB15",
+   "source": "stm32duino-peripheral-pins",
+   "locator": "PinMap_TIM, lines 79-116",
+   "quote": "{PA_0,      TIM2,  STM_PIN_DATA_EXT(STM_MODE_AF_PP, LL_GPIO_PULL_UP, GPIO_AF1_TIM2, 1, 0)}, // TIM2_CH1 ... {PB_15,     TIM1,  STM_PIN_DATA_EXT(STM_MODE_AF_PP, LL_GPIO_PULL_UP, GPIO_AF1_TIM1, 3, 1)}, // TIM1_CH3N",
+   "note": "Not in the list: PA4, PA12, PB2, PB12, PC13, PC14, PC15 (and PA13/PA14). TIMER_TONE is TIM10 and TIMER_SERVO TIM11 (variant .h lines 125 and 128)."
+  },
+  {
+   "id": "F114",
+   "claim": "STM32duino's clock set-up for this board expects a 25 MHz crystal and sets the PLL to M = 25, N = 192, P = 2.",
+   "value": "HSE_VALUE 25000000; PLLM 25, PLLN 192, PLLP DIV2",
+   "source": "stm32duino-variant-cpp",
+   "locator": "variant_BLACKPILL_F411CE.cpp lines 102-105; variant .h line 151",
+   "quote": "RCC_OscInitStruct.PLL.PLLM = 25; / RCC_OscInitStruct.PLL.PLLN = 192; / RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2; / #define HSE_VALUE           25000000U",
+   "note": "25 MHz / 25 x 192 / 2 = 96 MHz system clock and 192 / 4 = 48 MHz for USB (PLLQ = 4, line 106); this is arithmetic on the quoted lines, not a stated value."
+  },
+  {
+   "id": "F115",
+   "claim": "The blue LED D2 is wired from 3.3 V through R5 (1.5 kΩ) to PC13, so it lights when PC13 is LOW.",
+   "value": "3.3V - R5 1.5K - D2 BLUE LED - PC13 (active low)",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'Indicator light' (指示灯), zone C6-C7",
+   "quote": "3.3V R5 1.5K D2 BLUE LED PC13 / 指示灯 Indicator light",
+   "note": "Silkscreen 'C13' beside it (weact-v31-board-shape p. 1). ST note 2 says PC13 must not source current; this LED is wired so PC13 sinks it."
+  },
+  {
+   "id": "F116",
+   "claim": "The red power LED D3 is wired from 3.3 V through R6 (5.1 kΩ) to ground, so it is on whenever the 3.3 V supply is on.",
+   "value": "3.3V - R6 5.1K - D3 RED LED - GND",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'Indicator light', zone C6-C7",
+   "quote": "3.3V R6 5.1K D3 RED LED PWR GND",
+   "note": "Silkscreen 'PWR' beside it."
+  },
+  {
+   "id": "F117",
+   "claim": "The user key (KEY, SW1) connects PA0 to ground through R1 (330 Ω); there is no pull-up resistor on the board.",
+   "value": "PA0 - R1 330R - KEY - GND; no pull-up drawn",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'User KEY' (用户按键), zone A1-A2",
+   "quote": "PA0 R1 330R KEY 1 2 3 4 3*4按键 GND / 用户按键 User KEY",
+   "note": "Designator SW1 from the hidden pin words PISW101-104 at this switch; the visible label is 'KEY'. A sketch reading the key needs PA0's internal pull-up (INPUT_PULLUP); pressed reads LOW. Hardware/README V3.0: the 330 Ω prevents a short if PA0 is set as an output."
+  },
+  {
+   "id": "F118",
+   "claim": "The reset key (SW3) connects NRST to ground, with C3 (0.1 µF) to ground; the 10 kΩ pull-up R4 is marked NC (not fitted).",
+   "value": "NRST - SW3 - GND; C3 0.1uF; R4 10K NC",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'Reset circuit' (复位电路), zone B1-B2",
+   "quote": "3.3V R4 10K NC SW3 3*4按键 NRST GND C3 0.1uF 复位电路 Reset circuit",
+   "note": "NRST is also header P1 pin 16 (printed R). The chip's own weak pull-up holds it high (ST Table 7)."
+  },
+  {
+   "id": "F119",
+   "claim": "The BOOT0 key (SW2) pulls the chip's BOOT0 pin to 3.3 V when pressed; R2 (10 kΩ) and C1 (0.1 µF) hold it low otherwise.",
+   "value": "BOOT0 - R2 10K + C1 0.1uF to GND; SW2 to 3.3V",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'BOOT Settings' (BOOT设置), zone A3-A4",
+   "quote": "C1 0.1uF BOOT0 GND R2 10K SW2 3*4 按键 3.3V / BOOT设置 BOOT Settings",
+   "note": "BOOT0 is chip pin 44 and is not on any header."
+  },
+  {
+   "id": "F120",
+   "claim": "PB2 (BOOT1) has a 10 kΩ pull-down R3 to ground on the board, drawn in the BOOT Settings block.",
+   "value": "PB2 - R3 10K - GND",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'BOOT Settings', zone A4",
+   "quote": "GND R3 10K PB2 / BOOT设置 BOOT Settings",
+   "note": "PB2 is header P1 pin 5 (printed B2)."
+  },
+  {
+   "id": "F121",
+   "claim": "WeAct's V3.0 schematic records that since V1.2 the BOOT jumper became the BOOT0 key with a 10 kΩ pull-down on BOOT1.",
+   "value": "V1.2: BOOT jumper -> BOOT0 key; BOOT1 10K pull-down",
+   "source": "weact-v30-schematic",
+   "locator": "Note under the BOOT Settings block, zone B3-B4",
+   "quote": "V1.2 修改BOOT跳线为BOOT0按键，BOOT1 10K下拉",
+   "note": "Translation: 'V1.2 changed the BOOT jumper to a BOOT0 key, BOOT1 10K pull-down'."
+  },
+  {
+   "id": "F122",
+   "claim": "PC14 and PC15 are wired to the 32.768 kHz crystal Y1 (with C9 and C10, 1.5 pF).",
+   "value": "PC14/PC15 - Y1 32.768K 6pF; C9, C10 1.5pF",
+   "source": "weact-v31-schematic",
+   "locator": "U1A crystal network, zone B-C3",
+   "quote": "C9 1.5pF Y1 32.768K 6pF C10 1.5pF PC14 3 PC14-OSC32_IN PC15 4 PC15-OSC32_OUT",
+   "note": "PC14 and PC15 are also header P1 pins 18 and 17."
+  },
+  {
+   "id": "F123",
+   "claim": "The 25 MHz crystal Y2 is on PH0 and PH1, which are not brought out to any header.",
+   "value": "Y2 25MHZ 9PF on PH0/PH1; C11, C12 8pF",
+   "source": "weact-v31-schematic",
+   "locator": "U1A crystal network, zone C3",
+   "quote": "C11 8pF 25MHZ 9PF Y2 C12 8pF PH0 5 PH0-OSC_IN PH1 6 PH1-OSC_OUT"
+  },
+  {
+   "id": "F124",
+   "claim": "The USB-C socket J1 connects its D+ lines to PA12 and its D- lines to PA11, and has 5.1 kΩ resistors R7 and R8 from CC1 and CC2 to ground.",
+   "value": "J1 Dp1/Dp2 = USB_DP = PA12; Dn1/Dn2 = USB_DN = PA11; CC1 R7 5.1K, CC2 R8 5.1K to GND",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'Type-C interface', zone C-D2-D3",
+   "quote": "J1 USB type C / PA12 USB_DP Dp1 / PA11 USB_DN Dn1 / Dn2 USB_DN / Dp2 USB_DP / CC1 R7 5.1K GND / CC2 R8 5.1K GND",
+   "note": "PA11 and PA12 are header P2 pins 8 and 9 (printed A11, A12)."
+  },
+  {
+   "id": "F125",
+   "claim": "USB VBUS reaches the board's 5V net through diode D4 (anode at VBUS, cathode at 5V); solder bridge SB1 is drawn open across D4.",
+   "value": "VBUS -> D4 -> 5V; SB1 in parallel, drawn open",
+   "source": "weact-v31-schematic",
+   "locator": "D4/SB1, zone C1-D1 (rendered crop at zoom 10)",
+   "quote": "5V D4 VBUS SB1",
+   "note": "Read from the rendered symbol: the bar of D4 is on the 5V side. SB1 is the 'short circuit pad' of Hardware/README V3.1; bridging it lets the 5V pin drive the USB-C VBUS (USB host). The schematic gives no part number for D4; Hardware/README names it (see parts)."
+  },
+  {
+   "id": "F126",
+   "claim": "Regulator U2 (SOT23-3) takes the 5V net on pin 3 and gives 3.3 V on pin 2, with C16 4.7 µF at its input and C14 4.7 µF plus C15 0.01 µF at its output.",
+   "value": "U2: VIN 3 = 5V; VOUT 2 = 3.3V; GND 1",
+   "source": "weact-v31-schematic",
+   "locator": "Block '5V -> 3.3V Power conversion', zone D6-D7",
+   "quote": "5V C16 4.7uF U2 3 VIN VOUT 2 GND 1 SOT23-3 LDO 3.3V C14 4.7uF C15 0.01uF"
+  },
+  {
+   "id": "F127",
+   "claim": "The VB pin and the 3.3 V supply both feed the chip's VBAT pin through the dual diode D1 (BAT54C), with C2 0.1 µF.",
+   "value": "3.3V and VB -> D1 BAT54C -> VBAT",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'RTC circuit' (RTC电源), zone A5",
+   "quote": "VBAT C2 0.1uF GND 3.3V D1 BAT54C VB / RTC电源 RTC circuit",
+   "note": "VB is header P1 pin 20. VBAT keeps the real-time clock and backup registers running when 3.3 V is off (ST p. 20)."
+  },
+  {
+   "id": "F128",
+   "claim": "The chip's analog supply VDDA/VREF+ comes from 3.3 V through ferrite L1, so analog readings are referred to 3.3 V.",
+   "value": "VREF+ = VDDA = 3.3V via L1 1KΩ 100Mhz",
+   "source": "weact-v31-schematic",
+   "locator": "U1B and 'STM32 Power supply' block, zone A-B7",
+   "quote": "VREF+ 9 VDDA/VREF+ / L1 1KΩ 100Mhz 3.3V / C7 0.1uF C8 1uF VREF+"
+  },
+  {
+   "id": "F129",
+   "claim": "Footprint U3 for a W25Q SPI flash chip is wired to PA4 (CS), PA5 (CLK), PA7 (DI) and PA6 (DO), and is marked 'FLASH buy and solder yourself'.",
+   "value": "U3 W25QxxJVSSIQ: F_CS PA4, SCK PA5, MOSI PA7, MISO PA6; not fitted",
+   "source": "weact-v31-schematic",
+   "locator": "Block 'FLASH', zone D1-D2",
+   "quote": "U3 W25QxxJVSSIQ / F_CS PA4 / SCK PA5 / MOSI PA7 / MISO PA6 / FLASH 自行购买焊接",
+   "note": "'自行购买焊接' = 'buy and solder yourself'. weact-v31-board-shape p. 3 shows the U3 'SOIC-8' footprint on the underside with bare pads. Recipe: the footprint is left out of the page."
+  },
+  {
+   "id": "F130",
+   "claim": "WeAct's README says the flash footprint is reserved for data storage and MicroPython.",
+   "value": "Flash footprint reserved",
+   "source": "weact-readme",
+   "locator": "README.md line 28",
+   "quote": "* Flash disk is reserved to meet the needs of big data storage and microPython. USBDisk&&FATFFS routine is provided"
+  },
+  {
+   "id": "F131",
+   "claim": "At reset the chip latches BOOT0 and BOOT1: BOOT0 = 0 starts the program in flash, BOOT0 = 1 with BOOT1 = 0 starts ST's system-memory bootloader, and both = 1 boots from SRAM; BOOT1 is a shared GPIO that is free once sampled.",
+   "value": "BOOT1 x / BOOT0 0 = main flash; 0/1 = system memory; 1/1 = SRAM",
+   "source": "st-rm0383",
+   "locator": "Section 2.4 Boot configuration and Table 2 Boot modes, p. 41",
+   "quote": "The values on the BOOT pins are latched on the 4th rising edge of SYSCLK after a reset. ... BOOT0 is a dedicated pin while BOOT1 is shared with a GPIO pin. Once BOOT1 has been sampled, the corresponding GPIO pin is free and can be used for other purposes. ... Table 2. Boot modes ... x 0 Main Flash memory ... 0 1 System memory ... 1 1 Embedded SRAM"
+  },
+  {
+   "id": "F132",
+   "claim": "On the STM32F411, BOOT1 is pin PB2.",
+   "value": "PB2 = BOOT1",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8, UFQFPN48 row 20, p. 41",
+   "quote": "20 | PB2 | I/O | FT | - | EVENTOUT | BOOT1"
+  },
+  {
+   "id": "F133",
+   "claim": "The STM32F411 bootloader starts with pattern 1: BOOT0 pin = 1 and BOOT1 pin = 0.",
+   "value": "Pattern1: Boot0(pin) = 1 and Boot1(pin) = 0",
+   "source": "st-an2606",
+   "locator": "Table 2 (p. 22) and section 30.1 (p. 127)",
+   "quote": "Pattern1 Boot0(pin) = 1 and Boot1(pin) = 0 / The STM32F411xx bootloader is activated by applying pattern1"
+  },
+  {
+   "id": "F134",
+   "claim": "ST's built-in bootloader on the F411 can load a program over USART1 on PA9/PA10 or over USB DFU on PA11/PA12, and DFU needs an external crystal that is a whole number of MHz between 4 and 26 MHz.",
+   "value": "USART1 TX PA9, RX PA10; DFU DM PA11, DP PA12; HSE 4-26 MHz, multiple of 1 MHz",
+   "source": "st-an2606",
+   "locator": "Table 60, pp. 128 and 130",
+   "quote": "USART1_RX pin Input PA10 pin: USART1 in reception mode / USART1_TX pin Output PA9 pin: USART1 in transmission mode / USB_DM pin / PA11: USB DM line. / USB_DP pin PA12: USB DP line No external Pull-up resistor is required / An external clock multiple of 1 MHz (between 4 and 26 MHz) is required for DFU bootloader execution after the selection phase.",
+   "note": "The board's 25 MHz crystal meets this. ST's datasheet section 3.13 (p. 20) also lists I2C1 (PB6/7), I2C2 (PB10/3), I2C3 (PA8/PB4), SPI1 (PA4/5/6/7), SPI2 (PB12/13/14/15) and SPI3 for the bootloader."
+  },
+  {
+   "id": "F135",
+   "claim": "WeAct's way into ST's bootloader (ISP mode): with power on, hold BOOT0, press and release reset, and release BOOT0 after 0.5 s; then load over USB (DFU) or a USB serial adapter on PA9 and PA10 with STM32CubeProg.",
+   "value": "Hold BOOT0, tap reset, release BOOT0 after 0.5 s; DFU over USB-C or serial on PA9/PA10",
+   "source": "weact-readme",
+   "locator": "README.md 'How to enter ISP mode', lines 85-91",
+   "quote": "* Method 1: When the power is on, press the BOOT0 key and the reset key, then release the reset key, and release the BOOT0 key after 0.5 seconds / * Method 2: When the power is off, hold down the BOOT0 key, and release the BOOT0 at 0.5s after the power is on / * DFU Mode: Use the data line to connect to the computer. If there is an unrecognized problem, you can heat the chip appropriately (25°C) and then re-enter the ISP mode / * Serial Port Mode: Connect PA9 and PA10 of core board with USB serial port / * Soft: STM32CubeProg。"
+  },
+  {
+   "id": "F136",
+   "claim": "WeAct's HID bootloader is entered by holding KEY while powering on or resetting; the C13 LED blinks.",
+   "value": "Hold KEY at power-on/reset; C13 LED blinks",
+   "source": "weact-readme",
+   "locator": "README.md 'Enter the HID bootloader method', lines 77-81",
+   "quote": "1. Hold down the \\<KEY\\>, power on or reset again, and the C13 LED will blink to release / 3. [More instructions](./Soft/WeAct_HID_FW_Bootloader/README.md)",
+   "note": "weact-hid-bootloader lines 33-47 add: in the bootloader KEY toggles the C13 LED, a long press enters ST's bootloader; bootloader at 0x8000000 (16 KB), application at 0x8004000. Not open source (line 60)."
+  },
+  {
+   "id": "F137",
+   "claim": "After reset, PA13, PA14, PA15, PB3 and PB4 are set up as the debug (JTAG/SWD) pins: PA15 pulled up, PA14 pulled down, PA13 pulled up, PB4 pulled up, PB3 floating.",
+   "value": "Debug pins after reset: PA15 JTDI pull-up; PA14 SWCLK pull-down; PA13 SWDIO pull-up; PB4 NJTRST pull-up; PB3 JTDO floating",
+   "source": "st-rm0383",
+   "locator": "Section 8.3.1, p. 147",
+   "quote": "The debug pins are in AF pull-up/pull-down after reset: • PA15: JTDI in pull-up • PA14: JTCK/SWCLK in pull-down • PA13: JTMS/SWDAT in pull-up • PB4: NJTRST in pull-up • PB3: JTDO in floating state"
+  },
+  {
+   "id": "F138",
+   "claim": "Every GPIO can raise an external interrupt, through 16 lines: pins with the same number on different ports (PA0, PB0, ...) share one line.",
+   "value": "Up to 81 GPIOs on 16 EXTI lines; EXTIn takes PAn, PBn, PCn, ...",
+   "source": "st-rm0383",
+   "locator": "Section 10.2.5, Figure 30, p. 207",
+   "quote": "Up to 81 GPIOs (STM32F411xC/E) are connected to the 16 external interrupt/event lines in the following manner: Figure 30. External interrupt/event GPIO mapping / EXTI0[3:0] bits in the SYSCFG_EXTICR1 register PA0 PB0 PC0 PD0 PE0 PH0 EXTI0",
+   "note": "Figure 30 labels read from the rendered page (the figure has no text layer). Datasheet section 3.11 (p. 19) says the same: 'Up to 81 GPIOs can be connected to the 16 external interrupt lines.' Per README 'Settled', tag no pin 'interrupt' and say this once in pinIntro."
+  },
+  {
+   "id": "F139",
+   "claim": "Absolute maximum: the supply (VDD, VDDA, VBAT) must stay between -0.3 V and 4.0 V.",
+   "value": "VDD-VSS -0.3 to 4.0 V",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 11 Voltage characteristics, p. 60",
+   "quote": "VDD–VSS | External main supply voltage (including VDDA, VDD and VBAT)(1) | –0.3 | 4.0 | V"
+  },
+  {
+   "id": "F140",
+   "claim": "Absolute maximum input voltage: FT and TC pins VSS-0.3 V to VDD+4.0 V; any other pin -0.3 V to 4.0 V; BOOT0 0 to 9.0 V.",
+   "value": "FT/TC: VSS-0.3 to VDD+4.0 V; other: VSS-0.3 to 4.0 V; BOOT0: VSS to 9.0 V",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 11, p. 60",
+   "quote": "VIN | Input voltage on FT and TC pins(2) | VSS–0.3 | VDD+4.0 || Input voltage on any other pin | VSS–0.3 | 4.0 || Input voltage for BOOT0 | VSS | 9.0 | V",
+   "note": "This table groups TC with FT, while the legend calls TC 'Standard 3.3 V I/O': see conflicts. The page follows the safer reading for PA0 and PB5."
+  },
+  {
+   "id": "F141",
+   "claim": "Absolute maximum current: 25 mA sunk or sourced by any one I/O pin, 120 mA for all I/O pins together, 160 mA into all VDD pins together.",
+   "value": "IIO ±25 mA per pin; ΣIIO ±120 mA; ΣIVDD 160 mA; IVDD per line 100 mA",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 12 Current characteristics, p. 61",
+   "quote": "ΣIVDD Total current into sum of all VDD_x power lines (source)(1) 160 / IVDD Maximum current into each VDD_x power line (source)(1) 100 / IIO Output current sunk by any I/O and control pin 25 / Output current sourced by any I/O and control pin -25 / ΣIIO Total output current sunk by sum of all I/O and control pins (2) 120 / Total output current sourced by sum of all I/Os and control pins(2) -120"
+  },
+  {
+   "id": "F142",
+   "claim": "Absolute maximum injected current on FT and TC pins is -5 mA / +0 mA (no positive injection), and ±25 mA for all pins together.",
+   "value": "IINJ(PIN) -5/+0 mA; ΣIINJ ±25 mA",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 12, p. 61",
+   "quote": "IINJ(PIN) (3) Injected current on FT and TC pins (4) –5/+0 / ΣIINJ(PIN) Total injected current (sum of all I/O and control pins)(5) ±25"
+  },
+  {
+   "id": "F143",
+   "claim": "ST warns that stresses above the absolute maximum ratings may cause permanent damage.",
+   "value": "Above absolute maximum = possible permanent damage",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Section 6.2, p. 60",
+   "quote": "Stresses above the absolute maximum ratings listed in Table 11: Voltage characteristics, Table 12: Current characteristics, and Table 13: Thermal characteristics may cause permanent damage to the device."
+  },
+  {
+   "id": "F144",
+   "claim": "Recommended operating supply VDD is 1.7 V to 3.6 V (1.7 V only with an external supply supervisor), and VBAT 1.65 V to 3.6 V.",
+   "value": "VDD 1.7(1)-3.6 V; VBAT 1.65-3.6 V",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 14 General operating conditions, p. 62, footnote 1 p. 63",
+   "quote": "VDD Standard operating voltage 1.7(1) - 3.6 V / VBAT Backup operating voltage 1.65 - 3.6 V / 1. VDD/VDDA minimum value of 1.7 V with the use of an external power supply supervisor (refer to Section 3.15.2: Internal reset OFF).",
+   "note": "On this board VDD is fixed at 3.3 V by U2."
+  },
+  {
+   "id": "F145",
+   "claim": "Recommended input voltage on RST, FT and TC pins is -0.3 V to 5.5 V when VDD is 2 V to 3.6 V, and above VDD + 0.3 V the internal pull-up and pull-down must be off.",
+   "value": "VIN -0.3 to 5.5 V (2 V <= VDD <= 3.6 V); pulls disabled above VDD+0.3 V",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 14, p. 62, footnote 6 p. 63",
+   "quote": "VIN Input voltage on RST, FT and TC pins(6) 2 V ≤ VDD ≤ 3.6 V –0.3 - 5.5 / 6. To sustain a voltage higher than VDD+0.3, the internal Pull-up and Pull-Down resistors must be disabled",
+   "note": "TC is included here too; see conflicts. The page applies 5.5 V only to FT pins."
+  },
+  {
+   "id": "F146",
+   "claim": "Input thresholds: a pin reads LOW below 0.3 x VDD and HIGH above 0.7 x VDD (about 1.0 V and 2.3 V at 3.3 V).",
+   "value": "VIL max 0.3 VDD; VIH min 0.7 VDD",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 53 I/O static characteristics, p. 97",
+   "quote": "VIL FT, TC and NRST I/O input low level voltage 1.7 V≤ VDD≤ 3.6 V - - 0.3VDD / VIH FT, TC and NRST I/O input high level voltage(5) 1.7 V≤ VDD≤ 3.6 V 0.7VDD",
+   "note": "The 1.0 V / 2.3 V figures are arithmetic at VDD = 3.3 V."
+  },
+  {
+   "id": "F147",
+   "claim": "The internal pull-up and pull-down resistors are 30 to 50 kΩ (typical 40 kΩ), except on PA10.",
+   "value": "RPU/RPD 30-50 kΩ, typ 40 kΩ; PA10 7-14 kΩ",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 53 (continued), p. 98",
+   "quote": "RPU Weak pull-up equivalent resistor(6) All pins except for PA10 (OTG_FS_ID) VIN = VSS 30 40 50 kΩ PA10 (OTG_FS_ID) - 7 10 14"
+  },
+  {
+   "id": "F148",
+   "claim": "Output drive: at 8 mA a pin stays within 0.4 V of its rail, and at 20 mA within 1.3 V (VDD 2.7 to 3.6 V).",
+   "value": "8 mA: VOL <= 0.4 V, VOH >= VDD-0.4 V; 20 mA: VOL <= 1.3 V, VOH >= VDD-1.3 V",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 54 Output voltage characteristics, p. 100",
+   "quote": "VOL(1) | Output low level voltage for an I/O pin CMOS port(2) | IIO = +8 mA, 2.7 V ≤ VDD ≤ 3.6 V | - | 0.4 | V || VOH(3) | Output high level voltage for an I/O pin | | VDD–0.4 | - || VOL(1) | Output low level voltage for an I/O pin | IIO = +20 mA, 2.7 V ≤ VDD ≤ 3.6 V | - | 1.3(4) | V || VOH(3) | Output high level voltage for an I/O pin | | VDD–1.3(4) | -",
+   "note": "ST gives no separate recommended per-pin current; the 25 mA in Table 12 is an absolute maximum."
+  },
+  {
+   "id": "F149",
+   "claim": "The ADC converts voltages from 0 V up to VREF+, which on this board is the 3.3 V supply.",
+   "value": "VAIN 0 to VREF+",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 65 ADC characteristics, p. 113",
+   "quote": "VAIN Conversion voltage range(3) 0 (VSSA or VREF- tied to ground) - VREF+ V",
+   "note": "VREF+ = VDDA from 3.3 V through L1 (weact-v31-schematic)."
+  },
+  {
+   "id": "F150",
+   "claim": "The ME6231 regulator can deliver up to 500 mA (with 1 V of headroom) and works from 3 V to 18 V input.",
+   "value": "IOUTMAX 500 mA (VIN = VOUT + 1 V); operating VIN 3-18 V",
+   "source": "microne-me6231",
+   "locator": "Electrical Characteristic table, p. 5; Features, p. 1",
+   "quote": "Operating Input Voltage VIN 3 - 18 V / Maximum Output Current IOUTMAX VIN= VOUT+1V - 500 - mA / Maximum Output Current: 500mA （VIN＝4.3V,VOUT＝3.3V）",
+   "note": "WeAct states no current for the 3V3 pin and no input range for the 5V pin; these are the regulator's own limits. The regulator also feeds the chip, LEDs and anything on 3V3."
+  },
+  {
+   "id": "F151",
+   "claim": "Absolute maximum for the ME6231: input -0.3 V to 20 V, output current 600 mA, SOT23-3 power dissipation 0.54 W at 25 °C.",
+   "value": "VIN -0.3 to 20 V; IOUT 600 mA; Pd SOT23-3 0.54 W",
+   "source": "microne-me6231",
+   "locator": "Absolute Maximum Ratings, p. 4",
+   "quote": "Input Voltage | VIN | -0.3 ~ 20 | V || VOUT Current | IOUT | 600 | mA || Internal Power Dissipation（TA=25℃） | Pd | SOT23-3 | 0.54 | W"
+  },
+  {
+   "id": "F152",
+   "claim": "The ME6231A33M3G is the 3.3 V, SOT23-3 version, with pin 1 ground, pin 2 output and pin 3 input, matching U2 on the schematic.",
+   "value": "ME6231A33M3G: VOUT 3.3 V, SOT23-3; pins 1 Vss, 2 VOUT, 3 VIN",
+   "source": "microne-me6231",
+   "locator": "Selection Guide p. 2; Pin Assignment p. 3",
+   "quote": "ME6231A33M3G VOUT=3.3V；Package：SOT23-3 || PIN Number (SOT23-5) | PIN Number (SOT23-3) | PIN Number (SOT89-3) | symbol | Function || 1 | 3 | 2 | VIN | Power Input || 2 | 1 | 1 | Vss | Ground || 5 | 2 | 3 | VOUT | Output"
+  },
+  {
+   "id": "F153",
+   "claim": "U1 is in ST's UFQFPN48 package, 7 x 7 mm.",
+   "value": "UFQFPN48, 7 x 7 mm",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Package list, p. 1",
+   "quote": "UFQFPN48 (7 × 7 mm)",
+   "note": "In the STEP it is part 'S', a 9.90 x 9.90 x 0.80 mm box: the 7 x 7 body turned 45 degrees (7 x 1.414 = 9.90). Draw it square at 7 x 7 mm."
+  },
+  {
+   "id": "F154",
+   "claim": "The 3.3 V regulator U2 is an ME6231A33M3G in a SOT-23-3 package.",
+   "value": "U2 ME6231A33M3G, SOT23-3",
+   "source": "weact-hardware-notes",
+   "locator": "V3.1, line 11",
+   "quote": "> Change LDO to `ME6231A33M3G` for easy maintenance",
+   "note": "The V3.1 schematic names only 'SOT23-3 LDO'."
+  },
+  {
+   "id": "F155",
+   "claim": "D4 is a B5819WS diode, added in V2.2/V3.0 to guard against USB surges; the same revisions also fixed USB-C cables with an e-marker chip not powering the board.",
+   "value": "D4 B5819WS (SL)",
+   "source": "weact-hardware-notes",
+   "locator": "V3.0 and V2.2, lines 21 and 25",
+   "quote": "> Solve the problem that the USB C line with `e-marker` chip cannot provide power, and add `D4` diode (`B5819WS SL`) to prevent USB power surge, and the appearance remains unchanged / > Solve the problem that the USB C line with `e-marker` chip cannot provide power, and add `D4` diode (`B5819WS SL`) to prevent USB power surge, and the appearance remains unchanged",
+   "note": "STEP model of D4 is 'User_Library-SOD323' (2.70 x 1.25 x 1.10 mm). WeAct's notes say only 'D4 diode' and the V3.1 schematic gives D4 no value, so the page does not say what kind of diode it is. The only purpose the notes give D4 is the surge; the e-marker fix is a separate change in the same sentence. WeAct's Chinese notes (Hardware/README-zh.md lines 21 and 25) make the split explicit: '解决带e-marker芯片的USB C数据线不能供电的问题，同时增加D4二极管（型号：`B5819WS SL`），防止USB端口电涌' ('solved the problem that USB-C cables with an e-marker chip cannot supply power; at the same time added diode D4 (model B5819WS SL) to prevent USB port surges'), and the V3.0 schematic's revision note reads the same ('V2.2 解决带e-marker芯片的数据线不能供电问题,增加D4二极管，防止电涌'). No WeAct text says what fixed the e-marker problem, so the page does not name it."
+  },
+  {
+   "id": "F156",
+   "claim": "D1 is a BAT54C dual Schottky diode feeding the chip's VBAT pin.",
+   "value": "D1 BAT54C",
+   "source": "weact-v31-schematic",
+   "locator": "RTC circuit, zone A5",
+   "quote": "D1 BAT54C"
+  },
+  {
+   "id": "F157",
+   "claim": "The board has three keys printed NRST, BOOT0 and KEY, drawn on the schematic as '3*4按键' ('3*4 key') switches SW3, SW2 and SW1.",
+   "value": "SW3 NRST, SW2 BOOT0, SW1 KEY; '3*4按键'",
+   "source": "weact-v31-schematic",
+   "locator": "Reset, BOOT and User KEY blocks",
+   "quote": "SW3 3*4按键 / SW2 3*4 按键 / KEY 3*4按键",
+   "note": "Silkscreen 'NRST' and 'BOOT0' beside the two keys near the USB-C end, 'KEY' beside the key near the SWD end (weact-v31-board-shape p. 1). No part number is given."
+  },
+  {
+   "id": "F158",
+   "claim": "The USB-C socket J1 is a 16-pin receptacle.",
+   "value": "J1 USB type C, 16 pins (STEP model USB_TYPEC16-7R35x8R94)",
+   "source": "weact-v31-schematic",
+   "locator": "Type-C interface block",
+   "quote": "J1 USB type C / GND VBUS CC1 Dp1 Dn1 SBU1 VBUS GND GND VBUS CC2 Dp2 Dn2 SBU2 VBUS GND pad pad pad pad",
+   "note": "No part number is given; the STEP names the model 'USB_TYPEC16-7R35x8R94'."
+  },
+  {
+   "id": "F159",
+   "claim": "The two LEDs are 0603 parts: D2 (blue, C13) and D3 (red, PWR).",
+   "value": "D2 blue, D3 red, 0603",
+   "source": "weact-v31-step",
+   "locator": "steplist.py output, components 57 (D2) and 59 (D3) and their parts 56 and 58",
+   "quote": "57 D2 c=( 41.76, 15.34, 0.30) size=( 1.62 x 0.80 x 0.60) / 56 User_Library-0603(1608M)_LED / 59 D3 c=( 41.76, 5.46, 0.30) size=( 1.62 x 0.80 x 0.60) / 58 User_Library-0603(1608M)_LED",
+   "note": "0603 is the inch size code of a 1.6 x 0.8 mm part (1608 metric), as the part name says. Colours and nets from weact-v31-schematic: 'D2 BLUE LED' on PC13 (with R5 1.5K) and 'D3 RED LED' on PWR (with R6 5.1K). Second source for the size, previous revision: weact-v30-schematic indicator light block, '蓝灯 0603 / 红灯 0603' ('蓝灯' = blue lamp, '红灯' = red lamp). The V3.1 schematic gives no size."
+  },
+  {
+   "id": "F160",
+   "claim": "The headers ship loose: WeAct's packaging photo shows two long pin headers and a short 4-pin right-angle header in their own bag beside the bagged board.",
+   "value": "Loose: 2 x long straight headers, 1 x 4-pin right-angle header",
+   "source": "weact-packing-photo",
+   "locator": "README section 'Our Board Packaging' (README.md lines 40-42), whole photo",
+   "quote": "## Our Board Packaging / ![\"\"](./images/STM32F4x1_pack.png)",
+   "note": "Read by eye on an enlarged crop: two yellow-bodied long strips and one black 4-pin strip whose pins bend at a right angle. Per recipe decision and Answer 4: long rows and the SWD header are style 'holes'."
+  },
+  {
+   "id": "F161",
+   "claim": "The V3.1 renders show no header pins fitted: the long rows and the SWD position are bare gold holes.",
+   "value": "Bare holes on both long rows and on the SWD position",
+   "source": "weact-v31-board-shape",
+   "locator": "Pages 2 and 3 (rendered top and bottom)",
+   "quote": "(render) 40 + 4 gold ring pads with no pins; the SWD position shows only the silkscreen outline of a right-angle header",
+   "note": "Read by eye. The STEP likewise has no header pins."
+  },
+  {
+   "id": "F162",
+   "claim": "The V3.1 drawing gives 15.22 mm between the two pin rows.",
+   "value": "15.22 mm",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 1, dimension at the left edge",
+   "quote": "15.22mm",
+   "note": "Pad centres on the vector drawing measure 207.93 pt apart = 15.20 mm at 13.68 pt/mm; see conflicts."
+  },
+  {
+   "id": "F163",
+   "claim": "The board has no mounting holes: the V3.1 drawing shows only the 40 header holes, the 4 SWD holes and the USB-C socket's 2 peg holes and 4 shell slots.",
+   "value": "No mounting holes",
+   "source": "weact-v31-board-shape",
+   "locator": "Page 1, every shape drawn in the drill colour (RGB 0.12, 0.28, 0.41), vector extraction with pymupdf get_drawings()",
+   "quote": "46 filled circles: 20 at y 166.3 pt and 20 at y 374.2 pt (12.32 pt, header rows), 4 at x 680.0 pt (12.32 pt, SWD), 2 at x 138.2 pt (10.26 pt, USB-C end) / 4 stroked slots, line width 9.55 pt, x 83.5-93.1 and 139.3-151.6 pt at y 211.3 and 329.4 pt (USB-C end) / no other shape in that colour",
+   "note": "At the pad pitch's scale (34.75 pt per 2.54 mm) the header and SWD holes are 0.90 mm and the USB-C pegs 0.75 mm. The 3D model is not cited for this: tools/positions/step.py always prints '\"holes\": []' and does not look for holes."
+  },
+  {
+   "id": "F164",
+   "claim": "In the 3D model the origin is the board's lower-left corner (USB-C end at the left), and the MCU 'S' sits at (26.31, 10.46) mm, within 0.1 mm of the board centre (26.40, 10.39).",
+   "value": "Origin lower-left; board centre (26.40, 10.39); S at (26.31, 10.46)",
+   "source": "weact-v31-step",
+   "locator": "steplist.py output",
+   "quote": "1 Open CASCADE STEP translator 6 c=( 26.40, 10.39, -0.75) size=( 52.81 x 20.78 x 1.49) / 45 S c=( 26.31, 10.46, 0.38) size=( 9.90 x 9.90 x 0.80) / 109 USB_TYPEC16-7R35x8R94 c=( 4.10, 10.41, 1.00) size=( 7.90 x 8.94 x 4.50)"
+  },
+  {
+   "id": "F165",
+   "claim": "The 3D model's part boxes by designator (centre x, y from the lower-left corner; size; height): U2 1.35 mm, Y1 0.90 mm, Y2 0.61 mm, D1 and D4 1.10 mm, LEDs D2/D3 0.60 mm, buttons 2.61 mm, USB-C 4.50 mm; SB1 and C17 are on the underside.",
+   "value": "U2 (10.57, 11.30) 2.90x2.80x1.35; Y1 (35.36, 8.68) 1.61x3.31x0.90; Y2 (35.49, 12.97) 2.50x3.20x0.61; D1 (41.28, 12.32) 1.40x3.00x1.10; D4 (9.88, 14.75) 2.70x1.25x1.10; D2 (41.76, 15.34) and D3 (41.76, 5.46) 1.62x0.80x0.60; buttons LS8 (15.16, 12.78) NRST, (15.16, 8.08) BOOT0, (40.97, 8.51) KEY 4.90x3.20x2.61; USB-C (4.10, 10.41) 7.90x8.94x4.50; SB1 (4.88, 10.39) bottom; C17 (11.71, 11.15) bottom",
+   "source": "weact-v31-step",
+   "locator": "steplist.py output, component rows",
+   "quote": "32 U2 c=( 10.57, 11.30, 0.67) size=( 2.90 x 2.80 x 1.35) / 30 Y1 c=( 35.36, 8.68, 0.45) size=( 1.61 x 3.31 x 0.90) / 41 Y2 c=( 35.49, 12.97, 0.30) size=( 2.50 x 3.20 x 0.61) / 39 D1 c=( 41.28, 12.32, 0.55) size=( 1.40 x 3.00 x 1.10) / 20 D4 c=( 9.88, 14.75, 0.55) size=( 2.70 x 1.25 x 1.10) / 57 D2 c=( 41.76, 15.34, 0.30) size=( 1.62 x 0.80 x 0.60) / 59 D3 c=( 41.76, 5.46, 0.30) size=( 1.62 x 0.80 x 0.60) / 104 User_Library-LS8 c=( 40.97, 8.51, 1.21) size=( 4.90 x 3.20 x 2.61) / 105 User_Library-LS8 c=( 15.16, 12.78, 1.21) / 106 User_Library-LS8 c=( 15.16, 8.08, 1.21) / 10 SB1 c=( 4.88, 10.39, -1.77) / 36 C17 c=( 11.71, 11.15, -1.75)",
+   "note": "Which button is which: matched to the Board Shape pads PASW3 (NRST, upper), PASW2 (BOOT0, lower) and PASW1 (KEY) and the silkscreen. These positions are for checking the tool's output, never for copying."
+  },
+  {
+   "id": "F166",
+   "claim": "Run on the STEP with --top left, the position tool puts the USB-C end at -x and the C13 LED (near the P1 row) at -z.",
+   "value": "--top left: USB-C at x -22.30; D2 (C13 LED) at z -4.95; D3 (PWR) at z +4.93",
+   "source": "weact-v31-step",
+   "locator": "tools/positions/step.py MiniF4x1Cx_V31_3D.step --top left (run from .worktrees/tools)",
+   "quote": "{\"name\": \"107\", ... \"face\": \"top\", \"x\": -22.302, \"z\": -0.025, \"w\": 7.9, \"d\": 8.94, ...} / {\"name\": \"56\", ... \"x\": 15.354, \"z\": -4.952, \"w\": 1.62, \"d\": 0.8, ...} / {\"name\": \"58\", ... \"x\": 15.354, \"z\": 4.929, ...}",
+   "note": "step.py names this file's parts by numeric labels ('107', '56', ...), not designators; match them by centre to the steplist rows above."
+  },
+  {
+   "id": "F167",
+   "claim": "V3.0 added a 330 Ω resistor in series with KEY so that setting the KEY pin as an output cannot short it, moved to a lead-free process, and (like V2.2) added D4.",
+   "value": "V3.0: KEY 330R series; lead-free; D4 B5819WS",
+   "source": "weact-hardware-notes",
+   "locator": "V3.0, lines 17-21",
+   "quote": "> Button ` KEY ` series 330Ω resistance, prevent user settings ` KEY ` pin for the output mode after the button press cause short circuit, and the appearance remains unchanged.Process improvement, use Lead-Free process. / > Solve the problem that the USB C line with `e-marker` chip cannot provide power, and add `D4` diode (`B5819WS SL`) to prevent USB power surge, and the appearance remains unchanged"
+  },
+  {
+   "id": "F168",
+   "claim": "V2.1 moved the flash MISO back from PB4 to PA6; V2.0 had moved it from PA6 to PB4, made the board 1.6 mm thick and fitted larger buttons.",
+   "value": "V2.0: 1.6 mm, MISO PA6->PB4, big buttons; V2.1: MISO PB4->PA6",
+   "source": "weact-hardware-notes",
+   "locator": "V2.1 and V2.0, lines 27-35",
+   "quote": "> SDIO is not commonly used, restore Flash pin: Flash MISO pin changed from PB4 to PA6,The look is consistent with V2.0. / > The thickness of the board was changed to 1.6mm, the Flash MISO foot was changed from PA6 to PB4, and the keys were changed to large buttons. / > This button is a decompression device, MISO foot change, F401 users have no impact, default brush into HID Bootloader, similar to 51 MCU download.",
+   "note": "Line 35 also says V2.0 boards were flashed with the HID bootloader by default ('default brush into HID Bootloader')."
+  },
+  {
+   "id": "F169",
+   "claim": "V1.3 added the user KEY on PA0, and V1.2 replaced the BOOT jumper with keys; V1.2 production ended on 1 October 2019.",
+   "value": "V1.3: KEY on PA0; V1.2: BOOT keys, discontinued 2019-10-01",
+   "source": "weact-hardware-notes",
+   "locator": "V1.3 and V1.2, lines 37-47",
+   "quote": "> Add user KEY (PA0) / ### Production has be discontinued on 2019.10.01 / > The BOOT setting is changed from jumper to keypad to reduce installation hassle."
+  },
+  {
+   "id": "F170",
+   "claim": "WeAct's V3.0 schematic notes that V1.1 changed header pin 18 from GND to 5V so the board can drive a servo directly.",
+   "value": "V1.1: pin 18 GND -> 5V",
+   "source": "weact-v30-schematic",
+   "locator": "Note under the header symbols, zone C1-C2",
+   "quote": "V1.1 将18由GND改为5V，支持直接驱动一路舵机",
+   "note": "Translation: 'V1.1 changed 18 from GND to 5V, supports directly driving one servo'. Pin 18 is P2 pin 18 (5V) in V3.0/V3.1."
+  },
+  {
+   "id": "F171",
+   "claim": "The V3.0 schematic used a 5-pin regulator with enable (EN) and exposed pad (EP) pins for U2, and a 1 kΩ resistor for the blue LED; V3.1 uses the 3-pin ME6231A33M3G and 1.5 kΩ.",
+   "value": "V3.0: U2 VOUT/GND/EN/VIN/EP, R5 1K; V3.1: U2 SOT23-3, R5 1.5K",
+   "source": "weact-v30-schematic",
+   "locator": "5V -> 3.3V block (zone D7) and Indicator light (zone C7)",
+   "quote": "U2 1 VOUT 2 GND 3 EN 4 VIN 5 EP C12 1.0uF C13 1.0uF / R5 1K 蓝灯 0603",
+   "note": "Compare weact-v31-schematic: 'U2 SOT23-3 LDO', 'R5 1.5K'. WeAct's Datasheet/ folder also holds AP7343D-33FS4-7B.PDF and ME6206A33XG.PDF (not opened; which older revision used which is not stated)."
+  },
+  {
+   "id": "F172",
+   "claim": "Header nets are the same in V2.1, V3.0 and V3.1 (V2.1 swaps the designators P1 and P2), and every revision from V1.3 wires the flash footprint to PA4/PA5/PA7 with MISO on PA6, except V2.0 (PB4).",
+   "value": "Same header nets V2.1-V3.1; flash MISO PA6 except V2.0 PB4",
+   "source": "weact-legacy-schematics",
+   "locator": "Hidden pin words PIP1xx/PIP2xx and flash net labels in each SchDoc PDF",
+   "quote": "MiniF4x1Cx_V21 SchDoc: P1 1 PB12 ... 20 3.3V; P2 1 5V ... 20 VB / flash MISO -> PA6 (V22, V21, V13); MISO -> PB4 (V20)",
+   "note": "V3.0 (weact-v30-schematic) has the same P1/P2 nets and designators as V3.1 and MISO on PA6. The V2.2, V2.0 and V1.3 PDFs carry no hidden pin words, so their header nets were not compared."
+  },
+  {
+   "id": "F173",
+   "claim": "WeAct's repository has no LICENSE file, and the schematic and drawing carry no licence text, so WeAct's files are treated as all rights reserved.",
+   "value": "No licence (all rights reserved per recipe)",
+   "source": "weact-repo",
+   "locator": "Repository root listing; weact-v31-schematic title block; weact-v31-board-shape pages 1-3",
+   "quote": "Datasheet / General document / Hardware / SDK / Soft / images / .gitattributes / .gitignore / README-zh.md / README.md",
+   "note": "GitHub's page shows no licence for the repository. The schematic title block holds only Title, Size, Number, Revision, Date, File, Sheet, Drawn By."
+  },
+  {
+   "id": "F174",
+   "claim": "ST's datasheet is marked 'All rights reserved' and grants no licence.",
+   "value": "© 2017 STMicroelectronics – All rights reserved",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Important notice, p. 149",
+   "quote": "No license, express or implied, to any intellectual property right is granted by ST herein. ... © 2017 STMicroelectronics – All rights reserved"
+  },
+  {
+   "id": "F175",
+   "claim": "ST's reference manual RM0383 is marked 'All rights reserved'.",
+   "value": "© 2018 STMicroelectronics – All rights reserved",
+   "source": "st-rm0383",
+   "locator": "Last page, p. 844",
+   "quote": "© 2018 STMicroelectronics – All rights reserved"
+  },
+  {
+   "id": "F176",
+   "claim": "ST's AN2606 is marked 'All rights reserved'.",
+   "value": "© 2019 STMicroelectronics – All rights reserved",
+   "source": "st-an2606",
+   "locator": "Last page, p. 335",
+   "quote": "© 2019 STMicroelectronics – All rights reserved"
+  },
+  {
+   "id": "F177",
+   "claim": "Microne's ME6231 datasheet forbids copying without permission.",
+   "value": "Copying prohibited",
+   "source": "microne-me6231",
+   "locator": "Last page",
+   "quote": "Copying or reprinting part or all of this document in any form without the permission of our company is strictly prohibited."
+  },
+  {
+   "id": "F178",
+   "claim": "The STM32duino variant files are licensed by ST under BSD 3-Clause.",
+   "value": "BSD 3-Clause, © 2020-2021 STMicroelectronics",
+   "source": "stm32duino-variant-h",
+   "locator": "variant_BLACKPILL_F411CE.h lines 3-9",
+   "quote": "* Copyright (c) 2020-2021, STMicroelectronics / * This software component is licensed by ST under BSD 3-Clause license,",
+   "note": "Same header in the .cpp (© 2011-2021) and PeripheralPins file (© 2020-2021)."
+  },
+  {
+   "id": "F179",
+   "claim": "STM32duino's licence file says licence details are at the top of each source file.",
+   "value": "Per-file licence headers",
+   "source": "stm32duino-license",
+   "locator": "License.md lines 1-4",
+   "quote": "This files includes licensing information for parts of this repository. / Most license information is available on top of each source file or on bottom of Release_Notes.html if available."
+  },
+  {
+   "id": "F180",
+   "claim": "WeAct's earlier V3.0 drawing printed the board as 52.38 mm by 20.78 mm with rows 599 mil apart.",
+   "value": "52.38mm x 20.78mm; rows 599mil",
+   "source": "weact-v30-board-shape",
+   "locator": "Page 1, dimension lines",
+   "quote": "52.38mm / 20.78mm / 599mil",
+   "note": "Superseded by the V3.1 drawing (52.81 mm, 15.22 mm); see conflicts."
+  },
+  {
+   "id": "F181",
+   "claim": "WeAct marks the version number and the WeAct Studio logo on the board's underside as the signs of a genuine board.",
+   "value": "Underside: 'V3.1' (Version), 'WeAct Studio' (Logo)",
+   "source": "weact-logo-version-image",
+   "locator": "Arrows and captions below the bottom view",
+   "quote": "Version / Logo / V3.1 / WeAct Studio",
+   "note": "Read by eye."
+  },
+  {
+   "id": "F182",
+   "claim": "In WeAct's HID bootloader, clicking KEY toggles the C13 LED, a long press enters ST's own bootloader, and the SWD port stays usable.",
+   "value": "KEY click toggles C13 LED; long press -> ST bootloader; SWD open",
+   "source": "weact-hid-bootloader",
+   "locator": "README.md 'In the bootloader', lines 38-42",
+   "quote": "1. \\<KEY key> Click to turn on or off the C13 LED / 2. The SW debug port is open and can be programmed by the debugger without entering DFU mode / 3. Long press the \\<KEY key>, the C13 LED flashes and you can release it，MCU will enter Embedded bootloader"
+  },
+  {
+   "id": "F183",
+   "claim": "ST recommends holding the receive pins of unused bootloader interfaces (USART RX, SPI MOSI, USB D+/D-) at a known low or high level while its bootloader starts, because a floating pin can activate the wrong interface; on the F411 these include PA10 (USART1_RX), PA7 (SPI1_MOSI) and PB15 (SPI2_MOSI).",
+   "value": "Keep PA10, PA7 and PB15 (and USB D+/D- on PA11/PA12) at a known level during the bootloader's detection phase",
+   "source": "st-an2606",
+   "locator": "Section 4.3 Hardware connection requirements (heading p. 31), p. 33; Table 60 STM32F411xx configuration in system memory boot mode, pp. 128-129",
+   "quote": "It is recommended to keep the RX pins of unused bootloader interfaces (USART_RX, SPI_MOSI, CAN_RX and USB D+/D- lines if present) at a known (low or high) level at the startup of the bootloader (detection phase). Leaving these pins floating during the detection phase might lead to activating unused interface. / USART1_RX pin Input PA10 pin: USART1 in reception mode / SPI1_MOSI pin Input PA7 pin: Slave data Input line, used in push-pull pull-down mode / SPI2_MOSI pin Input PB15 pin: Slave data Input line, used in push-pull pull-down mode",
+   "note": "All three are header pins: PA7 at P1 pin 8 (F23), PB15 at P2 pin 4 and PA10 at P2 pin 7 (F24). SPI3_MOSI is PC12 (Table 60, p. 129), which is on neither header. Bears on WeAct's ISP steps (F135) and its tip for when DFU is not recognised (alsoWorthKnowing)."
+  },
+  {
+   "id": "F184",
+   "claim": "Because the F411's bootloader supports USB DFU, ST requires that no USB host is connected to the chip's USB port during the bootloader's selection phase when one of its other interfaces (USART, I2C or SPI) is to be used; after that phase a cable may be plugged in without affecting the chosen bootloader, except for commands that cause a system reset.",
+   "value": "When USART, I2C or SPI is to be used: no USB host on PA11/PA12 during the selection phase; a cable may be plugged in afterwards, except for commands that cause a system reset",
+   "source": "st-an2606",
+   "locator": "Section 4.3 'Hardware connection requirements', note below Figure 5, p. 33; the F411's interfaces (USART1, USART2, I2C1-3, SPI1-3, DFU): Table 60, pp. 127-130; the paragraph below Table 60 on p. 130",
+   "quote": "Note: When a bootloader firmware supports DFU, it is mandatory that no USB Host is connected to the USB peripheral during the selection phase of the other interfaces. After selection phase, the user can plug a USB cable without impacting the selected bootloader execution except commands which generate a system reset. / The system clock is derived from the embedded internal high-speed RC for USARTx, I2Cx and SPIx bootloaders. This internal clock is also used for DFU (USB FS Device) but only for the selection phase.",
+   "note": "The F411's bootloader has DFU on PA11/PA12 (F134) and the USB-C socket is wired to PA11/PA12 (F124). So WeAct's 'Serial Port Mode' on PA9/PA10 (F135) needs the USB-C socket unplugged from a computer while the bootloader starts; WeAct's README does not say this. The rule does not apply to WeAct's 'DFU Mode' (F135), where the USB-C cable to the computer is the interface being chosen."
+  },
+  {
+   "id": "F185",
+   "claim": "Microne's absolute maximum for the ME6231's output pin ends at VIN + 0.3 V: the output may not be more than 0.3 V above the input.",
+   "value": "VOUT at most VIN + 0.3 V (absolute maximum)",
+   "source": "microne-me6231",
+   "locator": "Absolute Maximum Ratings table, p. 4 (text layer and rendered page)",
+   "quote": "VOUT Voltage | VOUT | VIN -0.3 ~ VIN+0.3 | V",
+   "note": "On this board U2's input is the 5V net and its output the 3.3V net (F17). Feeding 3.3 V into a 3V3 pin while nothing powers the 5V net puts the output above an unpowered input, outside this rating (inference from F17 and this row). No WeAct text covers powering the board through a 3V3 pin. The lower bound printed in the same cell, 'VIN -0.3', is not used: read literally it would forbid the regulator's own 5 V to 3.3 V operation (F150)."
+  },
+  {
+   "id": "F186",
+   "claim": "ST's Table 8 note 3 applies to PC13 and PC14: their function is the listed main function only after the first power-up of the backup domain; later it depends on the RTC registers, which the main reset does not clear.",
+   "value": "PC13 notes (2)(3); PC14 notes (2)(3)(4); function kept in RTC registers through a reset",
+   "source": "st-stm32f411-datasheet",
+   "locator": "Table 8 rows PC13-ANTI_TAMP and PC14-OSC32_IN, Notes column, p. 39 (rendered); note 3 below Table 8, p. 46",
+   "quote": "PC13- ANTI_TAMP | I/O | FT | (2)(3) / PC14- OSC32_IN | I/O | FT | (2)(3)(4) / 3. Main function after the first backup domain power-up. Later on, it depends on the contents of the RTC registers even after reset (because these registers are not reset by the main reset). For details on how to manage these I/Os, refer to the RTC register description sections in the STM32F411xx reference manual.",
+   "note": "PC13 drives the blue LED (F115); PC14 is OSC32_IN for the 32.768 kHz crystal Y1 (F19). The VB pin and the 3.3 V supply feed VBAT through D1 (F127), and VBAT powers the backup registers when VDD is absent (alsoWorthKnowing). In this Rev 7 table the Notes cell of PC15 reads '-'."
+  },
+  {
+   "id": "F187",
+   "claim": "After reset the five debug pins, PA13 (SWDIO), PA14 (SWCLK), PA15 (JTDI), PB3 (JTDO) and PB4 (NJTRST), are dedicated pins a debugger can use at once; software can disable some or all of the debug port to release those pins as general I/O.",
+   "value": "After reset PA13, PA14, PA15, PB3, PB4 = debug port; software may disable it to use them as GPIO",
+   "source": "st-rm0383",
+   "locator": "Section 23.4.2 Flexible SWJ-DP pin assignment and Table 135 SWJ debug port pins, p. 810",
+   "quote": "After RESET (SYSRESETn or PORESETn), all five pins used for the SWJ-DP are assigned as dedicated pins immediately usable by the debugger host (note that the trace outputs are not assigned except if explicitly programmed by the debugger host). However, the STM32F411xC/E MCU offers the possibility of disabling some or all of the SWJ-DP ports and so, of releasing the associated pins for general-purpose IO (GPIO) usage. / JTMS/SWDIO ... PA13 / JTCK/SWCLK ... PA14 / JTDI ... PA15 / JTDO/TRACESWO ... PB3 / NJTRST ... PB4",
+   "note": "PA13 and PA14 are the SWD header P3 (F25); PA15, PB3 and PB4 are P2 pins 10-12 (F24). Releasing a pin means disabling that part of the debug port, so a sketch that uses PA13/PA14 as GPIO leaves the debugger without SWD until the next reset (inference from the quote). Reset pulls are in F137."
+  }
+ ],
+ "conflictsBetweenSources": [
+  "Board thickness: weact-hardware-notes (Hardware/README.md V2.0, line 33) says 'The thickness of the board was changed to 1.6mm'; weact-v31-step's board solid is 1.49 mm thick (steplist row 1, step.py warning '1.491 thick'). No WeAct text gives a V3.1 thickness. The page follows the STEP (recipe Pitfall 8: geometry comes from the drawing or CAD; the other value is a conflict).",
+  "Board length: weact-v30-board-shape (V3.0 drawing, page 1; the same picture images/STM32F4x1_V30_BoardShape.png is shown in Hardware/README.md) prints '52.38mm', but its own outline measures 736.78 pt, which at its pad pitch (35.44 pt per 2.54 mm) is 52.81 mm, and its 52.38 arrow stops short of the right edge; weact-v31-board-shape prints '52.81mm' and weact-v31-step is 52.81 mm; weact-hardware-notes V3.1 says 'Size unchanged'. The page follows the V3.1 drawing and STEP (revision modelled, newer dated document, README rule 3).",
+  "Row spacing: weact-v31-board-shape prints '15.22mm'; weact-v30-board-shape prints '599mil' (15.21 mm); weact-kicad-readme-contributed (not a source) uses footprint 'DIP-40_W15.24mm' (15.24 mm, line 3); the V3.1 vector drawing's pad centres are 207.93 pt apart, 15.20 mm at 13.68 pt/mm. Positions come from the tool reading of the V3.1 drawing; any spacing stated in text is the printed 15.22 mm.",
+  "Flash wiring: weact-v31-schematic (block FLASH) wires U3 to F_CS PA4, SCK PA5, MOSI PA7, MISO PA6; weact-kicad-readme-contributed (lines 73-82, not a source) says the optional flash 'is connected to the SPI2 peripheral ... pins 1-4' (PB12-PB15); weact-hardware-notes records V2.0 moving MISO PA6 to PB4 and V2.1 moving it back to PA6 (lines 29, 33). The page follows the V3.1 schematic (recipe decision: the schematic wins; contributed files are not sources). The footprint is empty as sold, so no header pin is shared with it.",
+  "D4 history: weact-hardware-notes gives the identical D4 / e-marker sentence under both V3.0 (line 21) and V2.2 (line 25); weact-v30-schematic's printed history assigns it to V2.2 ('V2.2 解决带e-marker芯片的数据线不能供电问题,增加D4二极管，防止电涌'). Either way D4 is fitted on V3.1 (weact-v31-schematic). The page states only that V3.1 has D4.",
+  "ST datasheet revision: the only copy opened is DocID026289 Rev 7 (December 2017) hosted in WeAct's repository (st-stm32f411-datasheet); www.st.com timed out on every try today, so ST's current revision could not be compared (recipe Pitfall 7). The page cites Rev 7 and the README should say a newer revision may exist.",
+  "TC pins and 5 V: st-stm32f411-datasheet Table 7 (p. 38) defines 'FT 5 V tolerant I/O' and 'TC Standard 3.3 V I/O', and Table 8 marks PA0 (p. 40) and PB5 (p. 45) as TC; but Table 11 (p. 60) gives 'Input voltage on FT and TC pins VSS–0.3 VDD+4.0' and Table 14 (p. 62) 'Input voltage on RST, FT and TC pins ... –0.3 - 5.5', grouping TC with FT. The page follows the safer reading (README rule 3, limits): PA0 and PB5 are not 5 V tolerant and get no '5v-tolerant' tag; the 5.5 V figure is applied to FT pins only.",
+  "NRST row: st-stm32f411-datasheet Table 8 row 7 (p. 39) prints 'NRST I/O FT - EVENTOUT', while Table 7 (p. 38) defines NRST as a 'Bidirectional reset pin with embedded weak pull-up resistor'. The page treats NRST as the reset pin (category control) and gives it no GPIO functions.",
+  "Pin numbering: weact-v31-schematic and the board file's pad names in weact-v31-board-shape number the long rows as two 20-pin headers (P1 1-20 = 5V ... VB, P2 1-20 = PB12 ... 3.3V) and the SWD header P3 1-4 = 3.3V, SWDIO, SWCLK, GND; weact-kicad-readme-contributed (lines 12-37, not a source) numbers them as one DIP-40 (1 = PB12 ... 20 = 3V3, 21 = VBAT ... 40 = 5V) plus SWD 41-44. The page follows the board file (README 'Settled': pad 1 is pin 1).",
+  "VB pin name: weact-v31-schematic net and weact-v31-board-shape silkscreen both say 'VB'; weact-kicad-readme-contributed calls it 'VBAT'. The page uses VB (VBAT is the chip pin it feeds through D1).",
+  "Board name: weact-readme (line 1) and weact-v31-schematic (title 'MiniF4') call the board 'STM32F4x1 MiniF4' / 'MiniF4', and the repository is 'MiniSTM32F4x1'; 'BlackPill F411CE' comes from stm32duino-boards-txt (line 5836) and the recipe's Boards table calls the page 'WeAct Black Pill'. No WeAct document opened today uses 'Black Pill'. Reported as a recipe gap; recommendation: name from WeAct, 'Black Pill' as an alias.",
+  "Older board picture: weact-readme's 'Board Shape' section (line 116) shows images/STM32F4x1-V20+BoardShape.png, which prints '3.3' where the V3.1 drawing prints '3V3'. The page takes `printed` from weact-v31-board-shape only.",
+  "LED colours: weact-v31-schematic says D2 'BLUE LED' and D3 'RED LED' (weact-v30-schematic: '蓝灯 0603', '红灯 0603'); the renders on weact-v31-board-shape page 2 draw both LED bodies blue (3D model colour). The page follows the schematic."
+ ],
+ "alsoWorthKnowing": [
+  "STM32duino runs the chip at 96 MHz, not its 100 MHz maximum: the variant's PLL settings (M 25, N 192, P 2, Q 4 from the 25 MHz crystal) give 96 MHz system clock and 48 MHz for USB (stm32duino-variant-cpp lines 102-106; arithmetic on the quoted values).",
+  "STM32duino upload methods for this board include 'STM32CubeProgrammer (SWD)'; 'STM32CubeProgrammer (Serial)'; 'STM32CubeProgrammer (DFU)'; 'HID Bootloader 2.2' (stm32duino-boards-txt lines 6937, 6947, 6952, 6961). Serial over the USB-C socket needs the USB menu set to 'CDC (generic 'Serial' supersede U(S)ART)' (line 17735); the default is 'None' (line 17734).",
+  "WeAct's tip when DFU is not recognised: '* DFU Mode: Use the data line to connect to the computer. If there is an unrecognized problem, you can heat the chip appropriately (25°C) and then re-enter the ISP mode' (weact-readme line 89).",
+  "Hardware/README.md V2.0 says boards came with WeAct's HID bootloader: '> This button is a decompression device, MISO foot change, F401 users have no impact, default brush into HID Bootloader, similar to 51 MCU download.' (weact-hardware-notes line 35). No source says whether V3.1 boards ship with it.",
+  "PA15, PB3 and PB4 start as JTAG pins after reset (PA15 JTDI pull-up, PB4 NJTRST pull-up, PB3 JTDO floating) (st-rm0383 p. 147). They are on header P2 (pins 10-12).",
+  "BOOT0 and BOOT1 are sampled again when the chip leaves Standby mode, so PB2 must still be low then if BOOT0 is high (st-rm0383 p. 41: 'The BOOT pins are also resampled when the device exits the Standby mode.').",
+  "PA0 is also the chip's wake-up pin WKUP1 (st-stm32f411-datasheet Table 8, p. 40: 'ADC1_0, WKUP1').",
+  "PC13 also carries the RTC functions RTC_AMP1, RTC_OUT and RTC_TS, and PB15 RTC_50Hz / RTC_REFIN (st-stm32f411-datasheet Table 8, pp. 39 and 42).",
+  "The VB pin and D1 keep the real-time clock running from a backup cell: 'VBAT = 1.65 to 3.6 V: power supply for RTC, external clock 32 kHz oscillator and backup registers (through power switch) when VDD is not present.' (st-stm32f411-datasheet section 3.14, p. 20).",
+  "ST's bootloader can also use I2C1 (PB6/PB7), I2C2 (PB10/PB3), I2C3 (PA8/PB4), SPI1 (PA4-PA7), SPI2 (PB12-PB15) and SPI3 (st-stm32f411-datasheet section 3.13, p. 20; st-an2606 Table 60, pp. 128-129). USART2 on PD5/PD6 is not on this chip package.",
+  "Bridging SB1 on the underside lets the board's 5V net drive the USB-C VBUS so the board can act as a USB host (weact-hardware-notes V3.1 line 9; weact-v31-schematic D4/SB1). The schematic draws SB1 open.",
+  "The CC1 and CC2 pins of the USB-C socket each have a 5.1 kΩ resistor to ground (R7, R8), which makes the socket a USB device (power sink) (weact-v31-schematic, Type-C interface).",
+  "STM32duino also has a 'BlackPill F411CE (HSE 8Mhz)' entry for boards with an 8 MHz crystal (stm32duino-boards-txt line 5849); WeAct's V3.1 has a 25 MHz crystal (weact-v31-schematic Y2).",
+  "WeAct's README says MicroPython firmware is available: '* Support for MicroPython programming with available MicroPython firmware' (weact-readme line 30, version V1.12-35 line 63).",
+  "WeAct's Datasheet/ folder also holds AP7343D-33FS4-7B.PDF, ME6206A33XG.PDF and PY25Q64HA_Datasheet_V1.6.pdf and w25q64jv datasheets (weact-repo listing); none is tied to V3.1 by any WeAct text, so none was used.",
+  "Hardware/ also holds an Altium integrated library 'STM32F4x1CxU6 CoreBoard WeActStudio.IntLib' (weact-repo listing); not read.",
+  "The STEP file was written on 2022-09-25 (STEP header), after the V3.1 schematic (2021-04-17) and drawing (2021-04-21); its parts match the V3.1 drawing (ME6231 SOT23-3 at U2, SB1 on the underside).",
+  "The pin diagram in WeAct's README (images/STM32F4x1_PinoutDiagram_RichardBalint.png, 'General document/STM32F4x1 v2.0+ Pin Layout.pdf') is credited to Richard Balint (weact-readme lines 53-59); per the recipe it is contributed and was not used."
+ ],
+ "leftOut": [
+  "Header pitch in words: no WeAct document states it. It measures 2.540 mm on the V3.1 vector drawing (34.75 pt between pads; 722.44 pt = 52.81 mm). The builder's positions come from the tool, which makes the pitch implicit.",
+  "Input voltage range of the 5V pin and of the USB-C socket: not specified by WeAct. The regulator alone accepts 3 V to 18 V (microne-me6231 p. 5), but D4, the USB-C VBUS path and anything else on the 5V net have no stated limit. Limits row: 'Not specified by WeAct'.",
+  "Current available from the 3V3 pins: not specified by WeAct. The regulator is rated 500 mA (microne-me6231), shared with the chip and LEDs. Limits row: 'Not specified by WeAct'.",
+  "Current available from the 5V pins (passed through from USB via D4): not specified by WeAct; D4's B5819WS rating has no datasheet in WeAct's repository and no maker is named. Limits row: 'Not specified by WeAct'.",
+  "Input range of the VB pin: not specified by WeAct; ST's VBAT range (1.65-3.6 V) applies at the chip pin after D1 (BAT54C), whose datasheet was not opened (no maker named).",
+  "A recommended (as opposed to absolute maximum) current per I/O pin: ST Rev 7 gives only the 25 mA absolute maximum and the 8 mA / 20 mA test points of Table 54.",
+  "Part numbers of the USB-C socket, the three buttons, the LEDs and both crystals: the schematic gives only values or '3*4按键'; the STEP gives 3D model names (USB_TYPEC16-7R35x8R94, LS8, NX3215SA, 3225), which are not part numbers.",
+  "Whether SB1 ships open: no text says so; the schematic draws it as an open solder bridge.",
+  "Whether V3.1 boards come with WeAct's HID bootloader installed: only the V2.0 note says so.",
+  "Board weight and board operating temperature: not stated by WeAct (the chip's code 6 is -40 to 85 °C, st-stm32f411-datasheet p. 141).",
+  "Whether power may be fed to the 5V pin while USB is plugged in: not stated by WeAct. The schematic shows D4 between VBUS and 5V, which blocks current back into the USB port while SB1 is open, but no text states the rule.",
+  "Whether the SWD header is fitted on any version sold: the packing photo shows it loose; no text says so."
+ ],
+ "notesForBuilder": [
+  "Recipe: partial-makers. Variant: WeAct MiniSTM32F4x1 V3.1 with STM32F411CEU6 (schematic title 'MiniF4 ... V3.1', underside silk 'V3.1'). modelNote must carry: 'Copies of this board sold by other makers may differ. This page models WeAct MiniSTM32F4x1 V3.1.' and one sentence that the headers ship loose (packing photo).",
+  "Name: WeAct never says 'Black Pill' (see conflicts and recipe gaps). Suggested: name from WeAct ('STM32F4x1 MiniF4' / 'MiniF4'), aliases 'Black Pill', 'BlackPill F411CE', 'WeAct Black Pill', 'MiniSTM32F4x1' (STM32duino and repository names). Wait for the coordinator if the page title must be 'WeAct Black Pill'.",
+  "Headers, in order from pin 1: P1 (20 pins, pin 1 = 5V at the USB-C end), P2 (20 pins, pin 1 = PB12 at the USB-C end), P3 SWD (4 pins, pin 1 = 3.3V nearest the P2 row). Style 'holes' for all three (packing photo shows them loose; recipe decision and Answer 4). P3 is a right-angle header when fitted; draw holes only.",
+  "`name`: no WeAct pin table exists, so use the schematic's net names: 5V, GND, 3.3V, PB10, ..., NRST, VB, SWDIO, SWCLK. `printed`: from the V3.1 Board Shape silk only: 5V, G, 3V3, B10 ... A0, R, C15, C14, C13, VB / B12 ... A15, B3 ... B9, 5V, G, 3V3 / SWD 3V3, DIO, SCK, GND (bottom: SWDIO, SWSCK).",
+  "`code`: the STM32duino pin name a sketch types (PA0 ... PC15; PA13/PA14 for the SWD pins); the Arduino numbers (0-33) are in each code fact if the schema wants a number. Power, ground, NRST and VB have no code.",
+  "Big trap for the page: the silkscreen 'A0'...'A15' and 'B0'...'B15' are port names, not Arduino analog names. A0-A7 happen to match (PA0-PA7), but STM32duino's A8 is PB0 (printed B0) and A9 is PB1 (printed B1); the pin printed 'A8' is PA8, which has no analog input. Put this in a watch-out naming PA8, PB0, PB1.",
+  "Categories: power = 5V (P1-1, P2-18), 3.3V (P1-3, P2-20, P3-1), VB (P1-20); ground = GND (P1-2, P2-19, P3-4); control = NRST (P1-16); bus (kind debug) = SWDIO and SWCLK on P3 (names are bus roles); every PAx/PBx/PCx is digital, with analog-in tags on PA0-PA7, PB0, PB1. Same-net duplicates (5V, GND, 3.3V on both rows) get the note 'Same pin as ...' per README 'Settled'.",
+  "Tags: pwm on the 25 pins of the PWM fact (not PA4, PA12, PB2, PB12, PC13-PC15). 5v-tolerant on every FT header GPIO, i.e. all except PA0 and PB5 (TC); explain once in tagFootnote that FT pins lose 5 V tolerance in analog mode (ST note 4), which covers the analog pins, and that PC14/PC15 lose it in oscillator mode (crystal fitted). interrupt: tag none; pinIntro says every GPIO can interrupt but only one pin per number (PA0 or PB0 ...) at a time (RM0383 Figure 30).",
+  "Careful pins (each with its source): PA0 (KEY to GND through 330 Ω; USER_BTN), PC13 (blue LED, active low; 3 mA sink, no source), PC14 and PC15 (32.768 kHz crystal; 3 mA limit), PA11/PA12 (USB-C D-/D+), PB2 (BOOT1, 10 kΩ pull-down; must be low at reset when BOOT0 is pressed), PA0 and PB5 also 'not 5 V tolerant'. No do-not-use pins. PA4-PA7 are not shared as sold (U3 empty); mention the footprint in the SPI defaults note only.",
+  "Default buses (STM32duino): SPI SS PA4 / SCK PA5 / MISO PA6 / MOSI PA7; I2C SDA PB7 / SCL PB6; Serial TX PA9 / RX PA10 (USART1); USB D- PA11 / D+ PA12; SWD SWDIO PA13 / SWCLK PA14 on P3. LED_BUILTIN PC13, USER_BTN PA0.",
+  "Watch-out candidates, most damaging first: 3.3 V logic (5 V only on FT pins, never on PA0/PB5 or analog inputs); PC13-PC15 sink at most 3 mA and must not source current; A8/A9 naming trap; B2 must stay low when entering the bootloader; PA11/PA12 are the USB lines. Powering: WeAct gives no 5V-pin input range (limits rows 'Not specified by WeAct').",
+  "Parts to draw: U1 STM32F411CEU6 (chip, square 7 x 7 mm, STEP 'S' is the 45-degree box), J1 USB-C, SW1 KEY, SW2 BOOT0, SW3 NRST (button), D2 blue C13 LED and D3 red PWR LED (led), U2 ME6231A33M3G (chip-soic per recipe), Y1 and Y2 (crystal-smd), D4 B5819WS and D1 BAT54C (diode; D1 only if a watch-out names it, recipe Shapes table lists D4). Leave out U3 (empty) and SB1 unless a watch-out names it.",
+  "Colours: black solder mask (#1B2333), light silk (#E9EDF5), gold pads (#D4AF37): README 'immersion gold' / 'gold-sinking' and the renders.",
+  "Geometry, parts: run `uv run --python 3.11 --with cadquery-ocp==7.7.2 python3 -I tools/positions/step.py <MiniF4x1Cx_V31_3D.step> --top left` (raw URL in source weact-v31-step; AP214; it worked today). The tools exist only in the worktree .worktrees/tools/tools/positions/ in this checkout, not in the main tree.",
+  "step.py names this file's parts by numeric labels, not designators. Today's labels with --top left: 31 = U2 (x -15.83, z -0.92); 19 = D4 (-16.53, -4.36); 2 = D1 BAT54C (14.87, -1.93); 4 and 27 = Y1 (8.95, 1.71); 40#1-#5 = Y2 can and pads (9.09, -2.58); 42/43/44 = U1 'S' (-0.09, -0.08); 56 = D2 C13 LED (15.35, -4.95); 58 = D3 PWR LED (15.35, 4.93); the 80-101 groups = buttons: KEY at (14.57, 1.88), NRST at (-11.24, -2.39), BOOT0 at (-11.24, 2.31) (each button is several solids: body 4.9 x 3.2, cap 3.0 x 2.0 up to 2.51 mm); 107 = USB-C (-22.30, -0.03), 7.9 x 8.94; bottom: 3 and 7#1-#4 = SB1 (-21.53, 0), 35#1-#3 = C17. Match by centre against the designator facts; these are checks, not values to copy.",
+  "Geometry, headers: the STEP has no header pins or SWD header. Read P1, P2 and P3 pad centres from weact-v31-board-shape page 1 and run tools/positions/table.py with --board 52.81 20.78 --top left (the drawing has USB-C at the left; add --y down if readings count down from the top edge). The PDF carries Altium hidden words PAP101...PAP304 on each pad and vector drill circles, so readings can be exact: outline lines run x 52.47-774.91 pt, y 128.39-412.36 pt (13.68 pt/mm); P1 row y 166.25 pt, P2 row y 374.18 pt, pad 1 x 71.58 pt, pitch 34.75 pt; P3 x 680.04 pt, pads at y 321.76 (pin 1), 287.05, 252.34, 217.63 (pin 4). In mm from the lower-left corner that is about P1 pin 1 (1.40, 17.99), P2 pin 1 (1.40, 2.79), P3 pin 1 (45.88, 6.62); re-read them yourself and use these only to check.",
+  "Mirror check: with USB-C at the top (-x), P2 (B12 ... 3V3) is the left column (+z) and P1 (5V ... VB) the right column (-z), both reading pin 1 to 20 from the top; the SWD header is at the bottom (+x) with pin 1 (3V3) on the left (+z); the C13 LED is on the P1 side (-z) and the PWR LED on the P2 side (+z). The maker's top render (weact-v31-board-shape p. 2, USB-C at left) rotated a quarter turn clockwise must match.",
+  "Outline: the V3.1 vector outline has a small 45-degree chamfer (about 0.43 mm, 5.9 pt) at all four corners, not only at the SWD end. Thickness 1.49 mm from the STEP (1.6 mm in the V2.0 note is a conflict). No mounting holes.",
+  "Heights from STEP boxes: board 1.49, U1 0.80, U2 1.35, Y1 0.90, Y2 0.61, D1 1.10, D4 1.10, LEDs 0.60, buttons 2.61 (to 2.51 above the top face), USB-C box 4.50 tall reaching 3.25 above the top face and 0.85-1.25 below (step.py and steplist differ on the lower end). The USB-C front sits about 0.15 mm inside the board edge in the STEP (box from x 0.15 mm), so it does not overhang.",
+  "Limits tables: absolute maximum and recommended rows from st-stm32f411-datasheet Tables 11, 12, 14 (pp. 60-62); drive rows from Table 54 and note 2 (PC13-PC15). Board supply rows: 'Not specified by WeAct' for the 5V pin, 3V3 pin and VB pin; the regulator's own 500 mA and 3-18 V may be given as the regulator's limits (recipe table: a regulator limit no maker states comes from the regulator's datasheet). Never borrow a number from another board.",
+  "Do not use the contributed KiCad README (Hardware/KiCAD/README.md) or the Richard Balint pin layout for any fact: the KiCad README's flash pins (PB12-PB15) and numbering (1-44) are wrong for this page.",
+  "Licences for the README: WeAct files have no licence (treat as all rights reserved); ST and Microne documents are all rights reserved; STM32duino variant files are BSD 3-Clause. Link, copy nothing."
+ ],
+ "secondPass": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "note": "README.md lines 1 and 5 as quoted."
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "note": "README.md lines 46-51 as quoted."
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "note": "README.md line 34 as quoted."
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "note": "Title block read on a render: 'MiniF4  Bottom有V3.1字样 V3.1', Revision V3.1, Date 4/17/2021, Drawn By zhuyix."
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "note": "Page 3 render: 'V3.1' and 'WeAct Studio' at the USB-C end of the underside."
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "note": "README.md lines 14 and 18 as quoted."
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "note": "Picture text as quoted (English column)."
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "note": "Hardware/README.md lines 7-15 as quoted."
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "note": "README.md line 32 as quoted."
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "note": "boards.txt lines 5724, 5836, 5839, 5841 as quoted; the 8 MHz entry is line 5849."
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "note": "index.md line 508 as quoted."
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "note": "U1A and U1B both labelled STM32F4X1CXU6; the F411CEU6 itself comes from the README (note)."
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "note": "Table 87, p. 141 as quoted."
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "note": "Features, p. 1 as quoted."
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "note": "README.md lines 46-50 as quoted."
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "note": "Table 2, p. 12: GPIOs 36 and ADC channels 10 for the WLCSP49/UFQFPN48 columns."
+  },
+  {
+   "id": "F17",
+   "verdict": "confirmed",
+   "note": "Schematic: U2 VIN 3 on 5V, VOUT 2 on 3.3V; U1B VDD 24/36/48 on 3.3V."
+  },
+  {
+   "id": "F18",
+   "verdict": "confirmed",
+   "note": "Features, p. 1 as quoted; no radio listed."
+  },
+  {
+   "id": "F19",
+   "verdict": "confirmed",
+   "note": "README.md line 26 as quoted; Y1 32.768K 6pF with C9/C10 1.5pF, Y2 25MHZ 9PF with C11/C12 8pF on the V3.1 schematic."
+  },
+  {
+   "id": "F20",
+   "verdict": "confirmed",
+   "note": "Page 1 render prints 52.81mm and 20.78mm; outline lines measure 722.44 x 283.97 pt as the note says."
+  },
+  {
+   "id": "F21",
+   "verdict": "confirmed",
+   "note": "steplist row '1 Open CASCADE STEP translator 6 ... size=(52.81 x 20.78 x 1.49)' and step.py warning \"board: solid '1', 1.491 thick\" both reproduced today."
+  },
+  {
+   "id": "F22",
+   "verdict": "confirmed",
+   "note": "README.md lines 7 and 22 as quoted ('the needles are gold-plated')."
+  },
+  {
+   "id": "F23",
+   "verdict": "confirmed",
+   "note": "Checked pin by pin on a render of symbol P1 and on hidden words PIP101-PIP1020: 1 5V, 2 GND, 3 3.3V, 4 PB10, 5 PB2, 6 PB1, 7 PB0, 8 PA7, 9 PA6, 10 PA5, 11 PA4, 12 PA3, 13 PA2, 14 PA1, 15 PA0, 16 NRST, 17 PC15, 18 PC14, 19 PC13, 20 VB. V3.0 P1 identical."
+  },
+  {
+   "id": "F24",
+   "verdict": "confirmed",
+   "note": "Checked pin by pin on a render of symbol P2 and on hidden words PIP201-PIP2020: 1 PB12, 2 PB13, 3 PB14, 4 PB15, 5 PA8, 6 PA9, 7 PA10, 8 PA11, 9 PA12, 10 PA15, 11 PB3, 12 PB4, 13 PB5, 14 PB6, 15 PB7, 16 PB8, 17 PB9, 18 5V, 19 GND, 20 3.3V. V3.0 P2 identical."
+  },
+  {
+   "id": "F25",
+   "verdict": "confirmed",
+   "note": "Render of P3: 1 3.3V, 2 SWDIO, 3 SWCLK, 4 GND; net labels SWDIO-PA13, SWCLK-PA14; 'SW debug download interface'."
+  },
+  {
+   "id": "F26",
+   "verdict": "confirmed",
+   "note": "Hidden pad words reproduced: PAP101 (71.0,163.6) to PAP1020 (731.5,163.6) left to right, PAP201 (71.0,371.6) to PAP2020 (731.5,371.6), PAP301 y 319.5 (nearest the P2 row at y 371.6) to PAP304 y 215.6; USB-C pads PAJ1 at x 137-158 pt."
+  },
+  {
+   "id": "F27",
+   "verdict": "confirmed",
+   "note": "Only three square fills on page 1: 23.25 x 23.23 pt at (71.58,166.25) and (71.58,374.18), 20.52 x 20.50 pt at (680.04,321.76)."
+  },
+  {
+   "id": "F28",
+   "verdict": "confirmed",
+   "note": "Page 1 render, upper row left to right, each label over the pad of the same number: 5V G 3V3 B10 B2 B1 B0 A7 A6 A5 A4 A3 A2 A1 A0 R C15 C14 C13 VB. Matches P1 nets pin by pin; pages 2 and 3 agree."
+  },
+  {
+   "id": "F29",
+   "verdict": "confirmed",
+   "note": "Page 1 render, lower row left to right: B12 B13 B14 B15 A8 A9 A10 A11 A12 A15 B3 B4 B5 B6 B7 B8 B9 5V G 3V3. Matches P2 nets pin by pin; page 3 mirrored."
+  },
+  {
+   "id": "F30",
+   "verdict": "confirmed",
+   "note": "Page 1: GND, SCK, DIO, 3V3 top to bottom, square pad at 3V3 next to the P2 row, heading SW; page 3: GND, SWSCK, SWDIO, 3V3. Matches P3 (1 3.3V, 2 SWDIO, 3 SWCLK, 4 GND)."
+  },
+  {
+   "id": "F31",
+   "verdict": "confirmed",
+   "note": "variant .h line 18; .cpp lines 18 and 61. P1 pin 15, printed A0, verified."
+  },
+  {
+   "id": "F32",
+   "verdict": "confirmed",
+   "note": "variant .h line 19; .cpp lines 19 and 62. P1 pin 14, printed A1, verified."
+  },
+  {
+   "id": "F33",
+   "verdict": "confirmed",
+   "note": "variant .h line 20; .cpp lines 20 and 63. P1 pin 13, printed A2, verified."
+  },
+  {
+   "id": "F34",
+   "verdict": "confirmed",
+   "note": "variant .h line 21; .cpp lines 21 and 64. P1 pin 12, printed A3, verified."
+  },
+  {
+   "id": "F35",
+   "verdict": "confirmed",
+   "note": "variant .h line 22; .cpp lines 22 and 65. P1 pin 11, printed A4, verified."
+  },
+  {
+   "id": "F36",
+   "verdict": "confirmed",
+   "note": "variant .h line 23; .cpp lines 23 and 66. P1 pin 10, printed A5, verified."
+  },
+  {
+   "id": "F37",
+   "verdict": "confirmed",
+   "note": "variant .h line 24; .cpp lines 24 and 67. P1 pin 9, printed A6, verified."
+  },
+  {
+   "id": "F38",
+   "verdict": "confirmed",
+   "note": "variant .h line 25; .cpp lines 25 and 68. P1 pin 8, printed A7, verified."
+  },
+  {
+   "id": "F39",
+   "verdict": "confirmed",
+   "note": "variant .h line 26; .cpp line 26. P2 pin 5, printed A8, verified."
+  },
+  {
+   "id": "F40",
+   "verdict": "confirmed",
+   "note": "variant .h line 27; .cpp line 27. P2 pin 6, printed A9, verified."
+  },
+  {
+   "id": "F41",
+   "verdict": "confirmed",
+   "note": "variant .h line 28; .cpp line 28. P2 pin 7, printed A10, verified."
+  },
+  {
+   "id": "F42",
+   "verdict": "confirmed",
+   "note": "variant .h line 29; .cpp line 29. P2 pin 8, printed A11, verified."
+  },
+  {
+   "id": "F43",
+   "verdict": "confirmed",
+   "note": "variant .h line 30; .cpp line 30. P2 pin 9, printed A12, verified."
+  },
+  {
+   "id": "F44",
+   "verdict": "confirmed",
+   "note": "variant .h line 31; .cpp line 31. P3 pin 2 SWDIO = PA13, printed DIO (top), verified."
+  },
+  {
+   "id": "F45",
+   "verdict": "confirmed",
+   "note": "variant .h line 32; .cpp line 32. P3 pin 3 SWCLK = PA14, printed SCK (top), verified."
+  },
+  {
+   "id": "F46",
+   "verdict": "confirmed",
+   "note": "variant .h line 33; .cpp line 33. P2 pin 10, printed A15, verified."
+  },
+  {
+   "id": "F47",
+   "verdict": "confirmed",
+   "note": "variant .h line 34; .cpp lines 35 and 69. P1 pin 7, printed B0, verified."
+  },
+  {
+   "id": "F48",
+   "verdict": "confirmed",
+   "note": "variant .h line 35; .cpp lines 36 and 70. P1 pin 6, printed B1, verified."
+  },
+  {
+   "id": "F49",
+   "verdict": "confirmed",
+   "note": "variant .h line 36; .cpp line 37. P1 pin 5, printed B2, verified."
+  },
+  {
+   "id": "F50",
+   "verdict": "confirmed",
+   "note": "variant .h line 37; .cpp line 38. P2 pin 11, printed B3, verified."
+  },
+  {
+   "id": "F51",
+   "verdict": "confirmed",
+   "note": "variant .h line 38; .cpp line 39. P2 pin 12, printed B4, verified."
+  },
+  {
+   "id": "F52",
+   "verdict": "confirmed",
+   "note": "variant .h line 39; .cpp line 40. P2 pin 13, printed B5, verified."
+  },
+  {
+   "id": "F53",
+   "verdict": "confirmed",
+   "note": "variant .h line 40; .cpp line 41. P2 pin 14, printed B6, verified."
+  },
+  {
+   "id": "F54",
+   "verdict": "confirmed",
+   "note": "variant .h line 41; .cpp line 42. P2 pin 15, printed B7, verified."
+  },
+  {
+   "id": "F55",
+   "verdict": "confirmed",
+   "note": "variant .h line 42; .cpp line 43. P2 pin 16, printed B8, verified."
+  },
+  {
+   "id": "F56",
+   "verdict": "confirmed",
+   "note": "variant .h line 43; .cpp line 44. P2 pin 17, printed B9, verified."
+  },
+  {
+   "id": "F57",
+   "verdict": "confirmed",
+   "note": "variant .h line 44; .cpp line 45. P1 pin 4, printed B10, verified."
+  },
+  {
+   "id": "F58",
+   "verdict": "confirmed",
+   "note": "variant .h line 45; .cpp line 46. P2 pin 1, printed B12, verified."
+  },
+  {
+   "id": "F59",
+   "verdict": "confirmed",
+   "note": "variant .h line 46; .cpp line 47. P2 pin 2, printed B13, verified."
+  },
+  {
+   "id": "F60",
+   "verdict": "confirmed",
+   "note": "variant .h line 47; .cpp line 48. P2 pin 3, printed B14, verified."
+  },
+  {
+   "id": "F61",
+   "verdict": "confirmed",
+   "note": "variant .h line 48; .cpp line 49. P2 pin 4, printed B15, verified."
+  },
+  {
+   "id": "F62",
+   "verdict": "confirmed",
+   "note": "variant .h line 49; .cpp line 51. P1 pin 19, printed C13, verified."
+  },
+  {
+   "id": "F63",
+   "verdict": "confirmed",
+   "note": "variant .h line 50; .cpp line 52. P1 pin 18, printed C14, verified."
+  },
+  {
+   "id": "F64",
+   "verdict": "confirmed",
+   "note": "variant .h line 51; .cpp line 53. P1 pin 17, printed C15, verified."
+  },
+  {
+   "id": "F65",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 40 row 10: PA0-WKUP I/O TC (5), functions as quoted. Note (5) concerns only UFBGA100."
+  },
+  {
+   "id": "F66",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 40 row 11 as quoted."
+  },
+  {
+   "id": "F67",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 40 row 12 as quoted."
+  },
+  {
+   "id": "F68",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 40 row 13 as quoted."
+  },
+  {
+   "id": "F69",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 40 row 14 as quoted."
+  },
+  {
+   "id": "F70",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 40 row 15 as quoted."
+  },
+  {
+   "id": "F71",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 40 row 16 as quoted."
+  },
+  {
+   "id": "F72",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 40 row 17 as quoted."
+  },
+  {
+   "id": "F73",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 43 row 29 as quoted."
+  },
+  {
+   "id": "F74",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 43 row 30 as quoted."
+  },
+  {
+   "id": "F75",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 44 row 31 as quoted."
+  },
+  {
+   "id": "F76",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 44 row 32 as quoted."
+  },
+  {
+   "id": "F77",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 44 row 33 as quoted."
+  },
+  {
+   "id": "F78",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 44 row 34 as quoted."
+  },
+  {
+   "id": "F79",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 44 row 37 as quoted."
+  },
+  {
+   "id": "F80",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 44 row 38 as quoted."
+  },
+  {
+   "id": "F81",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 41 row 18 as quoted."
+  },
+  {
+   "id": "F82",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 41 row 19 as quoted."
+  },
+  {
+   "id": "F83",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 41 row 20 as quoted."
+  },
+  {
+   "id": "F84",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 45 row 39 as quoted."
+  },
+  {
+   "id": "F85",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 45 row 40 as quoted."
+  },
+  {
+   "id": "F86",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 45 row 41: PB5 I/O TC, functions as quoted."
+  },
+  {
+   "id": "F87",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 45 row 42 as quoted."
+  },
+  {
+   "id": "F88",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 46 row 43 as quoted."
+  },
+  {
+   "id": "F89",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 46 row 45 as quoted."
+  },
+  {
+   "id": "F90",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 46 row 46 as quoted."
+  },
+  {
+   "id": "F91",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 42 row 21 as quoted."
+  },
+  {
+   "id": "F92",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 42 row 25 as quoted."
+  },
+  {
+   "id": "F93",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 42 row 26 as quoted."
+  },
+  {
+   "id": "F94",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 42 row 27 as quoted."
+  },
+  {
+   "id": "F95",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 42 row 28 as quoted."
+  },
+  {
+   "id": "F96",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 39 row 2: PC13-ANTI_TAMP I/O FT (2)(3). Note (3) is not in the file: see missing."
+  },
+  {
+   "id": "F97",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 39 row 3: PC14-OSC32_IN I/O FT, notes (2)(3)(4), additional OSC32_IN."
+  },
+  {
+   "id": "F98",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 39 row 4 as quoted (no note on the PC15 row; note 2 names PC15 in its text)."
+  },
+  {
+   "id": "F99",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 39 row 7 and Table 7 p. 38 as quoted."
+  },
+  {
+   "id": "F100",
+   "verdict": "confirmed",
+   "note": "Table 7 p. 38 as quoted."
+  },
+  {
+   "id": "F101",
+   "verdict": "confirmed",
+   "note": "Table 8 note 4, p. 46 as quoted."
+  },
+  {
+   "id": "F102",
+   "verdict": "confirmed",
+   "note": "Table 8 note 2, p. 46 as quoted."
+  },
+  {
+   "id": "F103",
+   "verdict": "confirmed",
+   "note": "variant .h lines 90, 105, 108, 111 as quoted; U3 footprint on PA4-PA7 confirmed on the schematic."
+  },
+  {
+   "id": "F104",
+   "verdict": "confirmed",
+   "note": "variant .h lines 93-102 as quoted."
+  },
+  {
+   "id": "F105",
+   "verdict": "confirmed",
+   "note": "variant .h lines 116 and 119; no resistor on PB6/PB7 in the V3.1 schematic."
+  },
+  {
+   "id": "F106",
+   "verdict": "confirmed",
+   "note": "variant .h lines 133, 139, 142 as quoted."
+  },
+  {
+   "id": "F107",
+   "verdict": "confirmed",
+   "note": "variant .h lines 78-81 as quoted."
+  },
+  {
+   "id": "F108",
+   "verdict": "confirmed",
+   "note": "variant .h lines 83-86 as quoted."
+  },
+  {
+   "id": "F109",
+   "verdict": "confirmed",
+   "note": "PeripheralPins lines 228-229 as quoted."
+  },
+  {
+   "id": "F110",
+   "verdict": "confirmed",
+   "note": "variant .cpp lines 60-71 as quoted; NUM_ANALOG_INPUTS 10 at .h line 76."
+  },
+  {
+   "id": "F111",
+   "verdict": "confirmed",
+   "note": "PeripheralPins lines 35-47 as quoted."
+  },
+  {
+   "id": "F112",
+   "verdict": "confirmed",
+   "note": "PeripheralPins line 50 '//*** No DAC ***'."
+  },
+  {
+   "id": "F113",
+   "verdict": "confirmed",
+   "note": "PinMap_TIM lines 79-116 list exactly these 25 header pins; PA4, PA12, PA13, PA14, PB2, PB12, PC13-PC15 absent."
+  },
+  {
+   "id": "F114",
+   "verdict": "confirmed",
+   "note": "variant .cpp lines 102-106 and .h line 151 as quoted."
+  },
+  {
+   "id": "F115",
+   "verdict": "confirmed",
+   "note": "Render: 3.3V - R5 1.5K - D2 BLUE LED (anode to R5) - PC13."
+  },
+  {
+   "id": "F116",
+   "verdict": "confirmed",
+   "note": "Render: 3.3V - R6 5.1K - D3 RED LED - GND, label PWR."
+  },
+  {
+   "id": "F117",
+   "verdict": "confirmed",
+   "note": "Render: PA0 - R1 330R - KEY pins 1/2 ... 3/4 - GND; hidden COSW1 sits at the KEY label. No pull-up drawn."
+  },
+  {
+   "id": "F118",
+   "verdict": "confirmed",
+   "note": "Render: R4 10K NC from 3.3V to NRST; SW3 NRST to GND; C3 0.1uF across."
+  },
+  {
+   "id": "F119",
+   "verdict": "confirmed",
+   "note": "Render: BOOT0 with C1 0.1uF and R2 10K to GND; SW2 to 3.3V."
+  },
+  {
+   "id": "F120",
+   "verdict": "confirmed",
+   "note": "Render: PB2 - R3 10K - GND in the BOOT Settings block."
+  },
+  {
+   "id": "F121",
+   "verdict": "confirmed",
+   "note": "V3.0 schematic note at (286-403, 209) pt reads as quoted."
+  },
+  {
+   "id": "F122",
+   "verdict": "confirmed",
+   "note": "Render of U1A crystal network as quoted."
+  },
+  {
+   "id": "F123",
+   "verdict": "confirmed",
+   "note": "Render of U1A crystal network as quoted; PH0/PH1 are on no header symbol."
+  },
+  {
+   "id": "F124",
+   "verdict": "confirmed",
+   "note": "Render of J1 block as quoted."
+  },
+  {
+   "id": "F125",
+   "verdict": "confirmed",
+   "note": "Zoomed render: D4's bar is on the 5V side, triangle from VBUS; SB1 drawn open in parallel."
+  },
+  {
+   "id": "F126",
+   "verdict": "confirmed",
+   "note": "Render of the power conversion block as quoted."
+  },
+  {
+   "id": "F127",
+   "verdict": "confirmed",
+   "note": "Render: D1 BAT54C, two Schottky symbols, common cathode on VBAT with C2 0.1uF; anodes 3.3V and VB."
+  },
+  {
+   "id": "F128",
+   "verdict": "confirmed",
+   "note": "Render: VDDA/VREF+ pin 9 on VREF+, L1 1KΩ 100Mhz to 3.3V, C7 0.1uF and C8 1uF on VREF+."
+  },
+  {
+   "id": "F129",
+   "verdict": "confirmed",
+   "note": "Render of the FLASH block as quoted (DI(IO0) pin 5 = MOSI, DO(IO1) pin 2 = MISO)."
+  },
+  {
+   "id": "F130",
+   "verdict": "confirmed",
+   "note": "README.md line 28 as quoted."
+  },
+  {
+   "id": "F131",
+   "verdict": "confirmed",
+   "note": "RM0383 p. 41 section 2.4 and Table 2 as quoted."
+  },
+  {
+   "id": "F132",
+   "verdict": "confirmed",
+   "note": "Table 8 p. 41 row 20 as quoted."
+  },
+  {
+   "id": "F133",
+   "verdict": "confirmed",
+   "note": "AN2606 p. 22 Table 2 'Pattern1 Boot0(pin) = 1 and Boot1(pin) = 0'; p. 127 section 30.1 as quoted."
+  },
+  {
+   "id": "F134",
+   "verdict": "confirmed",
+   "note": "AN2606 Table 60 pp. 128 and 130 as quoted."
+  },
+  {
+   "id": "F135",
+   "verdict": "confirmed",
+   "note": "README.md lines 85-91 as quoted."
+  },
+  {
+   "id": "F136",
+   "verdict": "confirmed",
+   "note": "README.md lines 77-81 as quoted."
+  },
+  {
+   "id": "F137",
+   "verdict": "confirmed",
+   "note": "RM0383 p. 147 section 8.3.1 as quoted."
+  },
+  {
+   "id": "F138",
+   "verdict": "confirmed",
+   "note": "RM0383 p. 207 Figure 30 read on a render: PA0 PB0 PC0 PD0 PE0 PH0 into EXTI0 via SYSCFG_EXTICR1."
+  },
+  {
+   "id": "F139",
+   "verdict": "confirmed",
+   "note": "Table 11 p. 60 as quoted."
+  },
+  {
+   "id": "F140",
+   "verdict": "confirmed",
+   "note": "Table 11 p. 60 as quoted. For the page: VDD+4.0 V means 4.0 V while the board is unpowered, so a 5 V signal on an FT pin of an unpowered board exceeds the absolute maximum (arithmetic on the quoted value)."
+  },
+  {
+   "id": "F141",
+   "verdict": "confirmed",
+   "note": "Table 12 p. 61 as quoted."
+  },
+  {
+   "id": "F142",
+   "verdict": "confirmed",
+   "note": "Table 12 p. 61 as quoted."
+  },
+  {
+   "id": "F143",
+   "verdict": "confirmed",
+   "note": "Section 6.2 p. 60 as quoted."
+  },
+  {
+   "id": "F144",
+   "verdict": "confirmed",
+   "note": "Table 14 p. 62 and footnote 1 p. 63 as quoted."
+  },
+  {
+   "id": "F145",
+   "verdict": "confirmed",
+   "note": "Table 14 p. 62 and footnote 6 p. 63 as quoted."
+  },
+  {
+   "id": "F146",
+   "verdict": "confirmed",
+   "note": "Table 53 p. 97 as quoted."
+  },
+  {
+   "id": "F147",
+   "verdict": "confirmed",
+   "note": "Table 53 (continued) p. 98 as quoted."
+  },
+  {
+   "id": "F148",
+   "verdict": "confirmed",
+   "note": "Table 54 p. 100 as quoted."
+  },
+  {
+   "id": "F149",
+   "verdict": "confirmed",
+   "note": "Table 65 p. 113 as quoted."
+  },
+  {
+   "id": "F150",
+   "verdict": "confirmed",
+   "note": "p. 5 and p. 1 as quoted. The 500 mA sits in the Typ column (Min and Max are '-'). At this board's 5 V input the SOT23-3 dissipation limit of F151 (0.54 W at 25 °C) caps continuous current near 0.54 / (5 - 3.3) ≈ 0.3 A (arithmetic), so the page should not present 500 mA as available from the 3V3 pins."
+  },
+  {
+   "id": "F151",
+   "verdict": "confirmed",
+   "note": "p. 4 Absolute Maximum Ratings as quoted."
+  },
+  {
+   "id": "F152",
+   "verdict": "confirmed",
+   "note": "p. 2 Selection Guide and p. 3 Pin Assignment as quoted."
+  },
+  {
+   "id": "F153",
+   "verdict": "confirmed",
+   "note": "Datasheet p. 1 'UFQFPN48 (7 × 7 mm)'; STEP 'S' 9.90 x 9.90 x 0.80 reproduced."
+  },
+  {
+   "id": "F154",
+   "verdict": "confirmed",
+   "note": "Hardware/README.md line 11 as quoted; SOT23-3 from the V3.1 schematic and the M3G suffix (F152)."
+  },
+  {
+   "id": "F155",
+   "verdict": "confirmed",
+   "note": "Part number B5819WS SL and the purpose are quoted correctly (Hardware/README.md lines 21 and 25). 'Schottky' is in no opened source: the notes say only 'D4 diode', the V3.1 schematic draws D4 with a plain diode bar (D1 by contrast has Schottky bars), and no B5819WS datasheet was opened. Drop 'Schottky' or source it.",
+   "fix": "Correction round 1: Hardware/README.md downloaded again (1,820 bytes); lines 21 and 25 read as quoted and call D4 only a 'diode'. The V3.1 schematic's words around D4 are only 'VBUS', '5V' and 'D4' (no value), and no B5819WS datasheet is among the sources, so 'Schottky' was removed from the claim. Part number, purpose and quote unchanged. Correction round 2 (2026-11-24): Hardware/README.md and Hardware/README-zh.md downloaded again into a new folder (HTTP 200, 1,820 and 1,553 bytes). English lines 21 and 25 read word for word as quoted; Chinese lines 21 and 25 read '解决带e-marker芯片的USB C数据线不能供电的问题，同时增加D4二极管（型号：`B5819WS SL`），防止USB端口电涌，外观不变。'. The V3.0 schematic downloaded again (HTTP 200, 267,082 bytes, 1 page, created 2020-03-10); its text layer has 'V2.2 解决带e-marker芯片的数据线不能供电问题,增加D4二极管，防止电涌'. The reader is right: D4's only stated purpose is the surge, and the e-marker fix is a separate change. Claim reworded as the recheck proposed ('to guard against USB surges; the same revisions also fixed USB-C cables with an e-marker chip not powering the board'); the note now quotes the Chinese notes and the V3.0 revision note and says no WeAct text names the e-marker fix. Value, source, locator and quote unchanged. F167, conflictsBetweenSources[4] and notesForBuilder do not tie D4 to the e-marker fix and are unchanged.",
+   "recheck": "Round 1 recheck (2026-11-24): Hardware/README.md downloaded again (HTTP 200, 1,820 bytes); lines 21 and 25 read word for word as quoted, and 'Schottky' is gone from the claim. The note's other facts hold: steplist.py on the V3.1 STEP gives component 20 'D4', part 19 'User_Library-SOD323', 2.70 x 1.25 x 1.10 mm, and the V3.1 schematic's words around D4 are only 'D4', '5V' and 'VBUS' (no value). Wrong as worded: the claim makes D4 the fix for e-marker cables ('added ... to let USB-C cables with an e-marker chip power the board and to guard against USB surges'). The notes list two changes, 'Solve the problem that the USB C line with e-marker chip cannot provide power, and add D4 diode (B5819WS SL) to prevent USB power surge', and the only purpose they give D4 is the surge. WeAct's Chinese notes (Hardware/README-zh.md, V3.0 and V2.2) make the split explicit: '解决带e-marker芯片的USB C数据线不能供电的问题，同时增加D4二极管（型号：B5819WS SL），防止USB端口电涌' ('solved the problem that USB C cables with an e-marker chip cannot supply power; at the same time added diode D4 (model B5819WS SL) to prevent USB port surges'). The V3.0 schematic's revision note reads the same way ('V2.2 解决带e-marker芯片的数据线不能供电问题,增加D4二极管，防止电涌'). No WeAct text says what fixed the e-marker problem (the separate CC resistors R7 and R8, F124, would be an inference). Fix: 'D4 is a B5819WS diode, added in V2.2/V3.0 to guard against USB surges; the same revisions also fixed USB-C cables with an e-marker chip not powering the board.' Value, quote and locator can stay. Round 2 recheck (2026-11-24): Hardware/README.md and Hardware/README-zh.md downloaded again into new folders (HTTP 200, 1,820 and 1,553 bytes), and the V3.0 schematic (HTTP 200, 267,082 bytes, 1 page, created 2020-03-10). Both quote parts equal English lines 21 (V3.0) and 25 (V2.2) character for character. The claim now matches them: the only purpose given to D4 is the surge, and the e-marker fix is a separate change listed in the same V2.2 and V3.0 entries. The note's Chinese quote is word for word in README-zh.md lines 21 and 25, and its English rendering is faithful. The V3.0 schematic's text layer has 'V2.2 解决带e-marker芯片的数据线不能供电问题 ,增加D4二极管，防止电涌', the same as the note apart from a space before the comma that comes from text extraction. No English, Chinese or schematic text names the part that fixed the e-marker problem, so 'the page does not name it' is right. Value 'D4 B5819WS (SL)' and the locator stand."
+  },
+  {
+   "id": "F156",
+   "verdict": "confirmed",
+   "note": "Schematic 'D1 BAT54C'; the symbol is two diodes with Schottky bars and a common cathode, so 'dual Schottky' is supported by the drawing."
+  },
+  {
+   "id": "F157",
+   "verdict": "confirmed",
+   "note": "SW3 3*4按键, SW2 3*4 按键, KEY 3*4按键 (hidden COSW1) on the schematic; silk NRST, BOOT0, KEY on page 1."
+  },
+  {
+   "id": "F158",
+   "verdict": "confirmed",
+   "note": "16 signal pins plus 4 shell pads in the J1 symbol; STEP model USB_TYPEC16-7R35x8R94 reproduced."
+  },
+  {
+   "id": "F159",
+   "verdict": "confirmed",
+   "note": "The cited source is the V3.0 schematic ('蓝灯 0603' / '红灯 0603'), not the revision modelled; the V3.1 schematic gives no size. The V3.1 STEP supports the claim: D2 and D3 are 'User_Library-0603(1608M)_LED', 1.62 x 0.80 x 0.60 mm (steplist rows 56 and 58). Re-cite to weact-v31-step and keep V3.0 as a second source.",
+   "fix": "Correction round 1: re-cited to weact-v31-step as the reader asked. STEP downloaded again (5,095,700 bytes, header 2022-09-25) and listed with steplist.py under cadquery-ocp 7.7.2: component 57 'D2' and 59 'D3', each with part 'User_Library-0603(1608M)_LED', both 1.62 x 0.80 x 0.60 mm. Colours checked in the V3.1 schematic words ('D2', 'BLUE', 'LED', 'PC13'; 'D3', 'RED', 'LED', 'PWR'). The V3.0 schematic stays in the note as a second source.",
+   "recheck": "Round 1 recheck (2026-11-24): V3.1 STEP downloaded again (HTTP 200, 5,095,700 bytes) and listed with steplist.py (cadquery-ocp 7.7.2, Python 3.11): component 57 'D2' at (41.76, 15.34, 0.30) and 59 'D3' at (41.76, 5.46, 0.30), each 1.62 x 0.80 x 0.60 mm, with parts 56 and 58 'User_Library-0603(1608M)_LED', as quoted. V3.1 schematic words: D2 with 'BLUE', 'LED', 'PC13' and R5 '1.5K'; D3 with 'RED', 'LED', 'PWR' and R6 '5.1K'. The board shape drawing p. 1 prints 'C13' beside the upper LED and 'PWR' beside the lower one, matching D2 (upper) and D3 (lower) in the STEP. The V3.0 schematic has '蓝灯 0603' and '红灯 0603' as the note says."
+  },
+  {
+   "id": "F160",
+   "verdict": "confirmed",
+   "note": "Packing photo: two yellow 20-pin strips and one black 4-pin strip with short bent ends, loose in their own bag. Low-resolution photo; the right angle is read by eye."
+  },
+  {
+   "id": "F161",
+   "verdict": "confirmed",
+   "note": "Pages 2 and 3 renders: bare gold holes on both rows and the SWD position."
+  },
+  {
+   "id": "F162",
+   "verdict": "confirmed",
+   "note": "Page 1 render prints 15.22mm; square pad centres 207.93 pt apart."
+  },
+  {
+   "id": "F163",
+   "verdict": "confirmed",
+   "note": "The quote proves nothing: tools/positions/step.py always emits \"holes\": [] (line 163, frame.result(fr, None, [], ...)); it never looks for holes, and it reports none of the 44 header holes either. The claim is true on the drawing: weact-v31-board-shape p. 1 has exactly 46 filled drill circles, 44 of 12.32 pt (40 header + 4 SWD) and 2 of 10.26 pt at the USB-C end, and no other hole. Re-cite to weact-v31-board-shape.",
+   "fix": "Correction round 1: re-cited to weact-v31-board-shape as the reader asked. PDF downloaded again (1,021,804 bytes); page 1's 656 drawings grouped by colour with pymupdf. The drill colour is used by exactly 46 filled circles (20 + 20 on the header rows and 4 SWD at 12.32 pt, 2 at the USB-C end at 10.26 pt) and 4 stroked slots at the USB-C end, nothing else. The STEP clause was removed from the claim; quote and locator now name the drawing.",
+   "recheck": "Round 1 recheck (2026-11-24): Board shape PDF downloaded again (HTTP 200, 1,021,804 bytes); page 1's 656 drawings grouped by fill and stroke colour with pymupdf get_drawings(). Colour (0.12, 0.28, 0.41) is used by 46 filled circles and 4 stroked lines and nothing else: 44 circles 12.32 pt wide (20 at y 166.3 pt, 20 at y 374.2 pt, 4 at x 680.0 pt), 2 circles 10.26 pt wide at x 138.2 pt (y 230.9 and 309.9 pt), and 4 lines of width 9.55 pt over x 83.5-93.1 and 139.3-151.6 pt at y 211.3 and 329.4 pt, as quoted. Header holes run from x 71.6 to 731.8 pt in 19 steps (34.75 pt), so the holes are 0.90 mm and 0.75 mm as the note says. The page rendered at zoom 1.6 shows no other hole inside the outline."
+  },
+  {
+   "id": "F164",
+   "verdict": "confirmed",
+   "note": "steplist rows reproduced. 'Within 0.1 mm' holds per axis (0.09, 0.07); the straight-line distance is 0.11 mm."
+  },
+  {
+   "id": "F165",
+   "verdict": "confirmed",
+   "note": "Every box reproduced from steplist; button identities agree with PASW1-3 on the drawing."
+  },
+  {
+   "id": "F166",
+   "verdict": "confirmed",
+   "note": "Reproduced with tools/positions/step.py --top left (the main tree's tools/positions/step.py is identical to the worktree copy; notesForBuilder's 'tools exist only in the worktree' is out of date). '107' x -22.302 z -0.025; '56' x 15.354 z -4.952; '58' x 15.354 z 4.929."
+  },
+  {
+   "id": "F167",
+   "verdict": "confirmed",
+   "note": "Hardware/README.md lines 17-21 as quoted."
+  },
+  {
+   "id": "F168",
+   "verdict": "confirmed",
+   "note": "Hardware/README.md lines 27-35 as quoted."
+  },
+  {
+   "id": "F169",
+   "verdict": "confirmed",
+   "note": "Hardware/README.md lines 37-47 as quoted."
+  },
+  {
+   "id": "F170",
+   "verdict": "confirmed",
+   "note": "V3.0 schematic note at (59-76, 366) pt reads as quoted."
+  },
+  {
+   "id": "F171",
+   "verdict": "confirmed",
+   "note": "V3.0 render: U2 1 VOUT, 2 GND, 3 EN, 4 VIN, 5 EP, C12/C13 1.0uF; R5 1K 蓝灯 0603."
+  },
+  {
+   "id": "F172",
+   "verdict": "confirmed",
+   "note": "Hidden pin words: V2.1 P1 = PB12...3.3V and P2 = 5V...VB (swapped designators), V3.0 = V3.1; flash MISO label goes to PA6 in V2.2, V2.1, V1.3 and to PB4 in V2.0."
+  },
+  {
+   "id": "F173",
+   "verdict": "confirmed",
+   "note": "raw LICENSE, LICENSE.md, LICENSE.txt and license all HTTP 404 today; no licence text on the schematic or drawing."
+  },
+  {
+   "id": "F174",
+   "verdict": "confirmed",
+   "note": "p. 149 as quoted."
+  },
+  {
+   "id": "F175",
+   "verdict": "confirmed",
+   "note": "p. 844 as quoted."
+  },
+  {
+   "id": "F176",
+   "verdict": "confirmed",
+   "note": "p. 335 as quoted."
+  },
+  {
+   "id": "F177",
+   "verdict": "confirmed",
+   "note": "p. 11 as quoted."
+  },
+  {
+   "id": "F178",
+   "verdict": "confirmed",
+   "note": "variant .h lines 3-9 as quoted."
+  },
+  {
+   "id": "F179",
+   "verdict": "confirmed",
+   "note": "License.md lines 1-4 as quoted."
+  },
+  {
+   "id": "F180",
+   "verdict": "confirmed",
+   "note": "V3.0 drawing page 1 render prints 52.38mm, 20.78mm, 599mil."
+  },
+  {
+   "id": "F181",
+   "verdict": "confirmed",
+   "note": "Picture shows arrows 'Version' to V3.1 and 'Logo' to WeAct Studio on the underside."
+  },
+  {
+   "id": "F182",
+   "verdict": "confirmed",
+   "note": "Soft/WeAct_HID_FW_Bootloader/README.md lines 38-42 as quoted."
+  },
+  {
+   "id": "F183",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: ST's bootloader can select the wrong interface when the RX pins of the other bootloader interfaces float during its detection phase. On this board that is PA10 (USART1 RX) and PA7/PB15 (SPI MOSI) on the headers; it bears on WeAct's ISP steps and its 'DFU not recognised' tip (F135, alsoWorthKnowing).",
+   "fix": "Correction round 1: AN2606 Rev 40 downloaded again (4,212,768 bytes) and read with pypdf. Section 4.3's heading is on p. 31; the paragraph on p. 33 reads as the reader quoted. Table 60 rows for PA10 (p. 128), PA7, PB15 and PC12 (p. 129) added to the quote so the F411 pins are sourced.",
+   "recheck": "Round 1 recheck (2026-11-24): AN2606 Rev 40 downloaded again (HTTP 200, 4,212,768 bytes) and read with pypdf. Section 4.3's heading is on printed p. 31/335; the paragraph 'It is recommended to keep the RX pins of unused bootloader interfaces ...' is on p. 33/335, word for word as quoted. Table 60: 'USART1_RX pin Input PA10 pin: USART1 in reception mode' on p. 128; 'SPI1_MOSI pin Input PA7 pin: ...' and 'SPI2_MOSI pin Input PB15 pin: ...' on p. 129, as quoted; SPI3_MOSI is PC12 (p. 129). Table 60 has no CAN bootloader for the F411, so leaving CAN_RX out of the claim is right. The header positions in the note match the drawing's silkscreen order (A7 eighth on the top row; B15 fourth and A10 seventh on the bottom row)."
+  },
+  {
+   "id": "F184",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: Using ST's serial bootloader on PA9/PA10 (WeAct's 'Serial Port Mode') with the USB-C socket connected to a computer: ST says no USB host may be connected during the selection phase.",
+   "fix": "Correction round 1: same download; the note on p. 33 reads as the reader quoted, and its next sentence (a cable may be plugged in after the selection phase) was added to the quote. Correction round 2 (2026-11-24): AN2606 Rev 40 downloaded again into a new folder (HTTP 200, 4,212,768 bytes, 335 pages, metadata Revision 40) and pp. 31-33 and 127-130 read with pypdf. Section 4.3 'Hardware connection requirements' starts on p. 31; the note after 'Figure 5. CAN Connection' on p. 33 reads word for word as quoted, scoped to 'the selection phase of the other interfaces' with the exception 'except commands which generate a system reset'. Table 60 (pp. 127-130) lists the F411 bootloader's interfaces as USART1, USART2, I2C1-3, SPI1-3 and DFU (no CAN), and p. 130 says the internal clock serves 'USARTx, I2Cx and SPIx bootloaders' and DFU 'only for the selection phase'. Claim reworded as the recheck proposed (rule applies when USART, I2C or SPI is to be used; the system-reset exception kept); value matched; locator names section 4.3 and Table 60; the p. 130 sentence added to the quote to support '(USART, I2C or SPI)'. The note's application to WeAct's Serial Port Mode stays, with one sentence that the rule does not cover WeAct's DFU Mode. The st-an2606 source summary (covers) was given the same scope. Correction round 3 (2026-11-24): AN2606 Rev 40 downloaded again into a new folder (HTTP 200, 4,212,768 bytes, 335 pages, metadata Revision 40) and p. 130 read with pypdf and rendered with pymupdf (zoom 1.6). The rendered page shows Table 60 (continued) at the top with the DFU rows (USB, USB_DM pin, USB_DP pin, TIM11), and the quoted sentence as a paragraph below the table; pypdf extracts that paragraph first, which caused the slip. Locator now ends 'Table 60, pp. 127-130; the paragraph below Table 60 on p. 130', as the reader proposed. Claim, value, quote, note and the st-an2606 source are unchanged.",
+   "recheck": "Round 1 recheck (2026-11-24): AN2606 Rev 40 downloaded again (HTTP 200, 4,212,768 bytes) and read with pypdf; the note on printed p. 33/335, after 'Figure 5. CAN Connection', reads word for word as quoted, and Table 60 p. 130 has the DFU bootloader on PA11/PA12. Wrong as worded: ST scopes the rule to 'the selection phase of the other interfaces', that is, when the bootloader is to be used over USART, I2C or SPI. The claim drops 'of the other interfaces' and says no USB host may be connected 'while the bootloader is still choosing an interface'. Read literally that forbids the DFU method WeAct gives (USB-C cable to the computer while entering ISP mode, F135), because DFU itself is chosen in that phase. The value ('No USB host on PA11/PA12 during the bootloader's selection phase') has the same gap, and the claim also drops ST's exception 'except commands which generate a system reset'. Fix: 'Because the F411's bootloader supports USB DFU, ST requires that no USB host is connected to the chip's USB port during the bootloader's selection phase when one of its other interfaces (USART, I2C or SPI) is to be used; after that phase a cable may be plugged in without affecting the chosen bootloader, except for commands that cause a system reset.' The note's application to WeAct's Serial Port Mode is right and can stay. Round 2 recheck (2026-11-24): AN2606 Rev 40 downloaded again into a new folder (HTTP 200, 4,212,768 bytes, 335 pages, metadata Revision 40). pp. 22, 31-33 and 127-131 read with pypdf, and pp. 33 and 130 rendered with pymupdf (zoom 1.6). Claim, value and quote are now supported. Section 4.3 starts on p. 31. The p. 33 note sits below Figure 5 and reads word for word as quoted, including 'of the other interfaces' and 'except commands which generate a system reset'. Table 60 (pp. 127-130) lists the F411's interfaces as USART1, USART2, I2C1-3, SPI1-3 and DFU (USB_DM PA11, USB_DP PA12), with no CAN, so the 'other interfaces' are USART, I2C and SPI, and PA11/PA12 in the value is right. The second quoted sentence is word for word on p. 130. The note holds: README.md, downloaded again (4,475 bytes), says nothing in lines 85-91 about unplugging the USB-C cable in Serial Port Mode, and in DFU Mode the USB link is the interface being chosen. The st-an2606 'covers' line now has the same scope and is supported: Pattern1 'Boot0(pin) = 1 and Boot1(pin) = 0' on p. 22, pattern1 for the F411 on p. 127, PA9/PA10, PA11/PA12 and 4-26 MHz in Table 60, and both section 4.3 rules on p. 33. Wrong only in the locator. The rendered p. 130 shows the quoted sentence as a paragraph below Table 60, after the DFU rows (USB, USB_DM, USB_DP, TIM11), not 'text above the DFU rows'. pypdf extracts that paragraph first, which explains the slip. Fix: end the locator with 'Table 60, pp. 127-130; the paragraph below Table 60 on p. 130'. Claim, value, quote and note can stay. Round 3 recheck (2026-11-24): AN2606 Rev 40 downloaded again into a new folder (HTTP 200, 4,212,768 bytes, 335 pages, metadata Revision 40); pp. 31-33 and 127-131 read with pypdf, and pp. 33 and 130 rendered with pymupdf (zoom 1.6). Confirmed: the corrected locator now matches the page. The rendered p. 130 shows 'Table 60. STM32F411xx configuration in system memory boot mode (continued)' at the top with the DFU rows (USB, USB_DM pin PA11, USB_DP pin PA12, TIM11), and below the table the paragraph that begins 'The system clock is derived from the embedded internal high-speed RC for USARTx, I2Cx and SPIx bootloaders'; the second quoted sentence is word for word in it. Section 4.3 'Hardware connection requirements' starts on p. 31, and the p. 33 note below 'Figure 5. CAN Connection' reads word for word as the first quoted part. Table 60 starts on p. 127 and runs to p. 130, listing USART1 (PA9/PA10), USART2, I2C1-3, SPI1-3 and DFU, with no CAN. Claim, value and note stand as confirmed in round 2."
+  },
+  {
+   "id": "F185",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: Powering the board through a 3V3 pin: the regulator's output may not exceed its input by more than 0.3 V, so 3.3 V on the 3V3 net with nothing on the 5V net is outside the ME6231's absolute maximum. Needed for the 'how the board may be powered' watch-out; no WeAct text covers feeding the 3V3 pin.",
+   "fix": "Correction round 1: ME6231 V03 downloaded again (663,160 bytes); p. 4 Absolute Maximum Ratings rendered with pymupdf and read: the VOUT row prints 'VIN -0.3 ~ VIN+0.3', unit V. The claim keeps only the upper bound; the board consequence is in the note as an inference from F17.",
+   "recheck": "Round 1 recheck (2026-11-24): ME6231 V03 downloaded again (HTTP 200, 663,160 bytes); p. 4 ('Page 4 of 11') Absolute Maximum Ratings rendered with pymupdf (zoom 2.2) and read: row 'VOUT Voltage | VOUT | VIN -0.3 ~ VIN+0.3 | V', as quoted, and the text layer gives the same. The claim uses only the upper bound, which the cell states; the note labels the board consequence as an inference from F17."
+  },
+  {
+   "id": "F186",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: PC13 (the LED pin) and PC14 carry Table 8 note 3: once the RTC has taken them over, a normal reset does not give them back as GPIO while the backup domain stays powered (VB pin or 3.3 V through D1).",
+   "fix": "Correction round 1: datasheet Rev 7 downloaded again (2,127,027 bytes). p. 39 rendered: Notes column '(2)(3)' for PC13 and '(2)(3)(4)' for PC14 ('-' for PC15). Note 3 on p. 46 reads as the reader quoted plus one more sentence, now in the quote.",
+   "recheck": "Round 1 recheck (2026-11-24): Datasheet Rev 7 downloaded again (HTTP 200, 2,127,027 bytes, 149 pages); p. 39/149 rendered (zoom 3) and read: Notes '(2)(3)' for PC13-ANTI_TAMP, '(2)(3)(4)' for PC14-OSC32_IN and '-' for PC15-OSC32_OUT. Note 3 below Table 8 on p. 46/149 reads word for word as quoted."
+  },
+  {
+   "id": "F187",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: The SWD pins (P3: PA13, PA14) and the JTAG pins on P2 (PA15, PB3, PB4) belong to the debugger after reset; a sketch that uses them as GPIO takes them away from the debugger. F137 gives only their reset pulls.",
+   "fix": "Correction round 1: RM0383 Rev 3 downloaded again (10,188,357 bytes); p. 810 read with pypdf. Section 23.4.2 reads as the reader quoted (the elided parenthesis restored); Table 135's pin assignments added to the quote.",
+   "recheck": "Round 1 recheck (2026-11-24): RM0383 Rev 3 downloaded again (HTTP 200, 10,188,357 bytes, 844 pages); p. 810/844 read in the text layer. Section 23.4.2 reads word for word as quoted; Table 135 assigns JTMS/SWDIO PA13, JTCK/SWCLK PA14, JTDI PA15, JTDO/TRACESWO PB3 and NJTRST PB4; Table 136 on the same page gives full SWJ as the reset state. 'Software can disable' is supported by section 8.3.2 (p. 148): 'The user can disable some or all of the JTAG/SWD pins and so release the associated pins for GPIO us[age]', done through the GPIO registers."
+  }
+ ],
+ "missing": []
+}
