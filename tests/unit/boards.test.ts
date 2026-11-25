@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { layoutPoster } from '../../src/lib/poster';
 import { validateBoard } from '../../src/schema/validate';
+import { drawingIssues } from './drawing-issues';
 import { ctx, loadBoards } from './helpers';
 
 const boards = loadBoards();
@@ -10,6 +12,9 @@ const ids = (f: (p: (typeof pins)[number]) => boolean) => pins.filter(f).map((p)
 describe('every board', () => {
   it.each(boards.map((b) => [b.id, b] as const))('%s passes cross-reference checks', (_id, board) => {
     expect(validateBoard(board, ctx())).toEqual([]);
+  });
+  it.each(boards.map((b) => [b.id, b] as const))('%s has a flat drawing with nothing out of place', (_id, board) => {
+    expect(drawingIssues(layoutPoster(board))).toEqual([]);
   });
 });
 

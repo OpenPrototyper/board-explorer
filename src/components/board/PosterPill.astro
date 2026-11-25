@@ -3,7 +3,7 @@
 // the pop-up, the colour key and the keyboard (src/scripts/popup.ts, focus.ts) treat every pill alike.
 import type { Category, WarningLevel } from '../../schema/board';
 import { WARNINGS, categoryLabel } from '../../lib/key';
-import type { PosterPill } from '../../lib/poster';
+import { pillNameSize, type PosterPill } from '../../lib/poster';
 
 interface Props {
   pill: PosterPill;
@@ -17,8 +17,9 @@ const { pill, header, first } = Astro.props;
 const mm = (n: number) => Math.round(n * 1000) / 1000;
 const tone = (category: Category, warning?: WarningLevel) => (warning === 'do-not-use' ? 'c-dnu' : `c-${category}`);
 
-// Pin names in Atkinson Hyperlegible Mono: about 0.6 em per character, shrunk only if a long name would not fit.
-const nameSize = (name: string, w: number) => mm(Math.min(1.45, (w - 0.9) / (0.6 * Math.max(name.length, 1))));
+// Pin names in Atkinson Hyperlegible Mono, shrunk only if a long name would not fit; board:validate reports a
+// name that would shrink below POSTER.nameMin (tests/unit/drawing-issues.ts).
+const nameSize = (name: string, w: number) => mm(pillNameSize(name, w));
 
 const ring = 0.35; // how far the Careful ring reaches outside a pill
 // The keyboard focus ring (0.3 mm stroke) sits just outside the pill's own edge, Careful ring or dashes,

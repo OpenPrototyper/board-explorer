@@ -1,6 +1,6 @@
 ---
 import type { Board, Category, WarningLevel } from '../../schema/board';
-import { POSTER, layoutPoster, type PosterCallout, type PosterMark, type PosterPill as Pill } from '../../lib/poster';
+import { POSTER, layoutPoster, type PosterCallout, type PosterPill as Pill } from '../../lib/poster';
 import PosterPill from './PosterPill.astro';
 
 interface Props {
@@ -36,12 +36,9 @@ const groups: { header: string; pills: Pill[]; callout?: PosterCallout }[] = boa
 });
 const firstPin = board.headers[0]?.pins[0]?.id;
 
-// A mark's header label goes just outside the mark, on the side toward the middle of the board, like silkscreen.
-const labelAt = 1.2; // font size, mm
-const markLabelY = (m: PosterMark) =>
-  m.y + m.h / 2 < b.y + b.h / 2 ? m.y + m.h + 0.35 + 0.75 * labelAt : m.y - 0.35;
 
-// A callout's title sits on its title line; a pin's number in the column on the pill's inner side.
+// A callout's title sits on its title line, a long one wrapped onto the lines reserved under it (lib/poster.ts);
+// a pin's number in the column on the pill's inner side.
 const titleSize = Math.min(1.4, POSTER.titleSize);
 const numX = (p: Pill) => (p.side === 'right' ? p.x - 0.6 : p.x + p.w + 0.6);
 
@@ -90,15 +87,21 @@ const label = `Flat pinout of the ${board.name}, with every pin coloured by what
     />
   ))}
   {poster.marks.map((m) => (
-    <g class="mark" aria-hidden="true">
+    <g class:list={['mark', { underside: m.underside }]} aria-hidden="true">
       <rect x={mm(m.x)} y={mm(m.y)} width={mm(m.w)} height={mm(m.h)} rx="0.5" />
-      <text x={mm(m.x)} y={mm(markLabelY(m))} font-size={labelAt}>{m.label}</text>
+      <text font-size={POSTER.markLabelSize}>
+        {m.labelLines.map((line, i) => <tspan x={mm(m.labelX)} y={mm(m.labelY + i * POSTER.markLabelLineH)}>{line}</tspan>)}
+      </text>
     </g>
   ))}
   {groups.map((g) =>
     g.callout ? (
       <g class="callout" role="group" aria-label={g.callout.title}>
-        <text class="callout-title" x={mm(g.callout.x)} y={mm(g.callout.y + POSTER.titleH - 0.9)} font-size={titleSize} aria-hidden="true">{g.callout.title}</text>
+        <text class="callout-title" font-size={titleSize} aria-hidden="true">
+          {g.callout.titleLines.map((line, i) => (
+            <tspan x={mm(g.callout!.x)} y={mm(g.callout!.y + POSTER.titleH - 0.9 + i * POSTER.titleLineH)}>{line}</tspan>
+          ))}
+        </text>
         {g.pills.map((p) => (
           <Fragment>
             <text

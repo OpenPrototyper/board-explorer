@@ -2,12 +2,19 @@ import type { Board, Category, Header, Part, Pin, ShapeKind, WarningLevel } from
 import { pinPosition } from './pins';
 
 // Millimetres. numW: the pin-number column beside a callout pill. titleH: a callout's title line.
-// titleSize: the title's font size; its width is estimated at 0.6 em per character.
-// calloutGap: the space above each callout. markPad: how far a mark reaches outside its pads.
+// titleSize: the title's font size; its width is estimated at 0.6 em per character. titleLineH: each further
+// title line, when a long title wraps. calloutGap: the space above each callout. markPad: how far a mark
+// reaches outside its pads; markLabelSize and markLabelLineH: its label's font size and line height.
+// nameMin: the smallest pin-name text a pill may shrink to and still be read.
 export const POSTER = {
   pillW: 5.9, pillH: 2.1, gap: 0.6, margin: 0.8, padR: 0.8,
-  numW: 5, titleH: 3, titleSize: 1.5, calloutGap: 3, markPad: 0.6,
+  numW: 5, titleH: 3, titleSize: 1.5, titleLineH: 1.8, calloutGap: 3,
+  markPad: 0.6, markLabelSize: 1.2, markLabelLineH: 1.45, nameMin: 0.9,
 } as const;
+
+/** A pin name's font size in a pill `w` wide: about 0.6 em per character, shrunk from 1.45 mm only if it would not fit. */
+export const pillNameSize = (name: string, w: number): number =>
+  Math.min(1.45, (w - 0.9) / (0.6 * Math.max(name.length, 1)));
 
 /** w, h: 2 * padR, longer along the header for a span (span * pitch), narrower where the pitch is under 2.29 mm. */
 export interface PosterPad { pinId: string; cx: number; cy: number; w: number; h: number; category: Category; warning?: WarningLevel }
@@ -15,13 +22,25 @@ export interface PosterPad { pinId: string; cx: number; cy: number; w: number; h
 export interface PosterPill { pinId: string; x: number; y: number; w: number; h: number; side: 'left' | 'right'; name: string; category: Category; warning?: WarningLevel; no: number }
 /** w, h already swapped for rot 90 and 270. */
 export interface PosterPart { partId: string; kind: ShapeKind; x: number; y: number; w: number; h: number; label?: string }
-/** Outline around a called-out header on the board. */
-export interface PosterMark { headerId: string; label: string; x: number; y: number; w: number; h: number }
 /**
- * A strip under the board: a title line, then one line per pin (one row) or per pair (two rows).
+ * Outline around a called-out header on the board, where its pads are. `underside`: the pads are on the
+ * bottom face, so the drawing shows only this outline (dashed apart) and the label says "underside".
+ * The label goes just outside the mark, on the side toward the middle of the board, like silkscreen: wrapped
+ * into `labelLines` no wider than the board and moved sideways to stay on it. (labelX, labelY): the start of
+ * its first line's baseline.
+ */
+export interface PosterMark {
+  headerId: string; label: string; underside: boolean; x: number; y: number; w: number; h: number;
+  labelLines: string[]; labelX: number; labelY: number;
+}
+/**
+ * A strip under the board: a title line (or more, when `title` is too wide for the drawing and wraps into
+ * `titleLines`), then one line per pin (one row) or per pair (two rows).
  * A pill's number goes in the `numW` column on its inner side: left of a 'right' pill, right of a 'left' pill.
  */
-export interface PosterCallout { headerId: string; title: string; x: number; y: number; w: number; h: number; twoRows: boolean; pills: PosterPill[] }
+export interface PosterCallout {
+  headerId: string; title: string; titleLines: string[]; x: number; y: number; w: number; h: number; twoRows: boolean; pills: PosterPill[];
+}
 export interface PosterHole { cx: number; cy: number; r: number }
 export interface Poster {
   width: number;
@@ -74,12 +93,13 @@ export function layoutPoster(board: Board): Poster {
   const { pillW, gap, margin, calloutGap } = POSTER;
   const col = pillW + gap;
   const aligned = board.headers.map((h) => isAligned(board, h));
-  const padsOf = board.headers.map((h) => (onTop(h.face) ? h.pins.map((pin, i) => layoutPad(h, pin, i)) : []));
-  const pads = padsOf.flat();
+  // Where every pad is, whatever the face; only the top face's pads are drawn, the underside's are outlined.
+  const padsOf = board.headers.map((h) => h.pins.map((pin, i) => layoutPad(h, pin, i)));
+  const pads = padsOf.filter((_, i) => onTop(board.headers[i].face)).flat();
   const parts = board.parts.flatMap(layoutParts);
   const holes = (board.holes ?? []).map((h): PosterHole => ({ cx: -h.z, cy: h.x, r: h.d / 2 }));
-  const marks = board.headers.flatMap((h, i) => (aligned[i] || padsOf[i].length === 0 ? [] : [layoutMark(h, padsOf[i])]));
   const { box, outline } = layoutOutline(board);
+  const marks = board.headers.flatMap((h, i) => (aligned[i] ? [] : [layoutMark(h, padsOf[i], box)]));
 
   // Everything drawn on the board; the pill columns sit outside it.
   const onBoard = bounds([box, ...pads.map(padRect), ...parts, ...marks, ...holes.map(holeRect)]);
@@ -89,7 +109,11 @@ export function layoutPoster(board: Board): Poster {
   const right = onBoard.x + onBoard.w + (hasColumn('right') ? col : 0);
   const upper = bounds([onBoard, ...pills]);
 
-  const loose = board.headers.flatMap((h, i) => (aligned[i] ? [] : [layoutCallout(h)]));
+  // A callout title wraps rather than widen the drawing: a line may be as wide as the board area, or as the
+  // widest callout's pills where those are wider, so only the pills ever set the width.
+  const calledOut = board.headers.filter((_, i) => !aligned[i]);
+  const room = Math.max(right - left - 2 * margin, ...calledOut.map(calloutContentW));
+  const loose = calledOut.map((h) => layoutCallout(h, room));
   const widest = loose.length === 0 ? 0 : Math.max(...loose.map((c) => c.w)) + 2 * margin;
   const width = Math.max(right - left, widest);
 
@@ -112,7 +136,7 @@ export function layoutPoster(board: Board): Poster {
     pads: pads.map((p) => ({ ...p, cx: p.cx + ox, cy: p.cy + oy })),
     pills: pills.map((p) => move(p, ox, oy)),
     parts: parts.map((p) => move(p, ox, oy)),
-    marks: marks.map((m) => move(m, ox, oy)),
+    marks: marks.map((m) => ({ ...move(m, ox, oy), labelX: m.labelX + ox, labelY: m.labelY + oy })),
     callouts,
   };
 }
@@ -140,10 +164,20 @@ function layoutParts(part: Part): PosterPart[] {
   });
 }
 
-function layoutMark(header: Header, pads: PosterPad[]): PosterMark {
-  const { x, y, w, h } = bounds(pads.map(padRect));
-  const m = POSTER.markPad;
-  return { headerId: header.id, label: header.label, x: x - m, y: y - m, w: w + 2 * m, h: h + 2 * m };
+function layoutMark(header: Header, pads: PosterPad[], board: Rect): PosterMark {
+  const { markPad: m, markLabelSize: size, markLabelLineH: lineH } = POSTER;
+  const r = bounds(pads.map(padRect));
+  const mark = { x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m };
+  const underside = !onTop(header.face);
+  const label = underside ? `${header.label} (underside)` : header.label;
+  const labelW = (s: string) => 0.6 * size * s.length;
+  const labelLines = wrap(label, board.w, labelW);
+  const widest = Math.max(...labelLines.map(labelW));
+  const labelX = Math.max(board.x, Math.min(mark.x, board.x + board.w - widest));
+  // Under the mark when it sits in the board's upper half, lines going down; else over it, lines going up.
+  const below = mark.y + mark.h / 2 < board.y + board.h / 2;
+  const labelY = below ? mark.y + mark.h + 0.35 + 0.75 * size : mark.y - 0.35 - (labelLines.length - 1) * lineH;
+  return { headerId: header.id, label, underside, ...mark, labelLines, labelX, labelY };
 }
 
 function layoutOutline(board: Board): { box: Poster['board']; outline?: [number, number][] } {
@@ -163,22 +197,41 @@ function layoutAlignedPills(header: Header, pads: PosterPad[], onBoard: Rect): P
   return header.pins.map((pin, i) => layoutPill(pin, i, x, pads[i].cy - pillH / 2, side));
 }
 
-/** A callout at (0, 0): title line, then the pills line by line. */
-function layoutCallout(header: Header): PosterCallout {
-  const { pillW, pillH, gap, numW, titleH, titleSize } = POSTER;
+/** How wide a callout's pills and their number columns are. */
+const calloutContentW = (header: Header): number =>
+  header.rows === 2 ? 2 * (POSTER.pillW + POSTER.numW) : POSTER.numW + POSTER.pillW;
+
+/** A title's estimated width: 0.6 em per character. */
+const titleW = (text: string): number => 0.6 * POSTER.titleSize * text.length;
+
+/** Words into lines no wider than `room` by `widthOf`; a word wider than that keeps a line to itself. */
+function wrap(text: string, room: number, widthOf: (s: string) => number): string[] {
+  const lines: string[] = [];
+  for (const word of text.split(' ')) {
+    const last = lines.at(-1);
+    if (last !== undefined && widthOf(`${last} ${word}`) <= room + EPS) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+/** A callout at (0, 0): its title in lines no wider than `room`, then the pills line by line. */
+function layoutCallout(header: Header, room: number): PosterCallout {
+  const { pillW, pillH, gap, numW, titleH, titleLineH } = POSTER;
   const twoRows = header.rows === 2;
   const title = `${header.label}: ${header.title}${header.face === 'bottom' ? ' (underside)' : ''}`;
-  const lineY = (line: number) => titleH + line * (pillH + gap);
+  const titleLines = wrap(title, room, titleW);
+  const top = titleH + (titleLines.length - 1) * titleLineH; // each further title line's height is reserved
+  const lineY = (line: number) => top + line * (pillH + gap);
   const pills = header.pins.map((pin, i) => {
     if (!twoRows) return layoutPill(pin, i, numW, lineY(i), 'right');
     const { row, along } = pinPosition(header, i); // zigzag or by-row: the two pins at one step share a line
     return row === 0 ? layoutPill(pin, i, 0, lineY(along), 'left') : layoutPill(pin, i, pillW + 2 * numW, lineY(along), 'right');
   });
   const lines = twoRows ? Math.ceil(header.pins.length / 2) : header.pins.length;
-  const content = twoRows ? 2 * (pillW + numW) : numW + pillW;
-  const w = Math.max(content, 0.6 * titleSize * title.length);
-  const h = titleH + lines * pillH + Math.max(0, lines - 1) * gap;
-  return { headerId: header.id, title, x: 0, y: 0, w, h, twoRows, pills };
+  const w = Math.max(calloutContentW(header), ...titleLines.map(titleW));
+  const h = top + lines * pillH + Math.max(0, lines - 1) * gap;
+  return { headerId: header.id, title, titleLines, x: 0, y: 0, w, h, twoRows, pills };
 }
 
 function layoutPill(pin: Pin, i: number, x: number, y: number, side: Side): PosterPill {

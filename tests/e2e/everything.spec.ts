@@ -7,7 +7,13 @@ test('community banner, callouts and unconnected pins render', async ({ page }) 
   await page.goto('/boards/zz-test-everything/');
   await expect(page.locator('aside.community')).toContainText('No single maker stands behind this board');
   await expect(page.locator('#stage svg .callout')).toHaveCount(5);
-  await expect(page.locator('#stage svg .mark')).toHaveCount(4);
+  await expect(page.locator('#stage svg .mark')).toHaveCount(5);
+  // Underside pads are outlined on the board too, with their own dashes and the word "underside".
+  await expect(page.locator('#stage svg .mark.underside')).toHaveCount(1);
+  await expect(page.locator('#stage svg .mark.underside text')).toHaveText('TP (underside)');
+  const dashes = await page.locator('#stage svg .mark rect').evaluateAll((els) => els.map((e) => getComputedStyle(e).strokeDasharray));
+  expect(new Set(dashes.slice(0, 4)).size).toBe(1);
+  expect(dashes[4]).not.toBe(dashes[0]);
   const pills = await page.locator('#stage svg .pill.pn').evaluateAll((els) => els.map((e) => e.getAttribute('data-pin')));
   expect(new Set(pills).size).toBe(pills.length);
   await expect(page.locator('[id^="pin-"].pn')).toHaveCount(pills.length);

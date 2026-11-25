@@ -2,11 +2,23 @@ import { describe, expect, it } from 'vitest';
 import mini from '../fixtures/mini-board.json';
 import type { Board } from '../../src/schema/board';
 import { validateBoard } from '../../src/schema/validate';
-import { POSTER, isAligned, layoutPoster } from '../../src/lib/poster';
+import { POSTER, isAligned, layoutPoster, type Poster } from '../../src/lib/poster';
+import { drawingIssues } from './drawing-issues';
 import { ctx, loadBoardFrom, loadBoards } from './helpers';
 
 const esp = loadBoards().find((b) => b.id === 'esp32-devkitc-v4')!;
 const everything = loadBoardFrom('tests/fixtures/boards/zz-test-everything');
+
+/** Every mark label's lines, at the estimated 0.6 em per character, lie within the board's own width. */
+function expectLabelsOnBoard(p: Poster) {
+  for (const m of p.marks) {
+    const w = Math.max(...m.labelLines.map((l) => 0.6 * POSTER.markLabelSize * l.length));
+    expect(m.labelX, m.headerId).toBeGreaterThanOrEqual(p.board.x - 1e-9);
+    expect(m.labelX + w, m.headerId).toBeLessThanOrEqual(p.board.x + p.board.w + 1e-9);
+    expect(m.labelY - POSTER.markLabelSize, m.headerId).toBeGreaterThanOrEqual(p.board.y - 1e-9);
+    expect(m.labelY + (m.labelLines.length - 1) * POSTER.markLabelLineH, m.headerId).toBeLessThanOrEqual(p.board.y + p.board.h + 1e-9);
+  }
+}
 
 describe('layoutPoster', () => {
   const p = layoutPoster(esp);
@@ -75,7 +87,24 @@ describe('layoutPoster for every arrangement', () => {
   it('keeps simple rows aligned and calls out the rest', () => {
     expect(everything.headers.map((h) => isAligned(everything, h))).toEqual([true, true, false, false, false, false, false]);
     expect(t.callouts.map((c) => c.headerId)).toEqual(['block', 'end', 'inner', 'edge', 'under']);
-    expect(t.marks.map((m) => m.headerId)).toEqual(['block', 'end', 'inner', 'edge']);
+    expect(t.marks.map((m) => m.headerId)).toEqual(['block', 'end', 'inner', 'edge', 'under']);
+  });
+  it('outlines underside pads on the board too, dashed apart and labelled as underside', () => {
+    expect(t.marks.map((m) => [m.label, m.underside])).toEqual([
+      ['J3', false], ['J4', false], ['J5', false], ['E1', false], ['TP (underside)', true],
+    ]);
+    // TP: three pads 2.54 mm apart along x from (12.7, -6.35), so poster x 6.35 and y 12.7 from the board centre.
+    const under = t.marks.find((m) => m.headerId === 'under')!;
+    const cx = t.board.x + t.board.w / 2;
+    const cy = t.board.y + t.board.h / 2;
+    expect(under.x - cx).toBeCloseTo(6.35 - POSTER.padR - POSTER.markPad, 5);
+    expect(under.y - cy).toBeCloseTo(12.7 - POSTER.padR - POSTER.markPad, 5);
+    expect([under.w, under.h].map((v) => Math.round(v * 1000) / 1000)).toEqual([2.8, 2 * 2.54 + 2.8]);
+  });
+  it('draws the fixture without a drawing issue, every mark label on the board', () => {
+    expect(drawingIssues(t)).toEqual([]);
+    expect(t.marks.map((m) => m.labelLines)).toEqual([['J3'], ['J4'], ['J5'], ['E1'], ['TP (underside)']]);
+    expectLabelsOnBoard(t);
   });
   it('lays two rows out as pairs', () => {
     const c = t.callouts[0];
@@ -164,6 +193,59 @@ describe('layoutPoster for every arrangement', () => {
       const after = layoutPoster(b).parts.find((p) => p.partId === 'usb')!;
       expect([after.w, after.h]).toEqual([7.35, 8.94]);
     }
+  });
+  it('wraps a callout title wider than the drawing onto a second line, so the title never sets the width', () => {
+    const b = structuredClone(everything);
+    const end = b.headers.find((h) => h.id === 'end')!;
+    end.title = 'Five holes across the far end of the board, for power and the program button';
+    const long = layoutPoster(b);
+    const c = long.callouts.find((x) => x.headerId === 'end')!;
+    const before = t.callouts.find((x) => x.headerId === 'end')!;
+    expect(long.width).toBeCloseTo(t.width, 5);
+    expect(c.title).toBe(`J4: ${end.title}`);
+    expect(c.titleLines).toEqual(['J4: Five holes across the far end of the', 'board, for power and the program button']);
+    expect(c.titleLines.join(' ')).toBe(c.title);
+    for (const line of c.titleLines) expect(0.6 * POSTER.titleSize * line.length).toBeLessThanOrEqual(long.width - 2 * POSTER.margin);
+    // The second line's height is reserved: the pills move down by one title line.
+    expect(c.pills[0].y - c.y).toBeCloseTo(POSTER.titleH + POSTER.titleLineH, 5);
+    expect(c.h).toBeCloseTo(before.h + POSTER.titleLineH, 5);
+    expect(drawingIssues(long)).toEqual([]);
+    expect(t.callouts.every((x) => x.titleLines.length === 1 && x.titleLines[0] === x.title)).toBe(true);
+  });
+  it('draws a Teensy-like board: underside rows marked, long titles wrapped, nothing out of place', () => {
+    const pins = (prefix: string, n: number) =>
+      Array.from({ length: n }, (_, i) => ({ id: `${prefix}-${i}`, name: `${i}`, category: 'digital' as const, src: ['test-guide'] }));
+    const row = (id: string, label: string, title: string, at: Partial<Board['headers'][number]>, n: number) =>
+      ({ id, label, title, axis: 'x', origin: { x: 0, z: 0 }, pitch: 2.54, step: 1, style: 'holes', ...at, pins: pins(id, n) }) as Board['headers'][number];
+    const b = structuredClone(everything);
+    b.size = { x: 35.56, z: 17.78, t: 1.57 };
+    b.outline = { type: 'rounded-rect', radius: 0 };
+    b.holes = [];
+    b.parts = b.parts.filter((p) => p.id === 'fpga');
+    b.headers = [
+      row('vin-row', 'Vin row', 'Long row from Vin to pin 13', { origin: { x: -16.51, z: -7.62 } }, 14),
+      row('pin0-row', 'Pin 0 row', 'Long row from GND to pin 12', { origin: { x: -16.51, z: 7.62 } }, 14),
+      row('end-row', 'End row', 'Five holes across the end', { axis: 'z', origin: { x: 16.51, z: -5.08 } }, 5),
+      row('vusb', 'VUSB', 'Hole beside the USB socket', { origin: { x: -13.97, z: -5.08 } }, 1),
+      row('pads', 'Pads 24-33', 'Pins 24 to 33', { axis: 'z', origin: { x: 12.25, z: -5.08 }, rows: 2, rowPitch: 4.17, rowStep: -1, face: 'bottom', style: 'smt-pad' }, 10),
+      row('usb-host', 'USB host', 'Two pads beside the USB socket', { axis: 'z', origin: { x: -15.87, z: -1.145 }, pitch: 2.29, face: 'bottom', style: 'smt-pad' }, 2),
+      row('sd', 'Memory-card pads', 'Eight memory-card pads', { axis: 'z', origin: { x: -8.61, z: -3.5 }, pitch: 1, face: 'bottom', style: 'smt-pad' }, 8),
+    ];
+    b.facts = [];
+    b.cardFacts = ['54 pins', 'Test', 'Test'];
+    expect(validateBoard(b, ctx())).toEqual([]);
+    const teensy = layoutPoster(b);
+    expect(drawingIssues(teensy)).toEqual([]);
+    expect(teensy.marks.filter((m) => m.underside).map((m) => m.label)).toEqual([
+      'Pads 24-33 (underside)', 'USB host (underside)', 'Memory-card pads (underside)',
+    ]);
+    expect(teensy.pads).toHaveLength(14 + 14 + 5 + 1);
+    // Board and its two pill columns: no callout title widens it.
+    expect(teensy.width).toBeCloseTo(17.78 + 2 * (POSTER.pillW + POSTER.gap), 5);
+    expect(teensy.callouts.find((c) => c.headerId === 'usb-host')!.titleLines).toHaveLength(2);
+    // A mark label wider than the board wraps, and every label stays on the board, clear of the pill columns.
+    expect(teensy.marks.find((m) => m.headerId === 'sd')!.labelLines).toEqual(['Memory-card pads', '(underside)']);
+    expectLabelsOnBoard(teensy);
   });
   it('draws a polygon outline in poster coordinates', () => {
     const b = structuredClone(everything);
