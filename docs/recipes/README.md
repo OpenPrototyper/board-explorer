@@ -86,7 +86,17 @@ chips under the title, each with a source. Model the board as it is sold under t
 fitted headers are drawn, bare holes are `holes`, and footprints the maker leaves empty are
 left out.
 
-**Pins.** One entry per header position, in the maker's order, starting at pin 1.
+**Pins.** One entry per header position, in the maker's order, starting at pin 1. When the
+maker numbers a row from another number (the Pico's right row is 21 to 40), set the header's
+`firstNumber` (`firstNumber: 21`) instead of renumbering anything.
+
+**Checks the validator enforces** (so write them right the first time): `rot` is 0, 90, 180 or
+270; every size, pitch and row pitch is more than zero; a pin name fits in 9 characters, or it
+is drawn too small to read (put the rest in `functions` or the note); a part with `overhang`
+must still touch the board; citations `{key}` work only in sentences, never in `cardFacts`,
+watch-out titles, part fact names, conflict topics or limit cells; `order`, `rowPitch` and
+`rowStep` only on a header with `rows: 2`. Underside header labels get "(underside)" added on
+the drawing, so keep those labels short ("Host", not "USB host pads").
 
 | Field | Rule |
 |---|---|
