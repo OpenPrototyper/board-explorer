@@ -1,0 +1,2652 @@
+{
+ "board": "tang-nano-9k",
+ "checkedOn": "2026-11-24",
+ "about": "Sources and facts for the Sipeed Tang Nano 9K, PCB revision 3674 (the newest Sipeed publishes), with every source opened on 2026-11-24, covering identity, all 48 header positions of J5 and J6, code pin numbers from Sipeed's constraint files, limits, visible parts, geometry from the 3674 interactive BOM with 3672 drawing and 3D-model cross-checks, revision differences and licences.",
+ "sources": {
+  "wiki-main": {
+   "label": "Tang Nano 9K - Sipeed Wiki (board page)",
+   "publisher": "Sipeed",
+   "url": "https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html",
+   "kind": "product-page",
+   "covers": "Product name, FPGA part number, LUT4 count, PSRAM, SPI flash, debugger chip, on-board parts (Specifications table), header description ('2x24P 2.54mm Header pads'), board pictures and pin map image, 'Attention and Best Practices' warnings, links to the download folders and the example repository",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 94,291 bytes. Introduction, Comparison, Specifications, Pinmap and 'Attention and Best Practices' (8 items) present; text identical to sipeed_wiki docs/hardware/en/tang/Tang-Nano-9K/Nano-9K.md (13,354 bytes, fetched the same day). Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "wiki-led": {
+   "label": "Light LED - Tang Nano 9K example (Sipeed Wiki)",
+   "publisher": "Sipeed",
+   "url": "https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/examples/led.html",
+   "kind": "user-guide",
+   "covers": "Gowin IDE project steps, the 'Use DONE as regular IO' setting and error 2017, SRAM against flash programming, the device-choice screenshot",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 88,807 bytes, page dated 'Edit on 2022.07.13'; matches sipeed_wiki examples/led.md (5,804 bytes). Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "wiki-led-device-image": {
+   "label": "Tang_nano_9k_Device_choose.png (screenshot on the Light LED page)",
+   "publisher": "Sipeed",
+   "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/nano_9k/Tang_nano_9k_Device_choose.png",
+   "kind": "other",
+   "covers": "The Gowin IDE device to pick for this board: part number, device, package, speed grade",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 16,752 bytes PNG, embedded on wiki-led under 'Choose the correct device'. Read by eye. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "wiki-rgb-screen": {
+   "label": "RGB Screen tutorial - Tang Nano 9K example (Sipeed Wiki)",
+   "publisher": "Sipeed",
+   "url": "https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/examples/rgb_screen.html",
+   "kind": "user-guide",
+   "covers": "Use of the 40-pin RGB LCD connector with the 27 MHz on-board clock",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 95,734 bytes; matches sipeed_wiki examples/rgb_screen.md (11,334 bytes). Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "sipeed-wiki-repo": {
+   "label": "sipeed/sipeed_wiki (source text of the wiki)",
+   "publisher": "Sipeed",
+   "url": "https://github.com/sipeed/sipeed_wiki",
+   "kind": "repository",
+   "covers": "Markdown source of wiki-main and wiki-led (exact wording) and the wiki's licence",
+   "resolved": true,
+   "linkNote": "Fetched raw files on 2026-11-24 (HTTP 200): docs/hardware/en/tang/Tang-Nano-9K/Nano-9K.md (13,354 bytes), examples/led.md (5,804 bytes), examples/rgb_screen.md (11,334 bytes), docs/hardware/zh/tang/Tang-Nano-9K/Nano-9K.md (13,101 bytes) and LICENSE (1,107 bytes, 'MIT License'). Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "pin-diagram": {
+   "label": "Tang Nano 9K pin map image (clip_image010.webp, shown on the board page under 'Pinmap')",
+   "publisher": "Sipeed",
+   "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/assets/clip_image010.webp",
+   "kind": "pinout",
+   "covers": "Header order with the FPGA pin number ('IC Pin number'), IO name, on-board function and special pin of every position, and the bank legend with bank voltages",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 66,278 bytes WebP, 720 x 652 px. Converted to PNG and read column by column at 3x. Downloaded again 2026-11-24 in the continuation pass: same bytes (SHA-256 identical to the first copy)."
+  },
+  "hdmi-io-image": {
+   "label": "nano_9k_hdmi_io.png (HDMI pull-up crop under 'Attention' item 8)",
+   "publisher": "Sipeed",
+   "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/assets/nano_9k_hdmi_io.png",
+   "kind": "schematic",
+   "covers": "The HDMI lines' 100 nF coupling capacitors and 49.9 ohm pull-ups to +3V3",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 42,927 bytes PNG. Same drawing as schematic-3674 PDF page 5. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "board-photo": {
+   "label": "9K.png (board photo at the top of the board page)",
+   "publisher": "Sipeed",
+   "url": "https://wiki.sipeed.com/hardware/assets/Tang/Nano-9K/9K.png",
+   "kind": "other",
+   "covers": "What the board looks like as sold: bare header holes, button labels S1 and S2",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 137,104 bytes PNG, 400 x 162 px. Read at 3x. Downloaded again 2026-11-24 in the continuation pass: same bytes (SHA-256 identical to the first copy)."
+  },
+  "function-block-image": {
+   "label": "clip_image008.jpg ('On-board Function block' picture on the board page)",
+   "publisher": "Sipeed",
+   "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/assets/clip_image008.jpg",
+   "kind": "other",
+   "covers": "Names Sipeed gives the visible parts: 3-ch DC-DC, BL702 USB-JTAG&UART, GW1NR-9 FPGA, 32Mbit SPI FLASH, 27Mhz, SPI LCD, RGB LCD Connector, HDMI Connector, buttons",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 18,803 bytes JPEG, 446 x 194 px. Read at 3x. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "dl-listing": {
+   "label": "Sipeed download station, Tang Nano 9K folders (JSON listings)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/",
+   "kind": "other",
+   "covers": "Which files exist for each PCB revision, with file sizes and last-update dates",
+   "resolved": true,
+   "linkNote": "HTTP 200 JSON on 2026-11-24 for the root and 1_Specification, 2_Schematic, 3_Bit_number_map, 4_Dimensional_drawing, 5_3D_file, 6_Chip_Manual, 6_Chip_Manual/EN. The person-readable page https://dl.sipeed.com/shareURL/TANG/Nano%209K/ is a JavaScript shell. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "datasheet-v10": {
+   "label": "Sipeed Tang Nano 9K Datasheet v1.0 (EN, edited 2021-12-23)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/1_Specification/Sipeed_Tang_nano_9K_Datasheet_ENV1.0.pdf",
+   "kind": "datasheet",
+   "covers": "Hardware overview, working conditions (USB-C supply, temperature), dimensions, photos, precautions, copyright",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 2,671,581 bytes, 6 pages, PDF created 2022-01-08 (Microsoft Print To PDF). Text extracted with pypdf; pages 4 and 5 rendered and read. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "schematic-3674": {
+   "label": "Tang_nano_9K_3674_schematics.pdf (title 'Tang GW1N 9K', Rev NO.01, 5 sheets)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_nano_9K_3674_schematics.pdf",
+   "kind": "schematic",
+   "covers": "Authority for the modelled revision: J5/J6 order and the FPGA pin at each position, bank supplies, every on-board connection, part values, revision table",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 1,317,120 bytes, 5 pages, PDF CreationDate 2025-11-03, title block 'Date: 2024-03-11', 'KiCad E.D.A. 9.0.5', 'Rev: NO.01', file 'Tang_nano_9K_3674.kicad_sch'. PDF page 1 root (revision table), 2 '/GW1NR 9K/' (A3), 3 '/POWER/', 4 '/BL702/', 5 '/FPGA_HDMI/'. Labels read by word position with pymupdf and every sheet rendered at 4x. Downloaded again 2026-11-24 in the continuation pass: same bytes (SHA-256 identical to the first copy)."
+  },
+  "schematic-3672": {
+   "label": "Tang_Nano_9k_3672_Schematic.pdf (older revision, 5 sheets)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_Nano_9k_3672_Schematic.pdf",
+   "kind": "schematic",
+   "covers": "The previous PCB revision, for revision differences",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 637,779 bytes, 5 pages, PDF CreationDate 2022-10-23, title block 'Date: 2021-09-22', 'KiCad E.D.A. kicad (6.0.8)', file 'Tang_Nano_9K_3672.kicad_sch'. Read the same way as schematic-3674. Downloaded again 2026-11-24 in the continuation pass: same bytes (SHA-256 identical to the first copy)."
+  },
+  "ibom-3674": {
+   "label": "Tang_nano_9K_3674-ibom.html (interactive BOM of PCB 3674)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/3_Bit_number_map/Tang_nano_9K_3674-ibom.html",
+   "kind": "other",
+   "covers": "Board outline, every footprint's position, side, angle, value and footprint name, header pad and hole positions and sizes, top and bottom silkscreen of the modelled revision",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 260,828 bytes. Decoded the LZString data: metadata title 'Tang_nano_9K_3674', date '2026-06-11 15:12:37', ibom_version 'v2.12.0', 176 footprints, no net data. Silkscreen layers rendered from their path data and read. Downloaded again 2026-11-24 in the continuation pass: same bytes (SHA-256 identical to the first copy)."
+  },
+  "ibom-3672": {
+   "label": "Tang_Nano_9K_3672_ibom.html (interactive BOM of PCB 3672)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/3_Bit_number_map/Tang_Nano_9K_3672_ibom.html",
+   "kind": "other",
+   "covers": "Positions, values and silkscreen of the older revision, for the 3672 against 3674 comparison",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 248,879 bytes. Decoded: title 'Tang_Nano_9K_3672', date '2022-02-25 15:14:41', ibom_version 'v2.4.1', 176 footprints. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "dimension-drawing": {
+   "label": "Tang_Nano_9K_3672_size.pdf (dimension drawing, PCB 3672)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/4_Dimensional_drawing/Tang_Nano_9K_3672_size.pdf",
+   "kind": "dimensions",
+   "covers": "Outline, header row spacing and pitch, header hole and mounting hole sizes and spacing (cross-check only; older revision)",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 112,998 bytes, 1 page, created 2021-12-07. The page has 54 characters of text (the dimension values); rendered at 3x and read. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "dimension-dxf": {
+   "label": "Tang_Nano_9K_3672_size.dxf (same drawing as CAD)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/4_Dimensional_drawing/Tang_Nano_9K_3672_size.dxf",
+   "kind": "dimensions",
+   "covers": "Measured values behind the drawing's dimension labels",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 2,812,422 bytes, DXF AC1015, 7 DIMENSION entities on layer 'Tag', outline and holes on layer 'BLACK'. Read with ezdxf. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "step-3672": {
+   "label": "Tang_Nano_9K_3672_step.rar (3D model of PCB 3672)",
+   "publisher": "Sipeed",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/5_3D_file/Tang_Nano_9K_3672_step.rar",
+   "kind": "other",
+   "covers": "Board thickness and part heights (older revision)",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 6,965,994 bytes, RAR5 archive holding one file 'Tang_Nano_9K_3672.step' (85,388,258 bytes, STEP header time_stamp 2021-12-07). 7-Zip here cannot open RAR5; listed and extracted with libarchive. Read with OCP 7.7.2 (optimal bounding boxes). Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "gowin-ds117": {
+   "label": "Gowin DS117-2.9.3E, GW1NR series of FPGA Products Data Sheet (copy in Sipeed's 6_Chip_Manual/EN)",
+   "publisher": "Gowin Semiconductor",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/DS117-2.9.3E_GW1NR%20series%20of%20%20FPGA%20Products%20DataSheet.pdf",
+   "kind": "datasheet",
+   "covers": "FPGA resources, PSRAM in the QN88P package, I/O standards and drive strengths, absolute maximum ratings, recommended operating conditions, DC characteristics, ESD, default I/O state",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 1,830,628 bytes, 78 pages, 'DS117-2.9.3E, 10/26/2021'. PDF pages 16, 29, 30, 60, 61, 62, 64 and 65 rendered and read; printed page = PDF page - 9. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "gowin-ug803": {
+   "label": "Gowin UG803-1.6E, GW1NR-9 Pinout (PDF, copy in Sipeed's 6_Chip_Manual/EN)",
+   "publisher": "Gowin Semiconductor",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/UG803-1.6E_GW1NR-9%20Pinout.pdf",
+   "kind": "pinout",
+   "covers": "Pin definitions (configuration functions, internal pull-ups) and the QN88P pin list",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 114,252 bytes, 17 pages, created 2021-10-28 from Excel; same tables as gowin-ug803-xlsx. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "gowin-ug803-xlsx": {
+   "label": "Gowin UG803-1.6E, GW1NR-9 Pinout (XLSX)",
+   "publisher": "Gowin Semiconductor",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/UG803-1.6E_GW1NR-9%20Pinout.xlsx",
+   "kind": "pinout",
+   "covers": "Bank, IO name and configuration function of every QN88P package pin; recommended supply ranges per package (sheet 'Power')",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24, 209,686 bytes. Sheets 'Version History', 'Pin Definitions', 'Bank', 'Pin List' (313 rows, column 'QN88P[2]'), 'True LVDS', 'Power'. Read with openpyxl. Re-opened 2026-11-24 in the continuation pass: HTTP 200, same length."
+  },
+  "gowin-ug284": {
+   "label": "Gowin UG284-1.8E, GW1N/GW1NR Series of FPGA Products Schematic Manual (copy in Sipeed's 6_Chip_Manual/EN)",
+   "publisher": "Gowin Semiconductor",
+   "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/UG284-1.8E_GW1NR%20Series%20of%20FPGA%20Products%20Schematic%20Manual.pdf",
+   "kind": "user-guide",
+   "covers": "Gowin's board-design rules for GW1N/GW1NR FPGAs: power, JTAG and MSPI wiring, clock pins, READY, RECONFIG_N, DONE, MODE, JTAGSEL_N, FASTRD_N and pin sharing",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24 (correction round 1), 515,152 bytes, 14 pages, PDF created 2019-11-26 (Microsoft Word 2010), keywords 'UG284-1.8E'; the 6_Chip_Manual/EN listing gives 503.08 KB, last update 2022-01-11. Text extracted with pypdf."
+  },
+  "example-repo": {
+   "label": "sipeed/TangNano-9K-example (official example projects)",
+   "publisher": "Sipeed",
+   "url": "https://github.com/sipeed/TangNano-9K-example",
+   "kind": "repository",
+   "covers": "Sipeed's constraint files (.cst): the FPGA pin used in code for the clock, LEDs, buttons, UART, HDMI, RGB LCD, SPI LCD and flash; project settings; README notes",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-24. Blob-less clone of main at c3b795799f23de91982be52db4273a8eea100cdb (2024-04-08). Read all 7 .cst files, README.md, led/9K_LED_project.gprj and every impl/project_process_config.json. No LICENSE file anywhere in the tree. Re-checked 2026-11-24 in the continuation pass: git ls-remote HEAD is still c3b795799f23de91982be52db4273a8eea100cdb; picotiny/README.md and picotiny/project/picotiny.cst read for the button facts."
+  }
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "The board's product name is Tang Nano 9K, and it carries a Gowin GW1NR-LV9QN88PC6/I5 FPGA.",
+   "value": "Tang Nano 9K; FPGA GW1NR-LV9QN88PC6/I5",
+   "source": "wiki-main",
+   "locator": "Section 'Introduction', first sentence (Nano-9K.md line 5)",
+   "quote": "The Tang Nano 9K, powered by Gowin's GW1NR-LV9QN88PC6/I5 FPGA chip, is a versatile and feature-rich development board."
+  },
+  {
+   "id": "F2",
+   "claim": "The board is made by Sipeed: its datasheet names the company Sipeed Limited in the copyright line and 深圳矽速科技有限公司 in the footer of every page.",
+   "value": "Sipeed Limited / 深圳矽速科技有限公司",
+   "source": "datasheet-v10",
+   "locator": "Footer of every page, bottom left (PDF pages 1 to 6): the Chinese name; PDF page 6, the line above the footer: the copyright line",
+   "quote": "深圳矽速科技有限公司 ... Copyrights © 2021 Sipeed Limited. All rights reserved."
+  },
+  {
+   "id": "F3",
+   "claim": "The page models PCB revision 3674, the newest one Sipeed publishes; its schematic is dated 2024-03-11.",
+   "value": "PCB 3674; schematic file Tang_nano_9K_3674.kicad_sch, title block date 2024-03-11, Rev NO.01",
+   "source": "schematic-3674",
+   "locator": "PDF page 1 title block",
+   "quote": "File: Tang_nano_9K_3674.kicad_sch ... Title: Tang GW1N 9K ... Date: 2024-03-11 ... Rev: NO.01"
+  },
+  {
+   "id": "F4",
+   "claim": "The board prints its PCB revision number, 3674, on its bottom side.",
+   "value": "Bottom silkscreen text '3674' beside the microSD slot",
+   "source": "ibom-3674",
+   "locator": "Bottom silkscreen layer (drawings.silkscreen.B), rendered; text near the TF card outline at the USB end",
+   "quote": "3674"
+  },
+  {
+   "id": "F5",
+   "claim": "Sipeed's download folders hold files for two PCB revisions, 3672 and 3674; the 3674 files are the schematic and the interactive BOM only.",
+   "value": "2_Schematic: Tang_nano_9K_3674_schematics.pdf (2025-11-03), Tang_Nano_9k_3672_Schematic.pdf (2022-10-24); 3_Bit_number_map: Tang_nano_9K_3674-ibom.html (2026-10-08), Tang_Nano_9K_3672_ibom.html (2023-04-26), 3672 top and bottom designator drawings; 4_Dimensional_drawing: 3672 only; 5_3D_file: 3672 only",
+   "source": "dl-listing",
+   "locator": "JSON listings of 2_Schematic, 3_Bit_number_map, 4_Dimensional_drawing, 5_3D_file",
+   "quote": "Tang_nano_9K_3674_schematics.pdf | 1.26 MB | 2025-11-03 11:00:36; Tang_Nano_9k_3672_Schematic.pdf | 622.83 KB | 2022-10-24 17:44:06; Tang_nano_9K_3674-ibom.html | 254.71 KB | 2026-10-08 17:57:57; Tang_Nano_9K_3672_ibom.html | 243.05 KB | 2023-04-26 18:24:25; Tang_Nano_9K_3672_size.pdf; Tang_Nano_9K_3672_step.rar"
+  },
+  {
+   "id": "F6",
+   "claim": "The FPGA on PCB 3674 is part U5, a GW1NR-9 in the QN88P package.",
+   "value": "U5 GW1NR-9 QN88P, footprint QFN-88_EP_10x10_Pitch0.4mm, top side",
+   "source": "ibom-3674",
+   "locator": "Footprint U5 (bom fields)",
+   "quote": "U5 | GW1NR-9 QN88P | QFN-88_EP_10x10_Pitch0.4mm | F"
+  },
+  {
+   "id": "F7",
+   "claim": "In Gowin IDE the device for this board is GW1NR-9C, part number GW1NR-LV9QN88PC6/I5.",
+   "value": "Part Number GW1NR-LV9QN88PC6/I5; Device GW1NR-9C",
+   "source": "example-repo",
+   "locator": "uart/src/top.cst lines 5-6",
+   "quote": "//Part Number: GW1NR-LV9QN88PC6/I5\n//Device: GW1NR-9C"
+  },
+  {
+   "id": "F8",
+   "claim": "Sipeed's LED tutorial screenshot picks device GW1NR-9C, package QFN88P, speed C6/I5, and marks the device field 'Note here'.",
+   "value": "Series GW1NR; Device GW1NR-9C; Package QFN88P; Speed C6/I5; part GW1NR-LV9QN88PC6/I5 (LV)",
+   "source": "wiki-led-device-image",
+   "locator": "Screenshot 'Project Wizard - Select Device'",
+   "quote": "Note here ... Device: GW1NR-9C ... Package: QFN88P ... Speed: C6/I5 ... GW1NR-LV9QN88PC6/I5 | GW1NR-9C | QFN88P | C6/I5 | LV"
+  },
+  {
+   "id": "F9",
+   "claim": "The FPGA has 8,640 LUT4 logic units and 6,480 flip-flops.",
+   "value": "LUT4 8640; FF 6480",
+   "source": "wiki-main",
+   "locator": "Specifications table, rows 1 and 2",
+   "quote": "Logic units(LUT4) | 8640 ... Registers(FF) | 6480"
+  },
+  {
+   "id": "F10",
+   "claim": "Gowin's datasheet gives the GW1NR-9 8,640 LUT4, 6,480 flip-flops, 468K bits of block SRAM, 20 multipliers, 2 PLLs, 4 I/O banks and a 1.2 V core (LV).",
+   "value": "LUT4 8,640; FF 6,480; BSRAM 468K bits (26 blocks); 18x18 multipliers 20; PLLs 2; I/O banks 4; core voltage (LV) 1.2V",
+   "source": "gowin-ds117",
+   "locator": "Table 2-1 Product Resources, column GW1NR-9 (PDF page 16, printed 7(68))",
+   "quote": "LUT4 | 8,640 ... Flip-Flop (FF) | 6,480 ... Block SRAM BSRAM (bits) | 468K ... 18 x 18 Multiplier | 20 ... PLLs | 2 ... Total number of I/O banks | 4 ... Core Voltage (LV) | 1.2V"
+  },
+  {
+   "id": "F11",
+   "claim": "The board has 64 Mbit of PSRAM and a 32 Mbit SPI flash.",
+   "value": "PSRAM 64 Mbit; SPI flash 32 Mbit",
+   "source": "wiki-main",
+   "locator": "Specifications table",
+   "quote": "PSRAM(bits) | 64M ... SPI FLASH | 32M-bit"
+  },
+  {
+   "id": "F12",
+   "claim": "The 64 Mbit PSRAM is inside the FPGA package (the QN88P GW1NR-9 embeds a 16-bit 64M PSRAM), not a separate chip.",
+   "value": "QN88P GW1NR-9: PSRAM 64M, 16 bits",
+   "source": "gowin-ds117",
+   "locator": "Table 2-2 Package and Memory Information (PDF page 16)",
+   "quote": "QN88P | GW1NR-9 | PSRAM | 64M | 16 bits"
+  },
+  {
+   "id": "F13",
+   "claim": "The board has a 27 MHz on-board clock and the FPGA has 2 PLLs.",
+   "value": "27 MHz; 2 PLLs",
+   "source": "wiki-main",
+   "locator": "Section 'Introduction'",
+   "quote": "It has 8640 LUT4 logic units, an onboard 27MHz clock and 2 PLLs"
+  },
+  {
+   "id": "F14",
+   "claim": "The 27 MHz oscillator U16 drives FPGA pin 52 (IOR17A/GCLKT_3) through a 22 ohm resistor; it runs from +3V3.",
+   "value": "U16 27MHz OUT (pin 3) -> R26 22R -> net PIN52_XTAL_IN -> U5 pin 52 IOR17A/GCLKT_3; U16 VCC and EN from +3V3 through ferrite FB2",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block 'XTAL' and U5 pin 52",
+   "quote": "U16 27MHz ... 3 OUT ... R26 22R PIN52_XTAL_IN ... FB2 +3V3 ... 52 PIN52_XTAL_IN IOR17A/GCLKT_3"
+  },
+  {
+   "id": "F15",
+   "claim": "Sipeed's example code uses FPGA pin 52 as the 27 MHz clock input.",
+   "value": "sys_clk = 52, IO_TYPE=LVCMOS33",
+   "source": "example-repo",
+   "locator": "led/src/9K_LED_project.cst lines 15-16",
+   "quote": "IO_LOC \"sys_clk\" 52;\nIO_PORT \"sys_clk\" IO_TYPE=LVCMOS33 PULL_MODE=UP;"
+  },
+  {
+   "id": "F16",
+   "claim": "The on-board debugger is a BL702 chip that gives USB-JTAG and USB-UART to the FPGA.",
+   "value": "BL702: USB-JTAG and USB-UART",
+   "source": "wiki-main",
+   "locator": "Specifications table, row 'Debugger'",
+   "quote": "Debugger | Onboard BL702 chip provides USB-JTAG and USB-UART functions for GW1NR-9"
+  },
+  {
+   "id": "F17",
+   "claim": "The header I/O works at 3.3 V on banks 1 and 2 and at 1.8 V on bank 3, according to the pin map legend.",
+   "value": "BANK1 VIO = 3.3 V; BANK2 VIO = 3.3 V; BANK3 VIO = 1.8 V",
+   "source": "pin-diagram",
+   "locator": "Legend strip at the bottom of the image",
+   "quote": "Power  GND  IC Pin number  BANK1, VIO=3.3V  BANK2, VIO=3.3V  BANK3, VIO=1.8V"
+  },
+  {
+   "id": "F18",
+   "claim": "A three-channel buck converter U23 (TMI7003C) makes +3V3, VCCO0_1_2_3V3 (3.3 V) and VCCO3_1V8 (1.8 V) from +5V.",
+   "value": "U23 TMI7003C, VIN1-3 and EN1-3 on +5V; SW1 -> L3 -> FB3 -> +3V3 (R30 680K / R27 150K); SW2 -> L4 -> FB4 -> VCCO0_1_2_3V3 (R31 680K / R28 150K); SW3 -> L5 -> FB5 -> VCCO3_1V8 (R32 300K / R29 150K); 'Vout = 0.6*(1 + Ra/Rb)' gives 3.32 V, 3.32 V and 1.8 V",
+   "source": "schematic-3674",
+   "locator": "PDF page 3 '/POWER/'",
+   "quote": "U23 TMI7003C ... +3V3 FB3 ... R30 680K ... R27 150K ... VCCO0_1_2_3V3 FB4 ... R31 680K ... R28 150K ... VCCO3_1V8 FB5 ... R32 300K ... R29 150K ... Vout = 0.6*(1 + Ra/Rb) ... VIN1 VIN2 VIN3 +5V ... EN1 EN2 EN3 +5V"
+  },
+  {
+   "id": "F19",
+   "claim": "A 1.2 V regulator U24 (ME6211C12) feeds the FPGA core from +3V3.",
+   "value": "U24 ME6211C12: VIN +3V3, VOUT -> IC2 ferrite -> +1V2",
+   "source": "schematic-3674",
+   "locator": "PDF page 3 '/POWER/', bottom",
+   "quote": "+3V3 ... U24 ... VIN VOUT ... ME6211C12 ... IC2 UPZ1005D121-1R3TF +1V2"
+  },
+  {
+   "id": "F20",
+   "claim": "FPGA bank 3 (VCCO3) is powered from VCCO3_1V8; banks 1 and 2 and VCCX/VCCO0 are powered from VCCO0_1_2_3V3.",
+   "value": "U5 pin 12 VCCO3 <- VCCO3_1V8; pin 58 VCCO1, pins 23 and 44 VCCO2, pins 64, 67 and 78 VCCX/VCCO0 <- VCCO0_1_2_3V3; symbol body labels 'BANK3 1.8V', 'BANK1 3.3V', 'BANK2 3.3V'",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, U5 supply pins and symbol body text",
+   "quote": "12 VCCO3 <- VCCO3_1V8 ... 58 VCCO1 VCCO0_1_2_3V3 ... 23 VCCO2 VCCO0_1_2_3V3 ... 64 / 67 / 78 VCCX/VCCO0 VCCO0_1_2_3V3 ... BANK3 1.8V ... BANK1 3.3V ... BANK2 3.3V"
+  },
+  {
+   "id": "F21",
+   "claim": "On this package bank 3 also powers the FPGA's internal PSRAM, so Gowin requires it to run between 1.71 V and 1.89 V.",
+   "value": "QN88P: VCCO3 1.71 V to 1.89 V, 'connected to PSRAM and provides power for PSRAM'; VCCO1, VCCO2 1.14 V to 3.6 V; VCCX/VCCO0 2.375 V to 3.6 V",
+   "source": "gowin-ug803-xlsx",
+   "locator": "Sheet 'Power', table 'Recommended Operating Conditions of QN88P Package Embedded with PSRAM in GW1NR-9'",
+   "quote": "VCCO1, VCCO2 | I/O Bank power supply voltage | 1.14V | 3.6V ... VCCO3 | I/O Bank power supply voltage, connected to PSRAM and provides power for PSRAM | 1.71V | 1.89V ... VCCX/VCCO0 | Auxiliary voltage and VCCX/VCCO0 voltage are internally connected. | 2.375V | 3.6V"
+  },
+  {
+   "id": "F22",
+   "claim": "Gowin states that the bank connected to the PSRAM must be at 1.8 V.",
+   "value": "PSRAM interface 1.8 V",
+   "source": "gowin-ds117",
+   "locator": "Section 3.2.2 PSRAM (PDF page 22, printed 13(68))",
+   "quote": "The power supply for the PSRAM interface is 1.8V; the BANK voltage that connects to the PSRAM needs to be 1.8V."
+  },
+  {
+   "id": "F23",
+   "claim": "The board measures 70.0 mm by 26.0 mm; Sipeed's datasheet refers to the 3D drawing for its thickness.",
+   "value": "Length 70.0 mm; width 26.0 mm; thickness: see 3D drawing",
+   "source": "datasheet-v10",
+   "locator": "PDF page 5 (printed 3), 'Dimension information'",
+   "quote": "Length 70.0 mm ... Width 26.0mm ... Thickness Please check the 3D drawing"
+  },
+  {
+   "id": "F24",
+   "claim": "The board is 1.6 mm thick (the PCB body in Sipeed's 3D model is 1.59 mm).",
+   "value": "PCB solid 'Pcb_50f9': 70.04 x 26.02 x 1.59 mm, top face at z = 0",
+   "source": "step-3672",
+   "locator": "Tang_Nano_9K_3672.step, component Board_Geoms_50f9 / Pcb_50f9, optimal bounding box measured with OCP",
+   "quote": "Pcb_50f9 x -65.01..5.03 y -3.37..22.65 z -1.59..0.00 size 70.04 x 26.02 x 1.59"
+  },
+  {
+   "id": "F25",
+   "claim": "Sipeed lists the on-board parts: HDMI, SPI screen and RGB screen interfaces, a TF card slot, two user buttons and six user LEDs.",
+   "value": "Display: HDMI, SPI screen, RGB screen; TF card slot; 2 user buttons; 6 LEDs",
+   "source": "wiki-main",
+   "locator": "Specifications table",
+   "quote": "Display interface | HDMI interface, SPI screen interface and RGB screen interface ... Connector | TF card slot, 2x24P 2.54mm Header pads ... Button | 2 programmable buttons for users ... LED | Onboard 6 programmable LEDs"
+  },
+  {
+   "id": "F26",
+   "claim": "Sipeed's datasheet describes the header as two rows of 24 pads at 2.54 mm.",
+   "value": "2x24P 2.54mm IO pad",
+   "source": "datasheet-v10",
+   "locator": "PDF page 2, 'Hardware overview', row 'Connector'",
+   "quote": "Connector TF card slot ; 2x24P 2.54mm IO pad"
+  },
+  {
+   "id": "F27",
+   "claim": "J5 position 1 is FPGA pin 38 (PIN38_IOB31B_TF_CS).",
+   "value": "J5 pin 1: FPGA package pin 38 (code 38), IO IOB31B, bank 2 (3.3 V), net PIN38_IOB31B_TF_CS; on-board connection: microSD slot J3 pin 2 (DAT3/CS); ESD diode D12 to GND",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 1 (label at y=630.12 pt); other sheets as named in the value",
+   "quote": "PIN38_IOB31B_TF_CS | 1 ; PIN38_IOB31B_TF_CS | 2 DAT3/CS (J3 TF_CARD); PIN38_IOB31B_TF_CS D12 GND"
+  },
+  {
+   "id": "F28",
+   "claim": "J5 position 2 is FPGA pin 37 (PIN37_IOB31A_TF_MOSI).",
+   "value": "J5 pin 2: FPGA package pin 37 (code 37), IO IOB31A, bank 2 (3.3 V), net PIN37_IOB31A_TF_MOSI; on-board connection: microSD slot J3 pin 3 (CMD/MOSI) with R20 10K pull-up to VCCO0_1_2_3V3; ESD diode D13",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 2 (label at y=637.32 pt); other sheets as named in the value",
+   "quote": "PIN37_IOB31A_TF_MOSI | 2 ; R20 10K PIN37_IOB31A_TF_MOSI 3 CMD/MOSI; VCCO0_1_2_3V3; D13"
+  },
+  {
+   "id": "F29",
+   "claim": "J5 position 3 is FPGA pin 36 (PIN36_IOB29B_TF_SCLK).",
+   "value": "J5 pin 3: FPGA package pin 36 (code 36), IO IOB29B/GCLKC_4, bank 2 (3.3 V), net PIN36_IOB29B_TF_SCLK; on-board connection: microSD slot J3 pin 5 (CLK) through R21 0R (net PIN36_IOB29B_TF_SCLK#); ESD diode D14",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 3 (label at y=644.52 pt); other sheets as named in the value",
+   "quote": "PIN36_IOB29B_TF_SCLK | 3 ; PIN36_IOB29B_TF_SCLK R21 0R PIN36_IOB29B_TF_SCLK# 5 CLK; D14"
+  },
+  {
+   "id": "F30",
+   "claim": "J5 position 4 is FPGA pin 39 (PIN39_IOB33A_TF_MISO).",
+   "value": "J5 pin 4: FPGA package pin 39 (code 39), IO IOB33A, bank 2 (3.3 V), net PIN39_IOB33A_TF_MISO; on-board connection: microSD slot J3 pin 7 (DAT0/MISO) with R22 10K pull-up to VCCO0_1_2_3V3; ESD diode D15",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 4 (label at y=651.72 pt); other sheets as named in the value",
+   "quote": "PIN39_IOB33A_TF_MISO | 4 ; R22 10K PIN39_IOB33A_TF_MISO 7 DAT0/MISO; VCCO0_1_2_3V3; D15"
+  },
+  {
+   "id": "F31",
+   "claim": "J5 position 5 is FPGA pin 25 (PIN25_IOB8A).",
+   "value": "J5 pin 5: FPGA package pin 25 (code 25), IO IOB8A, bank 2 (3.3 V), net PIN25_IOB8A; on-board connection: none: the label appears only at J5 pin 5 and U5 pin 25",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 5 (label at y=658.92 pt); other sheets as named in the value",
+   "quote": "PIN25_IOB8A | 5 ; PIN25_IOB8A (J5 pin 5; U5 pin 25 only)"
+  },
+  {
+   "id": "F32",
+   "claim": "J5 position 6 is FPGA pin 26 (PIN26_IOB8B).",
+   "value": "J5 pin 6: FPGA package pin 26 (code 26), IO IOB8B, bank 2 (3.3 V), net PIN26_IOB8B; on-board connection: none: only at J5 pin 6 and U5 pin 26",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 6 (label at y=666.12 pt); other sheets as named in the value",
+   "quote": "PIN26_IOB8B | 6 ; PIN26_IOB8B (J5 pin 6; U5 pin 26 only)"
+  },
+  {
+   "id": "F33",
+   "claim": "J5 position 7 is FPGA pin 27 (PIN27_IOB11A).",
+   "value": "J5 pin 7: FPGA package pin 27 (code 27), IO IOB11A, bank 2 (3.3 V), net PIN27_IOB11A; on-board connection: none: only at J5 pin 7 and U5 pin 27",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 7 (label at y=673.32 pt); other sheets as named in the value",
+   "quote": "PIN27_IOB11A | 7 ; PIN27_IOB11A (J5 pin 7; U5 pin 27 only)"
+  },
+  {
+   "id": "F34",
+   "claim": "J5 position 8 is FPGA pin 28 (PIN28_IOB11B).",
+   "value": "J5 pin 8: FPGA package pin 28 (code 28), IO IOB11B, bank 2 (3.3 V), net PIN28_IOB11B; on-board connection: none: only at J5 pin 8 and U5 pin 28",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 8 (label at y=680.52 pt); other sheets as named in the value",
+   "quote": "PIN28_IOB11B | 8 ; PIN28_IOB11B (J5 pin 8; U5 pin 28 only)"
+  },
+  {
+   "id": "F35",
+   "claim": "J5 position 9 is FPGA pin 29 (PIN29_IOB13A).",
+   "value": "J5 pin 9: FPGA package pin 29 (code 29), IO IOB13A, bank 2 (3.3 V), net PIN29_IOB13A; on-board connection: none: only at J5 pin 9 and U5 pin 29",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 9 (label at y=687.72 pt); other sheets as named in the value",
+   "quote": "PIN29_IOB13A | 9 ; PIN29_IOB13A (J5 pin 9; U5 pin 29 only)"
+  },
+  {
+   "id": "F36",
+   "claim": "J5 position 10 is FPGA pin 30 (PIN30_IOB13B).",
+   "value": "J5 pin 10: FPGA package pin 30 (code 30), IO IOB13B, bank 2 (3.3 V), net PIN30_IOB13B; on-board connection: none: only at J5 pin 10 and U5 pin 30",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 10 (label at y=694.92 pt); other sheets as named in the value",
+   "quote": "PIN30_IOB13B | 10 ; PIN30_IOB13B (J5 pin 10; U5 pin 30 only)"
+  },
+  {
+   "id": "F37",
+   "claim": "J5 position 11 is FPGA pin 33 (PIN33_IOB23A_RGB_DE).",
+   "value": "J5 pin 11: FPGA package pin 33 (code 33), IO IOB23A, bank 2 (3.3 V), net PIN33_IOB23A_RGB_DE; on-board connection: RGB LCD connector J4 pin 34 (DEN)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 11 (label at y=702.12 pt); other sheets as named in the value",
+   "quote": "PIN33_IOB23A_RGB_DE | 11 ; PIN33_IOB23A_RGB_DE 34 DEN (J4)"
+  },
+  {
+   "id": "F38",
+   "claim": "J5 position 12 is FPGA pin 34 (PIN34_IOB23B_RGB_VS).",
+   "value": "J5 pin 12: FPGA package pin 34 (code 34), IO IOB23B, bank 2 (3.3 V), net PIN34_IOB23B_RGB_VS; on-board connection: RGB LCD connector J4 pin 33 (VSYNC)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 12 (label at y=709.32 pt); other sheets as named in the value",
+   "quote": "PIN34_IOB23B_RGB_VS | 12 ; PIN34_IOB23B_RGB_VS 33 VSYNC (J4)"
+  },
+  {
+   "id": "F39",
+   "claim": "J5 position 13 is FPGA pin 40 (PIN40_IOB33B_RGB_HS).",
+   "value": "J5 pin 13: FPGA package pin 40 (code 40), IO IOB33B, bank 2 (3.3 V), net PIN40_IOB33B_RGB_HS; on-board connection: RGB LCD connector J4 pin 32 (HSYNC)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 13 (label at y=716.52 pt); other sheets as named in the value",
+   "quote": "PIN40_IOB33B_RGB_HS | 13 ; PIN40_IOB33B_RGB_HS 32 HSYNC (J4)"
+  },
+  {
+   "id": "F40",
+   "claim": "J5 position 14 is FPGA pin 35 (PIN35_IOB29A_RGB_CK).",
+   "value": "J5 pin 14: FPGA package pin 35 (code 35), IO IOB29A/GCLKT_4, bank 2 (3.3 V), net PIN35_IOB29A_RGB_CK; on-board connection: RGB LCD connector J4 pin 30 (CLK)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 14 (label at y=723.72 pt); other sheets as named in the value",
+   "quote": "PIN35_IOB29A_RGB_CK | 14 ; PIN35_IOB29A_RGB_CK 30 CLK (J4)"
+  },
+  {
+   "id": "F41",
+   "claim": "J5 position 15 is FPGA pin 41 (PIN41_IOB41A_RGB_B7).",
+   "value": "J5 pin 15: FPGA package pin 41 (code 41), IO IOB41A, bank 2 (3.3 V), net PIN41_IOB41A_RGB_B7; on-board connection: RGB LCD connector J4 pin 28 (B7)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 15 (label at y=730.92 pt); other sheets as named in the value",
+   "quote": "PIN41_IOB41A_RGB_B7 | 15 ; PIN41_IOB41A_RGB_B7 28 B7 (J4)"
+  },
+  {
+   "id": "F42",
+   "claim": "J5 position 16 is FPGA pin 42 (PIN42_IOB41B_RGB_B6).",
+   "value": "J5 pin 16: FPGA package pin 42 (code 42), IO IOB41B, bank 2 (3.3 V), net PIN42_IOB41B_RGB_B6; on-board connection: RGB LCD connector J4 pin 27 (B6)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 16 (label at y=738.12 pt); other sheets as named in the value",
+   "quote": "PIN42_IOB41B_RGB_B6 | 16 ; PIN42_IOB41B_RGB_B6 27 B6 (J4)"
+  },
+  {
+   "id": "F43",
+   "claim": "J5 position 17 is FPGA pin 51 (PIN51_IOR17B_RGB_B5).",
+   "value": "J5 pin 17: FPGA package pin 51 (code 51), IO IOR17B/GCLKC_3, bank 1 (3.3 V), net PIN51_IOR17B_RGB_B5; on-board connection: RGB LCD connector J4 pin 26 (B5)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 17 (label at y=745.32 pt); other sheets as named in the value",
+   "quote": "PIN51_IOR17B_RGB_B5 | 17 ; PIN51_IOR17B_RGB_B5 26 B5 (J4)"
+  },
+  {
+   "id": "F44",
+   "claim": "J5 position 18 is FPGA pin 53 (PIN53_IOR15B_RGB_B4).",
+   "value": "J5 pin 18: FPGA package pin 53 (code 53), IO IOR15B/DOUT/WE_N, bank 1 (3.3 V), net PIN53_IOR15B_RGB_B4; on-board connection: RGB LCD connector J4 pin 25 (B4)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 18 (label at y=752.52 pt); other sheets as named in the value",
+   "quote": "PIN53_IOR15B_RGB_B4 | 18 ; PIN53_IOR15B_RGB_B4 25 B4 (J4)"
+  },
+  {
+   "id": "F45",
+   "claim": "J5 position 19 is FPGA pin 54 (PIN54_IOR15A_RGB_B3).",
+   "value": "J5 pin 19: FPGA package pin 54 (code 54), IO IOR15A/DIN/CLKHOLD_N, bank 1 (3.3 V), net PIN54_IOR15A_RGB_B3; on-board connection: RGB LCD connector J4 pin 24 (B3)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 19 (label at y=759.72 pt); other sheets as named in the value",
+   "quote": "PIN54_IOR15A_RGB_B3 | 19 ; PIN54_IOR15A_RGB_B3 24 B3 (J4)"
+  },
+  {
+   "id": "F46",
+   "claim": "J5 position 20 is FPGA pin 55 (PIN55_IOR14B_RGB_G7).",
+   "value": "J5 pin 20: FPGA package pin 55 (code 55), IO IOR14B/SSPI_CS_N/D0, bank 1 (3.3 V), net PIN55_IOR14B_RGB_G7; on-board connection: RGB LCD connector J4 pin 20 (G7)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 20 (label at y=766.92 pt); other sheets as named in the value",
+   "quote": "PIN55_IOR14B_RGB_G7 | 20 ; PIN55_IOR14B_RGB_G7 20 G7 (J4)"
+  },
+  {
+   "id": "F47",
+   "claim": "J5 position 21 is FPGA pin 56 (PIN56_IOR14A_RGB_G6).",
+   "value": "J5 pin 21: FPGA package pin 56 (code 56), IO IOR14A/SO/D1, bank 1 (3.3 V), net PIN56_IOR14A_RGB_G6; on-board connection: RGB LCD connector J4 pin 19 (G6)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 21 (label at y=774.12 pt); other sheets as named in the value",
+   "quote": "PIN56_IOR14A_RGB_G6 | 21 ; PIN56_IOR14A_RGB_G6 19 G6 (J4)"
+  },
+  {
+   "id": "F48",
+   "claim": "J5 position 22 is FPGA pin 57 (PIN57_IOR13A_RGB_G5).",
+   "value": "J5 pin 22: FPGA package pin 57 (code 57), IO IOR13A/FASTRD_N/D3, bank 1 (3.3 V), net PIN57_IOR13A_RGB_G5; on-board connection: RGB LCD connector J4 pin 18 (G5)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 22 (label at y=781.32 pt); other sheets as named in the value",
+   "quote": "PIN57_IOR13A_RGB_G5 | 22 ; PIN57_IOR13A_RGB_G5 18 G5 (J4)"
+  },
+  {
+   "id": "F49",
+   "claim": "J5 position 23 is FPGA pin 68 (net HDMI_CK_N).",
+   "value": "J5 pin 23: FPGA package pin 68 (code 68), IO IOT42B, bank 1 (3.3 V), net HDMI_CK_N; on-board connection: RGB LCD connector J4 pin 17 (G4); HDMI socket J7 pin 12 (CK-) through C69 100nF and ESD array U2, with R53 49.9R to +3V3 on the socket side of the capacitor",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 23 (label at y=788.52 pt); other sheets as named in the value",
+   "quote": "HDMI_CK_N | 23 ; 68 HDMI_CK_N IOT42B; HDMI_CK_N 17 G4 (J4); HDMI_TXC_N C69 100nF CK_N 12 CK- (J7); R53 49.9R CK_N +3V3"
+  },
+  {
+   "id": "F50",
+   "claim": "J5 position 24 is FPGA pin 69 (net HDMI_CK_P).",
+   "value": "J5 pin 24: FPGA package pin 69 (code 69), IO IOT42A, bank 1 (3.3 V), net HDMI_CK_P; on-board connection: RGB LCD connector J4 pin 16 (G3); HDMI socket J7 pin 10 (CK+) through C68 100nF and U2, with R52 49.9R to +3V3 on the socket side",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J5 Conn_01x24 pin 24 (label at y=795.72 pt); other sheets as named in the value",
+   "quote": "HDMI_CK_P | 24 ; 69 HDMI_CK_P IOT42A; HDMI_CK_P 16 G3 (J4); HDMI_TXC_P C68 100nF CK_P 10 CK+ (J7); R52 49.9R CK_P +3V3"
+  },
+  {
+   "id": "F51",
+   "claim": "J6 position 1 is FPGA pin 63 (PIN63_IOR5A_RGBINIT).",
+   "value": "J6 pin 1: FPGA package pin 63 (code 63), IO IOR5A/RPLL_T_in, bank 1 (3.3 V), net PIN63_IOR5A_RGBINIT; on-board connection: RGB LCD connector J4 pin 39 (XL)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 1 (label at y=630.12 pt); other sheets as named in the value",
+   "quote": "PIN63_IOR5A_RGBINIT | 1 ; PIN63_IOR5A_RGBINIT 39 XL (J4)"
+  },
+  {
+   "id": "F52",
+   "claim": "J6 position 2 is FPGA pin 86 (PIN86_IOT8A_BL_PWM_1V8).",
+   "value": "J6 pin 2: FPGA package pin 86 (code 86), IO IOT8A, bank 3 (1.8 V), net PIN86_IOT8A_BL_PWM_1V8; on-board connection: LCD backlight driver U11 (LP3320) EN only through R24, whose value is NC (not fitted); EN is held on by R23 150K to +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 2 (label at y=637.32 pt); other sheets as named in the value",
+   "quote": "PIN86_IOT8A_BL_PWM_1V8 | 2 ; PIN86_IOT8A_BL_PWM_1V8 R24 NC 4 EN (U11 LP3320); R23 150K +3V3"
+  },
+  {
+   "id": "F53",
+   "claim": "J6 position 3 is FPGA pin 85 (PIN85_IOT8B_1V8).",
+   "value": "J6 pin 3: FPGA package pin 85 (code 85), IO IOT8B, bank 3 (1.8 V), net PIN85_IOT8B_1V8; on-board connection: none: only at J6 pin 3 and U5 pin 85",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 3 (label at y=644.52 pt); other sheets as named in the value",
+   "quote": "PIN85_IOT8B_1V8 | 3 ; PIN85_IOT8B_1V8 (J6 pin 3; U5 pin 85 only)"
+  },
+  {
+   "id": "F54",
+   "claim": "J6 position 4 is FPGA pin 84 (PIN84_IOT10A_1V8).",
+   "value": "J6 pin 4: FPGA package pin 84 (code 84), IO IOT10A, bank 3 (1.8 V), net PIN84_IOT10A_1V8; on-board connection: none: only at J6 pin 4 and U5 pin 84",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 4 (label at y=651.72 pt); other sheets as named in the value",
+   "quote": "PIN84_IOT10A_1V8 | 4 ; PIN84_IOT10A_1V8 (J6 pin 4; U5 pin 84 only)"
+  },
+  {
+   "id": "F55",
+   "claim": "J6 position 5 is FPGA pin 83 (PIN83_IOT10B_1V8).",
+   "value": "J6 pin 5: FPGA package pin 83 (code 83), IO IOT10B, bank 3 (1.8 V), net PIN83_IOT10B_1V8; on-board connection: none: only at J6 pin 5 and U5 pin 83",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 5 (label at y=658.92 pt); other sheets as named in the value",
+   "quote": "PIN83_IOT10B_1V8 | 5 ; PIN83_IOT10B_1V8 (J6 pin 5; U5 pin 83 only)"
+  },
+  {
+   "id": "F56",
+   "claim": "J6 position 6 is FPGA pin 82 (PIN82_IOT11A_1V8).",
+   "value": "J6 pin 6: FPGA package pin 82 (code 82), IO IOT11A, bank 3 (1.8 V), net PIN82_IOT11A_1V8; on-board connection: none: only at J6 pin 6 and U5 pin 82",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 6 (label at y=666.12 pt); other sheets as named in the value",
+   "quote": "PIN82_IOT11A_1V8 | 6 ; PIN82_IOT11A_1V8 (J6 pin 6; U5 pin 82 only)"
+  },
+  {
+   "id": "F57",
+   "claim": "J6 position 7 is FPGA pin 81 (PIN81_IOT11B_1V8).",
+   "value": "J6 pin 7: FPGA package pin 81 (code 81), IO IOT11B, bank 3 (1.8 V), net PIN81_IOT11B_1V8; on-board connection: none: only at J6 pin 7 and U5 pin 81",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 7 (label at y=673.32 pt); other sheets as named in the value",
+   "quote": "PIN81_IOT11B_1V8 | 7 ; PIN81_IOT11B_1V8 (J6 pin 7; U5 pin 81 only)"
+  },
+  {
+   "id": "F58",
+   "claim": "J6 position 8 is FPGA pin 80 (PIN80_IOT12A_1V8).",
+   "value": "J6 pin 8: FPGA package pin 80 (code 80), IO IOT12A, bank 3 (1.8 V), net PIN80_IOT12A_1V8; on-board connection: none: only at J6 pin 8 and U5 pin 80",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 8 (label at y=680.52 pt); other sheets as named in the value",
+   "quote": "PIN80_IOT12A_1V8 | 8 ; PIN80_IOT12A_1V8 (J6 pin 8; U5 pin 80 only)"
+  },
+  {
+   "id": "F59",
+   "claim": "J6 position 9 is FPGA pin 79 (PIN79_IOT12B_1V8).",
+   "value": "J6 pin 9: FPGA package pin 79 (code 79), IO IOT12B, bank 3 (1.8 V), net PIN79_IOT12B_1V8; on-board connection: none: only at J6 pin 9 and U5 pin 79",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 9 (label at y=687.72 pt); other sheets as named in the value",
+   "quote": "PIN79_IOT12B_1V8 | 9 ; PIN79_IOT12B_1V8 (J6 pin 9; U5 pin 79 only)"
+  },
+  {
+   "id": "F60",
+   "claim": "J6 position 10 is FPGA pin 77 (PIN77_IOT37A_SPILCD_MO).",
+   "value": "J6 pin 10: FPGA package pin 77 (code 77), IO IOT37A, bank 1 (3.3 V), net PIN77_IOT37A_SPILCD_MO; on-board connection: SPI LCD connector P2 pin 5 (SDA)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 10 (label at y=694.92 pt); other sheets as named in the value",
+   "quote": "PIN77_IOT37A_SPILCD_MO | 10 ; PIN77_IOT37A_SPILCD_MO 5 SDA (P2)"
+  },
+  {
+   "id": "F61",
+   "claim": "J6 position 11 is FPGA pin 76 (PIN76_IOT37B_SPILCD_MCLK).",
+   "value": "J6 pin 11: FPGA package pin 76 (code 76), IO IOT37B, bank 1 (3.3 V), net PIN76_IOT37B_SPILCD_MCLK; on-board connection: SPI LCD connector P2 pin 6 (SCL)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 11 (label at y=702.12 pt); other sheets as named in the value",
+   "quote": "PIN76_IOT37B_SPILCD_MCLK | 11 ; PIN76_IOT37B_SPILCD_MCLK 6 SCL (P2)"
+  },
+  {
+   "id": "F62",
+   "claim": "J6 position 12 is FPGA pin 75 (net HDMI_D2_P).",
+   "value": "J6 pin 12: FPGA package pin 75 (code 75), IO IOT38A, bank 1 (3.3 V), net HDMI_D2_P; on-board connection: RGB LCD connector J4 pin 8 (R3); HDMI socket J7 pin 1 (D2+) through C1 100nF and ESD array U1, with R14 49.9R to +3V3 on the socket side",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 12 (label at y=709.32 pt); other sheets as named in the value",
+   "quote": "HDMI_D2_P | 12 ; 75 HDMI_D2_P IOT38A; HDMI_D2_P 8 R3 (J4); HDMI_TX2_P C1 100nF D2_P 1 D2+ (J7); R14 49.9R D2_P +3V3"
+  },
+  {
+   "id": "F63",
+   "claim": "J6 position 13 is FPGA pin 74 (net HDMI_D2_N).",
+   "value": "J6 pin 13: FPGA package pin 74 (code 74), IO IOT38B, bank 1 (3.3 V), net HDMI_D2_N; on-board connection: RGB LCD connector J4 pin 9 (R4); HDMI socket J7 pin 3 (D2-) through C15 100nF and U1, with R15 49.9R to +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 13 (label at y=716.52 pt); other sheets as named in the value",
+   "quote": "HDMI_D2_N | 13 ; 74 HDMI_D2_N IOT38B; HDMI_D2_N 9 R4 (J4); HDMI_TX2_N C15 100nF D2_N 3 D2- (J7); R15 49.9R"
+  },
+  {
+   "id": "F64",
+   "claim": "J6 position 14 is FPGA pin 73 (net HDMI_D1_P).",
+   "value": "J6 pin 14: FPGA package pin 73 (code 73), IO IOT39A, bank 1 (3.3 V), net HDMI_D1_P; on-board connection: RGB LCD connector J4 pin 10 (R5); HDMI socket J7 pin 4 (D1+) through C16 100nF and U1, with R16 49.9R to +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 14 (label at y=723.72 pt); other sheets as named in the value",
+   "quote": "HDMI_D1_P | 14 ; 73 HDMI_D1_P IOT39A; HDMI_D1_P 10 R5 (J4); HDMI_TX1_P C16 100nF D1_P 4 D1+ (J7); R16 49.9R"
+  },
+  {
+   "id": "F65",
+   "claim": "J6 position 15 is FPGA pin 72 (net HDMI_D1_N).",
+   "value": "J6 pin 15: FPGA package pin 72 (code 72), IO IOT39B, bank 1 (3.3 V), net HDMI_D1_N; on-board connection: RGB LCD connector J4 pin 11 (R6); HDMI socket J7 pin 6 (D1-) through C29 100nF and U1, with R49 49.9R to +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 15 (label at y=730.92 pt); other sheets as named in the value",
+   "quote": "HDMI_D1_N | 15 ; 72 HDMI_D1_N IOT39B; HDMI_D1_N 11 R6 (J4); HDMI_TX1_N C29 100nF D1_N 6 D1- (J7); R49 49.9R"
+  },
+  {
+   "id": "F66",
+   "claim": "J6 position 16 is FPGA pin 71 (net HDMI_D0_P).",
+   "value": "J6 pin 16: FPGA package pin 71 (code 71), IO IOT41A, bank 1 (3.3 V), net HDMI_D0_P; on-board connection: RGB LCD connector J4 pin 12 (R7); HDMI socket J7 pin 7 (D0+) through C66 100nF and U2, with R50 49.9R to +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 16 (label at y=738.12 pt); other sheets as named in the value",
+   "quote": "HDMI_D0_P | 16 ; 71 HDMI_D0_P IOT41A; HDMI_D0_P 12 R7 (J4); HDMI_TX0_P C66 100nF D0_P 7 D0+ (J7); R50 49.9R"
+  },
+  {
+   "id": "F67",
+   "claim": "J6 position 17 is FPGA pin 70 (net HDMI_D0_N).",
+   "value": "J6 pin 17: FPGA package pin 70 (code 70), IO IOT41B, bank 1 (3.3 V), net HDMI_D0_N; on-board connection: RGB LCD connector J4 pin 15 (G2); HDMI socket J7 pin 9 (D0-) through C67 100nF and U2, with R51 49.9R to +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 17 (label at y=745.32 pt); other sheets as named in the value",
+   "quote": "HDMI_D0_N | 17 ; 70 HDMI_D0_N IOT41B; HDMI_D0_N 15 G2 (J4); HDMI_TX0_N C67 100nF D0_N 9 D0- (J7); R51 49.9R"
+  },
+  {
+   "id": "F68",
+   "claim": "J6 position 18 is 5 V (the USB supply rail), a power or ground pin with no FPGA pin.",
+   "value": "J6 pin 18: +5V",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 18 (label at y=752.52 pt); other sheets as named in the value",
+   "quote": "+5V | 18"
+  },
+  {
+   "id": "F69",
+   "claim": "J6 position 19 is FPGA pin 48 (PIN48_IOR24B_SPILCD_CS).",
+   "value": "J6 pin 19: FPGA package pin 48 (code 48), IO IOR24B, bank 1 (3.3 V), net PIN48_IOR24B_SPILCD_CS; on-board connection: SPI LCD connector P2 pin 8 (CS)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 19 (label at y=759.72 pt); other sheets as named in the value",
+   "quote": "PIN48_IOR24B_SPILCD_CS | 19 ; PIN48_IOR24B_SPILCD_CS 8 CS (P2)"
+  },
+  {
+   "id": "F70",
+   "claim": "J6 position 20 is FPGA pin 49 (PIN49_IOR24A_SPILCD_RS).",
+   "value": "J6 pin 20: FPGA package pin 49 (code 49), IO IOR24A, bank 1 (3.3 V), net PIN49_IOR24A_SPILCD_RS; on-board connection: SPI LCD connector P2 pin 4 (RS)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 20 (label at y=766.92 pt); other sheets as named in the value",
+   "quote": "PIN49_IOR24A_SPILCD_RS | 20 ; PIN49_IOR24A_SPILCD_RS 4 RS (P2)"
+  },
+  {
+   "id": "F71",
+   "claim": "J6 position 21 is FPGA pin 31 (PIN31_IOB15A_RGBINIT).",
+   "value": "J6 pin 21: FPGA package pin 31 (code 31), IO IOB15A, bank 2 (3.3 V), net PIN31_IOB15A_RGBINIT; on-board connection: RGB LCD connector J4 pin 38 (YD)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 21 (label at y=774.12 pt); other sheets as named in the value",
+   "quote": "PIN31_IOB15A_RGBINIT | 21 ; PIN31_IOB15A_RGBINIT 38 YD (J4)"
+  },
+  {
+   "id": "F72",
+   "claim": "J6 position 22 is FPGA pin 32 (PIN32_IOB15B_RGBINIT).",
+   "value": "J6 pin 22: FPGA package pin 32 (code 32), IO IOB15B, bank 2 (3.3 V), net PIN32_IOB15B_RGBINIT; on-board connection: RGB LCD connector J4 pin 37 (XR)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 22 (label at y=781.32 pt); other sheets as named in the value",
+   "quote": "PIN32_IOB15B_RGBINIT | 22 ; PIN32_IOB15B_RGBINIT 37 XR (J4)"
+  },
+  {
+   "id": "F73",
+   "claim": "J6 position 23 is ground, a power or ground pin with no FPGA pin.",
+   "value": "J6 pin 23: GND",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 23 (label at y=788.52 pt); other sheets as named in the value",
+   "quote": "GND | 23"
+  },
+  {
+   "id": "F74",
+   "claim": "J6 position 24 is 3.3 V, a power or ground pin with no FPGA pin.",
+   "value": "J6 pin 24: +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 ('/GW1NR 9K/'), block 'Connector', J6 Conn_01x24 pin 24 (label at y=795.72 pt); other sheets as named in the value",
+   "quote": "+3V3 | 24"
+  },
+  {
+   "id": "F75",
+   "claim": "Both header rows are numbered from the USB-C end: pad 1 of J5 and of J6 is the square pad nearest the USB-C socket J1.",
+   "value": "J5 and J6 pad 1 (pin1 flag, rectangular pad) at iBOM x = 101.989; J1 pad centre x = 103.394; HDMI J7 at x = 164.273",
+   "source": "ibom-3674",
+   "locator": "Footprints J5, J6 pads (pin1 = 1, shape 'rect'); J1, J7 positions",
+   "quote": "J5 pad pos [101.989, 100.375] size [1.7, 1.7] rect th drill [1.0, 1.0] pin1 1; J6 pad pos [101.989, 77.515] size [1.7, 1.7] rect th drill [1.0, 1.0] pin1 1"
+  },
+  {
+   "id": "F76",
+   "claim": "Sipeed's pin map lists the left row (J5) from the USB end as 38, 37, 36, 39, 25, 26, 27, 28, 29, 30, 33, 34, 40, 35, 41, 42, 51, 53, 54, 55, 56, 57, 68, 69, with these IO names and on-board labels.",
+   "value": "J5 from the USB end: 38 IOB31B TF_CS; 37 IOB31A TF_MOSI; 36 IOB29B TF_SCLK (special GCLKC_4); 39 IOB33A TF_MISO; 25 IOB8A; 26 IOB8B; 27 IOB11A; 28 IOB11B; 29 IOB13A; 30 IOB13B; 33 IOB23A RGB_DE; 34 IOB23B RGB_VS; 40 IOB33B RGB_HS; 35 IOB29A RGB_CK (GCLKT_4); 41 IOB41A RGB_B7; 42 IOB41B RGB_B6; 51 IOR17B RGB_B5 (GCLKC_3); 53 IOR15B RGB_B4; 54 IOR15A RGB_B3; 55 IOR14B RGB_G7; 56 IOR14A RGB_G6; 57 IOR13A RGB_G5; 68 IOT42B RGB_G4 (HDMI_CKN); 69 IOT42A RGB_G3 (HDMI_CKP)",
+   "source": "pin-diagram",
+   "locator": "Left column, top (USB end) to bottom",
+   "quote": "TF_CS IOB31B 38 / TF_MOSI IOB31A 37 / GCLKC_4 TF_SCLK IOB29B 36 / TF_MISO IOB33A 39 / IOB8A 25 / IOB8B 26 / IOB11A 27 / IOB11B 28 / IOB13A 29 / IOB13B 30 / RGB_DE IOB23A 33 / RGB_VS IOB23B 34 / RGB_HS IOB33B 40 / GCLKT_4 RGB_CK IOB29A 35 / RGB_B7 IOB41A 41 / RGB_B6 IOB41B 42 / GCLKC_3 RGB_B5 IOR17B 51 / RGB_B4 IOR15B 53 / RGB_B3 IOR15A 54 / RGB_G7 IOR14B 55 / RGB_G6 IOR14A 56 / RGB_G5 IOR13A 57 / HDMI_CKN RGB_G4 IOT42B 68 / HDMI_CKP RGB_G3 IOT42A 69"
+  },
+  {
+   "id": "F77",
+   "claim": "Sipeed's pin map lists the right row (J6) from the USB end as 63, 86, 85, 84, 83, 82, 81, 80, 79, 77, 76, 75, 74, 73, 72, 71, 70, 5V, 48, 49, 31, 32, GND, 3V3, with these IO names and on-board labels.",
+   "value": "J6 from the USB end: 63 IOR5A RGB_INIT; 86 IOT8A RGB_BL; 85 IOT8B; 84 IOT10A; 83 IOT10B; 82 IOT11A; 81 IOT11B; 80 IOT12A; 79 IOT12B; 77 IOT37A SPILCD_MO; 76 IOT37B SPILCD_CK; 75 IOT38A RGB_R3 (HDMI_D2P); 74 IOT38B RGB_R4 (HDMI_D2N); 73 IOT39A RGB_R5 (HDMI_D1P); 72 IOT39B RGB_R6 (HDMI_D1N); 71 IOT41A RGB_R7 (HDMI_D0P); 70 IOT41B RGB_G2 (HDMI_D0N); 5V; 48 IOR24B SPILCD_CS; 49 IOR24A SPILCD_RS; 31 IOB15A RGB_INIT; 32 IOB15B RGB_INIT; GND; 3V3",
+   "source": "pin-diagram",
+   "locator": "Right column, top (USB end) to bottom",
+   "quote": "63 IOR5A RGB_INIT / 86 IOT8A RGB_BL / 85 IOT8B / 84 IOT10A / 83 IOT10B / 82 IOT11A / 81 IOT11B / 80 IOT12A / 79 IOT12B / 77 IOT37A SPILCD_MO / 76 IOT37B SPILCD_CK / 75 IOT38A RGB_R3 HDMI_D2P / 74 IOT38B RGB_R4 HDMI_D2N / 73 IOT39A RGB_R5 HDMI_D1P / 72 IOT39B RGB_R6 HDMI_D1N / 71 IOT41A RGB_R7 HDMI_D0P / 70 IOT41B RGB_G2 HDMI_D0N / 5V / 48 IOR24B SPILCD_CS / 49 IOR24A SPILCD_RS / 31 IOB15A RGB_INIT / 32 IOB15B RGB_INIT / GND / 3V3"
+  },
+  {
+   "id": "F78",
+   "claim": "The pin map colours each header pin by bank: 79 to 86 are bank 3 (1.8 V); 48, 49, 51, 53 to 57, 63 and 68 to 77 are bank 1; 25 to 42 are bank 2 (banks 1 and 2 at 3.3 V).",
+   "value": "BANK3 (white): 86, 85, 84, 83, 82, 81, 80, 79. BANK1 (green): 63, 77, 76, 75, 74, 73, 72, 71, 70, 48, 49, 51, 53, 54, 55, 56, 57, 68, 69. BANK2 (light blue): 38, 37, 36, 39, 25, 26, 27, 28, 29, 30, 33, 34, 40, 35, 41, 42, 31, 32",
+   "source": "pin-diagram",
+   "locator": "IO-name box colours against the legend",
+   "quote": "BANK1, VIO=3.3V (green) ... BANK2, VIO=3.3V (light blue) ... BANK3, VIO=1.8V (white): IOT8A IOT8B IOT10A IOT10B IOT11A IOT11B IOT12A IOT12B"
+  },
+  {
+   "id": "F79",
+   "claim": "The board's bottom silkscreen prints, from the USB end, 38, 37, 36, 39, 25, 26, 27, 28, 29, 30, 33, 34, 40, 35, 41, 42, 51, 53, 54, 55, 56, 57, 68, 69 beside J5.",
+   "value": "J5 printed labels = the FPGA pin numbers in the same order as the schematic",
+   "source": "ibom-3674",
+   "locator": "Bottom silkscreen layer, rendered (viewed from below), row at iBOM y = 100.375",
+   "quote": "38 37 36 39 25 26 27 28 29 30 33 34 40 35 41 42 51 53 54 55 56 57 68 69"
+  },
+  {
+   "id": "F80",
+   "claim": "The board's bottom silkscreen prints, from the USB end, 63, 86, 85, 84, 83, 82, 81, 80, 79, 77, 76, 75, 74, 73, 72, 71, 70, 5V, 48, 49, 31, 32, GND, 3V3 beside J6.",
+   "value": "J6 printed labels = the FPGA pin numbers or 5V, GND, 3V3, in the same order as the schematic",
+   "source": "ibom-3674",
+   "locator": "Bottom silkscreen layer, rendered (viewed from below), row at iBOM y = 77.515",
+   "quote": "63 86 85 84 83 82 81 80 79 77 76 75 74 73 72 71 70 5V 48 49 31 32 GND 3V3"
+  },
+  {
+   "id": "F81",
+   "claim": "The top side prints no header numbers; it prints S1 and S2 beside the buttons, '1' and '40' at the RGB LCD connector and '1' and '8' at the SPI LCD connector.",
+   "value": "Top silkscreen: S1 (button at the J6 edge), S2 (button at the J5 edge), FPC pin-1 marks",
+   "source": "ibom-3674",
+   "locator": "Top silkscreen layer (drawings.silkscreen.F), rendered",
+   "quote": "S1 ... S2 ... 40 ... 1 ... 1 ... 8 ... SIPEED ... TANG NANO 9K"
+  },
+  {
+   "id": "F82",
+   "claim": "Gowin's pin list gives the bank and extra function of each J5 FPGA pin on the QN88P package.",
+   "value": "38 IOB31B bank 2; 37 IOB31A bank 2; 36 IOB29B/GCLKC_4 bank 2; 39 IOB33A bank 2; 25 IOB8A, 26 IOB8B, 27 IOB11A, 28 IOB11B, 29 IOB13A, 30 IOB13B, 33 IOB23A, 34 IOB23B, 40 IOB33B bank 2; 35 IOB29A/GCLKT_4 bank 2; 41 IOB41A, 42 IOB41B bank 2; 51 IOR17B/GCLKC_3 bank 1; 53 IOR15B/DOUT/WE_N bank 1; 54 IOR15A/DIN/CLKHOLD_N bank 1; 55 IOR14B/SSPI_CS_N/D0 bank 1; 56 IOR14A/SO/D1 bank 1; 57 IOR13A/FASTRD_N/D3 bank 1; 68 IOT42B, 69 IOT42A bank 1",
+   "source": "gowin-ug803-xlsx",
+   "locator": "Sheet 'Pin List', column 'QN88P[2]', rows 41, 42, 47-52, 89, 90, 5, 6, 9, 10, 29, 30, 69, 70, 145-150, 154, 257, 258",
+   "quote": "IOB29A/GCLKT_4 | I/O | 2 | GCLKT_4 | ... | 35 ... IOR15B/DOUT/WE_N | I/O | 1 | DOUT/WE_N | ... | 53 ... IOR15A/DIN/CLKHOLD_N | I/O | 1 | DIN/CLKHOLD_N | ... | 54 ... IOR14B/SSPI_CS_N/D0 | I/O | 1 | SSPI_CS_N/D0 | ... | 55 ... IOT42B | I/O | 1 | ... | 68"
+  },
+  {
+   "id": "F83",
+   "claim": "Gowin's pin list gives the bank and extra function of each J6 FPGA pin on the QN88P package.",
+   "value": "63 IOR5A/RPLL_T_in bank 1; 86 IOT8A, 85 IOT8B, 84 IOT10A, 83 IOT10B, 82 IOT11A, 81 IOT11B, 80 IOT12A, 79 IOT12B bank 3; 77 IOT37A, 76 IOT37B, 75 IOT38A, 74 IOT38B, 73 IOT39A, 72 IOT39B, 71 IOT41A, 70 IOT41B bank 1; 48 IOR24B, 49 IOR24A bank 1; 31 IOB15A, 32 IOB15B bank 2",
+   "source": "gowin-ug803-xlsx",
+   "locator": "Sheet 'Pin List', column 'QN88P[2]', rows 179, 275, 276, 189-194, 245-256, 165, 166, 13, 14",
+   "quote": "IOR5A/RPLL_T_in | I/O | 1 | RPLL_T_in | ... | 63 ... IOT8A | I/O | 3 | ... | 86 ... IOT12B | I/O | 3 | ... | 79 ... IOT37A | I/O | 1 | ... | 77"
+  },
+  {
+   "id": "F84",
+   "claim": "A pin with an extra function in its name (such as /GCLKT_4 or /DIN) can be used as ordinary I/O when that function is not in use.",
+   "value": "Multi-function pins are user I/O when the extra function is unused",
+   "source": "gowin-ug803-xlsx",
+   "locator": "Sheet 'Pin Definitions', row 7",
+   "quote": "/MMM represents one or more of the other functions in addition to being general purpose user I/O. When these functions are not in use, these pins can be used as user I/O."
+  },
+  {
+   "id": "F85",
+   "claim": "Header pins 53 to 57 are also the FPGA's serial and SPI configuration pins (DOUT/WE_N, DIN/CLKHOLD_N, SSPI_CS_N/D0, SO/D1, FASTRD_N/D3), and Gowin gives DIN, CLKHOLD_N and SSPI_CS_N an internal weak pull-up.",
+   "value": "53 DOUT/WE_N; 54 DIN/CLKHOLD_N (internal weak pull-up); 55 SSPI_CS_N/D0 (internal weak pull-up); 56 SO/D1; 57 FASTRD_N/D3",
+   "source": "gowin-ug803-xlsx",
+   "locator": "Sheet 'Pin Definitions', rows 17, 18, 25, 34, 36, 37; sheet 'Pin List' rows 145-150",
+   "quote": "DIN | I, internal weak pull-up | Data input in SERIAL mode ... SSPI_CS_N | I/O | Enable signal SSPI_CS_N in SSPI mode, active-low, and internal weak pull-up ... CLKHOLD_N | I, internal weak pull-up"
+  },
+  {
+   "id": "F86",
+   "claim": "Sipeed's RGB LCD examples, which drive header pins 53 to 57, turn on the MSPI and SSPI dual-purpose options in their Gowin project settings.",
+   "value": "\"MSPI\" : true and \"SSPI\" : true in lcd_led and lcd_4.3",
+   "source": "example-repo",
+   "locator": "lcd_led/impl/project_process_config.json lines 49 and 86 (lcd_4.3 the same)",
+   "quote": "\"MSPI\" : true, ... \"SSPI\" : true,"
+  },
+  {
+   "id": "F87",
+   "claim": "The header has 45 FPGA I/O positions, one 5V pin, one 3V3 pin and a single GND pin.",
+   "value": "J5: 24 FPGA pins; J6: 21 FPGA pins plus +5V (pin 18), GND (pin 23), +3V3 (pin 24)",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block 'Connector'",
+   "quote": "J5 1-24 PIN38 ... HDMI_CK_P; J6 18 +5V ... 23 GND ... 24 +3V3"
+  },
+  {
+   "id": "F88",
+   "claim": "Sipeed's LED example maps led[0] to led[5] to FPGA pins 10, 11, 13, 14, 15 and 16 and the reset input to pin 4.",
+   "value": "led[0]=10, led[1]=11, led[2]=13, led[3]=14, led[4]=15, led[5]=16, sys_rst_n=4; DRIVE=8, PULL_MODE=UP, no IO_TYPE on the LEDs",
+   "source": "example-repo",
+   "locator": "led/src/9K_LED_project.cst lines 1-14",
+   "quote": "IO_LOC \"led[5]\" 16; ... IO_LOC \"led[0]\" 10;\nIO_PORT \"led[0]\" PULL_MODE=UP DRIVE=8;\nIO_LOC \"sys_rst_n\" 4;"
+  },
+  {
+   "id": "F89",
+   "claim": "Sipeed's UART example uses FPGA pin 17 to send and pin 18 to receive, both LVCMOS33, and pin 3 as reset.",
+   "value": "uart_tx=17, uart_rx=18 (LVCMOS33), rst_n=3, clk=52",
+   "source": "example-repo",
+   "locator": "uart/src/top.cst lines 9-14",
+   "quote": "IO_LOC \"uart_tx\" 17;\nIO_PORT \"uart_tx\" IO_TYPE=LVCMOS33 PULL_MODE=UP;\nIO_LOC \"uart_rx\" 18;\nIO_PORT \"uart_rx\" IO_TYPE=LVCMOS33 PULL_MODE=UP;\nIO_LOC \"rst_n\" 3;"
+  },
+  {
+   "id": "F90",
+   "claim": "Pins 17 and 18 run to the BL702's UART, so the USB serial port reaches the FPGA there.",
+   "value": "U5 pin 17 PIN17_IOB2A_FPGA_TX -> FPGA_TX -> BL_UART1_RX# -> R46 22R -> BL702 GPIO27 (UART1_RXD); BL702 GPIO26 (UART1_TXD) -> R45 22R -> BL_UART1_TX# -> FPGA_RX -> U5 pin 18 PIN18_IOB2B_FPGA_RX",
+   "source": "schematic-3674",
+   "locator": "PDF page 2 U5 pins 17/18; PDF page 1 sheet links; PDF page 4 '/BL702/'",
+   "quote": "PIN17_IOB2A_FPGA_TX 17 IOB2A FPGA_TX ... PIN18_IOB2B_FPGA_RX 18 IOB2B FPGA_RX ... BL_UART1_TX# -> FPGA_RX ... BL_UART1_RX# <- FPGA_TX ... GPIO26=UART1_TXD GPIO27=UART1_RXD"
+  },
+  {
+   "id": "F91",
+   "claim": "Sipeed's HDMI example drives the four HDMI pairs on pins 71/70, 73/72, 75/74 and the clock pair on 69/68.",
+   "value": "tmds_d_p[0]=71,70; tmds_d_p[1]=73,72; tmds_d_p[2]=75,74; tmds_clk_p=69,68; DRIVE=8",
+   "source": "example-repo",
+   "locator": "hdmi/src/hdmi.cst lines 1-8",
+   "quote": "IO_LOC \"tmds_d_p[0]\" 71,70;\nIO_PORT \"tmds_d_p[0]\" PULL_MODE=NONE DRIVE=8;\nIO_LOC \"tmds_d_p[1]\" 73,72;\nIO_PORT \"tmds_d_p[1]\" PULL_MODE=NONE DRIVE=8;\nIO_LOC \"tmds_d_p[2]\" 75,74;\nIO_PORT \"tmds_d_p[2]\" PULL_MODE=NONE DRIVE=8;\nIO_LOC \"tmds_clk_p\" 69,68;"
+  },
+  {
+   "id": "F92",
+   "claim": "Sipeed's SPI LCD example uses pins 77 (data), 76 (clock), 48 (chip select), 49 (register select) and 47 (reset).",
+   "value": "lcd_data=77, lcd_clk=76, lcd_cs=48, lcd_rs=49, lcd_resetn=47",
+   "source": "example-repo",
+   "locator": "spi_lcd/src/lcd114_test.cst lines 2-11",
+   "quote": "IO_LOC \"lcd_data\" 77;\nIO_PORT \"lcd_data\" PULL_MODE=UP DRIVE=8;\nIO_LOC \"lcd_rs\" 49;\nIO_PORT \"lcd_rs\" PULL_MODE=UP DRIVE=8;\nIO_LOC \"lcd_cs\" 48;\nIO_PORT \"lcd_cs\" PULL_MODE=UP DRIVE=8;\nIO_LOC \"lcd_clk\" 76;\nIO_PORT \"lcd_clk\" PULL_MODE=UP DRIVE=8;\nIO_LOC \"lcd_resetn\" 47;"
+  },
+  {
+   "id": "F93",
+   "claim": "Sipeed's RGB LCD example uses pins 75 to 71 for red, 70, 69, 68, 57, 56, 55 for green, 54, 53, 51, 42, 41 for blue, 33 (DE), 34 (VSYNC), 40 (HSYNC) and 35 (clock), all LVCMOS33.",
+   "value": "LCD_R[0..4]=75,74,73,72,71; LCD_G[0..5]=70,69,68,57,56,55; LCD_B[0..4]=54,53,51,42,41; LCD_DEN=33; LCD_SYNC=34; LCD_HYNC=40; LCD_CLK=35; XTAL_IN=52",
+   "source": "example-repo",
+   "locator": "lcd_led/src/Tang_nano_9K_LCD.cst lines 14-55",
+   "quote": "IO_LOC \"LCD_B[4]\" 41; ... IO_LOC \"LCD_G[0]\" 70; ... IO_LOC \"LCD_R[0]\" 75;\nIO_PORT \"LCD_R[0]\" IO_TYPE=LVCMOS33;\nIO_LOC \"LCD_DEN\" 33; ... IO_LOC \"LCD_SYNC\" 34; ... IO_LOC \"LCD_HYNC\" 40; ... IO_LOC \"LCD_CLK\" 35;"
+  },
+  {
+   "id": "F94",
+   "claim": "Sipeed's RGB LCD example calls the button on pin 4 'Reset_Button' and the button on pin 3 'User_Button'.",
+   "value": "Reset_Button = 4; User_Button = 3",
+   "source": "example-repo",
+   "locator": "lcd_led/src/Tang_nano_9K_LCD.cst lines 56-57",
+   "quote": "IO_LOC \"Reset_Button\" 4;\nIO_LOC \"User_Button\" 3;"
+  },
+  {
+   "id": "F95",
+   "claim": "Sipeed's PicoRV32 example reaches the SPI flash on pins 60 (chip select), 59 (clock), 61 (MOSI) and 62 (MISO).",
+   "value": "flash_csb=60, flash_clk=59, flash_mosi=61, flash_miso=62 (LVCMOS33)",
+   "source": "example-repo",
+   "locator": "picotiny/project/picotiny.cst lines 19-22 and 37-40",
+   "quote": "IO_LOC \"flash_csb\" 60; ... IO_LOC \"flash_clk\" 59; ... IO_LOC \"flash_miso\" 62; ... IO_LOC \"flash_mosi\" 61;"
+  },
+  {
+   "id": "F96",
+   "claim": "The six LEDs LED1 to LED6 are on FPGA pins 10, 11, 13, 14, 15 and 16, with their anodes on the 1.8 V bank-3 supply, so an LED lights when its pin is driven low.",
+   "value": "LED1 PIN10_IOL15A_LED1, LED2 PIN11_IOL16B_LED2, LED3 PIN13_IOL21B_LED3, LED4 PIN14_IOL22B_LED4, LED5 PIN15_IOL25B_LED5, LED6 PIN16_IOL26B_LED6; all anodes on VCCO3_1V8; 'Orange LED'",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block 'LED x 7'",
+   "quote": "VCCO3_1V8 ... LED1 Orange LED PIN10_IOL15A_LED1 ... LED2 PIN11_IOL16B_LED2 ... LED3 PIN13_IOL21B_LED3 ... LED4 PIN14_IOL22B_LED4 ... LED5 PIN15_IOL25B_LED5 ... LED6 PIN16_IOL26B_LED6"
+  },
+  {
+   "id": "F97",
+   "claim": "The six user LEDs are orange 0603 LEDs on the top side, in a column beside the FPGA.",
+   "value": "LED1-LED6 'Orange LED', LED_0603, top, iBOM x = 118.28, y = 85.575 to 93.193 (relative x -16.2)",
+   "source": "ibom-3674",
+   "locator": "Footprints LED1-LED6",
+   "quote": "LED1 | Orange LED | LED_0603 | F | (118.280, 85.575) ... LED6 | Orange LED | LED_0603 | F | (118.271, 93.193)"
+  },
+  {
+   "id": "F98",
+   "claim": "A seventh LED, D25, belongs to the BL702 debugger: it lights from +3V3 through 510 ohms when the BL702 pulls its LED_STATE line low.",
+   "value": "D25 Orange LED, R42 510R, LED_STATE (BL702 U30 pin 27, GPIO_24), +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 4 '/BL702/': D25 and R42 right of U30; U30 top edge, pins 32 to 25, where the LED_STATE wire ends on pin 27 (GPIO_24) and pin 28 (GPIO_25) carries a no-connect cross",
+   "quote": "LED_STATE R42 510R D25 Orange LED +3V3 ; U30 top edge, pins 32 31 30 29 28 27 26 25: VDDIO_1 GPIO_28 GPIO_27 GPIO_26 GPIO_25 GPIO_24 GPIO_23 VDDIO_3 ; pin 27 (GPIO_24): LED_STATE",
+   "note": "On PCB 3672 LED_STATE was on U30 pin 24, GPIO_17 (schematic-3672 page 4; F176)."
+  },
+  {
+   "id": "F99",
+   "claim": "Each button pulls its FPGA pin to ground when pressed; a 10K resistor holds the pin at the 1.8 V bank-3 supply otherwise.",
+   "value": "S2 on net PIN3_IOT2A_BUTTON_S1_1V8 (R4 10K to VCCO3_1V8, C4 100nF, D2); S1 on net PIN4_IOL5A_JTAG_SEL_S2_1V8 (R2 10K to VCCO3_1V8, C3 100nF, D3); switch other side to GND",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block 'Button x 2'",
+   "quote": "VCCO3_1V8 R4 10K PIN3_IOT2A_BUTTON_S1_1V8 ... S2 Key_3x4 GND ... VCCO3_1V8 R2 10K PIN4_IOL5A_JTAG_SEL_S2_1V8 ... S1 Key_3x4 GND"
+  },
+  {
+   "id": "F100",
+   "claim": "On the modelled board the button designated S1 sits at the J6 edge and S2 at the J5 edge, both at the USB end.",
+   "value": "S1 Key_3x4 Button_3x4_white_smd at iBOM (103.070, 80.773), relative (-31.41, -8.19); S2 at (103.070, 96.978), relative (-31.41, +8.02); both top side",
+   "source": "ibom-3674",
+   "locator": "Footprints S1 and S2",
+   "quote": "S1 | Key_3x4 | Button_3x4_white_smd | F | (103.070, 80.773) ; S2 | Key_3x4 | Button_3x4_white_smd | F | (103.070, 96.978)"
+  },
+  {
+   "id": "F101",
+   "claim": "FPGA pin 4 is also the FPGA's JTAGSEL_N input, which has an internal weak pull-up; pin 3 has no configuration function.",
+   "value": "Pin 4 IOL5A/JTAGSEL_N/LPLL_T_in, bank 3; pin 3 IOT2A, bank 3",
+   "source": "gowin-ug803-xlsx",
+   "locator": "Sheet 'Pin List' rows 131 and 229 (column QN88P); sheet 'Pin Definitions' row 23",
+   "quote": "IOL5A/JTAGSEL_N/LPLL_T_in | I/O | 3 | JTAGSEL_N/LPLL_T_in | ... | 4 ... IOT2A | I/O | 3 | ... | 3 ... JTAGSEL_N | I, internal weak pull-up | Reconfigure JTAG download function signal"
+  },
+  {
+   "id": "F102",
+   "claim": "The microSD slot J3 sits on the bottom side and is wired in SPI mode to FPGA pins 38 (CS), 37 (MOSI), 36 (clock) and 39 (MISO); its DAT1 and DAT2 contacts are not connected.",
+   "value": "J3 TF_CARD (footprint tf_card), bottom; pin 2 DAT3/CS = 38, pin 3 CMD/MOSI = 37, pin 5 CLK = 36 via R21 0R, pin 7 DAT0/MISO = 39; pins 1 DAT2 and 8 DAT1 marked not connected; VDD = VCCO0_1_2_3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block 'TF CARD'; ibom-3674 footprint J3 layer B",
+   "quote": "J3 ... 1 DAT2 (x) ... 2 DAT3/CS PIN38_IOB31B_TF_CS ... 3 CMD/MOSI PIN37_IOB31A_TF_MOSI ... 5 CLK PIN36_IOB29B_TF_SCLK# ... 7 DAT0/MISO PIN39_IOB33A_TF_MISO ... 8 DAT1 (x) ... 4 VDD VCCO0_1_2_3V3"
+  },
+  {
+   "id": "F103",
+   "claim": "No example constraint file in Sipeed's repository uses the microSD slot.",
+   "value": "No .cst assigns pins 36-39",
+   "source": "example-repo",
+   "locator": "All 7 .cst files (led, uart, hdmi, spi_lcd, lcd_led, lcd_4.3, picotiny)",
+   "quote": "IO_LOC lines use 3, 4, 10, 11, 13-18, 33-35, 40-42, 47-49, 51-57, 59-62, 68-77; none use 36, 37, 38 or 39"
+  },
+  {
+   "id": "F104",
+   "claim": "The HDMI socket J7 receives only the four TMDS pairs from the FPGA, each through a 100 nF capacitor and an RCLAMP0524P protection chip, with 49.9 ohm pull-ups to +3V3 on the socket side.",
+   "value": "HDMI_TX2_P/N, TX1_P/N, TX0_P/N, TXC_P/N -> C1, C15, C16, C29, C66, C67, C68, C69 (100nF) -> U1, U2 RCLAMP0524P -> J7 pins 1, 3, 4, 6, 7, 9, 10, 12; R14, R15, R16, R49, R50, R51, R52, R53 49.9R from the socket-side nets to +3V3",
+   "source": "schematic-3674",
+   "locator": "PDF page 5 '/FPGA_HDMI/'",
+   "quote": "HDMI_TX2_P C1 100nF D2_P ... U1 RCLAMP0524P ... J7 HDMI_A 1 D2+ ... R14 49.9R D2_P +3V3 ... HDMI_TXC_N C69 100nF CK_N ... 12 CK-"
+  },
+  {
+   "id": "F105",
+   "claim": "Sipeed warns that the HDMI I/O lines are pulled up, so header pins that share them may not behave as intended.",
+   "value": "Attention item 8",
+   "source": "wiki-main",
+   "locator": "Section 'Attention and Best Practices', item 8",
+   "quote": "Handling Multiplexed IO and HDMI Ports: Be aware that the HDMI IO ports are pulled up. When using IOs routed to pin headers, they may not operate as intended."
+  },
+  {
+   "id": "F106",
+   "claim": "The HDMI socket's DDC (SCL, SDA) and CEC lines go only to pull-up resistors, not to the FPGA, and the socket's +5V pin is fed from +5V only through R1, whose value is NC.",
+   "value": "HDMI_SCL R12 1.5K, HDMI_SDA R13 1.5K, HCEC R11 27K to +5VD; R1 NC between +5VD and +5V; J7 pin 18 +5V on +5VD",
+   "source": "schematic-3674",
+   "locator": "PDF page 5 '/FPGA_HDMI/' (the sheet's only links to the FPGA are HDMI_TX*)",
+   "quote": "+5VD R11 27K HCEC ... R12 1.5K HDMI_SCL ... R13 1.5K HDMI_SDA ... R1 NC +5V ... 18 +5V (J7) +5VD"
+  },
+  {
+   "id": "F107",
+   "claim": "The 40-pin RGB LCD connector J4 shares its red and green lines R3 to R7 and G2 to G4 with the HDMI pins 75 to 68.",
+   "value": "J4 pins 8-12 R3-R7 = HDMI_D2_P, D2_N, D1_P, D1_N, D0_P; pins 15-17 G2-G4 = HDMI_D0_N, HDMI_CK_P, HDMI_CK_N; R0-R2, G0-G1, B0-B2 to GND; pin 31 DISP to +3V3; pins 37-40 XR, YD, XL, YU = 32, 31, 63, 50",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block 'RGB LCD', J4 FPC-40-0.5mm",
+   "quote": "HDMI_D2_P 8 R3 ... HDMI_D0_P 12 R7 ... HDMI_D0_N 15 G2 ... HDMI_CK_P 16 G3 ... HDMI_CK_N 17 G4 ... PIN32_IOB15B_RGBINIT 37 XR ... PIN31_IOB15A_RGBINIT 38 YD ... PIN63_IOR5A_RGBINIT 39 XL ... PIN50_IOR22B_RGBINIT 40 YU"
+  },
+  {
+   "id": "F108",
+   "claim": "The RGB LCD connector J4 is a 40-pin 0.5 mm FPC socket on the top side.",
+   "value": "J4 FPC-40-0.5mm, Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal, top",
+   "source": "ibom-3674",
+   "locator": "Footprint J4",
+   "quote": "J4 | FPC-40-0.5mm | Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal | F"
+  },
+  {
+   "id": "F109",
+   "claim": "The LCD backlight is driven by a boost converter U11 (LP3320) from +5V; its enable is held on by a 150K resistor to +3V3, and the link from FPGA pin 86 (R24) is marked NC.",
+   "value": "U11 LP3320 (SOT-23-6): IN +5V, L2 2.2uH, D17 DSK24 -> VLED+ (J4 pin 2 LEDA); FB via R25 13R 1% (VLED- , J4 pin 1 LEDK); EN pin 4 <- R23 150K <- +3V3 and <- R24 NC <- PIN86_IOT8A_BL_PWM_1V8",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block above 'RGB LCD' (U11)",
+   "quote": "+5V L2 2.2uH D17 DSK24 VLED+ ... U11 LP3320 ... 4 EN R23 150K +3V3 ... PIN86_IOT8A_BL_PWM_1V8 R24 NC ... R25 13R 1% VLED-"
+  },
+  {
+   "id": "F110",
+   "claim": "Sipeed's bill of materials for PCB 3674 gives R24 the value NC.",
+   "value": "R24 NC, R_0402_1005Metric",
+   "source": "ibom-3674",
+   "locator": "Footprint R24 (bom fields)",
+   "quote": "R24 | NC | R_0402_1005Metric"
+  },
+  {
+   "id": "F111",
+   "claim": "The 8-pin SPI LCD connector P2 (for Sipeed's 1.14 inch screen) uses FPGA pins 49 (RS), 77 (SDA), 76 (SCL), 48 (CS) and, through R9 0R, 47 (RESET).",
+   "value": "P2 FPC-0.5-8P-1.14inch: 1 LEDA via R7 5.1R from +3V3; 2 GND; 3 RESET = LCD_RESET (R8 10K to +3V3, R9 0R to PIN47_IOB43B_SPILCD_EN); 4 RS = 49; 5 SDA = 77; 6 SCL = 76; 7 VDD = VDD_LCD via D4 5819 from +3V3; 8 CS = 48",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block '1.14inch LCD'",
+   "quote": "1 LEDA 5.1R R7 +3V3 ... 3 LCD_RESET ... 4 PIN49_IOR24A_SPILCD_RS ... 5 PIN77_IOT37A_SPILCD_MO ... 6 PIN76_IOT37B_SPILCD_MCLK ... 7 VDD_LCD 5819 D4 +3V3 ... 8 PIN48_IOR24B_SPILCD_CS ... LCD_RESET R9 0R PIN47_IOB43B_SPILCD_EN"
+  },
+  {
+   "id": "F112",
+   "claim": "P2 is an 8-pin 0.5 mm FPC socket on the top side.",
+   "value": "P2 FPC-0.5-8P-1.14inch, Hirose_FH12-8S-0.5SH_1x08-1MP_P0.50mm_Horizontal, top",
+   "source": "ibom-3674",
+   "locator": "Footprint P2",
+   "quote": "P2 | FPC-0.5-8P-1.14inch | Hirose_FH12-8S-0.5SH_1x08-1MP_P0.50mm_Horizontal | F"
+  },
+  {
+   "id": "F113",
+   "claim": "Sipeed asks that flat cables be pushed fully and straight into the FPC sockets, with the cable's pin 1 matched to the '1' printed beside the socket.",
+   "value": "FPC handling",
+   "source": "wiki-main",
+   "locator": "Section 'Attention and Best Practices' item 6; 'Getting Started' item 5",
+   "quote": "FPC Cable Connection: When connecting FPC flexible cables, ensure that the cable is fully inserted into its base without any offset. ... Screen Wiring Note: Ensure correct alignment of the 1-pin silk screen on the connector with the 1-pin of the cable."
+  },
+  {
+   "id": "F114",
+   "claim": "The 32 Mbit SPI flash is U3, a PUYA P25Q32U in a WSON-8 6 x 5 mm package, on FPGA pins 61 (SI), 59 (SCLK), 60 (CS) and 62 (SO), none of them on the header.",
+   "value": "U3 PUYA P25Q32U: 5 SI/SIO0 = PIN61_IOR11B_MOSI, 6 SCLK = PIN59_IOR12B_MCLK, 1 CS = PIN60_IOR12A_MCS, 2 SO/SIO1 = PIN62_IOR11A_MISO; WP and RESET pulled up by R5, R6 4.7K; VCC = VCCO0_1_2_3V3; footprint WSON-8-1EP_6x5mm_P1.27mm",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block 'SPI FLASH'; ibom-3674 footprint U3",
+   "quote": "U3 PUYA P25Q32U ... 5 SI/SIO0 PIN61_IOR11B_MOSI ... 6 SCLK PIN59_IOR12B_MCLK ... 1 CS PIN60_IOR12A_MCS ... 2 SO/SIO1 PIN62_IOR11A_MISO ... R5 4.7K WP/SIO2 ... R6 4.7K RESET/SIO3"
+  },
+  {
+   "id": "F115",
+   "claim": "The debugger chip U30 is a BL702C_A0-Q2I in a 4 x 4 mm QFN-32 package with a 32 MHz crystal U31, and it connects to the USB-C socket J1.",
+   "value": "U30 BL702C_A0-Q2I (QFN-32-1EP_4x4mm), U31 '32Mhz 12.5pF 10PPM' (Crystal_SMD_2016-4Pin), USB_P/USB_N from J1 through R43/R44 22R",
+   "source": "schematic-3674",
+   "locator": "PDF page 4 '/BL702/'",
+   "quote": "U30 BL702C_A0-Q2I ... U31 32Mhz 12.5pF 10PPM ... USB#_P R43 22R USB_P ... USB#_N R44 22R USB_N ... J1 USB_C_Receptacle_USB2.0"
+  },
+  {
+   "id": "F116",
+   "claim": "The BL702 drives the FPGA's JTAG pins 5 to 8; on PCB 3674 the clock line passes through a 3.6K and 4.7K divider that keeps it near 1.8 V.",
+   "value": "IOL11A_JTAG_TMS (pin 5) R39 22R; IOL11B_JTAG_TCK (pin 6) R36 3.6K with R35 4.7K to GND; IOL13A_JTAG_TDO (pin 8) R37 22R; IOL12B_JTAG_TDI (pin 7) R38 22R; note 'VTCK(max)=3.3*4.7/(3.6+4.7)~1.8V'",
+   "source": "schematic-3674",
+   "locator": "PDF page 4 '/BL702/', bottom left",
+   "quote": "R35 4.7K GND ... VTCK(max)=3.3*4.7/(3.6+4.7)≈1.8V ... IOL11B_JTAG_TCK R36 3.6K JTAG_TCK# ... IOL13A_JTAG_TDO R37 22R ... IOL12B_JTAG_TDI R38 22R"
+  },
+  {
+   "id": "F117",
+   "claim": "The USB-C socket J1 feeds the board's +5V rail directly through a 0 ohm link IC3, with 5.1K resistors on CC1 and CC2.",
+   "value": "J1 USB_C_Receptacle_USB2.0: VBUS -> IC3 0R -> +5V; CC1 R47 5.1K, CC2 R48 5.1K to GND; ESD diodes D18, D19, D20",
+   "source": "schematic-3674",
+   "locator": "PDF page 4 '/BL702/', right side",
+   "quote": "VBUS IC3 0R +5V ... cc1 R47 5.1K ... cc2 R48 5.1K ... D18 D19 D20"
+  },
+  {
+   "id": "F118",
+   "claim": "The USB-C socket J1 is on the top side at the board end, and the HDMI socket J7 at the other end.",
+   "value": "J1 USB_C_Receptacle_16P top, pad centre (103.394, 88.945), relative (-31.09, -0.02); J7 HDMI-A-19P top, (164.273, 88.930), relative (+29.79, -0.03)",
+   "source": "ibom-3674",
+   "locator": "Footprints J1 and J7",
+   "quote": "J1 | USB_C_Receptacle_USB2.0 | USB_C_Receptacle_16P | F ; J7 | HDMI_A | HDMI-A-19P | F"
+  },
+  {
+   "id": "F119",
+   "claim": "Sipeed's block picture names the visible parts: 3-ch DC-DC, BL702 USB-JTAG & UART, GW1NR-9 FPGA, 32Mbit SPI FLASH, 27Mhz, SPI LCD, RGB LCD Connector, HDMI Connector, two buttons and the LEDs.",
+   "value": "Part names as printed on the picture",
+   "source": "function-block-image",
+   "locator": "Whole picture",
+   "quote": "Button / USB Type-C (BL702) / Button / 3-ch DC-DC / BL702 USB-JTAG& UART / LED / GW1NR-9 FPGA / 32Mbit SPI FLASH / 27Mhz / SPI LCD / RGB LCD Connector / HDMI Connector"
+  },
+  {
+   "id": "F120",
+   "claim": "Sipeed specifies the USB-C supply as 5 V +/-10 % at 0.5 A, with a temperature rise under 30 K.",
+   "value": "5V +/-10% 0.5A; temperature rise < 30 K",
+   "source": "datasheet-v10",
+   "locator": "PDF page 3 (printed 1), 'Working conditions'",
+   "quote": "Power supply demand TYPE-C 接口：5V±10% 0.5A Temperature rise <30K"
+  },
+  {
+   "id": "F121",
+   "claim": "Sipeed gives an operating ambient temperature range of -10 to 65 degrees C.",
+   "value": "-10 °C to 65 °C",
+   "source": "datasheet-v10",
+   "locator": "PDF page 3 (printed 1), 'Working conditions'",
+   "quote": "Operating ambient temperature range -10℃ ~ 65℃"
+  },
+  {
+   "id": "F122",
+   "claim": "Sipeed warns that a GPIO above the working voltage marked in the schematic causes permanent damage.",
+   "value": "Do not exceed the per-GPIO voltage marked in the schematic",
+   "source": "wiki-main",
+   "locator": "Section 'Attention and Best Practices', item 5",
+   "quote": "GPIO Voltage Compliance: Ensure that the actual working voltage of GPIOs does not exceed their rated value as indicated in the schematic. Exceeding these limits can cause permanent damage to the PCBA."
+  },
+  {
+   "id": "F123",
+   "claim": "Sipeed's datasheet gives the same over-voltage warning.",
+   "value": "Tolerance voltage",
+   "source": "datasheet-v10",
+   "locator": "PDF page 6 (printed 4), 'Matters needing attention'",
+   "quote": "The working voltage of each GPIO has been marked in the schematic . Please do not let the actual working voltage of GPIO exceed the rated value, otherwise it will cause permanent damage to PCBA"
+  },
+  {
+   "id": "F124",
+   "claim": "The schematic marks the bank-3 header nets (FPGA pins 79 to 86) with a _1V8 suffix.",
+   "value": "PIN79_IOT12B_1V8 ... PIN86_IOT8A_BL_PWM_1V8",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, J6 pins 2-9",
+   "quote": "PIN86_IOT8A_BL_PWM_1V8 PIN85_IOT8B_1V8 PIN84_IOT10A_1V8 PIN83_IOT10B_1V8 PIN82_IOT11A_1V8 PIN81_IOT11B_1V8 PIN80_IOT12A_1V8 PIN79_IOT12B_1V8"
+  },
+  {
+   "id": "F125",
+   "claim": "Gowin's absolute maximum for the FPGA's I/O bank supply (VCCO) and auxiliary supply (VCCX) is 3.75 V, and for the LV core 1.32 V.",
+   "value": "VCCO -0.5 to 3.75 V; VCCX -0.5 to 3.75 V; VCC (LV) -0.5 to 1.32 V",
+   "source": "gowin-ds117",
+   "locator": "Table 4-1 Absolute Max. Ratings (PDF page 60, printed 51(68))",
+   "quote": "VCC | LV: Core Power | -0.5V | 1.32V ... VCCO | I/O Bank Power | -0.5V | 3.75V ... VCCX | Auxiliary Power | -0.5V | 3.75V"
+  },
+  {
+   "id": "F126",
+   "claim": "Gowin's absolute maximum storage temperature is -65 to +150 degrees C and junction temperature -40 to +125 degrees C.",
+   "value": "Storage -65 to +150 °C; junction -40 to +125 °C",
+   "source": "gowin-ds117",
+   "locator": "Table 4-1 (PDF page 60)",
+   "quote": "Storage Temperature | Storage Temperature | -65 ℃ | +150 ℃ ... Junction Temperature | Junction Temperature | -40 ℃ | +125 ℃"
+  },
+  {
+   "id": "F127",
+   "claim": "Gowin recommends a bank supply (VCCOx) of 1.14 to 3.6 V, VCCX of 2.375 to 3.6 V and an LV core supply of 1.14 to 1.26 V.",
+   "value": "VCCOx 1.14-3.6 V; VCCX 2.375-3.6 V; VCC (LV) 1.14-1.26 V; TJCOM 0-85 °C; TJIND -40-100 °C",
+   "source": "gowin-ds117",
+   "locator": "Table 4-2 Recommended Operating Conditions (PDF page 61, printed 52(68))",
+   "quote": "VCC | LV: Core Power | 1.14V | 1.26V ... VCCOx | I/O Bank Power | 1.14V | 3.6V ... VCCX | Auxiliary voltage | 2.375V | 3.6V ... TJCOM | Junction temperature Commercial operation | 0℃ | +85℃ ... TJIND | Junction temperature Industrial operation | -40℃ | +100℃"
+  },
+  {
+   "id": "F128",
+   "claim": "For LVCMOS33 Gowin recommends a bank supply of 3.135 to 3.465 V, and for LVCMOS18 1.71 to 1.89 V.",
+   "value": "LVCMOS33 3.135/3.3/3.465 V; LVCMOS18 1.71/1.8/1.89 V",
+   "source": "gowin-ds117",
+   "locator": "Table 4-11 I/O Operating Conditions Recommended (PDF page 64, printed 55(68))",
+   "quote": "LVCMOS33 | 3.135 | 3.3 | 3.465 ... LVCMOS18 | 1.71 | 1.8 | 1.89"
+  },
+  {
+   "id": "F129",
+   "claim": "For LVCMOS33 an input reads low below 0.8 V and high from 2.0 V to 3.6 V; outputs can be set to 4, 8, 12, 16 or 24 mA.",
+   "value": "VIL -0.3 to 0.8 V; VIH 2.0 to 3.6 V; VOL max 0.4 V; VOH min VCCO-0.4 V; IOL/IOH 4, 8, 12, 16, 24 mA",
+   "source": "gowin-ds117",
+   "locator": "Table 4-12 IOB Single-Ended DC Electrical Characteristic (PDF page 65, printed 56(68)), row LVCMOS33 LVTTL33",
+   "quote": "LVCMOS33 LVTTL33 | -0.3V | 0.8V | 2.0V | 3.6V | 0.4V | VCCO-0.4V | 4 8 12 16 24 | -4 -8 -12 -16 -24"
+  },
+  {
+   "id": "F130",
+   "claim": "For LVCMOS18 an input reads low below 0.35 x VCCO and high from 0.65 x VCCO, and outputs can be set to 4, 8 or 12 mA.",
+   "value": "VIL max 0.35 x VCCO; VIH min 0.65 x VCCO, max 3.6 V; IOL/IOH 4, 8, 12 mA",
+   "source": "gowin-ds117",
+   "locator": "Table 4-12 (PDF page 65), row LVCMOS18",
+   "quote": "LVCMOS18 | -0.3V | 0.35 x VCCO | 0.65 x VCCO | 3.6V | 0.4V | VCCO0.4V | 4 8 12 | -4 -8 -12"
+  },
+  {
+   "id": "F131",
+   "claim": "Gowin's output table allows drive strengths of 4, 8 and 12 mA for LVCMOS18 and 4, 8, 12, 16 and 24 mA for LVCMOS33.",
+   "value": "LVCMOS18 Single 1.8 V 4,8,12 mA; LVCMOS33/LVTTL33 Single 3.3 V 4,8,12,16,24 mA",
+   "source": "gowin-ds117",
+   "locator": "Table 3-2 Output I/O Standards and Configuration Options (PDF page 30, printed 21(68))",
+   "quote": "LVCMOS18 | Single | 1.8 | 4,8,12 | universal interface ... LVCMOS33/ LVTTL33 | Single | 3.3 | 4,8,12,16,24 | universal interface"
+  },
+  {
+   "id": "F132",
+   "claim": "Sipeed lists drive strengths of 4, 8, 16 and 24 mA, and pull-up, pull-down, bus keeper and open-drain options per pin.",
+   "value": "4/8/16/24 mA; bus keeper, pull-up/pull-down, open drain",
+   "source": "wiki-main",
+   "locator": "Specifications table, row 'IO'",
+   "quote": "IO | • support 4mA、8mA、16mA、24mA other driving capabilities <br>• Provides independent Bus Keeper, pull-up/pull-down resistors, and Open Drain output options for each I/O"
+  },
+  {
+   "id": "F133",
+   "claim": "Gowin allows up to 150 uA of leakage into an I/O pin while the chip is being hot-plugged.",
+   "value": "IHS max 150 uA (I/O); 120 uA (TDI, TDO, TMS, TCK)",
+   "source": "gowin-ds117",
+   "locator": "Table 4-4 Hot Socket Specifications (PDF page 61)",
+   "quote": "IHS | Input or I/O leakage current | 0<VIN<VIH(MAX) | I/O | 150uA"
+  },
+  {
+   "id": "F134",
+   "claim": "By default an unconfigured Gowin I/O pin is tri-stated with a weak pull-up.",
+   "value": "Default I/O state: tri-state, weak pull-up",
+   "source": "gowin-ds117",
+   "locator": "Section 3.4.2 I/O Buffer, Note (PDF page 28, printed 19(68))",
+   "quote": "By default, the Gowin Programmable IO is tri-stated weak pull-up."
+  },
+  {
+   "id": "F135",
+   "claim": "Gowin's weak pull-up and pull-down currents are 30 to 150 uA.",
+   "value": "IPU -30 to -150 uA; IPD 30 to 150 uA",
+   "source": "gowin-ds117",
+   "locator": "Table 4-8 DC Electrical Characteristics (PDF page 62, printed 53(68))",
+   "quote": "IPU | I/O Active Pull-up Current | 0<VIN<0.7VCCO | -30 µA | - | -150 µA ... IPD | I/O Active Pull-down Current | VIL (MAX)<VIN<VCCO | 30 µA | - | 150 µA"
+  },
+  {
+   "id": "F136",
+   "claim": "Sipeed's LED tutorial says to tick 'Use DONE as regular IO' in the Dual-Purpose Pin settings, or place and route fails with error 2017.",
+   "value": "Project->Configuration->Place&Route->Dual-Purpose Pin: Use DONE as regular IO",
+   "source": "wiki-led",
+   "locator": "Sections 'Prepare the code' and 'Place&Route'",
+   "quote": "Once we're done with the code, we need to tick Use DONE as regular IO in Project->Configuration->Place&Route->Dual-Purpose Pin which can be found in the top menu bar to avoid an error. ... If it shows error2017, make sure you have enabled Use DONE as regular IO (see prepare the code)"
+  },
+  {
+   "id": "F137",
+   "claim": "Sipeed's example README names the error PR2017 and gives the same fix.",
+   "value": "PR2017",
+   "source": "example-repo",
+   "locator": "README.md line 22",
+   "quote": "When you meet error code `PR2017`. Do what is shown below.(Just enable corresponding IO as regular IO)"
+  },
+  {
+   "id": "F138",
+   "claim": "Sipeed's LED project has the DONE dual-purpose option turned on.",
+   "value": "\"DONE\" : true",
+   "source": "example-repo",
+   "locator": "led/impl/project_process_config.json line 8",
+   "quote": "\"DONE\" : true,"
+  },
+  {
+   "id": "F139",
+   "claim": "Sipeed tells users to avoid the JTAG, MODE0/1 and DONE pins unless necessary.",
+   "value": "Attention item 3",
+   "source": "wiki-main",
+   "locator": "Section 'Attention and Best Practices', item 3",
+   "quote": "Avoid using JTAG, MODE0/1, and DONE pins unless necessary."
+  },
+  {
+   "id": "F140",
+   "claim": "On this board the JTAG pins (5 to 8), RECONFIG_N (9) and MODE0/MODE1 (88, 87) are not on the header: JTAG goes to the BL702, RECONFIG_N has a 4.7K pull-up to 1.8 V and MODE0/MODE1 have 4.7K pull-downs.",
+   "value": "Pins 5-8 IOL11A/TMS, IOL11B/TCK, IOL12B/TDI, IOL13A/TDO -> BL702 sheet; pin 9 IOL13B_RECONFIG_N R18 4.7K to VCCO3_1V8; pin 88 R19 4.7K and pin 87 R17 4.7K to GND",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, U5 pins 5-9, 87, 88 and the resistors under 'TF CARD'",
+   "quote": "IOL13B_RECONFIG_N R18 4.7K VCCO3_1V8 ... PIN88_IOT5A_MODE0_1V8 R19 4.7K GND ... PIN87_IOT6B_MODE1_1V8 R17 4.7K GND"
+  },
+  {
+   "id": "F141",
+   "claim": "Sipeed's LED tutorial loads the design into SRAM; to keep a design without power the user picks a flash access mode instead.",
+   "value": "SRAM download in the tutorial; flash mode for a design that survives power-off",
+   "source": "wiki-led",
+   "locator": "Sections 'Start to download' and 'Other'",
+   "quote": "We'll use download to SRAM as an example. ... If you need to store firmware with no power, just change Access mode and choose your target .fs file ."
+  },
+  {
+   "id": "F142",
+   "claim": "The FPGA cannot be programmed while the board's USB serial port is open; Sipeed's UART example runs at 115200 baud.",
+   "value": "No programming while the serial port is open; 115200 baud",
+   "source": "example-repo",
+   "locator": "README.md lines 72-74",
+   "quote": "Burn into FPGA and open onboard serial port to check the message with 115200 baudrate.\n\nFPGA can not be burned when the serial port is opened."
+  },
+  {
+   "id": "F143",
+   "claim": "The board's 27 MHz clock is used as the source for other clocks through Gowin's PLL IP (the RGB screen tutorial makes 33 MHz from it).",
+   "value": "27 MHz in, rPLL to 33.3 MHz",
+   "source": "wiki-rgb-screen",
+   "locator": "Section on the rPLL",
+   "quote": "The crystal oscillator onboard is 27MHz, but our screen needs 33.3MHZ clock, so we need to use the corresponding ip core to generate the corresponding clock."
+  },
+  {
+   "id": "F144",
+   "claim": "The board outline in the 3674 interactive BOM is 70.044 mm by 26.024 mm with 2.54 mm corner radii; the file's edges box (70.094 x 26.074) adds the 0.05 mm edge line.",
+   "value": "Edge segments x 99.459046 to 169.503019, y 75.950225 to 101.974198; four arcs r = 2.54; edges_bbox 99.434046-169.528019 x 75.925225-101.999198 (centre 134.481, 88.962)",
+   "source": "ibom-3674",
+   "locator": "edges and edges_bbox",
+   "quote": "segment start [99.459046, 78.490244] end [99.459046, 99.434179] width 0.05 ... segment start [101.999065, 75.950225] end [166.963, 75.950225] ... arc radius 2.540054 ... segment start [169.503019, 99.434179] end [169.503019, 78.490244]"
+  },
+  {
+   "id": "F145",
+   "claim": "Each header row has 24 through-hole pads at 2.54 mm pitch, pads 1.7 mm across with 1.0 mm holes; J6 runs along one long edge and J5 along the other, 22.86 mm apart.",
+   "value": "J6 pads y = 77.515, J5 pads y = 100.375 (iBOM, y down), x = 101.989 to 160.409 step 2.54; pad 1.7 x 1.7 (pad 1 rect, others oval), drill 1.0",
+   "source": "ibom-3674",
+   "locator": "Footprints J5, J6 (PinHeader_1x24_P2.54mm_Vertical, layer B)",
+   "quote": "J5 n 24 ... [101.989, 100.375] [1.7, 1.7] rect th [1.0, 1.0] ... pitch 2.54 ... x range 101.989204 160.409204; J6 ... [101.989, 77.515]"
+  },
+  {
+   "id": "F146",
+   "claim": "The board has two plated mounting holes, H1 and H2, of 2.2 mm at the HDMI end, 20.84 mm apart.",
+   "value": "H1 (166.873, 78.570), H2 (166.873, 99.410); drill 2.2 mm, pad 3.8 mm, type th; relative to the outline centre (+32.39, -10.39) and (+32.39, +10.45)",
+   "source": "ibom-3674",
+   "locator": "Footprints H1, H2 (in the BOM's 'skipped' list, i.e. not parts)",
+   "quote": "H1 pos [166.872996, 78.570252] pad [3.8, 3.8] circle th drill [2.2, 2.2]; H2 pos [166.872996, 99.410241] pad [3.8, 3.8] circle th drill [2.2, 2.2]"
+  },
+  {
+   "id": "F147",
+   "claim": "Sipeed's dimension drawing gives 70.0 x 26.0 mm, 22.8169 mm between the header rows, 2.54 mm pitch, 1.0 mm header holes, and 2.2 mm mounting holes 20.8 mm apart.",
+   "value": "70.0; 26.0; 22.8169; 2.54; Ø1.0; Ø2.2; 20.8",
+   "source": "dimension-drawing",
+   "locator": "Whole drawing (PDF text layer and render)",
+   "quote": "26.0mm 22.8169mm 70.0mm 2.54mm Ø=1.0mm 20.8mm Ø=2.2mm"
+  },
+  {
+   "id": "F148",
+   "claim": "The DXF behind the drawing measures the outline dimension as 69.962 mm and the width as 25.975 mm, with 2.535 mm between the measured pins.",
+   "value": "DIMENSION measurements: '70.0mm' 69.962; '26.0mm' 25.975; row spacing 22.817; '2.54mm' 2.535; 'Ø=1.0mm' 0.998; '20.8mm' 20.801; 'Ø=2.2mm' 2.196; 48 header circles of 0.998 mm (50 in all)",
+   "source": "dimension-dxf",
+   "locator": "Layer 'Tag' DIMENSION entities; layer 'BLACK' circles",
+   "quote": "D ('70.0mm', 69.96182073599998) ... D ('26.0mm', 25.975062571199995) ... D ('', 22.816944000000014) ... D ('2.54mm', 2.5352159999999913) ... D ('20.8mm', 20.800686715199983)"
+  },
+  {
+   "id": "F149",
+   "claim": "In the 3674 iBOM's own view the USB-C socket is at the left (low x) end, J6 runs along the top edge and J5 along the bottom edge.",
+   "value": "J1 relative x -31.09; J6 relative y -11.448 (top); J5 relative y +11.412 (bottom); U5 FPGA at (-8.157, +0.363)",
+   "source": "ibom-3674",
+   "locator": "Footprint positions relative to the edges_bbox centre (134.481, 88.962), y down",
+   "quote": "J1 rel (-31.087, -0.018); J6 rel_padcentre (-3.282, -11.448); J5 rel_padcentre (-3.282, 11.412); U5 rel (-8.157, 0.363)"
+  },
+  {
+   "id": "F150",
+   "claim": "The microSD slot J3 and the header footprints J5 and J6 are the only connectors on the bottom side; every other visible part is on the top.",
+   "value": "Bottom (layer B): J3, J5, J6 and passives (C4, C10, C13, C14, C23, C38, C49, C64, D2, D12-D16, R4, R14-R16, R18, R20-R22, R42, R49-R53); 143 footprints on top",
+   "source": "ibom-3674",
+   "locator": "Footprints with layer 'B'",
+   "quote": "B: ['C10', 'C64', 'D2', 'C4', 'C13', 'C14', 'C23', 'C38', 'C49', 'D12', 'D14', 'D15', 'D16', 'R4', 'R18', 'R20', 'R21', 'R22', 'J6', 'J5', 'J3', 'R42', 'D13', ... 'R52', 'R50', 'R16', 'R51', 'R49', 'R53', 'R15', 'R14']"
+  },
+  {
+   "id": "F151",
+   "claim": "Sipeed's 3D model gives these heights above the board's top face: USB-C 3.25 mm, buttons 2.50 mm, RGB LCD socket 2.06 mm, SOT-23 regulators 1.55 mm, SPI LCD socket 1.11 mm, BL702 0.92 mm, flash 0.70 mm, oscillator 0.64 mm, LEDs 0.60 mm; the microSD slot hangs 1.85 mm below the bottom face.",
+   "value": "Top of part above z = 0: J1 3.25 (bottom of shell -1.10); S2/S3 2.50; J4 2.06; U11/U24 1.55; P2 1.11; U30 0.92; U3 0.70; U16 0.64; LED1/D25 0.60; U31 0.40; J3 z -3.44 to -0.99 (board bottom at -1.59)",
+   "source": "step-3672",
+   "locator": "Tang_Nano_9K_3672.step, components under Board_Geoms_50f9/Pcb_50f9, OCP optimal bounding boxes",
+   "quote": "J1_User Library-USB-TYPE-C20 z -1.10..3.25 ... S2_(未保存) z -0.00..2.50 ... J4_x05a20h40x v1 z 0.06..2.06 ... U24_SOT_23_5 z -0.00..1.55 ... P2_(未保存) z 0.11..1.11 ... U30_QFN-32 z -0.00..0.92 ... U3_User Library-8 WSON z -0.05..0.70 ... U16_Crystal_SMD_3225 z -0.00..0.64 ... LED1 z -0.00..0.60 ... J3_User Library-112J-TXAR-R z -3.44..-0.99"
+  },
+  {
+   "id": "F152",
+   "claim": "Sipeed's 3D model places the HDMI socket body at 6.23 mm above the top face, overhanging the HDMI end by about 2.4 mm.",
+   "value": "Free shape '1021' (HDMI model, not named J7): x -4.45 to 7.42 against board edge x 5.03; z -2.10 to 6.23; 11.87 x 15.00 x 8.33 mm",
+   "source": "step-3672",
+   "locator": "Root-level free shape '1021' / '1020' (outside the Tang_Nano_9K_3672 assembly), OCP optimal bounding box",
+   "quote": "/ 1021 x -4.45..7.42 y 2.15..17.15 z -2.10..6.23 size 11.87 x 15.00 x 8.33 solids 21"
+  },
+  {
+   "id": "F153",
+   "claim": "Sipeed's 3D model shows 1x24 pin headers fitted below the board on J5 and J6.",
+   "value": "J5, J6 PinHeader_1x24_P254mm_Vertical: 60.96 x 2.54 x 11.54 mm, z -10.13 to 1.41",
+   "source": "step-3672",
+   "locator": "Components J5_ and J6_PinHeader_1x24_P254mm_Vertical",
+   "quote": "J6_PinHeader_1x24_P254mm_Vertical ... z -10.13..1.41 size 60.96 x 2.54 x 11.54"
+  },
+  {
+   "id": "F154",
+   "claim": "Sipeed's board photos show both header rows as bare plated holes with no pins fitted, pad 1 square at the USB end.",
+   "value": "Bare holes, no pin strips; S1 printed at the top-left button, S2 at the bottom-left (USB at left)",
+   "source": "board-photo",
+   "locator": "Whole photo, read at 3x",
+   "quote": "(photo) two rows of 24 gold ring pads, square pad at the USB-C end of each row; 'S1' and 'S2' beside the buttons; chip marking 'GW1NR-LV9 QN88PC6/I5'"
+  },
+  {
+   "id": "F155",
+   "claim": "The datasheet photos of the board, top and bottom, also show bare header holes, with the pin numbers printed on the bottom.",
+   "value": "Bare holes in both photos",
+   "source": "datasheet-v10",
+   "locator": "PDF page 4 (printed 2), 'Appearance drawing'",
+   "quote": "(photos) top view: rows of bare plated holes; bottom view: 'TANG NANO 9K' with pin numbers printed beside each hole and the microSD slot"
+  },
+  {
+   "id": "F156",
+   "claim": "Sipeed's revision table lists three versions: 6200 (first edition, 2021/9), 6201 (2022/6/11, fixed the name of pin PIN87_IOT6B_MODE1_1V8) and 6202 (2022/10/23, fixed the silkscreen of S1 and S2).",
+   "value": "6200 2021/9/XX First edition; 6201 2022/6/11 Fixed the name of this pin: PIN87_IOT6B_MODE1_1V8; 6202 2022/10/23 Fixed the silkscreen of S1 and S2",
+   "source": "schematic-3674",
+   "locator": "PDF page 1, 'Revision History' table (same table in schematic-3672)",
+   "quote": "6200 | 2021/9/XX | First edition ; 6201 | 2022/6/11 | Fixed the name of this pin: PIN87_IOT6B_MODE1_1V8 ; 6202 | 2022/10/23 | Fixed the silkscreen of S1 and S2"
+  },
+  {
+   "id": "F157",
+   "claim": "The 3672 and 3674 schematics have the same header order on J5 and J6.",
+   "value": "J5 and J6 nets identical, position by position",
+   "source": "schematic-3672",
+   "locator": "PDF page 2, block 'Connector' (labels read by position)",
+   "quote": "J5 1 PIN38_IOB31B_TF_CS ... 24 HDMI_CK_P; J6 1 PIN63_IOR5A_RGBINIT ... 18 +5V ... 23 GND ... 24 +3V3"
+  },
+  {
+   "id": "F158",
+   "claim": "The 3672 board printed the same header numbers on its bottom side as 3674, with '3672' as its revision mark.",
+   "value": "Bottom silkscreen identical apart from '3672'",
+   "source": "ibom-3672",
+   "locator": "Bottom silkscreen layer, rendered",
+   "quote": "63 86 85 ... GND 3V3 ; 38 37 36 39 ... 68 69 ; 3672"
+  },
+  {
+   "id": "F159",
+   "claim": "On PCB 3674 the BL702's JTAG clock resistor R36 is 3.6K (a divider with R35 4.7K); on 3672 it was 22R.",
+   "value": "R36: 3672 22R; 3674 3.6K",
+   "source": "schematic-3672",
+   "locator": "PDF page 4 '/BL702/', R36",
+   "quote": "R36 22R JTAG_TCK# (3672) ; R36 3.6K JTAG_TCK# (3674)"
+  },
+  {
+   "id": "F160",
+   "claim": "Between the 3672 and 3674 interactive BOMs, R3 (flash clock to ground) changed from 1K to NC, R36 (the BL702's JTAG clock resistor) from 22R to 3.6K, the debugger's value from BL702S_A0-Q2I to BL702C_A0-Q2I, the buttons from S2/S3 (KEY4_3X4) to S1/S2 (Button_3x4_white_smd), R35 and R36 were turned from 180 to 0 degrees in place, and the mounting holes gained the names H1 and H2; every other footprint kept its position, angle and value, with only footprint names and pad details differing.",
+   "value": "R3 1K -> NC; R36 22R -> 3.6K; R35 and R36 angle 180 -> 0 deg (same pad-extent centres); U30 BL702S_A0-Q2I -> BL702C_A0-Q2I; S2/S3 KEY4_3X4 at 90 deg -> S1/S2 Button_3x4_white_smd at 0 deg (centres 0.05 mm apart in x and in y); REF** -> H1/H2 (same positions); footprint names only: C57 C_0402_1005Metric -> R_0402, L6 C_0603 -> C_0603_1608Metric (pad sizes and centres within 0.03 mm); pad details only: U3, U23 and U30 lose four exposed-pad sub-pads with an empty layer list (13 -> 9, 25 -> 21, 37 -> 33 pads; U3's exposed pad 3.4 x 4.0 -> 3.2 x 3.8 mm), J3's two 1.0 mm round through-hole pads lose their layer list (F, B -> none); edges_bbox identical",
+   "source": "ibom-3674",
+   "locator": "Comparison of all 176 footprints of ibom-3674 (A) and ibom-3672 (B), each decoded from the page's LZString data: designator, BOM fields (value, footprint), layer, pad-extent centre, angle, pad count; then pad lists (position, size, layers) of every footprint present in both",
+   "quote": "R3 A=('NC', 'R_0402_1005Metric') B=('1K', 'R_0402_1005Metric'); R35 A=('4.7K', 'R_0402_1005Metric') angle 0.0 B=('4.7K', 'R_0402_1005Metric') angle 180.0; R36 A=('3.6K', 'R_0402_1005Metric') angle 0.0 B=('22R', 'R_0402_1005Metric') angle 180.0; U30 A=('BL702C_A0-Q2I', 'QFN-32-1EP_4x4mm_P0.4mm_EP2.65x2.65mm') 33 pads B=('BL702S_A0-Q2I', ...) 37 pads; S1 A=('Key_3x4', 'Button_3x4_white_smd') angle 0.0 -; S3 B=('Key_3x4', 'KEY4_3X4') angle 90.0; C57 A=('2.2uF', 'R_0402') B=('2.2uF', 'C_0402_1005Metric'); L6 A=('2.2uH >200mA', 'C_0603_1608Metric') B=('2.2uH >200mA', 'C_0603'); pad lists differ: S2, U30, U23, C57, L6, U3, J3"
+  },
+  {
+   "id": "F161",
+   "claim": "The 3672 schematic still labels R17's net PIN87_IOT5A_MODE1_1V8, while its FPGA pin 87 is PIN87_IOT6B_MODE1_1V8; the 3674 schematic uses PIN87_IOT6B_MODE1_1V8 for both.",
+   "value": "3672: two different PIN87 labels; 3674: one",
+   "source": "schematic-3672",
+   "locator": "PDF page 2, R17 (x 493, y 155) and U5 pin 87 (x 418, y 310)",
+   "quote": "PIN87_IOT5A_MODE1_1V8 R17 4.7K ... PIN87_IOT6B_MODE1_1V8 87"
+  },
+  {
+   "id": "F162",
+   "claim": "Sipeed's datasheet is copyright Sipeed with all rights reserved.",
+   "value": "Copyright © 2021 Sipeed Limited, all rights reserved",
+   "source": "datasheet-v10",
+   "locator": "PDF page 6",
+   "quote": "Copyrights © 2021 Sipeed Limited. All rights reserved."
+  },
+  {
+   "id": "F163",
+   "claim": "The sipeed_wiki repository, the source of the wiki text, is under the MIT licence.",
+   "value": "MIT",
+   "source": "sipeed-wiki-repo",
+   "locator": "LICENSE, lines 1-3",
+   "quote": "MIT License\n\nCopyright (c) 2021 Neucrack(CZD666666@gmail.com)"
+  },
+  {
+   "id": "F164",
+   "claim": "Sipeed's example repository has no licence file, and Gowin's constraint-file headers carry a Gowin copyright line.",
+   "value": "No LICENSE in the tree; '//Copyright (C)2014-2022 Gowin Semiconductor Corporation. //All rights reserved.' in uart/src/top.cst (similar in picotiny.cst and lcd_led .cst)",
+   "source": "example-repo",
+   "locator": "git ls-tree of c3b7957 (no LICENSE or COPYING); uart/src/top.cst lines 1-2",
+   "quote": "//Copyright (C)2014-2022 Gowin Semiconductor Corporation.\n//All rights reserved. "
+  },
+  {
+   "id": "F165",
+   "claim": "Gowin's datasheet is copyright Gowin with all rights reserved.",
+   "value": "Copyright©2021 Guangdong Gowin Semiconductor Corporation. All Rights Reserved.",
+   "source": "gowin-ds117",
+   "locator": "PDF page 2",
+   "quote": "Copyright©2021 Guangdong Gowin Semiconductor Corporation. All Rights Reserved."
+  },
+  {
+   "id": "F166",
+   "claim": "Sipeed's wiki shows the HDMI coupling circuit: each HDMI_TX line passes a 100 nF capacitor, and the socket-side lines D2_P to CK_N each have a 49.9 ohm resistor to +3V3.",
+   "value": "C1, C15, C16, C29, C66, C67, C68, C69 100nF; R14, R15, R16, R49, R50, R51, R52, R53 49.9R to +3V3; R11 27K HCEC, R12/R13 1.5K HDMI_SCL/SDA to +5VD; R1 NC",
+   "source": "hdmi-io-image",
+   "locator": "Whole image (under wiki-main 'Attention' item 8)",
+   "quote": "+3V3 R14 49.9R D2_P ... R53 49.9R CK_N ... HDMI_TX2_P C1 100nF D2_P ... HDMI_TXC_N C69 100nF CK_N ... +5VD R11 27K HCEC ... R1 NC +5V"
+  },
+  {
+   "id": "F167",
+   "claim": "Gowin's pinout guide lists the same configuration-pin definitions in its PDF edition, including that READY and DONE must not be driven low before and during configuration.",
+   "value": "JTAGSEL_N, DIN, TMS, TDI, MODE0-2, SSPI_CS_N, CLKHOLD_N: internal weak pull-up; note [1] on READY and DONE",
+   "source": "gowin-ug803",
+   "locator": "PDF pages 2-3, 'Pin Definitions'",
+   "quote": "JTAGSEL_N I, internal weak pull-up Reconfigure JTAG download function signal ... [1] Ready and Done can not be driven to low before and during configuration."
+  },
+  {
+   "id": "F168",
+   "claim": "The two user buttons are wired to FPGA pins 3 and 4, both on the 1.8 V bank 3, and the schematic names the pin-4 net JTAG_SEL.",
+   "value": "Button nets PIN3_IOT2A_BUTTON_S1_1V8 (U5 pin 3) and PIN4_IOL5A_JTAG_SEL_S2_1V8 (U5 pin 4); pull-ups R4 and R2 10K to VCCO3_1V8; switch other side to GND",
+   "source": "schematic-3674",
+   "locator": "PDF page 2, block 'Button x 2' (labels at y = 57.9 and 122.7 pt) and U5 pins 3 and 4 (labels at y = 345.9 and 353.1 pt)",
+   "quote": "PIN3_IOT2A_BUTTON_S1_1V8 ... PIN4_IOL5A_JTAG_SEL_S2_1V8 ... R4 10K ... R2 10K ... Key_3x4 ... GND"
+  },
+  {
+   "id": "F169",
+   "claim": "Sipeed's PicoRV32 example README calls the reset button S1.",
+   "value": "reset button = S1",
+   "source": "example-repo",
+   "locator": "picotiny/README.md line 83 (section 'Firmware ISP Program')",
+   "quote": "Thus, the programming sequence requires manually pressing and releasing the reset button (**S1**) after prompted by the flasher."
+  },
+  {
+   "id": "F170",
+   "claim": "Sipeed's PicoRV32 example puts its reset input on FPGA pin 4 and a general input on pin 3.",
+   "value": "resetn = 4 (PULL_MODE=UP); gpio[6] = 3 (PULL_MODE=UP DRIVE=8)",
+   "source": "example-repo",
+   "locator": "picotiny/project/picotiny.cst lines 23-24 and 43-44",
+   "quote": "IO_LOC \"gpio[6]\" 3;\nIO_PORT \"gpio[6]\" PULL_MODE=UP DRIVE=8;\n...\nIO_LOC \"resetn\" 4;\nIO_PORT \"resetn\" PULL_MODE=UP;"
+  },
+  {
+   "id": "F171",
+   "claim": "The three-channel power converter U23 is a TMI7003C in a 3 x 3 mm QFN-20 package on the top side.",
+   "value": "U23 TMI7003C, QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm, top",
+   "source": "ibom-3674",
+   "locator": "Footprint U23 (bom fields); also tools/positions/ibom.py output",
+   "quote": "U23 | TMI7003C | QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm | F"
+  },
+  {
+   "id": "F172",
+   "claim": "The 1.2 V core regulator U24 is an ME6211C12 in a SOT-23-5 package on the top side.",
+   "value": "U24 ME6211C12, SOT-23-5-m, top",
+   "source": "ibom-3674",
+   "locator": "Footprint U24 (bom fields); also tools/positions/ibom.py output",
+   "quote": "U24 | ME6211C12 | SOT-23-5-m | F"
+  },
+  {
+   "id": "F173",
+   "claim": "The LCD backlight driver U11 is an LP3320 in a SOT-23-6 package on the top side.",
+   "value": "U11 LP3320, SOT-23-6-m, top",
+   "source": "ibom-3674",
+   "locator": "Footprint U11 (bom fields); also tools/positions/ibom.py output",
+   "quote": "U11 | LP3320 | SOT-23-6-m | F"
+  },
+  {
+   "id": "F174",
+   "claim": "The 27 MHz oscillator U16 is a 3.2 x 2.5 mm four-pad part on the top side.",
+   "value": "U16 27MHz, Crystal_SMD_3225-4Pin, top",
+   "source": "ibom-3674",
+   "locator": "Footprint U16 (bom fields); also tools/positions/ibom.py output",
+   "quote": "U16 | 27MHz | Crystal_SMD_3225-4Pin | F"
+  },
+  {
+   "id": "F175",
+   "claim": "Sipeed's datasheet asks for Gowin IDE newer than version 1.9.7, with Gowin Synthesis.",
+   "value": "Gowin IDE version > 1.9.7",
+   "source": "datasheet-v10",
+   "locator": "PDF page 3 (printed 1), 'Software overview', row 'IDE Support'",
+   "quote": "IDE Support Gowin IDE(Version>1.9.7) ；Support Gowin Synthesis"
+  },
+  {
+   "id": "F176",
+   "claim": "PCB 3674 rewired the BL702 debugger's side of JTAG: on 3672 its VDDIO_3 supply and the TDO pull-up R10 were on +3V3, TDI, TDO and TMS used BL702 GPIO_0, GPIO_1 and GPIO_2, TCK used GPIO_15 and LED_STATE GPIO_17; on 3674 VDDIO_3 and R10 are on VCCO3_1V8, TDI, TDO and TMS use GPIO_17, GPIO_15 and GPIO_14, TCK uses GPIO_23 through the R36/R35 divider, and LED_STATE uses GPIO_24.",
+   "value": "3672: U30 pin 25 VDDIO_3 with C57 2.2uF on +3V3; R10 4.7K from +3V3 to JTAG_TDO#; JTAG_TDI# pin 1 GPIO_0, JTAG_TDO# pin 2 GPIO_1, JTAG_TMS# pin 3 GPIO_2, JTAG_TCK# pin 23 GPIO_15, LED_STATE pin 24 GPIO_17; R36 22R in series with TCK. 3674: VDDIO_3 with C57 on VCCO3_1V8; R10 4.7K from JTAG_TDO# to VCCO3_1V8; JTAG_TDI# pin 24 GPIO_17, JTAG_TDO# pin 23 GPIO_15, JTAG_TMS# pin 22 GPIO_14, JTAG_TCK# pin 26 GPIO_23 (R36 3.6K with R35 4.7K to GND, F116), LED_STATE pin 27 GPIO_24; pins 1 to 3 and 28 have no-connect crosses. Both: VDDIO_1 (pin 32) with C55 on +3V3; sheet note 'VDDIO1 : GPIO0-GPIO8/GPIO23-GPIO31', 'VDDIO3 : GPIO14-GPIO22'",
+   "source": "schematic-3672",
+   "locator": "PDF page 4 '/BL702/': U30 pins 1-3, 22-27 and 32, C55, C57, R10, R35, R36 and the VDDIO note; compared with schematic-3674 PDF page 4, same parts",
+   "quote": "3672: 'C57 2.2uF' ... '+3V3' on VDDIO_3; 'R10 4.7K' from '+3V3' to 'JTAG_TDO#'; 'JTAG_TDI# 1 GPIO_0', 'JTAG_TDO# 2 GPIO_1', 'JTAG_TMS# 3 GPIO_2'; 'GPIO_17 24 LED_STATE'; 'GPIO_15 23 JTAG_TCK#'; 'VDDIO1 : GPIO0-GPIO8/GPIO23-GPIO31' 'VDDIO3 : GPIO14-GPIO22'. 3674: 'C57 2.2uF ... VCCO3_1V8' on VDDIO_3; 'R10 4.7K VCCO3_1V8'; 'GPIO_17 24 JTAG_TDI#', 'GPIO_15 23 JTAG_TDO#', 'GPIO_14 22 JTAG_TMS#'; 'JTAG_TCK#' on pin 26 GPIO_23; 'LED_STATE' on pin 27 GPIO_24.",
+   "note": "By the sheet's own VDDIO note, on 3674 TDI, TDO and TMS sit in the BL702's VDDIO3 group, now fed from VCCO3_1V8 (the FPGA's 1.8 V bank 3, where its JTAG pins are), and TCK sits in the VDDIO1 group on +3V3, which is the line that passes through the 3.6K/4.7K divider (F116, F159). Sipeed's revision table does not mention this change."
+  },
+  {
+   "id": "F177",
+   "claim": "Gowin's schematic manual says JTAGSEL_N, the second function of FPGA pin 4, is active low and only restores JTAG pins that a design has set as general I/O; with no JTAG pin sharing set, the JTAG configuration functions are always available.",
+   "value": "JTAGSEL_N: input, internal weak pull-up; low restores the JTAG pins from GPIO to configuration pins; with no JTAG pin multiplexing set, JTAG always works; JTAGSEL_N and the four JTAG pins cannot both be GPIO (Note under Table 8)",
+   "source": "gowin-ug284",
+   "locator": "PDF page 8 (printed 8(13)), section 'JTAGSEL_N': Overview, Table 8 'JTAGSEL_N Signal Definition' and the Note below it",
+   "quote": "If the JTAG pin is set as GPIO in Gowin software, the JTAG pin is changed to GPIO pin after being powered on and successfully configured. The JTAG pin can be recovered by reducing the JTAGSEL_N. The JTAG configuration functions are always available if no JTAG pin multiplexing is set. ... JTAGSEL_N I, internal weak pull-up Restore JTAG pin from GPIO to configuration pin. Low level is valid ... As GPIO, the JTAGSEL_N pin and four pins (TCK, TMS, TDI, and TDO) configured with JTAG are incompatible: the JTAG pin can only be used as a configuration pin if JTAGSEL_N is set as GPIO. JTAGSEL_N can only be used as a configuration pin if JTAG is set as GPIO.",
+   "note": "Pin 4 is JTAGSEL_N on this package (F101) and is wired to one of the two buttons (F168). With F101 (pin 3 has no configuration function) this answers what holding a button at power-up does, which was a leftOut item. The manual sits in Sipeed's own 6_Chip_Manual/EN folder for this board."
+  },
+  {
+   "id": "F178",
+   "claim": "Gowin allows up to 210 uA of leakage into an input driven above its bank voltage, up to the VIH maximum, against 10 uA for an input between 0 V and the bank voltage.",
+   "value": "IIL, IIH max 210 uA for VCCO < VIN < VIH(MAX); max 10 uA for 0 V < VIN < VCCO",
+   "source": "gowin-ds117",
+   "locator": "Table 4-8 DC Electrical Characteristics over Recommended Operating Conditions, PDF page 62 (printed 53(68)), row IIL,IIH",
+   "quote": "IIL,IIH | Input or I/O leakage | VCCO<VIN<VIH (MAX) | - | - | 210 µA ; 0V<VIN<VCCO | - | - | 10 µA",
+   "note": "On this board the first case is a 3.3 V signal on a 1.8 V bank-3 header pin (FPGA 79 to 86): 3.3 V lies between VCCO 1.8 V and the LVCMOS18 VIH maximum of 3.6 V (F130). The bank-3 conflict entry cites only that 3.6 V maximum."
+  },
+  {
+   "id": "F179",
+   "claim": "Header pins 36 (GCLKC_4) and 51 (GCLKC_3) are the complement halves of global clock pairs and are not global clock pins for a single-ended input; the true halves are pin 35 (GCLKT_4) and pin 52 (GCLKT_3).",
+   "value": "36 IOB29B/GCLKC_4, Comp_of_IOB29A (35 IOB29A/GCLKT_4, True_of_IOB29B); 51 IOR17B/GCLKC_3, Comp_of_IOR17A (52 IOR17A/GCLKT_3, True_of_IOR17B); GCLKC_[x]: differential input pin of GCLKT_[x]; note [2]: single-ended input -> not a global clock pin",
+   "source": "gowin-ug803-xlsx",
+   "locator": "Sheet 'Pin Definitions', rows 38 and 39 and note [2] in row 53; sheet 'Pin List', rows 41, 42, 153 and 154 (columns 'Differential Pair' and 'QN88P[2]')",
+   "quote": "GCLKC_[x] | I | Differential input pin of GCLKT_[x], C(Comp), [x]: global clock No.[2] ... GCLKT_[x] | I | Global clock input pin, T(True), [x]: global clock No. ... [2] When the input is single-ended, GCLKC_[x] pin is not a global clock pin. ; IOB29A/GCLKT_4 | I/O | 2 | GCLKT_4 | True_of_IOB29B | ... | 35 ; IOB29B/GCLKC_4 | I/O | 2 | GCLKC_4 | Comp_of_IOB29A | ... | 36 ; IOR17A/GCLKT_3 | I/O | 1 | GCLKT_3 | True_of_IOR17B | ... | 52 ; IOR17B/GCLKC_3 | I/O | 1 | GCLKC_3 | Comp_of_IOR17A | ... | 51",
+   "note": "Pin 35 is J5 position 14 (RGB_CK, F76) and pin 52 is the 27 MHz oscillator input (F14). F76 and F82 list GCLKC_4 and GCLKC_3 as functions of pins 36 and 51 without this limit."
+  }
+ ],
+ "conflictsBetweenSources": [
+  "Which user button is FPGA pin 3 and which is pin 4. Reading A, designators and printed labels: schematic-3674 PDF page 2, block 'Button x 2', draws the switch 'S1 Key_3x4' on net 'PIN4_IOL5A_JTAG_SEL_S2_1V8' (with R2 10K, C3 100nF, D3) and the switch 'S2 Key_3x4' on net 'PIN3_IOT2A_BUTTON_S1_1V8' (with R4 10K, C4 100nF, D2); ibom-3674 places footprint S1 at the J6 edge (F100) and its top silkscreen prints 'S1' and 'S2' beside footprints S1 and S2 (F81); pin-diagram and board-photo show the same printed labels (S2 on the J5 side, S1 on the J6 side); example-repo picotiny/README.md line 83 says 'pressing and releasing the reset button (**S1**)' and picotiny/project/picotiny.cst line 43 says 'IO_LOC \"resetn\" 4;' (F169, F170). Read this way, printed S1 = pin 4 (JTAGSEL_N) and printed S2 = pin 3. Reading B, net names: the same schematic names the pin-3 net '..._BUTTON_S1_1V8' and the pin-4 net '..._JTAG_SEL_S2_1V8', so S1 = pin 3 and S2 = pin 4; schematic-3672 page 2 has the identical block (same nets, same designators). The sipeed-tang recipe ('Pin 4, button S2') and the research map ('pin 4 (S2) is also JTAG_SEL') follow reading B. Revision row '6202 | 2022/10/23 | Fixed the silkscreen of S1 and S2' (schematic-3674 page 1, F156) and ibom-3672 (2022-02-25), which names the same two footprints 'S2' and 'S3' while printing 'S1'/'S2' (F160), show the labels were changed once without saying which way. No Sipeed document ties a printed label to a pin in words; example-repo lcd_led/src/Tang_nano_9K_LCD.cst lines 56-57 ('IO_LOC \"Reset_Button\" 4;' 'IO_LOC \"User_Button\" 3;') name the pins by role only. The page follows the coordinator's rule (README section 4, 'Buttons whose wiring the maker's documents disagree on'): S1 and S2 are parts with no pin tied to either one; their text says the two buttons reach FPGA pins 3 and 4 (F168), both on the 1.8 V bank 3 and read low when pressed (F99), and that pin 4 is also the FPGA's JTAGSEL_N input (F101); this entry, with both readings, goes under 'Where sources disagree'.",
+  "Header row spacing: dimension-drawing (PCB 3672) labels '22.8169mm' between the rows and dimension-dxf measures 22.817; ibom-3674 pads sit at y = 77.515 (J6) and 100.375 (J5), 22.86 mm apart (= 9 x 2.54). The page follows the 3674 iBOM (recipe decision: positions from the 3674 interactive BOM); the drawing is an older revision and its other dimensions are also off by a few hundredths (next entry).",
+  "Board outline: datasheet-v10 PDF page 5 'Length 70.0 mm ... Width 26.0mm' and dimension-drawing '70.0mm' / '26.0mm'; ibom-3674 edge segments span 70.044 x 26.024 mm (edges_bbox 70.094 x 26.074 including the 0.05 mm line); dimension-dxf measures its own '70.0mm' dimension as 69.962 and '26.0mm' as 25.975, and its outline layer spans 69.962 x 26.025; step-3672 PCB body 70.04 x 26.02 x 1.59. The page uses 70.0 x 26.0 mm (coordinator answer 3 in the recipe). Note that answer 3's reason (edge line width) explains only 0.05 mm of the iBOM difference.",
+  "Mounting hole spacing: dimension-drawing '20.8mm' (dimension-dxf 20.801) against ibom-3674 H1/H2 centres 20.840 mm apart (y 78.570 and 99.410). Hole diameter agrees: drawing 'Ø=2.2mm', iBOM drill 2.2. Positions follow the 3674 iBOM (recipe decision).",
+  "Drive strengths: wiki-main Specifications row 'IO' and datasheet-v10 page 2 say '4mA、8mA、16mA、24mA'; gowin-ds117 Table 3-2 and Table 4-12 list 4, 8, 12, 16, 24 mA for LVCMOS33 and only 4, 8, 12 mA for LVCMOS18, the standard for the 1.8 V bank 3 (header pins 79-86). The page follows Gowin's per-standard tables (chip maker's numbers; for limits the safer, narrower set on bank 3) and notes Sipeed's list.",
+  "J6 position 2 (FPGA pin 86): pin-diagram labels it 'RGB_BL' (backlight) and the schematic net is 'PIN86_IOT8A_BL_PWM_1V8', but schematic-3674 page 2 connects it to the LP3320 backlight driver's EN pin only through R24 marked 'NC', and ibom-3674 gives R24 the value 'NC'; the EN pin is held on by R23 150K to +3V3. As built, pin 86 reaches no other part. The page follows the schematic and BOM (it says the backlight link is not fitted) and keeps the pin Careful for the 1.8 V bank.",
+  "Names of FPGA pins 31, 32 and 63 (J6 positions 21, 22, 1): pin-diagram labels them 'RGB_INIT' and the schematic nets end in 'RGBINIT', but on the RGB LCD connector J4 they land on pins 38 'YD', 37 'XR' and 39 'XL' (with pin 50 on 40 'YU'), the four touch-panel lines of the 40-pin connector (schematic-3674 page 2, block 'RGB LCD'). The page states the connector pins from the schematic and may quote Sipeed's 'RGB_INIT' label as printed on the pin map.",
+  "Headers fitted or loose: board-photo, function-block-image, pin-diagram and datasheet-v10 PDF page 4 photos show two rows of bare plated holes, and wiki-main calls them '2x24P 2.54mm Header pads'; ibom-3674 lists J5 and J6 ('Conn_01x24', 'PinHeader_1x24_P2.54mm_Vertical') in its bill of materials rather than in the 'skipped' list, and step-3672 models two 1x24 pin strips fitted below the board (z -10.13 to 1.41). The page follows the recipe decision (product page pictures show no pins fitted): header style 'holes'.",
+  "Voltage on bank-3 inputs: gowin-ds117 Table 4-12 gives LVCMOS18 a VIH maximum of '3.6V', and Table 3-3 lists LVCMOS18 inputs on banks of 1.2 to 3.3 V; Sipeed marks the bank-3 header nets '_1V8' (schematic-3674) and says a GPIO above the voltage marked in the schematic causes permanent damage (wiki-main Attention item 5, datasheet-v10 page 6). For limits the safer value wins (README rule 3): the page says 1.8 V for header pins 79-86.",
+  "3672 bill of materials against the 3672 schematic: ibom-3672 (2022-02-25) gives R3 '1K', U30 'BL702S_A0-Q2I' and buttons 'S2'/'S3'; schematic-3672 (PDF 2022-10-23) shows R3 'NC', U30 'BL702C_A0-Q2I' and switches 'S1'/'S2'. The 3674 files agree with each other (R3 NC, BL702C_A0-Q2I, S1/S2). The page models 3674, so this affects only the revision notes.",
+  "PIN87 label: schematic-3672 page 1 carries the revision row '6201 | 2022/6/11 | Fixed the name of this pin: PIN87_IOT6B_MODE1_1V8', yet its page 2 still labels R17's net 'PIN87_IOT5A_MODE1_1V8' while U5 pin 87 is 'PIN87_IOT6B_MODE1_1V8'; schematic-3674 uses 'PIN87_IOT6B_MODE1_1V8' at both places. Pin 87 is not on the header; the page follows schematic-3674.",
+  "Debugger part number: wiki-main and datasheet-v10 say 'BL702'; schematic-3674, schematic-3672 and ibom-3674 say 'BL702C_A0-Q2I'; ibom-3672 says 'BL702S_A0-Q2I'. The page names the part from the modelled revision's schematic and BOM (README rule 3, part numbers): BL702C_A0-Q2I.",
+  "FPGA name spellings: wiki-main and the .cst headers 'GW1NR-LV9QN88PC6/I5'; schematic-3674 and ibom-3674 'GW1NR-9 QN88P'; the IDE device is 'GW1NR-9C' (uart/src/top.cst line 6, wiki-led-device-image, led/9K_LED_project.gprj line 6), while gowin-ug803-xlsx 'Version History' row 1.2E says 'GW1NR-9C corrected to GW1NR-9'. The page shows the full part number GW1NR-LV9QN88PC6/I5 and tells beginners to pick device GW1NR-9C in Gowin IDE (recipe pitfall 14).",
+  "HDMI pull-ups: wiki-main Attention item 8 says 'the HDMI IO ports are pulled up'; schematic-3674 page 5 (and hdmi-io-image) shows the 49.9 ohm resistors to +3V3 on the socket side of the 100 nF coupling capacitors (C1, C15, C16, C29, C66, C67, C68, C69), so the header pins 68-75 see the capacitors and the socket circuit, not a direct DC pull-up. The page describes the circuit as the schematic draws it and keeps Sipeed's warning that these pins may not behave as intended.",
+  "Error code name: wiki-led says 'If it shows error2017'; example-repo README.md line 22 says 'error code `PR2017`' and its heading (line 20) says 'Error Code RP2017'. Same fix in all three (enable DONE as regular IO). The page can call it error PR2017.",
+  "Copied text in the datasheet: datasheet-v10 PDF page 6 'Plugging: Please disconnect the power completely before plugging in and out the camera' describes a camera the Tang Nano 9K does not have (wiki-main Comparison table, row 'Camera': '/' for Tang Nano 9K; no camera connector in schematic-3674). Not used.",
+  "Constraint files for the two buttons: example-repo led/src/9K_LED_project.cst line 13 and picotiny/project/picotiny.cst line 43 use pin 4 as the reset input, uart/src/top.cst line 13 uses pin 3 as 'rst_n', and lcd_led/src/Tang_nano_9K_LCD.cst lines 56-57 call pin 4 'Reset_Button' and pin 3 'User_Button'. Sipeed's examples therefore do not agree on which button is the reset button either. Both pins are wired to a button (F168), so either works in code; the page gives the pin numbers 3 and 4 and does not call either button 'reset'."
+ ],
+ "alsoWorthKnowing": [
+  "Gowin's pin list shows no QN88P pin for IOL14A/DONE (gowin-ug803-xlsx 'Pin List' row 99: QN88 column 10, QN88P column empty) and gives QN88P pin 10 to IOL15A/GCLKT_6 (row 101; on the QN88 package IOL15A is pin 11). Sipeed still requires 'Use DONE as regular IO' for the LED project, whose led[0] is on pin 10 (wiki-led, example-repo led/impl/project_process_config.json line 8). Sipeed does not say which board pin the option concerns.",
+  "FPGA bank 0 has no I/O pins on the QN88P package: every QN88P I/O in gowin-ug803-xlsx 'Pin List' is in bank 1, 2 or 3; bank 0's supply pins (64, 67, 78) are named VCCX/VCCO0. This is why the pin map legend shows only BANK1, BANK2 and BANK3 although gowin-ds117 Table 2-1 gives the GW1NR-9 4 I/O banks.",
+  "MODE2 is not bonded on the QN88P package (gowin-ug803-xlsx 'Pin List' row 270, IOT5B/MODE2, no QN88P entry); Gowin's definition says 'If this pin is not bonded, it's internally grounded.' (sheet 'Pin Definitions' row 44).",
+  "Gowin rates the GW1NR-9 'QN88' row 'HBM>1,000V' and 'CDM>500V' for ESD (gowin-ds117 Tables 4-6 and 4-7, PDF page 62); the tables do not list the QN88P package by name.",
+  "FPGA pins 19 and 20 (IOB4A, IOB4B) carry net labels only at U5 and reach nothing (schematic-3674 page 2, labels 'PIN19_IOB4A', 'PIN20_IOB4B' appear once each). Pins 47 (SPI LCD reset via R9 0R) and 50 (RGB LCD pin 40 'YU') are wired to the connectors but not to the header.",
+  "The 3674 TF-card lines carry ESD diodes D12 to D15 to GND (schematic-3674 page 2, top right of the FPGA block); the buttons carry D2 and D3 and 100 nF capacitors C4, C3.",
+  "The HDMI socket's +5V pin and DDC pull-ups are fed from '+5VD', which joins +5V only through R1 'NC' (schematic-3674 page 5; ibom-3674 R1 value 'NC'), so as built the board does not supply 5 V to an HDMI monitor's DDC circuit. Sipeed's HDMI example still drives monitors through the TMDS pairs only (hdmi/src/hdmi.cst).",
+  "The SPI LCD (P2) gets its supply VDD_LCD through Schottky diode D4 '5819' from +3V3 and its backlight LEDA through R7 5.1R from +3V3; LCD_RESET has R8 10K to +3V3 and C8 100nF (schematic-3674 page 2, block '1.14inch LCD').",
+  "The RGB LCD backlight current is set by R25 '13R 1%' on the LP3320's FB pin (VLED-), and the boost output VLED+ passes through D17 'DSK24' with C25 '2.2uF 50V' (schematic-3674 page 2).",
+  "Sipeed's 6_Chip_Manual/EN folder also holds UG119-1.6E (GW1NR package and pinout), UG284-1.8E (GW1NR schematic manual), 'DK_START_GW1NR9 SCH_V3.1.pdf' (a Gowin starter-kit schematic, not this board), and folders 'General Guide', 'LCD_Datasheet', 'PicoRV' (dl-listing, 6_Chip_Manual/EN). The root also has 7_toolchain and 8_Firmware folders.",
+  "Sipeed publishes designator drawings only for PCB 3672: 'Tang_Nano_9K_3672_Top_Designator_Drawing.pdf' and '..._Bot_Designator_Drawing.pdf' (dl-listing 3_Bit_number_map, 2022-01-11). Not read for facts.",
+  "The example repository's 'Internet_learning_resources' are git submodules pointing to third-party projects (gitee.com/lanzhoo/TangNano9k_Tutorial and github.com/lushaylabs/tangnano9k-series-examples) per its .gitmodules; they are not Sipeed sources.",
+  "The wiki compares the board with the Tang Nano 1K and 4K and says 'Tang Nano 9K is the 5th product of Sipeed Tang series' (wiki-main, section 'Comparison').",
+  "The FPGA also has 608K bits of user flash (wiki-main Specifications 'User flash(bits) | 608K'; gowin-ds117 Table 2-1 'User Flash (bits) | ... | 608K').",
+  "On PCB 3674 the BL702 JTAG clock passes through a 3.6K/4.7K divider ('VTCK(max)=3.3*4.7/(3.6+4.7)≈1.8V', schematic-3674 page 4) because the FPGA's JTAG pins are in the 1.8 V bank 3 (gowin-ug803-xlsx, pins 5-8 bank 3); on PCB 3672 R36 was 22R (schematic-3672 page 4).",
+  "The Chinese wiki page carries the same attention item about HDMI pins: '使用途中需要注意复用的 IO，比如 HDMI 的 IO 默认被外部上拉，因此在排针上使用相关引脚的时候可能会与自己想要的结果不符。' (sipeed_wiki docs/hardware/zh/tang/Tang-Nano-9K/Nano-9K.md line 136).",
+  "Sipeed's LED example starts with led <= 6'b111110 on reset and rotates it every 0.5 s (wiki-led code; example-repo led/src/LED.v lines 19-22); with the LEDs lit by a low level (schematic F96) one LED is on and five are off at a time.",
+  "Sipeed's general handling advice: 'Static Electricity Precautions: Always discharge static electricity before handling the PCBA to prevent damage.' and 'Avoid Short Circuits: Prevent liquids or metals from coming into contact with the component pads on the PCBA while it's operating, as this could cause a short circuit and damage the PCBA.' (wiki-main 'Attention and Best Practices' items 4 and 7; datasheet-v10 PDF page 6 'ESD protection' and 'Avoid short circuit' say the same).",
+  "Sipeed's 3D model (step-3672) still uses the 3672 designators for the buttons: 'S2_(未保存)' at the J6 edge (y 16.22 to 19.42) and 'S3_(未保存)' at the J5 edge (y 0.01 to 3.21), with J6 at y 19.82 to 22.36 and J5 at y -3.04 to -0.50 (OCP bounding boxes, work listing of Tang_Nano_9K_3672.step)."
+ ],
+ "leftOut": [
+  "Current per I/O pin as an absolute maximum: neither Sipeed nor Gowin DS117 states one. Gowin gives only drive settings (LVCMOS33 4-24 mA, LVCMOS18 4-12 mA; gowin-ds117 Tables 3-2, 4-12). Limits row: 'Not specified by Sipeed', with the drive settings as the recommended row.",
+  "Total current per bank or for all I/O: gowin-ds117 gives no per-bank DC current limit (unlike Gowin's GW2AR datasheet used for the 20K). Limits row: 'Not specified by Sipeed'.",
+  "Current available from the 3V3 (J6-24) and 5V (J6-18) header pins: not specified by Sipeed. The 3.3 V rail comes from U23 TMI7003C (schematic-3674 page 3), whose datasheet Sipeed does not publish; no number may be borrowed.",
+  "Total board current budget: Sipeed gives only the USB-C input requirement '5V±10% 0.5A' (datasheet-v10 page 3).",
+  "Powering the board through the 5V header pin: Sipeed does not say whether this is allowed. schematic-3674 page 4 shows the 5V pin on the same +5V net as USB VBUS through IC3 '0R' with no diode or fuse, so the page can state the wiring but not a permission.",
+  "Absolute maximum voltage on an I/O pin itself: gowin-ds117 Table 4-1 lists only VCC, VCCO and VCCX (3.75 V) and temperatures; there is no 'I/O voltage applied' row. Sipeed never writes 'not 5 V tolerant'. The page can say only what is sourced: VCCO absolute maximum 3.75 V, LVCMOS33 VIH maximum 3.6 V (Table 4-12), bank 3 marked 1.8 V, and Sipeed's damage warning.",
+  "Wireless: Sipeed lists none for this board. The BL702 debugger chip has an ANT pin (schematic-3674 page 4, pin 16) but Sipeed publishes no BL702 datasheet in this board's folders and does not mention a radio.",
+  "Analog inputs: Sipeed lists none; the pin map has no analog column.",
+  "Whether loose header strips come with the board: not stated on any Sipeed page opened.",
+  "What PCB 3674 changed: Sipeed's revision table (identical in both schematics) does not mention 3674. The differences listed in the facts (R36 and R35, R3, button footprints, H1/H2 names, BL702C value, the BL702's JTAG and LED_STATE pins and its VDDIO_3 supply: F159, F160, F176) come from comparing files, not from a Sipeed statement.",
+  "Dimension drawing and 3D model of PCB 3674: Sipeed publishes them only for 3672 (dl-listing).",
+  "Licence of the schematics, iBOMs, drawing, DXF and STEP: none of these files carries licence or copyright text (text search of both schematic PDFs and the drawing for 'copyright', 'licen', 'rights' found nothing; the iBOM HTML holds only third-party library licences such as LZString and jQuery).",
+  "Datasheets for the BL702, P25Q32U, TMI7003C, LP3320, ME6211C12, RCLAMP0524P and the connectors: not in Sipeed's 9K folders, so part heights other than the STEP's and part limits cannot come from a maker's datasheet here.",
+  "Which printed button, S1 or S2, is FPGA pin 3 and which is pin 4: Sipeed's documents disagree (first conflict entry) and no Sipeed text settles it. Per the coordinator's rule the page ties neither button to a pin; a press test with Sipeed's LED example (pin 4 is its reset input) would settle it.",
+  "The I/O standard to set for the 1.8 V bank-3 pins (79 to 86 on the header, the LEDs, the buttons) in a constraint file: no Sipeed constraint file sets one. example-repo's .cst files give those pins only PULL_MODE and DRIVE, and no .cst in the repository contains 'LVCMOS18'. Only Gowin's general table (gowin-ds117 Table 4-11, F128) ties LVCMOS18 to a 1.71 to 1.89 V bank."
+ ],
+ "notesForBuilder": [
+  "STATUS: complete. The S1/S2 question is settled by the coordinator's rule (README section 4, 'Buttons whose wiring the maker's documents disagree on'): draw S1 and S2 as button parts with no pin tied to either (no sharedWith pointing at them, no pin entry naming one); their text says the two buttons reach FPGA pins 3 and 4 on the 1.8 V bank 3, read low when pressed, and that pin 4 is also JTAGSEL_N (F168, F99, F101); the first conflict entry quotes both readings. Do not copy the recipe's 'Pin 4, button S2' or the research map's 'pin 4 (S2)'.",
+  "Variant: Sipeed Tang Nano 9K, PCB 3674 (F3, F4). modelNote: positions from the 3674 interactive BOM; heights from the 3672 STEP (the only 3D model); the 3672 drawing is a cross-check only. Differences 3672 to 3674 that a reader could notice: R36 22R to 3.6K (JTAG clock level), R3 1K to NC, button footprints and designators, BL702S to BL702C value in the BOM, and the BL702's JTAG TDI, TDO and TMS moved to its 1.8 V I/O group with LED_STATE on GPIO_24 (F159, F160, F176).",
+  "Header order from pin 1 (USB end), with code = FPGA package pin. J5 (the row at the J5/S2 edge; left column of the pin map with USB at the top): 38, 37, 36, 39, 25, 26, 27, 28, 29, 30, 33, 34, 40, 35, 41, 42, 51, 53, 54, 55, 56, 57, 68, 69 (F27-F50). J6 (right column): 63, 86, 85, 84, 83, 82, 81, 80, 79, 77, 76, 75, 74, 73, 72, 71, 70, 5V, 48, 49, 31, 32, GND, 3V3 (F51-F74). Schematic, pin map (F76, F77) and bottom silkscreen (F79, F80) agree at every one of the 48 positions; no position needs the 25/26-style Careful sentence.",
+  "Pin fields: 'printed' = the bottom-silkscreen label (F79, F80), which equals the code for every I/O and reads '5V', 'GND', '3V3' for power. 'name': Sipeed's pin map shows the IO name beside the pin number (IOB31B for 38); the schematic net (PIN38_IOB31B_TF_CS) carries both. 'functions': from F82/F83 (GCLKT_4 on 35, GCLKC_4 on 36, GCLKC_3 on 51, the last two not global clock inputs for a single-ended signal (F179), RPLL_T_in on 63, DOUT/WE_N 53, DIN/CLKHOLD_N 54, SSPI_CS_N/D0 55, SO/D1 56, FASTRD_N/D3 57) plus the on-board labels of the pin map (TF_CS, RGB_DE, HDMI_D2P, SPILCD_MO ...).",
+  "Logic level per pin (README 'Watch out' item 1 and the recipe's per-bank rule): bank 3 at 1.8 V = J6 positions 2 to 9 (FPGA 86, 85, 84, 83, 82, 81, 80, 79) only; the recipe's 'pins 79 to 88 on the header' is wrong, 87 and 88 are not on the header. Every other header I/O is 3.3 V (banks 1 and 2). Sources F17, F20, F21, F78, F124.",
+  "Careful pins (wired to on-board parts, schematic-3674): J5-1..4 (38, 37, 36, 39) microSD slot, with 10K pull-ups on 37 and 39 and 36 through R21 0R; J5-11..22 (33, 34, 40, 35, 41, 42, 51, 53, 54, 55, 56, 57) RGB LCD connector J4; J5-23, J5-24, J6-12..17 (68, 69, 75, 74, 73, 72, 71, 70) HDMI through 100 nF caps with 49.9 ohm pull-ups on the socket side AND RGB LCD red/green lines; J6-10, 11, 19, 20 (77, 76, 48, 49) SPI LCD connector P2; J6-1, 21, 22 (63, 31, 32) RGB LCD touch lines XL, YD, XR; J6-2..9 (86-79) the 1.8 V bank. J6-2 (86): the pin map says RGB_BL but R24 is NC, so name no backlight part in sharedWith; note it instead (conflict entry). Free of any on-board part: J5-5..10 (25-30) at 3.3 V and J6-3..9 (85-79) at 1.8 V.",
+  "Pins 53 to 57 are also Gowin configuration pins (F85); Sipeed's LCD projects tick the SSPI and MSPI dual-purpose options to use them (F86). Gowin says such pins are user I/O when the function is unused (F84). Suggest a note on these five pins, not a warning, unless the coordinator wants Careful.",
+  "Buttons: S1 at the J6 edge and S2 at the J5 edge, both at the USB end, top side (F100, F81); neither is on the header. Both reach the 1.8 V bank 3: 10K pull-up to VCCO3_1V8 and switch to GND, so a pin reads low when its button is pressed (F99), the opposite of the 20K's buttons. One of them is FPGA pin 4, also JTAGSEL_N (F101); which one is the open question the coordinator's rule handles. Sipeed's examples do not agree on which pin is 'reset' (last conflict entry: led and picotiny use 4, uart uses 3), so the page should not call either button the reset button. Text the page can make: 'The two buttons are wired to FPGA pins 3 and 4 {schematic-3674}. Sipeed's documents disagree on which button is which.'",
+  "LEDs: LED1-LED6 on pins 10, 11, 13, 14, 15, 16, anodes on VCCO3_1V8, so they light when the pin is driven low (F96); no series resistor is drawn. D25 is the debugger's status LED, not user-controllable (F98). UART to the BL702 is pins 17 (FPGA TX) and 18 (FPGA RX), not on the header (F89, F90). Clock 27 MHz on pin 52 (F14, F15).",
+  "Board type fpga: no Arduino core and no default bus pins (recipe decision). Interrupt and PWM tags do not apply. Category: 'digital' for FPGA I/O, 'power' for 5V and 3V3, 'ground' for GND.",
+  "Headers: style 'holes' (photos F154, F155, wiki 'Header pads'); ignore the STEP's fitted 1x24 strips (F153) and the iBOM listing J5/J6 in its BOM (conflict entry). Pads 1.7 mm, holes 1.0 mm, pitch 2.54 mm, rows 22.86 mm apart, pin 1 square pad at the USB end of both rows (F75, F145).",
+  "Position tool: tools/positions/ibom.py now exists. File: ibom-3674, https://dl.sipeed.com/fileList/TANG/Nano%209K/3_Bit_number_map/Tang_nano_9K_3674-ibom.html (KiCad InteractiveHtmlBom v2.12.0 page, LZString-compressed JSON, y down, no nets, title 'Tang_nano_9K_3674', 2026-06-11). Command: python3 -I tools/positions/ibom.py <downloaded file> --top left (USB-C J1 at the left, low-x end of the iBOM view; recipe Geometry and answer 2). Run today: exit 0; size 70.044 x 26.024; holes H1 (32.392, -10.392) and H2 (32.392, 10.448), d 2.2; J5 z +11.412 and J6 z -11.448, both face bottom; J3 face bottom; J1 at x -32.097. Warnings: '676 pads have no name in this page' and 'silk: 58 silkscreen items are drawn strokes (svgpath), so no text can be read'. TRAP: the page stores each header's pads in the order 1, 10-19, 2, 20-24, 3-9, so the tool's pad '2' is at x -9.632 (physical position 10), '12' at -29.952 (position 2), '18' at -27.412 (position 3) and '24' at -12.172 (position 9). Number header positions by distance from the pad marked pin1: position n is at x = -32.492 + (n - 1) x 2.54 (pin 24 at +25.928), which matches the bottom silkscreen order (F79, F80). Never use the tool's pad names as header pin numbers.",
+  "Geometry anchors confirmed (iBOM mm from the edges_bbox centre (134.481, 88.962), y down): J5 and J6 pin 1 at x -32.492; J6 row y -11.448, J5 row y +11.412 (22.86 apart); U5 FPGA (-8.157, +0.363); J1 pad centre (-31.087, -0.018); J7 HDMI (+29.792, -0.032); H1 (+32.392, -10.392), H2 (+32.392, +10.448), both drill 2.2 mm. Outline 70.0 x 26.0 mm per coordinator answer 3 (iBOM edges 70.044 x 26.024, corner radius 2.54).",
+  "Mirror check: in the pin map (USB at top) J5 is the left column and J6 the right column, with printed S2 top-left and S1 top-right (re-read today); in the iBOM view (USB at left) J6 is the top row and J5 the bottom row. ibom.py with --top left gives J5 at +z (the flat drawing's left) and J6 at -z: consistent, no mirror.",
+  "Anchor versus body centre: ibom.py takes each part's centre from its footprint box, so its values differ from the recipe's anchors, which were pad-extent centres: U5 x -8.357 (anchor -8.16), J1 x -32.097 (pad centre -31.087), J4 (9.928, 7.435), P2 (14.156, -0.018), J3 (-27.041, -0.043), J7 (29.642, -0.032). J5/J6 pin 1 (-32.492) and the row positions match the anchors exactly. Use the tool's numbers (README section 6: read every position with a tool) and mention the 0.2 mm U5 difference when comparing with the anchors. Earlier hand readings for reference: J1 anchor 103.259 against pad centre 103.394; J4 anchor (152.459, 95.447) at one end against pad centre (144.409, 95.411); P2 anchor 149.200 against pad centre 148.475; J3 anchor (103.259, 88.945) against pad centre (108.609, 89.070).",
+  "Bottom side: J3 microSD gets face 'bottom'; J5/J6 are bottom-layer footprints but are drawn like the worked example's headers, without face (recipe). All other visible parts are on top (F150). Heights from step-3672 (F151, F152): USB-C 3.25 mm (shell dips to -1.10), buttons 2.50, RGB FPC 2.06, SOT-23 parts 1.55, SPI FPC 1.11, BL702 0.92, flash 0.70, oscillator 0.64, LEDs 0.60; microSD 1.85 below the bottom face; HDMI 6.23 mm and its body overhangs the HDMI end by about 2.4 mm (overhang: true). Board thickness 1.6 mm (STEP 1.59). The STEP calls the buttons S2/S3 (3672 names): match them by position.",
+  "Shapes: U5 QFN-88 10x10 -> chip; U30 QFN-32 4x4 -> chip; U3 WSON-8 6x5 -> chip; U23 TMI7003C QFN-20 3x3 -> chip; U11 LP3320 is SOT-23-6 (footprint 'SOT-23-6-m'), not QFN as the recipe's table says -> chip-soic; U24 ME6211C12 SOT-23-5 -> chip-soic; U16 27 MHz Crystal_SMD_3225-4Pin -> crystal-smd; J1 usb-c; J7 hdmi; J4 and P2 fpc; J3 microsd (bottom); S1/S2 button; LED1-6 one led group part; D25 a separate led part if drawn.",
+  "Limits table rows with sources: USB-C 5 V +/-10 %, 0.5 A and -10 to 65 °C ambient (F120, F121); VCCO and VCCX absolute maximum 3.75 V, storage and junction temperatures (F125, F126); recommended VCCO 1.14-3.6 V, bank 3 1.71-1.89 V because it powers the PSRAM (F127, F21), LVCMOS33 3.135-3.465 V, LVCMOS18 1.71-1.89 V (F128); input thresholds (F129, F130); drive 4-24 mA on 3.3 V banks and 4-12 mA on bank 3 (F131); per-pin, per-bank and 3V3/5V pin currents 'Not specified by Sipeed' (leftOut).",
+  "Watch-out candidates, most damaging first: (1) header I/O is 3.3 V, and J6-2..9 are 1.8 V; 5V (J6-18) sits beside I/O; do not exceed the voltage marked in the schematic (F122-F125); (2) most header pins are shared with the microSD slot, RGB LCD, HDMI and SPI LCD, and the HDMI pins have coupling capacitors and pull-ups (F104, F105, F107); (3) only one GND pin on the whole header (F87); (4) tick 'Use DONE as regular IO' and pick device GW1NR-9C or the build fails (F7, F136); (5) the FPGA cannot be programmed while the serial port is open, and an SRAM design is lost at power-off (F141, F142).",
+  "Parts list for board.json parts: U5 FPGA, U30 BL702 debugger (with J1), U3 flash, U16 oscillator (F174), J1 USB-C, J7 HDMI, J4 RGB LCD FPC, P2 SPI LCD FPC, J3 microSD (bottom), S1 and S2 buttons (no pin tied; see STATUS), LED1-6 group, D25 debugger LED, U23 TMI7003C and U24 ME6211C12 power chips (F171, F172; U11 LP3320 backlight driver, F173, only if a part text needs it). Mounting holes H1/H2 are board holes {x, z, d: 2.2}.",
+  "Appearance (from board-photo and datasheet photos): black solder mask (#1B2333), white silkscreen (#E9EDF5), gold pads (#D4AF37).",
+  "Locators: the schematic title blocks number their sheets oddly (PDF page 2 'Id: 3/5', pages 4 and 5 both 'Id: 5/5'); every locator in this file uses PDF page numbers. DS117 printed page numbers are PDF page minus 9.",
+  "Licence: datasheet 'Copyrights © 2021 Sipeed Limited. All rights reserved.' (F162); sipeed_wiki MIT (F163); example repo has no licence file and its .cst headers carry a Gowin copyright line (F164); Gowin DS117 'All Rights Reserved' (F165); schematics, iBOMs, drawing, DXF and STEP carry no licence text (leftOut). Copy nothing; link only.",
+  "Heights tool: tools/positions/step.py misreads Tang_Nano_9K_3672.step. Run today as uv run --python 3.11 --with cadquery-ocp==7.7.2 python3 -I tools/positions/step.py Tang_Nano_9K_3672.step --top left (--top left is right for this model: J1 at its low-x end, J6 at high y, z up), it exits 0 but warns \"board: solid 'J3_User Library-112J-TXAR-R_C_1-1_0000615690ad#9', 1.900 thick; its box is taken as the outline's box\", reports size 14.65 x 16.1 and no holes, so every x and z it prints is off-frame and every base and height is 1.54 mm too high (J1 height 4.79 against 3.25 above the real board top). Cause: the model's board body 'Pcb_50f9' holds no solid (OCP listing: solids 0). Report this to the coordinator (README rule 6) rather than working around it. Heights in F151 and F152 were read with OCP bounding boxes against the board's top face at z = 0 (Pcb_50f9 z -1.59 to 0.00).",
+  "Bank-3 I/O standard: no Sipeed constraint file sets IO_TYPE on bank-3 pins (LEDs, buttons, 79 to 86); the recipe's 'constraints there use LVCMOS18' has no Sipeed source (leftOut). If the page names an I/O standard for bank 3, cite gowin-ds117 Table 4-11 (F128) and say Sipeed's examples leave it unset.",
+  "Revision table: the recipe and the research map swap rows 6201 and 6202. schematic-3674 page 1, re-read today, says '6201 | 2022/6/11 | Fixed the name of this pin: PIN87_IOT6B_MODE1_1V8' and '6202 | 2022/10/23 | Fixed the silkscreen of S1 and S2' (F156). Use F156.",
+  "Software: Sipeed's datasheet asks for Gowin IDE newer than 1.9.7 (F175); the constraint files name GOWIN Version 1.9.8 and 1.9.8.09 in their headers (example-repo picotiny/project/picotiny.cst line 4, uart/src/top.cst line 4).",
+  "Scratch copies of every file are under /tmp/claude-1001/-home-alex-Documents-coding-projects-schematic-visuals/549a958d-86f7-4478-aecd-26ed982c2886/scratchpad/research/tang-nano-9k/downloads/ (1-32, 8x is the extracted STEP), decoded iBOM JSON and STEP listings under .../work/, renders under .../renders/. Continuation pass: fresh copies in downloads/40-44, renders in renders/v2/, ibom.py and step.py outputs in work/ibomtool_3674_left.json and work/steptool_3672_left.json."
+ ],
+ "secondPass": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "note": "wiki-main Introduction (Nano-9K.md line 5) word for word."
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "note": "The English name 'Shenzhen Sipeed Technology Co., Ltd.' is in no opened source. datasheet-v10 prints '深圳矽速科技有限公司' (PDF page 1 header and every page footer) and 'Copyrights © 2021 Sipeed Limited. All rights reserved.' (PDF page 6). Use 'Sipeed Limited' or the Chinese name as printed.",
+   "fix": "Correction round 1: datasheet-v10 downloaded again (HTTP 200, 2,671,581 bytes, sha256 c7e31250...) and its text searched with pypdf for 'Shenzhen', 'Limited', 'Sipeed', '矽速' and 'Copyright'. 'Shenzhen Sipeed Technology Co., Ltd.' appears nowhere. pymupdf word positions put 深圳矽速科技有限公司 at the bottom left of every page (y 785 of 842 pt, pages 1 to 6) and 'Copyrights © 2021 Sipeed Limited. All rights reserved.' on page 6 at y 733; page 1's 'COPYRIGHT © 2021' is at the top and 'www.sipeed.com' at the bottom right, so the old quote joined three places. The claim now uses only the two names the datasheet prints, and the quote keeps only those two strings with a locator for each. Value and source unchanged.",
+   "recheck": "Round 1 recheck (2026-11-24): datasheet-v10 downloaded fresh (HTTP 200, 2,671,581 bytes, sha256 c7e31250..., 6 pages, same as the fix). pymupdf lines: '深圳矽速科技有限公司' at x 72, y 785 (bottom left) on every page 1 to 6; on page 6 'Copyrights © 2021' and 'Sipeed Limited. All rights reserved.' at y 733, under the Chinese disclaimer, above the footer rule (render of the page bottom read). No other company name in the file. Claim, value, locator and quote now carry only the two printed names."
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "note": "schematic-3674 PDF page 1 title block: File Tang_nano_9K_3674.kicad_sch, Title Tang GW1N 9K, Date 2024-03-11, Rev NO.01; the 2_Schematic listing holds only 3672 and 3674."
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "note": "'3674' read from the rendered bottom silkscreen of ibom-3674, beside the TF card outline."
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "note": "Folder listings re-fetched: names, sizes and dates as quoted; 3674 files only in 2_Schematic and 3_Bit_number_map."
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "note": "ibom-3674 U5 fields 'GW1NR-9 QN88P', 'QFN-88_EP_10x10_Pitch0.4mm', layer F."
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "note": "uart/src/top.cst lines 5-6 at c3b7957."
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "note": "Screenshot read: Device GW1NR-9C (boxed, 'Note here'), Package QFN88P, Speed C6/I5, row GW1NR-LV9QN88PC6/I5 LV."
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "note": "Specifications table rows 'Logic units(LUT4) | 8640' and 'Registers(FF) | 6480'."
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "note": "DS117 Table 2-1, PDF page 16 (printed 7(68)), column GW1NR-9."
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "note": "Specifications table rows 'PSRAM(bits) | 64M' and 'SPI FLASH | 32M-bit'."
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "note": "DS117 Table 2-2: QN88P | GW1NR-9 | PSRAM | 64M | 16 bits; no PSRAM chip on the schematic."
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "note": "Introduction sentence as quoted."
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 XTAL block: U16 pin 3 OUT, R26 22R, PIN52_XTAL_IN; VCC and EN from +3V3 via FB2; U5 pin 52 IOR17A/GCLKT_3."
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "note": "led/src/9K_LED_project.cst lines 15-16."
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "note": "Specifications row 'Debugger'."
+  },
+  {
+   "id": "F17",
+   "verdict": "confirmed",
+   "note": "Legend strip read on the image."
+  },
+  {
+   "id": "F18",
+   "verdict": "confirmed",
+   "note": "schematic-3674 PDF page 3: R30 680K/R27 150K (+3V3), R31 680K/R28 150K (VCCO0_1_2_3V3), R32 300K/R29 150K (VCCO3_1V8), VIN1-3, VCC and EN1-3 on +5V, 'Vout = 0.6*(1 + Ra/Rb)'."
+  },
+  {
+   "id": "F19",
+   "verdict": "confirmed",
+   "note": "schematic-3674 PDF page 3: U24 ME6211C12 VIN on +3V3, VOUT through IC2 UPZ1005D121-1R3TF to +1V2."
+  },
+  {
+   "id": "F20",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2: pin 12 VCCO3 to VCCO3_1V8; 58 VCCO1, 23 and 44 VCCO2, 64, 67, 78 VCCX/VCCO0 on VCCO0_1_2_3V3; body text BANK3 1.8V, BANK1 3.3V, BANK2 3.3V."
+  },
+  {
+   "id": "F21",
+   "verdict": "confirmed",
+   "note": "UG803 xlsx sheet 'Power' rows 16-22 (QN88P table) as quoted."
+  },
+  {
+   "id": "F22",
+   "verdict": "confirmed",
+   "note": "DS117 section 3.2.2, PDF page 22 (printed 13(68))."
+  },
+  {
+   "id": "F23",
+   "verdict": "confirmed",
+   "note": "datasheet-v10 PDF page 5 'Dimension information' table."
+  },
+  {
+   "id": "F24",
+   "verdict": "confirmed",
+   "note": "STEP Pcb_50f9 box x -65.01..5.03, y -3.37..22.65, z -1.59..0.00 (70.04 x 26.02 x 1.59); the body holds no solid, the box comes from its faces."
+  },
+  {
+   "id": "F25",
+   "verdict": "confirmed",
+   "note": "Specifications rows 'Display interface', 'Connector', 'Button', 'LED'."
+  },
+  {
+   "id": "F26",
+   "verdict": "confirmed",
+   "note": "datasheet-v10 PDF page 2 row 'Connector'."
+  },
+  {
+   "id": "F27",
+   "verdict": "confirmed",
+   "note": "J5 pin 1 read on schematic-3674 page 2 (also by word position) as FPGA pin 38; the pin map's left column and the bottom silkscreen show 38 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F28",
+   "verdict": "confirmed",
+   "note": "J5 pin 2 read on schematic-3674 page 2 (also by word position) as FPGA pin 37; the pin map's left column and the bottom silkscreen show 37 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F29",
+   "verdict": "confirmed",
+   "note": "J5 pin 3 read on schematic-3674 page 2 (also by word position) as FPGA pin 36; the pin map's left column and the bottom silkscreen show 36 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F30",
+   "verdict": "confirmed",
+   "note": "J5 pin 4 read on schematic-3674 page 2 (also by word position) as FPGA pin 39; the pin map's left column and the bottom silkscreen show 39 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F31",
+   "verdict": "confirmed",
+   "note": "J5 pin 5 read on schematic-3674 page 2 (also by word position) as FPGA pin 25; the pin map's left column and the bottom silkscreen show 25 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F32",
+   "verdict": "confirmed",
+   "note": "J5 pin 6 read on schematic-3674 page 2 (also by word position) as FPGA pin 26; the pin map's left column and the bottom silkscreen show 26 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F33",
+   "verdict": "confirmed",
+   "note": "J5 pin 7 read on schematic-3674 page 2 (also by word position) as FPGA pin 27; the pin map's left column and the bottom silkscreen show 27 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F34",
+   "verdict": "confirmed",
+   "note": "J5 pin 8 read on schematic-3674 page 2 (also by word position) as FPGA pin 28; the pin map's left column and the bottom silkscreen show 28 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F35",
+   "verdict": "confirmed",
+   "note": "J5 pin 9 read on schematic-3674 page 2 (also by word position) as FPGA pin 29; the pin map's left column and the bottom silkscreen show 29 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F36",
+   "verdict": "confirmed",
+   "note": "J5 pin 10 read on schematic-3674 page 2 (also by word position) as FPGA pin 30; the pin map's left column and the bottom silkscreen show 30 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F37",
+   "verdict": "confirmed",
+   "note": "J5 pin 11 read on schematic-3674 page 2 (also by word position) as FPGA pin 33; the pin map's left column and the bottom silkscreen show 33 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F38",
+   "verdict": "confirmed",
+   "note": "J5 pin 12 read on schematic-3674 page 2 (also by word position) as FPGA pin 34; the pin map's left column and the bottom silkscreen show 34 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F39",
+   "verdict": "confirmed",
+   "note": "J5 pin 13 read on schematic-3674 page 2 (also by word position) as FPGA pin 40; the pin map's left column and the bottom silkscreen show 40 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F40",
+   "verdict": "confirmed",
+   "note": "J5 pin 14 read on schematic-3674 page 2 (also by word position) as FPGA pin 35; the pin map's left column and the bottom silkscreen show 35 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F41",
+   "verdict": "confirmed",
+   "note": "J5 pin 15 read on schematic-3674 page 2 (also by word position) as FPGA pin 41; the pin map's left column and the bottom silkscreen show 41 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F42",
+   "verdict": "confirmed",
+   "note": "J5 pin 16 read on schematic-3674 page 2 (also by word position) as FPGA pin 42; the pin map's left column and the bottom silkscreen show 42 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F43",
+   "verdict": "confirmed",
+   "note": "J5 pin 17 read on schematic-3674 page 2 (also by word position) as FPGA pin 51; the pin map's left column and the bottom silkscreen show 51 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F44",
+   "verdict": "confirmed",
+   "note": "J5 pin 18 read on schematic-3674 page 2 (also by word position) as FPGA pin 53; the pin map's left column and the bottom silkscreen show 53 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F45",
+   "verdict": "confirmed",
+   "note": "J5 pin 19 read on schematic-3674 page 2 (also by word position) as FPGA pin 54; the pin map's left column and the bottom silkscreen show 54 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F46",
+   "verdict": "confirmed",
+   "note": "J5 pin 20 read on schematic-3674 page 2 (also by word position) as FPGA pin 55; the pin map's left column and the bottom silkscreen show 55 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F47",
+   "verdict": "confirmed",
+   "note": "J5 pin 21 read on schematic-3674 page 2 (also by word position) as FPGA pin 56; the pin map's left column and the bottom silkscreen show 56 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F48",
+   "verdict": "confirmed",
+   "note": "J5 pin 22 read on schematic-3674 page 2 (also by word position) as FPGA pin 57; the pin map's left column and the bottom silkscreen show 57 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F49",
+   "verdict": "confirmed",
+   "note": "J5 pin 23 read on schematic-3674 page 2 (also by word position) as FPGA pin 68; the pin map's left column and the bottom silkscreen show 68 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F50",
+   "verdict": "confirmed",
+   "note": "J5 pin 24 read on schematic-3674 page 2 (also by word position) as FPGA pin 69; the pin map's left column and the bottom silkscreen show 69 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F51",
+   "verdict": "confirmed",
+   "note": "J6 pin 1 read on schematic-3674 page 2 (also by word position) as FPGA pin 63; the pin map's right column and the bottom silkscreen show 63 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F52",
+   "verdict": "confirmed",
+   "note": "J6 pin 2 read on schematic-3674 page 2 (also by word position) as FPGA pin 86; the pin map's right column and the bottom silkscreen show 86 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F53",
+   "verdict": "confirmed",
+   "note": "J6 pin 3 read on schematic-3674 page 2 (also by word position) as FPGA pin 85; the pin map's right column and the bottom silkscreen show 85 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F54",
+   "verdict": "confirmed",
+   "note": "J6 pin 4 read on schematic-3674 page 2 (also by word position) as FPGA pin 84; the pin map's right column and the bottom silkscreen show 84 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F55",
+   "verdict": "confirmed",
+   "note": "J6 pin 5 read on schematic-3674 page 2 (also by word position) as FPGA pin 83; the pin map's right column and the bottom silkscreen show 83 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F56",
+   "verdict": "confirmed",
+   "note": "J6 pin 6 read on schematic-3674 page 2 (also by word position) as FPGA pin 82; the pin map's right column and the bottom silkscreen show 82 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F57",
+   "verdict": "confirmed",
+   "note": "J6 pin 7 read on schematic-3674 page 2 (also by word position) as FPGA pin 81; the pin map's right column and the bottom silkscreen show 81 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F58",
+   "verdict": "confirmed",
+   "note": "J6 pin 8 read on schematic-3674 page 2 (also by word position) as FPGA pin 80; the pin map's right column and the bottom silkscreen show 80 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F59",
+   "verdict": "confirmed",
+   "note": "J6 pin 9 read on schematic-3674 page 2 (also by word position) as FPGA pin 79; the pin map's right column and the bottom silkscreen show 79 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F60",
+   "verdict": "confirmed",
+   "note": "J6 pin 10 read on schematic-3674 page 2 (also by word position) as FPGA pin 77; the pin map's right column and the bottom silkscreen show 77 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F61",
+   "verdict": "confirmed",
+   "note": "J6 pin 11 read on schematic-3674 page 2 (also by word position) as FPGA pin 76; the pin map's right column and the bottom silkscreen show 76 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F62",
+   "verdict": "confirmed",
+   "note": "J6 pin 12 read on schematic-3674 page 2 (also by word position) as FPGA pin 75; the pin map's right column and the bottom silkscreen show 75 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F63",
+   "verdict": "confirmed",
+   "note": "J6 pin 13 read on schematic-3674 page 2 (also by word position) as FPGA pin 74; the pin map's right column and the bottom silkscreen show 74 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F64",
+   "verdict": "confirmed",
+   "note": "J6 pin 14 read on schematic-3674 page 2 (also by word position) as FPGA pin 73; the pin map's right column and the bottom silkscreen show 73 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F65",
+   "verdict": "confirmed",
+   "note": "J6 pin 15 read on schematic-3674 page 2 (also by word position) as FPGA pin 72; the pin map's right column and the bottom silkscreen show 72 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F66",
+   "verdict": "confirmed",
+   "note": "J6 pin 16 read on schematic-3674 page 2 (also by word position) as FPGA pin 71; the pin map's right column and the bottom silkscreen show 71 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F67",
+   "verdict": "confirmed",
+   "note": "J6 pin 17 read on schematic-3674 page 2 (also by word position) as FPGA pin 70; the pin map's right column and the bottom silkscreen show 70 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F68",
+   "verdict": "confirmed",
+   "note": "J6 pin 18 is +5V on schematic-3674 page 2; the pin map and bottom silkscreen print 5V at this position."
+  },
+  {
+   "id": "F69",
+   "verdict": "confirmed",
+   "note": "J6 pin 19 read on schematic-3674 page 2 (also by word position) as FPGA pin 48; the pin map's right column and the bottom silkscreen show 48 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F70",
+   "verdict": "confirmed",
+   "note": "J6 pin 20 read on schematic-3674 page 2 (also by word position) as FPGA pin 49; the pin map's right column and the bottom silkscreen show 49 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F71",
+   "verdict": "confirmed",
+   "note": "J6 pin 21 read on schematic-3674 page 2 (also by word position) as FPGA pin 31; the pin map's right column and the bottom silkscreen show 31 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F72",
+   "verdict": "confirmed",
+   "note": "J6 pin 22 read on schematic-3674 page 2 (also by word position) as FPGA pin 32; the pin map's right column and the bottom silkscreen show 32 at the same position; IO name and bank match UG803 'Pin List'; the on-board connection was traced on the sheet named."
+  },
+  {
+   "id": "F73",
+   "verdict": "confirmed",
+   "note": "J6 pin 23 is GND on schematic-3674 page 2; the pin map and bottom silkscreen print GND at this position."
+  },
+  {
+   "id": "F74",
+   "verdict": "confirmed",
+   "note": "J6 pin 24 is +3V3 on schematic-3674 page 2; the pin map and bottom silkscreen print 3V3 at this position."
+  },
+  {
+   "id": "F75",
+   "verdict": "confirmed",
+   "note": "ibom-3674 J5 and J6: pad with pin1=1 is the only 'rect' pad, at x 101.989; J1 pad centre x 103.394; J7 x 164.273."
+  },
+  {
+   "id": "F76",
+   "verdict": "confirmed",
+   "note": "Pin map left column read pin by pin from the top (USB end): order, IO names, on-board and special labels match."
+  },
+  {
+   "id": "F77",
+   "verdict": "confirmed",
+   "note": "Pin map right column read pin by pin from the top: order, IO names and labels match, 5V at position 18, GND 23, 3V3 24."
+  },
+  {
+   "id": "F78",
+   "verdict": "confirmed",
+   "note": "Box colours checked against the legend: 79-86 white (bank 3), 63, 70-77, 48, 49, 51, 53-57, 68, 69 green (bank 1), 25-42 light blue (bank 2)."
+  },
+  {
+   "id": "F79",
+   "verdict": "confirmed",
+   "note": "Bottom silkscreen of ibom-3674 rendered and mirrored: J5 row reads 38 37 36 39 25 26 27 28 29 30 33 34 40 35 41 42 51 53 54 55 56 57 68 69 from the USB end."
+  },
+  {
+   "id": "F80",
+   "verdict": "confirmed",
+   "note": "Same render: J6 row reads 63 86 85 84 83 82 81 80 79 77 76 75 74 73 72 71 70 5V 48 49 31 32 GND 3V3 from the USB end."
+  },
+  {
+   "id": "F81",
+   "verdict": "confirmed",
+   "note": "Top silkscreen rendered: S1 and S2 by the buttons, 40 and 1 at J4, 8 and 1 at P2, SIPEED, TANG NANO 9K; no header numbers."
+  },
+  {
+   "id": "F82",
+   "verdict": "confirmed",
+   "note": "UG803 xlsx 'Pin List' rows as located; banks and functions as stated."
+  },
+  {
+   "id": "F83",
+   "verdict": "confirmed",
+   "note": "UG803 xlsx 'Pin List' rows as located; banks as stated."
+  },
+  {
+   "id": "F84",
+   "verdict": "confirmed",
+   "note": "UG803 xlsx 'Pin Definitions' row 7."
+  },
+  {
+   "id": "F85",
+   "verdict": "confirmed",
+   "note": "UG803 xlsx 'Pin Definitions' rows 17, 18, 36, 37 and 'Pin List' rows 145-150."
+  },
+  {
+   "id": "F86",
+   "verdict": "confirmed",
+   "note": "lcd_led/impl/project_process_config.json lines 49 and 86; lcd_4.3 the same."
+  },
+  {
+   "id": "F87",
+   "verdict": "confirmed",
+   "note": "J5 24 FPGA nets; J6 17 + 4 FPGA nets, +5V at 18, GND at 23, +3V3 at 24."
+  },
+  {
+   "id": "F88",
+   "verdict": "confirmed",
+   "note": "led/src/9K_LED_project.cst lines 1-14."
+  },
+  {
+   "id": "F89",
+   "verdict": "confirmed",
+   "note": "uart/src/top.cst lines 9-15."
+  },
+  {
+   "id": "F90",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 pins 17/18, page 1 sheet links, page 4: BL_UART1_RX on GPIO_27 (pin 30) through R46 22R, BL_UART1_TX on GPIO_26 (pin 29) through R45 22R; note 'GPIO26=UART1_TXD GPIO27=UART1_RXD'."
+  },
+  {
+   "id": "F91",
+   "verdict": "confirmed",
+   "note": "hdmi/src/hdmi.cst lines 1-8."
+  },
+  {
+   "id": "F92",
+   "verdict": "confirmed",
+   "note": "spi_lcd/src/lcd114_test.cst lines 2-11."
+  },
+  {
+   "id": "F93",
+   "verdict": "confirmed",
+   "note": "lcd_led/src/Tang_nano_9K_LCD.cst lines 14-55."
+  },
+  {
+   "id": "F94",
+   "verdict": "confirmed",
+   "note": "lcd_led/src/Tang_nano_9K_LCD.cst lines 56-57."
+  },
+  {
+   "id": "F95",
+   "verdict": "confirmed",
+   "note": "picotiny/project/picotiny.cst lines 19-22 and 37-40."
+  },
+  {
+   "id": "F96",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 'LED x 7': anodes on VCCO3_1V8, cathodes on PIN10..PIN16 nets, no series resistor drawn."
+  },
+  {
+   "id": "F97",
+   "verdict": "confirmed",
+   "note": "ibom-3674 LED1-LED6 fields and positions as quoted."
+  },
+  {
+   "id": "F98",
+   "verdict": "confirmed",
+   "note": "The circuit is right (D25 anode on +3V3, cathode through R42 510R to LED_STATE), but the value's pin number is not: schematic-3674 PDF page 4, U30 top edge, reads pins 32 to 25 as VDDIO_1, GPIO_28, GPIO_27, GPIO_26, GPIO_25, GPIO_24, GPIO_23, VDDIO_3, and LED_STATE is on pin 27 (GPIO_24). Pin 28 is GPIO_25 and carries a no-connect mark. (On PCB 3672 LED_STATE was on pin 24, GPIO_17: schematic-3672 page 4.)",
+   "fix": "Correction round 1: schematic-3674 downloaded again (HTTP 200, 1,317,120 bytes, sha256 5e720b0d...). Page 4 rendered at zoom 5 around U30's top edge and its words read with pymupdf: pins 32 to 25 are VDDIO_1, GPIO_28, GPIO_27, GPIO_26, GPIO_25, GPIO_24, GPIO_23, VDDIO_3; the LED_STATE wire ends on pin 27 (GPIO_24) and pin 28 (GPIO_25) has a no-connect cross, as the reader says. A zoom-6 render confirms R42 510R and D25 with its anode on +3V3. Value, locator and quote now give pin 27 (GPIO_24); the 3672 pin is in a note and in F176. Claim unchanged.",
+   "recheck": "Round 1 recheck (2026-11-24): schematic-3674 downloaded fresh (HTTP 200, 1,317,120 bytes, sha256 5e720b0d..., same as the fix). Page 4 rendered at zoom 4 and 5 around U30: top edge pins 32 to 25 are VDDIO_1, GPIO_28, GPIO_27, GPIO_26, GPIO_25, GPIO_24, GPIO_23, VDDIO_3; the LED_STATE wire ends on pin 27 (GPIO_24), pin 28 (GPIO_25) carries the no-connect cross, JTAG_TCK# is on pin 26. Right of U30, LED_STATE runs through R42 510R to D25 'Orange LED', whose anode side goes to +3V3. schematic-3672 page 4 shows LED_STATE on pin 24 (GPIO_17), as the note says."
+  },
+  {
+   "id": "F99",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 'Button x 2' as quoted (S2 on the PIN3 net, S1 on the PIN4 net)."
+  },
+  {
+   "id": "F100",
+   "verdict": "confirmed",
+   "note": "ibom-3674 S1 (103.070, 80.773) and S2 (103.070, 96.978), layer F."
+  },
+  {
+   "id": "F101",
+   "verdict": "confirmed",
+   "note": "UG803 xlsx 'Pin List' rows 131 and 229, 'Pin Definitions' row 23."
+  },
+  {
+   "id": "F102",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 'TF CARD' (DAT2, DAT1 marked no-connect) and ibom-3674 J3 layer B."
+  },
+  {
+   "id": "F103",
+   "verdict": "confirmed",
+   "note": "All 7 .cst files read; no IO_LOC on 36-39."
+  },
+  {
+   "id": "F104",
+   "verdict": "confirmed",
+   "note": "schematic-3674 PDF page 5 as quoted."
+  },
+  {
+   "id": "F105",
+   "verdict": "confirmed",
+   "note": "Nano-9K.md 'Attention and Best Practices' item 8."
+  },
+  {
+   "id": "F106",
+   "verdict": "confirmed",
+   "note": "schematic-3674 PDF page 5: R11 27K, R12 and R13 1.5K to +5VD, R1 NC, J7 pin 18 on +5VD."
+  },
+  {
+   "id": "F107",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 'RGB LCD' J4 pins checked one by one."
+  },
+  {
+   "id": "F108",
+   "verdict": "confirmed",
+   "note": "ibom-3674 J4 fields, layer F."
+  },
+  {
+   "id": "F109",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 U11 block as quoted."
+  },
+  {
+   "id": "F110",
+   "verdict": "confirmed",
+   "note": "ibom-3674 R24 fields 'NC', 'R_0402_1005Metric'."
+  },
+  {
+   "id": "F111",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 '1.14inch LCD' as quoted."
+  },
+  {
+   "id": "F112",
+   "verdict": "confirmed",
+   "note": "ibom-3674 P2 fields, layer F."
+  },
+  {
+   "id": "F113",
+   "verdict": "confirmed",
+   "note": "Nano-9K.md Attention item 6 and Getting Started item 5 (the pin-1 note sits under the RGB screen tutorial)."
+  },
+  {
+   "id": "F114",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 'SPI FLASH' and ibom-3674 U3 'WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4mm'."
+  },
+  {
+   "id": "F115",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 4 and ibom-3674 U30, U31 fields."
+  },
+  {
+   "id": "F116",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 4 bottom left: R39, R37, R38 22R, R36 3.6K with R35 4.7K to GND, VTCK note."
+  },
+  {
+   "id": "F117",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 4: VBUS, IC3 0R, +5V; R47, R48 5.1K; D18-D20."
+  },
+  {
+   "id": "F118",
+   "verdict": "confirmed",
+   "note": "ibom-3674 J1 and J7 fields and pad-extent centres."
+  },
+  {
+   "id": "F119",
+   "verdict": "confirmed",
+   "note": "Picture read; labels as quoted."
+  },
+  {
+   "id": "F120",
+   "verdict": "confirmed",
+   "note": "datasheet-v10 PDF page 3 'Working conditions'."
+  },
+  {
+   "id": "F121",
+   "verdict": "confirmed",
+   "note": "datasheet-v10 PDF page 3 'Working conditions'."
+  },
+  {
+   "id": "F122",
+   "verdict": "confirmed",
+   "note": "Nano-9K.md Attention item 5."
+  },
+  {
+   "id": "F123",
+   "verdict": "confirmed",
+   "note": "datasheet-v10 PDF page 6 'Tolerance voltage'."
+  },
+  {
+   "id": "F124",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 J6 pins 2-9 labels."
+  },
+  {
+   "id": "F125",
+   "verdict": "confirmed",
+   "note": "DS117 Table 4-1, PDF page 60, rendered."
+  },
+  {
+   "id": "F126",
+   "verdict": "confirmed",
+   "note": "DS117 Table 4-1, PDF page 60, rendered."
+  },
+  {
+   "id": "F127",
+   "verdict": "confirmed",
+   "note": "DS117 Table 4-2, PDF page 61, rendered."
+  },
+  {
+   "id": "F128",
+   "verdict": "confirmed",
+   "note": "DS117 Table 4-11, PDF page 64, rendered."
+  },
+  {
+   "id": "F129",
+   "verdict": "confirmed",
+   "note": "DS117 Table 4-12, PDF page 65, rendered."
+  },
+  {
+   "id": "F130",
+   "verdict": "confirmed",
+   "note": "DS117 Table 4-12, PDF page 65, rendered."
+  },
+  {
+   "id": "F131",
+   "verdict": "confirmed",
+   "note": "DS117 Table 3-2, PDF page 30, rendered."
+  },
+  {
+   "id": "F132",
+   "verdict": "confirmed",
+   "note": "Specifications row 'IO'."
+  },
+  {
+   "id": "F133",
+   "verdict": "confirmed",
+   "note": "DS117 Table 4-4, PDF page 61: a maximum leakage spec under the condition 0<VIN<VIH(MAX)."
+  },
+  {
+   "id": "F134",
+   "verdict": "confirmed",
+   "note": "DS117 section 3.4.2 note, PDF page 28."
+  },
+  {
+   "id": "F135",
+   "verdict": "confirmed",
+   "note": "DS117 Table 4-8, PDF page 62."
+  },
+  {
+   "id": "F136",
+   "verdict": "confirmed",
+   "note": "led.md lines 65 and 110."
+  },
+  {
+   "id": "F137",
+   "verdict": "confirmed",
+   "note": "README.md line 22."
+  },
+  {
+   "id": "F138",
+   "verdict": "confirmed",
+   "note": "led/impl/project_process_config.json line 8."
+  },
+  {
+   "id": "F139",
+   "verdict": "confirmed",
+   "note": "Nano-9K.md Attention item 3."
+  },
+  {
+   "id": "F140",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2: R18 4.7K to VCCO3_1V8, R19 and R17 4.7K to GND; pins 5-8 go to the BL702 sheet."
+  },
+  {
+   "id": "F141",
+   "verdict": "confirmed",
+   "note": "led.md lines 124 and 139."
+  },
+  {
+   "id": "F142",
+   "verdict": "confirmed",
+   "note": "README.md lines 72-74."
+  },
+  {
+   "id": "F143",
+   "verdict": "confirmed",
+   "note": "rgb_screen.md line 45."
+  },
+  {
+   "id": "F144",
+   "verdict": "confirmed",
+   "note": "ibom-3674 edges: x 99.459-169.503, y 75.950-101.974, four arcs r 2.54; edges_bbox 70.094 x 26.074."
+  },
+  {
+   "id": "F145",
+   "verdict": "confirmed",
+   "note": "ibom-3674 J5/J6 pads: 24 each, 1.7 x 1.7, drill 1.0, pad 1 rect and the rest oval, x 101.989-160.409 step 2.54, rows at y 77.515 and 100.375."
+  },
+  {
+   "id": "F146",
+   "verdict": "confirmed",
+   "note": "ibom-3674 H1, H2: pad 3.8 on F and B, drill 2.2, both in 'skipped'; 20.840 apart; the board photo shows plated rings."
+  },
+  {
+   "id": "F147",
+   "verdict": "confirmed",
+   "note": "Drawing PDF text layer reads exactly these seven labels."
+  },
+  {
+   "id": "F148",
+   "verdict": "confirmed",
+   "note": "DXF read with ezdxf: the seven DIMENSION measurements as quoted; 50 circles of 0.998, 2 of 2.196, 2 of 0.599."
+  },
+  {
+   "id": "F149",
+   "verdict": "confirmed",
+   "note": "ibom-3674 positions relative to the edges_bbox centre (134.481, 88.962)."
+  },
+  {
+   "id": "F150",
+   "verdict": "confirmed",
+   "note": "ibom-3674: 33 footprints on B (the list quoted plus two kibuzzard graphics), 143 on F."
+  },
+  {
+   "id": "F151",
+   "verdict": "confirmed",
+   "note": "STEP read with OCP 7.7.2 (vertex boxes): all heights as quoted."
+  },
+  {
+   "id": "F152",
+   "verdict": "confirmed",
+   "note": "STEP root shape '1021': x -4.45..7.42, y 2.15..17.15, z -2.10..6.23; board edge at x 5.03, so 2.39 mm overhang; 15.00 mm wide, centred on the board."
+  },
+  {
+   "id": "F153",
+   "verdict": "confirmed",
+   "note": "STEP J5_ and J6_PinHeader_1x24_P254mm_Vertical boxes as quoted."
+  },
+  {
+   "id": "F154",
+   "verdict": "confirmed",
+   "note": "9K.png read at 3x: bare holes, square pad at the USB end of each row, S1 top left, S2 bottom left, chip marking as quoted."
+  },
+  {
+   "id": "F155",
+   "verdict": "confirmed",
+   "note": "datasheet-v10 PDF page 4 photos: bare holes, pin numbers printed on the bottom."
+  },
+  {
+   "id": "F156",
+   "verdict": "confirmed",
+   "note": "schematic-3674 PDF page 1 revision table; schematic-3672 page 1 identical."
+  },
+  {
+   "id": "F157",
+   "verdict": "confirmed",
+   "note": "schematic-3672 page 2 J5/J6 labels read by position: identical to 3674."
+  },
+  {
+   "id": "F158",
+   "verdict": "confirmed",
+   "note": "ibom-3672 bottom silkscreen rendered: same header numbers, '3672' mark."
+  },
+  {
+   "id": "F159",
+   "verdict": "confirmed",
+   "note": "schematic-3672 page 4 R36 22R; schematic-3674 R36 3.6K."
+  },
+  {
+   "id": "F160",
+   "verdict": "confirmed",
+   "note": "The comparison of ibom-3674 with ibom-3672 also shows R36 changing value, 'R36 | 3.6K' (3674) against 'R36 | 22R' (3672), and R35 and R36 turning from 180 to 0 degrees at the same positions, so 'every other footprint kept its position and value' is false. The changes the fact does list (R3 1K to NC, U30 BL702S_A0-Q2I to BL702C_A0-Q2I, S2/S3 KEY4_3X4 at 90 degrees to S1/S2 Button_3x4_white_smd at 0 degrees, REF** to H1/H2, C57 and L6 footprint names, identical edges_bbox) are right.",
+   "fix": "Correction round 1: both iBOMs downloaded again (3674: HTTP 200, 260,828 bytes, sha256 2d20ad3d..., title 'Tang_nano_9K_3674', 2026-06-11; 3672: HTTP 200, 248,879 bytes, sha256 9fea0bb7..., title 'Tang_Nano_9K_3672', 2022-02-25), decoded, and compared footprint by footprint, then pad list by pad list. The reader is right: R36 changes value (3.6K against 22R) and R35 and R36 turn from 180 to 0 degrees at unchanged centres. The pad comparison found further differences that are not positions or values (C57 and L6 pad sizes, exposed-pad sub-pads of U3, U23 and U30, the layer list of two J3 hole pads); the claim now lists R36, R35 and these, and limits 'unchanged' to position, angle and value. The S1/S2 centre shift is 0.0505 mm in x and 0.050 mm in y, so 'within 0.05 mm' became '0.05 mm apart in x and in y'.",
+   "recheck": "Round 1 recheck (2026-11-24): both iBOMs downloaded fresh (3674: 260,828 bytes, sha256 2d20ad3d..., ibom v2.12.0; 3672: 248,879 bytes, sha256 9fea0bb7..., ibom v2.4.1), decoded with an own LZString reader, 176 footprints each. Footprint compare: only R3 (1K -> NC), R36 (22R -> 3.6K), U30 value, C57 and L6 footprint names, R35/R36 angle 180 -> 0 (pad-extent centres identical to 0.0001 mm), buttons 3672 S2/S3 KEY4_3X4 at 90 -> 3674 S1/S2 Button_3x4_white_smd at 0 (centres 0.0505 mm in x, 0.050 mm in y), REF** -> H1/H2 at the same points; no other value, layer, position or angle differs; footprint drawings identical; edges_bbox identical. Pad compare (pad angle sign convention of the two ibom versions normalised): C57 and L6 pads within 0.03 mm, U3/U23/U30 each four layer-less exposed-pad sub-pads fewer (13/25/37 -> 9/21/33), U3 exposed pad 3.4 x 4.0 -> 3.2 x 3.8, J3 two 1.0 mm th pads layers [F, B] -> []. Also differing, not itemised but inside 'pad details': U30's eight corner pads carry a few extra duplicate polygon vertices in 3672 (same outline)."
+  },
+  {
+   "id": "F161",
+   "verdict": "confirmed",
+   "note": "schematic-3672 page 2: 'PIN87_IOT5A_MODE1_1V8' at R17 (x 493, y 155) and 'PIN87_IOT6B_MODE1_1V8' at U5 pin 87 (x 418, y 310)."
+  },
+  {
+   "id": "F162",
+   "verdict": "confirmed",
+   "note": "datasheet-v10 PDF page 6 last line."
+  },
+  {
+   "id": "F163",
+   "verdict": "confirmed",
+   "note": "sipeed_wiki LICENSE lines 1-3."
+  },
+  {
+   "id": "F164",
+   "verdict": "confirmed",
+   "note": "No LICENSE or COPYING in the tree at c3b7957; uart/src/top.cst lines 1-2."
+  },
+  {
+   "id": "F165",
+   "verdict": "confirmed",
+   "note": "DS117 PDF page 2."
+  },
+  {
+   "id": "F166",
+   "verdict": "confirmed",
+   "note": "nano_9k_hdmi_io.png read: all values as quoted."
+  },
+  {
+   "id": "F167",
+   "verdict": "confirmed",
+   "note": "UG803 PDF pages 2-3 'Pin Definitions' and note [1]."
+  },
+  {
+   "id": "F168",
+   "verdict": "confirmed",
+   "note": "schematic-3674 page 2 button block and U5 pins 3, 4."
+  },
+  {
+   "id": "F169",
+   "verdict": "confirmed",
+   "note": "picotiny/README.md line 83."
+  },
+  {
+   "id": "F170",
+   "verdict": "confirmed",
+   "note": "picotiny/project/picotiny.cst lines 23-24 and 43-44."
+  },
+  {
+   "id": "F171",
+   "verdict": "confirmed",
+   "note": "ibom-3674 U23 fields, layer F."
+  },
+  {
+   "id": "F172",
+   "verdict": "confirmed",
+   "note": "ibom-3674 U24 fields, layer F."
+  },
+  {
+   "id": "F173",
+   "verdict": "confirmed",
+   "note": "ibom-3674 U11 fields, layer F."
+  },
+  {
+   "id": "F174",
+   "verdict": "confirmed",
+   "note": "ibom-3674 U16 fields, layer F."
+  },
+  {
+   "id": "F175",
+   "verdict": "confirmed",
+   "note": "datasheet-v10 PDF page 3 'Software overview'."
+  },
+  {
+   "id": "F176",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: Revision difference the file does not record: on PCB 3672 the BL702 drove the FPGA's JTAG pins at 3.3 V. Its VDDIO_3 (C57) and the TDO pull-up R10 were on +3V3, JTAG TDI, TDO and TMS were on GPIO_0, GPIO_1 and GPIO_2 (VDDIO1), TCK on GPIO_15 and LED_STATE on GPIO_17. PCB 3674 puts VDDIO_3 and R10 on VCCO3_1V8, moves TDI, TDO and TMS to GPIO_17, GPIO_15 and GPIO_14, TCK to GPIO_23 (through the 3.6K/4.7K divider) and LED_STATE to GPIO_24. The file names only R36. (reader's source: schematic-3672; reader's locator: PDF page 4 '/BL702/', U30 pins 1-3, 23-25, C57 and R10; compare schematic-3674 PDF page 4, same parts)",
+   "fix": "Correction round 1: both schematics downloaded again (3672: HTTP 200, 637,779 bytes, sha256 71ccf1b7...; 3674: sha256 5e720b0d...). Page 4 of each rendered (3672 at zoom 2 and 4, 3674 at zoom 4 and 5) and its words read with pymupdf around U30, C55, C57, R10 and R35 to R39. Every connection in the reader's quote reads as given; added the VDDIO group note printed on both sheets, the 3674 no-connects on pins 1 to 3 and 28, and VDDIO_1 on +3V3 on both.",
+   "recheck": "Round 1 recheck (2026-11-24): both schematics downloaded fresh (3672: 637,779 bytes, sha256 71ccf1b7...; 3674: sha256 5e720b0d...). Page 4 of each rendered (zoom 4 to 5) and read: 3672 has C57 on VDDIO_3 (pin 25) to +3V3, R10 4.7K from +3V3 to JTAG_TDO#, JTAG_TDI#/TDO#/TMS# on pins 1/2/3 (GPIO_0/1/2), LED_STATE on pin 24 (GPIO_17), JTAG_TCK# on pin 23 (GPIO_15), R36 22R and R35 4.7K to GND at the FPGA end; 3674 has C57 on VCCO3_1V8, R10 4.7K from JTAG_TDO# to VCCO3_1V8, JTAG_TDI#/TDO#/TMS# on pins 24/23/22 (GPIO_17/15/14), JTAG_TCK# on pin 26 (GPIO_23), LED_STATE on pin 27 (GPIO_24), no-connect crosses on pins 1 to 3 and 28, R36 3.6K with R35 4.7K. VDDIO_1 (pin 32) with C55 on +3V3 on both; both sheets print 'VDDIO1 : GPIO0-GPIO8/GPIO23-GPIO31' and 'VDDIO3 : GPIO14-GPIO22'. The 3674 page 1 revision table (6200, 6201, 6202) does not mention the change; gowin-ug803-xlsx Pin List rows 93 to 97 put the FPGA JTAG pins in bank 3."
+  },
+  {
+   "id": "F177",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: What the pin-4 button does to the FPGA: pin 4 is JTAGSEL_N, and pulling it low only restores JTAG pins that a design has turned into GPIO; with no JTAG multiplexing set, JTAG always works. This closes the leftOut item 'What happens if a button is held at power-up' for pin 4. The document is in Sipeed's own 6_Chip_Manual/EN folder for this board. (reader's source: https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/UG284-1.8E_GW1NR%20Series%20of%20FPGA%20Products%20Schematic%20Manual.pdf; reader's locator: Gowin UG284-1.8E, GW1NR Series of FPGA Products Schematic Manual, PDF page 8, section 'JTAGSEL_N', Overview and Table 8)",
+   "fix": "Correction round 1: listed 6_Chip_Manual/EN (JSON: 'UG284-1.8E_GW1NR Series of FPGA Products Schematic Manual.pdf', 503.08 KB, 2022-01-11) and downloaded it (HTTP 200, 515,152 bytes, sha256 8008700e..., 14 pages, keywords 'UG284-1.8E'). Page 8 text (pypdf) reads as the reader quotes; the Note under Table 8 is added to the quote. New source key gowin-ug284. The leftOut item 'What happens if a button is held at power-up' is removed, since F177 with F101 now answers it.",
+   "recheck": "Round 1 recheck (2026-11-24): gowin-ug284 downloaded fresh (HTTP 200, 515,152 bytes, sha256 8008700e..., 14 pages, keywords UG284-1.8E). pypdf text of PDF page 8 (footer 8(13)): the JTAGSEL_N Overview, Table 8 row 'JTAGSEL_N I, internal weak pull-up Restore JTAG pin from GPIO to configuration pin. Low level is valid' and the Note read word for word as quoted. Pin 4 = IOL5A/JTAGSEL_N rests on F101 (UG803 Pin List) and is cited there, not to this manual."
+  },
+  {
+   "id": "F178",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: Input leakage when a pin is driven above its own bank voltage: up to 210 uA between VCCO and VIH max. This is what a 3.3 V signal costs on the 1.8 V bank-3 header pins (FPGA 79 to 86); the bank-3 conflict entry cites only the 3.6 V VIH maximum. (reader's source: gowin-ds117; reader's locator: Table 4-8 DC Electrical Characteristics over Recommended Operating Conditions, PDF page 62 (printed 53(68)), row IIL,IIH)",
+   "fix": "Correction round 1: gowin-ds117 downloaded again (HTTP 200, 1,830,628 bytes, sha256 6760459a...). Page 62 text (pypdf) and a zoom-3 render of Table 4-8 show the IIL,IIH row as quoted: 210 µA for VCCO<VIN<VIH (MAX), 10 µA for 0V<VIN<VCCO, in the Max. column.",
+   "recheck": "Round 1 recheck (2026-11-24): gowin-ds117 downloaded fresh (HTTP 200, 1,830,628 bytes, sha256 6760459a..., 78 pages). PDF page 62 (footer 53(68)) text and a zoom-2.5 render of Table 4-8: row IIL,IIH 'Input or I/O leakage', VCCO<VIN<VIH (MAX) Max. 210 µA and 0V<VIN<VCCO Max. 10 µA, Min. and Typ. '-'."
+  },
+  {
+   "id": "F179",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: Header pins 36 (GCLKC_4) and 51 (GCLKC_3) are not global clock inputs for a single-ended signal; the file lists GCLKC_4 and GCLKC_3 as their functions without this limit. (reader's source: gowin-ug803-xlsx; reader's locator: Sheet 'Pin Definitions', row 38 and note [2] in row 53)",
+   "fix": "Correction round 1: gowin-ug803-xlsx downloaded again (HTTP 200, 209,686 bytes, sha256 efe6d3e5...) and read with openpyxl. 'Pin Definitions' rows 38, 39 and 53 read as quoted; 'Pin List' rows 41, 42, 153 and 154 give the pairs 35/36 (GCLKT_4/GCLKC_4) and 52/51 (GCLKT_3/GCLKC_3) in the QN88P[2] column, added so the page can name the true halves.",
+   "recheck": "Round 1 recheck (2026-11-24): gowin-ug803-xlsx downloaded fresh (HTTP 200, 209,686 bytes, sha256 efe6d3e5...) and read with openpyxl. 'Pin Definitions' row 38 'GCLKC_[x] | I | Differential input pin of GCLKT_[x], C(Comp), [x]: global clock No.[2]', row 39 GCLKT_[x], row 53 note [2] 'When the input is single-ended, GCLKC_[x] pin is not a global clock pin.'; 'Pin List' rows 41/42 IOB29A/GCLKT_4 (QN88P 35, True_of_IOB29B) and IOB29B/GCLKC_4 (36, Comp_of_IOB29A), rows 153/154 IOR17A/GCLKT_3 (52, True_of_IOR17B) and IOR17B/GCLKC_3 (51, Comp_of_IOR17A), all as quoted."
+  }
+ ],
+ "missing": []
+}

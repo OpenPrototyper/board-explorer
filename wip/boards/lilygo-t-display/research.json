@@ -1,0 +1,2222 @@
+{
+ "board": "lilygo-t-display",
+ "checkedOn": "2026-11-24",
+ "about": "LILYGO T-Display, the ESP32 (ESP32-D0WDQ6) board with a 1.14 inch ST7789V display, revision V1.1 as titled on LilyGO's pin picture, 4 MB flash; not the T-Display-S3, which has its own page.",
+ "sources": {
+  "lilygo-wiki": {
+   "label": "LilyGO wiki: T-Display",
+   "publisher": "LILYGO (Xinyuan-LilyGO)",
+   "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/",
+   "kind": "product-page",
+   "covers": "Overview, Key Features, Specifications table (SOC, flash, PSRAM, Wi-Fi, Bluetooth, display, buttons, battery connector, USB, working voltage), display and button pin tables, schematic link, version history. The Dimensions, Datasheet and FAQ sections are empty.",
+   "resolved": true,
+   "linkNote": "HTTP 200, text/html, 239,600 bytes. Rendered text matches the markdown source below. Footer reads 'Edit this page Last updated:' and shows no licence. Re-opened 2026-11-24 in a second session: HTTP 200, 239,600 bytes, byte-identical to the copy read above (sha256 f040b469fbc94e4a...)."
+  },
+  "lilygo-wiki-source": {
+   "label": "LilyGO wiki: T-Display, markdown source (English)",
+   "publisher": "LILYGO (Xinyuan-LilyGO)",
+   "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/documentation/master/en/products/t-display-series/t-display/index.md",
+   "kind": "product-page",
+   "covers": "Same content as the wiki page, with line numbers (used as locators).",
+   "resolved": true,
+   "linkNote": "HTTP 200, text/plain, 4,180 bytes, 132 lines. The Chinese source (zh/products/t-display-series/t-display/index.md, HTTP 200) states the same values. Re-opened 2026-11-24 in a second session: HTTP 200, 4,180 bytes, byte-identical (sha256 bbc4ca9b3f231212...); lines 2, 15, 44, 62-84, 94-111, 128-132 re-read."
+  },
+  "t-display-spec-image": {
+   "label": "T-Display specification picture (t-display-info.jpg)",
+   "publisher": "LILYGO (Xinyuan-LilyGO)",
+   "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/index/image/t-display-info.jpg",
+   "kind": "product-page",
+   "covers": "LilyGO's specification picture shown on the wiki: MCU, wireless, programming platforms, serial chip CH9102, flash 4M/16M, buttons IO00+IO35, battery power detection, LCD (1.14 in ST7789V IPS, 135 x 240, 260 ppi, 4-wire SPI, 3.3 V supply), USB/Li-Po dual power, JST GH 1.25 mm.",
+   "resolved": true,
+   "linkNote": "HTTP 200, image/jpeg, 392,648 bytes, 1000 x 1000 px. The picture itself carries no board version mark. Re-opened 2026-11-24 in a second session: HTTP 200, 392,648 bytes, byte-identical (sha256 1373840d24fac098...)."
+  },
+  "t-display-photo": {
+   "label": "T-Display front photo on the wiki (t-display-1.jpg)",
+   "publisher": "LILYGO (Xinyuan-LilyGO)",
+   "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/index/image/t-display-1.jpg",
+   "kind": "other",
+   "covers": "Front (display side) photo with the badge 'T-Display V1.1' and 'FCC ID: 2ASYE-T-DISPLAY'; silkscreen pin labels; bare header holes; black board.",
+   "resolved": true,
+   "linkNote": "HTTP 200, image/jpeg, 353,492 bytes, 1000 x 1000 px. Re-opened 2026-11-24 in a second session: HTTP 200, 353,492 bytes, byte-identical (sha256 52dcfa237ee3c376...)."
+  },
+  "t-display-repo": {
+   "label": "TTGO-T-Display repository",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display",
+   "kind": "repository",
+   "covers": "Index of LilyGO's T-Display files: README.MD, LICENSE, schematic/ESP32-TFT(6-26).pdf, 3d_file/T-Display.step (+ two STL files and a README), image/pinmap.jpg, image/SD.jpg, image/image4.jpg, eagle/TTGO-TDisplay.lbr, kicad/TTGO_T_Display/, firmware/, TFT_eSPI/.",
+   "resolved": true,
+   "linkNote": "HTTP 200 (github.com tree page, branch master); GitHub shows 'MIT license'. Folder pages schematic/, 3d_file/, image/, eagle/, kicad/TTGO_T_Display, firmware/ all HTTP 200 and listed today. Re-opened 2026-11-24 in a second session: HTTP 200; the page shows 'MIT License'."
+  },
+  "t-display-readme": {
+   "label": "TTGO-T-Display README",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/README.MD",
+   "kind": "user-guide",
+   "covers": "Quick start (USB drivers, Arduino board settings, the arduino-esp32 2.0.14 limit for TFT_eSPI), SD card demo picture, Pinout table (TFT pins, I2C, ADC_IN, buttons, ADC power).",
+   "resolved": true,
+   "linkNote": "GitHub page HTTP 200. Raw file https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/README.MD HTTP 200, 3,183 bytes, 45 lines; line numbers in locators are from the raw file. Re-opened 2026-11-24 in a second session: GitHub page HTTP 200; raw file HTTP 200, 3,183 bytes, byte-identical (sha256 29fd27a03fa4e9f8...); all 45 lines re-read."
+  },
+  "t-display-licence": {
+   "label": "TTGO-T-Display LICENSE",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/LICENSE",
+   "kind": "other",
+   "covers": "Licence of the repository that holds the schematic, STEP file, pin picture and README.",
+   "resolved": true,
+   "linkNote": "GitHub page HTTP 200. Raw https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/LICENSE HTTP 200, 1,071 bytes, 21 lines. Re-opened 2026-11-24 in a second session: GitHub page HTTP 200; raw file HTTP 200, 1,071 bytes, byte-identical (sha256 a3cf9a727a86cc71...), 'Copyright (c) 2020 Xinyuan-LilyGO'."
+  },
+  "t-display-schematic": {
+   "label": "T-Display schematic ESP32-TFT(6-26) (wiki: 'T-Display V1.0 Schematic')",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf",
+   "kind": "schematic",
+   "covers": "Every part with designator and value; header symbols P4 and P5 ('Header 12') with pin numbers and nets; ESP32 pin nets; display connector P1; power path (D2, Q3 to Q6, U7); charger U6; USB-C U5; USB-UART U4; buttons S1 to S3; auto-program Q1/Q2; flash U2.",
+   "resolved": true,
+   "linkNote": "GitHub page HTTP 200. Raw PDF https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/schematic/ESP32-TFT(6-26).pdf HTTP 200, 384,845 bytes, 1 page (771 x 524 pt, A2 frame), Creator 'Altium Designer', CreationDate 2019-06-26, text layer of 1,171 words. Title block: 'Date: 2019/6/26', Title, Number and Revision fields empty, File 'D:\\资料\\ESP32-TFT\\ESP32-TFT.SchDoc'. Nets read from rendered crops (pymupdf, zoom 5 to 10). Re-opened 2026-11-24 in a second session: GitHub page HTTP 200; raw PDF HTTP 200, 384,845 bytes, byte-identical (sha256 aea09366b9e23c49...). P4, P5 and P2 re-rendered at zoom 8 to 10 and re-read: same nets as F32, F33, F135."
+  },
+  "t-display-pinmap": {
+   "label": "T-Display pin picture 'ESP32 TTGO T-Display V1.1' (pinmap.jpg)",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/image/pinmap.jpg",
+   "kind": "pinout",
+   "covers": "Both 12-pin columns with LilyGO's Name, GPIO, ADC, TOUCH, DAC and I2C boxes; display pins; button labels GPIO0, GPIO35, RST; a front photo with the silkscreen; a back thumbnail with the version print.",
+   "resolved": true,
+   "linkNote": "GitHub page HTTP 200. Raw https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/image/pinmap.jpg HTTP 200, 1,923,350 bytes, 3508 x 2480 px. The wiki's t-display-pinout.jpg (https://wiki.lilygo.cc/products/t-display-series/t-display/index/image/t-display-pinout.jpg, HTTP 200) is the same picture pixel for pixel. Commit history: added by the LilyGO account 2019-07-29, 'update pinmap' 2019-08-31. Re-opened 2026-11-24 in a second session: GitHub page HTTP 200; raw file HTTP 200, 1,923,350 bytes, byte-identical (sha256 a705ea068fe40c52...). The wiki copy t-display-pinout.jpg (sha256 fdea840f194a9a6c...) differs only in 5,075 header bytes: a pixel comparison finds no difference. Both columns, the silkscreen and the back view re-read today."
+  },
+  "t-display-sd-photo": {
+   "label": "T-Display SD card demo photo (SD.jpg, shown in the README)",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/image/SD.jpg",
+   "kind": "other",
+   "covers": "A T-Display with header pins soldered, display up in a breadboard, wired to an SD card board; demo screen text.",
+   "resolved": true,
+   "linkNote": "Raw https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/image/SD.jpg HTTP 200, 1068 x 1068 px. Re-opened 2026-11-24 in a second session: GitHub page HTTP 200; raw file HTTP 200, 143,538 bytes, byte-identical (sha256 76a230df3c057107...)."
+  },
+  "t-display-step": {
+   "label": "T-Display 3D model (T-Display.step)",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/3d_file/T-Display.step",
+   "kind": "dimensions",
+   "covers": "Board body (outline, thickness), header holes, and one body per part by designator (106 named components). U5 (USB-C) has no geometry.",
+   "resolved": true,
+   "linkNote": "GitHub page HTTP 200. Raw https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/3d_file/T-Display.step HTTP 200, 13,287,160 bytes. STEP AP214 ('AUTOMOTIVE_DESIGN'); header FILE_NAME('Open CASCADE Shape Model','2021-07-30T16:55:17',...,'Open CASCADE STEP processor 6.8'). Commit history: added by the LilyGO account 2021-07-30 ('Add files via upload'). Read with an XCAF reader under uv run --python 3.11 --with cadquery-ocp==7.7.2. Re-opened 2026-11-24 in a second session: GitHub page HTTP 200; raw file HTTP 200, 13,287,160 bytes, byte-identical (sha256 b9bd7ee06d32b3ee...). Run through tools/positions/step.py today (see notesForBuilder)."
+  },
+  "t-display-file-history": {
+   "label": "TTGO-T-Display commit history pages for the eagle library, STEP, pin picture and schematic",
+   "publisher": "GitHub (repository Xinyuan-LilyGO/TTGO-T-Display)",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/commits/master/eagle/TTGO-TDisplay.lbr",
+   "kind": "other",
+   "covers": "Who added which file and when. Same pattern for /commits/master/3d_file/T-Display.step, /commits/master/image/pinmap.jpg and /commits/master/schematic/ESP32-TFT(6-26).pdf.",
+   "resolved": true,
+   "linkNote": "HTTP 200 for all four commits pages (github.com HTML, not the REST API). Re-opened 2026-11-24 in a second session: All four commits pages HTTP 200. Read today: eagle library 'Added eagle footprint' 2020-04-14 and 'Adds Pin 17 to eagle footprint' 2020-04-15 (flyandi); STEP 'Add files via upload' 2021-07-30; pinmap 'Add files via upload' 2019-07-29 and 'update pinmap' 2019-08-31; schematic 'add sch' 2019-06-28."
+  },
+  "t-display-kicad-readme": {
+   "label": "KiCad library README in the TTGO-T-Display repository",
+   "publisher": "LILYGO repository (file contributed by a named outside author)",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/kicad/TTGO_T_Display/README.MD",
+   "kind": "other",
+   "covers": "States who made the KiCad library (used only to exclude it as a source).",
+   "resolved": true,
+   "linkNote": "Raw https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/kicad/TTGO_T_Display/README.MD HTTP 200, 354 bytes. Re-opened 2026-11-24 in a second session: GitHub page HTTP 200; raw file HTTP 200, 354 bytes, byte-identical (sha256 c02dadeae6311cb5...)."
+  },
+  "t-display-factory-test": {
+   "label": "T-Display factory test sketch (TFT_eSPI/examples/FactoryTest/FactoryTest.ino)",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/TFT_eSPI/examples/FactoryTest/FactoryTest.ino",
+   "kind": "code",
+   "covers": "LilyGO's factory test program for the T-Display, which its README names ('the T-Display factory test program is located at TFT_eSPI -> FactoryTest', t-display-readme line 7): the battery-reading enable pin ADC_EN 14 and when it must be set, the battery pin 34, the buttons, and a second SPI bus (HSPI) for an SD card on 33, 25, 27 and 26.",
+   "resolved": true,
+   "linkNote": "Opened 2026-11-24 (correction round 1). GitHub page HTTP 200. Raw https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/TFT_eSPI/examples/FactoryTest/FactoryTest.ino HTTP 200, 7,343 bytes, 250 lines (sha256 3ae49f62b1556a12...); line numbers in locators are from the raw file. GitHub blame page https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blame/master/TFT_eSPI/examples/FactoryTest/FactoryTest.ino HTTP 200: lines 1-5, 7-8, 11-113, 118-217 and 219-250 come from commit a4d5c5c0eb (account lewisxhe, 2020-09-26, 'Modified structure, friendly to novices'), the account that committed the schematic (t-display-file-history), and line 218 from a later commit by the same account (2021-01-22); line 6 (2021-12-26) and lines 9-10 and 114-117 (2022-02-06, 'Fix for issue #65') are by other accounts, and no fact rests on them. Licence: the file prints none; it sits in the MIT-licensed repository (F128) inside the bundled TFT_eSPI library folder, whose own license.txt (raw HTTP 200, 6,244 bytes) is Bodmer's FreeBSD licence for the library's code. Facts only; nothing copied."
+  },
+  "arduino-variant": {
+   "label": "arduino-esp32 variant lilygo_t_display/pins_arduino.h",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/lilygo_t_display/pins_arduino.h",
+   "kind": "code",
+   "covers": "Numbers used in code: TX/RX, SDA/SCL, SPI, A and T numbers, DAC, VBAT, button names, USB VID/PID.",
+   "resolved": true,
+   "linkNote": "GitHub page HTTP 200. Raw https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/lilygo_t_display/pins_arduino.h HTTP 200, 1,496 bytes, 60 lines; the file has no licence header. Re-opened 2026-11-24 in a second session: GitHub page HTTP 200; raw file HTTP 200, 1,496 bytes, byte-identical (sha256 917ec83176800e89...); all 60 lines re-read."
+  },
+  "arduino-boards": {
+   "label": "arduino-esp32 boards.txt, entry lilygo_t_display",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt",
+   "kind": "code",
+   "covers": "Board name in the Arduino menu, variant, flash size and mode, CPU frequency menu.",
+   "resolved": true,
+   "linkNote": "Raw https://raw.githubusercontent.com/espressif/arduino-esp32/master/boards.txt HTTP 200, 3,440,576 bytes; entry at lines 6831-6928. Re-opened 2026-11-24 in a second session: HTTP 200, 3,440,576 bytes, byte-identical (sha256 09af90fce09d178f...)."
+  },
+  "arduino-generic-variant": {
+   "label": "arduino-esp32 variant esp32/pins_arduino.h ('ESP32 Dev Module')",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h",
+   "kind": "code",
+   "covers": "Defaults of the generic board that LilyGO's README tells users to select.",
+   "resolved": true,
+   "linkNote": "Raw https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32/pins_arduino.h HTTP 200, 1,194 bytes, 48 lines. Re-opened 2026-11-24 in a second session: HTTP 200, 1,194 bytes, byte-identical (sha256 4468b01f68155d1f...)."
+  },
+  "arduino-esp32-licence": {
+   "label": "arduino-esp32 LICENSE.md",
+   "publisher": "Espressif Systems (arduino-esp32)",
+   "url": "https://github.com/espressif/arduino-esp32/blob/master/LICENSE.md",
+   "kind": "other",
+   "covers": "Licence of the core's variant file and boards.txt.",
+   "resolved": true,
+   "linkNote": "Raw https://raw.githubusercontent.com/espressif/arduino-esp32/master/LICENSE.md HTTP 200, 26,335 bytes. Re-opened 2026-11-24 in a second session: HTTP 200, 26,335 bytes, byte-identical (sha256 62e54861b30e9537...)."
+  },
+  "esp32-datasheet": {
+   "label": "ESP32 Series Datasheet v5.3",
+   "publisher": "Espressif Systems",
+   "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+   "kind": "datasheet",
+   "covers": "ESP32-D0WDQ6 part data (Table 1-1), pin overview (Table 2-1), GPIO restrictions (2.3.1), boot configurations (Tables 3-1, 3-3, section 3.2), electrical characteristics (Tables 5-1, 5-2, 5-3), ADC (Tables 4-3, 4-4), IO_MUX power domains (Appendix), input-only pins (Table 6-1).",
+   "resolved": true,
+   "linkNote": "HTTP 200, application/pdf, 989,523 bytes, 78 pages; cover 'ESP32 Series Datasheet Version 5.3'; revision history top row '2026.07 v5.3'. Page numbers in locators are the printed page numbers, which equal the PDF page index. Re-opened 2026-11-24 in a second session: HTTP 200, 989,523 bytes, byte-identical (sha256 a7917e6b47528c9d...); pp. 22, 51, 52, 61 and 69 re-read (Tables 3-1, 5-1, 5-2, 5-3, 6-1 note 2, IO_MUX)."
+  },
+  "idf-gpio": {
+   "label": "ESP-IDF Programming Guide (latest), ESP32: GPIO & RTC GPIO",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html",
+   "kind": "reference",
+   "covers": "GPIO Summary table and notes: routing to any pin, strapping, SPI flash/PSRAM pins, JTAG, input-only GPIO34-39, ADC2 with Wi-Fi, GPIO36/39 interrupt issue.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 224,753 bytes; footer 'Copyright 2016 - 2026, Espressif Systems (Shanghai) Co., Ltd.' Re-opened 2026-11-24 in a second session: HTTP 200, 224,753 bytes, byte-identical (sha256 d5eb4bc98ade27a1...)."
+  },
+  "idf-adc-oneshot": {
+   "label": "ESP-IDF Programming Guide (latest), ESP32: ADC Oneshot Mode Driver",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_oneshot.html",
+   "kind": "reference",
+   "covers": "Hardware Limitations: ADC2 shared with Wi-Fi.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 73,188 bytes. The old path .../peripherals/adc_oneshot.html answers with a 351-byte redirect page pointing here. Re-opened 2026-11-24 in a second session: HTTP 200, 73,188 bytes, byte-identical (sha256 0a8ae1607901a11e...)."
+  },
+  "esptool-boot-mode": {
+   "label": "esptool documentation, ESP32: Boot Mode Selection",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html",
+   "kind": "reference",
+   "covers": "What GPIO0, GPIO2, GPIO12 (MTDI) and GPIO15 (MTDO) do at reset; automatic bootloader through DTR and RTS.",
+   "resolved": true,
+   "linkNote": "HTTP 200, 33,547 bytes; footer 'Copyright 2016 - 2026, Espressif Systems (Shanghai) Co., Ltd.' Re-opened 2026-11-24 in a second session: HTTP 200, 33,547 bytes, byte-identical (sha256 b2cf6c1fa75c434f...)."
+  },
+  "esp-faq-hardware": {
+   "label": "ESP-FAQ (latest): Hardware design",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html",
+   "kind": "reference",
+   "covers": "GPIO voltage tolerance (#what-is-the-voltage-tolerance-of-gpios-of-esp-chips); notes on configuring ESP32 pins.",
+   "resolved": true,
+   "linkNote": "HTTP 200; anchor id 'what-is-the-voltage-tolerance-of-gpios-of-esp-chips' present; footer 'Copyright 2020 - 2026, Espressif Systems (Shanghai) Co., Ltd..' Re-opened 2026-11-24 in a second session: HTTP 200, 92,152 bytes, byte-identical (sha256 093a3781f32bc158...)."
+  },
+  "ap2112-datasheet": {
+   "label": "AP2112 600mA CMOS LDO regulator with enable, datasheet",
+   "publisher": "Diodes Incorporated",
+   "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+   "kind": "datasheet",
+   "covers": "Output current, absolute maximum and recommended input voltage of the AP2112K-3.3 that the schematic names as U7.",
+   "resolved": true,
+   "linkNote": "HTTP 200, application/pdf, 755,270 bytes, 18 pages; 'Document number: DS39724 Rev. 2 - 2', 'June 2017', '© Diodes Incorporated'. Re-opened 2026-11-24 in a second session: HTTP 200, 755,270 bytes, byte-identical (sha256 ef8d376f2ec356e2...)."
+  },
+  "rt9013-page": {
+   "label": "RT9013 product page",
+   "publisher": "Richtek Technology",
+   "url": "https://www.richtek.com/en/product-specifications/rt90/rt9013",
+   "kind": "product-page",
+   "covers": "Output current and operating voltage range of the RT9013, which the schematic names in brackets beside U7.",
+   "resolved": true,
+   "linkNote": "HTTP 200 after a redirect from https://www.richtek.com/Products/Linear%20Regulators/Single%20Output%20Linear%20Regulator/RT9013?sc_lang=en. Guessed datasheet URLs (DS9013-15/16/17.pdf) returned 404, so only the page text is used. Re-opened 2026-11-24 in a second session: HTTP 200, 40,640 bytes, byte-identical (sha256 9b5e13b6860f9f6a...)."
+  },
+  "lilygo-documentation-repo": {
+   "label": "LilyGO documentation repository (source of the wiki)",
+   "publisher": "LILYGO (Xinyuan-LilyGO) on GitHub",
+   "url": "https://github.com/Xinyuan-LilyGO/documentation",
+   "kind": "repository",
+   "covers": "Licence status of the wiki text and pictures.",
+   "resolved": true,
+   "linkNote": "HTTP 200; root holds README.md, CONTRIBUTING.md and folders but no LICENSE file; README.md (raw, HTTP 200) contains no licence text. Re-opened 2026-11-24 in a second session: HTTP 200; README.md raw HTTP 200, 1,522 bytes, byte-identical (sha256 17eed8ff5175680c...), still no licence text."
+  },
+  "lilygo-shop": {
+   "label": "LilyGO shop page: T-Display",
+   "publisher": "LILYGO",
+   "url": "https://lilygo.cc/products/t-display",
+   "kind": "product-page",
+   "covers": "Nothing: the page refused the script.",
+   "resolved": false,
+   "linkNote": "HTTP 429 Too Many Requests on the single request made (recipe Step 1 expects this). No fact rests on it. Re-opened 2026-11-24 in a second session: HTTP 429 again on the one request made. Still no fact rests on it."
+  }
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "The maker's product name is T-Display, made by LILYGO: a compact ESP32 board with a built-in 1.14 inch ST7789V IPS display.",
+   "value": "T-Display (LILYGO)",
+   "source": "lilygo-wiki-source",
+   "locator": "front matter line 2; Overview, line 15",
+   "quote": "title: T-Display / LILYGO T-Display is a compact ESP32 development board with a built-in **1.14-inch ST7789V IPS TFT LCD** (240 × 135 px)."
+  },
+  {
+   "id": "F2",
+   "claim": "LilyGO's repository and README call the board TTGO T-Display, and the board's front label reads TTGO.",
+   "value": "TTGO T-Display",
+   "source": "t-display-readme",
+   "locator": "README.MD line 1; front photo label in pinmap.jpg",
+   "quote": "# TTGO T-Display"
+  },
+  {
+   "id": "F3",
+   "claim": "LilyGO's pin picture is titled ESP32 TTGO T-Display V1.1, the revision this page models.",
+   "value": "V1.1",
+   "source": "t-display-pinmap",
+   "locator": "caption at the bottom centre of pinmap.jpg",
+   "quote": "ESP32 TTGO T-Display V1.1"
+  },
+  {
+   "id": "F4",
+   "claim": "The back of the board in LilyGO's pin picture prints V1.1, with XY-CP, 9-6-15 and 427137W_Y18.",
+   "value": "Back silkscreen: 'XY-CP', '9-6-15', 'V1.1', '427137W_Y18'",
+   "source": "t-display-pinmap",
+   "locator": "back-view thumbnail, top left of pinmap.jpg (original pixels about x 360 to 580, y 60 to 130)",
+   "quote": "XY-CP / 9-6-15 / V1.1 / 427137W_Y18"
+  },
+  {
+   "id": "F5",
+   "claim": "The wiki's front photo of the board is badged T-Display V1.1 and gives the FCC ID 2ASYE-T-DISPLAY.",
+   "value": "T-Display V1.1; FCC ID: 2ASYE-T-DISPLAY",
+   "source": "t-display-photo",
+   "locator": "header text of t-display-1.jpg",
+   "quote": "T-Display V1.1 / FCC ID: 2ASYE-T-DISPLAY"
+  },
+  {
+   "id": "F6",
+   "claim": "The wiki links the only schematic as the V1.0 schematic, and its version history lists only V1.0.",
+   "value": "Schematic link 'T-Display V1.0 Schematic'; version table: V1.0 only",
+   "source": "lilygo-wiki-source",
+   "locator": "Schematic section line 111; Version History lines 128-132",
+   "quote": "* [T-Display V1.0 Schematic](https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf) / | V1.0 | | Initial release |"
+  },
+  {
+   "id": "F7",
+   "claim": "The schematic is dated 26 June 2019 and its title block gives no title, number or revision.",
+   "value": "Date 2019/6/26; Title, Number, Revision empty",
+   "source": "t-display-schematic",
+   "locator": "title block, bottom right",
+   "quote": "Title Number Revision Size A2 Date: 2019/6/26 Sheet of File: D:\\资料\\ESP32-TFT\\ESP32-TFT.SchDocDrawn By:"
+  },
+  {
+   "id": "F8",
+   "claim": "The wiki page's Dimensions section is empty: no LilyGO text gives the board's size.",
+   "value": "Dimensions section has no content",
+   "source": "lilygo-wiki",
+   "locator": "rendered page, between the Buttons table and the Schematic section",
+   "quote": "Button 2 | GPIO35 Dimensions ​ Schematic ​ T-Display V1.0 Schematic"
+  },
+  {
+   "id": "F9",
+   "claim": "LilyGO's T-Display repository holds the schematic, a 3D model, the pin picture, an Eagle and a KiCad library, test firmware and a copy of TFT_eSPI.",
+   "value": "folders 3d_file, TFT_eSPI, eagle, firmware, image, kicad/TTGO_T_Display, schematic; files LICENSE, README.MD",
+   "source": "t-display-repo",
+   "locator": "repository root listing (branch master)",
+   "quote": "3d_file / TFT_eSPI / eagle / firmware / image / kicad/TTGO_T_Display / schematic / .gitignore / LICENSE / README.MD"
+  },
+  {
+   "id": "F10",
+   "claim": "The main chip is the Espressif ESP32-D0WDQ6, a dual-core LX6 running at up to 240 MHz.",
+   "value": "ESP32-D0WDQ6, dual-core LX6 @ 240 MHz",
+   "source": "lilygo-wiki-source",
+   "locator": "Specifications table, line 74",
+   "quote": "| SOC | ESP32-D0WDQ6, dual-core LX6 @ 240 MHz |"
+  },
+  {
+   "id": "F11",
+   "claim": "Espressif lists the ESP32-D0WDQ6 as a dual-core chip with no flash or PSRAM inside its 6 by 6 mm QFN package, and marks it not recommended for new designs.",
+   "value": "Dual core; chip revision v1.0/v1.1; in-package flash/PSRAM none; QFN 6*6; VDD_SDIO 1.8 V/3.3 V; NRND",
+   "source": "esp32-datasheet",
+   "locator": "Table 1-1 ESP32 Series Comparison, p. 11; cover p. 1",
+   "quote": "ESP32-D0WDQ6 (NRND) | Dual core | v1.0/v1.1 [footnote 5] | — | QFN 6*6 | 1.8 V/3.3 V / ESP32-D0WDQ6 – Not Recommended for New Designs (NRND)"
+  },
+  {
+   "id": "F12",
+   "claim": "On the schematic the main chip is U3, labelled only ESP32, a 48-pin symbol.",
+   "value": "U3 'ESP32', pins 1-48",
+   "source": "t-display-schematic",
+   "locator": "U3 symbol, sheet zone 7B",
+   "quote": "U3 ESP32"
+  },
+  {
+   "id": "F13",
+   "claim": "The ESP32's processor is an Xtensa 32-bit LX6, and the ESP32-D0WDQ6 runs at up to 240 MHz.",
+   "value": "Xtensa 32-bit LX6; 240 MHz max for ESP32-D0WDQ6",
+   "source": "esp32-datasheet",
+   "locator": "Features, CPU and Memory, p. 3; note under Table 4-2, p. 30",
+   "quote": "Xtensa® single-/dual-core 32-bit LX6 microprocessor(s) / ESP32-D0WDQ6 (NRND), and ESP32-D0WDQ6-V3 (NRND) have a maximum CPU frequency of 240 MHz"
+  },
+  {
+   "id": "F14",
+   "claim": "The ESP32 has 520 KB of SRAM and 448 KB of ROM.",
+   "value": "520 KB SRAM; 448 KB ROM; 16 KB SRAM in RTC",
+   "source": "esp32-datasheet",
+   "locator": "Features, CPU and Memory, p. 4",
+   "quote": "• 448 KB ROM / • 520 KB SRAM / • 16 KB SRAM in RTC"
+  },
+  {
+   "id": "F15",
+   "claim": "The board has 4 MB of flash, and LilyGO also lists a 16 MB variant.",
+   "value": "4 MB (QSPI); 16 MB variant available",
+   "source": "lilygo-wiki-source",
+   "locator": "Specifications table, line 75",
+   "quote": "| Flash | 4 MB (QSPI) / 16 MB variant available |"
+  },
+  {
+   "id": "F16",
+   "claim": "The board has no PSRAM.",
+   "value": "PSRAM: none",
+   "source": "lilygo-wiki-source",
+   "locator": "Specifications table, line 76",
+   "quote": "| PSRAM | — |"
+  },
+  {
+   "id": "F17",
+   "claim": "LilyGO's specification picture names the USB serial chip CH9102, offers 4 MB or 16 MB flash, and lists the IO0 and IO35 buttons and battery power detection.",
+   "value": "Serial chip: CH9102; Flash: 4M/16M; Buttons: IO00+IO35; battery power detection",
+   "source": "t-display-spec-image",
+   "locator": "first panel, lines 4 and 5",
+   "quote": "Serial chip: CH9102  Version Optional: Flash: 4M/16M / Onboard functions: Buttons:IO00+IO35, battery power detection"
+  },
+  {
+   "id": "F18",
+   "claim": "LilyGO's README tells Arduino users to select the ESP32 Dev Module board, disable PSRAM and choose 4 MB flash.",
+   "value": "ESP32 Dev Module; PSRAM Disable; Flash Size 4MB",
+   "source": "t-display-readme",
+   "locator": "Quick start, step 4, line 8",
+   "quote": "select the development board  **ESP32 Dev Module**, **select Disable in the PSRAM option**, **select 4MB in the Flash Size option**, Other keep the default"
+  },
+  {
+   "id": "F19",
+   "claim": "The Arduino core for ESP32 also has its own entry for this board, LilyGo T-Display, with 4 MB flash in DIO mode and a 240 MHz default clock.",
+   "value": "lilygo_t_display.name=LilyGo T-Display; variant lilygo_t_display; flash_size 4MB; flash_mode dio; f_cpu 240000000L",
+   "source": "arduino-boards",
+   "locator": "boards.txt lines 6831, 6855, 6858-6861",
+   "quote": "lilygo_t_display.name=LilyGo T-Display / lilygo_t_display.build.variant=lilygo_t_display / lilygo_t_display.build.f_cpu=240000000L / lilygo_t_display.build.flash_size=4MB / lilygo_t_display.build.flash_mode=dio"
+  },
+  {
+   "id": "F20",
+   "claim": "The board has 2.4 GHz Wi-Fi 802.11 b/g/n and Bluetooth 4.2 with Bluetooth LE.",
+   "value": "Wi-Fi 2.4 GHz 802.11 b/g/n; Bluetooth 4.2 + BLE",
+   "source": "lilygo-wiki-source",
+   "locator": "Specifications table, lines 77-78",
+   "quote": "| Wi-Fi | 2.4 GHz 802.11 b/g/n | / | Bluetooth | Bluetooth 4.2 + BLE |"
+  },
+  {
+   "id": "F21",
+   "claim": "Espressif states the ESP32 radio supports 802.11 b/g/n Wi-Fi and Bluetooth v4.2 BR/EDR and Bluetooth LE.",
+   "value": "802.11b/g/n; Bluetooth v4.2 BR/EDR and Bluetooth LE",
+   "source": "esp32-datasheet",
+   "locator": "Features, Wi-Fi and Bluetooth, p. 3",
+   "quote": "• 802.11b/g/n / • Compliant with Bluetooth v4.2 BR/EDR and Bluetooth LE specifications"
+  },
+  {
+   "id": "F22",
+   "claim": "The display is a 1.14 inch ST7789V IPS TFT of 240 by 135 pixels, driven over 4-wire SPI, with the backlight on GPIO4.",
+   "value": "1.14 in ST7789V IPS TFT, 240 x 135 px, 260 PPI, 4-wire SPI, backlight GPIO4",
+   "source": "lilygo-wiki-source",
+   "locator": "Key Features lines 63-64; Specifications lines 79-80",
+   "quote": "- 1.14-inch ST7789V IPS TFT LCD, 240 × 135 px, 260 PPI / - Programmable backlight (GPIO4) / | Display | 1.14-inch ST7789V IPS TFT, 240 × 135 px | / | Display Interface | 4-wire SPI |"
+  },
+  {
+   "id": "F23",
+   "claim": "LilyGO's specification picture gives the display as 135 by 240 pixels at 260 ppi, 4-wire SPI, with a 3.3 V supply and the ST7789 driver.",
+   "value": "135 x 240; 260 ppi; 4-Wire SPI; Working Power Supply 3.3V; Drive ST7789",
+   "source": "t-display-spec-image",
+   "locator": "second panel '1.14 inch ST7789V IPS LCD'",
+   "quote": "Resolution: 135 x 240,  High Density 260 ppi / 4-Wire SPI interface, Working Power Supply: 3.3V / 1.14\" diagonal, Full color TFT Display, Drive: ST7789"
+  },
+  {
+   "id": "F24",
+   "claim": "The chip runs from the board's 3.3 V rail: regulator U7 (AP2112K-3.3V) makes VDD3V3, which feeds the ESP32's VDDA and VDD3P3 supply pins.",
+   "value": "U7 OUT -> VDD3V3 -> U3 pin 1 (VDDA) and pins 3, 4 (VDD3P3)",
+   "source": "t-display-schematic",
+   "locator": "U7 at sheet zone 7D; supply wiring above U3, zone 6A-7A",
+   "quote": "IN 1 GND 2 EN 3 NC 4 OUT 5 U7 AP2112K-3.3V(RT9013) / VDD3V3 / VDDA 1 LIN_IN 2 VDD3P3 3 VDD3P3 4"
+  },
+  {
+   "id": "F25",
+   "claim": "Espressif recommends 3.3 V for the ESP32's supply pins, within 2.3 V (3.0 V for chips with flash inside) to 3.6 V.",
+   "value": "VDDA, VDD3P3_RTC, VDD3P3: min 2.3/3.0, typ 3.3, max 3.6 V; VDD3P3_CPU 1.8 to 3.6 V; supply current at least 0.5 A",
+   "source": "esp32-datasheet",
+   "locator": "Table 5-2 Recommended Power Supply Characteristics and note 2, p. 51",
+   "quote": "VDDA, VDD3P3_RTC, VDD3P3, | VDD_SDIO (3.3 V mode) note 1 | Voltage applied to power supply | pins per power domain | 2.3/3.0 note 2 | 3.3 | 3.6 | V / Chips with no flash or PSRAM in-package: this minimum voltage is 2.3 V"
+  },
+  {
+   "id": "F26",
+   "claim": "Espressif gives the voltage tolerance of its chips' GPIOs as 3.6 V, and asks for a divider above that.",
+   "value": "3.6 V",
+   "source": "esp-faq-hardware",
+   "locator": "entry 'What is the voltage tolerance of GPIOs of ESP chips?' (#what-is-the-voltage-tolerance-of-gpios-of-esp-chips)",
+   "quote": "The voltage tolerance of GPIO is 3.6 V. If the voltage exceeds 3.6 V, please add a voltage divider to protect GPIO pins from damage."
+  },
+  {
+   "id": "F27",
+   "claim": "The board measures 25.19 by 51.485 mm and is 1.01 mm thick, from LilyGO's 3D model; no LilyGO text states a size.",
+   "value": "Board body bounding box: x -25.162 to 0.030, y 0 to 51.485, z -1.01 to 0 (25.19 x 51.485 x 1.01 mm)",
+   "source": "t-display-step",
+   "locator": "component '1' / 'Board' (three solids)",
+   "quote": "Board c=( -12.57,  25.74, -0.51) size=( 25.19 x  51.48 x  1.01) / bbox [-25.162, 0.0, -1.01, 0.03, 51.485, 0.0]"
+  },
+  {
+   "id": "F28",
+   "claim": "The board has one USB-C socket for power and programming.",
+   "value": "1 x USB-C",
+   "source": "lilygo-wiki-source",
+   "locator": "Key Features line 67; Specifications line 83",
+   "quote": "- USB-C for power and programming / | USB | 1 × USB-C |"
+  },
+  {
+   "id": "F29",
+   "claim": "The battery connector is a JST-GH 1.25 mm socket for a single-cell LiPo, and the board has a charging circuit.",
+   "value": "JST-GH 1.25mm, 1S LiPo; battery charging circuit",
+   "source": "lilygo-wiki-source",
+   "locator": "Key Features line 66; Specifications line 82",
+   "quote": "- Battery charging circuit (supports 1S LiPo) / | Battery | JST-GH 1.25mm connector, supports 1S LiPo |"
+  },
+  {
+   "id": "F30",
+   "claim": "LilyGO's specification picture says the board takes USB or LiPo battery power, with a JST GH 1.25 mm connector.",
+   "value": "Support USB/Li-Po Battery Dual Power Supply; JST GH 1.25mm",
+   "source": "t-display-spec-image",
+   "locator": "third panel",
+   "quote": "Support USB/Li-Po Battery Dual Power Supply / JST Connect type: JST GH 1.25mm"
+  },
+  {
+   "id": "F31",
+   "claim": "The wiki gives the board's working voltage as 2.7 V to 4.2 V.",
+   "value": "2.7 V – 4.2 V",
+   "source": "lilygo-wiki-source",
+   "locator": "Specifications table, line 84",
+   "quote": "| Working Voltage | 2.7 V – 4.2 V |"
+  },
+  {
+   "id": "F32",
+   "claim": "Schematic header P4 ('Header 12') carries, from pin 1 to pin 12: +5V, GND, IO27, IO26, IO25, IO33, IO32, IO39, IO38, IO37, IO36, VDD3V3.",
+   "value": "P4: 1 +5V; 2 GND; 3 IO27; 4 IO26; 5 IO25; 6 IO33; 7 IO32; 8 IO39; 9 IO38; 10 IO37; 11 IO36; 12 VDD3V3",
+   "source": "t-display-schematic",
+   "locator": "P4 symbol, sheet zone 6C (read from a rendered crop at zoom 8; each net label sits just left of its wire)",
+   "quote": "P4 Header 12 / 12 11 10 9 8 7 6 5 4 3 2 1 / VDD3V3 IO36 IO37 IO38 IO39 IO32 IO33 IO25 IO26 IO27 GND +5V"
+  },
+  {
+   "id": "F33",
+   "claim": "Schematic header P5 ('Header 12') carries, from pin 1 to pin 12: VDD3V3, GND, GND, IO12, IO13, IO15, IO2, IO17, IO22, IO21, GND, GND.",
+   "value": "P5: 1 VDD3V3; 2 GND; 3 GND; 4 IO12; 5 IO13; 6 IO15; 7 IO2; 8 IO17; 9 IO22; 10 IO21; 11 GND; 12 GND",
+   "source": "t-display-schematic",
+   "locator": "P5 symbol, sheet zone 7C (rendered crop at zoom 8; GND joins pins 2 and 3 by a junction, and pins 11 and 12 by a second GND symbol)",
+   "quote": "P5 Header 12 / 1 2 3 4 5 6 7 8 9 10 11 12 / VDD3V3 GND IO12 IO13 IO15 IO2 IO17 IO22 IO21 GND"
+  },
+  {
+   "id": "F34",
+   "claim": "LilyGO's pin picture shows the display side with the TTGO end at the top and the USB-C socket at the bottom, the GPIO0 button at the lower left, the GPIO35 button at the lower right and RST on the right edge.",
+   "value": "Top: TTGO label end; bottom: USB-C; buttons GPIO0 (left), GPIO35 (right); RST side button on the right edge",
+   "source": "t-display-pinmap",
+   "locator": "centre photo and its labels",
+   "quote": "TTGO / GPIO0 / GPIO35 / RST"
+  },
+  {
+   "id": "F35",
+   "claim": "In the pin picture the left column, top to bottom, is GND, GND, 21, 22, 17, 2, 15, 13, 12, GND, GND, 3V3; matched net for net with F33, these are P5 pins 12 down to 1.",
+   "value": "Left column = P5, pin 12 at the top (TTGO end), pin 1 at the bottom (USB end)",
+   "source": "t-display-pinmap",
+   "locator": "left label column, grey 'Name' boxes, rows 1-12 from the top",
+   "quote": "GND / GND / 21 / 22 / 17 / 2 / 15 / 13 / 12 / GND / GND / 3V3"
+  },
+  {
+   "id": "F36",
+   "claim": "In the pin picture the right column, top to bottom, is 3V3, SVP, 37, 38, SVN, 32, 33, 25, 26, 27, GND, 5V; matched net for net with F32, these are P4 pins 12 down to 1.",
+   "value": "Right column = P4, pin 12 at the top (TTGO end), pin 1 at the bottom (USB end)",
+   "source": "t-display-pinmap",
+   "locator": "right label column, grey 'Name' boxes, rows 1-12 from the top",
+   "quote": "3V3 / SVP / 37 / 38 / SVN / 32 / 33 / 25 / 26 / 27 / GND / 5V"
+  },
+  {
+   "id": "F37",
+   "claim": "The board prints the left row, from the TTGO end, as G, G, 21, 22, 17, 2, 15, 13, 12, G, G, 3V.",
+   "value": "G; G; 21; 22; 17; 2; 15; 13; 12; G; G; 3V",
+   "source": "t-display-pinmap",
+   "locator": "front photo in pinmap.jpg, silkscreen beside the left row (also legible in t-display-1.jpg)",
+   "quote": "G / G / 21 / 22 / 17 / 2 / 15 / 13 / 12 / G / G / 3V"
+  },
+  {
+   "id": "F38",
+   "claim": "The board prints the right row, from the TTGO end, as 3V, 36, 37, 38, 39, 32, 33, 25, 26, 27, G, 5V.",
+   "value": "3V; 36; 37; 38; 39; 32; 33; 25; 26; 27; G; 5V",
+   "source": "t-display-pinmap",
+   "locator": "front photo in pinmap.jpg, silkscreen beside the right row (also legible in t-display-1.jpg)",
+   "quote": "3V / 36 / 37 / 38 / 39 / 32 / 33 / 25 / 26 / 27 / G / 5V"
+  },
+  {
+   "id": "F39",
+   "claim": "The picture's legend names the box colours: grey Name, black GND, pink GPIO, purple I2C, red BAT, green ADC, lilac DAC, blue SPI, salmon Touch.",
+   "value": "Name, GND, GPIO, I2C, Other, BAT, ADC, DAC, SPI, Touch",
+   "source": "t-display-pinmap",
+   "locator": "legend, bottom right",
+   "quote": "Name / GND / GPIO / I2C / Other / BAT / ADC / DAC / SPI / Touch"
+  },
+  {
+   "id": "F40",
+   "claim": "P4 pin 1 (right column, row 12 from the TTGO end): LilyGO names it 5V, and the board prints 5V.",
+   "value": "name 5V; no further function boxes; printed 5V",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 12 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "5V || silk: 5V"
+  },
+  {
+   "id": "F41",
+   "claim": "P4 pin 2 (right column, row 11 from the TTGO end): LilyGO names it GND, and the board prints G.",
+   "value": "name GND; no further function boxes; printed G",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 11 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "GND || silk: G"
+  },
+  {
+   "id": "F42",
+   "claim": "P4 pin 3 (right column, row 10 from the TTGO end): LilyGO names it 27, lists GPIO27, ADC17, TOUCH7, and the board prints 27.",
+   "value": "name 27; functions GPIO27, ADC17, TOUCH7; printed 27",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 10 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "27 | GPIO27 | ADC17 | TOUCH7 || silk: 27"
+  },
+  {
+   "id": "F43",
+   "claim": "P4 pin 4 (right column, row 9 from the TTGO end): LilyGO names it 26, lists GPIO26, ADC19, DAC2, and the board prints 26.",
+   "value": "name 26; functions GPIO26, ADC19, DAC2; printed 26",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 9 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "26 | GPIO26 | ADC19 | DAC2 || silk: 26"
+  },
+  {
+   "id": "F44",
+   "claim": "P4 pin 5 (right column, row 8 from the TTGO end): LilyGO names it 25, lists GPIO25, ADC18, DAC1, and the board prints 25.",
+   "value": "name 25; functions GPIO25, ADC18, DAC1; printed 25",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 8 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "25 | GPIO25 | ADC18 | DAC1 || silk: 25"
+  },
+  {
+   "id": "F45",
+   "claim": "P4 pin 6 (right column, row 7 from the TTGO end): LilyGO names it 33, lists GPIO33, ADC5, TOUCH8, and the board prints 33.",
+   "value": "name 33; functions GPIO33, ADC5, TOUCH8; printed 33",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 7 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "33 | GPIO33 | ADC5 | TOUCH8 || silk: 33"
+  },
+  {
+   "id": "F46",
+   "claim": "P4 pin 7 (right column, row 6 from the TTGO end): LilyGO names it 32, lists GPIO32, ADC4, TOUCH9, and the board prints 32.",
+   "value": "name 32; functions GPIO32, ADC4, TOUCH9; printed 32",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 6 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "32 | GPIO32 | ADC4 | TOUCH9 || silk: 32"
+  },
+  {
+   "id": "F47",
+   "claim": "P4 pin 8 (right column, row 5 from the TTGO end): LilyGO names it SVN, lists GPIO39, ADC3, and the board prints 39.",
+   "value": "name SVN; functions GPIO39, ADC3; printed 39",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 5 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "SVN | GPIO39 | ADC3 || silk: 39"
+  },
+  {
+   "id": "F48",
+   "claim": "P4 pin 9 (right column, row 4 from the TTGO end): LilyGO names it 38, lists GPIO38, and the board prints 38.",
+   "value": "name 38; functions GPIO38; printed 38",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 4 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "38 | GPIO38 || silk: 38"
+  },
+  {
+   "id": "F49",
+   "claim": "P4 pin 10 (right column, row 3 from the TTGO end): LilyGO names it 37, lists GPIO37, and the board prints 37.",
+   "value": "name 37; functions GPIO37; printed 37",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 3 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "37 | GPIO37 || silk: 37"
+  },
+  {
+   "id": "F50",
+   "claim": "P4 pin 11 (right column, row 2 from the TTGO end): LilyGO names it SVP, lists GPIO36, ADC0, and the board prints 36.",
+   "value": "name SVP; functions GPIO36, ADC0; printed 36",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 2 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "SVP | GPIO36 | ADC0 || silk: 36"
+  },
+  {
+   "id": "F51",
+   "claim": "P4 pin 12 (right column, row 1 from the TTGO end): LilyGO names it 3V3, and the board prints 3V.",
+   "value": "name 3V3; no further function boxes; printed 3V",
+   "source": "t-display-pinmap",
+   "locator": "right label column, row 1 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "3V3 || silk: 3V"
+  },
+  {
+   "id": "F52",
+   "claim": "P5 pin 1 (left column, row 12 from the TTGO end): LilyGO names it 3V3, and the board prints 3V.",
+   "value": "name 3V3; no further function boxes; printed 3V",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 12 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "3V3 || silk: 3V"
+  },
+  {
+   "id": "F53",
+   "claim": "P5 pin 2 (left column, row 11 from the TTGO end): LilyGO names it GND, and the board prints G.",
+   "value": "name GND; no further function boxes; printed G",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 11 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "GND || silk: G"
+  },
+  {
+   "id": "F54",
+   "claim": "P5 pin 3 (left column, row 10 from the TTGO end): LilyGO names it GND, and the board prints G.",
+   "value": "name GND; no further function boxes; printed G",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 10 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "GND || silk: G"
+  },
+  {
+   "id": "F55",
+   "claim": "P5 pin 4 (left column, row 9 from the TTGO end): LilyGO names it 12, lists GPIO12, ADC15, TOUCH5, and the board prints 12.",
+   "value": "name 12; functions GPIO12, ADC15, TOUCH5; printed 12",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 9 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "TOUCH5 | ADC15 | GPIO12 | 12 || silk: 12"
+  },
+  {
+   "id": "F56",
+   "claim": "P5 pin 5 (left column, row 8 from the TTGO end): LilyGO names it 13, lists GPIO13, ADC14, TOUCH4, and the board prints 13.",
+   "value": "name 13; functions GPIO13, ADC14, TOUCH4; printed 13",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 8 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "TOUCH4 | ADC14 | GPIO13 | 13 || silk: 13"
+  },
+  {
+   "id": "F57",
+   "claim": "P5 pin 6 (left column, row 7 from the TTGO end): LilyGO names it 15, lists GPIO15, ADC13, TOUCH3, and the board prints 15.",
+   "value": "name 15; functions GPIO15, ADC13, TOUCH3; printed 15",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 7 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "TOUCH3 | ADC13 | GPIO15 | 15 || silk: 15"
+  },
+  {
+   "id": "F58",
+   "claim": "P5 pin 7 (left column, row 6 from the TTGO end): LilyGO names it 2, lists GPIO2, ADC12, TOUCH2, and the board prints 2.",
+   "value": "name 2; functions GPIO2, ADC12, TOUCH2; printed 2",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 6 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "TOUCH2 | ADC12 | GPIO2 | 2 || silk: 2"
+  },
+  {
+   "id": "F59",
+   "claim": "P5 pin 8 (left column, row 5 from the TTGO end): LilyGO names it 17, and the board prints 17.",
+   "value": "name 17; no further function boxes; printed 17",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 5 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "17 || silk: 17"
+  },
+  {
+   "id": "F60",
+   "claim": "P5 pin 9 (left column, row 4 from the TTGO end): LilyGO names it 22, lists Wire_SCL, and the board prints 22.",
+   "value": "name 22; functions Wire_SCL; printed 22",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 4 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "Wire_SCL | 22 || silk: 22"
+  },
+  {
+   "id": "F61",
+   "claim": "P5 pin 10 (left column, row 3 from the TTGO end): LilyGO names it 21, lists Wire_SDA, and the board prints 21.",
+   "value": "name 21; functions Wire_SDA; printed 21",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 3 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "Wire_SDA | 21 || silk: 21"
+  },
+  {
+   "id": "F62",
+   "claim": "P5 pin 11 (left column, row 2 from the TTGO end): LilyGO names it GND, and the board prints G.",
+   "value": "name GND; no further function boxes; printed G",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 2 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "GND || silk: G"
+  },
+  {
+   "id": "F63",
+   "claim": "P5 pin 12 (left column, row 1 from the TTGO end): LilyGO names it GND, and the board prints G.",
+   "value": "name GND; no further function boxes; printed G",
+   "source": "t-display-pinmap",
+   "locator": "left label column, row 1 from the top; silkscreen beside the same hole in the front photo",
+   "quote": "GND || silk: G"
+  },
+  {
+   "id": "F64",
+   "claim": "In the Arduino core the default serial pins are TX 1 and RX 3.",
+   "value": "TX = 1; RX = 3",
+   "source": "arduino-variant",
+   "locator": "lines 12-13",
+   "quote": "static const uint8_t TX = 1; / static const uint8_t RX = 3;"
+  },
+  {
+   "id": "F65",
+   "claim": "In the Arduino core the default I2C pins are SDA 21 and SCL 22.",
+   "value": "SDA = 21; SCL = 22",
+   "source": "arduino-variant",
+   "locator": "lines 15-16",
+   "quote": "static const uint8_t SDA = 21; / static const uint8_t SCL = 22;"
+  },
+  {
+   "id": "F66",
+   "claim": "In the Arduino core the default SPI pins are SS 5, MOSI 23, MISO 19 and SCK 18.",
+   "value": "SS = 5; MOSI = 23; MISO = 19; SCK = 18",
+   "source": "arduino-variant",
+   "locator": "lines 18-21",
+   "quote": "static const uint8_t SS = 5; / static const uint8_t MOSI = 23; / static const uint8_t MISO = 19; / static const uint8_t SCK = 18;"
+  },
+  {
+   "id": "F67",
+   "claim": "The core names analog inputs A0 36, A3 39, A4 32, A5 33, A6 34, A7 35, A10 4, A11 0, A12 2, A13 15, A14 13, A15 12, A16 14, A17 27, A18 25 and A19 26, and gives 37 and 38 no A name.",
+   "value": "A0=36, A3=39, A4=32, A5=33, A6=34, A7=35, A10=4, A11=0, A12=2, A13=15, A14=13, A15=12, A16=14, A17=27, A18=25, A19=26; no A1, A2, A8, A9",
+   "source": "arduino-variant",
+   "locator": "lines 23-38",
+   "quote": "static const uint8_t A0 = 36; / static const uint8_t A3 = 39; / static const uint8_t A4 = 32; / ... / static const uint8_t A12 = 2; / ... / static const uint8_t A19 = 26;"
+  },
+  {
+   "id": "F68",
+   "claim": "The core names touch inputs T0 4, T1 0, T2 2, T3 15, T4 13, T5 12, T6 14, T7 27, T8 33 and T9 32.",
+   "value": "T0=4, T1=0, T2=2, T3=15, T4=13, T5=12, T6=14, T7=27, T8=33, T9=32",
+   "source": "arduino-variant",
+   "locator": "lines 40-49",
+   "quote": "static const uint8_t T0 = 4; / ... / static const uint8_t T8 = 33; / static const uint8_t T9 = 32;"
+  },
+  {
+   "id": "F69",
+   "claim": "The core names the two DAC outputs DAC1 25 and DAC2 26.",
+   "value": "DAC1 = 25; DAC2 = 26",
+   "source": "arduino-variant",
+   "locator": "lines 51-52",
+   "quote": "static const uint8_t DAC1 = 25; / static const uint8_t DAC2 = 26;"
+  },
+  {
+   "id": "F70",
+   "claim": "The core names the battery reading pin VBAT, GPIO34, also as BAT_VOLT_PIN.",
+   "value": "VBAT = 34; BAT_VOLT_PIN = VBAT",
+   "source": "arduino-variant",
+   "locator": "lines 54-55",
+   "quote": "static const uint8_t VBAT = 34; / #define BAT_VOLT_PIN VBAT"
+  },
+  {
+   "id": "F71",
+   "claim": "The core names the buttons RIGHT_BUTTON (GPIO35) and LEFT_BUTTON (GPIO0) and defines no LED_BUILTIN.",
+   "value": "RIGHT_BUTTON = 35; LEFT_BUTTON = 0; no LED_BUILTIN in the file",
+   "source": "arduino-variant",
+   "locator": "lines 57-60 (whole file read, 60 lines)",
+   "quote": "static const uint8_t RIGHT_BUTTON = 35; / static const uint8_t LEFT_BUTTON = 0; / #endif /* Pins_Arduino_h */"
+  },
+  {
+   "id": "F72",
+   "claim": "The core records the board's USB IDs as vendor 0x1A86 and product 0x55D4, manufacturer Lilygo.",
+   "value": "USB_VID 0x1A86; USB_PID 0x55D4; USB_MANUFACTURER \"Lilygo\"; USB_PRODUCT \"T-Display\"",
+   "source": "arduino-variant",
+   "locator": "lines 6-9",
+   "quote": "#define USB_VID          0x1A86 / #define USB_PID          0x55D4 / #define USB_MANUFACTURER \"Lilygo\" / #define USB_PRODUCT      \"T-Display\""
+  },
+  {
+   "id": "F73",
+   "claim": "The generic ESP32 Dev Module board that LilyGO's README names uses the same default pins: TX 1, RX 3, SDA 21, SCL 22, SS 5, MOSI 23, MISO 19, SCK 18.",
+   "value": "TX 1; RX 3; SDA 21; SCL 22; SS 5; MOSI 23; MISO 19; SCK 18",
+   "source": "arduino-generic-variant",
+   "locator": "lines 6-15",
+   "quote": "static const uint8_t TX = 1; / static const uint8_t RX = 3; / static const uint8_t SDA = 21; / static const uint8_t SCL = 22; / static const uint8_t SS = 5; / static const uint8_t MOSI = 23; / static const uint8_t MISO = 19; / static const uint8_t SCK = 18;"
+  },
+  {
+   "id": "F74",
+   "claim": "LilyGO's README pin table puts the display on MOSI 19, SCLK 18, CS 5, DC 16, RST 23 and backlight 4, I2C on SDA 21 and SCL 22, the battery reading on 34, buttons on 35 and 0, and ADC power on 14.",
+   "value": "TFT_MISO N/A; TFT_MOSI 19; TFT_SCLK 18; TFT_CS 5; TFT_DC 16; TFT_RST 23; TFT_BL 4; I2C_SDA 21; I2C_SCL 22; ADC_IN 34; BUTTON1 35; BUTTON2 0; ADC Power 14",
+   "source": "t-display-readme",
+   "locator": "Pinout table, lines 28-44 (column header 'V18')",
+   "quote": "| TFT_MOSI   | 19     | / | TFT_SCLK   | 18     | / | TFT_CS     | 5      | / | TFT_DC     | 16     | / | TFT_RST    | 23     | / | TFT_BL     | 4      | / | I2C_SDA    | 21     | / | I2C_SCL    | 22     | / | ADC_IN     | 34     | / | BUTTON1    | 35     | / | BUTTON2    | 0      | / | ADC Power  | 14     |"
+  },
+  {
+   "id": "F75",
+   "claim": "The wiki's display table gives MOSI GPIO19, SCK GPIO18, CS GPIO5, DC GPIO16, RST GPIO23 and BL GPIO4.",
+   "value": "MOSI 19, SCK 18, CS 5, DC 16, RST 23, BL 4",
+   "source": "lilygo-wiki-source",
+   "locator": "Display (ST7789V) table, lines 94-96",
+   "quote": "| ESP32    | GPIO19 | GPIO18 | GPIO5  | GPIO16 | GPIO23 | GPIO4  |"
+  },
+  {
+   "id": "F76",
+   "claim": "The wiki's button table gives Button 1 as GPIO0 and Button 2 as GPIO35.",
+   "value": "Button 1 GPIO0; Button 2 GPIO35",
+   "source": "lilygo-wiki-source",
+   "locator": "Buttons table, lines 100-103",
+   "quote": "| Button 1  | GPIO0  | / | Button 2  | GPIO35 |"
+  },
+  {
+   "id": "F77",
+   "claim": "The pin picture lists the ST7789V display pins as MOSI 19, SCLK 18, CS 5, DC 16, RST 23 and BL 4.",
+   "value": "MOSI 19; SCLK 18; CS 5; DC 16; RST 23; BL 4",
+   "source": "t-display-pinmap",
+   "locator": "display callout, lower left",
+   "quote": "ST7789V / MOSI 19 / SCLK 18 / CS 5 / DC 16 / RST 23 / BL 4"
+  },
+  {
+   "id": "F78",
+   "claim": "On the schematic the display connector P1 (ST7789) takes SDA from IO19, SCL from IO18, RS from IO16, RESET from IO23 and CS from IO5, each with a 10K pull-up to V3V, and its VDD and LEDA come from VDD3V3.",
+   "value": "P1 pins: 3 SDA=IO19, 4 SCL=IO18, 5 RS=IO16, 6 RESET=IO23, 7 CS=IO5, 8/13 GND, 10 VDD=VDD3V3, 11 LEDK, 12 LEDA=VDD3V3, 1/2/9 NC; pull-ups R8-R12 10K to V3V",
+   "source": "t-display-schematic",
+   "locator": "P1 symbol, sheet zone 3B (rendered crop)",
+   "quote": "NC 1 NC 2 SDA 3 SCL 4 RS 5 RESET 6 CS 7 GND 8 NC 9 VDD 10 LEDK 11 LEDA 12 GND 13 P1 ST7789 / R8 10K R9 10K R10 10K R11 10K R12 10K / IO19 IO18 IO16 IO23 IO5 / V3V"
+  },
+  {
+   "id": "F79",
+   "claim": "GPIO4 switches the display backlight: IO4 drives transistor Q0 (S8050) through R52 1K, and Q0 pulls the display's LEDK low through R20 20R.",
+   "value": "IO4 -> R52 1K -> Q0 S8050 base, with R53 100K from IO4 (the GPIO side of R52) to GND (F144); Q0 collector -> R20 20R -> P1 LEDK; emitter to GND",
+   "source": "t-display-schematic",
+   "locator": "below P1, sheet zone 3C (rendered crop)",
+   "quote": "R20 20R / Q0 S8050 / R52 1K / R53 100K / IO4 / LEDK"
+  },
+  {
+   "id": "F80",
+   "claim": "On the schematic the ESP32's VDET_1/IO34 pin is the BAT_ADC net, VDET_2/IO35 is KEY1, and MTMS/IO14 is PWR_EN.",
+   "value": "U3 pin 10 IO34 = BAT_ADC; pin 11 IO35 = KEY1; pin 17 IO14 = PWR_EN",
+   "source": "t-display-schematic",
+   "locator": "U3 symbol pins 10, 11 and 17 (rendered crop)",
+   "quote": "VDET_1/IO34 10 BAT_ADC / VDET_2/IO35 11 KEY1 / MTMS/IO14 17 PWR_EN"
+  },
+  {
+   "id": "F81",
+   "claim": "BAT_ADC is the middle of a 100K/100K divider from the BAT net to ground (R6, R7, both 1%), with C22 10nF.",
+   "value": "BAT -> R6 100K 1% -> BAT_ADC -> R7 100K 1% -> GND; C22 10nF across R7",
+   "source": "t-display-schematic",
+   "locator": "divider at sheet zone 2B (rendered crop)",
+   "quote": "R6 100K%1 / BAT / BAT_ADC / C22 10nF / R7 100K%1 / GND"
+  },
+  {
+   "id": "F82",
+   "claim": "IO14 (PWR_EN) or USB power (VBUS), each through a 1N4148 diode, turns on Q3, which switches on Q4 (connects BAT to the +5V rail) and Q6 (connects VDD3V3 to the V3V rail).",
+   "value": "PWR_EN -> D6 1N4148, VBUS -> D1 1N4148 -> R25 10K -> Q3 PMBT3904 base; Q3 collector -> R26 1K -> gates of Q4 SI2301 (BAT side) and Q6 SI2301 (between V3V and VDD3V3); R28 100K gate pull",
+   "source": "t-display-schematic",
+   "locator": "power switching block, sheet zone 7C-8D (rendered crop)",
+   "quote": "VBUS / PWR_EN / D1 1N4148 / D6 1N4148 / R25 10K / Q3 PMBT3904 / R26 1K / Q4 SI2301 / BAT / R28 100K / Q6 SI2301 / V3V / VDD3V3"
+  },
+  {
+   "id": "F83",
+   "claim": "Button S1 shorts IO0 to ground, button S2 shorts KEY1 (IO35, with a 100K pull-up R1 to VDD3V3) to ground, and button S3 shorts CHIP_PU (reset, R5 100K pull-up, C23 1uF) to ground.",
+   "value": "S1 SW-PB: IO0 to GND (C3 100nF); S2 SW-PB: KEY1 to GND (C11 100nF), R1 100K to VDD3V3; S3 SW-PB: CHIP_PU to GND, R5 100K to VDD3V3, C23 1uF/6.3V",
+   "source": "t-display-schematic",
+   "locator": "button blocks, sheet zone 1A-1B (rendered crop)",
+   "quote": "IO0 / S1 SW-PB / C3 100nF / KEY1 / S2 SW-PB / C11 100nF / R1 100K / VDD3V3 / CHIP_PU / S3 SW-PB / R5 100K / C23 1uF/6.3V"
+  },
+  {
+   "id": "F84",
+   "claim": "The USB chip's DTR and RTS lines drive CHIP_PU and IO0 through transistors Q1 and Q2 (PMBT3904), so uploads reset the board into its bootloader without pressing a button.",
+   "value": "Q1 collector -> CHIP_PU; Q2 collector -> IO0; bases via R15 10K (DTR) and R19 10K (RTS), emitters cross-connected",
+   "source": "t-display-schematic",
+   "locator": "auto-program block, sheet zone 1B-1C (rendered crop)",
+   "quote": "CHIP_PU / Q1 PMBT3904 / R15 10K / DTR / Q2 PMBT3904 / R19 10K / RTS / IO0"
+  },
+  {
+   "id": "F85",
+   "claim": "Espressif states that esptool enters the bootloader by driving the USB serial chip's DTR and RTS lines, which are connected to GPIO0 and EN (CHIP_PU).",
+   "value": "DTR/RTS -> GPIO0 and EN",
+   "source": "esptool-boot-mode",
+   "locator": "Automatic Bootloader",
+   "quote": "esptool resets ESP32 automatically by asserting DTR and RTS control lines of the USB to serial converter chip, i.e., FTDI, CP210x, or CH340x. The DTR and RTS control lines are in turn connected to GPIO0 and EN ( CHIP_PU ) pins of ESP32"
+  },
+  {
+   "id": "F86",
+   "claim": "The V1.0 schematic's USB serial chip is U4, typed CP2014, a 24-pin part whose TXD and RXD reach the ESP32's U0RXD and U0TXD through 33R resistors and whose VIO, REGIN and VDD pins sit on V3V.",
+   "value": "U4 'CP2014': VBUS pin 8, D- 4, D+ 3 (R21, R22 33R), TXD 21 -> R23 33R, RXD 20 -> R24 33R, DTR 23, RTS 19; VIO 5, REGIN 7, VDD 6 on V3V",
+   "source": "t-display-schematic",
+   "locator": "'USB转串口' block, sheet zone 4C (rendered crop)",
+   "quote": "USB转串口 / VIO 5 REGIN 7 VDD 6 GND 2 VBUS 8 D- 4 D+ 3 / TXD 21 / RXD 20 / U4 CP2014 / R23 33R / R24 33R / U0TXD U0RXD / V3V"
+  },
+  {
+   "id": "F87",
+   "claim": "LilyGO's README links USB drivers for both WCH CH34x/CH343 chips and Silicon Labs CP21xx chips.",
+   "value": "CHxxx (WCH) and CP21xx (Silicon Labs) driver links",
+   "source": "t-display-readme",
+   "locator": "Quick start step 1, line 5",
+   "quote": "**Install USB driver**, [CHxxx Series MAC driver](http://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html) , [CHxxx Series Windows driver](http://www.wch-ic.com/downloads/CH343SER_ZIP.html),[CP21xx Series driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads)"
+  },
+  {
+   "id": "F88",
+   "claim": "IO21 and IO22, the default I2C pins, each have a 10K pull-up to VDD3V3 on the board (R42, R44).",
+   "value": "R42 10K: IO21 to VDD3V3; R44 10K: IO22 to VDD3V3",
+   "source": "t-display-schematic",
+   "locator": "top right, sheet zone 8A (rendered crop)",
+   "quote": "R42 10K / R44 10K / IO21 / IO22 / VDD3V3"
+  },
+  {
+   "id": "F89",
+   "claim": "On the board a 270 pF capacitor C49 joins IO36 to IO37, and a 270 pF capacitor C32 joins IO38 to IO39.",
+   "value": "C49 270pF between IO36 and IO37; C32 270pF between IO38 and IO39",
+   "source": "t-display-schematic",
+   "locator": "left of U3, sheet zone 6B (rendered crop at zoom 10)",
+   "quote": "C49 270pF / C32 270pF / IO36 IO37 IO38 IO39"
+  },
+  {
+   "id": "F90",
+   "claim": "The flash chip U2 (W25Q32) is wired to the ESP32's flash pins, and its VCC pin takes the chip's VDD_SDIO output.",
+   "value": "U2 W25Q32: CS=SCS/CMD, DO=SDO/SD0, WP=SWP/SD3, HOLD=SHD/SD2, CLK=SCK/CLK, DI=SDI/SD1, VCC pin 8 = VDD_SDIO (C18 100nF)",
+   "source": "t-display-schematic",
+   "locator": "U2 symbol, sheet zone 3A-3B",
+   "quote": "CS 1 DO 2 WP 3 GND 4 VCC 8 HOLD 7 CLK 6 DI/1O0 5 U2 W25Q32 / VDD_SDIO / C18 100nF"
+  },
+  {
+   "id": "F91",
+   "claim": "The +5V rail is fed from USB VBUS through diode D2 (1N5819) and from the battery VBAT (marked 3.7 V to 4.2 V) through transistor Q5 (SI2307); it feeds regulator U7, and P4 pin 1 (the 5V pin) is on it.",
+   "value": "VBUS -> D2 IN5819 -> +5V; VBAT (3.7V~~4.2V) -> Q5 SI2307 -> +5V; +5V -> U7 IN (R33 100K to EN); P4 pin 1 = +5V",
+   "source": "t-display-schematic",
+   "locator": "power input block, sheet zone 5D-6D (rendered crop)",
+   "quote": "VBAT / (3.7V~~4.2V) / Q5 SI2307 / +5V / D2 IN5819 / VBUS / R34 100K"
+  },
+  {
+   "id": "F92",
+   "claim": "The 3.3 V regulator U7 is an AP2112K-3.3V, with RT9013 named in brackets as the alternative part.",
+   "value": "U7 AP2112K-3.3V (RT9013)",
+   "source": "t-display-schematic",
+   "locator": "U7 symbol, sheet zone 7D",
+   "quote": "U7 AP2112K-3.3V(RT9013)"
+  },
+  {
+   "id": "F93",
+   "claim": "The charger U6 (TP4054) takes VCC from USB VBUS and its BAT pin feeds VBAT; its CHRG pin drives the red LED1 through R29 2K and its PROG pin has R35 2K; the battery socket P2 takes VBAT on pin 1 through R31 and ground on pin 2.",
+   "value": "U6 TP4054: VCC=VBUS, BAT -> VBAT, CHRG -> LED1 Red via R29 2K, PROG -> R35 2K to GND; P2 pin 1 = VBAT via R31 (labelled 'FASU'), pin 2 = GND; E3 0603ESDA-MLP across P2",
+   "source": "t-display-schematic",
+   "locator": "'锂电池充电电路' block, sheet zone 2D-4D (rendered crop)",
+   "quote": "CHRG 1 GND 2 PROG 5 BAT 3 VCC 4 U6 TP4054 / LED1 Red / R29 2K / R35 2K / R31 FASU / 1 2 P2 锂电池"
+  },
+  {
+   "id": "F94",
+   "claim": "The USB-C socket U5 (TYPEY-C) brings VBUS and D+/D- to the board; its A5 CC pin goes to the CC1 net with a 5.1K resistor (R30) to ground, and B5, labelled VCONN, is left unconnected.",
+   "value": "U5 'TYPEY-C': A4/A9/B4/B9 VBUS; A6/B6 D+; A7/B7 D-; A5 CC -> CC1 (R30 5.1K to GND); B8 SBU2 -> CC1; B5 VCONN no connection; A8 SBU1 no connection",
+   "source": "t-display-schematic",
+   "locator": "U5 symbol, sheet zone 1C (rendered crop)",
+   "quote": "A5 CC / B5 VCONN / B8 SBU2 / CC1 / R30 5.1K / U5 TYPEY-C"
+  },
+  {
+   "id": "F95",
+   "claim": "The ESP32's radio pin LIN_IN reaches an antenna symbol XX1, labelled TIANX, through L3, C19 and L2.",
+   "value": "XX1 'TIANX' -> L2 0R -> C19 1.0pF -> L3 2.0nH -> U3 pin 2 LIN_IN (C20, C21 marked NC)",
+   "source": "t-display-schematic",
+   "locator": "RF block, sheet zone 5B",
+   "quote": "XX1 TIANX / L2 0R / C19 1.0pF / L3 2.0nH / C20 NC / C21 NC"
+  },
+  {
+   "id": "F96",
+   "claim": "The chip's clock comes from a 40 MHz crystal, U1.",
+   "value": "U1 40MHZ",
+   "source": "t-display-schematic",
+   "locator": "U1 symbol, sheet zone 3A",
+   "quote": "XOUT 3 GND 4 XIN 1 GND 2 U1 40MHZ"
+  },
+  {
+   "id": "F97",
+   "claim": "GPIO34 to GPIO39 are input-only: they have no output driver and no internal pull-up or pull-down.",
+   "value": "GPIO34-39 input-only",
+   "source": "esp32-datasheet",
+   "locator": "Table 6-1 Notes on ESP32 Pin Lists, note 2, p. 61",
+   "quote": "GPIO pins 34-39 are input-only. These pins do not feature an output driver or internal pull- up/pull-down circuitry. The pin names are: SENSOR_VP (GPIO36), SENSOR_CAPP (GPIO37), SENSOR_CAPN (GPIO38), SENSOR_VN (GPIO39), VDET_1 (GPIO34), VDET_2 (GPIO35)."
+  },
+  {
+   "id": "F98",
+   "claim": "Espressif lists GPIO36, 37, 38 and 39 as analog inputs ADC1_CH0, ADC1_CH1, ADC1_CH2 and ADC1_CH3.",
+   "value": "GPIO36 ADC1_CH0; GPIO37 ADC1_CH1; GPIO38 ADC1_CH2; GPIO39 ADC1_CH3",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pins 5-8, p. 14",
+   "quote": "SENSOR_VP | 5 | I | GPIO36, | ADC1_CH0, | RTC_GPIO0 | SENSOR_CAPP | 6 | I | GPIO37, | ADC1_CH1, | RTC_GPIO1 | SENSOR_CAPN | 7 | I | GPIO38, | ADC1_CH2, | RTC_GPIO2 | SENSOR_VN | 8 | I | GPIO39, | ADC1_CH3, | RTC_GPIO3"
+  },
+  {
+   "id": "F99",
+   "claim": "GPIO2, 12, 13, 15, 25, 26 and 27 are on the second ADC (ADC2); GPIO32 and 33 are on ADC1.",
+   "value": "ADC2: GPIO2 CH2, GPIO15 CH3, GPIO13 CH4, GPIO12 CH5, GPIO27 CH7, GPIO25 CH8, GPIO26 CH9; ADC1: GPIO32 CH4, GPIO33 CH5",
+   "source": "esp32-datasheet",
+   "locator": "Table 2-1 Pin Overview, pp. 14-15",
+   "quote": "GPIO25, | ADC2_CH8 / GPIO26, | ADC2_CH9 / GPIO27, | ADC2_CH7 / GPIO12, | ADC2_CH5 / GPIO13, | ADC2_CH4 / GPIO15, | ADC2_CH3 / GPIO2, | ADC2_CH2 / GPIO32, | ADC1_CH4 / GPIO33, | ADC1_CH5"
+  },
+  {
+   "id": "F100",
+   "claim": "ADC2 pins cannot be used while Wi-Fi is in use.",
+   "value": "ADC2 unusable with Wi-Fi",
+   "source": "idf-gpio",
+   "locator": "GPIO Summary, Note list, item 'ADC2'",
+   "quote": "ADC2: ADC2 pins cannot be used when Wi-Fi is used. So, if you are having trouble getting the value from an ADC2 GPIO while using Wi-Fi, you may consider using an ADC1 GPIO instead"
+  },
+  {
+   "id": "F101",
+   "claim": "Espressif's ADC driver page states that ADC2 is also used by Wi-Fi.",
+   "value": "ADC2 shared with Wi-Fi",
+   "source": "idf-adc-oneshot",
+   "locator": "Hardware Limitations",
+   "quote": "ADC2 is also used by Wi-Fi. adc_oneshot_read() has provided protection between the Wi-Fi driver and ADC oneshot mode driver."
+  },
+  {
+   "id": "F102",
+   "claim": "With the widest setting the ESP32's ADC measures 150 mV to 2450 mV, to within 60 mV after calibration.",
+   "value": "Atten = 3: 150 to 2450 mV, total error -60 to +60 mV",
+   "source": "esp32-datasheet",
+   "locator": "Table 4-4 ADC Calibration Results, p. 44",
+   "quote": "Atten = 3, effective measurement range of 150 ∼2450 mV | –60 | 60 | mV"
+  },
+  {
+   "id": "F103",
+   "claim": "The ESP32 reads five strapping pins at reset: GPIO0 (pulled up), GPIO2 (pulled down), MTDI (GPIO12, pulled down), MTDO (GPIO15, pulled up) and GPIO5 (pulled up).",
+   "value": "GPIO0 pull-up 1; GPIO2 pull-down 0; MTDI pull-down 0; MTDO pull-up 1; GPIO5 pull-up 1",
+   "source": "esp32-datasheet",
+   "locator": "Table 3-1 Default Configuration of Strapping Pins, p. 22; MTDI = GPIO12 and MTDO = GPIO15 in Table 2-1, p. 14",
+   "quote": "GPIO0 | Pull-up | 1 | GPIO2 | Pull-down | 0 | MTDI | Pull-down | 0 | MTDO | Pull-up | 1 | GPIO5 | Pull-up | 1"
+  },
+  {
+   "id": "F104",
+   "claim": "The chip enters download mode when GPIO0 and GPIO2 are both low at reset; with GPIO0 high it boots from flash.",
+   "value": "SPI Boot: GPIO0 1, GPIO2 any; Joint Download Boot: GPIO0 0, GPIO2 0",
+   "source": "esp32-datasheet",
+   "locator": "Table 3-3 Chip Boot Mode Control, p. 23",
+   "quote": "SPI Boot Mode | 1 | Any value | Joint Download Boot Mode 2 | 0 | 0"
+  },
+  {
+   "id": "F105",
+   "claim": "MTDI (GPIO12) sets the flash supply VDD_SDIO at reset: low gives about 3.3 V, high gives 1.8 V.",
+   "value": "MTDI = 0: VDD_SDIO from VDD3P3_RTC (typically 3.3 V); MTDI = 1: 1.8 V LDO",
+   "source": "esp32-datasheet",
+   "locator": "Section 3.2 Internal LDO (VDD_SDIO) Voltage Control, p. 24",
+   "quote": "MTDI = 0 (by default), VDD_SDIO pin is powered directly from VDD3P3_RTC. Typically this voltage is 3.3 V. / MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO."
+  },
+  {
+   "id": "F106",
+   "claim": "Espressif warns that GPIO12 held high at reset sets the flash voltage to 1.8 V and may stop a board with 3.3 V flash from flashing or booting.",
+   "value": "GPIO12 high at reset: VDD_SDIO 1.8 V; may prevent flashing and/or booting",
+   "source": "esptool-boot-mode",
+   "locator": "Other Pins table, row '12 (MTDI)'",
+   "quote": "If driven High, flash voltage (VDD_SDIO) is 1.8V not default 3.3V. Has internal pull-down, so unconnected = Low = 3.3V. May prevent flashing and/or booting if 3.3V flash is used and this pin is pulled high, causing the flash to brownout."
+  },
+  {
+   "id": "F107",
+   "claim": "Espressif states that GPIO2 must be floating or low to enter the serial bootloader, and that GPIO15 held low silences the boot messages.",
+   "value": "GPIO2 floating/low for download; GPIO15 low silences ROM boot log",
+   "source": "esptool-boot-mode",
+   "locator": "GPIO2 section; Other Pins table, row '15 (MTDO)'",
+   "quote": "GPIO2 must also be either left unconnected/floating, or driven Low, in order to enter the serial bootloader. / If driven Low, silences boot messages printed by the ROM bootloader. Has an internal pull-up, so unconnected = High = normal output."
+  },
+  {
+   "id": "F108",
+   "claim": "Espressif notes that GPIO12 to 15 are usually used for JTAG debugging, and that interrupts on GPIO36 and GPIO39 should not be used with ADC, or with Wi-Fi and Bluetooth in sleep mode.",
+   "value": "JTAG GPIO12-15; GPIO36/39 interrupt caveat",
+   "source": "idf-gpio",
+   "locator": "GPIO Summary, Note list",
+   "quote": "JTAG: GPIO12-15 are usually used for inline debug. / Please do not use the interrupt of GPIO36 and GPIO39 when using ADC or Wi-Fi and Bluetooth with sleep mode enabled."
+  },
+  {
+   "id": "F109",
+   "claim": "Through the GPIO matrix, peripheral outputs such as PWM can be routed to any IO pin, and peripheral inputs taken from any IO pin.",
+   "value": "any IO pin",
+   "source": "idf-gpio",
+   "locator": "GPIO Summary, first paragraph",
+   "quote": "Through IO MUX, RTC IO MUX and the GPIO matrix, peripheral input signals can be from any IO pins, and peripheral output signals can be routed to any IO pins."
+  },
+  {
+   "id": "F110",
+   "claim": "GPIO16 and GPIO17 belong to the VDD_SDIO power domain, unlike the other header GPIOs.",
+   "value": "GPIO16 (pin 25) and GPIO17 (pin 27): power domain VDD_SDIO",
+   "source": "esp32-datasheet",
+   "locator": "Appendix Table IO_MUX, rows 25 and 27, p. 69",
+   "quote": "| 25 | GPIO16 | VDD_SDIO | GPIO16 | ... | 27 | GPIO17 | VDD_SDIO | GPIO17"
+  },
+  {
+   "id": "F111",
+   "claim": "With its drive strength set to the maximum, a pin typically sources 40 mA (20 mA in the VDD_SDIO domain) and sinks 28 mA at 3.3 V (typical values, not limits; F143); input high starts at 0.75 x VDD and must stay below VDD + 0.3 V.",
+   "value": "IOH typ 40 mA (VDD3P3_CPU, VDD3P3_RTC domains), 20 mA (VDD_SDIO domain), output drive strength set to the maximum; IOL typ 28 mA, same condition; VIH 0.75 x VDD to VDD + 0.3 V; VIL -0.3 V to 0.25 x VDD; internal pull-up/down 45 kOhm",
+   "source": "esp32-datasheet",
+   "locator": "Table 5-3 DC Characteristics (3.3 V, 25 °C), p. 52",
+   "quote": "VIH | High-level input voltage | 0.75 × VDD 1 | — | VDD 1 + 0.3 | V / IOH | High-level source current | (VDD 1 = 3.3 V, VOH >= 2.64 V, output drive strength set to the maximum) | VDD3P3_CPU | power domain 1, 2 | — | 40 | — | mA | VDD3P3_RTC | power domain 1, 2 | — | 40 | — | mA | VDD_SDIO power | domain 1, 3 | — | 20 | — | mA / IOL | Low-level sink current | (VDD 1 = 3.3 V, VOL = 0.495 V, output drive strength set to the maximum) | — | 28 | — | mA"
+  },
+  {
+   "id": "F112",
+   "claim": "The ESP32's absolute maximum ratings are -0.3 V to 3.6 V on its supply pins and 1200 mA of total IO output current.",
+   "value": "Supply pins -0.3 to 3.6 V; cumulative IO output current 1200 mA max; storage -40 to 150 °C",
+   "source": "esp32-datasheet",
+   "locator": "Table 5-1 Absolute Maximum Ratings, p. 51",
+   "quote": "VDDA, VDD3P3, VDD3P3_RTC, | VDD3P3_CPU, VDD_SDIO | Allowed input voltage | –0.3 | 3.6 | V | Ioutput1 | Cumulative IO output current | — | 1200 | mA | TST ORE | Storage temperature | –40 | 150 | °C"
+  },
+  {
+   "id": "F113",
+   "claim": "Espressif reserves GPIO16 and GPIO17 for PSRAM only when PSRAM is fitted.",
+   "value": "GPIO16/17 saved for PSRAM if there is any",
+   "source": "esp-faq-hardware",
+   "locator": "entry 'What should be noted when I configure the pins of ESP32?'",
+   "quote": "GPIO16 and GPIO17 are saved for PSRAM if there is any."
+  },
+  {
+   "id": "F114",
+   "claim": "The AP2112 regulator delivers at least 600 mA, is recommended for 2.5 V to 6.0 V input, and has a 6.5 V absolute maximum.",
+   "value": "IOUT 600 mA min; VIN 2.5 to 6.0 V recommended; VCC abs max 6.5 V",
+   "source": "ap2112-datasheet",
+   "locator": "Features p. 1; Absolute Maximum Ratings and Recommended Operating Conditions p. 3",
+   "quote": "Output Current: 600mA (Min.) / VCC | Power Supply Voltage | 6.5 | V / VIN | Supply Voltage | 2.5 | 6.0 | V"
+  },
+  {
+   "id": "F115",
+   "claim": "The RT9013 regulator is a 500 mA part for 2.2 V to 5.5 V input.",
+   "value": "500 mA; 2.2 to 5.5 V",
+   "source": "rt9013-page",
+   "locator": "description and feature list",
+   "quote": "The RT9013 is a high-performance, 500mA LDO regulator / Wide Operating Voltage Ranges : 2.2V to 5.5V"
+  },
+  {
+   "id": "F116",
+   "claim": "LilyGO's 3D model T-Display.step is a STEP AP214 file written by Open CASCADE 6.8 on 30 July 2021 and added to the repository by LilyGO that day.",
+   "value": "STEP AP214, Open CASCADE STEP processor 6.8, 2021-07-30, 13,287,160 bytes",
+   "source": "t-display-step",
+   "locator": "file header lines 1-7; commit history page for 3d_file/T-Display.step",
+   "quote": "FILE_NAME('Open CASCADE Shape Model','2021-07-30T16:55:17',('Author'),( 'Open CASCADE'),'Open CASCADE STEP processor 6.8','Open CASCADE 6.8' / FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+  },
+  {
+   "id": "F117",
+   "claim": "The 3D model's board has 24 header holes of 1.10 mm, in two rows of 12 at 2.54 mm pitch, 22.91 mm apart.",
+   "value": "r = 0.55 mm holes at x = -23.90 and x = -0.99, y = 16.10 to 44.04 in 2.54 mm steps (model mm)",
+   "source": "t-display-step",
+   "locator": "Board solid, cylindrical faces with axis z",
+   "quote": "r=0.55 axis=(0, 0, 1) n=24 / (-23.9, 16.1) ... (-23.9, 44.04) / (-0.99, 16.1) ... (-0.99, 44.04)"
+  },
+  {
+   "id": "F118",
+   "claim": "The 3D model's board has no mounting holes: its only other holes are slots for the USB-C socket's legs and two pegs of the side button.",
+   "value": "Other holes: r 0.2/0.25 at x -16.94 and -8.30, y 0.69-5.77 (USB-C legs); r 0.35 at (-23.77, 11.01) and (-23.77, 12.71) (S3 pegs)",
+   "source": "t-display-step",
+   "locator": "Board solid, cylindrical faces",
+   "quote": "r=0.2 ... (-16.94, 0.69) (-16.94, 1.59) (-16.94, 4.87) (-16.94, 5.77) (-8.3, 0.69) (-8.3, 1.59) / r=0.25 ... (-8.3, 4.92) (-8.3, 5.72) / r=0.35 ... (-23.77, 11.01) (-23.77, 12.71)"
+  },
+  {
+   "id": "F119",
+   "claim": "The 3D model draws header P4 at x -23.90 and P5 at x -0.99 as 12 pin models each, 11.50 mm tall overall, with a 2.54 mm square block that runs through the board and 7.49 mm out of the display side.",
+   "value": "P4 c=(-23.90, 30.07), P5 c=(-0.99, 30.07), each 2.54 x 30.48 x 11.50; per pin 'HDR2.54-1P_M': block z -8.50 to -0.03, contact z -6.00 to 3.00",
+   "source": "t-display-step",
+   "locator": "components P4 (45) and P5 (32)",
+   "quote": "P5 HDR2.54-1P_M c=( -0.99, 30.07, -2.75) size=( 2.54 x 30.48 x 11.50) / P4 c=( -23.90, 30.07, -2.75) / solid 0 x -25.17..-22.63 y 42.77..45.31 z -8.50..-0.03 / solid 1 ... z -6.00..3.00"
+  },
+  {
+   "id": "F120",
+   "claim": "In the 3D model the display P1 and buttons S1, S2 and S3 sit on the board's -z face, while the ESP32 U3, flash U2, USB chip U4 and battery socket P2 sit on the +z face.",
+   "value": "-z face: P1 (z -2.58 to -1.02), S1, S2, S3, Q1, Q2, Q5, D2; +z face: U3, U2, U4, U6, U7, P2, LED1, U1, XX2, Q0, Q3, Q4, Q6",
+   "source": "t-display-step",
+   "locator": "component bounding boxes",
+   "quote": "P1 c=( -12.64, 26.65, -1.80) size=( 17.60 x 32.00 x 1.56) / S1 c=( -4.18, 3.29, -2.04) / U3 c=( -12.17, 35.89, 0.41) size=( 6.02 x 6.02 x 0.82) / P2 c=( -13.34, 7.95, 1.70)"
+  },
+  {
+   "id": "F121",
+   "claim": "The 3D model gives these part bodies: U3 ESP32 6.02 x 6.02 x 0.82 mm, U2 SOIC8 model 5.38 x 8.39 x 2.32, U4 SOP10 model 4.90 x 3.90 x 1.50 body, U7 and U6 SOT23-5 1.10 tall, P1 display 17.60 x 32.00 x 1.56, P2 battery socket 7.65 x 5.19 x 3.40, S1 and S2 2.77 x 3.99 x 2.03, S3 2.34 x 4.60 x 2.03, U1 crystal 2.60 x 3.30 x 0.72, XX2 2.57 x 3.81 x 0.82.",
+   "value": "Centres (model mm): U3 (-12.17, 35.89); U2 (-4.78, 23.80); U4 (-4.14, 4.67); U7 (-11.59, 14.64); U6 (-21.67, 4.31); P1 (-12.64, 26.65); P2 (-13.34, 7.95); S1 (-4.18, 3.29); S2 (-20.66, 3.44); S3 (-23.52, 11.87); U1 (-4.67, 35.38); LED1 (-23.98, 1.88); XX2 (-5.70, 44.07); Q0 (-7.47, 16.69)",
+   "source": "t-display-step",
+   "locator": "XCAF component list (bounding boxes); U4 solids read separately",
+   "quote": "U2 SW3dPS-SOIC8_(ATTINY12) size=( 5.38 x 8.39 x 2.32) / U4 SOP10 size=( 4.90 x 6.01 x 1.63); body solid x -6.59..-1.69 y 2.72..6.62 z 0.05..1.55 / P2 MOLEX1.25-WS-2P size=( 7.65 x 5.19 x 3.40) / U1 OSC_3225-4 size=( 2.60 x 3.30 x 0.72) / XX2 7465597824 size=( 2.57 x 3.81 x 0.82)"
+  },
+  {
+   "id": "F122",
+   "claim": "The USB-C socket U5 has no geometry in the 3D model.",
+   "value": "U5 'hmt-usb16f-dip': no solids (void bounding box)",
+   "source": "t-display-step",
+   "locator": "component U5 (252)",
+   "quote": "U5 hmt-usb16f-dip c=( 0.00, 0.00, 0.00) size=(2e+101 x ...) / == 252 U5 / no solids"
+  },
+  {
+   "id": "F123",
+   "claim": "The 3D model's designators differ from the 2019 schematic's: it has XX2, RX1, RY, RV, CV, RB1, RB2 and an unnamed '1', and lacks XX1, L3, C19, C27, E2 and E3.",
+   "value": "STEP only: 1, CV, RB1, RB2, RV, RX1, RY, XX2; schematic only: C19, C27, C3 (STEP has none named C3), E2, E3, L3, XX1",
+   "source": "t-display-step",
+   "locator": "set difference of component names against the schematic's designators",
+   "quote": "in STEP not schematic: ['1', 'CV', 'RB1', 'RB2', 'RV', 'RX1', 'RY', 'XX2'] / in schematic not STEP: ['C19', 'C27', 'C3', 'E2', 'E3', 'L3', 'XX1']"
+  },
+  {
+   "id": "F124",
+   "claim": "In the back view of LilyGO's pin picture, the chip at the USB end beside the P5 row is square with about six pads on each side.",
+   "value": "square leadless chip, about 6 pads per side",
+   "source": "t-display-pinmap",
+   "locator": "back-view thumbnail, lower right corner (original pixels about x 528 to 564, y 412 to 452; low resolution)",
+   "quote": "(visual reading; no text)"
+  },
+  {
+   "id": "F125",
+   "claim": "LilyGO's product photos show the header holes bare, with no pins fitted.",
+   "value": "bare holes",
+   "source": "t-display-photo",
+   "locator": "front photo, both rows (pinmap.jpg's front and back photos show the same)",
+   "quote": "(visual reading; no text)"
+  },
+  {
+   "id": "F126",
+   "claim": "LilyGO's SD card demo photo shows a T-Display with header pins soldered, display up in a breadboard, with screen text naming a left and a right button.",
+   "value": "headers fitted, pins down into a breadboard; screen 'LeftButton:' / 'RightButton:'",
+   "source": "t-display-sd-photo",
+   "locator": "whole photo; text on the display",
+   "quote": "SDCard Mount PASS / LeftButton: [WiFi Scan] / RightButton: [Voltage Monitor] / RightButtonLongPress: [Deep Sleep]"
+  },
+  {
+   "id": "F127",
+   "claim": "The board is black with white silkscreen and tinned (silver) pads in LilyGO's photos.",
+   "value": "black solder mask; white silk; silver pads",
+   "source": "t-display-photo",
+   "locator": "whole photo",
+   "quote": "(visual reading; no text)"
+  },
+  {
+   "id": "F128",
+   "claim": "LilyGO's T-Display repository, which holds the schematic, 3D model, pin picture and README, is under the MIT licence.",
+   "value": "MIT License, Copyright (c) 2020 Xinyuan-LilyGO",
+   "source": "t-display-licence",
+   "locator": "LICENSE lines 1-3",
+   "quote": "MIT License / Copyright (c) 2020 Xinyuan-LilyGO"
+  },
+  {
+   "id": "F129",
+   "claim": "The schematic prints no licence or copyright in its title block; its title, number and revision fields are empty.",
+   "value": "no licence text on the schematic",
+   "source": "t-display-schematic",
+   "locator": "title block, bottom right (whole text layer searched: no licence or copyright words)",
+   "quote": "Title Number Revision Size A2 Date: 2019/6/26 Sheet of File: D:\\资料\\ESP32-TFT\\ESP32-TFT.SchDocDrawn By:"
+  },
+  {
+   "id": "F130",
+   "claim": "LilyGO's documentation repository, the source of the wiki pages and pictures, has no licence file.",
+   "value": "no LICENSE at the repository root",
+   "source": "lilygo-documentation-repo",
+   "locator": "root listing",
+   "quote": ".claude/skills/add-product / .githooks / .github/workflows / .vitepress / en / public / scripts / zh / .gitignore / CONTRIBUTING.md / CONTRIBUTING.zh.md / README.md / README.zh.md / package-lock.json / package.json / shims-vue.d.ts / tsconfig.json"
+  },
+  {
+   "id": "F131",
+   "claim": "The Arduino core for ESP32 is under the GNU LGPL 2.1.",
+   "value": "LGPL-2.1",
+   "source": "arduino-esp32-licence",
+   "locator": "LICENSE.md lines 1-3",
+   "quote": "### GNU LESSER GENERAL PUBLIC LICENSE / Version 2.1, February 1999"
+  },
+  {
+   "id": "F132",
+   "claim": "Espressif's ESP32 datasheet is copyright Espressif with all rights reserved and grants no licence.",
+   "value": "All rights reserved",
+   "source": "esp32-datasheet",
+   "locator": "Disclaimer and Copyright Notice, p. 78",
+   "quote": "No licenses express or implied, by estoppel or otherwise, to any intellectual property rights are granted herein. / Copyright © 2026 Espressif Systems (Shanghai) Co., Ltd. All rights reserved."
+  },
+  {
+   "id": "F133",
+   "claim": "The KiCad library in LilyGO's repository was made by an outside author, WolodiaM.",
+   "value": "Library created by WolodiaM",
+   "source": "t-display-kicad-readme",
+   "locator": "README.MD line 7",
+   "quote": "Library created by WolodiaM"
+  },
+  {
+   "id": "F134",
+   "claim": "The Eagle library in LilyGO's repository was added by an outside contributor, flyandi, in April 2020.",
+   "value": "eagle/TTGO-TDisplay.lbr: commits 'Added eagle footprint' and 'Adds Pin 17 to eagle footprint' by flyandi, 2020-04-14 and 2020-04-15",
+   "source": "t-display-file-history",
+   "locator": "commits page for eagle/TTGO-TDisplay.lbr",
+   "quote": "Added eagle footprint / Adds Pin 17 to eagle footprint / login flyandi"
+  },
+  {
+   "id": "F135",
+   "claim": "The battery socket P2 has two contacts on the schematic: pin 1 is VBAT, reached through R31, and pin 2 is GND, with an ESD diode E3 (0603ESDA-MLP) across them; the schematic names P2 only as a lithium battery.",
+   "value": "P2 pin 1 = VBAT (via R31); P2 pin 2 = GND; E3 0603ESDA-MLP between pin 1 and GND; P2 label 锂电池 (lithium battery), no part number",
+   "source": "t-display-schematic",
+   "locator": "'锂电池充电电路' block: P2 symbol at about x 387, y 434 pt on the 771 x 524 pt page (rendered crops at zoom 8)",
+   "quote": "VBAT / FASU / R31 / P2 / 1 / 2 / 锂电池 / E3 / 0603ESDA-MLP / GND"
+  },
+  {
+   "id": "F136",
+   "claim": "LilyGO's 3D model draws the battery socket P2 ('MOLEX1.25-WS-2P') with two contact solids side by side at the USB end, and gives the contacts no pin numbers.",
+   "value": "P2 contacts: model x -14.12 to -13.80 and x -12.87 to -12.55, both y 5.36 to 9.56, z 0 to 1.73 (unnumbered instance labels 128 and 129); housing 7.65 x 5.19 x 3.40",
+   "source": "t-display-step",
+   "locator": "component P2 and its sub-components (assembly walk in the order tools/positions/step.py uses)",
+   "quote": "P2 tool-name=128 solids=1 box x -14.12..-13.80 y 5.36..9.56 z -0.00..1.73 / P2 tool-name=129 solids=1 box x -12.87..-12.55 y 5.36..9.56 z -0.00..1.73 / P2 MOLEX1.25-WS-2P size=( 7.65 x 5.19 x 3.40)"
+  },
+  {
+   "id": "F137",
+   "claim": "The back view in LilyGO's pin picture shows the white two-contact battery socket at the USB end with no + or - mark beside it.",
+   "value": "no polarity mark visible at P2",
+   "source": "t-display-pinmap",
+   "locator": "back-view thumbnail, top left of pinmap.jpg, lower part (original pixels about x 430 to 500, y 385 to 430, beside the USB-C socket; low resolution)",
+   "quote": "(visual reading; no text)"
+  },
+  {
+   "id": "F138",
+   "claim": "LilyGO added the schematic to its repository on 28 June 2019 and updated the pin picture, now titled V1.1, on 31 August 2019.",
+   "value": "schematic 'add sch' 2019-06-28; pinmap 'Add files via upload' 2019-07-29, 'update pinmap' 2019-08-31",
+   "source": "t-display-file-history",
+   "locator": "commits pages for schematic/ESP32-TFT(6-26).pdf and image/pinmap.jpg",
+   "quote": "add sch 2019-06-28T09:29:58.000+08:00 / Add files via upload 2019-07-29T11:41:19.000+08:00 / update pinmap 2019-08-31T11:04:29.000+08:00"
+  },
+  {
+   "id": "F139",
+   "claim": "LilyGO's factory test calls GPIO14 'ADC_EN', the enable for the battery reading on GPIO34: it is on by default when the board runs from USB, and must be set HIGH when it runs from the battery, which the sketch does at start-up.",
+   "value": "ADC_EN = 14 (schematic net PWR_EN, F80); ADC_PIN = 34; USB power: on by default; battery power: set HIGH (pinMode(ADC_EN, OUTPUT); digitalWrite(ADC_EN, HIGH);)",
+   "source": "t-display-factory-test",
+   "locator": "FactoryTest.ino lines 21-22 (defines) and 178-184 (comment and code in setup()); both ranges are commit a4d5c5c0eb by lewisxhe on the GitHub blame page",
+   "quote": "#define ADC_EN              14  //ADC_EN is the ADC detection enable port / #define ADC_PIN             34 / ADC_EN is the ADC detection enable port / If the USB port is used for power supply, it is turned on by default. / If it is powered by battery, it needs to be set to high level / pinMode(ADC_EN, OUTPUT); / digitalWrite(ADC_EN, HIGH);",
+   "note": "The schematic shows the mechanism: IO14 (PWR_EN) or VBUS turns on Q3, which switches on Q4, the link from the +5V rail to the BAT net that the GPIO34 divider reads (F82, F81). LilyGO's README calls the same pin 'ADC Power 14' (F74) and names this sketch as the T-Display factory test program (t-display-readme line 7)."
+  },
+  {
+   "id": "F140",
+   "claim": "LilyGO's factory test shows how to use a second SPI bus (HSPI) for an SD card on header pins CS 33, SCLK 25, MISO 27 and MOSI 26, all on P4, and LilyGO's README describes the same demonstration.",
+   "value": "SPIClass SDSPI(HSPI); MY_CS 33 (P4 pin 6), MY_SCLK 25 (P4 pin 5), MY_MISO 27 (P4 pin 3), MY_MOSI 26 (P4 pin 4) per F32; SDSPI.begin(MY_SCLK, MY_MISO, MY_MOSI, MY_CS)",
+   "source": "t-display-factory-test",
+   "locator": "FactoryTest.ino lines 34-52 (ENABLE_SPI_SDCARD is defined on line 34, so the demo is built; commit a4d5c5c0eb by lewisxhe on the blame page); README.MD lines 23-26, 'SD card connection' (t-display-readme)",
+   "quote": "#define ENABLE_SPI_SDCARD / //Uncomment will use SDCard, this is just a demonstration, / //how to use the second SPI / SPIClass SDSPI(HSPI); / #define MY_CS       33 / #define MY_SCLK     25 / #define MY_MISO     27 / #define MY_MOSI     26 / SDSPI.begin(MY_SCLK, MY_MISO, MY_MOSI, MY_CS); || README: Demonstrate how to use the second SPI device, using the SD card as a demonstration device",
+   "note": "The core's default SPI bus is the display (F66, F78), so this is LilyGO's own example of SPI on header pins. LilyGO's SD.jpg (F126) shows the demo running."
+  },
+  {
+   "id": "F141",
+   "claim": "On the schematic, Q5 (SI2307) joins the battery net VBAT to the +5V rail and its gate is on the VBUS net, held to GND by R34 100K, while D2 (1N5819) feeds the rail from VBUS. So the battery feeds the +5V rail (the 5V pin P4 pin 1, the regulator U7, and through Q4 the BAT net that GPIO34 reads) only while USB is unplugged: on battery the 5V pin carries the battery voltage, labelled 3.7 V to 4.2 V, and with USB plugged in GPIO34 reads the USB-fed rail, not the battery (circuit reading).",
+   "value": "VBAT (3.7V~~4.2V) - Q5 SI2307 - +5V; Q5 gate = VBUS node at D2's anode, R34 100K to GND; D2 IN5819 from VBUS to +5V; +5V -> U7 IN and P4 pin 1 (F32, F91); Q4 SI2301 between the +5V line at U7 IN and BAT (F82); BAT -> R6/R7 divider -> BAT_ADC = IO34 (F81, F80)",
+   "source": "t-display-schematic",
+   "locator": "power input block, sheet zone 5D-6D (page area x 370-545 pt, y 385-510 pt, rendered at zoom 5 and 8): Q5's gate wire runs down to the D2 anode / VBUS node, where R34 100K goes to GND; Q4 and U7 at x 500-720 pt, y 330-500 pt (zoom 4 and 5): Q4's lower side joins the +5V line into U7 IN",
+   "quote": "VBAT / (3.7V~~4.2V) / Q5 SI2307 / +5V / D2 IN5819 / VBUS / 100K R34 / GND || BAT / Q4 SI2301 / +5V / U7 IN",
+   "note": "A reading of the drawn connections; LilyGO states none of it. Q5 is a P-channel switch: with VBUS absent its gate sits at GND through R34 and it conducts; with USB plugged in its gate is at VBUS, above the +5V rail by D2's drop, so it is off. The page may use this for 'how the board may be powered' only worded as a schematic reading."
+  },
+  {
+   "id": "F142",
+   "claim": "On the same schematic, with USB unplugged Q5 is on and conducts both ways, and D2 keeps the +5V rail off VBUS, so a supply fed into the 5V pin with a battery fitted reaches the battery through Q5 without passing the charger U6, whose input is VBUS (circuit reading).",
+   "value": "supply on P4 pin 1 (+5V) -> Q5 (gate at GND through R34 while VBUS is absent) -> VBAT -> battery socket P2 pin 1 (F93); D2 passes VBUS -> +5V only; U6 TP4054 VCC = VBUS (F93)",
+   "source": "t-display-schematic",
+   "locator": "power input block, sheet zone 5D-6D (page area x 370-545 pt, y 385-510 pt, rendered at zoom 5 and 8); charger block U6, sheet zone 2D-4D (page area x 150-300 pt, y 385-480 pt, rendered at zoom 5)",
+   "quote": "VBAT / (3.7V~~4.2V) / Q5 SI2307 / +5V / D2 IN5819 / VBUS / 100K R34 / GND || VBUS / 4 U6 TP4054 VCC / BAT 3 / 锂电池充电电路",
+   "note": "LilyGO does not say whether the 5V pin may be used as a power input (leftOut). The page should not suggest feeding the 5V pin with a battery fitted; if this becomes a watch-out, word it as a schematic reading."
+  },
+  {
+   "id": "F143",
+   "claim": "Every ESP32 digital output starts at drive strength 2, about 20 mA; Table 5-3's typical 40 mA source current (20 mA in the VDD_SDIO domain) and 28 mA sink current hold with drive strength set to the maximum, and the source current per pin falls as more pins in the same domain source current (from about 40 mA to about 29 mA, and from about 30 mA to about 10 mA in VDD_SDIO).",
+   "value": "default drive strength 2'd2 = ~20 mA (options 0 ~5 mA, 1 ~10 mA, 2 ~20 mA, 3 ~40 mA); IOH typ 40 mA (VDD3P3_CPU, VDD3P3_RTC) and 20 mA (VDD_SDIO), IOL typ 28 mA, both 'output drive strength set to the maximum'; per-pin source current ~40 -> ~29 mA (VDD3P3_CPU, VDD3P3_RTC) and ~30 -> ~10 mA (VDD_SDIO) as more pins source",
+   "source": "esp32-datasheet",
+   "locator": "Appendix A Table IO_MUX, column header, p. 69; Table 6-1 Notes on ESP32 Pin Lists, note 8, p. 62; Table 5-3 DC Characteristics (3.3 V, 25 °C), IOH and IOL rows and notes 2 and 3, p. 52",
+   "quote": "Drive Strength (2’d2: 20 mA) / Each digital output pin is associated with its configurable drive strength. Column “Drive Strength” in Table IO_MUX lists the default values. The drive strength of the digital output pins can be configured into one of the following four options: • 0: ~5 mA • 1: ~10 mA • 2: ~20 mA • 3: ~40 mA The default value is 2. / IOH | High-level source current (VDD 1 = 3.3 V, VOH >= 2.64 V, output drive strength set to the maximum) / IOL | Low-level sink current (VDD 1 = 3.3 V, VOL = 0.495 V, output drive strength set to the maximum) / 2. For VDD3P3_CPU and VDD3P3_RTC power domain, per-pin current sourced in the same domain is gradually reduced from around 40 mA to around 29 mA, VOH>=2.64 V, as the number of current-source pins increases. / 3. For VDD_SDIO power domain, per-pin current sourced in the same domain is gradually reduced from around 30 mA to around 10 mA, VOH>=2.64 V, as the number of current-source pins increases.",
+   "note": "F111's values carry this condition: they are typical values at maximum drive strength, not limits, and Espressif gives no maximum current per pin. In the 'what a pin can drive' table, give them as typical at maximum drive strength. For GPIO17 (VDD_SDIO, F110), 20 mA against 40 mA compares typical maximum-strength values; at the default strength every output pin is set to about 20 mA."
+  },
+  {
+   "id": "F144",
+   "claim": "On the schematic, R53 100K pulls IO4 to GND on the GPIO side of R52 1K, and Q0 is an NPN transistor with its emitter on GND, so the backlight stays off until a sketch drives GPIO4 HIGH (circuit reading).",
+   "value": "IO4 -> junction -> R52 1K -> Q0 S8050 base; R53 100K from the same junction to GND; Q0 emitter -> GND, collector -> R20 20R -> P1 pin 11 LEDK; P1 pin 12 LEDA = VDD3V3; GPIO4 HIGH = backlight on",
+   "source": "t-display-schematic",
+   "locator": "below P1, sheet zone 3C (page area x 195-345 pt, y 200-345 pt, rendered at zoom 4 and 7): IO4 -> junction -> R52 1K -> Q0 base; R53 100K from the same junction to GND",
+   "quote": "LEDK 11 / LEDA 12 / VDD3V3 / R20 20R / C Q0 E / S8050 / GND / B / R52 1K / R53 100K / IO4",
+   "note": "Replaces the reading in F79's old value, which put R53 at Q0's base (F79 corrected). With GPIO4 LOW or not driven, Q0 is off and LEDK is not pulled to GND, so the display is dark."
+  }
+ ],
+ "conflictsBetweenSources": [
+  "USB serial chip. t-display-schematic (dated 2019/6/26, the wiki's 'V1.0 Schematic') labels U4 'CP2014', a 24-pin part with VIO, REGIN and VPP pins (F86); the recipe reads this as a typo for CP2104. t-display-spec-image says 'Serial chip: CH9102' (F17), and arduino-variant gives USB_VID 0x1A86 / USB_PID 0x55D4 (F72). t-display-readme links drivers for both WCH CHxxx and Silicon Labs CP21xx chips (F87). The page names the CH9102 (recipe Answer 7: LilyGO's own specification picture is the only document for the modelled revision) and shows the V1.0 schematic's part under 'Where sources disagree'. Note the specification picture itself carries no version mark.",
+  "Board revision. t-display-pinmap is titled 'ESP32 TTGO T-Display V1.1' (F3) and the back print in it reads 'V1.1' (F4); t-display-photo is badged 'T-Display V1.1' (F5). lilygo-wiki-source links the only schematic as 'T-Display V1.0 Schematic' and its Version History lists only 'V1.0 | | Initial release' (F6); the schematic's own title block has no revision (F7). The page models V1.1 (recipe Boards table) and uses the V1.0 schematic for nets, which agree pin for pin with the V1.1 picture (every one of the 24 header positions matches).",
+  "3D model versus schematic. t-display-step (2021-07-30) has designators the 2019 schematic lacks (XX2, RX1, RY, RV, CV, RB1, RB2, '1') and lacks XX1, L3, C19, C27, E2, E3 (F123), so it shows a later layout than the V1.0 schematic. No LilyGO document says which revision the 3D model is. The page takes geometry from the 3D model (recipe Geometry) and nets from the schematic.",
+  "USB chip package. t-display-step models U4 as 'SOP10': a 4.90 x 3.90 x 1.50 mm body with five leads on each long side (F121). The back view in t-display-pinmap shows a square chip with about six pads per side at that place (F124), which does not match the SOP10 model. The recipe's Shapes table already calls the T-Display USB chip a 'QFN chip' (shape `chip`). The page should draw a square `chip` and label its size an estimate, with the 3D model's SOP10 body under 'Where sources disagree'.",
+  "Battery or working voltage. lilygo-wiki-source gives 'Working Voltage | 2.7 V – 4.2 V' (F31); t-display-schematic marks VBAT '(3.7V~~4.2V)' (F91); t-display-spec-image gives 'Working Power Supply: 3.3V', which belongs to the LCD panel (F23). For the battery row the page follows the narrower 3.7 V to 4.2 V (README rule 3, limits: the safer value) and shows the wiki's 2.7 V to 4.2 V as the disagreement.",
+  "Button numbering. t-display-readme says 'BUTTON1 | 35' and 'BUTTON2 | 0' (F74); lilygo-wiki-source says 'Button 1 | GPIO0' and 'Button 2 | GPIO35' (F76); arduino-variant names them RIGHT_BUTTON = 35 and LEFT_BUTTON = 0 (F71). All agree on the GPIOs and t-display-pinmap puts GPIO0 at the lower left and GPIO35 at the lower right (F34). The page names the buttons by GPIO and position and uses the core's names in code (README rule 3: the maker's code beats a PDF for pin numbers), and notes that LilyGO's README and wiki number them in opposite orders.",
+  "Default SPI versus the display wiring. arduino-variant sets SS 5, MOSI 23, MISO 19, SCK 18 (F66). LilyGO's README, wiki, pin picture and schematic wire the display's data input (MOSI, schematic 'SDA') to GPIO19, its clock to 18, CS to 5 and its RESET to GPIO23 (F74, F75, F78). So the core's MOSI pin is the display's reset line and the core's MISO pin is the display's data line; none of the four reaches a header. The page keeps the core's default bus roles (README rule 3) but names them in the display's text, per the recipe decision on defaults that land on on-board parts.",
+  "Battery connector type. lilygo-wiki-source says 'JST-GH 1.25mm connector' (F29) and t-display-spec-image 'JST GH 1.25mm' (F30); t-display-step's model for P2 is named 'MOLEX1.25-WS-2P' (F121); the schematic names P2 only '锂电池' (lithium battery) with no part number (F93). No bill of materials exists. The page follows LilyGO's words (README rule 3, anything else: the newer dated document is the wiki) and shows the 3D model's name as the disagreement.",
+  "Headers fitted or not. t-display-step models 24 header pins on P4 and P5 (F119); t-display-photo and t-display-pinmap show bare holes (F125); t-display-sd-photo shows LilyGO's own demo board with pins soldered (F126). The shop page could not be read (HTTP 429). The page draws `holes` (recipe Answer 3: style from the maker's product page or photos; where neither says how it ships, `holes` with a sentence in modelNote).",
+  "GPIO37 and GPIO38 as analog inputs. t-display-pinmap gives them only 'GPIO37' and 'GPIO38' boxes, no ADC box (F49, F48), and arduino-variant defines no A1 or A2 (F67); esp32-datasheet Table 2-1 lists them as ADC1_CH1 and ADC1_CH2 (F98), as does the idf-gpio summary table. README rule 3 ranks nothing for tags, so 'anything else: the newer dated document' applies: the datasheet (v5.3, 2026.07). The page tags them analog-in and keeps LilyGO's function list as printed.",
+  "3.3 V regulator. t-display-schematic names U7 'AP2112K-3.3V(RT9013)' (F92). ap2112-datasheet: 600 mA minimum, 2.5 V to 6.0 V recommended input (F114); rt9013-page: 500 mA, 2.2 V to 5.5 V (F115). Which one is fitted is not documented. For limit rows the page uses the safer values, 500 mA and a 5.5 V upper operating input (README rule 3, limits; the RT9013 page gives no absolute maximum), and names both parts.",
+  "Flash mode. lilygo-wiki-source's Arduino settings table says 'Flash Mode | **QIO**' (line 44); arduino-boards sets 'lilygo_t_display.build.flash_mode=dio' (F19). Not a pin fact; the page need not show it unless it gives Arduino settings, in which case the core's board entry wins (README rule 3).",
+  "Antenna designator. t-display-schematic calls the antenna XX1 'TIANX' (F95); t-display-step has no XX1 and has a 2.57 x 3.81 x 0.82 mm body named XX2 near the TTGO end (F121). Neither names a part number or antenna type."
+ ],
+ "alsoWorthKnowing": [
+  "The ESP32-D0WDQ6 is marked 'Not Recommended for New Designs (NRND)' by Espressif (F11).",
+  "LilyGO's README says its TFT_eSPI library supports arduino-esp32 only up to 2.0.14: 'Please note that the highest version currently supported by TFT_eSPI is 2.0.14. Compiling with a version higher than 2.0.14 will result in an error.' (t-display-readme, line 11). A software caveat, not a pin fact (recipe per-board note).",
+  "GPIO17 is free on this board: Espressif reserves GPIO16 and GPIO17 for PSRAM 'if there is any' (F113), and the T-Display has none (F16). GPIO16 is the display's DC line (F78).",
+  "Strapping pins GPIO2 and GPIO15 are on header P5 (pins 7 and 6). GPIO2 must be floating or low for the serial bootloader; GPIO15 held low silences the boot messages (F107, F103). The schematic attaches nothing else to either pin, so under the README's settled rule they are not Careful; see notesForBuilder for GPIO12.",
+  "GPIO12 to GPIO15 are the ESP32's JTAG pins; 12, 13 and 15 are on header P5 (F108).",
+  "Interrupts on GPIO36 and GPIO39 (P4 pins 11 and 8) should not be used together with the ADC, or with Wi-Fi and Bluetooth in sleep mode (F108).",
+  "The board's battery reading: GPIO34 reads half the BAT net through R6/R7 100K 1% (F81); BAT is connected only while Q4 is on, which happens with USB power or with GPIO14 (PWR_EN) high (F82). LilyGO's README calls GPIO14 'ADC Power' (F74); the core calls GPIO34 VBAT (F70).",
+  "The same switch (Q3, Q6) feeds the V3V rail, which supplies the display's 10K pull-ups and the V1.0 USB serial chip (F82, F78, F86).",
+  "GPIO0 has no pull-up resistor on the schematic and relies on the chip's internal pull-up; GPIO35 has a 100K pull-up (R1) on the board, and pins 34 to 39 have no internal pull-ups (F83, F97, F103).",
+  "LED1 (red) is driven by the TP4054's pin named CHRG (F93); no LilyGO document says when it lights.",
+  "On the V1.0 schematic only one USB-C CC pin (A5) has a 5.1K resistor to ground; B5 is labelled VCONN and left unconnected, and B8 (SBU2) is tied to the CC1 net (F94). No LilyGO document says what this means for USB-C to USB-C cables.",
+  "The generic 'ESP32 Dev Module' variant, which LilyGO's README tells users to select (F18), has the same TX/RX, SDA/SCL, SPI, A, T and DAC numbers as the lilygo_t_display variant; the board-specific variant adds only VBAT, BAT_VOLT_PIN, RIGHT_BUTTON, LEFT_BUTTON and the USB IDs (F73; arduino-generic-variant lines 17-46 against arduino-variant).",
+  "The wiki photo gives the FCC ID 2ASYE-T-DISPLAY (F5).",
+  "Espressif recommends a supply able to deliver at least 0.5 A to the chip (F25); Wi-Fi transmit draws about 240 mA (esp32-datasheet Table 5-4, p. 52: 'Transmit 802.11b, DSSS 1 Mbps, POUT = +19.5 dBm | — | 240 | — | mA').",
+  "LilyGO's repository also holds two STL files and an enclosure picture (3d_file/prt0003_23.stl, prt0005_14(2).stl, image/image4.jpg) with no stated author; they were not used.",
+  "The KiCad and Eagle libraries in LilyGO's repository were made by outside contributors (F133, F134); under the recipe decision on contributed files they are not sources.",
+  "The README pin table's column header reads 'V18' ('| Name       | V18    |', t-display-readme line 29); no LilyGO document explains it.",
+  "LilyGO added the schematic on 2019-06-28 and updated the pin picture on 2019-08-31, after it (F138), which fits the picture showing a later revision (V1.1) than the schematic the wiki calls V1.0. The 3D model came later still, on 2021-07-30 (F116)."
+ ],
+ "leftOut": [
+  "Current per pin and total current for the board: not specified by LilyGO. Only the ESP32's own values exist (F111, F112); the limits rows say 'Not specified by LILYGO' and give the chip values with esp32-datasheet as the source.",
+  "Input range for the 5V header pin (P4 pin 1) and whether it may be used as a power input: not specified by LilyGO. The schematic shows only that the pin is on the +5V rail fed from USB through D2 and from the battery through Q5 (F91), that the battery reaches it only while USB is unplugged (F141), and that a supply on it reaches a fitted battery without passing the charger (F142).",
+  "Current available from the 3V3 pins: not specified by LilyGO. Only the regulator ratings exist (500 mA RT9013, 600 mA AP2112), and the board's own parts draw from the same regulator.",
+  "USB input voltage range and current: not specified by LilyGO beyond 'USB-C for power and programming' and 'Support USB/Li-Po Battery Dual Power Supply'.",
+  "Battery charge current: not specified by LilyGO. The schematic shows TP4054 with PROG resistor R35 2K (F93); the TP4054 maker's datasheet was not opened, so no current is stated.",
+  "Battery socket polarity, meaning which physical contact of P2 is pin 1 (VBAT) and which is pin 2 (GND): no LilyGO document read shows it. The schematic numbers the pins (F135), the 3D model draws two contacts without numbers (F136), and the photos show no polarity mark (F137). Settled by the coordinator (README section 4, 'A connector whose pin 1 no source places'): P2 is drawn as a part with the `jst` shape, not as a header, its text names the VBAT and GND signals from the schematic, and says LilyGO does not mark which contact is which, so check with a meter before connecting a battery.",
+  "The antenna's type and part number (schematic XX1 'TIANX', 3D model XX2): not stated by any source.",
+  "Which of AP2112K-3.3 or RT9013 is fitted on V1.1: not stated.",
+  "The flash chip's supply voltage: the schematic names U2 only 'W25Q32' (F90) and no LilyGO document gives its voltage; the flash maker's datasheet was not opened. So the page cannot say for certain that GPIO12 high at reset stops this board; it can quote Espressif's 'may prevent flashing and/or booting' (F106).",
+  "The part number of the USB serial chip's package on V1.1 and its body size: the spec picture names CH9102 only; the 3D model's SOP10 body disagrees with the photo (F124).",
+  "Board thickness from a text source: none; the 3D model gives 1.01 mm (F27). Weight, operating temperature of the board, display current and backlight current: not stated by LilyGO.",
+  "How the board ships (headers fitted or loose): the LilyGO shop page answered HTTP 429; no other LilyGO text says."
+ ],
+ "notesForBuilder": [
+  "PIN 1 IS AT THE USB END, NOT THE ANTENNA END. The schematic numbers P4 pin 1 = +5V and P5 pin 1 = VDD3V3 (F32, F33), and LilyGO's picture puts 5V and that 3V3 at the bottom (USB end) of their columns (F35, F36). Recipe Step 5 says 'LilyGO at the antenna end'; that is wrong for this board (see recipeGaps). With the TTGO end at -x (top of the maker's picture, README section 2), pin 12 of each header is at -x and pin 1 at +x.",
+  "Header placement: P5 is the left column of the maker's picture (display side up, USB at the bottom), so it goes at +z; P4 is the right column, at -z. Pin order per header, pin 1 first: P4 = 5V, GND, 27, 26, 25, 33, 32, 39, 38, 37, 36, 3V3; P5 = 3V3, GND, GND, 12, 13, 15, 2, 17, 22, 21, GND, GND. Per-position facts: P4 F40 to F51, P5 F52 to F63.",
+  "`name`: the pin picture is LilyGO's only pin listing, and its legend calls the grey boxes 'Name' (F39). Recommended: `name` = that box (21, 22, 17, 2, 15, 13, 12, SVP, 37, 38, SVN, 32, 33, 25, 26, 27, GND, 3V3, 5V); `printed` = the silkscreen where it differs (SVP prints 36, SVN prints 39, GND prints G, 3V3 prints 3V; F37, F38); `code` = the GPIO number (recipe decision); `functions` = the picture's other boxes for that row (e.g. 'GPIO2, ADC12, TOUCH2'; 'Wire_SDA' for 21; none for 17). The recipe does not settle `name` for a picture whose Name boxes hold bare numbers (recipeGaps).",
+  "Code names to show beside the number: 21 SDA, 22 SCL (default I2C, F65); 36 A0; 39 A3; 32 A4/T9; 33 A5/T8; 25 A18/DAC1; 26 A19/DAC2; 27 A17/T7; 2 A12/T2; 15 A13/T3; 13 A14/T4; 12 A15/T5; 37, 38 and 17 have no other name (F67, F68, F69). The picture's 'ADCnn' labels are the core's A numbers, not Espressif's ADC1/ADC2 channel names.",
+  "Tags: input-only on 36, 37, 38, 39 (F97). analog-in on 36, 39, 32, 33 (ADC1) and on 37, 38 (see conflict); analog-in with `limited: true` on the ADC2 pins 2, 15, 13, 12, 25, 26, 27, tagFootnote 'ADC2 cannot be used while Wi-Fi is on' (F99, F100). touch on 2, 15, 13, 12, 27, 33, 32. dac on 25, 26. pwm on every pin that can output (not 36 to 39) per F109. No interrupt tags; say once in pinIntro that every GPIO can interrupt (README settled rule), and note GPIO36/39's caveat (F108). No pin is 5 V tolerant (F26).",
+  "Warnings recommended: GPIO12 (P5 pin 4) `careful`: it is read at reset and on this board it matters, because the flash chip's VCC is the ESP32's VDD_SDIO output (F90), which GPIO12 sets to 1.8 V if it is high at reset (F105, F106). GPIO17 (P5 pin 8): it is in the VDD_SDIO power domain (F110), and with drive strength set to the maximum it typically sources 20 mA where other pins source 40 mA (F111, F143). These are typical values, not limits, and at the default drive strength every output pin is set to about 20 mA (F143), so the README's 'lower current limit than the rest' reason does not hold on Espressif's numbers alone; if the page keeps GPIO17 Careful, its sentence must say 'at maximum drive strength'. GPIO36/37 and GPIO38/39 (P4 pins 11/10 and 9/8) `careful`: each pair is joined on the board by a 270 pF capacitor, C49 and C32 (F89); say only that, since no source states the effect. GPIO2 and GPIO15: not Careful under the settled rule (alsoWorthKnowing). This is a judgement on the README's strapping rule; if the coordinator reads it the other way, GPIO2 also qualifies because the board's upload circuit relies on the serial bootloader (F84).",
+  "Notes recommended: GPIO21 and GPIO22 each have a 10K pull-up to 3.3 V on the board (F88). 5V pin: on the +5V rail, USB 5 V through a Schottky diode or the battery through Q5 (F91); the battery reaches it only while USB is unplugged, so on battery it carries 3.7 V to 4.2 V (F141, schematic reading); no input range is published (leftOut). 3V3 pins: the output of U7 (F24).",
+  "Default buses that reach no header (name them in the parts' text, recipe decision): SPI SS 5, MOSI 23, MISO 19, SCK 18 are all display lines, and MOSI 23 is the display's RESET while MISO 19 is the display's data input (F66, F78); UART0 TX 1 / RX 3 go only to the USB serial chip (F86). Also on no header: GPIO4 backlight, off until driven HIGH (F79, F144), GPIO16 display DC, GPIO14 PWR_EN, which LilyGO's factory test sets HIGH so GPIO34 can read the battery on battery power (F139), GPIO34 battery reading, GPIO35 and GPIO0 buttons (F80, F83).",
+  "Watch-out candidates, most damaging first: (1) signal pins are 3.3 V and tolerate 3.6 V (F26, F111); (2) battery: single-cell LiPo, 3.7 V to 4.2 V on the schematic, JST GH 1.25 mm, LilyGO does not mark which contact of P2 is VBAT and which is GND, so check with a meter before connecting a battery (F91, F29, F135, F137); (3) GPIO12 held high at reset switches the flash chip's supply to 1.8 V, which Espressif warns may stop the board flashing or booting (F90, F105, F106); (4) the core's SPI pins are the display, so an SPI device needs other pins; LilyGO's own example puts a second SPI bus on header pins CS 33, SCLK 25, MISO 27, MOSI 26 (recipe per-board note, F140); (5) ADC2 pins stop reading while Wi-Fi is on, and 36 to 39 are inputs only (F100, F97). Power path for the battery watch-out or the 5V pin, as a schematic reading only: the battery feeds the 5V pin only while USB is unplugged (F141), and a supply on the 5V pin with a battery fitted reaches the battery without passing the charger (F142).",
+  "Parts and designators: U3 ESP32-D0WDQ6 (`chip`); U2 W25Q32 flash (`chip-soic`); U4 USB serial CH9102 on V1.1 (`chip`, see conflict); U7 AP2112K-3.3 or RT9013 (`chip-soic`); U6 TP4054 charger (`chip-soic`); P1 1.14 in ST7789V display (`display`); U5 USB-C (`usb-c`); P2 battery socket: a part with the `jst` shape, NOT a header (see the P2 note); S1 = GPIO0 button, lower left (`button`); S2 = GPIO35 button, lower right (`button`); S3 = RST side button on the right edge (`button-side`); LED1 red charge LED (`led`); U1 40 MHz crystal (`crystal-smd`). The antenna XX2 is not in the recipe's Shapes table (recipeGaps). Q0 (backlight transistor) only if a watch-out names it.",
+  "Geometry file: t-display-step, https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/3d_file/T-Display.step (link the GitHub page https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/3d_file/T-Display.step), STEP AP214 written by Open CASCADE 6.8, 13,287,160 bytes, MIT (repository LICENSE). Command the recipe names: `uv run --python 3.11 --with cadquery-ocp==7.7.2 python3 -I tools/positions/step.py T-Display.step --top <edge>`. The recipe gives no --top value (Answer 1: the builder applies README section 2). The top of the maker's picture is the TTGO end, the model's maximum-y edge (y 51.485; the USB-C leg slots are at y 0.69 to 5.77), so in step.py's view (from +z, x right, y up) that edge is `--top up`. BUT run today, step.py does not give a usable result for this file; see the next note before using it.",
+  "STOP AT GEOMETRY, tools/positions/step.py run on this file on 2026-11-24 with --top up (exit 0, 702 parts): (1) OUTLINE WRONG: the board body is three solids (F27), and step.py takes only the largest, '1#1', as the board, so it reports size x 24.154, z 25.15 instead of 51.485 x 25.19 and centres every part on that third of the board; '1#2' and '1#3' come out as parts. (2) MIRRORED: the display P1 and buttons S1, S2, S3 are on the model's -z face and the ESP32, flash, USB chip and battery socket on +z (F120); step.py only looks from +z (it has --up y|z, no way to look from below), so the display side comes out as 'bottom' and P4 lands where the maker's picture has P5, whatever --top is. The page's top face must be the display side (README section 2 mirror check against pinmap.jpg). (3) NAMES LOST: step.py names each solid by the file's numeric instance labels, not designators, and they collide: Board, P1, S3 and XX2 all come out as '1'; S1 and S2 as '2'; U6 and U7 as '46' to '51'; P4 and P5 as '18' and '19'. Designators sit one level up (the referred shape of each top-level component). README section 1 rule 6 says stop and report a tool that is wrong; do not mirror, merge or rename by hand. Mirror check once a fixed tool runs: P5 (G, G, 21, 22 ...) and the GPIO0 button on the left, P4 and the RST button on the right, USB-C at the bottom.",
+  "U5 (USB-C) has no geometry in the model (F122). Its leg slots in the board body are at model x -16.94 and -8.30, y 0.49 to 5.77 (F118), which puts the socket centred near model x -12.62 on the y = 0 edge; per the recipe, measure it on pinmap.jpg if the page needs more, labelled measured.",
+  "Outline and holes: board 25.19 x 51.485 x 1.01 mm, three solids that overlap slightly at y 21.59 to 22.03 and 27.33 to 27.53 (F27); header holes 1.10 mm, pitch 2.54 mm, rows 22.91 mm apart, centred 1.26 mm and 1.02 mm in from the two long edges, first pin 16.10 mm from the USB edge (F117); no mounting holes (F118). The back print in the photo has two printed circles at the top corners; they are silkscreen, not holes.",
+  "Heights from the 3D model (F121): board 1.01, U3 0.82, U2 2.32 (model box), P1 1.56, S1/S2/S3 2.03, P2 3.40, U6/U7 1.10, U1 0.72, LED1 0.41. U4's 1.50 belongs to the SOP10 model the photo contradicts: label U4's size and height as estimates.",
+  "Appearance: mask black (#1B2333), silk #E9EDF5, pads tinned #C3CBD8 (F127). Header style `holes` (F125); modelNote needs the sentence that the headers are drawn as bare holes because LilyGO's photos show them so, and the recipe's sentence 'Copies of this board sold by other makers may differ. This page models LILYGO T-Display V1.1.'",
+  "Flash: model 4 MB (README, core default, wiki); LilyGO also lists a 16 MB variant (F15, F17): one sentence in modelNote or an alias, not a second page.",
+  "Licences to name in the README: LilyGO repository files (schematic, STEP, pin picture, README, SD.jpg) MIT, 'Copyright (c) 2020 Xinyuan-LilyGO' (F128); the factory test sketch (t-display-factory-test) prints no licence and sits in that MIT repository inside the bundled TFT_eSPI folder, whose license.txt is Bodmer's FreeBSD licence; the files themselves print no licence (F129); wiki text and pictures (documentation repository) have no licence, so all rights reserved (F130); arduino-esp32 LGPL-2.1 (F131); Espressif datasheet all rights reserved (F132); AP2112 datasheet '© Diodes Incorporated'; Richtek page copyright Richtek. Copy nothing.",
+  "Do not cite lilygo-shop (HTTP 429, resolved false). Link the GitHub blob pages, not the raw files, in board.json sources (README section 4, Sources). Facts from the wiki cite lilygo-wiki-source for its line numbers; in board.json cite lilygo-wiki (the page a person reads): every quoted wiki string was checked on the rendered page today.",
+  "P2 (battery socket) follows the coordinator's rule 'A connector whose pin 1 no source places' (README section 4): draw it as a part with the `jst` shape at the place the 3D model gives (F121, F136), not as a header and with no pin entries. Its text names the two signals from the schematic, VBAT and GND (F135), says LilyGO does not mark which contact is which, and tells the reader to check with a meter before connecting a battery. This overrides the recipe's 'Small sockets ... are headers with style socket' and its Shapes-table row for battery sockets. The part's facts: connector type JST-GH 1.25 mm (lilygo-wiki, F29; spec picture F30), single-cell LiPo, 3.7 V to 4.2 V on the schematic (F91); the 3D model's 'MOLEX1.25-WS-2P' name is already under 'Where sources disagree'.",
+  "Buttons: no maker document disagrees on their wiring, so the README rule 'Buttons whose wiring the maker's documents disagree on' does not apply. The schematic puts IO0 on S1 and KEY1 (IO35) on S2 (F83); the pin picture places GPIO0 at the lower left and GPIO35 at the lower right of the display side (F34); README, wiki and core agree on the GPIOs and differ only in numbering (conflict entry). Consistency check, not proof: in the 3D model S1 sits beside P5 and S2 beside P4 at the USB end (F121: S1 x -4.18, S2 x -20.66; P5 x -0.99, P4 x -23.90), which matches the picture if the model's designators are the schematic's (the model is a later layout with some different designators, F123).",
+  "Model-frame numbers in F27, F117 to F122 and F136 are for checking a tool's output (anchors), not for copying into board.json (README section 6: read every position with a tool)."
+ ],
+ "secondPass": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "note": "README line 1 '# TTGO T-Display' confirmed. The second half (the front label reads TTGO) is not in the README the fact cites; it is shown in pinmap.jpg (front photo) and t-display-1.jpg, both of which do show 'TTGO'."
+  },
+  {
+   "id": "F3",
+   "verdict": "confirmed",
+   "note": "Caption at the bottom centre reads 'ESP32 TTGO T-Display V1.1'."
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "note": "Back-view thumbnail at about x 370 to 545, y 70 to 110 reads 'XY-CP', '9-6-15', 'V1.1', '427137W_Y18' (low resolution; the V of V1.1 could also be read as U)."
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "note": "t-display-1.jpg re-fetched (1000 x 1000) and read by eye; it shows what the claim says."
+  },
+  {
+   "id": "F6",
+   "verdict": "confirmed",
+   "note": "Line 111 '* [T-Display V1.0 Schematic](...ESP32-TFT(6-26).pdf)' and lines 128-132 with the single row '| V1.0 | | Initial release |'."
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "note": "Text layer: 'Title', 'Number', 'Revision', 'Size', 'A2', 'Date:', '2019/6/26', 'Sheet', 'of', 'File: D:\\资料\\ESP32-TFT\\ESP32-TFT.SchDocDrawn By:'; the title, number and revision fields are empty. PDF CreationDate 2019-06-26."
+  },
+  {
+   "id": "F8",
+   "verdict": "confirmed",
+   "note": "Rendered wiki page re-fetched today (HTTP 200, 239,600 bytes); the visible text runs 'Button 2 | GPIO35', 'Dimensions', 'Schematic', with nothing under Dimensions."
+  },
+  {
+   "id": "F9",
+   "verdict": "confirmed",
+   "note": "GitHub tree page re-fetched; the root listing is exactly as quoted and the page shows 'MIT License'."
+  },
+  {
+   "id": "F10",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F11",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F12",
+   "verdict": "confirmed",
+   "note": "U3 symbol labelled 'ESP32' with pins 1 to 48 (text layer and crop)."
+  },
+  {
+   "id": "F13",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F14",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F15",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F16",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F17",
+   "verdict": "confirmed",
+   "note": "First panel: 'Serial chip: CH9102  Version Optional: Flash: 4M/16M' and 'Onboard functions: Buttons:IO00+IO35, battery power detection'."
+  },
+  {
+   "id": "F18",
+   "verdict": "confirmed",
+   "note": "Raw README.MD re-fetched today (3,183 bytes, 45 lines); the quoted text is at the line(s) given."
+  },
+  {
+   "id": "F19",
+   "verdict": "confirmed",
+   "note": "Lines confirmed. Side note on the source entry: its linkNote says the boards.txt entry runs to line 6928; it runs from 6831 to 6982."
+  },
+  {
+   "id": "F20",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F21",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F22",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F23",
+   "verdict": "confirmed",
+   "note": "t-display-info.jpg re-fetched (1000 x 1000) and read by eye; the text is as quoted."
+  },
+  {
+   "id": "F24",
+   "verdict": "confirmed",
+   "note": "Crop: U7 OUT (pin 5) -> VDD3V3; VDD3V3 -> C7 -> U3 pin 1 VDDA, and VDD3V3 -> C12-C15 -> U3 pins 3 and 4 VDD3P3."
+  },
+  {
+   "id": "F25",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F26",
+   "verdict": "confirmed",
+   "note": "ESP-FAQ Hardware design page re-fetched (92,152 bytes); the quoted sentence is in the entry given."
+  },
+  {
+   "id": "F27",
+   "verdict": "confirmed",
+   "note": "Board component: three solids, bounding box x -25.162..0.030, y 0.000..51.485, z -1.010..0.000."
+  },
+  {
+   "id": "F28",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F29",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F30",
+   "verdict": "confirmed",
+   "note": "t-display-info.jpg re-fetched (1000 x 1000) and read by eye; the text is as quoted."
+  },
+  {
+   "id": "F31",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F32",
+   "verdict": "confirmed",
+   "note": "P4 rendered at zoom 10 and read pin by pin (each net label sits just left of its wire): 12 VDD3V3, 11 IO36, 10 IO37, 9 IO38, 8 IO39, 7 IO32, 6 IO33, 5 IO25, 4 IO26, 3 IO27, 2 GND, 1 +5V."
+  },
+  {
+   "id": "F33",
+   "verdict": "confirmed",
+   "note": "P5 rendered at zoom 10 and read pin by pin: 1 VDD3V3, 2 GND, 3 GND (wire joins pin 2 at a junction), 4 IO12, 5 IO13, 6 IO15, 7 IO2, 8 IO17, 9 IO22, 10 IO21, 11 GND (joins pin 12 at a junction), 12 GND."
+  },
+  {
+   "id": "F34",
+   "verdict": "confirmed",
+   "note": "Centre photo: TTGO label at the top, USB-C at the bottom, label GPIO0 under the lower-left button, GPIO35 under the lower-right button, RST beside the side button on the right edge."
+  },
+  {
+   "id": "F35",
+   "verdict": "confirmed",
+   "note": "Order confirmed from the picture: GND, GND, 21, 22, 17, 2, 15, 13, 12, GND, GND, 3V3; reversed it is P5 pin 1 to 12 net for net. Locator detail: only the numbered rows have grey 'Name' boxes; the GND rows are black (legend 'GND') and 3V3 is red (legend 'BAT')."
+  },
+  {
+   "id": "F36",
+   "verdict": "confirmed",
+   "note": "Order confirmed from the picture: 3V3, SVP, 37, 38, SVN, 32, 33, 25, 26, 27, GND, 5V; reversed it is P4 pin 1 to 12 net for net. Locator detail: GND is a black box and 3V3/5V are red boxes (legend 'BAT'), not grey 'Name' boxes."
+  },
+  {
+   "id": "F37",
+   "verdict": "confirmed",
+   "note": "Silkscreen beside the left row in pinmap.jpg and t-display-1.jpg: G, G, 21, 22, 17, 2, 15, 13, 12, G, G, 3V."
+  },
+  {
+   "id": "F38",
+   "verdict": "confirmed",
+   "note": "Silkscreen beside the right row: 3V, 36, 37, 38, 39, 32, 33, 25, 26, 27, G, 5V."
+  },
+  {
+   "id": "F39",
+   "verdict": "confirmed",
+   "note": "Legend reads Name, GND, GPIO, I2C, Other, BAT, ADC, DAC, SPI, Touch. The claim's colour list leaves out 'Other' (orange), which the value includes."
+  },
+  {
+   "id": "F40",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 12 from the TTGO end: red box 5V; silk 5V. Schematic P4 pin 1 is +5V, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F41",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 11 from the TTGO end: black box GND; silk G. Schematic P4 pin 2 is GND, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F42",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 10 from the TTGO end: 27 | GPIO27 | ADC17 | TOUCH7; silk 27. Schematic P4 pin 3 is IO27, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F43",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 9 from the TTGO end: 26 | GPIO26 | ADC19 | DAC2; silk 26. Schematic P4 pin 4 is IO26, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F44",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 8 from the TTGO end: 25 | GPIO25 | ADC18 | DAC1; silk 25. Schematic P4 pin 5 is IO25, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F45",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 7 from the TTGO end: 33 | GPIO33 | ADC5 | TOUCH8; silk 33. Schematic P4 pin 6 is IO33, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F46",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 6 from the TTGO end: 32 | GPIO32 | ADC4 | TOUCH9; silk 32. Schematic P4 pin 7 is IO32, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F47",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 5 from the TTGO end: SVN | GPIO39 | ADC3; silk 39. Schematic P4 pin 8 is IO39, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F48",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 4 from the TTGO end: 38 | GPIO38; silk 38. Schematic P4 pin 9 is IO38, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F49",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 3 from the TTGO end: 37 | GPIO37; silk 37. Schematic P4 pin 10 is IO37, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F50",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 2 from the TTGO end: SVP | GPIO36 | ADC0; silk 36. Schematic P4 pin 11 is IO36, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F51",
+   "verdict": "confirmed",
+   "note": "Picture right column, row 1 from the TTGO end: red box 3V3; silk 3V. Schematic P4 pin 12 is VDD3V3, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F52",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 12 from the TTGO end: red box 3V3; silk 3V. Schematic P5 pin 1 is VDD3V3, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F53",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 11 from the TTGO end: black box GND; silk G. Schematic P5 pin 2 is GND, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F54",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 10 from the TTGO end: black box GND; silk G. Schematic P5 pin 3 is GND, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F55",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 9 from the TTGO end: TOUCH5 | ADC15 | GPIO12 | 12; silk 12. Schematic P5 pin 4 is IO12, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F56",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 8 from the TTGO end: TOUCH4 | ADC14 | GPIO13 | 13; silk 13. Schematic P5 pin 5 is IO13, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F57",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 7 from the TTGO end: TOUCH3 | ADC13 | GPIO15 | 15; silk 15. Schematic P5 pin 6 is IO15, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F58",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 6 from the TTGO end: TOUCH2 | ADC12 | GPIO2 | 2; silk 2. Schematic P5 pin 7 is IO2, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F59",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 5 from the TTGO end: 17 only; silk 17. Schematic P5 pin 8 is IO17, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F60",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 4 from the TTGO end: Wire_SCL | 22; silk 22. Schematic P5 pin 9 is IO22, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F61",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 3 from the TTGO end: Wire_SDA | 21; silk 21. Schematic P5 pin 10 is IO21, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F62",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 2 from the TTGO end: black box GND; silk G. Schematic P5 pin 11 is GND, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F63",
+   "verdict": "confirmed",
+   "note": "Picture left column, row 1 from the TTGO end: black box GND; silk G. Schematic P5 pin 12 is GND, so the row-to-pin match holds (checked from the schematic and picture, not from the file's list)."
+  },
+  {
+   "id": "F64",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F65",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F66",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F67",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F68",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F69",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F70",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F71",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F72",
+   "verdict": "confirmed",
+   "note": "Raw variants/lilygo_t_display/pins_arduino.h re-fetched (1,496 bytes, 60 lines); the lines given hold the values claimed."
+  },
+  {
+   "id": "F73",
+   "verdict": "confirmed",
+   "note": "Raw variants/esp32/pins_arduino.h re-fetched (48 lines); lines 6-15 hold the values claimed."
+  },
+  {
+   "id": "F74",
+   "verdict": "confirmed",
+   "note": "Raw README.MD re-fetched today (3,183 bytes, 45 lines); the quoted text is at the line(s) given."
+  },
+  {
+   "id": "F75",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F76",
+   "verdict": "confirmed",
+   "note": "Raw index.md re-fetched today (HTTP 200, 4,180 bytes, 132 lines); the quoted text is at the lines given and says what the claim says."
+  },
+  {
+   "id": "F77",
+   "verdict": "confirmed",
+   "note": "pinmap.jpg re-fetched (3508 x 2480) and read by eye from full-resolution crops; it shows what the claim says."
+  },
+  {
+   "id": "F78",
+   "verdict": "confirmed",
+   "note": "Crop: P1 3 SDA=IO19, 4 SCL=IO18, 5 RS=IO16, 6 RESET=IO23, 7 CS=IO5, 8/13 GND, 10 VDD=VDD3V3, 11 LEDK -> R20, 12 LEDA=VDD3V3, 1/2/9 NC; R8-R12 10K join at V3V."
+  },
+  {
+   "id": "F79",
+   "verdict": "confirmed",
+   "note": "Claim confirmed. The value's 'Q0 S8050 base (R53 100K)' places R53 wrongly: R53 100K runs from the IO4 end of R52 to GND (a pull-down on IO4 that keeps the backlight off until GPIO4 goes high), not from the base.",
+   "fix": "Correction round 1: schematic downloaded again (sha256 aea09366b9e23c49..., byte-identical) and the backlight block rendered at zoom 7 and 4. R53 100K runs from the IO4 end of R52 to GND, as the reader says; the value now says so and points to F144. Claim, locator and quote unchanged.",
+   "recheck": "Round 1 recheck (2026-11-24): schematic downloaded again (HTTP 200, 384,845 bytes, sha256 aea09366b9e23c49..., byte-identical); backlight block rendered at zoom 5 (page area x 200-345 pt, y 200-360 pt) with the text layer listed. P1 pin 11 LEDK runs down to R20 20R and on to Q0 C; Q0 E (arrow out) goes to GND; Q0 B runs down through R52 1K to a junction where R53 100K goes right to GND and the wire continues down to the IO4 label. The corrected value matches; claim, locator and quote are supported."
+  },
+  {
+   "id": "F80",
+   "verdict": "confirmed",
+   "note": "Crop of U3 left and bottom pins: 10 VDET_1/IO34 = BAT_ADC, 11 VDET_2/IO35 = KEY1, 17 MTMS/IO14 = PWR_EN."
+  },
+  {
+   "id": "F81",
+   "verdict": "confirmed",
+   "note": "Schematic PDF re-fetched (384,845 bytes); checked in the text layer and in rendered crops (zoom 5 to 10); wiring and values as claimed."
+  },
+  {
+   "id": "F82",
+   "verdict": "confirmed",
+   "note": "Crop: D1 (VBUS) and D6 (PWR_EN) cathodes join, R25 10K to Q3 base (R27 100K to GND); Q3 collector -> R26 1K -> gates of Q4 and Q6; R28 100K from the gates to the +5V side of Q4; Q4 between BAT and the +5V/U7 IN line; Q6 between V3V and VDD3V3."
+  },
+  {
+   "id": "F83",
+   "verdict": "confirmed",
+   "note": "Crop: R1 crosses the IO0 wire without a junction and ends on KEY1, so IO0 has no external pull-up and KEY1 has R1 100K to VDD3V3; S3 shorts CHIP_PU to GND with R5 100K and C23 1uF/6.3V."
+  },
+  {
+   "id": "F84",
+   "verdict": "confirmed",
+   "note": "Wiring confirmed (Q1 C -> CHIP_PU, base R15 10K DTR; Q2 C -> IO0, base R19 10K RTS; emitters crossed). The 'without pressing a button' part rests on F85, not on the schematic itself."
+  },
+  {
+   "id": "F85",
+   "verdict": "confirmed",
+   "note": "esptool Boot Mode Selection page re-fetched (33,547 bytes); the quoted sentences are in the section given."
+  },
+  {
+   "id": "F86",
+   "verdict": "confirmed",
+   "note": "Confirmed (pins 1 to 24; TXD 21 -> R23 33R -> U0RXD; RXD 20 -> R24 33R -> U0TXD; VIO 5, REGIN 7, VDD 6 on V3V). Locator detail: the U4 symbol is in zone 5C; only the 33R resistors are in 4C."
+  },
+  {
+   "id": "F87",
+   "verdict": "confirmed",
+   "note": "Raw README.MD re-fetched today (3,183 bytes, 45 lines); the quoted text is at the line(s) given."
+  },
+  {
+   "id": "F88",
+   "verdict": "confirmed",
+   "note": "Schematic PDF re-fetched (384,845 bytes); checked in the text layer and in rendered crops (zoom 5 to 10); wiring and values as claimed."
+  },
+  {
+   "id": "F89",
+   "verdict": "confirmed",
+   "note": "Crop at zoom 7: C49 270pF joins the U3 pin 5 (IO36) and pin 6 (IO37) wires; C32 270pF joins pin 7 (IO38) and pin 8 (IO39)."
+  },
+  {
+   "id": "F90",
+   "verdict": "confirmed",
+   "note": "Schematic PDF re-fetched (384,845 bytes); checked in the text layer and in rendered crops (zoom 5 to 10); wiring and values as claimed."
+  },
+  {
+   "id": "F91",
+   "verdict": "confirmed",
+   "note": "Crop: VBAT '(3.7V~~4.2V)' -> Q5 SI2307 -> +5V; D2 'IN5819' anode at VBUS, cathode at +5V; +5V -> U7 IN; P4 pin 1 = +5V. Q5's gate is on VBUS with R34 100K to GND (not in the file; see missing)."
+  },
+  {
+   "id": "F92",
+   "verdict": "confirmed",
+   "note": "Schematic PDF re-fetched (384,845 bytes); checked in the text layer and in rendered crops (zoom 5 to 10); wiring and values as claimed."
+  },
+  {
+   "id": "F93",
+   "verdict": "confirmed",
+   "note": "Crop: R29 2K from VBUS to LED1 (Red) anode, LED1 cathode to CHRG (pin 1); PROG (pin 5) -> R35 2K -> GND; BAT (pin 3) -> VBAT -> R31 'FASU' -> P2 pin 1; P2 pin 2 -> GND; E3 across."
+  },
+  {
+   "id": "F94",
+   "verdict": "confirmed",
+   "note": "Crop: A4/A9 UBUS and B4/B9 PWR on VBUS; A6/B6 D+; A7/B7 D-; A5 CC -> CC1 (R30 5.1K to GND elsewhere on the sheet); B8 SBU2 -> CC1; B5 VCONN and A8 SUB1 marked no-connect."
+  },
+  {
+   "id": "F95",
+   "verdict": "confirmed",
+   "note": "Chain confirmed (XX1 pin 1 -> C20 NC -> L2 0R -> C21 NC -> C19 1.0pF -> L3 2.0nH -> LIN_IN). Locator detail: the chain sits in zones 5A-6A, not 5B."
+  },
+  {
+   "id": "F96",
+   "verdict": "confirmed",
+   "note": "Schematic PDF re-fetched (384,845 bytes); checked in the text layer and in rendered crops (zoom 5 to 10); wiring and values as claimed."
+  },
+  {
+   "id": "F97",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F98",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F99",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F100",
+   "verdict": "confirmed",
+   "note": "ESP-IDF GPIO page re-fetched (224,753 bytes); the quoted sentence is in the GPIO Summary."
+  },
+  {
+   "id": "F101",
+   "verdict": "confirmed",
+   "note": "ESP-IDF ADC Oneshot page re-fetched (73,188 bytes); the sentence is under Hardware Limitations."
+  },
+  {
+   "id": "F102",
+   "verdict": "confirmed",
+   "note": "Table 4-4, p. 44: 'Atten = 3, effective measurement range of 150 ∼2450 mV | –60 | 60 | mV' (results after calibration with the eFuse Vref, ADC1)."
+  },
+  {
+   "id": "F103",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F104",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F105",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F106",
+   "verdict": "confirmed",
+   "note": "esptool Boot Mode Selection page re-fetched (33,547 bytes); the quoted sentences are in the section given."
+  },
+  {
+   "id": "F107",
+   "verdict": "confirmed",
+   "note": "esptool Boot Mode Selection page re-fetched (33,547 bytes); the quoted sentences are in the section given."
+  },
+  {
+   "id": "F108",
+   "verdict": "confirmed",
+   "note": "ESP-IDF GPIO page re-fetched (224,753 bytes); the quoted sentence is in the GPIO Summary."
+  },
+  {
+   "id": "F109",
+   "verdict": "confirmed",
+   "note": "ESP-IDF GPIO page re-fetched (224,753 bytes); the quoted sentence is in the GPIO Summary."
+  },
+  {
+   "id": "F110",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F111",
+   "verdict": "confirmed",
+   "note": "Numbers confirmed, but Table 5-3 gives IOH only for 'output drive strength set to the maximum', and notes 2 and 3 say the per-pin value falls (to about 29 mA, and to about 10 mA in the VDD_SDIO domain) as more pins source. The claim drops that condition; these are typical drive values, not limits. See missing (default drive strength 20 mA).",
+   "fix": "Correction round 1: datasheet downloaded again (sha256 a7917e6b47528c9d..., byte-identical), p. 52 re-read. The claim, value and quote now carry Table 5-3's condition 'output drive strength set to the maximum' for IOH and IOL and say the values are typical, not limits; notes 2 and 3 and the default drive strength are in the new fact F143.",
+   "recheck": "Round 1 recheck (2026-11-24): datasheet downloaded again (HTTP 200, 989,523 bytes, sha256 a7917e6b47528c9d..., byte-identical); p. 52 text extracted with pypdf. Table 5-3 reads VIH 0.75 x VDD to VDD + 0.3 V; IOH '(VDD = 3.3 V, VOH >= 2.64 V, output drive strength set to the maximum)' typ 40 / 40 / 20 mA for VDD3P3_CPU / VDD3P3_RTC / VDD_SDIO, with Min and Max empty; IOL '(VDD = 3.3 V, VOL = 0.495 V, output drive strength set to the maximum)' typ 28 mA; VIL -0.3 V to 0.25 x VDD; RPU and RPD typ 45 kOhm. Claim, value and quote match, and 'typical values, not limits' fits the table (Typ column only)."
+  },
+  {
+   "id": "F112",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F113",
+   "verdict": "confirmed",
+   "note": "ESP-FAQ Hardware design page re-fetched (92,152 bytes); the quoted sentence is in the entry given."
+  },
+  {
+   "id": "F114",
+   "verdict": "confirmed",
+   "note": "AP2112 datasheet DS39724 Rev. 2-2 re-fetched; p. 1 'Output Current: 600mA (Min.)', p. 3 VCC abs max 6.5 V and VIN 2.5 to 6.0 V."
+  },
+  {
+   "id": "F115",
+   "verdict": "confirmed",
+   "note": "Richtek RT9013 page re-fetched (40,640 bytes); description and feature list as quoted."
+  },
+  {
+   "id": "F116",
+   "verdict": "confirmed",
+   "note": "T-Display.step re-fetched (13,287,160 bytes) and read with an XCAF reader (cadquery-ocp 7.7.2, Python 3.11): component boxes, solids and z-axis cylinders match the numbers given."
+  },
+  {
+   "id": "F117",
+   "verdict": "confirmed",
+   "note": "Board cylinders with z axis: r 0.55 at x -23.90 and -0.99, y 16.10 to 44.04 in 2.54 mm steps, 24 in all."
+  },
+  {
+   "id": "F118",
+   "verdict": "confirmed",
+   "note": "Other board cylinders: r 0.2 at (-16.94, 0.69/1.59/4.87/5.77) and (-8.30, 0.69/1.59); r 0.25 at (-8.30, 4.92/5.72); r 0.35 at (-23.77, 11.01/12.71), inside S3's footprint. No mounting holes. The USB-C reading is inferred (U5 has no geometry)."
+  },
+  {
+   "id": "F119",
+   "verdict": "confirmed",
+   "note": "P5 inst 32 and P4 inst 45, each 2.54 x 30.48 x 11.50; per pin 'HDR2.54-1P_M' block z -8.500..-0.030 and contact z -6.000..3.000."
+  },
+  {
+   "id": "F120",
+   "verdict": "confirmed",
+   "note": "Claim confirmed. The value's -z list is incomplete: R15, R34, R32, C0, C50 and C11 are also on the -z (display) face."
+  },
+  {
+   "id": "F121",
+   "verdict": "confirmed",
+   "note": "All boxes and centres match; U4 'SOP10' body solid 4.90 x 3.90 x 1.50 (z 0.053..1.553) with five leads on each long side; U2 'SW3dPS-SOIC8_(ATTINY12)'; P2 'MOLEX1.25-WS-2P'."
+  },
+  {
+   "id": "F122",
+   "verdict": "confirmed",
+   "note": "U5 (inst 252, 'hmt-usb16f-dip') has a void bounding box and no solids."
+  },
+  {
+   "id": "F123",
+   "verdict": "confirmed",
+   "note": "Set difference recomputed from the STEP designators and the schematic text layer's CO* component labels: STEP only 1, CV, RB1, RB2, RV, RX1, RY, XX2; schematic only C19, C27, C3, E2, E3, L3, XX1."
+  },
+  {
+   "id": "F124",
+   "verdict": "confirmed",
+   "note": "Back-view thumbnail, lower right: a square leadless chip with about six pads per side, beside the row that is P5 (the back view is mirrored, so P5 is on the right)."
+  },
+  {
+   "id": "F125",
+   "verdict": "confirmed",
+   "note": "t-display-1.jpg re-fetched (1000 x 1000) and read by eye; it shows what the claim says."
+  },
+  {
+   "id": "F126",
+   "verdict": "confirmed",
+   "note": "SD.jpg re-fetched (1068 x 1068) and read by eye; header pins soldered, board display-up in a breadboard, screen text as quoted (plus '961MB')."
+  },
+  {
+   "id": "F127",
+   "verdict": "confirmed",
+   "note": "t-display-1.jpg re-fetched (1000 x 1000) and read by eye; it shows what the claim says."
+  },
+  {
+   "id": "F128",
+   "verdict": "confirmed",
+   "note": "Raw LICENSE re-fetched; lines 1-3 read 'MIT License' and 'Copyright (c) 2020 Xinyuan-LilyGO'."
+  },
+  {
+   "id": "F129",
+   "verdict": "confirmed",
+   "note": "Schematic PDF re-fetched (384,845 bytes); checked in the text layer and in rendered crops (zoom 5 to 10); wiring and values as claimed."
+  },
+  {
+   "id": "F130",
+   "verdict": "confirmed",
+   "note": "GitHub tree page re-fetched; the root listing is as quoted, with no LICENSE file, and the page names no licence."
+  },
+  {
+   "id": "F131",
+   "verdict": "confirmed",
+   "note": "Raw LICENSE.md re-fetched; it opens '### GNU LESSER GENERAL PUBLIC LICENSE' / 'Version 2.1, February 1999'."
+  },
+  {
+   "id": "F132",
+   "verdict": "confirmed",
+   "note": "ESP32 Series Datasheet v5.3 re-fetched (989,523 bytes, 78 pages); the quoted text is on the page given and supports the claim."
+  },
+  {
+   "id": "F133",
+   "verdict": "confirmed",
+   "note": "Raw README.MD re-fetched (354 bytes); line 7 reads 'Library created by WolodiaM'."
+  },
+  {
+   "id": "F134",
+   "verdict": "confirmed",
+   "note": "Commit history page re-fetched; messages, dates and login as given."
+  },
+  {
+   "id": "F135",
+   "verdict": "confirmed",
+   "note": "Schematic PDF re-fetched (384,845 bytes); checked in the text layer and in rendered crops (zoom 5 to 10); wiring and values as claimed."
+  },
+  {
+   "id": "F136",
+   "verdict": "confirmed",
+   "note": "P2 solids 0 and 1: x -14.124..-13.804 and -12.874..-12.554, both y 5.359..9.561, z 0..1.725; no pin numbers in the model."
+  },
+  {
+   "id": "F137",
+   "verdict": "confirmed",
+   "note": "Back-view thumbnail at about x 430 to 500, y 390 to 433: white two-contact socket, no + or - mark legible at this resolution."
+  },
+  {
+   "id": "F138",
+   "verdict": "confirmed",
+   "note": "Dates and messages confirmed. The schematic commit 'add sch' (2019-06-28) is by the account lewisxhe, not the 'LilyGO' account; 'LilyGO added' holds only if that account counts as LilyGO (it also wrote LilyGO's FactoryTest). The pinmap page lists lewisxhe and LilyGO for its two commits."
+  },
+  {
+   "id": "F139",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: LilyGO's own factory test says GPIO14 (its 'ADC_EN', the schematic's PWR_EN) must be driven HIGH to read the battery on GPIO34 when the board runs from the battery; on USB power it is on by default. The file has the wiring (F80, F82) and the README's 'ADC Power 14' (F74), but no maker sentence saying a sketch must set it. Lines 21-22 and 178-184 come from commit a4d5c5c0eb by lewisxhe (2020-09-26, 'Modified structure, friendly to novices'), the account that also committed the schematic; the file has later commits by outside contributors, but not on these lines (GitHub blame page). (reader's source: https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/TFT_eSPI/examples/FactoryTest/FactoryTest.ino; reader's locator: TFT_eSPI/examples/FactoryTest/FactoryTest.ino in the TTGO-T-Display repository (MIT), lines 21-22 and 178-184; raw https://raw.githubusercontent.com/Xinyuan-LilyGO/TTGO-T-Display/master/TFT_eSPI/examples/FactoryTest/FactoryTest.ino (7,343 bytes, 250 lines))",
+   "fix": "Correction round 1: raw FactoryTest.ino downloaded (HTTP 200, 7,343 bytes, 250 lines); lines 21-22 and 178-184 read as quoted. Blame page (HTTP 200, embedded blame data) puts lines 11-113 and 118-217 (and the other ranges in the source's linkNote) on commit a4d5c5c0eb, lewisxhe, 2020-09-26, 'Modified structure, friendly to novices'. README line 7 names the sketch as LilyGO's factory test. New source key t-display-factory-test.",
+   "recheck": "Round 1 recheck (2026-11-24): raw FactoryTest.ino downloaded (HTTP 200, 7,343 bytes, 250 lines, sha256 3ae49f62b1556a12..., matches the linkNote). Lines 21-22 read '#define ADC_EN              14  //ADC_EN is the ADC detection enable port' and '#define ADC_PIN             34'; lines 178-184 hold the comment block and pinMode/digitalWrite(ADC_EN, HIGH) in setup(), as quoted; showVoltage() (lines 82-95) turns analogRead(ADC_PIN) into 'battery_voltage'. blame page downloaded (HTTP 200); its embedded blame data puts lines 11-113 and 118-217 on commit a4d5c5c0eb (committer lewisxhe, 2020-09-26T11:19:35+08:00, 'Modified structure, friendly to novices'), so both ranges are that commit. README line 7 names the sketch as the T-Display factory test program."
+  },
+  {
+   "id": "F140",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: LilyGO's own answer to 'the default SPI pins are the display' (watch-out 4 in notesForBuilder): its factory test runs a second SPI bus (HSPI) for an SD card on header pins CS 33, SCLK 25, MISO 27, MOSI 26 (all on P4), and the README describes the same demo. The page can name these pins instead of only saying 'use other pins'. Same commit and author as the entry above. (reader's source: https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/TFT_eSPI/examples/FactoryTest/FactoryTest.ino; reader's locator: FactoryTest.ino lines 34-52; README.MD lines 23-26 ('SD card connection'))",
+   "fix": "Correction round 1: same download; lines 34-52 read as quoted, and line 34 '#define ENABLE_SPI_SDCARD' is not commented out. README downloaded again (sha256 29fd27a03fa4e9f8..., byte-identical): lines 23-26 read as quoted. 33, 25, 27 and 26 are P4 pins 6, 5, 3 and 4 (F32).",
+   "recheck": "Round 1 recheck (2026-11-24): same download. Line 34 '#define ENABLE_SPI_SDCARD' is not commented out; lines 36-37, 43, 45-48 and 52 read as quoted (HSPI, MY_CS 33, MY_SCLK 25, MY_MISO 27, MY_MOSI 26, SDSPI.begin(MY_SCLK, MY_MISO, MY_MOSI, MY_CS)); lines 34-52 fall in blame range 11-113 (a4d5c5c0eb, lewisxhe). README downloaded again (sha256 29fd27a03fa4e9f8..., byte-identical): line 23 '## SD card connection', line 24 as quoted. P4 rendered at zoom 8 and read pin by pin: 3 IO27, 4 IO26, 5 IO25, 6 IO33, so all four are on P4 as the value says."
+  },
+  {
+   "id": "F141",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). First half of the reader's item (the second half is F142). Reader's item: Q5 (SI2307), the switch between the battery and the +5V rail, has its gate on VBUS with R34 100K to GND. Reading of the schematic: the battery feeds the +5V rail (the 5V pin P4 pin 1, regulator U7, and through Q4 the BAT_ADC divider) only while USB is unplugged; with USB plugged in, the rail comes from VBUS through D2, so on battery the 5V pin carries the battery voltage (3.7 V to 4.2 V), and with USB plugged in GPIO34 reads the USB-fed rail rather than the battery. Q5 also conducts from the +5V rail into the battery whenever VBUS is absent, so feeding the 5V pin from outside with a battery fitted would reach the battery without passing the charger. LilyGO states none of this; the page needs it for 'how the board may be powered', worded as a schematic reading or checked further before it becomes a watch-out. (reader's source: t-display-schematic; reader's locator: power input block, sheet zone 5D-6D (rendered crop, zoom 6): Q5 gate wire runs down to the D2 anode / VBUS node, where R34 100K goes to GND)",
+   "fix": "Correction round 1: schematic downloaded again (sha256 aea09366b9e23c49..., byte-identical); power input block rendered at zoom 5 and 8: Q5 sits between VBAT '(3.7V~~4.2V)' and +5V, its gate wire runs down to the node of D2's anode, R34 100K (to GND) and the VBUS label. Q4 and U7 rendered at zoom 4 and 5: Q4's top is BAT, its bottom joins the +5V line into U7 IN. Pin markers put Q5's drain on the VBAT side and its source on the +5V side.",
+   "recheck": "Round 1 recheck (2026-11-24): schematic downloaded again (HTTP 200, 384,845 bytes, sha256 aea09366b9e23c49..., byte-identical). Power input block rendered at zoom 5 (x 395-525 pt, y 395-490 pt) and Q5 at zoom 12: Q5 SI2307 sits between the VBAT line labelled '(3.7V~~4.2V)' (pin marker D) and the +5V node (pin marker S); its gate wire runs down to the node of D2's anode, R34 100K to GND and the VBUS label; D2 IN5819 points up from VBUS to +5V. Q4/U7 block rendered at zoom 4 (x 510-750 pt, y 320-500 pt): Q4 SI2301 runs from the BAT label down to the +5V line into U7 pin 1 IN. P4 pin 1 is +5V (zoom 8); BAT -> R6 100K -> BAT_ADC -> R7 100K -> GND (zoom 6). The reading follows from these connections and is labelled as a circuit reading."
+  },
+  {
+   "id": "F142",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Second half of the reader's item (the first half is F141). Reader's item: Q5 (SI2307), the switch between the battery and the +5V rail, has its gate on VBUS with R34 100K to GND. Reading of the schematic: the battery feeds the +5V rail (the 5V pin P4 pin 1, regulator U7, and through Q4 the BAT_ADC divider) only while USB is unplugged; with USB plugged in, the rail comes from VBUS through D2, so on battery the 5V pin carries the battery voltage (3.7 V to 4.2 V), and with USB plugged in GPIO34 reads the USB-fed rail rather than the battery. Q5 also conducts from the +5V rail into the battery whenever VBUS is absent, so feeding the 5V pin from outside with a battery fitted would reach the battery without passing the charger. LilyGO states none of this; the page needs it for 'how the board may be powered', worded as a schematic reading or checked further before it becomes a watch-out. (reader's source: t-display-schematic; reader's locator: power input block, sheet zone 5D-6D (rendered crop, zoom 6): Q5 gate wire runs down to the D2 anode / VBUS node, where R34 100K goes to GND)",
+   "fix": "Correction round 1: same renders: with VBUS at GND through R34, Q5's gate is low whenever USB is unplugged; D2's cathode is on +5V and its anode on VBUS. Charger block rendered at zoom 5: U6 pin 4 VCC hangs from the VBUS label, pin 3 BAT runs to the battery side (F93).",
+   "recheck": "Round 1 recheck (2026-11-24): same renders. With VBUS absent, Q5's gate sits at GND through R34 and D2 (cathode on +5V) blocks the rail from VBUS. Charger block rendered at zoom 5 (x 130-310 pt, y 390-480 pt): U6 TP4054 pin 4 VCC hangs from the VBUS label and pin 3 BAT goes to the VBAT line; VBAT -> R31 (FASU) -> P2 pin 1 (zoom 5). So a supply on the 5V pin reaches VBAT through Q5 without passing U6. Supported as a circuit reading."
+  },
+  {
+   "id": "F143",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: The ESP32's default output drive strength is 20 mA (IO_MUX drive-strength field 2'd2); Table 5-3's 40 mA (20 mA in VDD_SDIO) source current applies only with drive strength set to the maximum, and falls as more pins source at once. F111 and the 'what a pin can drive' limits table need this condition, and the GPIO17 Careful reasoning in notesForBuilder (20 mA against 40 mA) compares typical maximum-strength values, not limits. (reader's source: esp32-datasheet; reader's locator: Appendix IO_MUX table, column header, p. 69; Table 5-3 IOH condition and notes 2 and 3, p. 52)",
+   "fix": "Correction round 1: datasheet downloaded again (sha256 a7917e6b47528c9d..., byte-identical). p. 69 IO_MUX column header reads 'Drive Strength (2’d2: 20 mA)' and every digital pin row reads 2'd2; p. 62 Table 6-1 note 8 says the column lists the defaults and 'The default value is 2.'; p. 52 Table 5-3 IOH and IOL conditions and notes 2 and 3 read as quoted. F111 and notesForBuilder item 5 updated to match.",
+   "recheck": "Round 1 recheck (2026-11-24): datasheet downloaded again (HTTP 200, 989,523 bytes, sha256 a7917e6b47528c9d..., byte-identical); pp. 52, 61, 62 and 69 text extracted with pypdf. p. 69 IO_MUX column header 'Drive Strength (2’d2: 20 mA)', and every row with an output (pins 12-18, 20-25, 27-36, 38-42) reads 2'd2; the input-only GPIO34-39 rows have none. Table 6-1 'Notes on ESP32 Pin Lists' starts on p. 61; note 8 on p. 62 reads as quoted, ending 'The default value is 2.' p. 52 IOH and IOL conditions and notes 2 and 3 read as quoted. The note's 'no maximum current per pin' fits p. 51 Table 5-1, which gives only cumulative IO output current, 1200 mA."
+  },
+  {
+   "id": "F144",
+   "verdict": "confirmed",
+   "note": "New fact from the second reader's missing list (correction round 1). Reader's item: R53 100K pulls GPIO4 to GND, so the backlight stays off until a sketch drives GPIO4 HIGH (Q0 is an NPN S8050 that sinks LEDK). F79's value puts R53 at Q0's base; the display part's text needs the right wiring and the active level. (reader's source: t-display-schematic; reader's locator: below P1, sheet zone 3C (rendered crop, zoom 6): IO4 -> junction -> R52 1K -> Q0 base; R53 100K from the same junction to GND)",
+   "fix": "Correction round 1: schematic backlight block rendered at zoom 7 and 4: IO4 runs up to a junction, R52 1K goes on to Q0's base, and R53 100K goes from that junction to GND; Q0's emitter (arrow out, NPN) goes to GND and its collector through R20 20R to P1 pin 11 LEDK; P1 pin 12 LEDA is on VDD3V3. F79's value corrected to match.",
+   "recheck": "Round 1 recheck (2026-11-24): same render as F79 (zoom 5). IO4 runs up to a junction; R52 1K continues up to Q0 B; R53 100K runs from that junction to GND; Q0 is S8050 with the emitter arrow pointing out (NPN), E to GND, C through R20 20R to P1 pin 11 LEDK; P1 pin 12 LEDA runs to VDD3V3. With GPIO4 low or floating, R53 holds the base low and Q0 is off, so LEDK is not pulled to GND. Supported as a circuit reading."
+  }
+ ],
+ "missing": []
+}
