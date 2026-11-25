@@ -267,7 +267,7 @@
       "claim": "The earlier NodeMCU DEVKIT V0.9 used an ESP-12 module; its repository calls it history and points to DEVKIT V1.0 as the new board.",
       "value": "V0.9: ESP-12 core, 'This is history', successor NodeMCU-DEVKIT-V1.0",
       "source": "nodemcu-devkit-v09",
-      "locator": "README.md, lines 1 to 12",
+      "locator": "README.md, lines 4 to 14",
       "quote": "This is history. / New board is NodeMCU-DEVKIT-V1.0, see also https://github.com/nodemcu/nodemcu-devkit-v1.0 / It is an open hardware, with ESP-12 core (4MBytes flash version)."
     },
     {
@@ -579,7 +579,7 @@
       "claim": "In the Arduino core analogWrite() PWM works on pins 0 to 16, which includes GPIO16 (D0).",
       "value": "Software PWM on pins 0 to 16, 1 kHz default",
       "source": "arduino-reference",
-      "locator": "Analog output (doc/reference.rst lines 115 to 117 and 135)",
+      "locator": "Analog output (doc/reference.rst lines 115 to 117 and 134)",
       "quote": "analogWrite(pin, value) enables software PWM on the given pin. PWM may be used on pins 0 to 16. / PWM frequency is 1kHz by default."
     },
     {
@@ -1229,6 +1229,14 @@
       "source": "nodemcu-instruction",
       "locator": "Page 2, ATTENTION item 1, sentences 2 to 4 (Chinese; two of them wrap across lines in the PDF and the quote joins them)",
       "quote": "开发板上包含尖锐物体，使用时应当十分小心以避免意外伤害。禁止用手指直接触摸开发板裸露金属部分，防止意外扎伤手指。另外直接触摸金属部分可能导致静电损坏开发板。"
+    },
+    {
+      "id": "F126",
+      "claim": "The ESP-12E module is built around the ESP8266EX chip: Ai-Thinker's datasheet names the ESP8266 as the module's core processor and describes its MCU as the ESP8266EX.",
+      "value": "ESP-12E core processor: ESP8266 (page 3); section 4.1 MCU: ESP8266EX with a Tensilica L106 (page 11)",
+      "source": "esp-12e-datasheet",
+      "locator": "Section 1 Preambles, page 3, first sentence (the PDF text breaks the line after 'of the module'; the quote joins it); section 4.1 MCU, page 11, first sentence, the section F8 quotes",
+      "quote": "ESP-12E WiFi module is developed by Ai-thinker Team. core processor ESP8266 in smaller sizes of the module encapsulates Tensilica L106 / 4.1. MCU / ESP8266EX is embedded with Tensilica L106 32-bit micro controller (MCU)"
     }
   ],
   "conflictsBetweenSources": [
@@ -1236,7 +1244,7 @@
     "Current from the 3V3 pins. Bottom silkscreen (F75): '3V3:OUT@500mA'; nodemcu-schematic sheet 4 (F74): 'Working Output: 3.3V 800mA', 'Max Current: 1000mA'; ncp1117-datasheet p3 (F78): current limit at least 1000 mA. The page follows 500 mA (README rule 3: the lower current wins); the module and USB bridge draw from the same rail, and no source says how much is left for the user. Context only: V0.9's regulator was the 500 mA SPX3819 (F120), and the SPX3819 sheet in the V1.0 Documents folder (F118) is the same file as V0.9's (Git blob 209a92d4be in both trees); no source says the V1.0 silk's 500 mA comes from it. The ESP8266EX alone draws 170 mA typical while transmitting 802.11b (F121).",
     "Labels of J2 pins 12 and 13. The board's top silkscreen (nodemcu-pcb Texts6 layer 33 and the .GTO, F25) prints 'RX' and 'TX'; nodemcu-pinmap (F29) and nodemcu-schematic sheet 5 (F20) call them D9 and D10. The page follows the CAD silk for printed (recipe table: CAD silk first, then the maker's render or pin map); the pin-map names D9/D10 and the core constants D9 = 3, D10 = 1 (F31) are still valid in code.",
     "J1 pins 2 and 3. nodemcu-pinmap (F28) and the top silkscreen (F24) call both 'RSV' (RESERVED); the bottom silkscreen (F26) calls both 'NC'; nodemcu-schematic sheet 5 (F19) and the PCB pad nets and copper (F21, F23) wire pin 2 to the ADC net, the chip's TOUT input (0 to 1.0 V, F67), bypassing the 220k/100k divider, and leave pin 3 with no net. Ai-Thinker's V1.2 (aithinker-nodemcu-v12) wires pin 2 the same way. The page follows the schematic and copper for what the pin does (README rule 3, the board file of the revision modelled) and prints 'RSV' as the label.",
-    "PWM on D0 (GPIO16). nodemcu-pinmap note (F30) and nodemcu-instruction item 7 (F61): no PWM on GPIO16; arduino-reference (F44) and arduino-generic-common digitalPinHasPWM (F37): PWM on pins 0 to 16. The page follows the Arduino core (README rule 3: the maker's code beats a PDF or printed mark for PWM pins; recipe Step 7: code and buses follow the code). The recipe's per-board note ('D0/GPIO16: no PWM') says otherwise; see recipeGaps. Interrupts agree: none on GPIO16 in both (F30, F45, F46).",
+    "PWM on D0 (GPIO16). nodemcu-pinmap note (F30) and nodemcu-instruction item 7 (F61): no PWM on GPIO16; arduino-reference (F44) and arduino-generic-common digitalPinHasPWM (F37): PWM on pins 0 to 16. The page follows the Arduino core (README rule 3: the maker's code beats a PDF or printed mark for PWM pins; recipe Step 7: code and buses follow the code). The recipe's per-board note ('D0/GPIO16: no PWM') says otherwise; the board README raises it under 'Open for the coordinator'. Interrupts agree: none on GPIO16 in both (F30, F45, F46).",
     "LED_BUILTIN. arduino-nodemcu-pins (F42) and the default of the boards.txt Builtin Led menu (F43) make LED_BUILTIN GPIO2 (D4); the board's own LED (nodemcu-schematic sheet 6, F54) is on GPIO16 (D0), which the core calls LED_BUILTIN_AUX and offers as menu value 16. The only source for an LED on GPIO2 is arduino-boards-doc (F99: 'The ESP-12E usually has a led connected on GPIO2'); Ai-Thinker's ESP-12E schematic (esp-12e-datasheet p18, Figure 4) shows no LED. code follows the core (LED_BUILTIN = 2); the page should not state as fact that every module has a GPIO2 LED.",
     "D1/D2 to GPIO. nodemcu-pin-mapping-txt (F105, 'new version'): D1 = GPIO4, D2 = GPIO5. nodemcu-schematic sheet 5 (F20), PCB pad nets (F22), bottom silkscreen (F27), nodemcu-pinmap (F29) and arduino-nodemcu-pins (F31): D1 = GPIO5, D2 = GPIO4. The page follows the core (README rule 3), which agrees with the schematic and copper.",
     "Sleep link resistor. nodemcu-instruction item 6 (F61) says to fit a 0 Ω resistor at R3; nodemcu-schematic sheet 6 (F58) names R10 '0(NC)' with 'Use this resistor only in sleep mode', and R3 is the 12 kΩ EN pull-up on sheet 2 (F50, PCB R3.2 = EN). The page follows the schematic (README rule 3: part designators from the schematic of the revision modelled) and says R10.",
@@ -1267,7 +1275,8 @@
     "The core's boot table (arduino-boards-doc, boot messages) reads GPIO15 0 V, GPIO0 0 V, GPIO2 3.3 V = UART bootloader; GPIO15 0 V, GPIO0 3.3 V, GPIO2 3.3 V = boot sketch; GPIO15 3.3 V = SDIO mode, and notes 'GPIO2 is used as TX output and the internal Pullup is enabled on boot.' Espressif's pin table agrees: GPIO2 is 'UART TX during flash programming' (F123), so a part on D4 can see serial data during an upload.",
     "README flashing advice (nodemcu-repo): 'Please use DIO mode and 32M flash size option, and flash latest firmware to 0x00000. Before flashing firmware, please hold FLASH button, and press RST button once.'",
     "The CP2102 supports 300 bps to 1 Mbps (cp2102-datasheet p1).",
-    "The old-version pin list in the repository (旧版本管脚对应关系.txt) is the V0.9 mapping D0 GPIO16, D1 GPIO1 TXD0, D2 GPIO3 RXD0, D3 GPIO12 ... D12 GPIO1 TXD0; it does not apply to V1.0."
+    "The old-version pin list in the repository (旧版本管脚对应关系.txt) is the V0.9 mapping D0 GPIO16, D1 GPIO1 TXD0, D2 GPIO3 RXD0, D3 GPIO12 ... D12 GPIO1 TXD0; it does not apply to V1.0.",
+    "Espressif says U0TXD (GPIO1, TX) should not be pulled low from outside while the chip powers up (F51). NodeMCU's own notes name GPIO0, GPIO2, GPIO15, EN and RST as the pins to check at power-up, not TX (F49, F52), so under the settled rule for pins a chip samples at reset (docs/recipes/README.md section 4) the page leaves this out (fix round 2). TX stays Careful for its wiring to the CP2102 (F62)."
   ],
   "leftOut": [
     "Board thickness: no NodeMCU document states it. Board6 holds only Altium's default layer stack (12.6 mil core, total about 0.41 mm), which is not a board thickness. The recipe says assume 1.6 mm and say so.",
@@ -1935,6 +1944,11 @@
       "id": "F125",
       "verdict": "confirmed",
       "note": "Round 1 recheck (new fact): instruction PDF fetched fresh at 7cb0a33 (267,456 B, 2 pages). Page 2 ATTENTION item 1, sentences 2 to 4, match the quote once the line breaks after '避' and '导致' are joined (checked by script). They say the board has sharp objects, not to touch bare metal with a finger to avoid pricking it, and that touching the metal may cause static damage; the claim says that. Sentence 1 (disconnect all power before connecting hardware) and sentence 5 (minors under adult supervision) are not in the fact; neither is needed."
+    },
+    {
+      "id": "F126",
+      "verdict": "confirmed",
+      "note": "Round 2 recheck (new fact from fix round 1): the reviewer checked it against a fresh archived copy (736,709 B). The builder fetched the archive URL again into a new empty folder on 2026-11-25 (736,709 B, SHA-256 bea07f3e...4e96bfc, the same as both earlier copies) and read pages 3 and 11 with pymupdf. Page 3, section 1 Preambles: 'ESP-12E WiFi module is developed by Ai-thinker Team. core processor ESP8266 in smaller sizes of the module' then, on the next line, 'encapsulates Tensilica L106', as quoted once the line break is joined. Page 11, section 4.1 MCU: 'ESP8266EX is embedded with Tensilica L106 32-bit micro controller (MCU)', as quoted. The claim (the module's core processor is the ESP8266, described as the ESP8266EX) holds."
     }
   ],
   "missing": []

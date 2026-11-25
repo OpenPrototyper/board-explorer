@@ -1,0 +1,1731 @@
+{
+  "id": "nodemcu-esp8266",
+  "name": "NodeMCU ESP8266",
+  "maker": "community",
+  "provenance": "community",
+  "provenanceNote": "This page follows NODE MCU DEVKIT V1.0 published by the NodeMCU Team {nodemcu-repo}. Check these on the board in your hand: the USB chip, a CP2102 in this design but a CH340G on Ai-Thinker's NodeMCU-8266 V1.2, which also wires an RGB LED to D1, D2 and D4 and has its USB chip pull EN rather than RST for uploads {nodemcu-schematic} {aithinker-nodemcu-v12}; the labels on the last two signal pins of the right-hand row, RX and TX in the board file but D9 and D10 on the pin map {nodemcu-pcb} {nodemcu-pinmap}; and the highest supply on Vin, 5 V in NodeMCU's instructions but 5 to 12 V on the underside print {nodemcu-instruction} {nodemcu-pcb}.",
+  "families": [
+    "esp8266"
+  ],
+  "kind": "mcu",
+  "variant": "DEVKIT V1.0 (ESP-12E module, CP2102 USB chip)",
+  "summary": "A Wi-Fi board built around Ai-Thinker's ESP-12E module, which carries Espressif's ESP8266EX chip and 4 MB of flash. {nodemcu-repo} {nodemcu-schematic} {esp-12e-datasheet} {esp8266ex-datasheet} One Micro-USB cable powers it and uploads your code. {nodemcu-schematic}",
+  "aliases": [
+    "NodeMCU",
+    "NodeMCU 1.0",
+    "NodeMCU 1.0 (ESP-12E Module)",
+    "NodeMCU DEVKIT V1.0",
+    "NodeMCU v2",
+    "ESP-12E NodeMCU",
+    "ESP8266 NodeMCU"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "esp8266ex-datasheet",
+        "nodemcu-instruction"
+      ]
+    },
+    {
+      "label": "Wi-Fi 802.11 b/g/n",
+      "src": [
+        "esp8266ex-datasheet"
+      ]
+    },
+    {
+      "label": "4 MB flash",
+      "src": [
+        "nodemcu-repo",
+        "esp-12e-datasheet"
+      ]
+    },
+    {
+      "label": "Micro-USB",
+      "src": [
+        "nodemcu-schematic"
+      ]
+    },
+    {
+      "label": "30 pins",
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb"
+      ]
+    },
+    {
+      "label": "CP2102 USB chip",
+      "src": [
+        "nodemcu-schematic"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Wi-Fi",
+    "Micro-USB"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi"
+    ],
+    "shape": [],
+    "core": "Tensilica L106",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1B2333",
+    "silk": "#E9EDF5",
+    "pad": "#C3CBD8"
+  },
+  "size": {
+    "x": 48.26,
+    "z": 25.4,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 2.286
+  },
+  "headers": [
+    {
+      "id": "j1",
+      "label": "J1",
+      "title": "Left side, header J1",
+      "axis": "x",
+      "origin": {
+        "x": -17.78,
+        "z": 11.43
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "code": "A0",
+          "type": "I",
+          "category": "analog",
+          "functions": [
+            "ADC0",
+            "TOUT"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Takes about 0 to 3.2 V, a little less than the board's 3.3 V. That figure is worked out from the board's divider and the chip's 1.0 V input range; no NodeMCU document prints it. {nodemcu-schematic} {esp8266ex-datasheet}"
+          },
+          "note": "A 220 kΩ and 100 kΩ divider scales it down to the 0 to 1.0 V input of the chip's ADC, the analog-to-digital converter that turns a voltage into a number. {nodemcu-schematic} {esp8266ex-datasheet} Read it with `analogRead(A0)`, but not too often: calling it too often stops Wi-Fi working. {arduino-reference} {arduino-generic-common}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "arduino-reference",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "rsv-2",
+          "name": "RSV",
+          "type": "I",
+          "category": "analog",
+          "functions": [
+            "RESERVED"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Leave it unconnected. A copper track joins it straight to the chip's ADC input, which takes 0 to 1.0 V, with no divider in front. {nodemcu-pcb} {esp8266ex-datasheet} 3.3 V there may harm the chip. {arduino-reference}"
+          },
+          "note": "It has no number of its own in code: it is the same chip input that A0 reaches through the divider. {nodemcu-schematic} {nodemcu-pcb}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "arduino-reference"
+          ]
+        },
+        {
+          "id": "rsv-3",
+          "name": "RSV",
+          "category": "nc",
+          "functions": [
+            "RESERVED"
+          ],
+          "note": "Not connected to anything on this board. {nodemcu-schematic} {nodemcu-pcb}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb"
+          ]
+        },
+        {
+          "id": "gpio10",
+          "name": "GPIO10",
+          "printed": "SD3",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDD3"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Leave it unconnected. Inside the module it is the flash memory's write-protect line, and using it as an IO pin can crash your program. {esp-12e-datasheet} {arduino-reference}"
+          },
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "esp-12e-datasheet",
+            "arduino-reference"
+          ]
+        },
+        {
+          "id": "gpio9",
+          "name": "GPIO9",
+          "printed": "SD2",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDD2"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Leave it unconnected. Inside the module it is the flash memory's hold line, and using it as an IO pin can crash your program. {esp-12e-datasheet} {arduino-reference}"
+          },
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "esp-12e-datasheet",
+            "arduino-reference"
+          ]
+        },
+        {
+          "id": "sd1",
+          "name": "SD1",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "MOSI",
+            "SDD1"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Leave it unconnected. Inside the module it is the flash memory's data-in line, and using it as an IO pin can crash your program. {esp-12e-datasheet} {arduino-reference}"
+          },
+          "note": "GPIO8. The pin map's MOSI here is not the MOSI for your own SPI devices: that is D7. {esp8266ex-datasheet} {nodemcu-pinmap} {arduino-generic-common}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "esp-12e-datasheet",
+            "arduino-reference",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "cmd",
+          "name": "CMD",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "CS",
+            "SDCMD"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Leave it unconnected. Inside the module it is the flash memory's chip-select line, and using it as an IO pin can crash your program. {esp-12e-datasheet} {arduino-reference}"
+          },
+          "note": "GPIO11. The pin map's CS here is not the chip select for your own SPI devices: that is D8. {esp8266ex-datasheet} {nodemcu-pinmap} {arduino-generic-common}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "esp-12e-datasheet",
+            "arduino-reference",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "sd0",
+          "name": "SD0",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "MISO",
+            "SDD0"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Leave it unconnected. Inside the module it is the flash memory's data-out line, and using it as an IO pin can crash your program. {esp-12e-datasheet} {arduino-reference}"
+          },
+          "note": "GPIO7. The pin map's MISO here is not the MISO for your own SPI devices: that is D6. {esp8266ex-datasheet} {nodemcu-pinmap} {arduino-generic-common}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "esp-12e-datasheet",
+            "arduino-reference",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "clk",
+          "name": "CLK",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SCLK",
+            "SDCLK"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Leave it unconnected. Inside the module it is the flash memory's clock line, and using it as an IO pin can crash your program. {esp-12e-datasheet} {arduino-reference}"
+          },
+          "note": "GPIO6. The pin map's SCLK here is not the clock for your own SPI devices: that is D5. {esp8266ex-datasheet} {nodemcu-pinmap} {arduino-generic-common}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "esp-12e-datasheet",
+            "arduino-reference",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "gnd-j1-10",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb"
+          ]
+        },
+        {
+          "id": "3v3-j1",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3V"
+          ],
+          "note": "Output of the 3.3 V regulator, which also powers the USB chip. {nodemcu-schematic} {cp2102-datasheet}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb"
+          ]
+        },
+        {
+          "id": "en",
+          "name": "EN",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "CHIP_EN"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Ai-Thinker's NodeMCU-8266 V1.2 restarts the chip for uploads through this pin, not RST: its USB chip pulls EN low through a transistor, and a 1 µF capacitor joins EN to ground. {aithinker-nodemcu-v12} {esp8266ex-datasheet} Check which board you have before you wire anything to EN."
+          },
+          "note": "Chip enable. The board holds it high through 12 kΩ, and pulling it low switches the chip off. {nodemcu-schematic} {esp8266ex-datasheet}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "aithinker-nodemcu-v12"
+          ]
+        },
+        {
+          "id": "rst",
+          "name": "RST",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "EXT_RSTB"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "In this design the USB chip pulls RST low through a transistor to restart the chip for uploads, but Ai-Thinker's NodeMCU-8266 V1.2 uses EN instead. {nodemcu-schematic} {aithinker-nodemcu-v12} Check which board you have before you wire anything to RST."
+          },
+          "note": "Pull it low to restart the board, as the RST button does. {esp8266ex-datasheet} {nodemcu-schematic}",
+          "sharedWith": [
+            "rst-button",
+            "usb-bridge"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "esp8266ex-datasheet",
+            "aithinker-nodemcu-v12"
+          ]
+        },
+        {
+          "id": "gnd-j1-14",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb"
+          ]
+        },
+        {
+          "id": "vin",
+          "name": "Vin",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "VIN 5V"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "NodeMCU's instructions say never to feed the board more than 5 V, although the underside prints 5 to 12 V. {nodemcu-instruction} {nodemcu-pcb}"
+          },
+          "note": "Feeds the 3.3 V regulator. With USB connected, USB 5 V reaches this pin through the USB diode, which leaves it a little under 5 V. {nodemcu-schematic} {nodemcu-repo}",
+          "sharedWith": [
+            "regulator",
+            "diode"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb",
+            "nodemcu-instruction",
+            "nodemcu-repo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "label": "J2",
+      "title": "Right side, header J2",
+      "axis": "x",
+      "origin": {
+        "x": -17.78,
+        "z": -11.43
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "gpio16",
+          "name": "GPIO16",
+          "printed": "D0",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "USER",
+            "WAKE",
+            "XPD_DCDC"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the board's blue LED, which lights when the pin is low. {nodemcu-schematic}"
+          },
+          "note": "No interrupts, and its only built-in resistor is a pull-down. {arduino-reference} Joined to RST, it wakes the chip from deep sleep, a power-saving mode in which the chip stops running until it is woken. {nodemcu-schematic}",
+          "sharedWith": [
+            "led"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "arduino-nodemcu-pins",
+            "arduino-reference",
+            "esp8266ex-datasheet"
+          ]
+        },
+        {
+          "id": "gpio5",
+          "name": "GPIO5",
+          "printed": "D1",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Ai-Thinker's NodeMCU-8266 V1.2 wires an RGB LED to this pin through 470 Ω. {aithinker-nodemcu-v12}"
+          },
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "arduino-nodemcu-pins",
+            "arduino-reference",
+            "arduino-generic-common",
+            "aithinker-nodemcu-v12"
+          ]
+        },
+        {
+          "id": "gpio4",
+          "name": "GPIO4",
+          "printed": "D2",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Ai-Thinker's NodeMCU-8266 V1.2 wires an RGB LED to this pin through 470 Ω. {aithinker-nodemcu-v12}"
+          },
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "arduino-nodemcu-pins",
+            "arduino-reference",
+            "arduino-generic-common",
+            "aithinker-nodemcu-v12"
+          ]
+        },
+        {
+          "id": "gpio0",
+          "name": "GPIO0",
+          "printed": "D3",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "FLASH"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Read at start-up: held low, the chip waits for new firmware instead of running your code. The board pulls it high with 12 kΩ. {nodemcu-schematic} {nodemcu-instruction}"
+          },
+          "note": "The FLASH button pulls it low, and so does the USB chip when an upload starts. {nodemcu-schematic}",
+          "sharedWith": [
+            "flash-button",
+            "usb-bridge"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "nodemcu-instruction",
+            "arduino-nodemcu-pins",
+            "arduino-reference",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "gpio2",
+          "name": "GPIO2",
+          "printed": "D4",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit, Serial1",
+              "signal": "TXD1",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "TXD1"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Read at start-up and must be high then; the board pulls it up with 12 kΩ. {nodemcu-schematic} It sends serial data while the board is being flashed. {esp8266ex-datasheet} Ai-Thinker's NodeMCU-8266 V1.2 also wires an RGB LED to it. {aithinker-nodemcu-v12}"
+          },
+          "note": "`LED_BUILTIN` in the Arduino core is this pin, but the board's own LED is on D0. {arduino-nodemcu-pins} {nodemcu-schematic}",
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "esp8266ex-datasheet",
+            "arduino-nodemcu-pins",
+            "arduino-reference",
+            "arduino-generic-common",
+            "aithinker-nodemcu-v12"
+          ]
+        },
+        {
+          "id": "3v3-j2-6",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3V"
+          ],
+          "note": "Same 3.3 V line as the other 3V3 pins. {nodemcu-schematic}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb"
+          ]
+        },
+        {
+          "id": "gnd-j2-7",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb"
+          ]
+        },
+        {
+          "id": "gpio14",
+          "name": "GPIO14",
+          "printed": "D5",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SCK",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "HSCLK"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "arduino-nodemcu-pins",
+            "arduino-generic-common",
+            "arduino-reference"
+          ]
+        },
+        {
+          "id": "gpio12",
+          "name": "GPIO12",
+          "printed": "D6",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "MISO",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "HMISO"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "arduino-nodemcu-pins",
+            "arduino-generic-common",
+            "arduino-reference"
+          ]
+        },
+        {
+          "id": "gpio13",
+          "name": "GPIO13",
+          "printed": "D7",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "MOSI",
+              "default": true
+            },
+            {
+              "bus": "serial",
+              "role": "Receive, after Serial.swap()",
+              "signal": "RX"
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "RXD2",
+            "HMOSI"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "arduino-nodemcu-pins",
+            "arduino-generic-common",
+            "arduino-reference"
+          ]
+        },
+        {
+          "id": "gpio15",
+          "name": "GPIO15",
+          "printed": "D8",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select",
+              "signal": "SS",
+              "default": true
+            },
+            {
+              "bus": "serial",
+              "role": "Transmit, after Serial.swap()",
+              "signal": "TX"
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "TXD2",
+            "HCS"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Read at start-up: it must be low then, or the board does not work after power-up. The board pulls it low with 12 kΩ. {nodemcu-schematic} {nodemcu-instruction}"
+          },
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "nodemcu-instruction",
+            "arduino-nodemcu-pins",
+            "arduino-generic-common",
+            "arduino-reference"
+          ]
+        },
+        {
+          "id": "gpio3",
+          "name": "GPIO3",
+          "printed": "RX",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "RXD0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The USB chip's transmit line drives this pin through 470 Ω, and your uploads arrive on it. {nodemcu-schematic}"
+          },
+          "note": "The pin map calls it D9, and `D9` works in code too. {nodemcu-pinmap} {arduino-nodemcu-pins}",
+          "sharedWith": [
+            "usb-bridge"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "arduino-nodemcu-pins",
+            "arduino-reference",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "gpio1",
+          "name": "GPIO1",
+          "printed": "TX",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "TX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "TXD0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the USB chip's receive input. {nodemcu-schematic} `Serial` sends on this pin, so your Serial messages go out on it. {arduino-reference}"
+          },
+          "note": "The pin map calls it D10, and `D10` works in code too. {nodemcu-pinmap} {arduino-nodemcu-pins}",
+          "sharedWith": [
+            "usb-bridge"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-pcb",
+            "nodemcu-schematic",
+            "arduino-nodemcu-pins",
+            "arduino-reference",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "gnd-j2-14",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb"
+          ]
+        },
+        {
+          "id": "3v3-j2-15",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3V"
+          ],
+          "note": "Same 3.3 V line as the other 3V3 pins. {nodemcu-schematic}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "nodemcu-pinmap",
+            "nodemcu-schematic",
+            "nodemcu-pcb"
+          ]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "x": -21.844,
+      "z": 10.414,
+      "d": 2.921
+    },
+    {
+      "x": -21.844,
+      "z": -10.414,
+      "d": 2.921
+    },
+    {
+      "x": 21.844,
+      "z": 10.414,
+      "d": 2.921
+    },
+    {
+      "x": 21.844,
+      "z": -10.414,
+      "d": 2.921
+    }
+  ],
+  "pinIntro": "Names follow the NodeMCU team's pin map, counted from the module end. Where the pin map gives a pin a GPIO number, the name is that GPIO, such as GPIO5, and the board prints a label such as D1, RX or SD3 beside it. The pin map gives no GPIO number for SD1, CMD, SD0 and CLK, so they keep their labels. {nodemcu-pinmap} {nodemcu-pcb} What you type in code is the GPIO number: D1 is GPIO5, so `digitalWrite(5, HIGH)`. {arduino-reference} The names D0 to D10 work in code too. {arduino-nodemcu-pins} I2C and SPI pins are the Arduino core's defaults. {arduino-nodemcu-pins} {arduino-generic-common} In the Arduino core every pin from D0 to D10 can do PWM, and all of them except D0 can trigger an interrupt. {arduino-reference} {arduino-generic-common} NodeMCU's own pin map says D0 has no PWM; see Where sources disagree. {nodemcu-pinmap}",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, and each pin drives 12 mA at most",
+      "text": "NodeMCU says never to wire the board's pins straight to a 5 V part: it needs a level shifter (a small adapter that turns 5 V signals into 3.3 V ones), or the board can be damaged for good {nodemcu-instruction}. Espressif's electrical table reads a high input up to 3.6 V and gives no absolute maximum for a pin {esp8266ex-datasheet}. Each pin can drive at most 12 mA, and Espressif gives no limit for all pins together {esp8266ex-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "vin-5v",
+      "title": "Feed Vin 5 V, not 12 V",
+      "text": "NodeMCU's instructions say never to feed the board more than 5 V {nodemcu-instruction}. The underside prints `Vin:5-12V DC` {nodemcu-pcb}, and the 20 V on the schematic is the regulator's own absolute maximum, not a working supply {nodemcu-schematic} {ncp1117-datasheet}. USB 5 V reaches Vin through the USB diode, so Vin carries a little under 5 V whenever the cable is in {nodemcu-schematic} {nodemcu-repo}.",
+      "badge": "power",
+      "pins": [
+        "vin"
+      ]
+    },
+    {
+      "id": "rsv-adc",
+      "title": "The RSV pin beside A0 takes only 1.0 V",
+      "text": "The second pin of the left row, labelled RSV, is joined by copper straight to the input of the chip's analog-to-digital converter (ADC, the part that turns a voltage into a number), which takes 0 to 1.0 V {nodemcu-pcb} {esp8266ex-datasheet}. 3.3 V there may harm the chip {arduino-reference}. Use A0 for analog readings: it goes through a 220 kΩ and 100 kΩ divider, so it takes about 0 to 3.2 V, a figure worked out from the divider rather than printed by NodeMCU {nodemcu-schematic} {esp8266ex-datasheet}.",
+      "badge": "do-not-use",
+      "pins": [
+        "rsv-2"
+      ]
+    },
+    {
+      "id": "read-at-start",
+      "title": "Three pins matter at start-up",
+      "text": "D3, D4 and D8 tell the chip how to start: D8 must be low and D4 high, and D3 low makes it wait for new firmware {nodemcu-schematic}. The board holds them the right way with 12 kΩ resistors {nodemcu-schematic}. A button, sensor or module that pulls one the other way at power-up stops your code running {nodemcu-instruction}.",
+      "badge": "careful",
+      "pins": [
+        "gpio0",
+        "gpio2",
+        "gpio15"
+      ]
+    },
+    {
+      "id": "flash-pins",
+      "title": "Six pins belong to the flash memory",
+      "text": "SD3, SD2, SD1, CMD, SD0 and CLK are wired to the flash memory chip inside the module {nodemcu-schematic} {esp-12e-datasheet}. Using them as IO pins can crash your program {arduino-reference}. The MOSI, CS, MISO and SCLK on the pin map name the flash chip's own bus; the SPI pins for your devices are D5 to D8 {nodemcu-pinmap} {arduino-generic-common}.",
+      "badge": "do-not-use",
+      "pins": [
+        "gpio10",
+        "gpio9",
+        "sd1",
+        "cmd",
+        "sd0",
+        "clk"
+      ]
+    },
+    {
+      "id": "d0-led",
+      "title": "LED_BUILTIN is D4, and the board's own LED is on D0",
+      "text": "The blue LED on the board itself is wired to D0 (GPIO16) and lights when D0 is low {nodemcu-schematic}. The Arduino core's `LED_BUILTIN` is GPIO2 (D4) unless you choose 16 in its Builtin Led menu {arduino-nodemcu-pins} {arduino-boards-txt}. The core's notes say the ESP-12E module usually has a second LED, on GPIO2 {arduino-boards-doc}, so Blink with `LED_BUILTIN` lights that LED and not the board's blue one. Ai-Thinker's module schematic shows no LED, so your module may have none {esp-12e-datasheet}. NodeMCU says D0 has no interrupts, PWM, I2C or one-wire {nodemcu-pinmap}. The Arduino core agrees about interrupts but allows PWM on D0, so this page tags it PWM; see Where sources disagree {arduino-reference}. Joined to RST, D0 wakes the chip from deep sleep, a power-saving mode in which the chip stops running until it is woken {nodemcu-schematic}.",
+      "badge": "note",
+      "pins": [
+        "gpio16",
+        "gpio2"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Supply on Vin, the regulator's own maximum",
+        "max": "20",
+        "unit": "V",
+        "src": [
+          "ncp1117-datasheet",
+          "nodemcu-schematic"
+        ],
+        "note": "The NCP1117 regulator's absolute maximum, which the schematic repeats as its \"Max Supply Voltage\". It is not a working supply: NodeMCU says to feed the board no more than 5 V. {nodemcu-instruction}"
+      },
+      {
+        "parameter": "Supply on the 3V3 line, for the ESP-12E",
+        "min": "3.0",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp-12e-datasheet"
+        ],
+        "note": "As Ai-Thinker's absolute-maximum table prints it, the same range as its recommended one."
+      },
+      {
+        "parameter": "Voltage on any signal pin",
+        "unit": "V",
+        "src": [
+          "esp8266ex-datasheet"
+        ],
+        "note": "Not specified by Espressif. The ESP8266EX datasheet has no absolute-maximum table; its electrical table, in the rows below, reads a high input up to 3.6 V."
+      },
+      {
+        "parameter": "Current out of all signal pins together",
+        "unit": "mA",
+        "src": [
+          "esp8266ex-datasheet"
+        ],
+        "note": "Not specified by Espressif."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply on Vin",
+        "min": "4.75",
+        "max": "5",
+        "unit": "V",
+        "src": [
+          "ncp1117-datasheet",
+          "nodemcu-instruction",
+          "nodemcu-pinmap"
+        ],
+        "note": "The minimum is the lowest input onsemi specifies for the 3.3 V regulator. {ncp1117-datasheet} The maximum is NodeMCU's own limit, and its pin map labels the pin `VIN 5V`. {nodemcu-instruction} {nodemcu-pinmap} The underside prints 5 to 12 V, and onsemi specifies the 3.3 V regulator's output from 4.75 V to 10 V input for loads of 0 to 800 mA; this page uses NodeMCU's 5 V. {nodemcu-pcb} {ncp1117-datasheet} With USB connected, the board feeds Vin itself through the USB diode. {nodemcu-schematic}"
+      },
+      {
+        "parameter": "Voltage on the 3V3 line",
+        "min": "3.0",
+        "typ": "3.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp-12e-datasheet",
+          "cp2102-datasheet",
+          "esp8266ex-datasheet"
+        ],
+        "note": "Ai-Thinker's range for the ESP-12E. The CP2102 on the same line needs 3.0 V to 3.6 V too. {cp2102-datasheet} Espressif gives 2.5 V to 3.6 V for the chip alone, and this page uses the narrower range. {esp8266ex-datasheet} On this board the 3V3 line is the regulator's output."
+      },
+      {
+        "parameter": "Input voltage read as high",
+        "min": "0.75 × VIO",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp8266ex-datasheet"
+        ],
+        "note": "VIO is the chip's I/O supply."
+      },
+      {
+        "parameter": "Input voltage read as low",
+        "min": "−0.3",
+        "max": "0.25 × VIO",
+        "unit": "V",
+        "src": [
+          "esp8266ex-datasheet"
+        ]
+      },
+      {
+        "parameter": "Voltage on A0",
+        "min": "0",
+        "max": "3.2",
+        "unit": "V",
+        "src": [
+          "nodemcu-schematic",
+          "esp8266ex-datasheet"
+        ],
+        "note": "About 3.2 V, worked out from the 220 kΩ and 100 kΩ divider and the chip's 1.0 V input range. No NodeMCU document prints this number."
+      },
+      {
+        "parameter": "Current the chip draws while sending over Wi-Fi",
+        "typ": "170",
+        "unit": "mA",
+        "src": [
+          "esp8266ex-datasheet"
+        ],
+        "note": "802.11b at +17 dBm, measured by Espressif at 3.0 V and 25 °C. The chip only: NodeMCU gives no figure for the whole board."
+      },
+      {
+        "parameter": "Air temperature around the board",
+        "unit": "°C",
+        "src": [
+          "cp2102-datasheet",
+          "ncp1117-datasheet"
+        ],
+        "note": "Not specified by NodeMCU. The USB chip is rated −40 to 85 °C and the regulator 0 to 125 °C. {cp2102-datasheet} {ncp1117-datasheet}"
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Most current through one pin",
+        "max": "12",
+        "unit": "mA",
+        "src": [
+          "esp8266ex-datasheet"
+        ]
+      },
+      {
+        "parameter": "Output voltage when high",
+        "min": "0.8 × VIO",
+        "unit": "V",
+        "src": [
+          "esp8266ex-datasheet"
+        ]
+      },
+      {
+        "parameter": "Output voltage when low",
+        "max": "0.1 × VIO",
+        "unit": "V",
+        "src": [
+          "esp8266ex-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current the 3.3 V regulator can give, USB chip included",
+        "max": "500",
+        "unit": "mA",
+        "src": [
+          "nodemcu-pcb",
+          "nodemcu-schematic"
+        ],
+        "note": "The underside print. The schematic rates the regulator's output at 800 mA, and this page uses the lower figure. {nodemcu-schematic} The USB chip draws from the same supply, and no source says how much is left for your circuits."
+      }
+    ],
+    "driveNote": "Espressif gives 12 mA as the most one pin may carry, and no limit for all pins together. {esp8266ex-datasheet}",
+    "note": "These are the limits of the chip, module and regulator that this design names. Copies of the board can carry other parts: Ai-Thinker's NodeMCU-8266 V1.2 has a CH340G USB chip in place of the CP2102. {aithinker-nodemcu-v12} Other parts may lower these limits. The ESP8266EX datasheet has no absolute-maximum table, so the pin limits come from its electrical characteristics table. {esp8266ex-datasheet}"
+  },
+  "features": [
+    "Tensilica L106 32-bit processor, up to 160 MHz; the Arduino core runs it at 80 MHz unless you pick 160 MHz {esp8266ex-datasheet} {arduino-boards-txt}",
+    "4 MB flash in the ESP-12E module {esp-12e-datasheet}, and about 50 kB of RAM left for your program with Wi-Fi connected {esp8266ex-datasheet}",
+    "Wi-Fi 802.11 b/g/n at 2.4 GHz, through the antenna printed on the module {esp8266ex-datasheet} {esp-12e-datasheet}",
+    "30 header pins in two rows of 15 at 2.54 mm pitch, rows 22.86 mm apart: 11 digital pins and 1 analog input to use {nodemcu-schematic} {nodemcu-pinmap} {nodemcu-gerber-v4}",
+    "Micro-USB for power and uploads, through the CP2102 USB chip {nodemcu-schematic}",
+    "NCP1117 regulator makes 3.3 V from USB or Vin {nodemcu-schematic}",
+    "RST and FLASH buttons, a blue LED on D0, and automatic reset for uploads {nodemcu-schematic}",
+    "Circuit board 48.26 × 25.40 mm with four 2.92 mm mounting holes {nodemcu-pcb} {nodemcu-gerber-v4}",
+    "Open hardware: the design files are published under the MIT licence {nodemcu-license} {nodemcu-repo}"
+  ],
+  "parts": [
+    {
+      "id": "module",
+      "name": "ESP-12E module",
+      "partNumber": "ESP-12E",
+      "summary": "Ai-Thinker's Wi-Fi module, which carries Espressif's ESP8266EX chip, 4 MB of flash memory and an antenna printed on the module's own circuit board. {nodemcu-schematic} {esp-12e-datasheet} {esp8266ex-datasheet}",
+      "body": [
+        "The ESP8266EX runs your code and handles Wi-Fi. It has 802.11 b/g/n Wi-Fi at 2.4 GHz and about 50 kB of RAM left for your program while it is connected. {esp8266ex-datasheet}",
+        "Keep clear space around the antenna: anything close to it weakens Wi-Fi. {nodemcu-instruction}",
+        "Espressif marks the ESP8266EX as not recommended for new designs. {esp8266ex-datasheet}",
+        "A board you buy may carry a newer module than the one shown here."
+      ],
+      "facts": [
+        [
+          "Chip",
+          "ESP8266EX, Tensilica L106 32-bit, up to 160 MHz {esp-12e-datasheet} {esp8266ex-datasheet}"
+        ],
+        [
+          "Flash",
+          "4 MB {esp-12e-datasheet}"
+        ],
+        [
+          "Wi-Fi",
+          "802.11 b/g/n, 2.4 GHz {esp8266ex-datasheet}"
+        ],
+        [
+          "Size",
+          "16 × 24 × 3 mm {esp-12e-datasheet}"
+        ],
+        [
+          "Chip status",
+          "ESP8266EX: not recommended for new designs {esp8266ex-datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "module",
+          "x": -12.233,
+          "z": 0,
+          "w": 24.0,
+          "d": 16.0,
+          "h": 0.8,
+          "rot": 180,
+          "overhang": true
+        },
+        {
+          "kind": "can",
+          "x": -9.116,
+          "z": 0,
+          "w": 15.1,
+          "d": 11.8,
+          "h": 3.0,
+          "label": "ESP-12E"
+        }
+      ],
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb",
+        "esp-12e-datasheet",
+        "esp8266ex-datasheet",
+        "nodemcu-instruction"
+      ]
+    },
+    {
+      "id": "usb-bridge",
+      "name": "USB chip",
+      "partNumber": "CP2102",
+      "summary": "A Silicon Labs CP2102. It turns USB into the serial link the ESP8266EX uses for uploads and Serial messages. {nodemcu-schematic}",
+      "body": [
+        "Its transmit line drives RX through 470 Ω, and TX goes straight to its receive input. {nodemcu-schematic}",
+        "Its DTR and RTS lines pull RST and D3 low through two transistors, so an upload starts without pressing a button. {nodemcu-schematic}",
+        "Ai-Thinker's NodeMCU-8266 V1.2 has a CH340G here instead. {aithinker-nodemcu-v12}"
+      ],
+      "facts": [
+        [
+          "Package",
+          "QFN-28, 5 × 5 mm {cp2102-datasheet}"
+        ],
+        [
+          "Supply on this board",
+          "The 3.3 V line; it needs 3.0 to 3.6 V {nodemcu-pcb} {cp2102-datasheet}"
+        ]
+      ],
+      "pins": [
+        "gpio3",
+        "gpio1",
+        "rst",
+        "gpio0"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 14.453,
+          "z": -1.194,
+          "w": 5.0,
+          "d": 5.0,
+          "h": 1.0,
+          "rot": 90,
+          "label": "CP2102"
+        }
+      ],
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb",
+        "cp2102-datasheet",
+        "aithinker-nodemcu-v12"
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "NCP1117ST33T3G",
+      "summary": "An onsemi NCP1117. It makes 3.3 V for the USB chip and the 3V3 pins from USB or Vin. {nodemcu-schematic} {cp2102-datasheet}",
+      "body": [
+        "Its maximum input is 20 V, but that is the part's own limit. NodeMCU says to feed the board no more than 5 V. {ncp1117-datasheet} {nodemcu-instruction}"
+      ],
+      "facts": [
+        [
+          "Package",
+          "SOT-223 {nodemcu-schematic}"
+        ],
+        [
+          "Input",
+          "Vin, which USB feeds through the USB diode {nodemcu-schematic}"
+        ],
+        [
+          "Output",
+          "The 3V3 pins {nodemcu-schematic}"
+        ],
+        [
+          "Current",
+          "500 mA on the underside print, 800 mA on the schematic {nodemcu-pcb} {nodemcu-schematic}"
+        ]
+      ],
+      "pins": [
+        "vin",
+        "3v3-j1",
+        "3v3-j2-6",
+        "3v3-j2-15"
+      ],
+      "shapes": [
+        {
+          "kind": "regulator",
+          "x": 4.216,
+          "z": -1.295,
+          "w": 7.0,
+          "d": 6.5,
+          "h": 1.65,
+          "rot": 90,
+          "label": "Regulator"
+        }
+      ],
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb",
+        "ncp1117-datasheet",
+        "nodemcu-instruction"
+      ]
+    },
+    {
+      "id": "diode",
+      "name": "USB diode",
+      "partNumber": "1N5819/SS14/S4",
+      "summary": "A Schottky diode (a one-way valve for current that loses little voltage) between the USB socket and Vin. {nodemcu-schematic}",
+      "body": [
+        "USB 5 V passes through it to reach Vin and the regulator, and comes out a little under 5 V. {nodemcu-schematic} {nodemcu-repo}"
+      ],
+      "facts": [
+        [
+          "On the schematic",
+          "D1 {nodemcu-schematic}"
+        ],
+        [
+          "Type",
+          "Schottky, in a SOD-323 footprint {nodemcu-schematic} {nodemcu-pcb}"
+        ],
+        [
+          "Voltage it loses",
+          "0.45 V at 1 A, in the repository's parts list {nodemcu-repo}"
+        ]
+      ],
+      "pins": [
+        "vin"
+      ],
+      "shapes": [
+        {
+          "kind": "diode",
+          "x": 14.351,
+          "z": 7.798,
+          "w": 1.7,
+          "d": 1.25,
+          "h": 1.1,
+          "rot": 0
+        }
+      ],
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb",
+        "nodemcu-repo"
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "summary": "Power in, and the data link to your computer. {nodemcu-schematic}",
+      "body": [
+        "Its 5 V goes through the USB diode to Vin and the regulator, and its data lines go to the CP2102. {nodemcu-schematic}"
+      ],
+      "facts": [
+        [
+          "Schematic value",
+          "USB micro female, surface mount with 4 fixed feet {nodemcu-schematic}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": 21.63,
+          "z": 0,
+          "w": 5.0,
+          "d": 7.5,
+          "h": 2.675,
+          "rot": 0,
+          "label": "USB"
+        }
+      ],
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb"
+      ]
+    },
+    {
+      "id": "rst-button",
+      "name": "RST button",
+      "summary": "Restarts your code from the beginning. It pulls RST to ground through 470 Ω. {nodemcu-schematic}",
+      "pins": [
+        "rst"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": 21.082,
+          "z": 6.223,
+          "w": 4.2,
+          "d": 3.2,
+          "h": 2.05,
+          "label": "RST"
+        }
+      ],
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb"
+      ]
+    },
+    {
+      "id": "flash-button",
+      "name": "FLASH button",
+      "summary": "Pulls D3 (GPIO0) to ground through 470 Ω. Held down while the board starts, it makes the chip wait for new firmware. {nodemcu-schematic} {nodemcu-instruction}",
+      "body": [
+        "If an interrupted upload leaves the board unable to start an upload by itself, hold FLASH while you plug in the USB cable, then upload again. {nodemcu-instruction}"
+      ],
+      "pins": [
+        "gpio0"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": 21.082,
+          "z": -6.223,
+          "w": 4.2,
+          "d": 3.2,
+          "h": 2.05,
+          "label": "FLASH"
+        }
+      ],
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb",
+        "nodemcu-instruction"
+      ]
+    },
+    {
+      "id": "led",
+      "name": "Blue LED",
+      "summary": "A blue LED on D0 (GPIO16). It lights when D0 is low. {nodemcu-schematic}",
+      "body": [
+        "It runs from 3.3 V through 470 Ω into GPIO16, so `digitalWrite(16, LOW)` turns it on. {nodemcu-schematic}",
+        "The Arduino core's `LED_BUILTIN` is D4, not this LED, unless you pick 16 in the Builtin Led menu. {arduino-nodemcu-pins} {arduino-boards-txt}"
+      ],
+      "facts": [
+        [
+          "Size",
+          "0603 package {nodemcu-schematic}, 1.6 × 0.8 × 0.6 mm {nodemcu-repo}"
+        ]
+      ],
+      "pins": [
+        "gpio16"
+      ],
+      "tryIt": "`pinMode(16, OUTPUT); digitalWrite(16, LOW);` lights it.",
+      "shapes": [
+        {
+          "kind": "led",
+          "x": 12.116,
+          "z": 4.089,
+          "w": 0.8,
+          "d": 1.6,
+          "h": 0.6
+        }
+      ],
+      "src": [
+        "nodemcu-schematic",
+        "nodemcu-pcb",
+        "nodemcu-repo",
+        "arduino-nodemcu-pins",
+        "arduino-boards-txt"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Highest supply on Vin",
+      "text": "NodeMCU's instructions say never to feed the board more than 5 V {nodemcu-instruction}, and its pin map labels the pin `VIN 5V` {nodemcu-pinmap}. The underside of the board prints `Vin:5-12V DC` {nodemcu-pcb}. The schematic gives a \"Max Supply Voltage\" of 20 V {nodemcu-schematic}, which is the NCP1117 regulator's absolute maximum; onsemi specifies the 3.3 V version's output from 4.75 V to 10 V input for loads of 0 to 800 mA {ncp1117-datasheet}. This page uses 5 V, the lowest."
+    },
+    {
+      "topic": "Current from the 3V3 pins",
+      "text": "The underside prints `3V3:OUT@500mA` {nodemcu-pcb}. The schematic gives 800 mA working output and 1000 mA maximum {nodemcu-schematic}. This page uses 500 mA, the lower figure."
+    },
+    {
+      "topic": "Supply range of the 3V3 line",
+      "text": "Espressif gives the ESP8266EX chip a working supply of 2.5 V to 3.6 V {esp8266ex-datasheet}. Ai-Thinker gives the ESP-12E module 3.0 V to 3.6 V {esp-12e-datasheet}, and the CP2102 on the same line needs 3.0 V to 3.6 V too {cp2102-datasheet}. This page uses 3.0 V to 3.6 V, the narrower range."
+    },
+    {
+      "topic": "Labels of the RX and TX pins",
+      "text": "The board file's top print labels the last two signal pins of the right-hand row RX and TX {nodemcu-pcb}. The pin map and the schematic call them D9 and D10 {nodemcu-pinmap} {nodemcu-schematic}. This page shows RX and TX as printed; `D9` and `D10` also work in code {arduino-nodemcu-pins}."
+    },
+    {
+      "topic": "The two RSV pins",
+      "text": "The pin map and the top print call pins 2 and 3 of the left row RSV, reserved {nodemcu-pinmap} {nodemcu-pcb}, and the underside print calls them NC {nodemcu-pcb}. The schematic and the copper join pin 2 to the chip's ADC input, behind no divider, and leave pin 3 unconnected {nodemcu-schematic} {nodemcu-pcb}. Ai-Thinker's V1.2 wires pin 2 the same way {aithinker-nodemcu-v12}. This page follows the copper."
+    },
+    {
+      "topic": "PWM on D0",
+      "text": "NodeMCU's pin map and instructions say D0 (GPIO16) has no PWM {nodemcu-pinmap} {nodemcu-instruction}. The Arduino core says PWM works on pins 0 to 16, which includes GPIO16, and its code accepts pin 16 {arduino-reference} {arduino-generic-common}. This page follows the core, which is the code that runs your sketch."
+    },
+    {
+      "topic": "The LED that LED_BUILTIN lights",
+      "text": "The Arduino core sets `LED_BUILTIN` to GPIO2 (D4) by default {arduino-nodemcu-pins} {arduino-boards-txt}. The board's own LED is on GPIO16 (D0) {nodemcu-schematic}. The core's notes say the ESP-12E usually has an LED on GPIO2 {arduino-boards-doc}, but Ai-Thinker's module schematic shows none {esp-12e-datasheet}. This page follows the core for `LED_BUILTIN` and gives both statements about the module's LED."
+    },
+    {
+      "topic": "Which GPIO is D1 and which is D2",
+      "text": "A \"new version\" pin list in the NodeMCU repository gives D1 as GPIO4 and D2 as GPIO5 {nodemcu-pin-mapping-txt}. The schematic, the copper, the underside print, the pin map and the Arduino core all give D1 as GPIO5 and D2 as GPIO4 {nodemcu-schematic} {nodemcu-pcb} {nodemcu-pinmap} {arduino-nodemcu-pins}. This page follows the core and the copper."
+    },
+    {
+      "topic": "Resistor for waking from deep sleep",
+      "text": "NodeMCU's instructions say to fit a 0 Ω resistor at R3 to join RST and GPIO16 {nodemcu-instruction}. On the schematic R3 is the 12 kΩ pull-up on EN, and the place for that link is R10, a 0 Ω resistor that is not fitted, marked \"Use this resistor only in sleep mode\" {nodemcu-schematic}. This page follows the schematic. The instructions also say you can join the two pins yourself {nodemcu-instruction}."
+    },
+    {
+      "topic": "RAM left for your program",
+      "text": "Espressif's ESP8266EX datasheet, version 7.1 of 2025, says about 50 kB of RAM is left for your program while the chip is connected to a Wi-Fi network {esp8266ex-datasheet}. Ai-Thinker's ESP-12E datasheet, from 2015, gives about 36 kB for the same case {esp-12e-datasheet}. This page uses Espressif's newer figure."
+    },
+    {
+      "topic": "Height of the ESP-12E",
+      "text": "Ai-Thinker's datasheet gives the module as 3 mm tall {esp-12e-datasheet}. The module's 3D body in the board file is 2.75 mm tall {nodemcu-pcb}. This page draws it 3 mm tall, the datasheet's figure."
+    },
+    {
+      "topic": "Package of the USB diode",
+      "text": "The schematic and the board file give the USB diode a SOD-323 footprint {nodemcu-schematic} {nodemcu-pcb}. The parts list in the repository's README gives SOD-123 {nodemcu-repo}. This page draws the board file's SOD-323."
+    },
+    {
+      "topic": "Dates and versions of the design files",
+      "text": "The schematic's cover is dated 25/01/2015, version 1.0, but four of its sheets are marked version 0.9 and dated 20/11/2014, and its parts list is dated 2015/5/14 {nodemcu-schematic}. The board prints 14/02/2015 {nodemcu-pcb}. The repository holds four sets of Gerber files, named V1 to V4, and a second board file named OFFSET {nodemcu-repo}. This page takes its positions from the board file and checks them against the V4 Gerber set, which agrees with it {nodemcu-pcb} {nodemcu-gerber-v4}."
+    },
+    {
+      "topic": "Ai-Thinker's NodeMCU-8266 V1.2",
+      "text": "Ai-Thinker lists two boards named NodeMCU-8266, version 1.0 with a CP2102 and version 1.2 with a CH340 {aithinker-esp8266-index}. The V1.2 schematic keeps the same header pins and the blue LED on GPIO16, but uses a CH340G USB chip, adds an RGB LED driven from GPIO2, GPIO4 and GPIO5 through 470 Ω, and has its USB chip pull EN instead of RST when an upload starts {aithinker-nodemcu-v12}. This page models the CP2102 design."
+    },
+    {
+      "topic": "Flash pins SD2 and CMD",
+      "text": "The Arduino core's reference says NodeMCU 1.0 also breaks out pins 9 and 11, and that these may be used as IO if the flash chip works in DIO mode (two data lines instead of four) {arduino-reference}. Espressif's pin table connects GPIO9 to SD_D2 and GPIO11 to SD_CMD {esp8266ex-datasheet}, and inside the ESP-12E those lines run to the flash chip's hold and chip-select inputs {esp-12e-datasheet}. The core's own code still treats GPIO6 to GPIO11 as flash pins {arduino-generic-common}. This page marks all six flash pins Do not use."
+    },
+    {
+      "topic": "Other boards called NodeMCU",
+      "text": "Before DEVKIT V1.0 the NodeMCU team published DEVKIT V0.9, which its repository now calls history {nodemcu-devkit-v09}. V0.9 had an ESP-12 module, a CH340G USB chip and an SPX3819 regulator {nodemcu-devkit-v09} {nodemcu-v09-bom}. This page models DEVKIT V1.0 only, and not boards sold under other version names."
+    }
+  ],
+  "sources": [
+    {
+      "key": "nodemcu-repo",
+      "label": "nodemcu-devkit-v1.0 repository, README and file list",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0",
+      "kind": "repository"
+    },
+    {
+      "key": "nodemcu-instruction",
+      "label": "NODE MCU DEVKIT instruction V1.0, 2015-1-28",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/NODEMCU-DEVKIT-V1.0-INSTRUCTION-EN.pdf",
+      "kind": "user-guide"
+    },
+    {
+      "key": "nodemcu-pinmap",
+      "label": "NODE MCU DEVKIT V1.0 pin map (PIN DEFINITION)",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/NODEMCU_DEVKIT_V1.0_PINMAP.png",
+      "kind": "pinout"
+    },
+    {
+      "key": "esp8266ex-datasheet",
+      "label": "ESP8266EX Datasheet, version 7.1",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "esp-12e-datasheet",
+      "label": "ESP-12E WiFi Module datasheet, version 1.0 (archived copy)",
+      "publisher": "Ai-Thinker; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20251206202942id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp12e_datasheet.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "ncp1117-datasheet",
+      "label": "NCP1117 data sheet, Rev. 31",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "cp2102-datasheet",
+      "label": "CP2102/9 USB-to-UART bridge data sheet, Rev. 1.8",
+      "publisher": "Silicon Labs",
+      "url": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "nodemcu-schematic",
+      "label": "NODE MCU DEVKIT V1.0 schematic and parts list (9 sheets)",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/NODEMCU_DEVKIT_V1.0.PDF",
+      "kind": "schematic"
+    },
+    {
+      "key": "aithinker-nodemcu-v12",
+      "label": "NodeMCU-8266 V1.2 (CH340) schematic, 2020/1/2 (archived copy)",
+      "publisher": "Ai-Thinker; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20260206133907id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp8266/boards/nodemcu-8266_v1.2_ch340%E4%B8%B2%E5%8F%A3%E8%8A%AF%E7%89%87_%E5%BC%80%E5%8F%91%E6%9D%BF%E5%8E%9F%E7%90%86%E5%9B%BE.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "nodemcu-pcb",
+      "label": "NODE MCU DEVKIT V1.0 board file (Altium .PcbDoc)",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/NODEMCU_DEVKIT_V1.0.PcbDoc",
+      "kind": "other"
+    },
+    {
+      "key": "nodemcu-gerber-v4",
+      "label": "NODE MCU DEVKIT V1.0 Gerber and drill files, set V4",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/NODEMCU_DEVKIT_V1.0_GERBER_V4.rar",
+      "kind": "other"
+    },
+    {
+      "key": "arduino-nodemcu-pins",
+      "label": "ESP8266 Arduino core, pins_arduino.h for the nodemcu variant",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://github.com/esp8266/Arduino/blob/7d5a4cec8f4639177995bd15f583a922ecd2f793/variants/nodemcu/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-generic-common",
+      "label": "ESP8266 Arduino core, variants/generic/common.h",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://github.com/esp8266/Arduino/blob/7d5a4cec8f4639177995bd15f583a922ecd2f793/variants/generic/common.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-boards-txt",
+      "label": "ESP8266 Arduino core, boards.txt (NodeMCU 1.0 entry)",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://github.com/esp8266/Arduino/blob/7d5a4cec8f4639177995bd15f583a922ecd2f793/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-reference",
+      "label": "ESP8266 Arduino core reference",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://arduino-esp8266.readthedocs.io/en/latest/reference.html",
+      "kind": "reference"
+    },
+    {
+      "key": "arduino-boards-doc",
+      "label": "ESP8266 Arduino core boards page",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://arduino-esp8266.readthedocs.io/en/latest/boards.html",
+      "kind": "reference"
+    },
+    {
+      "key": "aithinker-esp8266-index",
+      "label": "Ai-Thinker ESP8266 documentation index (archived copy)",
+      "publisher": "Ai-Thinker; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20251206143735id_/https://docs.ai-thinker.com/en/esp8266/",
+      "kind": "product-page"
+    },
+    {
+      "key": "nodemcu-pin-mapping-txt",
+      "label": "NodeMCU \"new version\" pin list (新版本管脚对应关系.txt)",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/%E6%96%B0%E7%89%88%E6%9C%AC%E7%AE%A1%E8%84%9A%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB.txt",
+      "kind": "other"
+    },
+    {
+      "key": "nodemcu-photo",
+      "label": "NODE MCU DEVKIT V1.0 photo",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/NodeMCU_DEVKIT_1.0.jpg",
+      "kind": "other"
+    },
+    {
+      "key": "nodemcu-license",
+      "label": "nodemcu-devkit-v1.0 licence (MIT)",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/7cb0a330a25fad85e701c768ef46064c17d54446/LICENSE",
+      "kind": "other"
+    },
+    {
+      "key": "nodemcu-devkit-v09",
+      "label": "nodemcu-devkit repository (DEVKIT V0.9)",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit",
+      "kind": "repository"
+    },
+    {
+      "key": "nodemcu-v09-bom",
+      "label": "DEVKIT V0.9 bill of materials",
+      "publisher": "NodeMCU Team",
+      "url": "https://github.com/nodemcu/nodemcu-devkit/blob/b0f19d6d1c49b6db4aef56ddba789a7f92f6ecce/Documents/Bill%20of%20Materials-NODEMCU_ESP12.xlsx",
+      "kind": "other"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "This page models the NodeMCU team's DEVKIT V1.0 with a CP2102 USB chip, as sold with both pin headers fitted, pins down, on a black board. {nodemcu-photo} The outline, the holes, the header pins and the part positions come from the team's own board file. {nodemcu-pcb} {nodemcu-gerber-v4} The ESP-12E's size and where it sits over its pads come from the dimensions in Ai-Thinker's datasheet; by those figures the module's antenna end sits 0.1 mm past the end of the board. {esp-12e-datasheet} The size and place of its can were measured from a small picture in the same datasheet, to about 0.3 mm. {esp-12e-datasheet} Part heights come from the board file, except the module's 3 mm from the datasheet. The bodies of the USB socket (drawn with its front at the board's end), the buttons, the regulator and the USB diode, the module's own board and the 1.6 mm board thickness are estimates. Boards made by other factories may differ."
+}
