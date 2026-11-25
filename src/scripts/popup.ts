@@ -8,24 +8,55 @@ interface Size { width: number; height: number }
 const MARGIN = 8;
 const clamp = (n: number, lo: number, hi: number): number => Math.max(lo, Math.min(n, hi));
 
+/** How a pop-up is placed, beyond staying inside the viewport. */
+export interface PlaceOpts {
+  /** 'below': below the target, then above, then beside it (a phone, where beside it covers the most). Default: beside first. */
+  prefer?: 'beside' | 'below';
+  /** Boxes the pop-up must never cover, such as the stage's own buttons. */
+  avoid?: Box[];
+}
+
+type At = { left: number; top: number };
+
 /**
- * Where a pop-up goes, in viewport coordinates: right of the target if it fits, then left, then below,
- * then above. It is always clamped to lie inside the viewport with an 8 px margin.
+ * Where a pop-up goes, in viewport coordinates: right of the target if it fits, then left, then below, then above
+ * (`prefer: 'below'`: below, above, right, left). It is always clamped to lie inside the viewport with an 8 px margin.
+ * It never covers an `avoid` box: a place that would is tried again just under that box, then just over it, and the
+ * first that also leaves the target in sight wins.
  */
-export function placePop(target: Box, pop: Size, view: Size, gap = 8): { left: number; top: number } {
+export function placePop(target: Box, pop: Size, view: Size, gap = 8, opts: PlaceOpts = {}): At {
   const maxLeft = view.width - MARGIN - pop.width;
   const maxTop = view.height - MARGIN - pop.height;
   const across = clamp(target.top + target.height / 2 - pop.height / 2, MARGIN, maxTop);
   const along = clamp(target.left + target.width / 2 - pop.width / 2, MARGIN, maxLeft);
   const right = target.left + target.width + gap;
-  if (right <= maxLeft) return { left: Math.max(right, MARGIN), top: across };
   const left = target.left - gap - pop.width;
-  if (left >= MARGIN) return { left, top: across };
-  // Below, then above, then wherever it fits. Even a target outside the viewport gives a position inside it.
   const below = target.top + target.height + gap;
-  if (below <= maxTop) return { left: along, top: Math.max(below, MARGIN) };
   const above = target.top - gap - pop.height;
-  return { left: along, top: clamp(above >= MARGIN ? above : across, MARGIN, maxTop) };
+  const beside: At[] = [];
+  if (right <= maxLeft) beside.push({ left: Math.max(right, MARGIN), top: across });
+  if (left >= MARGIN) beside.push({ left, top: across });
+  const ends: At[] = [];
+  if (below <= maxTop) ends.push({ left: along, top: Math.max(below, MARGIN) });
+  if (above >= MARGIN) ends.push({ left: along, top: clamp(above, MARGIN, maxTop) });
+  // Wherever it fits. Even a target outside the viewport gives a position inside it.
+  const tries = [...(opts.prefer === 'below' ? [...ends, ...beside] : [...beside, ...ends]), { left: along, top: across }];
+  const avoid = opts.avoid ?? [];
+  if (avoid.length === 0) return tries[0]!;
+
+  const covers = (at: At, b: Box): boolean =>
+    at.left < b.left + b.width && b.left < at.left + pop.width && at.top < b.top + b.height && b.top < at.top + pop.height;
+  const places: At[] = [];
+  for (const at of tries) {
+    places.push(at);
+    const hit = avoid.filter((b) => covers(at, b));
+    if (hit.length === 0) continue;
+    places.push({ left: at.left, top: Math.max(...hit.map((b) => b.top + b.height + gap)) });
+    places.push({ left: at.left, top: Math.min(...hit.map((b) => b.top - gap - pop.height)) });
+  }
+  const fits = (at: At): boolean => at.top >= MARGIN && at.top <= maxTop && avoid.every((b) => !covers(at, b));
+  // The buttons come first, then the target in sight.
+  return places.find((at) => fits(at) && !covers(at, target)) ?? places.find(fits) ?? tries[0]!;
 }
 
 /**
@@ -115,33 +146,38 @@ export function fillPop(pop: HTMLElement, data: PinPop, tone: string, careful: b
 }
 
 /** Shows the filled pop-up next to `anchor`, inside the viewport. */
-function placeAt(pop: HTMLElement, anchor: Box): void {
+function placeAt(pop: HTMLElement, anchor: Box, opts?: PlaceOpts): void {
   pop.hidden = false;
   pop.style.left = '0px';
   pop.style.top = '0px';
   const view = { width: document.documentElement.clientWidth, height: window.innerHeight };
-  const at = placePop(anchor, { width: pop.offsetWidth, height: pop.offsetHeight }, view);
+  const at = placePop(anchor, { width: pop.offsetWidth, height: pop.offsetHeight }, view, 8, opts);
   pop.style.left = `${Math.round(at.left)}px`;
   pop.style.top = `${Math.round(at.top)}px`;
 }
 
-const boxOf = (el: Element): Box => {
+export const boxOf = (el: Element): Box => {
   const r = el.getBoundingClientRect();
   return { left: r.left, top: r.top, width: r.width, height: r.height };
 };
 
+/** How to place a pop-up, asked each time it is placed (what it must avoid moves with the page). */
+type How = () => PlaceOpts;
+
 /** The page's pop-up, once `initPopups` has set it up: what the exported functions below drive. */
-let current: { show(pinId: string, at: () => Box): boolean; hide(soon: boolean): void; follow(): void } | null = null;
-/** Where a pin's pop-up points instead of at the drawing's own pill or pad; null for the drawing. */
+let current: { show(pinId: string, at: () => Box, how?: How): boolean; hide(soon: boolean): void; follow(): void } | null = null;
+/** Where a pin's pop-up points instead of at the drawing's own pill or pad (null for the drawing), and how it is placed there. */
 let pinAnchor: ((pinId: string) => Box | null) | null = null;
+let pinHow: How | undefined;
 
 /**
  * Opens a pin's pop-up (the same content as from its pill) beside `anchor`, in viewport pixels, such as a 1 px box
  * at the pin on the 3D model. Given a function, the pop-up asks it again whenever the page scrolls or resizes, so it
- * follows the pin. Returns whether it is open now: false for a pin with nothing to show, or before `initPopups`.
+ * follows the pin. `how`: how to place it (placePop's options), asked each time too. Returns whether it is open now:
+ * false for a pin with nothing to show, or before `initPopups`.
  */
-export function showPop(pinId: string, anchor: Box | (() => Box)): boolean {
-  return current?.show(pinId, typeof anchor === 'function' ? anchor : () => anchor) ?? false;
+export function showPop(pinId: string, anchor: Box | (() => Box), how?: How): boolean {
+  return current?.show(pinId, typeof anchor === 'function' ? anchor : () => anchor, how) ?? false;
 }
 
 /** Closes the pop-up; `soon`: after the short grace a pointer gets to move onto it. */
@@ -156,10 +192,11 @@ export function followPop(): void {
 
 /**
  * While the stage shows its pins elsewhere (the 3D model), a pill that takes focus has its pop-up point where
- * `fn` says; `fn` returns null where the drawing's own pill is the place. `null` turns it off.
+ * `fn` says, placed as `how` says; `fn` returns null where the drawing's own pill is the place. `null` turns it off.
  */
-export function anchorPillsTo(fn: ((pinId: string) => Box | null) | null): void {
+export function anchorPillsTo(fn: ((pinId: string) => Box | null) | null, how?: How): void {
   pinAnchor = fn;
+  pinHow = fn ? how : undefined;
 }
 
 const PIN = '.pn[data-pin]';
@@ -187,8 +224,8 @@ export function initPopups(root: Document = document): void {
   const inFull = (): boolean => root.documentElement.classList.contains('bx-full');
   const tell = (pin: string | null): void => { root.dispatchEvent(new CustomEvent('bx:pop', { detail: { pin } })); };
 
-  // `from`: the drawing's pill or pad it was opened from, if it was; `at`: where it points now.
-  let open: { id: string; from: Element | null; at: () => Box } | null = null;
+  // `from`: the drawing's pill or pad it was opened from, if it was; `at`: where it points now; `how`: how it is placed.
+  let open: { id: string; from: Element | null; at: () => Box; how?: How } | null = null;
   let timer: number | undefined;
   let overPop = false;
   let moving = false; // true while this script moves focus itself, so the focus handler stays out of it
@@ -206,7 +243,7 @@ export function initPopups(root: Document = document): void {
     timer = window.setTimeout(() => { if (!overPop) hide(); }, 160);
   };
   /** Opens pin `id`'s pop-up, filled with `tone` and `careful` as its pill or pad wears them; false if it has none. */
-  const openPop = (id: string, from: Element | null, tone: string, careful: boolean, at: () => Box): boolean => {
+  const openPop = (id: string, from: Element | null, tone: string, careful: boolean, at: () => Box, how?: How): boolean => {
     clearTimeout(timer);
     const info = pins[id];
     if (!info) { hide(); return false; }
@@ -216,8 +253,8 @@ export function initPopups(root: Document = document): void {
       fillPop(pop, info, tone, careful, rowHref(id));
       from?.closest('.pill')?.setAttribute('aria-describedby', 'bx-pop');
     }
-    open = { id, from, at };
-    placeAt(pop, at());
+    open = { id, from, at, how };
+    placeAt(pop, at(), how?.());
     if (was?.id !== id) tell(id);
     return true;
   };
@@ -225,7 +262,8 @@ export function initPopups(root: Document = document): void {
   // A pill or pad of the drawing; it points at itself unless the pins are shown elsewhere.
   const show = (anchor: Element): void => {
     const id = (anchor as HTMLElement | SVGElement).dataset.pin!;
-    openPop(id, anchor, toneOf(anchor), anchor.classList.contains('w-careful'), () => pinAnchor?.(id) ?? boxOf(anchor));
+    openPop(id, anchor, toneOf(anchor), anchor.classList.contains('w-careful'), () => pinAnchor?.(id) ?? boxOf(anchor),
+      () => (pinAnchor?.(id) ? pinHow?.() ?? {} : {}));
   };
   // The pop-up is fixed to the viewport, so it is placed again when the pin moves under it.
   let frame = 0;
@@ -233,14 +271,14 @@ export function initPopups(root: Document = document): void {
     if (open === null || pop.hidden || frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (open !== null && !pop.hidden) placeAt(pop, open.at());
+      if (open !== null && !pop.hidden) placeAt(pop, open.at(), open.how?.());
     });
   };
   current = {
     // Filled as the pin's pill is: its key colour, and the Careful ring.
-    show(id, at) {
+    show(id, at, how) {
       const pill = pillOf(id);
-      return openPop(id, null, toneOf(pill), !!pill?.classList.contains('w-careful'), at);
+      return openPop(id, null, toneOf(pill), !!pill?.classList.contains('w-careful'), at, how);
     },
     hide: (soon) => (soon ? hideSoon() : hide()),
     follow,

@@ -102,12 +102,46 @@ describe('layoutLabels', () => {
 
   it('puts each label above its point, hides those that face away, leave the canvas or overlap an earlier one', () => {
     const out = layoutLabels([label(200, 200), label(230, 210), label(600, 300), label(400, 400, false), label(20, 300), label(400, 30)], 800, 600);
-    expect(out[0]).toEqual({ left: 150, top: 200 - 44 - LIFT });
+    expect(out[0]).toEqual({ left: 150, top: 200 - 44 - LIFT, reach: 0 });
     expect(out[1]).toBeNull();
-    expect(out[2]).toEqual({ left: 550, top: 300 - 44 - LIFT });
+    expect(out[2]).toEqual({ left: 550, top: 300 - 44 - LIFT, reach: 0 });
     expect(out[3]).toBeNull();
     expect(out[4]).toBeNull();
     expect(out[5]).toBeNull();
+  });
+
+  /** A pin's box on screen, `r` px each way from its point. */
+  const pin = (x: number, y: number, r = 4) => ({ x0: x - r, y0: y - r, x1: x + r, y1: y + r });
+  const overlaps = (a: { left: number; top: number }, p: ReturnType<typeof pin>) =>
+    a.left < p.x1 && p.x0 < a.left + 100 && a.top < p.y1 && p.y0 < a.top + 44;
+
+  it('never puts a label over a pin: it climbs its leader line until clear of it', () => {
+    // A pin just under where the label would sit: 10 px above the point the label names.
+    const [out] = layoutLabels([label(200, 200)], 800, 600, [pin(200, 200 - LIFT - 10)]);
+    expect(out).not.toBeNull();
+    expect(out!.left).toBe(150);
+    expect(out!.reach).toBeGreaterThan(0);
+    expect(out!.top).toBe(200 - 44 - LIFT - out!.reach);
+    expect(overlaps(out!, pin(200, 200 - LIFT - 10))).toBe(false);
+  });
+
+  it('hides a label it cannot place clear of pins, and keeps those that are clear', () => {
+    // A column of pins above the point: no climb gets past them.
+    const column = Array.from({ length: 20 }, (_, i) => pin(200, 196 - i * 6));
+    const out = layoutLabels([label(200, 200), label(600, 300)], 800, 600, column);
+    expect(out[0]).toBeNull();
+    expect(out[1]).toEqual({ left: 550, top: 300 - 44 - LIFT, reach: 0 });
+  });
+
+  it('hides a label that would have to climb out of the canvas', () => {
+    expect(layoutLabels([label(400, 60)], 800, 600, [pin(400, 30)])[0]).toBeNull();
+  });
+
+  it('does not climb into a label placed before it', () => {
+    // The second label must climb past a pin, and the only height clear of it is where the first label stands.
+    const out = layoutLabels([label(300, 200), label(390, 260)], 800, 600, [pin(390, 230)]);
+    expect(out[0]).toEqual({ left: 250, top: 200 - 44 - LIFT, reach: 0 });
+    expect(out[1]).toBeNull();
   });
 });
 

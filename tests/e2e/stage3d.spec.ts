@@ -697,13 +697,13 @@ test.describe('pin pop-ups on the model, with the model still', () => {
     await expect(pop).toBeVisible();
     await expect(pop.locator('.pop-head')).toContainText('EN');
     expect(await ringed(page)).toEqual(['en']);
-    // Beside the pin where the model shows it, or by the stage's top left corner where it does not.
+    // Beside the pin where the model shows it, or by the canvas's top left corner where it does not.
     await expect.poll(async () => {
       const p = await onModel(page, 'en');
-      const s = (await page.locator('#stage').boundingBox())!;
-      const at = p.visible ? p : { x: s.x, y: s.y };
+      const c = (await page.locator('#stage canvas').boundingBox())!;
+      const at = p.visible ? p : { x: c.x, y: c.y };
       const g = gapTo(at, (await pop.boundingBox())!);
-      return g >= 6 && g <= 12;
+      return g >= 6 && g <= (p.visible ? 12 : 13);
     }).toBe(true);
     expectInside(await pop.boundingBox(), page.viewportSize()!);
     await page.keyboard.press('Escape');
@@ -711,7 +711,7 @@ test.describe('pin pop-ups on the model, with the model still', () => {
     expect(await ringed(page)).toEqual([]);
   });
 
-  test('a pill whose pin is out of sight from the camera has its pop-up by the stage\'s top left corner', async ({ page }) => {
+  test('a pill whose pin is out of sight from the camera has its pop-up by the canvas\'s top left corner, clear of the stage\'s buttons', async ({ page }) => {
     await page.goto('/boards/zz-test-everything/?bxtest=1');
     await opened(page);
     // The stage's corner well on screen, so the pop-up can sit right beside it.
@@ -722,12 +722,16 @@ test.describe('pin pop-ups on the model, with the model still', () => {
     const pop = page.locator('#bx-pop');
     await expect(pop).toBeVisible();
     await expect(page.locator('#stage')).toHaveAttribute('data-view', '3d');
+    // Beside the corner and below the bar of buttons above it: 9 px across and 8 px down.
     await expect.poll(async () => {
-      const s = (await page.locator('#stage').boundingBox())!;
-      const g = gapTo({ x: s.x, y: s.y }, (await pop.boundingBox())!);
-      return g >= 6 && g <= 12;
+      const c = (await page.locator('#stage canvas').boundingBox())!;
+      const g = gapTo({ x: c.x, y: c.y }, (await pop.boundingBox())!);
+      return g >= 6 && g <= 13;
     }).toBe(true);
-    expectInside(await pop.boundingBox(), page.viewportSize()!);
+    const bar = (await page.locator('#stage .stage-bar').boundingBox())!;
+    const box = (await pop.boundingBox())!;
+    expect(box.y, 'the pop-up is clear of the stage\'s buttons').toBeGreaterThanOrEqual(bar.y + bar.height);
+    expectInside(box, page.viewportSize()!);
     expect(await ringed(page)).toEqual(['tp-1']);
   });
 });

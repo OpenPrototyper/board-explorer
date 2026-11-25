@@ -1,0 +1,61 @@
+---
+import type { Board } from '../../schema/board';
+import PartDetail from './PartDetail.astro';
+
+/*
+ * The panel beside the stage while a part is selected, in place of Watch out (src/scripts/parts.ts). Each part on
+ * the model is rendered once, in a template, from the same component as its entry in "Parts on the board"; the
+ * selected part's template is cloned into the panel.
+ */
+interface Props {
+  board: Board;
+}
+const { board } = Astro.props;
+const shown = board.parts.filter((p) => p.shapes && p.shapes.length > 0);
+---
+{shown.length > 0 && (
+  <Fragment>
+    <section class="panel part-panel" id="part-panel" aria-live="polite" aria-label="Selected part" hidden>
+      <div class="part-nav">
+        <button type="button" class="kbtn plain" data-part-back>Back</button>
+        <span class="step">
+          <button type="button" class="kbtn plain" data-part-step="-1">Previous</button>
+          <button type="button" class="kbtn plain" data-part-step="1">Next</button>
+        </span>
+      </div>
+      <div class="part-body"></div>
+    </section>
+    {shown.map((part) => (
+      <template id={`part-tpl-${part.id}`}><PartDetail board={board} part={part} level={2} /></template>
+    ))}
+  </Fragment>
+)}
+
+<style>
+  /* Beside the stage on the board page (a flex item there), as Watch out is; under it on a phone. */
+  .panel {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .part-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 12px;
+    margin-bottom: 8px;
+  }
+
+  .kbtn {
+    margin: 0 6px 6px 0;
+  }
+
+  .step .kbtn:last-child {
+    margin-right: 0;
+  }
+</style>

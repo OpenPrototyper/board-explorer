@@ -32,9 +32,9 @@ export interface PointerHandlers {
   leave(): void;
   /**
    * One pointer went down and up within TAP_SLOP px with the primary button, with no second pointer down meanwhile.
-   * Canvas CSS px.
+   * Canvas CSS px; `pointerType` is the pointer's: 'mouse', 'pen' or 'touch'.
    */
-  tap(x: number, y: number): void;
+  tap(x: number, y: number, pointerType: string): void;
 }
 
 /**
@@ -61,7 +61,7 @@ export function listenPointer(canvas: HTMLCanvasElement, h: PointerHandlers): ()
     const start = down.get(e.pointerId);
     down.delete(e.pointerId);
     const p = local(e);
-    if (start && !multi && isTap(start, p)) h.tap(p.x, p.y);
+    if (start && !multi && isTap(start, p)) h.tap(p.x, p.y, e.pointerType);
     if (down.size === 0) multi = false;
   };
   const onCancel = (e: PointerEvent) => {

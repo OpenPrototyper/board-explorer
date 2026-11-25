@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { ViewerModel } from '../lib/viewer-model';
 import { FOV, MOVE_MS, TURN_S, VIEWS, ease, fitClipping, fitRadius, lerpPose, makeControls, partPose, poseCamera, poseOf, type Pose, type View } from './camera';
-import { makeLabels } from './labels';
+import { makeLabels, type Rect } from './labels';
 import { makeMaterials, type Theme } from './materials';
 import { listenPointer, pick, type Hit } from './picking';
 import { assemble, disposeTree, makeStage } from './scene';
@@ -69,12 +69,15 @@ export interface ViewerTest {
   ringed(): string[];
   /** The stage colour behind the model, `#rrggbb`. */
   background(): string;
+  /** The selected part, or null. */
+  selected(): string | null;
 }
 
 export interface ViewerEvents {
   /** The pointer moved onto a pin (its point is the pin's projected anchor) or off every pin (null). Never from touch. */
   onPinHover(pinId: string | null, point: { x: number; y: number } | null): void;
-  onPinTap(pinId: string, point: { x: number; y: number }): void;
+  /** A tap or click on a pin; `touch`: by a finger, which has no hover to show the pop-up first. */
+  onPinTap(pinId: string, point: { x: number; y: number }, touch: boolean): void;
   /** A tap or a label picked a part; null for a tap on the board or empty stage. */
   onPartTap(partId: string | null): void;
   /** The first drag, zoom, tap or label click: the caller stops the hint. Called once. */
@@ -188,7 +191,7 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
   const labels = makeLabels(canvasHost, shaped, theme, (id) => {
     interact();
     events.onPartTap(id);
-  });
+  }, canvas);
   undo.push(() => labels.dispose());
   const partPins = new Map(model.parts.map((p) => [p.id, p.pins]));
   // Each marker's own material, kept while it wears its faded or glowing copy.
@@ -214,6 +217,8 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
 
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
+  const pinBoxes = new Map<string, THREE.Box3>();
+  const corner = new THREE.Vector3();
   /** Whether the camera is on the top face's side of the board. */
   const above = () => camera.position.y > -t / 2;
 
@@ -267,7 +272,36 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
       if (!anchor) return null;
       const s = toCanvas(anchor);
       return { x: s.x, y: s.y, show: s.front };
-    }, width, height);
+    }, width, height, pinRects());
+  }
+
+  /**
+   * The pins in sight, as boxes on the canvas, for the labels to keep off: each pin's pick target across, at the
+   * height of its end on the camera's side. Pins on the far side of the board are left out; a pin behind a part is
+   * not, which only keeps a label further off.
+   */
+  function pinRects(): Rect[] {
+    const out: Rect[] = [];
+    const up = above();
+    for (const id of a.pins.keys()) {
+      const anchor = pinAnchor(id)!;
+      if ((anchor.y > -t / 2) !== up) continue;
+      const b = pinBox(id)!;
+      const r = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      let front = true;
+      for (const x of [b.min.x, b.max.x]) {
+        for (const z of [b.min.z, b.max.z]) {
+          const s = toCanvas(corner.set(x, anchor.y, z));
+          front &&= s.front;
+          r.x0 = Math.min(r.x0, s.x);
+          r.y0 = Math.min(r.y0, s.y);
+          r.x1 = Math.max(r.x1, s.x);
+          r.y1 = Math.max(r.y1, s.y);
+        }
+      }
+      if (front && r.x1 >= 0 && r.y1 >= 0 && r.x0 <= width && r.y0 <= height) out.push(r);
+    }
+    return out;
   }
 
   function draw() {
@@ -341,11 +375,24 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
     return pick(raycaster, a.pickables);
   }
 
+  /** A pin's pick target, as a box in the world (the model never moves, so it is worked out once). */
+  function pinBox(id: string): THREE.Box3 | null {
+    let box = pinBoxes.get(id);
+    if (!box) {
+      const p = a.pins.get(id);
+      if (!p) return null;
+      p.target.updateWorldMatrix(true, false); // its parents' too: this may come before the first frame
+      box = new THREE.Box3().setFromObject(p.target);
+      pinBoxes.set(id, box);
+    }
+    return box;
+  }
+
   /** Where a pin's pop-up points: its anchor on the camera's side of the board where it has one there. */
   function pinAnchor(id: string): THREE.Vector3 | null {
     const p = a.pins.get(id);
     if (!p) return null;
-    const box = new THREE.Box3().setFromObject(p.target);
+    const box = pinBox(id)!;
     const far = new THREE.Vector3(p.top.x, p.top.y > -t / 2 ? box.min.y : box.max.y, p.top.z);
     const side = (v: THREE.Vector3) => v.y > -t / 2;
     return side(p.top) === above() ? p.top : side(far) === above() ? far : p.top;
@@ -429,10 +476,10 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
       invalidate();
     },
     leave,
-    tap(x, y) {
+    tap(x, y, pointerType) {
       interact();
       const hit = hitAt(x, y);
-      if (hit && 'pin' in hit) events.onPinTap(hit.pin, pinPoint(hit.pin));
+      if (hit && 'pin' in hit) events.onPinTap(hit.pin, pinPoint(hit.pin), pointerType === 'touch');
       else events.onPartTap(hit && 'part' in hit ? hit.part : null);
     },
   });
@@ -460,11 +507,12 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
   undo.push(() => document.fonts?.removeEventListener('loadingdone', onFonts));
   document.fonts?.ready.then(onFonts, () => {});
   // A plain wheel scrolls the page past the model; only Ctrl or Cmd + wheel (a trackpad pinch sends Ctrl) reaches
-  // OrbitControls on the canvas and zooms. Stopped here, on the way down, it never gets there, and the page scrolls.
+  // OrbitControls on the canvas and zooms (a part label hands it on). Stopped here, on the way down, it never gets
+  // there, and the page scrolls.
   const onWheel = (e: WheelEvent) => {
     if (e.ctrlKey || e.metaKey) return;
     e.stopPropagation();
-    if (e.target === canvas) events.onWheelScroll?.();
+    events.onWheelScroll?.();
   };
   canvasHost.addEventListener('wheel', onWheel, { capture: true });
   undo.push(() => canvasHost.removeEventListener('wheel', onWheel, { capture: true }));
@@ -612,6 +660,7 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
         },
         ringed: () => [...a.pins].filter(([, p]) => p.ring.visible).map(([id]) => id).sort(),
         background: () => `#${(scene.background as THREE.Color).getHexString()}`,
+        selected: () => selected,
       } satisfies ViewerTest,
     });
   }

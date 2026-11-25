@@ -1,39 +1,70 @@
+import { TAP_SLOP } from './picking';
 import type { Theme } from './materials';
 
 /*
  * Part labels: one HTML button per part with shapes, floated over the canvas at the part (handoff brief:
- * `layoutLabels`). A label shows only where its part faces the camera, fits inside the canvas, and does not overlap
- * a label placed before it; labels are placed selected part first, then in the data file's order.
+ * `layoutLabels`). A label shows only where its part faces the camera, fits inside the canvas, and covers no pin and
+ * no label placed before it; labels are placed selected part first, then in the data file's order.
  */
 
 /** Gap between a label's bottom and the point it names, px. */
 export const LIFT = 6;
 /** Labels stay this far inside the canvas, px... */
 const EDGE = 4;
-/** ...and this far from each other, across and up. */
+/** ...and this far from each other, across and up... */
 const GAP_X = 5;
 const GAP_Y = 4;
+/** ...and this far from a pin. */
+const PIN_GAP = 2;
+/**
+ * A label in the way climbs its leader line this far at a time, and this far at most, px: far enough to clear a
+ * header row on the far side of the board (with 32 px, only one or two labels of the Uno or the ESP32 showed).
+ */
+const CLIMB = 8;
+const MAX_REACH = 96;
 
 /** A label to place: the canvas point it names (CSS px), its size, and whether its part faces the camera. */
 export interface LabelSpot { x: number; y: number; w: number; h: number; show: boolean }
+/** A box on the canvas, CSS px. */
+export interface Rect { x0: number; y0: number; x1: number; y1: number }
 
-/** Each label's top-left corner, centred above its point, or null where it is hidden. Pure. */
-export function layoutLabels(spots: LabelSpot[], width: number, height: number): ({ left: number; top: number } | null)[] {
-  const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+const meets = (a: Rect, b: Rect, gx = 0, gy = 0): boolean => a.x0 < b.x1 + gx && b.x0 < a.x1 + gx && a.y0 < b.y1 + gy && b.y0 < a.y1 + gy;
+
+/**
+ * Each label's top-left corner, centred above its point, or null where it is hidden. Pure. Pins come first: a label
+ * never covers one of `pins` (the pins in sight, as boxes). A label that would cover a pin, or a label placed before
+ * it, climbs its leader line (`reach`, px more than LIFT) until it is clear, and is hidden if it is not by MAX_REACH.
+ * No label covers the leader line of another.
+ */
+export function layoutLabels(spots: LabelSpot[], width: number, height: number, pins: Rect[] = []): ({ left: number; top: number; reach: number } | null)[] {
+  const boxes: Rect[] = [];
+  const stems: Rect[] = [];
   return spots.map((s) => {
     if (!s.show) return null;
     const left = s.x - s.w / 2;
-    const top = s.y - s.h - LIFT;
-    if (left < EDGE || top < EDGE || left + s.w > width - EDGE || top + s.h > height - EDGE) return null;
-    if (placed.some((r) => left < r.x1 + GAP_X && r.x0 < left + s.w + GAP_X && top < r.y1 + GAP_Y && r.y0 < top + s.h + GAP_Y)) return null;
-    placed.push({ x0: left, y0: top, x1: left + s.w, y1: top + s.h });
-    return { left, top };
+    if (left < EDGE || left + s.w > width - EDGE) return null;
+    for (let reach = 0; reach <= MAX_REACH; reach += CLIMB) {
+      const top = s.y - s.h - LIFT - reach;
+      if (top < EDGE) return null; // climbing only takes it further out
+      if (top + s.h > height - EDGE) continue;
+      const box = { x0: left, y0: top, x1: left + s.w, y1: top + s.h };
+      // The leader line runs from the pill's bottom (LIFT above the button's) down to the point.
+      const stem = { x0: s.x - 1, y0: box.y1 - LIFT, x1: s.x + 1, y1: s.y };
+      if (boxes.some((b) => meets(box, b, GAP_X, GAP_Y)) || stems.some((t) => meets(box, t)) || boxes.some((b) => meets(stem, b))) continue;
+      if (pins.some((p) => meets(box, p, PIN_GAP, PIN_GAP))) continue;
+      boxes.push(box);
+      stems.push(stem);
+      return { left, top, reach };
+    }
+    return null;
   });
 }
 
 /*
  * Each label is a real button at least 44 px tall (a touch target); its visible pill sits at the bottom of it, with a
- * short stem down to the part. Labels are left out of the tab order: the parts list is the keyboard route to a part.
+ * stem down to the part (LIFT px, plus however far the label climbed: --bx-reach). Labels are left out of the tab
+ * order: the parts list is the keyboard route to a part. They take a touch as the canvas does (touch-action: none):
+ * a drag that starts on one turns the model (makeLabels hands it to the canvas), a tap picks its part.
  */
 const CSS = `
 .bx-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -42,7 +73,7 @@ const CSS = `
   position: absolute; left: 0; top: 0; display: flex; align-items: flex-end; justify-content: center;
   min-height: 44px; margin: 0; padding: 0 0 ${LIFT}px; border: 0; background: none; color: var(--bx-label-ink);
   font: 600 13px/1.2 'Atkinson Hyperlegible Next Variable', Verdana, sans-serif; white-space: nowrap;
-  pointer-events: auto; cursor: pointer; visibility: hidden;
+  pointer-events: auto; touch-action: none; cursor: pointer; visibility: hidden;
 }
 .bx-label.on { visibility: visible; }
 .bx-label > span {
@@ -50,8 +81,8 @@ const CSS = `
   background: var(--bx-label-bg);
 }
 .bx-label::after {
-  content: ''; position: absolute; bottom: -${LIFT}px; left: calc(50% - 0.75px); width: 1.5px; height: ${2 * LIFT}px;
-  background: var(--bx-label-line); pointer-events: none;
+  content: ''; position: absolute; bottom: calc(-${LIFT}px - var(--bx-reach, 0px)); left: calc(50% - 0.75px); width: 1.5px;
+  height: calc(${2 * LIFT}px + var(--bx-reach, 0px)); background: var(--bx-label-line); pointer-events: none;
 }
 .bx-label.sel > span { border-color: var(--bx-label-hl); box-shadow: 0 0 0 2px var(--bx-label-hl); }
 .bx-label:focus-visible { outline: 3px solid var(--bx-label-hl); outline-offset: 2px; }
@@ -60,20 +91,30 @@ const CSS = `
 export interface PartLabels {
   /** Re-reads each label's size, after fonts load or the canvas resizes. */
   measure(): void;
-  /** Moves the labels: `at` gives each part's canvas point and whether it faces the camera. */
-  place(at: (partId: string) => { x: number; y: number; show: boolean } | null, width: number, height: number): void;
+  /**
+   * Moves the labels: `at` gives each part's canvas point and whether it faces the camera; `pins`, the boxes of the
+   * pins in sight, which no label may cover.
+   */
+  place(at: (partId: string) => { x: number; y: number; show: boolean } | null, width: number, height: number, pins?: Rect[]): void;
   setSelected(partId: string | null): void;
   setVisible(on: boolean): void;
   setTheme(theme: Theme): void;
   dispose(): void;
 }
 
-export function makeLabels(host: HTMLElement, parts: { id: string; name: string }[], theme: Theme, onTap: (partId: string) => void): PartLabels {
+/**
+ * `canvas`: the model's canvas. A label over it passes on to it what is meant for the model: a drag that starts on
+ * the label (OrbitControls turns the model) and Ctrl or Cmd + wheel (a zoom, not the browser's).
+ */
+export function makeLabels(host: HTMLElement, parts: { id: string; name: string }[], theme: Theme, onTap: (partId: string) => void, canvas?: HTMLElement): PartLabels {
   const root = document.createElement('div');
   root.className = 'bx-labels';
   const style = document.createElement('style');
   style.textContent = CSS;
   root.append(style);
+  // A pointer down on a label: a tap if it comes up within TAP_SLOP px, else a drag of the model.
+  let press: PointerEvent | null = null;
+  let dragged = false;
   const items = parts.map((p, order) => {
     const el = document.createElement('button');
     el.type = 'button';
@@ -83,10 +124,51 @@ export function makeLabels(host: HTMLElement, parts: { id: string; name: string 
     const pill = document.createElement('span');
     pill.textContent = p.name;
     el.append(pill);
-    el.addEventListener('click', () => onTap(p.id));
+    el.addEventListener('click', () => {
+      if (!dragged) onTap(p.id);
+    });
     root.append(el);
     return { id: p.id, order, el, w: 0, h: 0 };
   });
+
+  if (canvas) {
+    root.addEventListener('pointerdown', (e) => {
+      dragged = false;
+      press = e.button === 0 && e.isPrimary ? e : null;
+      // The label keeps the pointer (a touch already does), so a mouse that leaves it while pressed still moves it.
+      if (press) (e.target as Element).closest('.bx-label')?.setPointerCapture?.(e.pointerId);
+    });
+    root.addEventListener('pointermove', (e) => {
+      if (!press || e.pointerId !== press.pointerId || Math.hypot(e.clientX - press.clientX, e.clientY - press.clientY) <= TAP_SLOP) return;
+      // A drag: the canvas gets the pointer-down where it began. OrbitControls takes the pointer from there (it
+      // captures it and follows it on the document), so the rest of the drag turns the model.
+      const d = press;
+      press = null;
+      dragged = true;
+      canvas.dispatchEvent(new PointerEvent('pointerdown', {
+        bubbles: true, cancelable: true, composed: true,
+        pointerId: d.pointerId, pointerType: d.pointerType, isPrimary: true, button: 0, buttons: d.buttons || 1,
+        clientX: d.clientX, clientY: d.clientY, screenX: d.screenX, screenY: d.screenY, width: d.width, height: d.height,
+        pressure: d.pressure, ctrlKey: d.ctrlKey, shiftKey: d.shiftKey, altKey: d.altKey, metaKey: d.metaKey,
+      }));
+    });
+    const end = (e: PointerEvent): void => {
+      if (press?.pointerId === e.pointerId) press = null;
+    };
+    root.addEventListener('pointerup', end);
+    root.addEventListener('pointercancel', end);
+    // Ctrl or Cmd + wheel zooms the model here too, as on the canvas, instead of the browser's page.
+    root.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      canvas.dispatchEvent(new WheelEvent('wheel', {
+        bubbles: true, cancelable: true, composed: true,
+        deltaX: e.deltaX, deltaY: e.deltaY, deltaZ: e.deltaZ, deltaMode: e.deltaMode,
+        clientX: e.clientX, clientY: e.clientY, screenX: e.screenX, screenY: e.screenY,
+        ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey,
+      }));
+    }, { passive: false });
+  }
   host.append(root);
   let selected: string | null = null;
 
@@ -97,16 +179,21 @@ export function makeLabels(host: HTMLElement, parts: { id: string; name: string 
         it.h = it.el.offsetHeight;
       }
     },
-    place(at, width, height) {
+    place(at, width, height, pins = []) {
       const ranked = [...items].sort((a, b) => (a.id === selected ? -1 : 0) - (b.id === selected ? -1 : 0) || a.order - b.order);
       const spots = ranked.map((it) => {
         const p = at(it.id);
         return { x: p?.x ?? 0, y: p?.y ?? 0, w: it.w, h: it.h, show: !!p?.show };
       });
-      layoutLabels(spots, width, height).forEach((pos, i) => {
+      layoutLabels(spots, width, height, pins).forEach((pos, i) => {
         const { el } = ranked[i]!;
         el.classList.toggle('on', pos !== null);
-        if (pos) el.style.transform = `translate(${Math.round(pos.left)}px, ${Math.round(pos.top)}px)`;
+        if (!pos) return;
+        // Whole pixels for the box; the leader line takes up the rounding, so it still ends on the point.
+        const left = Math.round(pos.left);
+        const top = Math.round(pos.top);
+        el.style.transform = `translate(${left}px, ${top}px)`;
+        el.style.setProperty('--bx-reach', `${pos.reach + (pos.top - top)}px`);
       });
     },
     setSelected(partId) {

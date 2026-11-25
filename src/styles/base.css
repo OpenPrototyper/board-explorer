@@ -616,6 +616,27 @@ html.bx-full {
   }
 }
 
+/* ---- A selected part (src/scripts/parts.ts) ---- */
+
+/* "Show on board" needs the model: src/scripts/stage3d.ts marks <html> `bx-3d` where it can be drawn. */
+html:not(.bx-3d) .part-show {
+  display: none;
+}
+
+/* One column (the page's two columns need 748 px): the part's panel sits right under the stage, and the stage keeps
+   to 55% of the screen's height, so the model and the first lines of the part's text are on screen together. The
+   colour key gives way while the part is shown; the canvas takes what the stage's bar leaves (--bx-chrome, measured
+   by parts.ts). */
+@media screen and (max-width: 747px) {
+  .stage.has-3d[data-selected-part]:not(.is-full) .key {
+    display: none;
+  }
+
+  .stage.has-3d[data-selected-part]:not(.is-full) .stage-3d {
+    max-height: calc(55svh - var(--bx-chrome, 132px));
+  }
+}
+
 /* ---- Print: the title, the pinout drawing and the pin lists, without the controls (light theme: tokens.css) ---- */
 @media print {
   .site-header,

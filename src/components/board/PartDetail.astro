@@ -1,0 +1,158 @@
+---
+import type { Board, Part } from '../../schema/board';
+import Rich from '../Rich.astro';
+import { isPdf } from '../../lib/text';
+
+/*
+ * What the page says about one part: its entry in "Parts on the board" and, cloned from a template, the panel beside
+ * the stage when the part is selected (PartPanel.astro). One component, so the two cannot drift apart.
+ */
+interface Props {
+  board: Board;
+  part: Part;
+  /** 3 in the list (under "Parts on the board"), 2 in the panel (beside the stage, as "Watch out" is). */
+  level: 2 | 3;
+}
+const { board, part, level } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const sourceKeys = board.sources.map((s) => s.key);
+const pinById = new Map(board.headers.flatMap((h) => h.pins).map((p) => [p.id, p]));
+const pins = (part.pins ?? []).flatMap((id) => {
+  const pin = pinById.get(id);
+  if (!pin) return [];
+  const dnu = pin.warning?.level === 'do-not-use';
+  return [{ name: pin.name, tone: dnu ? 'c-dnu' : `c-${pin.category}`, careful: pin.warning?.level === 'careful' }];
+});
+const sources = part.src.flatMap((key) => {
+  const i = board.sources.findIndex((s) => s.key === key);
+  return i < 0 ? [] : [{ n: i + 1, label: board.sources[i]!.label, pdf: isPdf(board.sources[i]!.url) }];
+});
+---
+<Heading class:list={['name', `level-${level}`]} tabindex={level === 2 ? '-1' : undefined}>{part.name}</Heading>
+{part.partNumber && <p class="number">Part number: <code>{part.partNumber}</code></p>}
+<p><Rich text={part.summary} sourceKeys={sourceKeys} /></p>
+{part.facts && part.facts.length > 0 && (
+  <table>
+    <tbody>
+      {part.facts.map(([name, value]) => (
+        <tr>
+          <th scope="row">{name}</th>
+          <td><Rich text={value} sourceKeys={sourceKeys} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+{pins.length > 0 && (
+  <p class="uses">
+    <span class="label">Pins it uses:</span>
+    {pins.map((p) => (
+      <Fragment>
+        {' '}
+        {p.careful
+          ? <span class="w-careful"><span class:list={['pill', p.tone]}>{p.name}</span></span>
+          : <span class:list={['pill', p.tone]}>{p.name}</span>}
+      </Fragment>
+    ))}
+  </p>
+)}
+{part.body?.map((text) => <p><Rich text={text} sourceKeys={sourceKeys} /></p>)}
+{part.tryIt && <p class="try"><strong>Try it:</strong> <Rich text={part.tryIt} sourceKeys={sourceKeys} /></p>}
+{sources.length > 0 && (
+  <p class="sources">
+    Sources:{' '}
+    {sources.map((s, i) => (
+      <Fragment>{i > 0 && ', '}<a href={`#source-${s.n}`}>{s.label}</a>{s.pdf && ' (PDF)'}</Fragment>
+    ))}
+  </p>
+)}
+
+<style>
+  .name {
+    margin: 0;
+    font-family: inherit;
+    color: var(--ink);
+  }
+
+  .level-3 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  /* Beside the stage it heads the panel, as "Watch out" does. */
+  .level-2 {
+    font-family: 'Sono Variable', 'Trebuchet MS', sans-serif;
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--brand);
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--ink2);
+  }
+
+  .number {
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  table {
+    margin-top: 8px;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+
+  th,
+  td {
+    padding: 4px 12px 4px 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  td {
+    color: var(--ink2);
+  }
+
+  .uses {
+    margin-top: 8px;
+    line-height: 2;
+  }
+
+  .label {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pill {
+    padding: 0 10px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .w-careful {
+    display: inline-block;
+    margin: 0 3px;
+  }
+
+  .try {
+    margin-top: 8px;
+  }
+
+  .try strong {
+    color: var(--ink);
+  }
+
+  .sources {
+    margin-top: 8px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+</style>

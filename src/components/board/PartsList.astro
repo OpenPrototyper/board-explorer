@@ -1,12 +1,11 @@
 ---
 import type { Board } from '../../schema/board';
-import Rich from '../Rich.astro';
+import PartDetail from './PartDetail.astro';
 
 interface Props {
   board: Board;
 }
 const { board } = Astro.props;
-const sourceKeys = board.sources.map((s) => s.key);
 ---
 {board.parts.length > 0 && (
   <section id="parts" class="parts">
@@ -14,21 +13,10 @@ const sourceKeys = board.sources.map((s) => s.key);
     <ul class="list">
       {board.parts.map((part) => (
         <li id={`part-${part.id}`}>
-          <h3>{part.name}</h3>
-          {part.partNumber && <p class="number">Part number: <code>{part.partNumber}</code></p>}
-          <p><Rich text={part.summary} sourceKeys={sourceKeys} /></p>
-          {part.body?.map((text) => <p><Rich text={text} sourceKeys={sourceKeys} /></p>)}
-          {part.facts && part.facts.length > 0 && (
-            <table>
-              <tbody>
-                {part.facts.map(([name, value]) => (
-                  <tr>
-                    <th scope="row">{name}</th>
-                    <td><Rich text={value} sourceKeys={sourceKeys} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <PartDetail board={board} part={part} level={3} />
+          {/* Only a part drawn on the model can be shown there; the button needs the model (src/scripts/parts.ts). */}
+          {part.shapes && part.shapes.length > 0 && (
+            <button type="button" class="kbtn plain js-only part-show" data-part={part.id}>Show on board</button>
           )}
         </li>
       ))}
@@ -55,44 +43,7 @@ const sourceKeys = board.sources.map((s) => s.key);
     border-top: 1px solid var(--line);
   }
 
-  h3 {
-    margin: 0;
-    font-family: inherit;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-
-  p {
-    margin: 2px 0 0;
-    color: var(--ink2);
-  }
-
-  .number {
-    font-size: 14.5px;
-    color: var(--muted);
-  }
-
-  table {
-    margin-top: 8px;
-    border-collapse: collapse;
-    font-size: 14.5px;
-  }
-
-  th,
-  td {
-    padding: 4px 12px 4px 0;
-    border-top: 1px solid var(--line);
-    text-align: left;
-    vertical-align: top;
-  }
-
-  th {
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  td {
-    color: var(--ink2);
+  .kbtn {
+    margin: 10px 0 0;
   }
 </style>

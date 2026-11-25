@@ -1,7 +1,7 @@
 import type { ViewerModel } from '../lib/viewer-model';
 import type { Theme, View, ViewerEvents, ViewerHandle } from '../viewer/index';
 import { webglAvailable } from '../viewer/support';
-import { anchorPillsTo, followPop, hidePop, showPop, type Box } from './popup';
+import { anchorPillsTo, boxOf, followPop, hidePop, showPop, type Box, type PlaceOpts } from './popup';
 
 declare global {
   interface Window { __bxViewer?: ViewerHandle }
@@ -29,15 +29,17 @@ function themeOf(root: Document): Theme {
  * The stage opens on the 3D model (spec 11.1). The flat drawing stays in the page all along: it is the first paint,
  * the Pinout view, what prints, and the whole stage wherever WebGL is missing or fails.
  *
- * Without WebGL this does nothing. Otherwise, once the stage first comes on screen, it loads the viewer (three.js is
- * a chunk of its own, never in the page's first script), mounts it in `.stage-3d`, and marks the stage `has-3d`,
- * which shows the view switch, Labels and the hint.
+ * Without WebGL this does nothing. Otherwise it marks <html> `bx-3d` (what needs the model, such as a part's "Show
+ * on board" button, shows), and once the stage first comes on screen, it loads the viewer (three.js is a chunk of its
+ * own, never in the page's first script), mounts it in `.stage-3d`, and marks the stage `has-3d`, which shows the view
+ * switch, Labels and the hint.
  */
 export function initStage3d(root: Document = document): void {
   const stage = root.getElementById('stage');
   const host = stage?.querySelector<HTMLElement>('.stage-3d');
   const data = root.getElementById('bx-model');
   if (!stage || !host || !data?.textContent || !webglAvailable()) return;
+  root.documentElement.classList.add('bx-3d');
   const model = JSON.parse(data.textContent) as ViewerModel;
   const seen = new IntersectionObserver((entries) => {
     if (!entries.some((e) => e.isIntersecting)) return;
@@ -75,24 +77,37 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
       /* the drawing is what matters now */
     }
     stage.classList.remove('has-3d');
+    root.documentElement.classList.remove('bx-3d');
     delete stage.dataset.view;
     host.replaceChildren();
     host.hidden = true;
     if (testing) delete window.__bxViewer;
   };
 
-  /** A 1 px box at the pin where the model draws it, in viewport pixels; `keys`: the stage's corner if it is out of sight. */
+  /**
+   * A 1 px box at the pin where the model draws it, in viewport pixels; `keys`: the canvas's top left corner if it is
+   * out of sight (just under the stage's buttons, which a pop-up never covers).
+   */
   const onModel = (id: string, keys = false): Box => {
     const p = viewer?.project({ pin: id });
-    if (!p || (keys && !p.visible)) {
-      const s = stage.getBoundingClientRect();
-      return { left: s.left, top: s.top, width: 1, height: 1 };
-    }
     // The viewer's points are canvas pixels; the canvas fills the host.
     const r = host.getBoundingClientRect();
+    if (!p || (keys && !p.visible)) return { left: r.left, top: r.top, width: 1, height: 1 };
     return { left: r.left + p.x, top: r.top + p.y, width: 1, height: 1 };
   };
-  // The open pop-up came from a tap on the model: it stays until a tap elsewhere, whatever the pointer passes over.
+  /**
+   * How a pop-up pointing at the model is placed: never over the stage's own buttons (the view switch, Labels, Full
+   * screen), and on a phone below or above its pin first, so it covers less of the model than beside it would.
+   */
+  const placing = (): PlaceOpts => {
+    const bar = stage.querySelector('.stage-bar');
+    return {
+      prefer: root.documentElement.clientWidth < PHONE_WIDTH ? 'below' : 'beside',
+      avoid: bar ? [boxOf(bar)] : [],
+    };
+  };
+  // The open pop-up came from a finger on the model: it stays until a tap elsewhere, whatever the pointer passes over.
+  // (A mouse shows it by pointing, so its click changes nothing: pointing at another pin moves it there.)
   let tapped = false;
 
   let zoomHinted = false;
@@ -100,16 +115,18 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     // The pop-up asks where the pin is each time it is placed, so it follows the pin when the page scrolls.
     onPinHover(id) {
       if (tapped) return;
-      if (id) showPop(id, () => onModel(id));
+      if (id) showPop(id, () => onModel(id), placing);
       else hidePop({ soon: true }); // a moment to move onto the pop-up and its link
     },
-    onPinTap(id) {
+    onPinTap(id, _point, touch) {
       // Only an open pop-up holds off the hovers: a pin with nothing to show must not leave them off for good.
-      tapped = showPop(id, () => onModel(id));
+      tapped = showPop(id, () => onModel(id), placing) && touch;
     },
-    // A tap on a part, the board or empty stage is a tap elsewhere. (Parts get their own panel in task 9.)
-    onPartTap() {
+    // A tap on a part or its label selects it (src/scripts/parts.ts); one on the board or empty stage clears it. Both
+    // are a tap elsewhere for an open pop-up.
+    onPartTap(part) {
       hidePop();
+      root.dispatchEvent(new CustomEvent('bx:part-tap', { detail: { part } }));
     },
     onInteract() {
       hint?.remove();
@@ -192,7 +209,13 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     else if (stage.dataset.view !== 'top') viewer?.interact();
   }, { signal: off.signal });
   // Keyboard: the drawing's pills stay the tab stop in 3D and Underside; a pill's pop-up points at its pin on the model.
-  anchorPillsTo((id) => (stage.dataset.view === 'top' ? null : onModel(id, true)));
+  anchorPillsTo((id) => (stage.dataset.view === 'top' ? null : onModel(id, true)), placing);
+
+  // A part selected (src/scripts/parts.ts), before the model was drawn too, such as by the page's address.
+  root.addEventListener('bx:part', (e) => {
+    viewer?.selectPart((e as CustomEvent<{ part: string | null }>).detail.part);
+  }, { signal: off.signal });
+  if (stage.dataset.selectedPart) viewer?.selectPart(stage.dataset.selectedPart);
   followPop(); // a pop-up already open on a pill now points at the model
   // Ctrl or Cmd + wheel zooms the model, moving the pins out from under an open pop-up.
   host.addEventListener('wheel', (e) => {

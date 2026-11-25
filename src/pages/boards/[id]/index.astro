@@ -6,6 +6,7 @@ import Stage from '../../../components/board/Stage.astro';
 import WatchOut from '../../../components/board/WatchOut.astro';
 import PinList from '../../../components/board/PinList.astro';
 import PartsList from '../../../components/board/PartsList.astro';
+import PartPanel from '../../../components/board/PartPanel.astro';
 import Sources from '../../../components/board/Sources.astro';
 import CommunityBanner from '../../../components/board/CommunityBanner.astro';
 import type { Board } from '../../../schema/board';
@@ -57,7 +58,9 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
 
   <section class="explore">
     <Stage board={board} />
+    {/* Beside the stage: Watch out, or the selected part in its place (src/scripts/parts.ts). */}
     <WatchOut board={board} />
+    <PartPanel board={board} />
   </section>
 
   <PinList board={board} />
@@ -74,6 +77,9 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
   initFullscreen();
   import { initStage3d } from '../../../scripts/stage3d';
   initStage3d();
+  // After the stage, which says whether the model can be drawn.
+  import { initParts } from '../../../scripts/parts';
+  initParts();
 </script>
 
 <style>

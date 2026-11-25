@@ -53,6 +53,53 @@ describe('placePop', () => {
     expect(placePop({ left: 40, top: 4, width: 20, height: 20 }, pop, view).top).toBe(8);
     expect(placePop({ left: 40, top: 780, width: 20, height: 20 }, pop, view).top).toBe(632);
   });
+
+  /** Whether two boxes overlap. */
+  const meets = (a: { left: number; top: number; width: number; height: number }, b: typeof a) =>
+    a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
+
+  it('on a phone, goes below the pin first, then above, even where it would fit beside it', () => {
+    const size = { width: 280, height: 230 };
+    const phone = { width: 390, height: 844 };
+    // Room to the right (x 40 + 9 + 280 < 382), but below comes first.
+    expect(placePop({ left: 40, top: 300, width: 1, height: 1 }, size, phone, 8, { prefer: 'below' })).toEqual({ left: 8, top: 309 });
+    expect(placePop({ left: 200, top: 700, width: 1, height: 1 }, size, phone, 8, { prefer: 'below' }).top).toBe(700 - 8 - 230);
+  });
+
+  it('never covers what it must avoid (the stage\'s buttons), and still leaves the pin in sight where there is room', () => {
+    for (const [view, prefer] of [[{ width: 320, height: 700 }, 'below'], [{ width: 390, height: 844 }, 'below'], [{ width: 1280, height: 900 }, 'beside']] as const) {
+      const size = { width: Math.min(280, view.width - 16), height: 230 };
+      for (const barTop of [-200, 20, 120]) {
+        // The stage's bar of buttons, two rows on a phone, with the canvas under it.
+        const bar = { left: 16, top: barTop, width: Math.min(571, view.width - 32), height: view.width < 600 ? 104 : 52 };
+        const canvasTop = barTop + bar.height;
+        for (let x = 16; x < 16 + bar.width; x += 9) {
+          for (let y = Math.max(canvasTop, 0); y < Math.min(canvasTop + 430, view.height); y += 13) {
+            const target = { left: x, top: y, width: 1, height: 1 };
+            const at = placePop(target, size, view, 8, { prefer, avoid: [bar] });
+            const box = { ...at, ...size };
+            expect(at.left).toBeGreaterThanOrEqual(8);
+            expect(at.top).toBeGreaterThanOrEqual(8);
+            expect(at.left + size.width).toBeLessThanOrEqual(view.width - 8);
+            expect(at.top + size.height).toBeLessThanOrEqual(view.height - 8);
+            expect(meets(box, bar), `${view.width}: bar at ${barTop}, pin ${x},${y}`).toBe(false);
+            // Below the pin fits and is clear of the bar: then the pin stays in sight.
+            if (y + 9 + size.height <= view.height - 8) expect(meets(box, target), `${view.width}: bar at ${barTop}, pin ${x},${y}`).toBe(false);
+          }
+        }
+      }
+    }
+  });
+
+  it('on a phone, with room below, keeps the pop-up under the pin rather than beside it', () => {
+    const size = { width: 280, height: 230 };
+    const phone = { width: 390, height: 844 };
+    const bar = { left: 16, top: 20, width: 358, height: 104 };
+    for (const x of [20, 60, 195, 330, 370]) {
+      const at = placePop({ left: x, top: 200, width: 1, height: 1 }, size, phone, 8, { prefer: 'below', avoid: [bar] });
+      expect(at.top).toBe(209);
+    }
+  });
 });
 
 describe('nextPin', () => {
