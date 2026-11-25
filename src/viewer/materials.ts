@@ -35,6 +35,11 @@ export type Materials = {
   /** Hover and selection rings in the page's highlight colour, unlit so they read from any side. */
   highlight: THREE.MeshBasicMaterial;
   /**
+   * Invisible pick targets: the raycaster still hits them, but they draw nothing (handoff brief, gotcha 6).
+   * Marked `userData.invisible`, so highlight code skips them.
+   */
+  pick: THREE.MeshBasicMaterial;
+  /**
    * A pin marker's fill: the colour-key colour of its category, or a light neutral for control and nc.
    * A Careful pin keeps its category colour (its yellow ring is extra geometry); a Do not use pin's dashed
    * ring is drawn in the silk colour, as the flat pinout does. One cached instance per pair.
@@ -73,6 +78,9 @@ export function makeMaterials(appearance: ViewerModel['appearance'], theme: Them
     }),
     careful: std('careful', CAREFUL, 0.6, 0),
     highlight: new THREE.MeshBasicMaterial({ name: 'highlight', color: theme.highlight, side: THREE.DoubleSide }),
+    pick: Object.assign(new THREE.MeshBasicMaterial({ name: 'pick', transparent: true, opacity: 0, colorWrite: false, depthWrite: false }), {
+      userData: { invisible: true },
+    }),
     keyColour(category, warning) {
       const id = `${category}:${warning ?? 'none'}`;
       let m = keyed.get(id);
