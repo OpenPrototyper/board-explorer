@@ -925,7 +925,7 @@
     },
     {
       "id": "F100",
-      "claim": "In Raspberry Pi's MicroPython defaults, SPI0 MOSI is pin 7 and MISO is pin 4, the pins the chip table names SPI0 TX and SPI0 RX: TX is the controller's data out (MOSI, COPI) and RX its data in (MISO, CIPO).",
+      "claim": "In the default SPI pin table of Raspberry Pi's MicroPython guide, SPI0 MOSI is pin 7 and MISO is pin 4, the pins the chip table names SPI0 TX and SPI0 RX: TX is the controller's data out (MOSI, COPI) and RX its data in (MISO, CIPO).",
       "value": "SPI TX = MOSI (COPI); SPI RX = MISO (CIPO) when the Pico is the controller.",
       "source": "python-sdk-book",
       "locator": "p. 17-18 section 3.7 SPI, Table 3 'Default SPI pins' (PDF pages 18-19); compare RP2040 Table 2 rows 4 and 7",
@@ -965,8 +965,8 @@
     },
     {
       "id": "F105",
-      "claim": "Raspberry Pi's MicroPython uses different default I2C and SPI pins from the C SDK: I2C0 on GP8/GP9, I2C1 on GP6/GP7, SPI0 on GP4/GP6/GP7 and SPI1 on GP8/GP10/GP11; UART0 on GP0/GP1 matches.",
-      "value": "MicroPython defaults: UART0 TX 0, RX 1; UART1 TX 4, RX 5; I2C0 SCL 9, SDA 8; I2C1 SCL 7, SDA 6; SPI0 SCK 6, MOSI 7, MISO 4; SPI1 SCK 10, MOSI 11, MISO 8.",
+      "claim": "Raspberry Pi's MicroPython guide shows different default I2C and SPI pins from the C SDK's: I2C0 on GP8/GP9, I2C1 on GP6/GP7, SPI0 on GP4/GP6/GP7 and SPI1 on GP8/GP10/GP11; UART0 on GP0/GP1 matches. (What the guide shows, not necessarily what MicroPython itself does: see the board README.)",
+      "value": "Default pins as the MicroPython guide's tables show them: UART0 TX 0, RX 1; UART1 TX 4, RX 5; I2C0 SCL 9, SDA 8; I2C1 SCL 7, SDA 6; SPI0 SCK 6, MOSI 7, MISO 4; SPI1 SCK 10, MOSI 11, MISO 8.",
       "source": "python-sdk-book",
       "locator": "Table 1 'Default UART settings in MicroPython' (p. 9), Table 2 'Default I2C pins' (p. 17), Table 3 'Default SPI pins' (pp. 17-18)",
       "quote": "UART0_TX Pin 0 / UART0_RX Pin 1 / UART1_TX Pin 4 / UART1_RX Pin 5 / i2c = I2C(0)  # defaults to SCL=Pin(9), SDA=Pin(8), freq=400000 / I2C1 SCL Pin 7 / I2C1 SDA Pin 6 / SPI0_SCK Pin 6 / SPI0_MOSI Pin 7 / SPI0_MISO Pin 4 / SPI1_SCK Pin 10 / SPI1_MOSI Pin 11 / SPI1_MISO Pin 8"
@@ -1754,14 +1754,22 @@
       "source": "pico-design-files",
       "locator": "RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx, sheet BOM, row 2 (item 1)",
       "quote": "1 | 2 | C1,C2 | 47u | 6.3V | Ceramic | 2.0x1.25x1.25mm | M2012 | Murata | GRM21BR60J476ME01L"
+    },
+    {
+      "id": "F204",
+      "claim": "Going beyond the RP2040's absolute maximum ratings in Table 643 (F132), which cover the Standard and Fault Tolerant digital IO and so every header GPIO (F96, F112), can cause permanent damage to the chip.",
+      "value": "Beyond the absolute maximum ratings: can cause permanent damage. Stress ratings only, not operating conditions.",
+      "source": "rp2040-datasheet",
+      "locator": "Section 5.5.3.1 Absolute Maximum Ratings, the sentence directly above Table 643 'Absolute maximum ratings for digital IO (Standard and Fault Tolerant)' (printed p. 590, PDF p. 591); pin types in Table 635 (printed p. 588), where 'Digital IO / Analogue' (GPIO26 to GPIO29) is 'Standard Digital and ADC input'",
+      "quote": "Stresses beyond the absolute maximum ratings listed in the following table can cause permanent damage to the device. These are stress ratings only and do not refer to the functional operation of the device."
     }
   ],
   "conflictsBetweenSources": [
     "VSYS range. pico-docs ('Pin functions', raw line 479): \"`VSYS` at pin 39 (2 V to 5 V system input).\" pico-datasheet (p. 8 section 2.1 and p. 11 section 2.3): \"allowed range 1.8 V to 5.5 V\" / \"VSYS Min 1.8 V / VSYS Max 5.5 V\"; pico-product-brief p. 3: \"Input power: 1.8–5.5V DC\". The page follows the datasheet: the recipe says the docs page's VSYS range is wrong and the board datasheet wins.",
     "Operating temperature. pico-datasheet section 2.3 (pp. 10-11): \"Operating Temp Max 85°C (including self-heating)\", \"Operating Temp Min −20°C\", \"Recommended maximum ambient temperature of operation is 70°C.\" pico-product-brief p. 3: \"Operating temperature: -20°C to +85°C\". rp2040-datasheet Table 645 (chip only): \"Ambient Temperature | TC | −40 | 85 | °C\". The page follows the board datasheet (recipe: 'record both, the page follows the datasheet'); by README rule 3 the safer 70 °C ambient is the headline value and 85 °C is stated as including self-heating.",
-    "Crystal part number. pico-datasheet p. 4: \"crystal (Abracon ABM8-272-T3)\"; rp2040-datasheet section 2.16.1 (p. 211): \"Raspberry Pi Pico has been specifically tuned for the specifications of the Abracon ABM8-272-T3 crystal.\" pico-design-files BOM row 29: \"X1 | 12MHz | ... | AEL | X12M000000S096\". The STEP model names the part PICO_AEL.STEP and the datasheet's own Figure 1 photo shows a crystal marked \"AEL12.0\". The datasheet prose changed on 02 February 2024 (\"Updated to include the new recommended part number for crystals used with RP2040\"). The page follows the BOM of the Rev3 board (README rule 3: part numbers from the BOM beat prose) and says that newer documents name the Abracon ABM8-272-T3 as the recommended crystal.",
+    "Crystal part number. pico-datasheet p. 4: \"crystal (Abracon ABM8-272-T3)\"; rp2040-datasheet section 2.16.1 (p. 211): \"Raspberry Pi Pico has been specifically tuned for the specifications of the Abracon ABM8-272-T3 crystal.\" pico-design-files BOM row 29: \"X1 | 12MHz | ... | AEL | X12M000000S096\". The STEP model names the part PICO_AEL.STEP and the datasheet's own Figure 1 photo shows a crystal marked \"AEL12.0\". The release history has an entry dated 02 February 2024 (\"Updated to include the new recommended part number for crystals used with RP2040\"), but it names no part, and the history merges the RP2040 datasheet's own entries, so nothing ties it to the p. 4 sentence. The page follows the BOM of the Rev3 board (README rule 3: part numbers from the BOM beat prose) and reports what the datasheet text says: that the Pico provides the Abracon ABM8-272-T3. It does not call that part 'recommended' or give a date.",
     "Board temperature history. pico-datasheet Appendix D, 17 June 2022: \"RP2040 now qualified to −40°C, minimum operating temperature changed from −20°C to −40°C.\" The same datasheet's section 2.3 still gives the board \"Operating Temp Min −20°C\". The release-history entry describes the chip (it comes from the RP2040 datasheet history, merged into this PDF's history). The page follows section 2.3 for the board: -20 °C.",
-    "Default I2C and SPI pins. pico-sdk-board-header (pico.h lines 39-65): I2C0 SDA 4, SCL 5; SPI0 SCK 18, TX 19, RX 16, CSn 17. pico-datasheet Figure 2 colours the same pins as defaults. python-sdk-book Table 2 (p. 17): \"I2C0 SCL Pin 9 / I2C0 SDA Pin 8 / I2C1 SCL Pin 7 / I2C1 SDA Pin 6\" and Table 3 (pp. 17-18): \"SPI0_SCK Pin 6 / SPI0_MOSI Pin 7 / SPI0_MISO Pin 4 / SPI1_SCK Pin 10 / SPI1_MOSI Pin 11 / SPI1_MISO Pin 8\", with the code comment \"i2c = I2C(0)  # defaults to SCL=Pin(9), SDA=Pin(8), freq=400000\". UART0 TX 0 / RX 1 agree in both. The page marks the SDK pins as default (recipe step 8; README rule 3: the maker's code beats a PDF) and must say these are the C/C++ SDK defaults, because MicroPython's I2C(0) and SPI(0) without pin arguments use other pins.",
+    "Default I2C and SPI pins. pico-sdk-board-header (pico.h lines 39-65): I2C0 SDA 4, SCL 5; SPI0 SCK 18, TX 19, RX 16, CSn 17. pico-datasheet Figure 2 colours the same pins as defaults. python-sdk-book Table 2 (p. 17): \"I2C0 SCL Pin 9 / I2C0 SDA Pin 8 / I2C1 SCL Pin 7 / I2C1 SDA Pin 6\" and Table 3 (pp. 17-18): \"SPI0_SCK Pin 6 / SPI0_MOSI Pin 7 / SPI0_MISO Pin 4 / SPI1_SCK Pin 10 / SPI1_MOSI Pin 11 / SPI1_MISO Pin 8\", with the code comment \"i2c = I2C(0)  # defaults to SCL=Pin(9), SDA=Pin(8), freq=400000\". UART0 TX 0 / RX 1 agree in both. The page marks the SDK pins as default (recipe step 8; README rule 3: the maker's code beats a PDF) and must say these are the C/C++ SDK defaults, because Raspberry Pi's MicroPython guide shows other pins for I2C(0) and SPI(0) without pin arguments (what the guide shows; the board README records that MicroPython itself may take the SDK's pins).",
     "Pin 36 name. pico-datasheet Figure 2 and pico-pinout: \"3V3(OUT)\"; pico-datasheet section 2.1 named-pin list: \"PIN36 3V3\"; Figure 1 underside print and Appendix B net: \"3V3\"; pico-docs line 478: \"`3V3(OUT)` at pin 36 (3.3 V regulated output).\" The page uses name 3V3(OUT) and printed 3V3, as the recipe decides.",
     "Pin 33 name. pico-datasheet Figure 2 shows two labels, \"GND\" and \"AGND\"; section 2.1 list: \"PIN33 AGND\"; underside print: \"AGND\"; pico-docs line 484: \"`AGND` at pin 33 (also a `GND` pin)\"; pico-fritzing: \"GND/AGND ground/analog ground\". The page uses AGND (pin list and print agree), category ground.",
     "Order codes. pico-datasheet Appendix A Table 6 (rendered): Raspberry Pi Pico SC0915 and SC0916, Raspberry Pi Pico H SC0917 (its text layer extracts these rows out of order). pip-category: \"SC0915, SC0916, SC0917, SC0932, SC1023\" without saying which code is which. The recipe says order codes come from PIP; the page should list PIP's five codes for the category and not assign SC0932 or SC1023 to a variant.",
@@ -1798,14 +1806,13 @@
     "Board revisions before Rev3 and what R3a changed: no source describes them.",
     "Licence of the product brief (pico-product-brief) and the A4 pinout (pico-pinout): neither PDF prints a licence; the brief prints only \"Raspberry Pi and the Raspberry Pi logo are trademarks of the Raspberry Pi Foundation\". The STEP zip and the Fritzing zip contain no licence file; the grant in pico-datasheet 1.1 and pico-docs line 170 covers the STEP and Fritzing files.",
     "Arduino pin numbers: left out by recipe decision (Raspberry Pi publishes no Arduino core).",
-    "A board-level statement that the Pico has no reset button: no source says it in words; the BOM lists only SW1 (BOOTSEL), and RUN (pin 30) is the documented way to reset.",
     "Meaning of the '3.8' dimension in datasheet Figure 3 and the product brief drawing: its extension lines run from 3.8 mm to 7.6 mm right of the centre line below the board edge and touch no labelled feature; it is not used."
   ],
   "notesForBuilder": [
     "Pin names: name comes from Figure 2 (GP0..GP28, GND, RUN, AGND, ADC_VREF, 3V3(OUT), 3V3_EN, VSYS, VBUS, SWCLK, GND, SWDIO). printed differs from name only on pins 31 (GP26_A0), 32 (GP27_A1), 34 (GP28_A2) and 36 (3V3). The recipe's 'Printed labels' row says only the Pico 2 datasheet shows the underside; release 22 of this board's own datasheet does show it (Figure 1, second photo), so per Answer 6 printed is allowed here.",
     "The top side prints only 1, 2 and 39 beside pins (no 40 is visible in Figure 1), plus LED, USB, BOOTSEL and DEBUG; the recipe and map say 1, 2, 39, 40.",
     "Figure 1's second photo is the underside, so left and right are swapped: GP0 is at top right in the photo; SWDIO appears at left and SWCLK at right. Seen from the top (Figures 2 and 4, and the site view) SWCLK is the left pad (D1), GND the middle (D2), SWDIO the right (D3).",
-    "Default buses: mark default true only on the SDK pins (UART0 TX GP0, RX GP1; I2C0 SDA GP4, SCL GP5; SPI0 RX GP16, CSn GP17, SCK GP18, TX GP19). Say on the page that these are the C/C++ SDK defaults: Raspberry Pi's MicroPython defaults I2C0 to GP8/GP9 and SPI0 to GP4/GP6/GP7 (see conflictsBetweenSources). Write SPI roles as TX = MOSI (COPI) and RX = MISO (CIPO).",
+    "Default buses: mark default true only on the SDK pins (UART0 TX GP0, RX GP1; I2C0 SDA GP4, SCL GP5; SPI0 RX GP16, CSn GP17, SCK GP18, TX GP19). Say on the page that these are the C/C++ SDK defaults: Raspberry Pi's MicroPython guide shows I2C0 on GP8/GP9 and SPI0 on GP4/GP6/GP7 (see conflictsBetweenSources); state that as what the guide shows, not as what MicroPython does. Write SPI roles as TX = MOSI (COPI) and RX = MISO (CIPO).",
     "Functions: use rp2040-datasheet Table 2 columns F1 to F9 exactly (F8 is empty for GPIO0-19 and 26-29; CLOCK GPIN/GPOUT appear only on GPIO20-25, of which GP20, GP21, GP22 are on the header). The datasheet Figure 2 shows only a subset. ADC0/1/2 for GP26-28 come from Table 636 and Figure 2, not from Table 2.",
     "Tags: pwm on all 26 header GPIOs and analog-in on GP26, GP27, GP28 (recipe). Every GPIO can interrupt (rp2040-datasheet 2.19.3); the recipe does not say whether to tag interrupt. No pin is 5v-tolerant or input-only. PWM channels repeat from GP16 (GP0 and GP16 are both PWM0 A), so two pins can share one PWM output.",
     "Categories suggested by README section 4: GP26-28 are general GPIOs that can read analog, so digital with tag analog-in (the board prints GP26_A0, but the pin table name is GP26; decide and note it). ADC_VREF, RUN and 3V3_EN are control. AGND and the seven GND pins are ground. 3V3(OUT), VSYS, VBUS are power.",
@@ -2840,6 +2847,11 @@
       "id": "F203",
       "verdict": "confirmed",
       "note": "Round 1 recheck (new fact): RPI-PICO_PCB-R3_BOM-R3-PUBLIC.xlsx from a fresh RP-008379-DS download, sheet BOM, row 2: '1 | 2 | C1,C2 | 47u | 6.3V | | | Ceramic | 2.0x1.25x1.25mm | 0.2 | X5R | X5R | | M2012 | Murata | GRM21BR60J476ME01L | Capacitor, MLCC, 47u, M2012, 6.3V, 20%, X5R'. Claim matches. Nit: the quote drops the empty cells and the Tolerance, Tempco, Dielectric and Description cells, so 'X5R' in the claim comes from cells the quote leaves out."
+    },
+    {
+      "id": "F204",
+      "verdict": "confirmed",
+      "note": "Fix round 3 (new fact, at the reviewer's request, finding 3): the reviewer quoted this sentence as evidence from RP2040 datasheet 5.5.3.1 (printed p. 590). The builder re-read it in a fresh copy (release 13, build date 19/11/2026, build version 4c5ccacb2c2f, 6,780,766 bytes, read in memory with pypdf): both sentences match word for word, directly above the Table 643 caption. Table 635 (printed p. 588) describes the type 'Digital IO / Analogue' as 'Standard Digital and ADC input', so Table 643's Standard and Fault Tolerant pins include GPIO26 to GPIO28. Not yet read by the second reader."
     }
   ],
   "missing": []

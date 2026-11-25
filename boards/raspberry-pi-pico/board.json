@@ -1,0 +1,1929 @@
+{
+  "id": "raspberry-pi-pico",
+  "name": "Raspberry Pi Pico",
+  "maker": "raspberry-pi",
+  "families": [
+    "raspberry-pi-pico"
+  ],
+  "kind": "mcu",
+  "variant": "Rev3, RP2040, sold without headers",
+  "summary": "A small board built around Raspberry Pi's own RP2040 chip. It comes without header pins: solder them on and it fits a breadboard. One Micro-USB cable powers it and loads your code. {pico-datasheet} {pico-docs}",
+  "aliases": [
+    "Pico",
+    "Pico 1",
+    "Raspberry Pi Pico H",
+    "Pico H",
+    "RPi Pico"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "pico-datasheet"
+      ]
+    },
+    {
+      "label": "RP2040, 2 cores, 133 MHz",
+      "src": [
+        "pico-datasheet"
+      ]
+    },
+    {
+      "label": "2 MB flash",
+      "src": [
+        "pico-datasheet",
+        "pico-sdk-board-header"
+      ]
+    },
+    {
+      "label": "26 GPIO pins",
+      "src": [
+        "pico-datasheet"
+      ]
+    },
+    {
+      "label": "Micro-USB",
+      "src": [
+        "pico-datasheet"
+      ]
+    },
+    {
+      "label": "No wireless",
+      "src": [
+        "pico-docs"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Dual-core RP2040",
+    "26 GPIO pins"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [],
+    "shape": [
+      "breadboard"
+    ],
+    "core": "Arm Cortex-M0+",
+    "armCortex": true,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1F6B3A",
+    "silk": "#E9EDF5",
+    "pad": "#D4AF37"
+  },
+  "size": {
+    "x": 51,
+    "z": 21,
+    "t": 1
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 0.5
+  },
+  "headers": [
+    {
+      "id": "j0-left",
+      "label": "J0, pins 1 to 20",
+      "title": "Left side, pins 1 to 20",
+      "axis": "x",
+      "origin": {
+        "x": -24.13,
+        "z": 8.89
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "gp0",
+          "name": "GP0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "UART0 TX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM0 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp1",
+          "name": "GP1",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "UART0 RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM0 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-3",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "gp2",
+          "name": "GP2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 SCK",
+            "UART0 CTS",
+            "I2C1 SDA",
+            "PWM1 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp3",
+          "name": "GP3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 TX",
+            "UART0 RTS",
+            "I2C1 SCL",
+            "PWM1 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp4",
+          "name": "GP4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "I2C0 SDA",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM2 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp5",
+          "name": "GP5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "I2C0 SCL",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 CSn",
+            "UART1 RX",
+            "I2C0 SCL",
+            "PWM2 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-8",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "gp6",
+          "name": "GP6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM3 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp7",
+          "name": "GP7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM3 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp8",
+          "name": "GP8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM4 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp9",
+          "name": "GP9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 CSn",
+            "UART1 RX",
+            "I2C0 SCL",
+            "PWM4 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-13",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "gp10",
+          "name": "GP10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM5 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp11",
+          "name": "GP11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM5 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp12",
+          "name": "GP12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM6 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp13",
+          "name": "GP13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM6 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-18",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "gp14",
+          "name": "GP14",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 SCK",
+            "UART0 CTS",
+            "I2C1 SDA",
+            "PWM7 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp15",
+          "name": "GP15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 TX",
+            "UART0 RTS",
+            "I2C1 SCL",
+            "PWM7 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j0-right",
+      "label": "J0, pins 21 to 40",
+      "title": "Right side, pins 21 to 40",
+      "axis": "x",
+      "origin": {
+        "x": 24.13,
+        "z": -8.89
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "firstNumber": 21,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "gp16",
+          "name": "GP16",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "SPI0 RX, MISO",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM0 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp17",
+          "name": "GP17",
+          "code": "17",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select",
+              "signal": "SPI0 CSn",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM0 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-23",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "gp18",
+          "name": "GP18",
+          "code": "18",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SPI0 SCK",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 SCK",
+            "UART0 CTS",
+            "I2C1 SDA",
+            "PWM1 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp19",
+          "name": "GP19",
+          "code": "19",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "SPI0 TX, MOSI",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 TX",
+            "UART0 RTS",
+            "I2C1 SCL",
+            "PWM1 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp20",
+          "name": "GP20",
+          "code": "20",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM2 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "CLOCK GPIN0",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp21",
+          "name": "GP21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 CSn",
+            "UART1 RX",
+            "I2C0 SCL",
+            "PWM2 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "CLOCK GPOUT0",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-28",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "gp22",
+          "name": "GP22",
+          "code": "22",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI0 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM3 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "CLOCK GPIN1",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "run",
+          "name": "RUN",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "RP2040 enable (reset)"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Connecting it to ground resets the RP2040. It has a pull-up of about 50 kΩ to 3.3 V inside the chip. {pico-datasheet}"
+          },
+          "note": "BOOTSEL is the only button on the board, so there is no reset button. {pico-design-files}",
+          "src": [
+            "pico-datasheet",
+            "pico-docs",
+            "pico-design-files"
+          ]
+        },
+        {
+          "id": "gp26",
+          "name": "GP26",
+          "printed": "GP26_A0",
+          "code": "26",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM5 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS EN",
+            "ADC0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Keep it below 3.3 V plus about 300 mV, and put no voltage on it while the board is unpowered: it leaks into the 3.3 V supply. {pico-datasheet}"
+          },
+          "note": "Analog channel 0. AGND is its ground reference. {pico-datasheet}",
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp27",
+          "name": "GP27",
+          "printed": "GP27_A1",
+          "code": "27",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM5 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB OVCUR DET",
+            "ADC1"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Keep it below 3.3 V plus about 300 mV, and put no voltage on it while the board is unpowered: it leaks into the 3.3 V supply. {pico-datasheet}"
+          },
+          "note": "Analog channel 1. AGND is its ground reference. {pico-datasheet}",
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "agnd",
+          "name": "AGND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Analog ground"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Analog readings on GP26 to GP28 are measured against this pin, so ground analog sensors here: it is a noise-free ground, with its own ground plane. {pico-datasheet} {pico-docs}"
+          },
+          "note": "It is also a ground pin {pico-docs}. It can be joined to the other grounds when the ADC is unused or its accuracy does not matter {pico-datasheet}.",
+          "src": [
+            "pico-datasheet",
+            "pico-docs"
+          ]
+        },
+        {
+          "id": "gp28",
+          "name": "GP28",
+          "printed": "GP28_A2",
+          "code": "28",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM6 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "USB VBUS DET",
+            "ADC2"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Keep it below 3.3 V plus about 300 mV, and put no voltage on it while the board is unpowered: it leaks into the 3.3 V supply. {pico-datasheet}"
+          },
+          "note": "Analog channel 2. AGND is its ground reference. {pico-datasheet}",
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "adc-vref",
+          "name": "ADC_VREF",
+          "type": "P",
+          "category": "control",
+          "functions": [
+            "ADC supply and reference"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "It is the ADC's supply and reference: a reference connected here sets the top of the analog range, and it must stay between 1.62 V and 3.63 V, so never 5 V. {pico-datasheet} {rp2040-datasheet}"
+          },
+          "note": "Filtered from 3.3 V through 200 Ω, which gives readings an offset of about 30 mV. A better external reference can go here. {pico-datasheet}",
+          "src": [
+            "pico-datasheet",
+            "rp2040-datasheet"
+          ]
+        },
+        {
+          "id": "3v3",
+          "name": "3V3(OUT)",
+          "printed": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V supply"
+          ],
+          "note": "3.3 V out from the board's regulator. Keep the load under 300 mA. {pico-datasheet}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "3v3-en",
+          "name": "3V3_EN",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "Regulator enable"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "It is pulled up to VSYS through 100 kΩ, so it sits at up to 5.5 V, not 3.3 V, and connecting it to ground switches off the 3.3 V supply and the RP2040. {pico-datasheet}"
+          },
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "pico-datasheet",
+            "pico-docs"
+          ]
+        },
+        {
+          "id": "gnd-38",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "vsys",
+          "name": "VSYS",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "Main system input"
+          ],
+          "note": "Main power input, 1.8 V to 5.5 V. With USB plugged in it carries USB's 5 V less the diode's drop. {pico-datasheet}",
+          "sharedWith": [
+            "power-diode",
+            "regulator"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        },
+        {
+          "id": "vbus",
+          "name": "VBUS",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "Micro-USB input voltage"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "5 V straight from the Micro-USB port, not 3.3 V, while USB is plugged in, and 0 V otherwise. {pico-datasheet}"
+          },
+          "note": "Feed 5 V in here to use the Pico as a USB host. {pico-datasheet}",
+          "sharedWith": [
+            "usb",
+            "power-diode"
+          ],
+          "src": [
+            "pico-datasheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "label": "J2",
+      "title": "Debug pads",
+      "axis": "z",
+      "origin": {
+        "x": 23.9,
+        "z": 2.54
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "swclk",
+          "name": "SWCLK",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "Clock",
+              "signal": "SWCLK",
+              "default": true
+            }
+          ],
+          "functions": [
+            "Serial Wire Debug clock"
+          ],
+          "note": "Has a pull-up of about 60 kΩ inside the RP2040. {pico-datasheet}",
+          "src": [
+            "pico-datasheet",
+            "pico-docs"
+          ]
+        },
+        {
+          "id": "swd-gnd",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "note": "The debug pads have no power pin: power the board over USB or VSYS. {pico-docs}",
+          "src": [
+            "pico-datasheet",
+            "pico-docs"
+          ]
+        },
+        {
+          "id": "swdio",
+          "name": "SWDIO",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "Data",
+              "signal": "SWDIO",
+              "default": true
+            }
+          ],
+          "functions": [
+            "Serial Wire Debug data"
+          ],
+          "note": "Has a pull-up of about 60 kΩ inside the RP2040. {pico-datasheet}",
+          "src": [
+            "pico-datasheet",
+            "pico-docs"
+          ]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "x": -23.5,
+      "z": 5.7,
+      "d": 2.1
+    },
+    {
+      "x": -23.5,
+      "z": -5.7,
+      "d": 2.1
+    },
+    {
+      "x": 23.5,
+      "z": 5.7,
+      "d": 2.1
+    },
+    {
+      "x": 23.5,
+      "z": -5.7,
+      "d": 2.1
+    }
+  ],
+  "pinIntro": "Names follow Raspberry Pi's pinout. Pins 1 to 20 run down the left side from the USB end, and pins 21 to 40 run back up the right side, so pin 21 (GP16) is at the far end and pin 40 (VBUS) is beside the Micro-USB port {pico-datasheet} {pico-pinout}. The top of the board prints only the numbers 1, 2 and 39; the pin names are printed on the underside {pico-datasheet}. In code you use the GPIO number, so GP2 is `Pin(2)` in MicroPython {python-sdk-book} {pico-sdk-board-header}. UART, I2C and SPI pins marked as defaults are the C/C++ SDK's {pico-sdk-board-header}. In MicroPython, say which pins to use when you set up an I2C or SPI bus: Raspberry Pi's MicroPython guide shows other pins for `I2C(0)` and `SPI(0)` {python-sdk-book}. When the Pico runs the SPI bus, SPI TX is the data it sends (MOSI) and SPI RX the data it receives (MISO) {python-sdk-book} {rp2040-datasheet}. Every GPIO can make PWM (pulse-width modulation, a signal switched on and off fast, for example to dim an LED); the 16 PWM channels repeat from GP16, so GP0 and GP16 share one {rp2040-datasheet}. Every GPIO can also raise an interrupt, which makes your code react the moment the pin goes high or low {rp2040-datasheet}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "The GPIO pins run at 3.3 V, fixed by the board's own supply {pico-datasheet}. No GPIO pin is 5 V tolerant: GP0 to GP22 may go at most 0.5 V above that supply {rp2040-datasheet}. GP26 to GP28 may go only about 300 mV above it {pico-datasheet}. A voltage beyond the RP2040's absolute maximum ratings, such as 5 V on any GPIO pin, can damage the chip for good {rp2040-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-inputs",
+      "title": "Power it from USB or from VSYS",
+      "text": "Plug in USB, or feed 1.8 V to 5.5 V into VSYS {pico-datasheet}. To add a second supply, feed it into VSYS through a Schottky diode (a part that lets current flow one way only), so neither supply can push current into the other {pico-datasheet}. A lithium-ion cell needs protection against over-charge, over-discharge, overcurrent and charging outside its temperature range: a bare cell can catch fire {pico-datasheet}.",
+      "badge": "power",
+      "pins": [
+        "vsys",
+        "vbus"
+      ]
+    },
+    {
+      "id": "analog-pins",
+      "title": "The analog pins take less than the others",
+      "text": "GP26, GP27 and GP28 must stay below 3.3 V plus about 300 mV. A voltage on them while the board is unpowered leaks into its 3.3 V supply {pico-datasheet}. The other GPIO pins and the debug pads do not leak this way, so a voltage can be put on them while the board is unpowered {pico-datasheet}. On GP0 to GP22 keep that voltage below 3.63 V {rp2040-datasheet}. No GPIO pin takes 5 V {rp2040-datasheet}.",
+      "badge": "analog",
+      "pins": [
+        "gp26",
+        "gp27",
+        "gp28"
+      ]
+    },
+    {
+      "id": "stop-pins",
+      "title": "Two pins can stop the RP2040",
+      "text": "3V3_EN is pulled up to VSYS, which can be 5.5 V, not 3.3 V. Connecting it to ground switches off the 3.3 V supply and the RP2040 with it. Connecting RUN to ground resets the RP2040. {pico-datasheet}",
+      "badge": "careful",
+      "pins": [
+        "3v3-en",
+        "run"
+      ]
+    },
+    {
+      "id": "vbus-usb-only",
+      "title": "VBUS has 5 V only while USB is plugged in",
+      "text": "VBUS is the 5 V from the Micro-USB port, and 0 V without USB {pico-datasheet}. To use the Pico as a USB host, power it with 5 V fed into VBUS {pico-datasheet}.",
+      "badge": "power",
+      "pins": [
+        "vbus"
+      ]
+    },
+    {
+      "id": "current-budget",
+      "title": "All the GPIO pins share 50 mA",
+      "text": "All GPIO pins, together with the flash chip's, may supply at most 50 mA in total and take in at most 50 mA {rp2040-datasheet}. Raspberry Pi gives no limit for one pin: the 2, 4, 8 and 12 mA drive settings are not limits {rp2040-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every GPIO pin"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "The 3.3 V supply, the RP2040's IO supply",
+        "min": "−0.5",
+        "max": "3.63",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "The board's regulator holds it at 3.3 V. {pico-datasheet}"
+      },
+      {
+        "parameter": "Voltage on GP0 to GP22",
+        "min": "−0.5",
+        "max": "3.8",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "Given as the IO supply plus 0.5 V, which is 3.8 V with the Pico's 3.3 V supply. No GPIO pin is 5 V tolerant."
+      },
+      {
+        "parameter": "Voltage on GP26, GP27 and GP28",
+        "min": "−0.5",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "pico-datasheet",
+          "rp2040-datasheet"
+        ],
+        "note": "The maximum is given as 3.3 V plus about 300 mV; the minimum is the RP2040's limit for all its IO pins. A voltage applied while the board is unpowered leaks into the 3.3 V supply."
+      },
+      {
+        "parameter": "Voltage on VBUS, VSYS or 3V3_EN",
+        "unit": "V",
+        "src": [
+          "pico-datasheet"
+        ],
+        "note": "Not specified by Raspberry Pi. Keep VBUS and VSYS inside their recommended ranges. 3V3_EN has no range of its own: it is pulled up to VSYS, and connecting it to ground switches off the 3.3 V supply and the RP2040."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "VBUS, the USB 5 V",
+        "min": "4.5",
+        "typ": "5",
+        "max": "5.5",
+        "unit": "V",
+        "src": [
+          "pico-datasheet"
+        ],
+        "note": "Given as 5 V ± 10 %."
+      },
+      {
+        "parameter": "VSYS, the main power input",
+        "min": "1.8",
+        "max": "5.5",
+        "unit": "V",
+        "src": [
+          "pico-datasheet"
+        ]
+      },
+      {
+        "parameter": "Load on 3V3(OUT)",
+        "max": "300",
+        "unit": "mA",
+        "src": [
+          "pico-datasheet"
+        ],
+        "note": "Raspberry Pi recommends staying under 300 mA. What is available depends on the RP2040's own load and on VSYS."
+      },
+      {
+        "parameter": "Voltage a pin reads as high",
+        "min": "2",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "At a 3.3 V supply. The maximum is given as the supply plus 0.3 V."
+      },
+      {
+        "parameter": "Voltage a pin reads as low",
+        "min": "−0.3",
+        "max": "0.8",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "At a 3.3 V supply."
+      },
+      {
+        "parameter": "Air temperature around the board",
+        "min": "−20",
+        "max": "70",
+        "unit": "°C",
+        "src": [
+          "pico-datasheet"
+        ],
+        "note": "−20 °C is the board's lowest operating temperature. 70 °C is Raspberry Pi's recommended maximum for the air around the board. The board itself may be at most 85 °C, counting its own heat."
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current from one GPIO pin",
+        "unit": "mA",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "Not specified by Raspberry Pi."
+      },
+      {
+        "parameter": "Current out of all GPIO pins together",
+        "max": "50",
+        "unit": "mA",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "Includes the flash chip's pins."
+      },
+      {
+        "parameter": "Current into all GPIO pins together",
+        "max": "50",
+        "unit": "mA",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "Includes the flash chip's pins."
+      },
+      {
+        "parameter": "Drive setting after reset",
+        "typ": "4",
+        "unit": "mA",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "Can be set to 2, 4, 8 or 12 mA. These are settings, not hard limits."
+      },
+      {
+        "parameter": "Voltage of an output set high",
+        "min": "2.62",
+        "max": "3.3",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "At a 3.3 V supply, while the pin gives the current of its drive setting. The maximum is given as the supply voltage."
+      },
+      {
+        "parameter": "Voltage of an output set low",
+        "min": "0",
+        "max": "0.5",
+        "unit": "V",
+        "src": [
+          "rp2040-datasheet"
+        ],
+        "note": "At a 3.3 V supply, while the pin takes in the current of its drive setting."
+      },
+      {
+        "parameter": "Internal pull-up or pull-down resistor",
+        "min": "50",
+        "max": "80",
+        "unit": "kΩ",
+        "src": [
+          "rp2040-datasheet"
+        ]
+      }
+    ],
+    "driveNote": "Raspberry Pi gives no maximum current for a single pin. The drive settings set how hard a pin pushes and are not hard limits. All GPIO pins together may supply 50 mA and take in 50 mA. {rp2040-datasheet}",
+    "note": "Power the board from USB or from VSYS. The simplest safe way to add a second supply is to feed it into VSYS through its own Schottky diode. {pico-datasheet}"
+  },
+  "features": [
+    "Dual-core Arm Cortex-M0+ RP2040 at up to 133 MHz, with 264 kB of SRAM, the chip's working memory {pico-datasheet}",
+    "2 MB of flash memory for your programs {pico-datasheet} {pico-design-files}",
+    "26 GPIO pins at 3.3 V; 3 of them can read analog voltages {pico-datasheet}",
+    "2 UART, 2 I2C and 2 SPI buses, 16 PWM channels (pulse-width modulation, a signal switched on and off fast, for example to dim an LED), a 12-bit ADC (analog-to-digital converter, which measures voltages) that takes up to 500,000 readings a second, and 8 PIO state machines (programmable input and output) {pico-datasheet}",
+    "Micro-USB B for power, data and loading programs; the chip's USB 1.1 works as a device or a host {pico-datasheet}",
+    "3-pin Serial Wire Debug (SWD) pads for a debugger {pico-datasheet}",
+    "Buck-boost regulator makes 3.3 V from 1.8 V to 5.5 V on VSYS {pico-datasheet} {pico-design-files}",
+    "BOOTSEL button and a green LED on GPIO25 {pico-design-files} {pico-sdk-board-header}",
+    "40 pins on a 2.54 mm grid, rows 17.78 mm apart, with 1 mm through-holes and castellated edges (half-holes along the board's edge) {pico-datasheet}",
+    "Board 51 × 21 mm and 1 mm thick, with four 2.1 mm mounting holes {pico-datasheet}",
+    "Raspberry Pi's product portal lists the order codes SC0915, SC0916, SC0917, SC0932 and SC1023 in its Pico category {pip-category}"
+  ],
+  "parts": [
+    {
+      "id": "rp2040",
+      "name": "RP2040 microcontroller",
+      "partNumber": "RP2040",
+      "summary": "The chip that runs your code. It has two Arm Cortex-M0+ cores at up to 133 MHz and 264 kB of SRAM. {pico-datasheet}",
+      "body": [
+        "26 of its GPIO pins come out on the board's edges. Four more stay on the board: GPIO23 sets the regulator's mode, GPIO24 senses USB power, GPIO25 drives the LED and GPIO29 measures VSYS. {pico-datasheet}"
+      ],
+      "facts": [
+        [
+          "Cores",
+          "2 × Arm Cortex-M0+, up to 133 MHz {pico-datasheet}"
+        ],
+        [
+          "Memory",
+          "264 kB SRAM {pico-datasheet}"
+        ],
+        [
+          "Package",
+          "7 × 7 mm QFN {pico-design-files}"
+        ],
+        [
+          "Used on the board",
+          "GPIO23, GPIO24, GPIO25, GPIO29 {pico-datasheet} {pico-sdk-board-header}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 0.5,
+          "z": 0,
+          "w": 7,
+          "d": 7,
+          "h": 0.9,
+          "label": "RP2040"
+        }
+      ],
+      "src": [
+        "pico-datasheet",
+        "pico-design-files",
+        "pico-sdk-board-header"
+      ]
+    },
+    {
+      "id": "flash",
+      "name": "Flash memory",
+      "partNumber": "W25Q16JVUXIQ",
+      "summary": "A 2 MB Winbond flash chip. Your program is stored here. {pico-datasheet} {pico-design-files}",
+      "body": [
+        "It can be reprogrammed in two ways: in USB mode, which the BOOTSEL button starts, or through the debug pads. {pico-datasheet}"
+      ],
+      "facts": [
+        [
+          "Size",
+          "2 MB (16 Mbit) {pico-design-files}"
+        ],
+        [
+          "Connection",
+          "Quad SPI (QSPI) {pico-design-files}"
+        ],
+        [
+          "Package",
+          "USON, 2 × 3 mm {pico-design-files}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -6.4,
+          "z": 3.8,
+          "w": 3,
+          "d": 2,
+          "h": 0.6,
+          "label": "Flash"
+        }
+      ],
+      "src": [
+        "pico-datasheet",
+        "pico-design-files"
+      ]
+    },
+    {
+      "id": "crystal",
+      "name": "12 MHz crystal",
+      "partNumber": "X12M000000S096",
+      "summary": "A 12 MHz crystal, a part that vibrates at a precise rate. {pico-design-files}",
+      "body": [
+        "The bill of materials for the Rev3 board lists this AEL part {pico-design-files}. The datasheet's text says the Pico provides an Abracon ABM8-272-T3 crystal instead {pico-datasheet}."
+      ],
+      "facts": [
+        [
+          "Frequency",
+          "12 MHz {pico-design-files}"
+        ],
+        [
+          "Size",
+          "3.2 × 2.5 × 0.6 mm {pico-design-files}"
+        ],
+        [
+          "Maker",
+          "AEL {pico-design-files}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "crystal-smd",
+          "x": 9.05,
+          "z": 2.3,
+          "w": 2.5,
+          "d": 3.2,
+          "h": 0.6
+        }
+      ],
+      "src": [
+        "pico-design-files",
+        "pico-datasheet"
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB port",
+      "partNumber": "690-005-298-486",
+      "summary": "Power in, and the data link to your computer. It also loads new programs. {pico-datasheet}",
+      "body": [
+        "Its 5 V reaches the VBUS pin, and through the power diode the VSYS pin. The RP2040's own USB 1.1 controller drives it, as a device or as a host. {pico-datasheet}"
+      ],
+      "facts": [
+        [
+          "Type",
+          "Micro-USB B socket {pico-design-files}"
+        ],
+        [
+          "Maker",
+          "EDAC {pico-design-files}"
+        ],
+        [
+          "Overhang",
+          "1.3 mm past the board edge, typical {pico-datasheet}"
+        ]
+      ],
+      "pins": [
+        "vbus"
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": -24,
+          "z": 0,
+          "w": 5.6,
+          "d": 8,
+          "h": 2.73,
+          "rot": 180,
+          "label": "USB",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "pico-datasheet",
+        "pico-design-files"
+      ]
+    },
+    {
+      "id": "bootsel",
+      "name": "BOOTSEL button",
+      "partNumber": "TP-1221U-K9K5325",
+      "summary": "Hold it while plugging in USB, and the Pico shows up on your computer as a drive that takes a .uf2 program file. {pico-datasheet}",
+      "body": [
+        "The button pulls the flash chip's select line low, which tells the RP2040 to start in USB mode instead of running the program in flash. {pico-datasheet} {rp2040-datasheet}",
+        "It is the only button on the board. To reset, connect RUN to ground. {pico-design-files} {pico-datasheet}"
+      ],
+      "facts": [
+        [
+          "Maker",
+          "Toneparts {pico-design-files}"
+        ],
+        [
+          "Size",
+          "4.2 × 3.4 mm {pico-design-files}"
+        ]
+      ],
+      "tryIt": "Hold BOOTSEL while you plug in USB. A drive appears on your computer; copy a .uf2 file onto it and the Pico restarts with that program. {pico-datasheet}",
+      "shapes": [
+        {
+          "kind": "button",
+          "x": -13.5,
+          "z": 3.5,
+          "w": 4.25,
+          "d": 3.2,
+          "h": 2.5,
+          "label": "BOOTSEL"
+        }
+      ],
+      "src": [
+        "pico-datasheet",
+        "pico-design-files",
+        "rp2040-datasheet"
+      ]
+    },
+    {
+      "id": "led",
+      "name": "User LED",
+      "partNumber": "QSME-C194",
+      "summary": "A green LED on GPIO25, for your own code. {pico-datasheet} {pico-design-files}",
+      "body": [
+        "GPIO25 is wired to this LED and is not on the edge pins. It drives the LED through a 470 Ω resistor. {pico-datasheet}"
+      ],
+      "facts": [
+        [
+          "Colour",
+          "Green {pico-design-files}"
+        ],
+        [
+          "In MicroPython",
+          "`Pin(\"LED\")` or `Pin(25)` {python-sdk-book}"
+        ],
+        [
+          "In the C/C++ SDK",
+          "`PICO_DEFAULT_LED_PIN`, which is 25 {pico-sdk-board-header}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -20.7,
+          "z": 5.7,
+          "w": 0.8,
+          "d": 1.6,
+          "h": 0.6
+        }
+      ],
+      "src": [
+        "pico-datasheet",
+        "pico-design-files",
+        "python-sdk-book",
+        "pico-sdk-board-header"
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "RT6150B-33GQW",
+      "summary": "A Richtek buck-boost regulator, which can raise or lower a voltage. It makes the board's 3.3 V from anything between 1.8 V and 5.5 V on VSYS. {pico-design-files} {pico-datasheet}",
+      "body": [
+        "3V3_EN switches it on and off. GPIO23 sets its mode: low, the default, saves power; high lowers the ripple (a small, fast wobble) on the 3.3 V supply when the board draws little current. {pico-datasheet}",
+        "Keep the load on 3V3(OUT) under 300 mA: what is left over depends on the RP2040's own load and on VSYS. {pico-datasheet}"
+      ],
+      "facts": [
+        [
+          "Input",
+          "1.8 V to 5.5 V, from VSYS {pico-datasheet}"
+        ],
+        [
+          "Output",
+          "3.3 V {pico-datasheet}"
+        ],
+        [
+          "Package",
+          "WDFN-10, 2.5 × 2.5 mm {pico-design-files}"
+        ]
+      ],
+      "pins": [
+        "vsys",
+        "3v3-en",
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -14.6,
+          "z": -2.9,
+          "w": 2.5,
+          "d": 2.5,
+          "h": 0.75,
+          "label": "Regulator"
+        }
+      ],
+      "src": [
+        "pico-design-files",
+        "pico-datasheet"
+      ]
+    },
+    {
+      "id": "inductor",
+      "name": "Regulator inductor",
+      "partNumber": "SRN2512-2R2M",
+      "summary": "A 2.2 µH inductor, a coil that stores energy in its magnetic field, which the 3.3 V regulator works with. {pico-design-files}",
+      "body": [
+        "The regulator turns VSYS into 3.3 V {pico-datasheet}. This inductor is part of the regulator's circuit {pico-design-files}."
+      ],
+      "facts": [
+        [
+          "Value",
+          "2.2 µH {pico-design-files}"
+        ],
+        [
+          "Maker",
+          "Bourns {pico-design-files}"
+        ],
+        [
+          "Size",
+          "2.5 × 2 × 1.2 mm {pico-design-files}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "inductor",
+          "x": -14.6,
+          "z": -6,
+          "w": 2.5,
+          "d": 2,
+          "h": 1.2
+        }
+      ],
+      "src": [
+        "pico-design-files",
+        "pico-datasheet"
+      ]
+    },
+    {
+      "id": "power-diode",
+      "name": "Power diode",
+      "partNumber": "MBR120VLSFT1G",
+      "summary": "A Schottky diode from VBUS to VSYS. It lets USB power the board, and stops a supply on VSYS from pushing current back into USB. {pico-datasheet}",
+      "body": [
+        "With USB plugged in, VSYS is USB's 5 V minus the diode's small drop. {pico-datasheet}"
+      ],
+      "facts": [
+        [
+          "Type",
+          "Schottky, 20 V, 1 A {pico-design-files}"
+        ],
+        [
+          "Maker",
+          "OnSemi {pico-design-files}"
+        ],
+        [
+          "Package",
+          "SOD-123FL {pico-design-files}"
+        ]
+      ],
+      "pins": [
+        "vbus",
+        "vsys"
+      ],
+      "shapes": [
+        {
+          "kind": "diode",
+          "x": -18.9,
+          "z": -6,
+          "w": 3.6,
+          "d": 1.65,
+          "h": 0.95,
+          "rot": 0
+        }
+      ],
+      "src": [
+        "pico-datasheet",
+        "pico-design-files"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Default I2C and SPI pins",
+      "text": "The C/C++ SDK puts I2C0 on GP4 and GP5 and SPI0 on GP16 to GP19, and the datasheet's pinout marks the same pins as defaults {pico-sdk-board-header} {pico-datasheet}. Raspberry Pi's MicroPython guide, built in December 2024, shows `I2C(0)` on GP8 and GP9 and `SPI(0)` on GP4, GP6 and GP7 {python-sdk-book}. Both use GP0 and GP1 for UART0. This page marks the SDK's pins. In MicroPython, say which pins to use when you set up a bus, so your code does not depend on either list."
+    },
+    {
+      "topic": "VSYS range",
+      "text": "The documentation page gives VSYS as 2 V to 5 V {pico-docs}. The datasheet and the product brief give 1.8 V to 5.5 V {pico-datasheet} {pico-product-brief}. This page follows the datasheet."
+    },
+    {
+      "topic": "Highest temperature",
+      "text": "The product brief gives −20 °C to +85 °C {pico-product-brief}. The datasheet gives 85 °C as the most, counting the board's own heat, and recommends at most 70 °C of air temperature {pico-datasheet}. This page uses 70 °C."
+    },
+    {
+      "topic": "Lowest temperature",
+      "text": "The datasheet's release history says the RP2040 is now qualified down to −40 °C, but its operating conditions still give the board −20 °C {pico-datasheet}. This page uses −20 °C."
+    },
+    {
+      "topic": "Crystal part number",
+      "text": "The Rev3 bill of materials lists an AEL X12M000000S096 crystal {pico-design-files}, and the datasheet's photo shows a crystal marked AEL {pico-datasheet}. The datasheet's text says the Pico provides an Abracon ABM8-272-T3 crystal {pico-datasheet}. This page follows the bill of materials."
+    },
+    {
+      "topic": "RP2040 chip revision",
+      "text": "The datasheet's photo shows an RP2040 marked RP2-B0 {pico-datasheet}; the RP2040 datasheet's marking specification shows RP2-B2 {rp2040-datasheet}. No source says which revision a Pico bought today carries, so this page names none."
+    }
+  ],
+  "sources": [
+    {
+      "key": "pico-product-brief",
+      "label": "Raspberry Pi Pico product brief (RP-008308-DS)",
+      "publisher": "Raspberry Pi Ltd (published January 2021 by Raspberry Pi Trading Ltd)",
+      "url": "https://pip.raspberrypi.com/documents/RP-008308-DS",
+      "kind": "product-page"
+    },
+    {
+      "key": "pico-docs",
+      "label": "Pico-series documentation source, about_pico.adoc (branch master)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc",
+      "kind": "user-guide"
+    },
+    {
+      "key": "python-sdk-book",
+      "label": "Raspberry Pi Pico-series Python SDK (RP-008355-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008355-DS",
+      "kind": "user-guide"
+    },
+    {
+      "key": "pico-datasheet",
+      "label": "Raspberry Pi Pico Datasheet, release 22 (RP-008307-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008307-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "rp2040-datasheet",
+      "label": "RP2040 Datasheet, release 13 (RP-008371-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008371-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "pico-design-files",
+      "label": "Pico design files RPi-Pico-R3-PUBLIC-20200119 (RP-008379-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008379-DS",
+      "kind": "schematic"
+    },
+    {
+      "key": "pico-pinout",
+      "label": "Raspberry Pi Pico R3 A4 pinout (RP-008309-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008309-DS",
+      "kind": "pinout"
+    },
+    {
+      "key": "pico-step",
+      "label": "Raspberry Pi Pico STEP model, Pico-R3-step (RP-008311-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008311-DS",
+      "kind": "other"
+    },
+    {
+      "key": "pico-sdk-board-header",
+      "label": "pico-sdk board header boards/pico.h (branch master)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico.h",
+      "kind": "code"
+    },
+    {
+      "key": "pip-category",
+      "label": "Product Information Portal, category Raspberry Pi Pico (610)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/categories/610-raspberry-pi-pico",
+      "kind": "repository"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "The outline, pin rows, debug pads and holes come from the dimensions drawing in Raspberry Pi's datasheet {pico-datasheet}. Part positions, sizes and heights come from Raspberry Pi's 3D model of the Rev3 board {pico-step}. The Pico H is the same board with header pins soldered on and a different debug connector; this page shows the bare Pico {pico-docs}."
+}
