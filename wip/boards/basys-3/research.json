@@ -1,0 +1,1813 @@
+{
+  "board": "basys-3",
+  "checkedOn": "2026-11-25",
+  "about": "Digilent Basys 3 FPGA trainer board (SKU 410-183, AMD Artix 7 XC7A35T-1CPG236C), modelled as Rev D per the Rev D.1 schematic Digilent's shop page links today; silk and positions come from Digilent's Rev C photos (reference manual Figure 1 and the shop images), whose schematic C.0 differs from D.1 only in the fitted flash part.",
+  "sources": {
+    "shop-page": {
+      "label": "Basys 3 shop page",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/",
+      "kind": "product-page",
+      "covers": "Product name, SKU, feature list (FPGA resources, 16 switches, 16 LEDs, 5 buttons, 4 Pmod ports), what is in the box, the link to the current (Rev D) schematic, and the three product photos.",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: HTTP 200, 190,885 bytes HTML (bytes differ from the 2026-11-24 copy; every quoted string re-found). Title 'Basys 3 AMD Artix™ 7 FPGA Trainer Board: Recommended for Introductory Users - Digilent'. Quick Links: 'Schematic' -> basys-3-sch-public-rev-d.pdf (unchanged); 'Reference Manual' and 'Resource Center' -> HTML pages the recipe forbids opening (403 to scripts). Footer '© 2026 Digilent'. No dimensions; product data has \"weight\":null."
+    },
+    "reference-manual": {
+      "label": "Basys 3 FPGA Board Reference Manual (PDF, revised July 10, 2019, applies to rev. C)",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys3_rm.pdf",
+      "kind": "user-guide",
+      "covers": "Callouts (Figure 1, Table 1), power (section 1, Figure 2, Table 2), programming modes and JP1 (section 2, Figure 3), flash vendors (section 3), 100 MHz clock (section 4), FT2232HQ USB-UART (section 5), PIC24 USB HID host (section 6), VGA (section 7), switches, buttons, LEDs and display (section 8), Pmod ports (section 9, Figure 20, Table 6), JXADC (9.1), self-test (section 10). Figure 1 is also the straight-on photo measured for the board outline, holes and header positions (geometry facts).",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: HTTP 200, 1,047,939 bytes, SHA-256 identical to the 2026-11-24 copy, 19 pages, 'DOC#: 502-183'. Figure 1 (page 2) is embedded image xref 43, a 1000 x 627 JPEG drawn with transform (390.32, 0, 0, -244.06, 111.39, 350.64): stored upside down, the page flips it. The callout numbers are drawn on the page, not in the image."
+    },
+    "schematic-rev-d": {
+      "label": "Basys 3 schematic, Rev D.1 (public)",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys-3-sch-public-rev-d.pdf",
+      "kind": "schematic",
+      "covers": "The revision modelled: part numbers, which footprints are not loaded, Pmod wiring and series resistors, J5, J6, JP1 and JP2 wiring, bank supplies, the FPGA ball of every on-board signal. Sheet 4 (USB PROG/UART) is published blank.",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: HTTP 200, 2,624,610 bytes, SHA-256 identical to the 2026-11-24 copy, 8 pages (Altium). Title blocks: 'Basys 3', Rev 'D.1', Date '2/5/2021', Doc# '500-183', 'Copyright 2021'."
+    },
+    "schematic-rev-c": {
+      "label": "Basys 3 schematic, Rev C.0 (older)",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys-3_sch.pdf",
+      "kind": "schematic",
+      "covers": "The older revision C.0 (the one in Digilent's photos), used only to find what changed between revisions.",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: HTTP 200, 2,614,378 bytes, SHA-256 identical to the 2026-11-24 copy, 7 pages: sheets 1, 2, 3, 5, 6, 7, 8 of 8 (sheet 4 not in the file). Title blocks: Rev 'C.0', Date '5/21/2014', 'Copyright 2014'."
+    },
+    "master-xdc": {
+      "label": "Basys-3-Master.xdc (digilent-xdc repository)",
+      "publisher": "Digilent",
+      "url": "https://github.com/Digilent/digilent-xdc/blob/master/Basys-3-Master.xdc",
+      "kind": "code",
+      "covers": "The FPGA ball (PACKAGE_PIN), I/O standard and port name of every switch, LED, display line, button, Pmod pin, VGA, UART, PS/2 and QSPI signal; the 'Sch name' comment that ties each Pmod port to a schematic net; configuration settings. Licence MIT (License.txt).",
+      "resolved": true,
+      "linkNote": "Blob-less git clone of https://github.com/Digilent/digilent-xdc on 2026-11-25, HEAD c8644a9fe31cc803789643124545d56b3bef4600 (commit 2026-10-13, same as 2026-11-24). Basys-3-Master.xdc 10,311 bytes, 159 lines; License.txt 1,064 bytes."
+    },
+    "vivado-board-files": {
+      "label": "Vivado board files for basys3, revision C.0 (vivado-boards repository)",
+      "publisher": "Digilent",
+      "url": "https://github.com/Digilent/vivado-boards/tree/master/new/board_files/basys3/C.0",
+      "kind": "code",
+      "covers": "Named interfaces (sys_clock, reset, usb_uart, qspi_flash, dip_switches_16bits, led_16bits, push_buttons_4bits, seven_seg_led_an, seven_seg_led_disp, ja, jb, jc, jxadc), FPGA part name, and a second ball list (part0_pins.xml) that names each Pmod signal pin JA1 to JXADC10. Licence MIT (License.txt).",
+      "resolved": true,
+      "linkNote": "Blob-less git clone of https://github.com/Digilent/vivado-boards on 2026-11-25, HEAD d8d43ed9f3f7e367ee3de82782ed601d88305677 (commit 2026-10-13, same as 2026-11-24). new/board_files/basys3/C.0/board.xml 36,530 bytes (827 lines), part0_pins.xml 7,953 bytes (117 lines, pins index 0-88), preset.xml 15,450 bytes; License.txt 1,070 bytes."
+    },
+    "photo-top": {
+      "label": "Basys 3 top view product photo (Rev C)",
+      "publisher": "Digilent",
+      "url": "https://cdn11.bigcommerce.com/s-7gavg/images/stencil/original/products/106/6259/Basys3-Rev.C-top-1000__75348.1779445973.png",
+      "kind": "other",
+      "covers": "Straight-on top view of a Rev C board: silkscreen labels, which headers and jumpers are fitted, where every top-side part sits. The picture to measure for geometry.",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: HTTP 200, 927,079 bytes, PNG 1000 x 685 RGBA, transparent background. The bytes differ from the 2026-11-24 copy (991,530 bytes) but every visible pixel (alpha > 0) is identical; only colour values hidden under fully transparent pixels changed. Shop alt text 'Top view product image of the Basys 3 Artix-7 FPGA Trainer Board.' No licence stated."
+    },
+    "photo-bottom": {
+      "label": "Basys 3 bottom view product photo (Rev C)",
+      "publisher": "Digilent",
+      "url": "https://cdn11.bigcommerce.com/s-7gavg/images/stencil/original/products/106/6258/Basys3-Rev.C-bottom-1000__48198.1779445973.png",
+      "kind": "other",
+      "covers": "Straight-on view of the underside, photographed from below: parts on the underside (IC8 flash, IC9 oscillator, IC10 and IC11 regulators, L1 to L3), the bare J5 and J3 footprints, rubber feet, bottom silk 'PB200-183' and 'REV C'. Silk reads correctly, so the picture is left-right reversed against the top view (the VGA socket stays at the top).",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: HTTP 200, 914,640 bytes, PNG 1000 x 644 RGBA; every visible pixel identical to the 2026-11-24 copy (972,376 bytes). Shop alt text 'Bottom view product image of the Basys 3 Artix-7 FPGA Trainer Board.' No licence stated."
+    },
+    "photo-oblique": {
+      "label": "Basys 3 angled product photo (Rev C)",
+      "publisher": "Digilent",
+      "url": "https://cdn11.bigcommerce.com/s-7gavg/images/stencil/original/products/106/6255/Basys3-Rev.C-obl-1000__14394.1779445973.png",
+      "kind": "other",
+      "covers": "Angled view showing which parts stand tall (Pmod sockets, VGA, USB-A, switches, J6 and JP1 pins); for height estimates only, not straight-on, not for measuring.",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: HTTP 200, 839,569 bytes, PNG 1000 x 791 RGBA; every visible pixel identical to the 2026-11-24 copy (933,829 bytes). Shop alt text 'Basys 3 Artix-7 FPGA Trainer Board product image.'"
+    },
+    "artix7-datasheet": {
+      "label": "Artix 7 FPGAs Data Sheet: DC and AC Switching Characteristics (DS181) v1.27.1",
+      "publisher": "AMD",
+      "url": "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet",
+      "kind": "datasheet",
+      "covers": "FPGA absolute maximum and recommended voltages (Tables 1 and 2) and the stress warning on Table 1 (note 1), clamp-diode current and its per-bank total (Table 2, IIN and note 8), LVCMOS33 levels and drive strengths (Table 8), junction temperature, XADC input ranges (Table 65).",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: viewer page HTTP 200 (HTML shell). PDF fetched from https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content: HTTP 200, 2,010,373 bytes, SHA-256 identical to the 2026-11-24 copy, 64 pages, file name ds181_Artix_7_Data_Sheet.pdf, header 'DS181 (v1.27.1) July 3, 2024'."
+    },
+    "xadc-guide": {
+      "label": "7 Series FPGAs and Zynq-7000 SoC XADC Dual 12-Bit 1 MSPS Analog-to-Digital Converter User Guide (UG480) v1.11",
+      "publisher": "AMD (Xilinx)",
+      "url": "https://docs.amd.com/v/u/en-US/ug480_7Series_XADC",
+      "kind": "reference",
+      "covers": "Auxiliary analog inputs are dual-purpose digital I/O; unipolar input range of the XADC; the on-chip reference selected by tying VREFP and VREFN to the XADC ground, and its reduced accuracy (Chapter 6, page 64).",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: viewer page HTTP 200 (HTML shell). PDF attachment ug480_7Series_XADC.pdf fetched from https://docs.amd.com/api/khub/maps/qOeib0vlzXa1isUAfuFzOQ/attachments/_mT0t4XmsgJ2qfoNRTv53w-qOeib0vlzXa1isUAfuFzOQ/content: HTTP 200, 2,076,696 bytes, SHA-256 identical to the 2026-11-24 copy, 82 pages, 'UG480 (v1.11) June 13, 2022'."
+    },
+    "config-guide": {
+      "label": "7 Series FPGAs Configuration User Guide (UG470) v1.17",
+      "publisher": "AMD (Xilinx)",
+      "url": "https://docs.amd.com/v/u/en-US/ug470_7Series_Config",
+      "kind": "reference",
+      "covers": "What the PUDC_B pin does (internal pull-ups on the SelectIO pins after power-up and during configuration; Table 2-4), the I/O state while configuration memory is cleared (page 81), and the default startup order, DONE released before the I/O are activated (Table 5-11).",
+      "resolved": true,
+      "linkNote": "Opened 2026-11-25: viewer page HTTP 200 (HTML shell). PDF fetched from https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content: HTTP 200, 3,921,767 bytes, SHA-256 52aa1f1943cd..., 174 pages, header 'UG470 (v1.17) December 5, 2023' (PDF page numbers equal the printed ones)."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The board is the Digilent Basys 3, sold under SKU 410-183.",
+      "value": "Name 'Basys 3'; maker Digilent; SKU 410-183; UPC 0799430212373",
+      "source": "shop-page",
+      "locator": "Page title; product info list (dt/dd SKU, UPC)",
+      "quote": "Basys 3 AMD Artix™ 7 FPGA Trainer Board: Recommended for Introductory Users - Digilent | SKU: 410-183 | UPC: 0799430212373"
+    },
+    {
+      "id": "F2",
+      "claim": "The schematic Digilent links from the shop page today is the Rev D file, so the page models Rev D.",
+      "value": "basys-3-sch-public-rev-d.pdf",
+      "source": "shop-page",
+      "locator": "Quick Links, 'Schematic' button",
+      "quote": "<a class=\"button button--default\" href=\"https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys-3-sch-public-rev-d.pdf\" target=\"_blank\" rel=\"noopener\">Schematic</a>"
+    },
+    {
+      "id": "F3",
+      "claim": "The Rev D schematic is revision D.1, dated 2/5/2021, in 8 sheets.",
+      "value": "Rev D.1; 2/5/2021; Doc# 500-183; sheets: 1 PMOD, I/O; 2 7 SEG, VGA, LEDs; 3 USB HID; 4 USB PROG/UART; 5 CONFIG, SPI FLASH; 6 FPGA BANKS; 7 FPGA POWER; 8 POWER",
+      "source": "schematic-rev-d",
+      "locator": "Title block, every sheet (PDF pages 1-8)",
+      "quote": "Title Basys 3 | Rev D.1 | Circuit PMOD, I/O | Doc# 500-183 | Engineer MTA | Author GMA | Date 2/5/2021 | Sheet# 1 out of 8 | Copyright 2021"
+    },
+    {
+      "id": "F4",
+      "claim": "Sheet 4 of the Rev D schematic, USB PROG/UART, is published blank, so the USB programming and UART circuit has no published schematic.",
+      "value": "Sheet 4 blank",
+      "source": "schematic-rev-d",
+      "locator": "PDF page 4, sheet 4 'USB PROG/UART'",
+      "quote": "USB PROG/UART | This page left intentionally blank."
+    },
+    {
+      "id": "F5",
+      "claim": "The reference manual PDF applies to board rev. C and was revised July 10, 2019.",
+      "value": "rev. C; July 10, 2019; DOC#: 502-183",
+      "source": "reference-manual",
+      "locator": "Page 1, header",
+      "quote": "Basys 3™ FPGA Board Reference Manual | Revised July 10, 2019 | This manual applies to the Basys 3 rev. C | DOC#: 502-183"
+    },
+    {
+      "id": "F6",
+      "claim": "The board carries an AMD Artix 7 XC7A35T-1CPG236C FPGA with 33,280 logic cells, 1,800 Kbits of block RAM, 90 DSP slices, five clock management tiles and an on-chip analog-to-digital converter (XADC).",
+      "value": "XC7A35T-1CPG236C; 33,280 logic cells in 5200 slices; 1,800 Kbits block RAM; 5 CMTs each with a PLL; 90 DSP slices; internal clocks over 450 MHz; XADC",
+      "source": "shop-page",
+      "locator": "Description, feature list",
+      "quote": "Features the AMD Artix™ 7 FPGA: XC7A35T-1CPG236C | 33,280 logic cells in 5200 slices (each slice contains four 6-input LUTs and 8 flip-flops) | 1,800 Kbits of fast block RAM | Five clock management tiles, each with a phase-locked loop (PLL) | 90 DSP slices | Internal clock speeds exceeding 450 MHz | On-chip analog-to-digital converter (XADC)"
+    },
+    {
+      "id": "F7",
+      "claim": "The schematic names the FPGA IC7, part XC7A35T-1CPG236C.",
+      "value": "IC7 (IC7A to IC7H) XC7A35T-1CPG236C",
+      "source": "schematic-rev-d",
+      "locator": "Sheets 5, 6, 7: symbol values under IC7A-IC7H",
+      "quote": "IC7F | XC7A35T-1CPG236C"
+    },
+    {
+      "id": "F8",
+      "claim": "Digilent's Vivado board files target FPGA part xc7a35tcpg236-1 and declare board revision C.0.",
+      "value": "part_name xc7a35tcpg236-1; compatible_board_revisions C.0; file_version 1.2",
+      "source": "vivado-board-files",
+      "locator": "board.xml lines 25-32",
+      "quote": "<revision id=\"0\">C.0</revision> ... <component name=\"part0\" display_name=\"Basys3\" type=\"fpga\" part_name=\"xc7a35tcpg236-1\" pin_map_file=\"part0_pins.xml\" vendor=\"xilinx\""
+    },
+    {
+      "id": "F9",
+      "claim": "The master constraint file says it is for the Basys3 rev B.",
+      "value": "rev B",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc line 1",
+      "quote": "## This file is a general .xdc for the Basys3 rev B board"
+    },
+    {
+      "id": "F10",
+      "claim": "A single 100 MHz oscillator feeds FPGA ball W5, a clock-capable (MRCC) input on bank 34.",
+      "value": "100 MHz on W5, bank 34",
+      "source": "reference-manual",
+      "locator": "Section 4 Oscillators/Clocks, page 7",
+      "quote": "The Basys 3 board includes a single 100 MHz oscillator connected to pin W5 (W5 is a MRCC input on bank 34)."
+    },
+    {
+      "id": "F11",
+      "claim": "The oscillator is IC9, a DSC1033CC1-100.0000T, whose output net CLK100MHZ goes to ball W5 (IO_L12P_T1_MRCC_34).",
+      "value": "IC9 DSC1033CC1-100.0000T; pin 3 OUT -> CLK100MHZ -> W5",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 6 FPGA BANKS: IC9 (bottom left) and IC7C BANK 34",
+      "quote": "IC9 | DSC1033CC1-100.0000T | VDD 4 | STBY 1 | OUT 3 CLK100MHZ | GND 2 ... IO_L12P_T1_MRCC_34 W5 CLK100MHZ"
+    },
+    {
+      "id": "F12",
+      "claim": "In code the clock is ball W5 at LVCMOS33 with a 10 ns (100 MHz) period constraint.",
+      "value": "clk W5 LVCMOS33; period 10.00",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 7-8",
+      "quote": "#set_property -dict { PACKAGE_PIN W5   IOSTANDARD LVCMOS33 } [get_ports clk] | #create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports clk]"
+    },
+    {
+      "id": "F13",
+      "claim": "The Vivado board files declare a 100 MHz system clock on W5.",
+      "value": "sys_clock frequency 100000000; clk loc W5",
+      "source": "vivado-board-files",
+      "locator": "board.xml lines 217-228 and 762-763; part0_pins.xml index 0",
+      "quote": "<parameter name=\"frequency\" value=\"100000000\" /> ... <description>100 MHz System Clock</description> ... <pin index=\"0\" name =\"clk\" iostandard=\"LVCMOS33\" loc=\"W5\"/>"
+    },
+    {
+      "id": "F14",
+      "claim": "The board has 32 Mbit of non-volatile serial flash on a quad SPI bus, which can hold the FPGA configuration.",
+      "value": "32 Mbit Quad SPI flash",
+      "source": "reference-manual",
+      "locator": "Section 3 Memory, page 6",
+      "quote": "The Basys3 board contains a 32Mbit non-volatile serial Flash device, which is attached to the Artix 7 FPGA using a dedicated quad-mode (x4) SPI bus."
+    },
+    {
+      "id": "F15",
+      "claim": "Digilent says some boards carry a Spansion S25FL032 flash and others a Macronix MX25L3233FMI-08G.",
+      "value": "Spansion S25FL032 or Macronix MX25L3233FMI-08G",
+      "source": "reference-manual",
+      "locator": "Section 3 Memory, page 6",
+      "quote": "Some Basys 3s have been loaded with a Flash device from Spansion (part number S25FL032), while others have been loaded with a Macronix device (part number MX25L3233FMI-08G)."
+    },
+    {
+      "id": "F16",
+      "claim": "On Rev D.1 the fitted flash is IC8, a Macronix MX25L3233FMI-08G in a 16-pin SOIC; the Spansion S25FL032P0XNFI00 footprint IC6 (8-pin MLP) is marked No Load.",
+      "value": "IC8 MX25L3233FMI-08G (SOIC16, pins 15/8/9/1/2/16/7/10); IC6 S25FL032P0XNFI00 No Load (MLP8)",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 5 CONFIG, SPI FLASH, right half",
+      "quote": "No Load IC6 | S25FL032P0XNFI00 ... IC8 | MX25L3233FMI-08G ... Load either the MLP8 or the SOIC16 package, not both."
+    },
+    {
+      "id": "F17",
+      "claim": "On Rev C.0 the fitted flash IC8 was a Spansion S25FL032P0XMFI00; IC6 was already No Load.",
+      "value": "IC8 S25FL032P0XMFI00; IC6 S25FL032P0XNFI00 No Load",
+      "source": "schematic-rev-c",
+      "locator": "PDF page 4 (sheet 5 CONFIG, SPI FLASH)",
+      "quote": "IC6 No Load | S25FL032P0XNFI00 ... IC8 | S25FL032P0XMFI00 ... Load either the MLP8 or the SOIC16 package, not both."
+    },
+    {
+      "id": "F18",
+      "claim": "Every FPGA I/O bank (0, 14, 16, 34, 35) is powered from the 3.3 V rail, so all FPGA signals on the board work at 3.3 V.",
+      "value": "VCCO_0, VCCO_14, VCCO_16, VCCO_34, VCCO_35 all on VCC3V3",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 7 FPGA POWER, IC7G right side",
+      "quote": "VCCO_0 V9 | VCCO_0 G12 | VCCO_14 F17 ... VCCO_16 B19 ... VCCO_34 M8 ... VCCO_35 H3 ... (each group drawn to a rail labelled VCC3V3)"
+    },
+    {
+      "id": "F19",
+      "claim": "Digilent's constraint file uses LVCMOS33 for every port and sets the configuration voltage to 3.3 V, CFGBVS to VCCO and quad SPI boot.",
+      "value": "IOSTANDARD LVCMOS33 on every port; CONFIG_VOLTAGE 3.3; CFGBVS VCCO; CONFIG_MODE SPIx4; CONFIGRATE 33; COMPRESS TRUE",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 152-159",
+      "quote": "set_property CONFIG_VOLTAGE 3.3 [current_design] | set_property CFGBVS VCCO [current_design] | set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design] | set_property BITSTREAM.CONFIG.CONFIGRATE 33 [current_design] | set_property CONFIG_MODE SPIx4 [current_design]"
+    },
+    {
+      "id": "F20",
+      "claim": "The board makes 3.3 V, 1.0 V and 1.8 V; the 3.3 V rail feeds FPGA I/O, the USB ports, clocks, flash and the Pmods.",
+      "value": "3.3V IC10 LTC3633 2A max (0.1-1.5 A typical); 1.0V IC10 LTC3633 2A max (0.2-1.3 A typical); 1.8V IC11 LTC3621 300 mA max (0.05-0.15 A typical)",
+      "source": "reference-manual",
+      "locator": "Section 1, Table 2 'Basys 3 power supplies', page 3",
+      "quote": "Supply Circuits Device Current (max/typical) | 3.3V FPGA I/O, USB ports, Clocks, Flash, PMODs IC10: LTC3633 2A/0.1 to 1.5A | 1.0V FPGA Core IC10: LTC3633 2A/ 0.2 to 1.3A | 1.8V FPGA Auxiliary and Ram IC11: LTC3621 300mA/ 0.05 to 0.15A"
+    },
+    {
+      "id": "F21",
+      "claim": "The regulators are IC10 LTC3633EUFD#PBF (1.0 V labelled 1A and 3.3 V labelled 2A) and IC11 LTC3621EMS8E#PBF (1.8 V labelled 300mA).",
+      "value": "IC10 LTC3633EUFD#PBF: VCC1V0 '1A', VCC3V3 '2A'; IC11 LTC3621EMS8E#PBF: VCC1V8 '300mA'; inductors L1 NR5040T1R5N 1.5uH, L2 NR5040T2R2N 2.2uH, L3 NRS4018T3R3MDGJ 3.3uH",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 8 POWER",
+      "quote": "IC10 | LTC3633EUFD#PBF ... 1A VCC1V0 ... 2A VCC3V3 ... IC11 LTC3621EMS8E#PBF ... 300mA VCC1V8"
+    },
+    {
+      "id": "F22",
+      "claim": "The board is powered either from the USB-JTAG port J4 or from an external 5 V supply, chosen by a jumper; the manual calls that jumper JP3 on page 2.",
+      "value": "Power from J4 or external 5 V; select jumper named 'JP3' on page 2",
+      "source": "reference-manual",
+      "locator": "Section 1 Power Supplies, page 2",
+      "quote": "The Basys 3 board can receive power from the Digilent USB-JTAG port (J4) or from a 5V external power supply. Jumper JP3 (near the power switch) determines which source is used."
+    },
+    {
+      "id": "F23",
+      "claim": "One logic-level power switch, SW16, turns all supplies on and off, and power-good LED LD20 lights when they are running.",
+      "value": "SW16 power switch; LD20 power-good LED driven by the LTC3633 power-good output",
+      "source": "reference-manual",
+      "locator": "Section 1 Power Supplies, page 2",
+      "quote": "All Basys 3 power supplies can be turned on and off by a single logic-level power switch (SW16). A power-good LED (LD20), driven by the \"power good\" output of the LTC3633 supply, indicates that the supplies are turned on and operating normally."
+    },
+    {
+      "id": "F24",
+      "claim": "An external supply plugs into header J6 with jumper JP2 set to EXT, and must give 4.5 V to 5.5 V and at least 1 A.",
+      "value": "J6; JP2 = EXT; 4.5-5.5 VDC; >= 1 A (>= 5 W)",
+      "source": "reference-manual",
+      "locator": "Section 1, page 3",
+      "quote": "An external power supply can be used by plugging into the external power header (J6) and setting jumper JP2 to \"EXT\".  The supply must deliver 4.5VDC to 5.5VDC and at least 1A of current (i.e., at least 5W of power)."
+    },
+    {
+      "id": "F25",
+      "claim": "A battery pack connects to the EXT and GND pins of J6, at no more than 5.5 V; its minimum is 4.6 V if the USB host port is used, otherwise 3.6 V, because USB host power is not regulated.",
+      "value": "J6 EXT = battery +, J6 GND = battery -; max 5.5 V; min 4.6 V with USB host (J2), else 3.6 V; J2 power unregulated",
+      "source": "reference-manual",
+      "locator": "Section 1, page 3",
+      "quote": "An external battery pack can be used by connecting the battery's positive terminal to the \"EXT\" pin of J6 and the negative terminal to the \"GND\" pin of J6. The power provided to USB devices that are connected to Host connector J2 is not regulated. Therefore, it is necessary to limit the maximum voltage of an external battery pack to 5.5V DC. The minimum voltage of the battery pack depends on the application; if the USB Host function (J2) is used, at least 4.6V needs to be provided. In other cases, the minimum voltage is 3.6V."
+    },
+    {
+      "id": "F26",
+      "claim": "Header J6 has two pins: pin 1 is the external supply input VEXT and pin 2 is GND; jumper JP2 connects the board supply VU to either VEXT or USB VBUS; SW16 drives the regulators' enable.",
+      "value": "J6 (1x2): 1 VEXT, 2 GND, C27 10uF across; JP2 (3 positions): VEXT / VU (middle) / VBUS; SW16 'POWER SWITCH' -> EN",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 8 POWER, top left (J6, JP2) and bottom middle (SW16)",
+      "quote": "1x2 | J6 | 1 VEXT | 2 GND ... VEXT | VBUS | VU | JP2 ... POWER SWITCH SW16 ... EN"
+    },
+    {
+      "id": "F27",
+      "claim": "On the board, J6 is a fitted two-pin header with 'EXT' printed beside one pin and 'GND' beside the other, plus the warning '5V Only!'; JP2 is fitted with a jumper and printed 'EXT' and 'USB'; SW16 is printed 'POWER', 'ON' and 'OFF'; LD20 is printed 'POWER'.",
+      "value": "J6 fitted upright 2-pin header; silk 'EXT' (left pin as photographed), 'GND' (right pin), 'J6', '5V Only!'; JP2 silk 'EXT' (top), 'USB' (bottom), 'JP2'; SW16 silk 'POWER', 'ON', 'OFF'; LD20 silk 'POWER'",
+      "source": "photo-top",
+      "locator": "Upper left quarter, between JA and the micro-USB socket",
+      "quote": "Silk read: 'EXT' [pin] [pin] 'GND' / 'J6' / '5V Only!'; 'JP2' with 'EXT' and 'USB' beside the jumper; 'SW16' 'POWER' 'ON' 'OFF'; 'LD20' 'POWER'"
+    },
+    {
+      "id": "F28",
+      "claim": "Each Pmod port is a 2x6 right-angle 100 mil (2.54 mm) female socket with eight logic signals, 3.3 V on pins 6 and 12, ground on pins 5 and 11, and its VCC and GND pins can deliver up to 1 A.",
+      "value": "2x6 right-angle, 100-mil female; pins 6, 12 = 3.3 V VCC; pins 5, 11 = GND; 8 signals; VCC/GND up to 1 A; not matched pairs, no impedance control",
+      "source": "reference-manual",
+      "locator": "Section 9 Pmod Ports, page 17",
+      "quote": "The Pmod ports are arranged in a 2x6 right-angle, and are 100-mil female connectors that mate with standard 2x6 pin headers. Each 12-pin Pmod port provides two 3.3V VCC signals (pins 6 and 12), two Ground signals (pins 5 and 11), and eight logic signals, as shown in Fig. 20. The VCC and Ground pins can deliver up to 1A of current. Pmod data signals are not matched pairs, and they are routed using best-available tracks without impedance control or delay matching."
+    },
+    {
+      "id": "F29",
+      "claim": "Looking into a Pmod socket from the front, pins 1 to 6 are the top row with pin 1 at the right and pin 6 (VCC) at the left, and pins 7 to 12 are the bottom row with pin 12 at the left.",
+      "value": "Front view: top row 6 (VCC), 5 (GND), 4, 3, 2, 1 left to right; bottom row 12 (VCC), 11 (GND), 10, 9, 8, 7",
+      "source": "reference-manual",
+      "locator": "Section 9, Figure 20 'Pmod ports; front view as loaded on PCB', page 17",
+      "quote": "VCC GND 8 signals | Pin 6 | Pin 12 | Pin 1 | Figure 20. Pmod ports; front view as loaded on PCB."
+    },
+    {
+      "id": "F30",
+      "claim": "Pmod JA signal pins map to FPGA balls JA1 J1, JA2 L2, JA3 J2, JA4 G2, JA7 H1, JA8 K2, JA9 H2, JA10 G3.",
+      "value": "JA1:J1 JA2:L2 JA3:J2 JA4:G2 JA7:H1 JA8:K2 JA9:H2 JA10:G3",
+      "source": "reference-manual",
+      "locator": "Section 9, Table 6 'Basys 3 Pmod pin assignment', column 'Pmod JA', page 17",
+      "quote": "JA1: J1 | JA2: L2 | JA3: J2 | JA4: G2 | JA7: H1 | JA8: K2 | JA9: H2 | JA10: G3"
+    },
+    {
+      "id": "F31",
+      "claim": "In code, JA pins 1-4 are ports JA[0]-JA[3] and pins 7-10 are JA[4]-JA[7], each LVCMOS33, tied to the pin by the 'Sch name' comment.",
+      "value": "JA[0] J1 = JA1; JA[1] L2 = JA2; JA[2] J2 = JA3; JA[3] G2 = JA4; JA[4] H1 = JA7; JA[5] K2 = JA8; JA[6] H2 = JA9; JA[7] G3 = JA10",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 74-82",
+      "quote": "#set_property -dict { PACKAGE_PIN J1   IOSTANDARD LVCMOS33 } [get_ports {JA[0]}];#Sch name = JA1 | ... L2 ... {JA[1]}];#Sch name = JA2 | ... J2 ... {JA[2]}];#Sch name = JA3 | ... G2 ... {JA[3]}];#Sch name = JA4 | ... H1 ... {JA[4]}];#Sch name = JA7 | ... K2 ... {JA[5]}];#Sch name = JA8 | ... H2 ... {JA[6]}];#Sch name = JA9 | ... G3 ... {JA[7]}];#Sch name = JA10"
+    },
+    {
+      "id": "F32",
+      "claim": "On the schematic, Pmod JA nets JA1-JA4 reach socket pins 1-4 and JA7-JA10 reach pins 7-10, each through a 200 ohm series resistor; pins 5 and 11 are GND, 6 and 12 are VCC3V3; diode arrays D1 and D2 sit on the signal lines.",
+      "value": "JA1-R1-pin1, JA2-R5-pin2, JA3-R9-pin3, JA4-R13-pin4, JA7-R2-pin7, JA8-R6-pin8, JA9-R10-pin9, JA10-R14-pin10 (all 200); 5, 11 GND; 6, 12 VCC3V3; D1, D2 to GND",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 1 PMOD, I/O, zone A1-A2 ('Pmod 2x6' JA)",
+      "quote": "JA1 R1 200 | JA2 R5 200 | JA3 R9 200 | JA4 R13 200 | Pmod 2x6 | 1 7 | 2 8 | 3 9 | 4 10 | 5 11 GND | 6 12 VCC3V3 | JA | R2 200 JA7 | R6 200 JA8 | R10 200 JA9 | R14 200 JA10 | D1 | D2"
+    },
+    {
+      "id": "F33",
+      "claim": "JA's FPGA balls are all on bank 35: J1 IO_L3N_T0_DQS_AD5N_35, L2 IO_L5N_T0_AD13N_35, J2 IO_L2N_T0_AD12N_35, G2 IO_L1N_T0_AD4N_35, H1 IO_L3P_T0_DQS_AD5P_35, K2 IO_L5P_T0_AD13P_35, H2 IO_L2P_T0_AD12P_35, G3 IO_L1P_T0_AD4P_35.",
+      "value": "JA1 J1 IO_L3N_T0_DQS_AD5N_35; JA2 L2 IO_L5N_T0_AD13N_35; JA3 J2 IO_L2N_T0_AD12N_35; JA4 G2 IO_L1N_T0_AD4N_35; JA7 H1 IO_L3P_T0_DQS_AD5P_35; JA8 K2 IO_L5P_T0_AD13P_35; JA9 H2 IO_L2P_T0_AD12P_35; JA10 G3 IO_L1P_T0_AD4P_35",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 6 FPGA BANKS, IC7D BANK 35",
+      "quote": "IO_L1P_T0_AD4P_35 G3 JA10 | IO_L1N_T0_AD4N_35 G2 JA4 | IO_L2P_T0_AD12P_35 H2 JA9 | IO_L2N_T0_AD12N_35 J2 JA3 | IO_L3P_T0_DQS_AD5P_35 H1 JA7 | IO_L3N_T0_DQS_AD5N_35 J1 JA1 | IO_L5P_T0_AD13P_35 K2 JA8 | IO_L5N_T0_AD13N_35 L2 JA2"
+    },
+    {
+      "id": "F34",
+      "claim": "Digilent's Vivado pin file agrees: JA1 J1, JA2 L2, JA3 J2, JA4 G2, JA7 H1, JA8 K2, JA9 H2, JA10 G3.",
+      "value": "JA1 J1; JA2 L2; JA3 J2; JA4 G2; JA7 H1; JA8 K2; JA9 H2; JA10 G3",
+      "source": "vivado-board-files",
+      "locator": "part0_pins.xml pin index 57-64",
+      "quote": "<pin index=\"57\" name =\"JA1\" iostandard=\"LVCMOS33\"  loc=\"J1\"/> ... name =\"JA2\" ... loc=\"L2\" ... name =\"JA3\" ... loc=\"J2\" ... name =\"JA4\" ... loc=\"G2\" ... name =\"JA7\" ... loc=\"H1\" ... name =\"JA8\" ... loc=\"K2\" ... name =\"JA9\" ... loc=\"H2\" ... <pin index=\"64\" name =\"JA10\" iostandard=\"LVCMOS33\" loc=\"G3\"/>"
+    },
+    {
+      "id": "F35",
+      "claim": "Pmod JB signal pins map to FPGA balls JB1 A14, JB2 A16, JB3 B15, JB4 B16, JB7 A15, JB8 A17, JB9 C15, JB10 C16.",
+      "value": "JB1:A14 JB2:A16 JB3:B15 JB4:B16 JB7:A15 JB8:A17 JB9:C15 JB10:C16",
+      "source": "reference-manual",
+      "locator": "Section 9, Table 6, column 'Pmod JB', page 17",
+      "quote": "JB1: A14 | JB2: A16 | JB3: B15 | JB4: B16 | JB7: A15 | JB8: A17 | JB9: C15 | JB10: C16"
+    },
+    {
+      "id": "F36",
+      "claim": "In code, JB pins 1-4 are JB[0]-JB[3] and pins 7-10 are JB[4]-JB[7], each LVCMOS33.",
+      "value": "JB[0] A14 = JB1; JB[1] A16 = JB2; JB[2] B15 = JB3; JB[3] B16 = JB4; JB[4] A15 = JB7; JB[5] A17 = JB8; JB[6] C15 = JB9; JB[7] C16 = JB10",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 84-92",
+      "quote": "#set_property -dict { PACKAGE_PIN A14   IOSTANDARD LVCMOS33 } [get_ports {JB[0]}];#Sch name = JB1 | ... A16 ... {JB[1]}];#Sch name = JB2 | ... B15 ... {JB[2]}];#Sch name = JB3 | ... B16 ... {JB[3]}];#Sch name = JB4 | ... A15 ... {JB[4]}];#Sch name = JB7 | ... A17 ... {JB[5]}];#Sch name = JB8 | ... C15 ... {JB[6]}];#Sch name = JB9 | ... C16 ... {JB[7]}];#Sch name = JB10"
+    },
+    {
+      "id": "F37",
+      "claim": "On the schematic, JB1-JB4 reach socket pins 1-4 and JB7-JB10 reach pins 7-10 through 200 ohm resistors; 5 and 11 are GND, 6 and 12 VCC3V3; diode arrays D5 and D6 sit on the lines.",
+      "value": "JB1-R17-pin1, JB2-R19-pin2, JB3-R21-pin3, JB4-R23-pin4, JB7-R18-pin7, JB8-R20-pin8, JB9-R22-pin9, JB10-R24-pin10 (all 200); 5, 11 GND; 6, 12 VCC3V3; D5, D6",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 1 PMOD, I/O, zone B1-B2 ('Pmod 2x6' JB)",
+      "quote": "JB1 R17 200 | JB2 R19 200 | JB3 R21 200 | JB4 R23 200 | Pmod 2x6 | 5 11 GND | 6 12 VCC3V3 | JB | R18 200 JB7 | R20 200 JB8 | R22 200 JB9 | R24 200 JB10 | D5 | D6"
+    },
+    {
+      "id": "F38",
+      "claim": "JB's FPGA balls are on bank 16: A14 IO_L6P_T0_16, A16 IO_L12P_T1_MRCC_16, B15 IO_L11N_T1_SRCC_16, B16 IO_L13N_T2_MRCC_16, A15 IO_L6N_T0_VREF_16, A17 IO_L12N_T1_MRCC_16, C15 IO_L11P_T1_SRCC_16, C16 IO_L13P_T2_MRCC_16.",
+      "value": "JB1 A14 IO_L6P_T0_16; JB2 A16 IO_L12P_T1_MRCC_16; JB3 B15 IO_L11N_T1_SRCC_16; JB4 B16 IO_L13N_T2_MRCC_16; JB7 A15 IO_L6N_T0_VREF_16; JB8 A17 IO_L12N_T1_MRCC_16; JB9 C15 IO_L11P_T1_SRCC_16; JB10 C16 IO_L13P_T2_MRCC_16",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 6 FPGA BANKS, IC7B BANK 16",
+      "quote": "IO_L6P_T0_16 A14 JB1 | IO_L6N_T0_VREF_16 A15 JB7 | IO_L11P_T1_SRCC_16 C15 JB9 | IO_L11N_T1_SRCC_16 B15 JB3 | IO_L12P_T1_MRCC_16 A16 JB2 | IO_L12N_T1_MRCC_16 A17 JB8 | IO_L13P_T2_MRCC_16 C16 JB10 | IO_L13N_T2_MRCC_16 B16 JB4"
+    },
+    {
+      "id": "F39",
+      "claim": "Digilent's Vivado pin file agrees for JB.",
+      "value": "JB1 A14; JB2 A16; JB3 B15; JB4 B16; JB7 A15; JB8 A17; JB9 C15; JB10 C16",
+      "source": "vivado-board-files",
+      "locator": "part0_pins.xml pin index 65-72",
+      "quote": "<pin index=\"65\" name =\"JB1\" iostandard=\"LVCMOS33\"  loc=\"A14\"/> ... JB2 A16 ... JB3 B15 ... JB4 B16 ... JB7 A15 ... JB8 A17 ... JB9 C15 ... <pin index=\"72\" name =\"JB10\" iostandard=\"LVCMOS33\" loc=\"C16\"/>"
+    },
+    {
+      "id": "F40",
+      "claim": "Pmod JC signal pins map to FPGA balls JC1 K17, JC2 M18, JC3 N17, JC4 P18, JC7 L17, JC8 M19, JC9 P17, JC10 R18.",
+      "value": "JC1:K17 JC2:M18 JC3:N17 JC4:P18 JC7:L17 JC8:M19 JC9:P17 JC10:R18",
+      "source": "reference-manual",
+      "locator": "Section 9, Table 6, column 'Pmod JC', page 17",
+      "quote": "JC1: K17 | JC2: M18 | JC3: N17 | JC4: P18 | JC7: L17 | JC8: M19 | JC9: P17 | JC10: R18"
+    },
+    {
+      "id": "F41",
+      "claim": "In code, JC pins 1-4 are JC[0]-JC[3] and pins 7-10 are JC[4]-JC[7], each LVCMOS33.",
+      "value": "JC[0] K17 = JC1; JC[1] M18 = JC2; JC[2] N17 = JC3; JC[3] P18 = JC4; JC[4] L17 = JC7; JC[5] M19 = JC8; JC[6] P17 = JC9; JC[7] R18 = JC10",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 94-102",
+      "quote": "#set_property -dict { PACKAGE_PIN K17   IOSTANDARD LVCMOS33 } [get_ports {JC[0]}];#Sch name = JC1 | ... M18 ... {JC[1]}];#Sch name = JC2 | ... N17 ... {JC[2]}];#Sch name = JC3 | ... P18 ... {JC[3]}];#Sch name = JC4 | ... L17 ... {JC[4]}];#Sch name = JC7 | ... M19 ... {JC[5]}];#Sch name = JC8 | ... P17 ... {JC[6]}];#Sch name = JC9 | ... R18 ... {JC[7]}];#Sch name = JC10"
+    },
+    {
+      "id": "F42",
+      "claim": "On the schematic, JC1-JC4 reach socket pins 1-4 and JC7-JC10 reach pins 7-10 through 200 ohm resistors; 5 and 11 are GND, 6 and 12 VCC3V3; diode arrays D3 and D4 sit on the lines.",
+      "value": "JC1-R3-pin1, JC2-R7-pin2, JC3-R11-pin3, JC4-R15-pin4, JC7-R4-pin7, JC8-R8-pin8, JC9-R12-pin9, JC10-R16-pin10 (all 200); 5, 11 GND; 6, 12 VCC3V3; D3, D4",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 1 PMOD, I/O, zone A3-A4 ('Pmod 2x6' JC)",
+      "quote": "JC1 R3 200 | JC2 R7 200 | JC3 R11 200 | JC4 R15 200 | Pmod 2x6 | 5 11 GND | 6 12 VCC3V3 | JC | R4 200 JC7 | R8 200 JC8 | R12 200 JC9 | R16 200 JC10 | D3 | D4"
+    },
+    {
+      "id": "F43",
+      "claim": "JC's FPGA balls are on bank 14: K17 IO_L12N_T1_MRCC_14, M18 IO_L11P_T1_SRCC_14, N17 IO_L13P_T2_MRCC_14, P18 IO_L14P_T2_SRCC_14, L17 IO_L12P_T1_MRCC_14, M19 IO_L11N_T1_SRCC_14, P17 IO_L13N_T2_MRCC_14, R18 IO_L14N_T2_SRCC_14.",
+      "value": "JC1 K17 IO_L12N_T1_MRCC_14; JC2 M18 IO_L11P_T1_SRCC_14; JC3 N17 IO_L13P_T2_MRCC_14; JC4 P18 IO_L14P_T2_SRCC_14; JC7 L17 IO_L12P_T1_MRCC_14; JC8 M19 IO_L11N_T1_SRCC_14; JC9 P17 IO_L13N_T2_MRCC_14; JC10 R18 IO_L14N_T2_SRCC_14",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 6 FPGA BANKS, IC7A BANK 14",
+      "quote": "IO_L11P_T1_SRCC_14 M18 JC2 | IO_L11N_T1_SRCC_14 M19 JC8 | IO_L12P_T1_MRCC_14 L17 JC7 | IO_L12N_T1_MRCC_14 K17 JC1 | IO_L13P_T2_MRCC_14 N17 JC3 | IO_L13N_T2_MRCC_14 P17 JC9 | IO_L14P_T2_SRCC_14 P18 JC4 | IO_L14N_T2_SRCC_14 R18 JC10"
+    },
+    {
+      "id": "F44",
+      "claim": "Digilent's Vivado pin file agrees for JC.",
+      "value": "JC1 K17; JC2 M18; JC3 N17; JC4 P18; JC7 L17; JC8 M19; JC9 P17; JC10 R18",
+      "source": "vivado-board-files",
+      "locator": "part0_pins.xml pin index 73-80",
+      "quote": "<pin index=\"73\" name =\"JC1\"  iostandard=\"LVCMOS33\" loc=\"K17\"/> ... JC2 M18 ... JC3 N17 ... JC4 P18 ... JC7 L17 ... JC8 M19 ... JC9 P17 ... <pin index=\"80\" name =\"JC10\" iostandard=\"LVCMOS33\" loc=\"R18\"/>"
+    },
+    {
+      "id": "F45",
+      "claim": "Pmod JXADC signal pins map to FPGA balls JXADC1 J3, JXADC2 L3, JXADC3 M2, JXADC4 N2, JXADC7 K3, JXADC8 M3, JXADC9 M1, JXADC10 N1.",
+      "value": "JXADC1:J3 JXADC2:L3 JXADC3:M2 JXADC4:N2 JXADC7:K3 JXADC8:M3 JXADC9:M1 JXADC10:N1",
+      "source": "reference-manual",
+      "locator": "Section 9, Table 6, column headed 'Pmod XDAC', page 17",
+      "quote": "Pmod XDAC | JXADC1: J3 | JXADC2: L3 | JXADC3: M2 | JXADC4: N2 | JXADC7: K3 | JXADC8: M3 | JXADC9: M1 | JXADC10: N1"
+    },
+    {
+      "id": "F46",
+      "claim": "In code, JXADC ports are JXADC[0]-JXADC[7], each LVCMOS33; their 'Sch name' comments name the analog pair nets XA1_P to XA4_N, not pin numbers.",
+      "value": "JXADC[0] J3 XA1_P; JXADC[1] L3 XA2_P; JXADC[2] M2 XA3_P; JXADC[3] N2 XA4_P; JXADC[4] K3 XA1_N; JXADC[5] M3 XA2_N; JXADC[6] M1 XA3_N; JXADC[7] N1 XA4_N",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 104-112",
+      "quote": "#set_property -dict { PACKAGE_PIN J3   IOSTANDARD LVCMOS33 } [get_ports {JXADC[0]}];#Sch name = XA1_P | ... L3 ... {JXADC[1]}];#Sch name = XA2_P | ... M2 ... {JXADC[2]}];#Sch name = XA3_P | ... N2 ... {JXADC[3]}];#Sch name = XA4_P | ... K3 ... {JXADC[4]}];#Sch name = XA1_N | ... M3 ... {JXADC[5]}];#Sch name = XA2_N | ... M1 ... {JXADC[6]}];#Sch name = XA3_N | ... N1 ... {JXADC[7]}];#Sch name = XA4_N"
+    },
+    {
+      "id": "F47",
+      "claim": "On the schematic, JXADC socket pins 1-4 carry XADC1_P to XADC4_P and pins 7-10 carry XADC1_N to XADC4_N, with no 200 ohm resistors on this sheet; 5 and 11 are GND, 6 and 12 VCC3V3; diode arrays D7 and D8 sit on the lines.",
+      "value": "pin1 XADC1_P, pin2 XADC2_P, pin3 XADC3_P, pin4 XADC4_P, pin7 XADC1_N, pin8 XADC2_N, pin9 XADC3_N, pin10 XADC4_N; 5, 11 GND; 6, 12 VCC3V3; D7, D8",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 1 PMOD, I/O, zone B3-B4 ('Pmod 2x6' JXADC)",
+      "quote": "XADC1_P | XADC2_P | XADC3_P | XADC4_P | Pmod 2x6 | 1 7 | 2 8 | 3 9 | 4 10 | 5 11 GND | 6 12 VCC3V3 | JXADC | XADC1_N | XADC2_N | XADC3_N | XADC4_N | D7 | D8"
+    },
+    {
+      "id": "F48",
+      "claim": "Each JXADC line passes a 100 ohm resistor to the FPGA net XA1_P..XA4_N, and each pair has a 1 nF filter capacitor footprint (C33-C36) marked No Load.",
+      "value": "XADC1_P-R154-XA1_P, XADC1_N-R155-XA1_N, C33; XADC2_P-R156-XA2_P, XADC2_N-R157-XA2_N, C34; XADC3_P-R158-XA3_P, XADC3_N-R159-XA3_N, C35; XADC4_P-R160-XA4_P, XADC4_N-R161-XA4_N, C36; all resistors 100, all capacitors '1nF No Load'",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 6 FPGA BANKS, zone A4-B4",
+      "quote": "XADC1_P R154 100 XA1_P | C33 1nF No Load | XADC1_N R155 100 XA1_N | XADC2_P R156 100 XA2_P | C34 1nF No Load | ... | XADC4_N R161 100 XA4_N"
+    },
+    {
+      "id": "F49",
+      "claim": "JXADC's FPGA balls are bank 35 auxiliary analog pairs: J3/K3 AD6, L3/M3 AD14, M2/M1 AD7, N2/N1 AD15.",
+      "value": "XA1_P J3 IO_L7P_T1_AD6P_35; XA1_N K3 IO_L7N_T1_AD6N_35; XA2_P L3 IO_L8P_T1_AD14P_35; XA2_N M3 IO_L8N_T1_AD14N_35; XA3_P M2 IO_L9P_T1_DQS_AD7P_35; XA3_N M1 IO_L9N_T1_DQS_AD7N_35; XA4_P N2 IO_L10P_T1_AD15P_35; XA4_N N1 IO_L10N_T1_AD15N_35",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 6 FPGA BANKS, IC7D BANK 35",
+      "quote": "IO_L7P_T1_AD6P_35 J3 XA1_P | IO_L7N_T1_AD6N_35 K3 XA1_N | IO_L8P_T1_AD14P_35 L3 XA2_P | IO_L8N_T1_AD14N_35 M3 XA2_N | IO_L9P_T1_DQS_AD7P_35 M2 XA3_P | IO_L9N_T1_DQS_AD7N_35 M1 XA3_N | IO_L10P_T1_AD15P_35 N2 XA4_P | IO_L10N_T1_AD15N_35 N1 XA4_N"
+    },
+    {
+      "id": "F50",
+      "claim": "Digilent's Vivado pin file names the JXADC pins by socket number: JXADC1 J3, JXADC2 L3, JXADC3 M2, JXADC4 N2, JXADC7 K3, JXADC8 M3, JXADC9 M1, JXADC10 N1.",
+      "value": "JXADC1 J3; JXADC2 L3; JXADC3 M2; JXADC4 N2; JXADC7 K3; JXADC8 M3; JXADC9 M1; JXADC10 N1",
+      "source": "vivado-board-files",
+      "locator": "part0_pins.xml pin index 81-88",
+      "quote": "<pin index=\"81\" name =\"JXADC1\" iostandard=\"LVCMOS33\"  loc=\"J3\"/> ... JXADC2 L3 ... JXADC3 M2 ... JXADC4 N2 ... JXADC7 K3 ... JXADC8 M3 ... JXADC9 M1 ... <pin index=\"88\" name =\"JXADC10\" iostandard=\"LVCMOS33\" loc=\"N1\"/>"
+    },
+    {
+      "id": "F51",
+      "claim": "JXADC is wired to the FPGA's auxiliary analog inputs; each pair can be an analog input or digital I/O; its traces are coupled pairs with an anti-alias filter whose capacitors C33-C36 are not fitted, which may limit digital speed.",
+      "value": "Analog or digital per pair; differential analog inputs to XADC; C33-C36 not loaded; coupled routing may limit digital data speed",
+      "source": "reference-manual",
+      "locator": "Section 9.1 Dual Analog/Digital Pmod, page 18",
+      "quote": "The on-board Pmod expansion port, labeled \"JXADC\", is wired to the auxiliary analog input pins of the FPGA. Depending on the configuration, this connector can be used to input differential analog signals to the analog-to-digital converter inside the Artix-7 (XADC). Any or all pairs in the connector can be configured either as analog input or digital input-output. ... The filter does not have capacitors C33-C36. ... NOTE: The coupled routing and the anti-alias filters might limit the data speeds when used for digital signals."
+    },
+    {
+      "id": "F52",
+      "claim": "The XADC is a dual 12-bit 1 MSPS converter that any JXADC pair can drive.",
+      "value": "Dual channel, 12-bit, 1 MSPS",
+      "source": "reference-manual",
+      "locator": "Section 9.1, page 18",
+      "quote": "The XADC core within the Artix-7 is a dual channel 12-bit analog-to-digital converter capable of operating at 1 MSPS. Either channel can be driven by any of the auxiliary analog input pairs connected to the JXADC header."
+    },
+    {
+      "id": "F53",
+      "claim": "Auxiliary analog input pins are ordinary digital I/O until the design uses them as analog inputs.",
+      "value": "Dual-purpose; unavailable as digital I/O only when enabled as analog inputs",
+      "source": "xadc-guide",
+      "locator": "Chapter 1, 'External Analog Inputs', page 10",
+      "quote": "These FPGA digital I/Os are individually nominated as analog inputs when the XADC is instantiated in a design. ... When enabled as analog inputs, these package balls are unavailable as digital I/Os. ... When not being used as analog inputs, these pins can be treated like any other digital I/O."
+    },
+    {
+      "id": "F54",
+      "claim": "The XADC's analog input range is 0 to 1 V in unipolar mode and -0.5 to +0.5 V in bipolar mode, and an input channel should stay between -0.1 V and VCCADC.",
+      "value": "Unipolar 0-1 V; bipolar -0.5 to +0.5 V; maximum external channel input range -0.1 V to VCCADC",
+      "source": "artix7-datasheet",
+      "locator": "Table 65 XADC Specifications, 'Analog Inputs', page 57",
+      "quote": "ADC Input Ranges Unipolar operation 0 – 1 V | Bipolar operation –0.5 – +0.5 V | ... Maximum External Channel Input Ranges Adjacent analog channels set within these ranges should not corrupt measurements on adjacent channels –0.1 – VCCADC V"
+    },
+    {
+      "id": "F55",
+      "claim": "In unipolar mode the voltage between the two pins of a pair must be 0 to 1.0 V, and the positive pin can reach at most 1.5 V.",
+      "value": "VP-VN 0 to 1.0 V; VN common mode 0 to 0.5 V; VP max 1.5 V",
+      "source": "xadc-guide",
+      "locator": "Chapter 2, 'Analog Inputs', Unipolar mode, page 23",
+      "quote": "the differential analog inputs (VP and VN) have an input range of 0V to 1.0V. In this mode, the voltage on VP (measured with respect to VN) must always be positive. ... The common mode signal on VN can vary from 0V to +0.5V (measured with respect to GNDADC). Because the differential input range is from 0V to 1.0V (VP to VN), the maximum signal on VP is 1.5V."
+    },
+    {
+      "id": "F56",
+      "claim": "On this board the XADC supply VCCADC comes from the 1.8 V rail through ferrite FB3, and the XADC reference pins VREFP and VREFN are tied to the XADC ground.",
+      "value": "VCCADC (C13) <- FB3 600Ohm/100MHz <- VCC1V8; VREFP_0 B12 and VREFN_0 A13 to XADCGND",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 7 FPGA POWER top left (VCCADC); sheet 5 CONFIG, IC7F left (VREFP_0, VREFN_0)",
+      "quote": "VCC1V8 FB3 600Ohm/100MHz ... VCCADC C13 (sheet 7) | VREFN_0 A13 | VREFP_0 B12 ... XADCGND (sheet 5)"
+    },
+    {
+      "id": "F57",
+      "claim": "On the board each Pmod socket is labelled with its name, '1' beside pin 1, '3V3' beside the VCC positions and 'GND' beside the ground positions; JA and JXADC sit on the left edge with pin 1 at the lower end, JB and JC on the right edge with pin 1 at the upper end.",
+      "value": "JA (left edge, upper): '3V3' top, 'GND' second, '1' bottom, 'JA' below. JXADC (left edge, lower): 'JXADC' above, '3V3' top, 'GND' second, '1' bottom. JB (right edge, upper): '1' and 'JB' top, 'GND' second from bottom, '3V3' bottom. JC (right edge, lower): '1' top, 'GND' second from bottom, '3V3' bottom, 'JC' below. One label per pair of positions (6/12 '3V3', 5/11 'GND'); signal pins carry no names. Square pad at pin 1.",
+      "source": "photo-top",
+      "locator": "Left and right edges of the photo",
+      "quote": "Silk read: 'JA' '1' 'GND' '3V3'; 'JXADC' '3V3' 'GND' '1'; '1' 'JB' 'GND' '3V3'; '1' 'GND' '3V3' 'JC'"
+    },
+    {
+      "id": "F58",
+      "claim": "Digilent's manual says an external JTAG programmer attaches to port J5, below port JA.",
+      "value": "J5 external JTAG port 'located below port JA'",
+      "source": "reference-manual",
+      "locator": "Section 2.1 JTAG Programming, page 5",
+      "quote": "an external JTAG programmer, such as the Digilent JTAG-HS2 attached to port J5 (located below port JA)."
+    },
+    {
+      "id": "F59",
+      "claim": "J5 is a 1x6 JTAG footprint (1 TMS, 2 TDI, 3 TDO, 4 TCK, 5 GND, 6 VCC3V3) marked No Load on the Rev D.1 schematic, so no header is fitted.",
+      "value": "J5 1x6: 1 TMS_JTAG, 2 TDI_JTAG, 3 TDO_JTAG, 4 TCK_JTAG, 5 GND, 6 VCC3V3; 'No Load'; D9 and R131-R134 on its lines",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 5 CONFIG, SPI FLASH, zone A1",
+      "quote": "1x6 | 1 TMS_JTAG | 2 TDI_JTAG | 3 TDO_JTAG | 4 TCK_JTAG | 5 GND | 6 VCC3V3 | J5 | No Load"
+    },
+    {
+      "id": "F60",
+      "claim": "J5 was also No Load on Rev C.0.",
+      "value": "J5 No Load",
+      "source": "schematic-rev-c",
+      "locator": "PDF page 4 (sheet 5), zone A1",
+      "quote": "TMS_JTAG | TDI_JTAG | TCK_JTAG ... 1x6 | No Load | J5 | TDO_JTAG"
+    },
+    {
+      "id": "F61",
+      "claim": "Under the JA socket the bottom photo shows a bare six-hole footprint (square pad '1') beside D9 and R131-R134, which is J5 with no header; under the JB socket a second bare six-hole footprint sits beside R103-R106, which is the PIC24 programming header J3.",
+      "value": "J5: bare 6 holes, '1' at square pad, next to D9, R131, R132, R133, R134. J3: bare 6 holes next to R103, R104, R105, R106, D5, D6. No header fitted in either; neither visible on photo-top.",
+      "source": "photo-bottom",
+      "locator": "Right edge upper (mirror of JA) and left edge upper (mirror of JB)",
+      "quote": "Silk read: 'D9' 'R133' 'R134' 'R132' '1' 'R131' beside six gold holes; 'D6' 'R106' 'R105' 'D5' 'R103' 'R104' beside six gold holes"
+    },
+    {
+      "id": "F62",
+      "claim": "J3 is a 1x6 programming header for the PIC24 microcontroller carrying PIC_MCLR, PIC_PGD2 and PIC_PGC2 through 100 ohm resistors.",
+      "value": "J3 1x6; PIC_MCLR (R104, pulled up by R103 10K), PIC_PGD2 (R105), PIC_PGC2 (R106), VCC3V3, GND",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 3 USB HID, zone D2-D3",
+      "quote": "VCC3V3 | 6 | 1 | 2 | 3 | 4 | 5 | 1x6 | J3 | 10K | R103 ... 100 | R104 | PIC_MCLR ... R105 PIC_PGD2 ... R106 PIC_PGC2"
+    },
+    {
+      "id": "F63",
+      "claim": "The USB-UART bridge is an FTDI FT2232HQ on connector J4; it also runs the USB-JTAG programming circuit, and its serial lines reach FPGA balls B18 and A18; LD18 shows transmit and LD17 receive.",
+      "value": "FT2232HQ; J4; UART on B18 and A18; LD18 transmit, LD17 receive; UART and JTAG independent",
+      "source": "reference-manual",
+      "locator": "Section 5 USB-UART Bridge (Serial Port), page 7",
+      "quote": "The Basys 3 includes an FTDI FT2232HQ USB-UART bridge (attached to connector J4) ... produce serial data traffic on the B18 and A18 FPGA pins. Two on-board status LEDs provide visual feedback on traffic flowing through the port: the transmit LED (LD18) and the receive LED (LD17). ... The FT2232HQ is also used as the controller for the Digilent USB-JTAG circuitry, but the USB-UART and USB-JTAG functions behave entirely independent of one another."
+    },
+    {
+      "id": "F64",
+      "claim": "The chip next to the micro-USB socket, IC1, is marked FTDI FT2232HQ; the micro-USB socket J4 is printed 'PROG', with LD17 'RX' and LD18 'TX' beside it.",
+      "value": "IC1 marking 'FTDI ... FT2232HQ'; J4 'PROG'; LD17 'RX'; LD18 'TX'",
+      "source": "photo-top",
+      "locator": "Top edge, left of the VGA socket",
+      "quote": "Read: IC1 package marking 'FTDI 1424-C ... FT2232HQ'; silk 'J4' 'PROG' 'LD17' 'RX' 'LD18' 'TX'"
+    },
+    {
+      "id": "F65",
+      "claim": "In code the USB-UART is RsRx on B18 and RsTx on A18.",
+      "value": "RsRx B18; RsTx A18",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 132-134",
+      "quote": "#set_property -dict { PACKAGE_PIN B18   IOSTANDARD LVCMOS33 } [get_ports RsRx] | #set_property -dict { PACKAGE_PIN A18   IOSTANDARD LVCMOS33 } [get_ports RsTx]"
+    },
+    {
+      "id": "F66",
+      "claim": "The schematic names B18 UART_TXD_IN and A18 UART_RXD_OUT (named from the computer's side).",
+      "value": "B18 IO_L19P_T3_16 UART_TXD_IN; A18 IO_L19N_T3_VREF_16 UART_RXD_OUT",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 6 FPGA BANKS, IC7B BANK 16",
+      "quote": "IO_L19P_T3_16 B18 UART_TXD_IN | IO_L19N_T3_VREF_16 A18 UART_RXD_OUT"
+    },
+    {
+      "id": "F67",
+      "claim": "The Vivado board files call B18 usb_uart_rxd and A18 usb_uart_txd.",
+      "value": "usb_uart_rxd B18; usb_uart_txd A18",
+      "source": "vivado-board-files",
+      "locator": "part0_pins.xml pin index 55-56",
+      "quote": "<pin index=\"55\" name =\"usb_uart_rxd\" iostandard=\"LVCMOS33\" loc=\"B18\"/> | <pin index=\"56\" name =\"usb_uart_txd\" iostandard=\"LVCMOS33\" loc=\"A18\"/>"
+    },
+    {
+      "id": "F68",
+      "claim": "A Microchip PIC24 microcontroller gives the board USB host for one mouse or keyboard on the type A socket J2 (no hubs) and presents it to the FPGA as PS/2.",
+      "value": "PIC24FJ128; J2 type A labelled 'USB'; single mouse or keyboard; no hub; PS/2 emulation",
+      "source": "reference-manual",
+      "locator": "Section 6 USB HID Host, pages 7-8",
+      "quote": "The Auxiliary Function microcontroller (Microchip PIC24FJ128) provides the Basys 3 with USB HID host capability. ... Firmware in the microcontroller can drive a mouse or a keyboard attached to the type A USB connector at J2 labeled \"USB.\" Hub support is not currently available, so only a single mouse or a single keyboard can be used."
+    },
+    {
+      "id": "F69",
+      "claim": "The PIC24 is IC2, a PIC24FJ128GB106-I/MR, wired to USB-A socket J2, the BUSY LED LD16 (470 ohm) and the FPGA's PS2_CLK, PS2_DATA and configuration lines; Q6 FDN338P switches power to J2.",
+      "value": "IC2 PIC24FJ128GB106-I/MR; J2 'USB A'; LD16 on PIC_BUSY via R94 470; PS2_CLK, PS2_DATA, INIT, DONE, PROG, MODE1, MODE2, QSPI_DQ1, QSPI_SCK; Q6 FDN338P on VU to J2",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 3 USB HID",
+      "quote": "IC2A | PIC24FJ128GB106-I/MR ... PIC_BUSY LD16 R94 470 ... PS2_CLK ... PS2_DATA ... USB A | J2 ... Q6 | FDN338P"
+    },
+    {
+      "id": "F70",
+      "claim": "In code PS/2 clock is C17 and data B17, both with the FPGA's internal pull-up enabled.",
+      "value": "PS2Clk C17 PULLUP true; PS2Data B17 PULLUP true",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 137-139",
+      "quote": "#set_property -dict { PACKAGE_PIN C17   IOSTANDARD LVCMOS33   PULLUP true } [get_ports PS2Clk] | #set_property -dict { PACKAGE_PIN B17   IOSTANDARD LVCMOS33   PULLUP true } [get_ports PS2Data]"
+    },
+    {
+      "id": "F71",
+      "claim": "The PS/2 lines idle high and need the FPGA's internal pull-ups.",
+      "value": "Pull-ups required on PS/2 clock and data",
+      "source": "reference-manual",
+      "locator": "Section 6.1 HID Controller, page 8",
+      "quote": "This requires that when the PS/2 signals are used in a design, internal pull-ups must be enabled in the FPGA on the data and clock pins."
+    },
+    {
+      "id": "F72",
+      "claim": "The BUSY LED LD16 shows the PIC24's configuration state: steady while loading, slow pulse while waiting for a USB stick, fast blink on an error.",
+      "value": "LD16 'BUSY': steady = booting or loading; slow pulse = waiting; rapid blink = error",
+      "source": "reference-manual",
+      "locator": "Section 2.3 USB Host Programming, page 5",
+      "quote": "The Auxiliary Function Status, or \"BUSY\" LED (LD16), gives visual feedback on the state of the configuration process when the FPGA is not yet programmed: • When steadily lit, the auxiliary microcontroller is either booting up or currently reading the configuration medium (pen drive) and downloading a bitstream to the FPGA. • A slow pulse means the microcontroller is waiting for a configuration medium to be plugged in. • In case of an error during configuration, the LED will blink rapidly."
+    },
+    {
+      "id": "F73",
+      "claim": "The VGA port uses 14 FPGA signals: 4 bits each of red, green and blue through resistor ladders, plus horizontal and vertical sync, for 4096 colours.",
+      "value": "14 signals; 4 bits per colour; HS, VS; 0 to 0.7 V into 75 ohm; 4096 colours",
+      "source": "reference-manual",
+      "locator": "Section 7 VGA Port, page 11",
+      "quote": "The Basys 3 board uses 14 FPGA signals to create a VGA port with 4-bits per color and the two standard sync signals (HS – Horizontal Sync, and VS – Vertical Sync). ... Using this circuit, 4096 different colors can be displayed, one for each unique 12-bit pattern."
+    },
+    {
+      "id": "F74",
+      "claim": "The VGA socket is J1, a DB15F part 1-1734530-3, fed through 4K, 2K, 1K and 510 ohm resistors per colour and 100 ohm on each sync line.",
+      "value": "J1 DB15F 1-1734530-3; VGA_x0 4K, x1 2K, x2 1K, x3 510; HS R72 100, VS R73 100; shield to GND via R55 1MEG and C1 1nF/250V",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 2 7 SEG, VGA, LEDs, zone A1-B2",
+      "quote": "DB15F | J1 | 1-1734530-3 ... VGA_R0 R51 4K | VGA_R1 R52 2K | VGA_R2 R54 1K | VGA_R3 R57 510 ... VGA_HS R72 100 | VGA_VS R73 100"
+    },
+    {
+      "id": "F75",
+      "claim": "In code the VGA lines are vgaRed[0-3] G19 H19 J19 N19, vgaGreen[0-3] J17 H17 G17 D17, vgaBlue[0-3] N18 L18 K18 J18, Hsync P19 and Vsync R19.",
+      "value": "vgaRed G19 H19 J19 N19; vgaGreen J17 H17 G17 D17; vgaBlue N18 L18 K18 J18; Hsync P19; Vsync R19",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 115-129",
+      "quote": "PACKAGE_PIN G19 ... {vgaRed[0]} | H19 ... {vgaRed[1]} | J19 ... {vgaRed[2]} | N19 ... {vgaRed[3]} | N18 ... {vgaBlue[0]} | L18 ... {vgaBlue[1]} | K18 ... {vgaBlue[2]} | J18 ... {vgaBlue[3]} | J17 ... {vgaGreen[0]} | H17 ... {vgaGreen[1]} | G17 ... {vgaGreen[2]} | D17 ... {vgaGreen[3]} | P19 ... Hsync | R19 ... Vsync"
+    },
+    {
+      "id": "F76",
+      "claim": "Buttons and slide switches reach the FPGA through series resistors that protect against shorts; the five buttons sit in a plus shape and read high only while pressed.",
+      "value": "Series resistors on buttons and switches; buttons momentary, low at rest, high when pressed; switches give a steady high or low",
+      "source": "reference-manual",
+      "locator": "Section 8 Basic I/O, page 14",
+      "quote": "The pushbuttons and slide switches are connected to the FPGA via series resistors to prevent damage from inadvertent short circuits (a short circuit could occur if an FPGA pin assigned to a pushbutton or slide switch was inadvertently defined as an output). The five pushbuttons, arranged in a plus-sign configuration, are \"momentary\" switches that normally generate a low output when they are at rest, and a high output only when they are pressed. Slide switches generate constant high or low inputs depending on their position."
+    },
+    {
+      "id": "F77",
+      "claim": "Each slide switch selects 3.3 V or GND and feeds the FPGA through a 10K resistor; each button connects 3.3 V to a 10K pull-down and reaches the FPGA through another 10K; the buttons are marked PTA-142.",
+      "value": "SW0-SW15: VCC3V3/GND, series 10K (R26, R28, R30, R31, R33, R35, R36, R42, R43-R50); BTNL/BTNR/BTNU/BTND/BTNC: series R25, R27, R29, R32, R34 10K, pull-downs R37-R41 10K; button value 'PTA-142'",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 1 PMOD, I/O, zones C1-D2 (switches) and C3-C4 (buttons)",
+      "quote": "SW0 ... R26 10K ... VCC3V3 ... GND ... BTNL PTA-142 ... R25 10K BTNL ... R37 10K ... GND"
+    },
+    {
+      "id": "F78",
+      "claim": "In code the slide switches are sw[0]-sw[15] on V17, V16, W16, W17, W15, V15, W14, W13, V2, T3, T2, R3, W2, U1, T1, R2.",
+      "value": "sw[0] V17; sw[1] V16; sw[2] W16; sw[3] W17; sw[4] W15; sw[5] V15; sw[6] W14; sw[7] W13; sw[8] V2; sw[9] T3; sw[10] T2; sw[11] R3; sw[12] W2; sw[13] U1; sw[14] T1; sw[15] R2",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 11-27",
+      "quote": "#set_property -dict { PACKAGE_PIN V17   IOSTANDARD LVCMOS33 } [get_ports {sw[0]}] ... #set_property -dict { PACKAGE_PIN R2    IOSTANDARD LVCMOS33 } [get_ports {sw[15]}]"
+    },
+    {
+      "id": "F79",
+      "claim": "The board prints the FPGA ball in brackets beside each switch, LED and button, and 'CLK100MHz (W5)' near the FPGA; every label photo-top shows legibly matches the constraint file, but at its resolution V and U print as the same glyph, so the switch and LED labels with either letter cannot be read from it and their balls come from master-xdc alone.",
+      "value": "Legible and matching master-xdc: switches SW15 (R2), SW14 (T1), SW12 (W2), SW11 (R3), SW10 (T2), SW9 (T3), SW7 (W13), SW6 (W14), SW4 (W15), SW3 (W17), SW2 (W16); LEDs LD15 (L1), LD14 (P1), LD13 (N3), LD12 (P3), LD10 (W3), LD4 (W18), LD1 (E19); buttons (larger text) BTNU (T18), BTNL (W19), BTNC (U18), BTNR (T17), BTND (U17); 'CLK100MHz (W5)'. V or U not readable on the photo, so not cited to it: SW13, SW8, SW5, SW1, SW0; LD11, LD9, LD8, LD7, LD6, LD5, LD3, LD2, LD0.",
+      "source": "photo-top",
+      "locator": "1000 x 685 px PNG: LED label row (y about 478-492 px), switch label row under the switches (y about 598-612 px), button cluster (x 600-840, y 345-470 px), clock label below the FPGA (x 430-500, y 388-416 px)",
+      "quote": "Silk read, magnified 4x: buttons 'BTNU (T18)' 'BTNL (W19)' 'BTNC (U18)' 'BTNR (T17)' 'BTND (U17)'; 'CLK100MHz (W5)'; LED row, LD15 to LD0: '(L1)' '(P1)' '(N3)' '(P3)' ... '(W3)' ... '(W18)' ... '(E19)' ...; switch row, SW15 to SW0: '(R2)' '(T1)' ... '(W2)' '(R3)' '(T2)' '(T3)' ... '(W13)' '(W14)' ... '(W15)' '(W17)' '(W16)' ... (each '...' is a label whose V or U cannot be told apart)"
+    },
+    {
+      "id": "F80",
+      "claim": "In code the buttons are btnC U18, btnU T18, btnL W19, btnR T17 and btnD U17.",
+      "value": "btnC U18; btnU T18; btnL W19; btnR T17; btnD U17",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 66-71",
+      "quote": "#set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports btnC] | ... T18 ... btnU | ... W19 ... btnL | ... T17 ... btnR | ... U17 ... btnD"
+    },
+    {
+      "id": "F81",
+      "claim": "The Vivado board files treat BTNC (U18) as an active-high reset and the other four buttons as a 4-bit input ordered Up, Left, Right, Down.",
+      "value": "reset U18 rst_polarity 1; push_buttons_4bits: [0] T18, [1] W19, [2] T17, [3] U17",
+      "source": "vivado-board-files",
+      "locator": "board.xml lines 177-188 and 747-754; part0_pins.xml index 33-36, 42",
+      "quote": "<parameter name=\"rst_polarity\" value=\"1\" /> ... <component name=\"reset\" display_name=\"Reset Signal (BTNC)\" ... <description>Push buttons 3 to 0 [Down Right Left Up]</description> ... name =\"push_buttons_5bits_tri_i_0\" iostandard=\"LVCMOS33\" loc=\"T18\" ... loc=\"W19\" ... loc=\"T17\" ... loc=\"U17\" ... name =\"reset\" iostandard=\"LVCMOS33\" loc=\"U18\""
+    },
+    {
+      "id": "F82",
+      "claim": "The 16 user LEDs light when their FPGA pin is driven high, through 330 ohm resistors; the other LEDs (power, programming, USB) are not under user control.",
+      "value": "Active high; 330 ohm; status LEDs not user-accessible",
+      "source": "reference-manual",
+      "locator": "Section 8 Basic I/O, page 15",
+      "quote": "The sixteen individual high-efficiency LEDs are anode-connected to the FPGA via 330 ohm resistors, so they will turn on when a logic high voltage is applied to their respective I/O pin. Additional LEDs, which are not user-accessible, indicate power-on, FPGA programming status, and USB port status."
+    },
+    {
+      "id": "F83",
+      "claim": "In code the LEDs are led[0]-led[15] on U16, E19, U19, V19, W18, U15, U14, V14, V13, V3, W3, U3, P3, N3, P1, L1.",
+      "value": "led[0] U16; led[1] E19; led[2] U19; led[3] V19; led[4] W18; led[5] U15; led[6] U14; led[7] V14; led[8] V13; led[9] V3; led[10] W3; led[11] U3; led[12] P3; led[13] N3; led[14] P1; led[15] L1",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 30-46",
+      "quote": "#set_property -dict { PACKAGE_PIN U16   IOSTANDARD LVCMOS33 } [get_ports {led[0]}] ... #set_property -dict { PACKAGE_PIN L1    IOSTANDARD LVCMOS33 } [get_ports {led[15]}]"
+    },
+    {
+      "id": "F84",
+      "claim": "The display is one four-digit common-anode seven-segment LED display, and both its digit enables AN0-AN3 and its segments CA-CG and DP are active low.",
+      "value": "4-digit common anode; AN0..3 and CA..CG, DP driven low when active; anodes driven through transistors",
+      "source": "reference-manual",
+      "locator": "Section 8.1 Seven-Segment Display, pages 15-16",
+      "quote": "The Basys 3 board contains one four-digit common anode seven-segment LED display. ... However, since the Basys 3 uses transistors to drive enough current into the common anode point, the anode enables are inverted. Therefore, both the AN0..3 and the CA..G/DP signals are driven low when active."
+    },
+    {
+      "id": "F85",
+      "claim": "In code the segments are seg[0]-seg[6] on W7, W6, U8, V8, U5, V5, U7, the decimal point dp on V7, and the digit enables an[0]-an[3] on U2, U4, V4, W4.",
+      "value": "seg[0] W7; seg[1] W6; seg[2] U8; seg[3] V8; seg[4] U5; seg[5] V5; seg[6] U7; dp V7; an[0] U2; an[1] U4; an[2] V4; an[3] W4",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 49-63",
+      "quote": "PACKAGE_PIN W7 ... {seg[0]} | W6 ... {seg[1]} | U8 ... {seg[2]} | V8 ... {seg[3]} | U5 ... {seg[4]} | V5 ... {seg[5]} | U7 ... {seg[6]} | V7 ... dp | U2 ... {an[0]} | U4 ... {an[1]} | V4 ... {an[2]} | W4 ... {an[3]}"
+    },
+    {
+      "id": "F86",
+      "claim": "The display DISP1 is listed as TOF-2481BE-N and KW4-281ASB; segments CA-CG and DP go through 100 ohm resistors and the four anodes through transistors Q1A, Q1B, Q2A, Q2B; on bank 34 CA is W7, CB W6, CC U8, CD V8, CE U5, CF V5, CG U7, DP V7, AN0 U2, AN1 U4, AN2 V4, AN3 W4.",
+      "value": "DISP1 'TOF-2481BE-N' and 'KW4-281ASB'; R80-R93 100 on segments; Q1A/Q1B/Q2A/Q2B with 2.2K base resistors on AN3..AN0; seg[0..6] = CA..CG",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 2 7 SEG, VGA, LEDs zone C1-D2; sheet 6 IC7C BANK 34",
+      "quote": "DISP1 | TOF-2481BE-N | 7 Segment Display | KW4-281ASB ... Q1A | Q1B | Q2A | Q2B ... IO_L13P_T2_MRCC_34 W7 CA | IO_L13N_T2_MRCC_34 W6 CB | IO_L14P_T2_SRCC_34 U8 CC | IO_L14N_T2_SRCC_34 V8 CD | IO_L16P_T2_34 U5 CE | IO_L16N_T2_34 V5 CF | IO_L19P_T3_34 U7 CG | IO_L19N_T3_VREF_34 V7 DP | IO_L9N_T1_DQS_34 U2 AN0 | IO_L11P_T1_SRCC_34 U4 AN1 | IO_L11N_T1_SRCC_34 V4 AN2 | IO_L12N_T1_MRCC_34 W4 AN3"
+    },
+    {
+      "id": "F87",
+      "claim": "The FPGA loads its design from USB-JTAG, the SPI flash, or a USB memory stick, chosen by mode jumper JP1; the DONE LED lights after a successful load and the PROG button clears the FPGA and reloads it.",
+      "value": "Modes: JTAG, SPI flash, USB stick; JP1 selects; DONE LED; PROG button resets configuration",
+      "source": "reference-manual",
+      "locator": "Section 2 FPGA Configuration, page 4, Figure 3",
+      "quote": "An on-board \"mode\" jumper (JP1) selects between the programming modes. ... Programming Mode JP1 SPI Flash JTAG USB ... After being successfully programmed, the FPGA will cause the \"DONE\" LED to illuminate. Pressing the \"PROG\" button at any time will reset the configuration memory in the FPGA."
+    },
+    {
+      "id": "F88",
+      "claim": "On the Rev D.1 schematic, JP1 is a 1x4 header with positions labelled Master SPI, JTAG and Slave Serial; the PROG button is BTNPROG 'PTA-142 Red Knob'; the DONE LED is LD19; CFGBVS (V11) is pulled to 3.3 V.",
+      "value": "JP1 1x4: 1 GND, 2 MODE2, 3 VCC3V3, 4 MODE1; legend 'Master SPI', 'JTAG', 'Slave Serial'; mode balls M0 V12, M1 W11, M2 U10; BTNPROG 'PTA-142 Red Knob' on PROG (V10); LD19 on DONE (U12); CFGBVS_0 V11 via R145 4.7K to VCC3V3",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 5 CONFIG, SPI FLASH (zones B2-C3 and D1)",
+      "quote": "1x4 | JP1 | Master SPI | JTAG | Slave Serial ... BTNPROG | PTA-142 Red Knob ... LD19 ... CFGBVS_0 V11 ... R145 4.7K VCC3V3 ... M0_0 V12 | M1_0 W11 | M2_0 U10"
+    },
+    {
+      "id": "F89",
+      "claim": "On the board JP1 is printed 'MODE' with positions 'QSPI', 'JTAG' and 'USB'; the red PROG button, the 'DONE' LED LD19, the 'BUSY' LED LD16 and the 'USB' socket J2 are labelled too.",
+      "value": "JP1 silk 'JP1', '1', 'MODE', 'QSPI' / 'JTAG' / 'USB' (top to bottom); 'PROG' under the red button; 'LD19' 'DONE'; 'LD16' 'BUSY'; 'J2' 'USB'",
+      "source": "photo-top",
+      "locator": "Upper right quarter, between the USB-A socket and JB",
+      "quote": "Silk read: 'JP1' '1' 'MODE' 'QSPI' 'JTAG' 'USB'; 'PROG'; 'LD19' 'DONE'; 'LD16' 'BUSY'; 'J2' 'USB'"
+    },
+    {
+      "id": "F90",
+      "claim": "In code the quad SPI flash data lines are D18, D19, G18, F18 and its chip select is K19; its clock pin CCLK cannot be placed directly.",
+      "value": "QspiDB[0] D18; QspiDB[1] D19; QspiDB[2] G18; QspiDB[3] F18; QspiCSn K19; CCLK via STARTUPE2",
+      "source": "master-xdc",
+      "locator": "Basys-3-Master.xdc lines 142-149",
+      "quote": "##Note that CCLK_0 cannot be placed in 7 series devices. You can access it using the | ##STARTUPE2 primitive. | ... D18 ... {QspiDB[0]} | D19 ... {QspiDB[1]} | G18 ... {QspiDB[2]} | F18 ... {QspiDB[3]} | K19 ... QspiCSn"
+    },
+    {
+      "id": "F91",
+      "claim": "The bottom of the board carries the flash IC8 (a Spansion chip on the photographed Rev C board), the oscillator IC9, both regulators IC10 and IC11 with inductors L1, L2, L3, and the display transistors Q1 and Q2; the bottom silk reads 'PB200-183' and 'REV C'.",
+      "value": "Underside parts: IC8 (16-pin SOIC marked 'SPANSION' 'FL032PIF'), empty IC6 footprint inside it, IC9, IC10 (marked 'LT'), IC11 (marked 'LTGDH'), L1 '1R5', L2 '2R2', L3, Q1, Q2, IC3, IC4, IC5; silk 'PB200-183', 'REV C'; four clear rubber feet at the corners",
+      "source": "photo-bottom",
+      "locator": "Whole image; IC8 left of centre, IC10/L1/L2 right of centre, IC9 lower middle",
+      "quote": "Silk read: 'IC8' 'IC6' 'IC9' 'IC10' 'IC11' 'L1' 'L2' 'L3' 'Q1' 'Q2' 'PB200-183' 'REV C'; IC8 marking '... FL032PIF ... SPANSION'"
+    },
+    {
+      "id": "F92",
+      "claim": "In Digilent's straight-on top photo the VGA socket J1 and USB-A socket J2 are on the top edge, the switch row along the bottom edge, Pmods JA and JXADC on the left edge and JB and JC on the right edge, with a mounting hole in each corner.",
+      "value": "Top edge: LD20/JP2, SW16, J4, J1 (VGA), J2 (USB-A), JP1, PROG. Left edge: JA (upper), JXADC (lower). Right edge: JB (upper), JC (lower). Bottom edge: SW15..SW0 left to right. Corners: 4 holes. FPGA IC7 at centre, IC1 FT2232HQ upper left, IC2 PIC24 right of centre, DISP1 left of centre.",
+      "source": "photo-top",
+      "locator": "Whole image (1000 x 685 px)",
+      "quote": "Read from the photo: 'JA' and 'JXADC' sockets at the left edge; 'JB' and 'JC' at the right edge; 'VGA' socket 'J1' and 'USB' socket 'J2' at the top edge; 'SW15' ... 'SW0' along the bottom"
+    },
+    {
+      "id": "F93",
+      "claim": "The manual's Figure 1 shows the board in the same orientation as the shop photo (VGA at the top) with 16 numbered callouts.",
+      "value": "Callouts: 1 Power good LED; 2 Pmod port(s); 3 Analog signal Pmod port (XADC); 4 Four digit 7-segment display; 5 Slide switches (16); 6 LEDs (16); 7 Pushbuttons (5); 8 FPGA programming done LED; 9 FPGA configuration reset button; 10 Programming mode jumper; 11 USB host connector; 12 VGA connector; 13 Shared UART/ JTAG USB port; 14 External power connector; 15 Power Switch; 16 Power Select Jumper",
+      "source": "reference-manual",
+      "locator": "Page 2, Figure 1 and Table 1",
+      "quote": "Figure 1. Basys 3 FPGA board with callouts. ... Callout Component Description ... 1 Power good LED 9 FPGA configuration reset button 2 Pmod port(s) 10 Programming mode jumper 3 Analog signal Pmod port (XADC) 11 USB host connector 4 Four digit 7-segment display 12 VGA connector 5 Slide switches (16) 13 Shared UART/ JTAG USB port 6 LEDs (16) 14 External power connector 7 Pushbuttons (5) 15 Power Switch 8 FPGA programming done LED 16 Power Select Jumper"
+    },
+    {
+      "id": "F94",
+      "claim": "The FPGA's absolute maximum ratings: I/O bank supply -0.5 to 3.6 V, I/O input voltage -0.4 V to VCCO + 0.55 V, junction temperature 125 C, storage -65 to 150 C.",
+      "value": "VCCO -0.5 to 3.6 V; VIN -0.4 V to VCCO + 0.55 V (3.85 V at VCCO = 3.3 V); Tj max 125 C; TSTG -65 to 150 C",
+      "source": "artix7-datasheet",
+      "locator": "Table 1 Absolute Maximum Ratings, pages 1-2",
+      "quote": "VCCO Output drivers supply voltage for HR I/O banks –0.5 3.6 V | VIN(2)(3)(4) I/O input voltage –0.4 VCCO +0.55 V | ... TSTG Storage temperature (ambient) –65 150 °C | ... Tj Maximum junction temperature(6) –+125°C"
+    },
+    {
+      "id": "F95",
+      "claim": "The FPGA's recommended operating conditions: I/O bank supply 1.14 to 3.465 V, I/O input voltage -0.20 V to VCCO + 0.20 V, and at most 10 mA through any one pin while its clamp diode is forward biased, with that clamp current not to exceed 200 mA in total per bank (note 8, attached to the clamp-current row only; it is not a budget for output drive current).",
+      "value": "VCCO 1.14-3.465 V; VIN -0.20 V to VCCO + 0.20 V (3.5 V at 3.3 V); IIN max 10 mA per pin when forward biasing the clamp diode; note 8 on the IIN row: 'A total of 200 mA per bank should not be exceeded' (clamp-diode current per bank, not output drive)",
+      "source": "artix7-datasheet",
+      "locator": "Table 2 Recommended Operating Conditions, page 2 (rows VCCO, VIN and IIN; the IIN row carries note marker (8)); Table 2 notes, page 3 (note 8)",
+      "quote": "VCCO(4)(5) Supply voltage for HR I/O banks 1.14 – 3.465 V | VIN(6) I/O input voltage –0.20 – VCCO +0.20 V | IIN(8) Maximum current through any pin in a powered or unpowered bank when forward biasing the clamp diode. –– 10mA | ... Notes: ... 8. A total of 200 mA per bank should not be exceeded."
+    },
+    {
+      "id": "F96",
+      "claim": "At LVCMOS33 an FPGA input reads low below 0.8 V and high above 2.0 V (up to 3.45 V), outputs are within 0.4 V of the rails, and drive strength can be set to 4, 8, 12 or 16 mA.",
+      "value": "VIL max 0.8 V; VIH min 2.000 V, max 3.450 V; VOL max 0.400 V; VOH min VCCO - 0.400 V; IOL/IOH Note 4: 4, 8, 12 or 16 mA",
+      "source": "artix7-datasheet",
+      "locator": "Table 8 SelectIO DC Input and Output Levels, row LVCMOS33, page 9; note 4, page 10",
+      "quote": "LVCMOS33 –0.300 0.8 2.000 3.450 0.400 VCCO –0.400 Note 4 Note 4 | 4. Supported drive strengths of 4, 8, 12, or 16 mA in HR I/O banks."
+    },
+    {
+      "id": "F97",
+      "claim": "A commercial-grade (C) Artix 7, like this board's XC7A35T-1CPG236C, is specified for a junction temperature of 0 to 85 C.",
+      "value": "Tj 0 to 85 C (commercial)",
+      "source": "artix7-datasheet",
+      "locator": "Table 2, Temperature, page 3",
+      "quote": "Junction temperature operating range for commercial (C) temperature devices 0 – 85 °C"
+    },
+    {
+      "id": "F98",
+      "claim": "Digilent's manual carries a plain copyright notice and no open licence.",
+      "value": "Copyright Digilent, Inc. All rights reserved.",
+      "source": "reference-manual",
+      "locator": "Footer of every page",
+      "quote": "Copyright Digilent, Inc. All rights reserved. Other product and company names mentioned may be trademarks of their respective owners."
+    },
+    {
+      "id": "F99",
+      "claim": "The Rev D.1 schematic carries only a copyright year in its title block and no licence (the C.0 file likewise reads 'Copyright 2014').",
+      "value": "'Copyright 2021' beside the Digilent logo; no licence text",
+      "source": "schematic-rev-d",
+      "locator": "Title block, every sheet",
+      "quote": "Copyright 2021"
+    },
+    {
+      "id": "F100",
+      "claim": "The master constraint file repository is MIT licensed.",
+      "value": "MIT License, Copyright (c) 2017 Digilent",
+      "source": "master-xdc",
+      "locator": "License.txt (repository root), lines 1-3",
+      "quote": "MIT License | Copyright (c) 2017 Digilent | Permission is hereby granted, free of charge, to any person obtaining a copy"
+    },
+    {
+      "id": "F101",
+      "claim": "The Vivado board files repository is MIT licensed.",
+      "value": "MIT License, Copyright (c) 2021 Digilent, Inc.",
+      "source": "vivado-board-files",
+      "locator": "License.txt (repository root); also the header comment of part0_pins.xml",
+      "quote": "MIT License | Copyright (c) 2021 Digilent, Inc. | Permission is hereby granted, free of charge, to any person obtaining a copy"
+    },
+    {
+      "id": "F102",
+      "claim": "The Artix 7 data sheet is copyright AMD, with no open licence.",
+      "value": "© Copyright 2011–2024 Advanced Micro Devices, Inc.",
+      "source": "artix7-datasheet",
+      "locator": "DS181 notice on the last page",
+      "quote": "© Copyright 2011–2024 Advanced Micro Devices, Inc. AMD, the AMD Arrow logo, Artix, ISE, Vivado, Zynq, and combinations thereof"
+    },
+    {
+      "id": "F103",
+      "claim": "The XADC user guide is copyright Xilinx, with no open licence.",
+      "value": "© Copyright 2011–2022 Xilinx, Inc.",
+      "source": "xadc-guide",
+      "locator": "UG480 notice on the last page",
+      "quote": "© Copyright 2011–2022 Xilinx, Inc. Xilinx, the Xilinx logo, Alveo, Artix, ISE, Kintex, Kria, Spartan, Versal, Virtex, Vitis, Vivado, Zynq,"
+    },
+    {
+      "id": "F104",
+      "claim": "Digilent lists the board's I/O as a USB-JTAG port, serial flash, a USB-UART bridge, 12-bit VGA output, a USB HID host, 16 user switches, 16 user LEDs, 5 user pushbuttons, a 4-digit 7-segment display and 4 Pmod ports, one of them dual-purpose for the XADC.",
+      "value": "USB-JTAG port; serial flash; USB-UART bridge; 12-bit VGA; USB HID host (mice, keyboards, memory sticks); 16 switches; 16 LEDs; 5 pushbuttons; 4-digit 7-segment display; 4 Pmod ports (3 standard 12-pin, 1 dual purpose XADC / standard)",
+      "source": "shop-page",
+      "locator": "Description tab, feature list (after the FPGA features)",
+      "quote": "Digilent USB-JTAG port for FPGA programming and communication | Serial Flash | USB-UART Bridge | 12-bit VGA output | USB HID Host for mice, keyboards and memory sticks | 16 user switches | 16 user LEDs | 5 user pushbuttons | 4-digit 7-segment display | 4 Pmod ports: 3 Standard 12-pin Pmod ports, 1 dual purpose XADC signal / standard Pmod port"
+    },
+    {
+      "id": "F105",
+      "claim": "Digilent's Vivado board files name the on-board parts as interfaces (16 Switches, 16 LEDs, 7 Segment Display anodes and segments, QSPI Flash, USB UART, Pmod connectors JA, JB, JC, JXADC), and their 89-pin list gives every ball exactly as the master constraint file does; it has no VGA or PS/2 entries.",
+      "value": "Components dip_switches_16bits '16 Switches', led_16bits '16 LEDs', seven_seg_led_an '7 Segment Display - Anodes', seven_seg_led_disp '7 Segment Display - Segments', qspi_flash 'QSPI Flash', usb_uart 'USB UART', ja/jb/jc/jxadc 'Pmod Connector ...'; part0_pins.xml index 0-88, all LVCMOS33; switch, LED, button, display, QSPI, UART and Pmod balls all equal to Basys-3-Master.xdc (checked pin by pin on 2026-11-25); VGA and PS/2 balls appear only in the XDC",
+      "source": "vivado-board-files",
+      "locator": "board.xml lines 741-778; part0_pins.xml lines 26-116",
+      "quote": "<component name=\"dip_switches_16bits\" display_name=\"16 Switches\" ... <component name=\"led_16bits\" display_name=\"16 LEDs\" ... <component name=\"seven_seg_led_an\" display_name=\"7 Segment Display - Anodes\" ... <component name=\"usb_uart\" display_name=\"USB UART\" ... <pin index=\"1\" name =\"dip_switches_16bits_tri_i_0\" iostandard=\"LVCMOS33\" loc=\"V17\"/> ... <pin index=\"37\" name =\"qspi_csn_i\" iostandard=\"LVCMOS33\" loc=\"K19\"/> ... <pin index=\"88\" name =\"JXADC10\" iostandard=\"LVCMOS33\" loc=\"N1\"/>"
+    },
+    {
+      "id": "F106",
+      "claim": "The Rev D.1 schematic lists four feet, F1 to F4; Digilent's bottom photo shows four clear rubber feet, one under each corner hole.",
+      "value": "F1, F2, F3, F4 'Foot' (sheet 1 parts strip); four clear domed feet at the corners in photo-bottom",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 1 PMOD, I/O, bottom left strip beside 'Digilent Inc.', 'CE', 'ROHS'",
+      "quote": "F1 Foot | F2 Foot | F3 Foot | F4 Foot"
+    },
+    {
+      "id": "F107",
+      "claim": "The shop page that publishes Digilent's product photos carries a plain copyright notice and no licence for them.",
+      "value": "'© 2026 Digilent' in the page footer; no licence text for the images",
+      "source": "shop-page",
+      "locator": "Page footer",
+      "quote": "© 2026 Digilent"
+    },
+    {
+      "id": "F108",
+      "claim": "Manual Figure 1 is a straight-on photo of a Rev C board stored upside down in the PDF; flipped top to bottom it shows the board as the page does, VGA socket at the top, with no callouts in the image itself.",
+      "value": "Page 2, embedded image xref 43, JPEG 1000 x 627, transform (390.32, 0, 0, -244.06, 111.39, 350.64) (negative vertical scale); after a top-to-bottom flip the text 'BASYS 3', 'JA', 'PROG' reads correctly and the layout matches photo-top. It is a different board from photo-top (FT2232HQ date code '1225-C' here, '1424-C' on photo-top).",
+      "source": "reference-manual",
+      "locator": "Page 2, Figure 1 (embedded image xref 43, read with pymupdf)",
+      "quote": "Figure 1. Basys 3 FPGA board with callouts."
+    },
+    {
+      "id": "F109",
+      "claim": "Measured on manual Figure 1, the board is a plain rectangle with square corners, about 119.2 mm by 69.7 mm (no Digilent document states a size).",
+      "value": "Flipped Figure 1, board edges at x 40.9 and 962.0 px, y 75.2 and 614.0 px (921.1 x 538.8 px); scale from the Pmod pitch: position 1 to position 6 of each Pmod row (5 x 2.54 mm = 12.7 mm, manual '100-mil') measures JA 98.12, JXADC 98.01, JB 97.92, JC 98.43 px, mean 98.12 px = 7.726 px/mm, spread -0.20 % to +0.32 %; size 119.22 x 69.74 mm, about +/-0.3 mm. Edges near parallel: top and bottom fitted slopes -0.12 and +0.07 px per 100 px.",
+      "source": "reference-manual",
+      "locator": "Page 2, Figure 1 embedded image, flipped top to bottom; measured 2026-11-25",
+      "quote": "Measured on the flipped Figure 1 image: board 921.1 x 538.8 px; Pmod 1-to-6 spans 98.12, 98.01, 97.92, 98.43 px = 12.7 mm each; 119.22 x 69.74 mm"
+    },
+    {
+      "id": "F110",
+      "claim": "Measured the same way on the shop top photo, the board is about 120.4 mm by 69.8 mm; this photo is slightly keystoned.",
+      "value": "Board edges (alpha) x 51.8 (mean; 50.9 at the top to 52.3 at the bottom) and 950.0 px, y 94.66 and 614.85 px (898.2 x 520.2 px); Pmod 1-to-6 spans JA 94.58, JXADC 94.13, JB 95.08, JC 95.04 px, mean 94.71 px = 7.457 px/mm, spread -0.61 % to +0.39 %; size 120.45 x 69.76 mm. Left sockets measure 0.74 % smaller than right ones and the bottom edge slopes 0.39 px per 100 px while the top edge is flat.",
+      "source": "photo-top",
+      "locator": "Whole image; measured 2026-11-25",
+      "quote": "Measured on photo-top: board 898.2 x 520.2 px; Pmod 1-to-6 spans 94.58, 94.13, 95.08, 95.04 px = 12.7 mm each; 120.45 x 69.76 mm"
+    },
+    {
+      "id": "F111",
+      "claim": "The bottom photo is straight-on (all four edges parallel) but, scaled by its own Pmod solder joints, gives a board about 121.2 mm by 71.3 mm, about 2.3 % taller than both top photos and 0.6 % to 1.7 % wider.",
+      "value": "Board edges (alpha) x 32.63 and 968.40 px, y 66.94 and 617.84 px (935.77 x 550.90 px), edge spread under 0.2 px; Pmod joint columns 1-to-6 spans 98.86, 98.46 (JB), 97.98, 97.96 (JC), 97.61, 97.60 (JA), 97.85, 98.14 (JXADC) px, mean 98.06 px = 7.721 px/mm; size 121.2 x 71.3 mm.",
+      "source": "photo-bottom",
+      "locator": "Whole image; measured 2026-11-25",
+      "quote": "Measured on photo-bottom: board 935.77 x 550.90 px; Pmod joint 1-to-6 spans 97.60 to 98.86 px = 12.7 mm; 121.2 x 71.3 mm"
+    },
+    {
+      "id": "F112",
+      "claim": "The board has four mounting holes, one near each corner, each about 3.5 mm across with its centre about 3.8 mm in from both edges (measured).",
+      "value": "Figure 1 (mm from the board's top-left corner as photographed, VGA edge at top): H1 (3.76, 3.78), H2 (115.52, 3.81), H3 (3.78, 65.98), H4 (115.64, 65.94); see-through opening 26.6 to 28.0 px = 3.4 to 3.6 mm. Photo-top cross-check: (3.54, 3.71), (116.76, 3.71), (3.61, 66.06), (116.73, 66.26); opening about 26 px = 3.5 mm.",
+      "source": "reference-manual",
+      "locator": "Page 2, Figure 1 (flipped): dark see-through discs at the four corners, pixel centres (69.97, 104.41), (933.43, 104.63), (70.10, 584.97), (934.32, 584.64)",
+      "quote": "Measured on the flipped Figure 1 image: four see-through holes, centres (69.97, 104.41), (933.43, 104.63), (70.10, 584.97), (934.32, 584.64) px, diameter about 27.5 px"
+    },
+    {
+      "id": "F113",
+      "claim": "On every Pmod, pins 1 to 6 sit in the footprint row farther from the board edge and pins 7 to 12 in the row nearer it; measured on Figure 1, pin 1 is at (10.0, 24.9) mm on JA, (10.1, 47.7) on JXADC, (109.5, 12.3) on JB and (109.4, 34.9) on JC from the board's top-left corner.",
+      "value": "Far row (pins 1-6, square pad at pin 1) about 10.0 mm from the left edge (JA, JXADC) and 9.8 mm from the right edge (JB, JC); near row (pins 7-12) 2.54 mm closer to the edge. JA and JXADC: pin 1 at the lower end, pin 6 12.7 mm above it (JA pin 6 (10.0, 12.3), JXADC pin 6 (10.1, 35.0)). JB and JC: pin 1 at the upper end, pin 6 12.7 mm below (JB pin 6 (109.5, 24.9), JC pin 6 (109.4, 47.7)). Accuracy about +/-0.3 mm. Photo-top cross-check: JA (9.9, 25.0), JXADC (10.0, 47.6), JB (110.4, 12.3), JC (110.3, 34.9).",
+      "source": "reference-manual",
+      "locator": "Page 2, Figure 1 (flipped): Pmod leg rows and pin-1 square pads, left and right edges",
+      "quote": "Measured on the flipped Figure 1 image: pin 1 at px (118.2, 267.8) JA, (118.9, 443.6) JXADC, (886.5, 170.3) JB, (886.3, 345.0) JC; leg rows 98.12 px from pin 1 to pin 6"
+    },
+    {
+      "id": "F114",
+      "claim": "J6 is a fitted two-pin header in one row parallel to the top edge, pin 1 (EXT) on the left and pin 2 (GND) 2.54 mm to its right, at about (18.2, 17.4) mm and (20.8, 17.4) mm from the board's top-left corner (measured).",
+      "value": "Figure 1: J6 body x 172-211 px, y 200-219 px; pin centres (181.75, 209.5) and (201.25, 209.5) px -> (18.23, 17.38) and (20.75, 17.38) mm. Photo-top cross-check (pin bases): (18.13, 17.41) and (20.66, 17.41) mm.",
+      "source": "reference-manual",
+      "locator": "Page 2, Figure 1 (flipped), left of the FT2232HQ, below SW16",
+      "quote": "Measured on the flipped Figure 1 image: J6 two-position body 172-211 px wide at y 200-219 px, silk 'EXT' left, 'GND' right"
+    },
+    {
+      "id": "F115",
+      "claim": "The VGA socket overhangs the top edge by about 8.5 mm, the micro-USB socket J4 by about 1.4 mm and the USB-A socket J2 by about 1.2 mm, and each Pmod body sticks out about 3 mm past the left or right edge (measured).",
+      "value": "Photo-top silhouette above the 94.66 px top edge: VGA 63.2 px (8.5 mm), J4 10.5 px (1.4 mm), J2 8.7 px (1.2 mm); Pmod bodies past the side edges: JA 20.8 px (2.8 mm), JXADC 21.3 px (2.9 mm), JB and JC 22.6 px (3.0 mm). Figure 1 (black background, socket bodies partly blue-grey) suggests up to 3.5 mm for the Pmods.",
+      "source": "photo-top",
+      "locator": "Silhouette (alpha) of the top, left and right edges; measured 2026-11-25",
+      "quote": "Measured on photo-top: top silhouette at y 31.3 (VGA), 84.0 (J4), 86.0 (J2) px against the 94.66 px board edge; side silhouette at x 30.4-31.1 and 972.6 px against edges 51.8 and 950.0 px"
+    },
+    {
+      "id": "F116",
+      "claim": "On the underside, seen in the bottom photo, IC8 (16-pin SOIC flash), the IC10 regulator between inductors L1 and L2, the IC11 regulator beside inductor L3, and the IC9 oscillator sit at these places (measured).",
+      "value": "Boxes in the unflipped bottom photo (px): IC8 body x 243.6-300.6, y 340.6-419.6 (legs to x 230.6-316.6, 8 per side on the photo's left and right); L1 x 709.5-750.8, y 263.3-305.8; IC10 x 753.0-799.5, y 268.3-300.8 (with pads); L2 x 809.5-849.5, y 263.0-305.8; IC11 body x 403-426, y 431-453 (legs on left and right to x 396-434.5); L3 x 453.0-484.5, y 423.5-456.0; IC9 x 565-593, y 420.0-444.5. Normalised by the photo's board box and mirrored into the top view, on a 119.22 x 69.74 mm board: IC8 centre (88.7, 39.6), L1 (30.4, 27.5), IC10 (24.5, 27.5), L2 (17.7, 27.5), IC11 (70.6, 47.5), L3 (63.7, 47.2), IC9 (49.6, 46.3) mm from the top-left corner of the top view.",
+      "source": "photo-bottom",
+      "locator": "Upper right (L1, IC10, L2), left of centre (IC8), lower middle (IC11, L3, IC9)",
+      "quote": "Read on photo-bottom: silk 'IC8' 'IC6' under the SOIC marked 'SPANSION' 'FL032PIF'; 'L1' 'IC10' 'L2' left to right; 'IC11' 'L3' 'IC9' along the lower middle"
+    },
+    {
+      "id": "F117",
+      "claim": "J6 is two upright male pins on a black plastic base, JP2 is a three-pin upright header with a blue jumper on two of its pins, and the tallest parts are the VGA socket, the USB-A socket, the four Pmod sockets (openings facing out past the side edges), the power switch SW16 and the 16 slide switches.",
+      "value": "J6 style male-up (two straight bare pins); JP2 one pin bare beside the jumper; Pmod openings on the outer face of each socket; heights are not measurable from this angled view",
+      "source": "photo-oblique",
+      "locator": "Upper left (J6, JP2, SW16), left and right edges (Pmods), top edge (VGA, J2)",
+      "quote": "Read on photo-oblique: two bare upright pins above 'EXT' / 'GND' / '5V Only!'; blue jumper on 'JP2' with a third pin showing; Pmod socket openings facing outward at 'JA', 'JXADC', 'JB', 'JC'"
+    },
+    {
+      "id": "F118",
+      "claim": "On this board the FPGA's PUDC_B pin (ball E18) is pulled up to 3.3 V through R137 (1 kΩ), and the pull-down R138 beside it is not fitted, so PUDC_B is held high.",
+      "value": "E18 IO_L3P_T0_DQS_PUDC_B_14 <- R137 1K <- VCC3V3; R138 1K to GND marked 'No Load'",
+      "source": "schematic-rev-d",
+      "locator": "Sheet 5 CONFIG, SPI FLASH, zone B1: R137, R138 and IC7F ball E18",
+      "quote": "VCC3V3 | R137 1K | R138 1K No Load | GND | E18 IO_L3P_T0_DQS_PUDC_B_14"
+    },
+    {
+      "id": "F119",
+      "claim": "With PUDC_B high, as on this board (F118), the FPGA's internal pull-ups are off on every SelectIO pin after power-up and during configuration, and while configuration memory is cleared (at power-up and after PROG) the I/Os are held high-impedance until, by default, the startup sequence activates them one step after it releases DONE; so a Pmod signal pin is neither driven nor pulled until the design is loaded.",
+      "value": "PUDC_B High -> internal pull-ups disabled on each SelectIO pin after power-up and during configuration; I/Os High-Z through GTS during initialization; default startup: phase 4 release DONE, phase 5 negate GTS (I/O active)",
+      "source": "config-guide",
+      "locator": "Chapter 2, Table 2-4 Configuration Pin Definitions, row PUDC_B, page 22; Chapter 5, 'Clear Configuration Memory (Step 2, Initialization)', page 81; Table 5-11 Default Sequence of Startup Events, page 85",
+      "quote": "Active-Low PUDC_B input enables internal pull-up resistors on the SelectIO pins after power-up and during configuration. • When PUDC_B is Low, internal pull-up resistors are enabled on each SelectIO pin. • When PUDC_B is High, internal pull-up resistors are disabled on each SelectIO pin. | Configuration memory is cleared sequentially any time the device is powered up, after the PROGRAM_B pin is pulsed Low, ... During this time, with the exception of a few configuration output pins, the I/Os are placed in a High-Z state through the use of the global three-state (GTS) and will have an internal pull-up if PUDC_B is low. | Table 5-11: Default Sequence of Startup Events ... 4 Release DONE pin | 5 Negate GTS, activating I/O"
+    },
+    {
+      "id": "F120",
+      "claim": "AMD states that stresses beyond the FPGA's absolute maximum ratings, which include an I/O input above VCCO + 0.55 V (3.85 V on a 3.3 V bank, F94), might cause permanent damage to the device, and that long exposure at the absolute maximum might affect its reliability.",
+      "value": "Table 1 note 1: beyond absolute maximum -> might cause permanent damage; functional operation beyond the operating conditions not implied; extended exposure at absolute maximum might affect reliability",
+      "source": "artix7-datasheet",
+      "locator": "Table 1 Absolute Maximum Ratings, note 1, page 2",
+      "quote": "1. Stresses beyond those listed under Absolute Maximum Ratings might cause permanent damage to the device. These are stress ratings only, and functional operation of the device at these or any other conditions beyond those listed under Operating Conditions is not implied. Exposure to Absolute Maximum Ratings conditions for extended periods of time might affect device reliability."
+    },
+    {
+      "id": "F121",
+      "claim": "Tying VREFP and VREFN to the XADC ground, as this board does (F56), selects the XADC's on-chip reference instead of an external 1.25 V reference, and AMD says the on-chip reference's reduced accuracy lowers the XADC's measurement performance, so JXADC readings use the less accurate reference.",
+      "value": "External reference: 1.25 V ± 0.2% between VREFP and VREFN (typical usage); VREFP and VREFN to ADCGND -> on-chip reference, reduced accuracy",
+      "source": "xadc-guide",
+      "locator": "Chapter 6 Application Guidelines, 'Reference Inputs (VREFP and VREFN)', page 64",
+      "quote": "For typical usage, the reference voltage between VREFP and VREFN should be maintained at 1.25V ± 0.2% using an external reference IC. ... The XADC also has an on-chip reference option which is selected by connecting VREFP and VREFN to ADCGND as shown in Figure 6-1. Due to reduced accuracy, the on-chip reference does impact the measurement performance of the XADC as explained previously."
+    },
+    {
+      "id": "F122",
+      "claim": "JTAG programming over the PROG micro-USB port (J4) works any time the board is powered, whatever JP1 is set to, and overwrites any design already loaded; JP1 only chooses where the FPGA loads its design from at power-on or after PROG, and its JTAG setting stops it loading from any other source until JTAG programming happens.",
+      "value": "JTAG over J4: any time after power-on, regardless of JP1; overwrites the current configuration; JP1 selects the source tried at power-on and after PROG; JP1 = JTAG blocks other sources",
+      "source": "reference-manual",
+      "locator": "Section 2.1 JTAG Programming, page 5; section 2 FPGA Configuration, page 4",
+      "quote": "You can perform JTAG programming any time after the Basys 3 has been powered on regardless of what the mode jumper (JP1) is set to. If the FPGA is already configured, then the existing configuration is overwritten with the bitstream being transmitted over JTAG. Setting the mode jumper to the JTAG setting (seen in Fig. 3) is useful to prevent the FPGA from being configured from any other bitstream source until a JTAG programming occurs. | Pressing the \"PROG\" button at any time will reset the configuration memory in the FPGA. After being reset, the FPGA will immediately attempt to reprogram itself from whatever method has been selected by the programming mode jumper."
+    },
+    {
+      "id": "F123",
+      "claim": "The FPGA keeps its design in SRAM cells, so a design loaded over JTAG is lost when board power is removed or PROG is pressed, while a design written to the SPI flash stays there through power cycles until it is overwritten and loads again at power-on or after PROG when JP1 selects the flash.",
+      "value": "Configuration in SRAM: erased by power removal, PROG, or a new JTAG load; flash contents kept across power cycles, loaded at power-on or reset per JP1",
+      "source": "reference-manual",
+      "locator": "Section 2 FPGA Configuration, page 4; section 2.2, page 5 (about programming the flash, though the PDF heads it 'JTAG Programming' a second time)",
+      "quote": "Bitstreams are stored in SRAM-based memory cells within the FPGA. This data defines the FPGA's logic functions and circuit connections, and it remains valid until it is erased by removing board power, by pressing the reset button attached to the PROG input, or by writing a new configuration file using the JTAG port. | After the flash device has been programmed, it can automatically configure the FPGA at a subsequent power-on or reset event as determined by the mode jumper setting (see Fig. 3). Programming files stored in the flash device will remain until they are overwritten, regardless of power-cycle events."
+    }
+  ],
+  "conflictsBetweenSources": [
+    "Revision labels disagree. master-xdc line 1: 'for the Basys3 rev B board'; reference-manual page 1: 'This manual applies to the Basys 3 rev. C' (revised July 10, 2019); vivado-board-files board.xml: '<revision id=\"0\">C.0</revision>'; schematic-rev-c title blocks 'C.0' 5/21/2014; schematic-rev-d title blocks 'D.1' 2/5/2021; photo-top/photo-bottom file names 'Basys3-Rev.C-...' and bottom silk 'REV C'. The page models Rev D, because the recipe's Boards table says to model the schematic Digilent links today (shop-page Quick Links -> basys-3-sch-public-rev-d.pdf). A token-by-token text diff of every published sheet of schematic-rev-d against schematic-rev-c finds only the dates, revision letters and one part number changed (sheet 5 IC8: 'S25FL032P0XMFI00' in C.0, 'MX25L3233FMI-08G' in D.1), so the Rev C photos stand for the Rev D layout as far as Digilent publishes; no Rev D photo exists on the shop page.",
+    "Flash part. reference-manual section 3 p6: boards carry either Spansion 'S25FL032' or Macronix 'MX25L3233FMI-08G'. schematic-rev-d sheet 5: IC8 'MX25L3233FMI-08G' (SOIC16) fitted and IC6 'S25FL032P0XNFI00' (MLP8) 'No Load'. schematic-rev-c sheet 5: IC8 'S25FL032P0XMFI00' and IC6 'No Load'. photo-bottom (a Rev C board) shows a 16-pin SOIC marked 'SPANSION' at IC8. The page follows recipe Pitfall 5 (the flash part names both) with the part number of the revision modelled from schematic-rev-d (README rule 3, part numbers: schematic of the revision modelled beats prose): MX25L3233FMI-08G at IC8, with Spansion S25FL032P on earlier boards.",
+    "Power-select jumper name. reference-manual p2: 'Jumper JP3 (near the power switch) determines which source is used.'; reference-manual p3 text and Figure 2: 'setting jumper JP2 to \"EXT\"' and 'JP2'; schematic-rev-d sheet 8: 'JP2'; photo-top silk: 'JP2'. The page uses JP2 (recipe Pitfall 8: the designator on schematic D.1).",
+    "1.0 V rail maximum current. reference-manual Table 2 p3: '1.0V FPGA Core IC10: LTC3633 2A/ 0.2 to 1.3A'; schematic-rev-d sheet 8 labels the LTC3633 output '1A VCC1V0', and the manual's own Figure 2 (p3) shows '1A' and '2A' on the two LTC3633 outputs. The page follows 1 A (README rule 3, limits: the safer value wins).",
+    "External supply minimum. reference-manual p3: a supply on J6 'must deliver 4.5VDC to 5.5VDC and at least 1A'; same page for a battery pack: 'if the USB Host function (J2) is used, at least 4.6V needs to be provided. In other cases, the minimum voltage is 3.6V.' The limits table follows 4.5 V to 5.5 V (README rule 3, limits: the narrower range wins); the battery minimums go in text only.",
+    "J5 external JTAG header. reference-manual p5: an external programmer is 'attached to port J5 (located below port JA)'. schematic-rev-d sheet 5 and schematic-rev-c sheet 5 both mark J5 '1x6 ... No Load'; photo-bottom shows bare holes under JA, photo-top shows no header. The page does not draw J5 as a header (recipe step 10: header only if the photo shows it fitted; README section 4: footprints the maker leaves empty are left out).",
+    "JP1 position names. photo-top silk: 'QSPI' / 'JTAG' / 'USB' under 'MODE'; reference-manual Figure 3 p4: 'SPI Flash' / 'JTAG' / 'USB'; schematic-rev-d sheet 5 legend: 'Master SPI' / 'JTAG' / 'Slave Serial' (1x4 header). All three name the same three positions in the same order. The recipe ranks nothing; README rule 3 'anything else: the newer dated document' makes schematic-rev-d (2021) the name source, but the builder should show the printed 'QSPI / JTAG / USB' as `printed` text, since that is what a beginner reads on the board.",
+    "Table 6 heading. reference-manual Table 6 p17 heads the fourth column 'Pmod XDAC'; reference-manual 9.1, master-xdc ('Pmod Header JXADC'), schematic-rev-d sheet 1 ('JXADC'), vivado-board-files ('Connector JXADC') and photo-top silk ('JXADC') all say JXADC. The page uses JXADC (README rule 3 'anything else': newer dated document, schematic-rev-d).",
+    "UART signal names point opposite ways. master-xdc: 'RsRx' = B18, 'RsTx' = A18 (named from the FPGA); vivado-board-files: 'usb_uart_rxd' B18, 'usb_uart_txd' A18; schematic-rev-d sheet 6: B18 'UART_TXD_IN', A18 'UART_RXD_OUT' (named from the computer, as reference-manual p7 explains: 'Signal names that imply direction are from the point-of-view of the DTE (Data Terminal Equipment), in this case the PC'). The balls agree; the page follows the XDC names for code (README rule 3: pin numbers from the maker's code).",
+    "Vivado button interface naming. vivado-board-files board.xml calls the interface 'push_buttons_4bits' ('4 Push Buttons', four pins T18, W19, T17, U17) while its pins are named 'push_buttons_5bits_tri_i_0'..'_3' and the connection 'part0_push_buttons_5bits'; BTNC (U18) is the separate 'reset' interface. reference-manual and master-xdc give five buttons. No conflict in balls; the page lists five buttons (master-xdc) and says BTNC is the reset in Vivado's board flow.",
+    "HTML reference manual not read. shop-page links https://digilent.com/reference/programmable-logic/basys-3/reference-manual, which the recipe forbids opening (403 to scripts, Pitfall 3). It may be newer than the 2019 PDF; every manual fact here comes from the PDF.",
+    "Board size from three Digilent photos. reference-manual Figure 1 (flipped, Pmod-pitch scale 7.726 px/mm): 119.22 x 69.74 mm; photo-top (7.457 px/mm): 120.45 x 69.76 mm; photo-bottom (its own Pmod joints, 7.721 px/mm): 121.2 x 71.3 mm. Heights of the two top photos agree to 0.02 mm; their widths differ by 1.2 mm (1.0 %), more than the Pmod-spread accuracy of either photo (+/-0.3 % and +/-0.5 %). The recipe ranks the two top photos equally and says only that they must agree. The page follows Figure 1 because it is the more straight-on of the two by the recipe's own test ('Straight-on means the board edges are parallel in the picture'): Figure 1's top and bottom edges slope -0.12 and +0.07 px per 100 px and its left and right Pmods measure within about 0.1 % of each other, while photo-top's bottom edge slopes 0.39 px per 100 px against a flat top edge and its right Pmods measure 0.74 % larger than its left ones. The page labels the size 'measured' and gives it as about 119 mm by 70 mm. Figure 1 shows no revision mark (the manual says it applies to rev. C; its FT2232HQ date code 1225 is older than photo-top's 1424), while photo-top and photo-bottom are named Rev.C and photo-bottom prints 'REV C'; the layouts match part for part. photo-bottom is used only to place underside parts, normalised by its own board box."
+  ],
+  "alsoWorthKnowing": [
+    "Only the Pmod pins are free for a design: every other FPGA ball on the board is wired to a switch, LED, button, the display, VGA, UART, PS/2 or flash (master-xdc sections; schematic-rev-d sheet 6).",
+    "Every pin line in Basys-3-Master.xdc is commented out with '#'; the file's own instructions say to 'uncomment the lines corresponding to used pins' and 'rename the used ports' (master-xdc lines 2-4). Only the configuration lines 153-159 are active.",
+    "JA's balls are bank 35 pins with auxiliary analog names (AD4, AD5, AD12, AD13 in schematic-rev-d sheet 6), but Digilent wires them as digital lines with 200 ohm resistors and calls only JXADC analog (reference-manual 9.1). Per the recipe, only JXADC pins get the analog-in tag.",
+    "Several JB and JC balls are clock-capable inputs (names containing MRCC or SRCC: JB2 A16, JB3 B15, JB4 B16, JB8 A17, JB9 C15, JB10 C16, and all eight JC balls; schematic-rev-d sheet 6).",
+    "No Pmod ball is an FPGA configuration pin: none of their pin names carries a configuration function (schematic-rev-d sheet 6, compare bank 14 configuration pins D00-D31, A00-A15, FCS_B on sheet 5).",
+    "Each Pmod signal line also has a diode to ground in a four-diode array (D1-D8 on schematic-rev-d sheet 1; D9 on the J5 lines, sheet 5). The schematic gives no part number.",
+    "JXADC pairs: pin 1 with pin 7 (AD6), pin 2 with pin 8 (AD14), pin 3 with pin 9 (AD7), pin 4 with pin 10 (AD15) (schematic-rev-d sheets 1 and 6).",
+    "The board can also be programmed from a FAT32 USB stick holding a single .bit file in its root, with JP1 set to USB, then PROG or power-cycle (reference-manual 2.3 p5).",
+    "A self-test design ships in the flash: switches light their LEDs, the display counts, buttons blank digits, BTNC resets, a mouse moves a pointer on VGA, and the UART prints a message at 9600 baud, 8 data bits, 1 stop bit, no parity (reference-manual section 10 p19).",
+    "An Artix-7 35T bitstream is typically 17,536,096 bits; a configuration file needs just over 2 MB of the flash, leaving about 48% for user data (reference-manual p4 and p6).",
+    "The Micro-B USB cable is not included; the box holds the board in a cardboard box with foam (shop-page feature list: 'Micro-B USB cable not included'; 'What's included').",
+    "Test points W1 (VCC3V3), W2 (VCC1V8), W3 (VCC1V0) are on schematic-rev-d sheet 8 and visible as gold rings on photo-bottom near L1/L2.",
+    "VGA timing example for 640 x 480 at 60 Hz with a 25 MHz pixel clock is in reference-manual section 7.1, Figure 14 (p14).",
+    "USB HID: a mouse or keyboard sends 'self-test passed' (0xAA) on connection; a mouse sends ID 0x00 after it (reference-manual 6.1 p8-9).",
+    "Display refresh: drive all four digits once every 1 to 16 ms (about 1 kHz to 60 Hz); flicker shows near 45 Hz (reference-manual 8.1 p16).",
+    "The shop page says the board is supported by the free Standard edition of AMD Vivado, and that AMD tools are not available in some countries (shop-page description).",
+    "The four corner holes are covered on the underside by clear rubber feet in photo-bottom.",
+    "The bare J5 (external JTAG) and J3 (PIC24 programming) footprints sit under the overhanging JA and JB socket bodies, so they are hidden in the top photos and visible only from below (photo-bottom; schematic-rev-d sheets 3 and 5).",
+    "The Vivado board files offer BTNC only as a 'Reset Signal (BTNC)' and the other four buttons as 'push_buttons_4bits'; they have no VGA or PS/2 interface, so a Vivado block design that wants those uses the XDC names (vivado-board-files board.xml; master-xdc)."
+  ],
+  "leftOut": [
+    "Board size (length and width): no Digilent source states it (shop-page, reference-manual, both schematics checked; the shop page's product data has 'weight':null and no dimensions). It is measured from reference-manual Figure 1 (fact F109) and labelled measured; photo-top and photo-bottom give slightly different numbers (see conflicts).",
+    "Board thickness: no source states it; README section 4 says use 1.6 mm labelled as an estimate.",
+    "Mounting hole diameter and positions: no source states them; the four corner holes are measured from reference-manual Figure 1 (fact F112).",
+    "Part heights and body sizes: no Digilent document gives any; no part maker's datasheet was opened for them. Estimates, labelled.",
+    "Current per Pmod signal pin and total current for all Pmod signal pins: Not specified by Digilent. Only FPGA-level numbers exist (artix7-datasheet: LVCMOS33 drive settings 4/8/12/16 mA, 10 mA clamp current, 200 mA per bank total for that clamp current (note 8, F95), which is not a drive budget). The board's 200 ohm series resistors also limit current, but Digilent gives no figure.",
+    "Whether Pmod pins tolerate 5 V: Not specified by Digilent. The FPGA's absolute maximum at the ball is VCCO + 0.55 V (artix7-datasheet Table 1); the board adds 200 ohm resistors and diode arrays in front of the ball, and no Digilent document says what that allows. AMD says stresses beyond the absolute maximum might cause permanent damage (F120), but that is at the FPGA ball.",
+    "Current available from the USB port J4: Digilent says only that 'The USB port can deliver enough power for the vast majority of designs' (reference-manual p3), with no number.",
+    "Wireless: no Digilent document mentions any radio, and no radio part appears on the schematic; there is no sentence to quote saying 'none'.",
+    "Board operating temperature: Not specified by Digilent; only the FPGA's commercial junction range 0-85 C (artix7-datasheet Table 2).",
+    "Part numbers for the micro-USB socket J4, USB-A socket J2, slide switches, power switch SW16, the Pmod sockets, the LEDs and the Pmod diode arrays: not given in any opened source (J2 is only 'USB A'; buttons are only 'PTA-142').",
+    "Part numbers of IC3, IC4, IC5 (visible on photo-bottom) and the whole USB PROG/UART circuit: schematic-rev-d sheet 4 is published blank; only the FT2232HQ is named (reference-manual section 5 and its package marking on photo-top).",
+    "Which of the two display part numbers (TOF-2481BE-N or KW4-281ASB) a given board carries: schematic-rev-d lists both without saying.",
+    "Processor core: Digilent's documents give the FPGA's resources as logic cells, block RAM, DSP slices and clock tiles (shop-page) and name no CPU core for user designs; no sentence says there is none, so the page fills no 'core' value.",
+    "External RAM: none appears on schematic-rev-d and no Digilent document mentions one, but no sentence states that there is none; memory on the page is the FPGA's 1,800 Kbits of block RAM and the 32 Mbit flash only.",
+    "Exact row spacing of the Pmod footprint: Digilent states only '100-mil female connectors that mate with standard 2x6 pin headers' (reference-manual section 9); the 2.54 mm between the two footprint rows is the 100-mil pitch, and the photos agree within their accuracy, but no document dimensions the footprint."
+  ],
+  "notesForBuilder": [
+    "RESOLVED (--top): the coordinator ruled on 2026-11-25 that table.py runs with --top up (the VGA/USB edge, top of Digilent's Figure 1, becomes -x). The recipe's 'edge with the Pmod sockets' cannot be used: the Pmods sit on two opposite edges. With --top up the Pmod rows run along x; JA and JXADC are on the +z side, JB and JC on the -z side.",
+    "Manual Figure 1 trap: the embedded JPEG (xref 43, 1000 x 627) is stored upside down; the PDF flips it with transform (390.32, 0, 0, -244.06, ...). Extract it with pymupdf as recipe step 14 says, then flip it top to bottom (PIL ImageOps.flip) before measuring: unflipped, the board is vertically mirrored. After the flip, text reads correctly and the layout matches photo-top. The callout numbers are page drawings, not part of the image.",
+    "photo-top and the flipped Figure 1 are two different photographs (FT2232HQ date codes '1424-C' and '1225-C', different FPGA lot markings), so they serve as the two independent photos for the size check. They agree on height (69.74 and 69.76 mm) and differ on width (119.22 and 120.45 mm): see the conflict entry. Measure positions on Figure 1 unless the coordinator prefers photo-top because it is the one explicitly named Rev C (then use --board 120.45 69.76, scale 7.457 px/mm, origin (51.8, 94.66) px).",
+    "Geometry file: reference-manual Figure 1, https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys3_rm.pdf, page 2, embedded JPEG xref 43 (1000 x 627), flipped top to bottom. Readings in mm from the board's top-left corner as the flipped image shows it: mm = (px - origin) / 7.726, origin (40.9, 75.2) px. Tool: python3 -I tools/positions/table.py readings.csv --board 119.22 69.74 --top up --y down. Scale fixed by the Pmod pitch: 12.7 mm between positions 1 and 6 of a row = 98.12 px mean (JA 98.12, JXADC 98.01, JB 97.92, JC 98.43), accuracy about +/-0.3 %. Read silk text from photo-top, which is sharper (PNG).",
+    "Parts on the underside (coordinator ruling 2026-11-25: measure them from the bottom photo, face bottom, labelled measured): IC8 flash (16-pin SOIC), IC9 100 MHz oscillator, IC10 LTC3633, IC11 LTC3621, L1-L3. photo-bottom is the underside seen from below, so it is left-right reversed against the top view (VGA stays at the top; J5's bare holes, under JA, appear on the right). Do not use its own Pmod scale (it gives a board 2 % taller than both top photos). Instead mirror it left to right (PIL ImageOps.mirror) and place each reading by its fraction of the photo's board box: board edges in the unmirrored photo x 32.63 and 968.40 px, y 66.94 and 617.84 px, so top-view x_mm = (968.40 - x_px) / 935.77 * 119.22 and y_mm = (y_px - 66.94) / 550.90 * 69.74. Rows go into the same readings.csv with layer 'bottom'. Fact F116 lists the boxes read on 2026-11-25 and the resulting centres as a cross-check.",
+    "Headers to draw: JA, JB, JC, JXADC (female-side, rows 2, by-row) and J6 (two upright male pins, fitted on both Digilent photos: style male-up). J6 pin 1 = 'EXT' (schematic net VEXT; silk 'EXT' beside the left pin as photographed), pin 2 = 'GND' (silk 'GND', right pin); silk also prints '5V Only!'. J5 (JTAG) and J3 (PIC24 programming) are bare footprints: not headers, not drawn.",
+    "Pmod pin 1 on photo-top: JA and JXADC (left edge) have pin 1 at the lower end of the row (square pad, '1'); JB and JC (right edge) at the upper end. Each leg runs from the socket to the hole farther from the edge, which fits the coordinator's Answer 3 (pins 1-6 on the row farther from the edge).",
+    "Pmod pin entries: pins 1-4 and 7-10 are `digital` (JXADC ones `digital` with tag analog-in, per recipe), name from Table 6 (JA1 ... JXADC10), code = the ball (J1 ...), functions = the XDC port (JA[0] ...). Pins 5 and 11 `ground` (name 'GND', printed 'GND'), 6 and 12 `power` (manual Figure 20 calls them 'VCC', reference-manual section 9 '3.3V VCC'; printed '3V3'). The silk prints one '3V3' and one 'GND' per socket beside the 6/12 and 5/11 pair; signal pins carry no printed name. No pin gets `buses`.",
+    "JXADC mapping: the XDC 'Sch name' for JXADC is the FPGA-side net XA1_P..XA4_N, not a pin number. Map through Table 6 / part0_pins.xml: pin1 J3 JXADC[0], pin2 L3 JXADC[1], pin3 M2 JXADC[2], pin4 N2 JXADC[3], pin7 K3 JXADC[4], pin8 M3 JXADC[5], pin9 M1 JXADC[6], pin10 N1 JXADC[7]. Never map by index for JA/JB/JC either: JA[4] is pin 7.",
+    "Series resistors: 200 ohm on JA, JB, JC signal lines only (R1-R24, sheet 1); JXADC lines have 100 ohm (R154-R161, sheet 6) with C33-C36 1 nF not fitted. Do not write '200 ohm on every Pmod pin'.",
+    "JXADC careful warning (recipe): coupled analog routing and the filter footprints 'might limit the data speeds when used for digital signals' (reference-manual 9.1); this is the `limited` explanation if the tag is used. Analog input range: 0-1 V unipolar between the pair (xadc-guide p23; artix7-datasheet Table 65).",
+    "Limits: board rows from reference-manual (external supply 4.5-5.5 V, at least 1 A; battery max 5.5 V; Pmod VCC/GND up to 1 A; 3.3 V rail 2 A; 1.0 V rail 1 A per the conflict rule). Chip rows from artix7-datasheet (VCCO abs max 3.6 V, VIN abs max VCCO + 0.55 V, recommended VIN up to VCCO + 0.20 V, clamp current 10 mA). The '200 mA per bank' is note 8 attached to IIN (clamp current) in Table 2; quote it with that context, not as an output-current budget. Per-pin drive and totals: 'Not specified by Digilent'.",
+    "The manual's 'up to 1A' for Pmod VCC and GND does not say whether it is per port or for all ports together; quote it as written.",
+    "Section numbers in the manual: FT2232HQ is section 5 (p7), the PIC24 USB host is section 6 (p7-8). The recipe's table cites section 6 for FT2232HQ.",
+    "Flash part: MX25L3233FMI-08G at IC8 on Rev D (16-pin SOIC on the underside, so `chip-soic` with face bottom); say earlier boards carry Spansion S25FL032P. The empty MLP8 footprint IC6 sits inside IC8's footprint.",
+    "Parts the recipe's list misses: the red PROG button (BTNPROG, silk 'PROG'), status LEDs LD16 'BUSY', LD17 'RX', LD18 'TX' (separate from the 16 user LEDs, DONE LD19 and power LD20).",
+    "Display: seg[0]..seg[6] are CA..CG (W7, W6, U8, V8, U5, V5, U7), dp V7, an[0]..an[3] U2, U4, V4, W4; all active low (reference-manual 8.1). LEDs active high; buttons active high; BTNC is 'reset' in the Vivado board flow.",
+    "Licence: reference-manual and schematics carry no open licence ('All rights reserved' in the manual footer, 'Copyright 2021'/'Copyright 2014' in schematic title blocks); photos have no licence statement. Link only, copy nothing. digilent-xdc MIT 2017; vivado-boards MIT 2021; AMD documents copyright AMD/Xilinx.",
+    "Check run (2026-11-25), table.py on Figure 1 readings with --board 119.22 69.74 --top up --y down, no warnings: holes H1 (-31.09, 55.85), H2 (-31.06, -55.91), H3 (31.11, 55.83), H4 (31.07, -56.03); JA pin 1 (-9.94, 49.60), pin 6 (-22.61, 49.60); JXADC pin 1 (12.81, 49.51), pin 6 (0.12, 49.51); JB pin 1 (-22.56, -49.84), pin 6 (-9.97, -49.84); JC pin 1 (0.05, -49.81), pin 6 (12.79, -49.81); J6 pin 1 (-17.49, 41.38), pin 2 (-17.49, 38.86) (x, z in mm). So JA and JXADC count toward -x (step -1 along x), JB and JC toward +x; pins 7-12 are 2.54 mm nearer the board edge: +z for JA and JXADC, -z for JB and JC. table.py prints no 'holes' for a CSV: put H1-H4 in readings.csv as rows and copy their x, z into board.json holes with d 3.5 (measured). Mirror check after the first render: JA and JXADC on the left with pin 1 at their lower end, J4 micro-USB on the top edge left of the VGA socket, as in Figure 1.",
+    "Pmod pin entries, all four headers, in Digilent's numbering (name / code / functions): JA1 J1 JA[0], JA2 L2 JA[1], JA3 J2 JA[2], JA4 G2 JA[3], 5 GND, 6 VCC, JA7 H1 JA[4], JA8 K2 JA[5], JA9 H2 JA[6], JA10 G3 JA[7], 11 GND, 12 VCC; JB1 A14 JB[0], JB2 A16 JB[1], JB3 B15 JB[2], JB4 B16 JB[3], JB7 A15 JB[4], JB8 A17 JB[5], JB9 C15 JB[6], JB10 C16 JB[7]; JC1 K17 JC[0], JC2 M18 JC[1], JC3 N17 JC[2], JC4 P18 JC[3], JC7 L17 JC[4], JC8 M19 JC[5], JC9 P17 JC[6], JC10 R18 JC[7]; JXADC1 J3 JXADC[0], JXADC2 L3 JXADC[1], JXADC3 M2 JXADC[2], JXADC4 N2 JXADC[3], JXADC7 K3 JXADC[4], JXADC8 M3 JXADC[5], JXADC9 M1 JXADC[6], JXADC10 N1 JXADC[7]; pins 5 and 11 GND, 6 and 12 VCC (3.3 V) on every header. Cross-checked on 2026-11-25: XDC 'Sch name' comments, manual Table 6 and part0_pins.xml agree on all 32 signal pins.",
+    "J6 pin entries: pin 1 name 'EXT' (manual: 'the \"EXT\" pin of J6'; schematic net VEXT), printed 'EXT', category power; pin 2 name 'GND', printed 'GND', category ground. Style male-up (upright pins on both top photos). Careful warning on pin 1: 4.5 V to 5.5 V only, board silk '5V Only!' (F24, F27). The square-pad end of J6 is not visible (the header body covers it); pin 1 is placed by the silk 'EXT' beside the left pin together with schematic 'J6 1 VEXT'.",
+    "Size and accuracy for modelNote: measured from reference-manual Figure 1, 119.2 x 69.7 mm, scale by the 2.54 mm Pmod pitch, socket-to-socket spread +/-0.3 %; the shop top photo gives 120.4 x 69.8 mm, so give the width as about 119 mm to 120 mm. Thickness 1.6 mm is an estimate (README section 4).",
+    "Correction round 1 (2026-11-25): Pmod signal pins float from power-up (and after PROG) until the design is loaded: PUDC_B is held high on this board (F118), which turns off the FPGA's pull-ups while the I/Os are high-impedance (F119). This is a Careful note candidate for every Pmod signal pin (a motor driver or relay board on a Pmod sees an undriven input until DONE lights). The board maker's schematic shows the setting, so README section 4's rule on pins read at reset is met.",
+    "Correction round 1 (2026-11-25): the 3.3 V watch-out can now say what happens above the limit: 'might cause permanent damage' (F120, AMD's words, at the FPGA ball). JXADC text: readings use the on-chip reference (F121). JP1 and programming text: JTAG works whatever JP1 says (F122), and a design loaded over JTAG is lost at power-off or PROG while one in flash stays (F123). Switch and LED balls come from master-xdc; cite photo-top (F79) only for the fact that the board prints them, never for a V or U."
+  ],
+  "secondPass": [
+    {
+      "id": "F1",
+      "verdict": "confirmed",
+      "note": "shop-page fetched 2026-11-25 (190,885 bytes): title, 'SKU: 410-183', 'UPC: 0799430212373' as quoted."
+    },
+    {
+      "id": "F2",
+      "verdict": "confirmed",
+      "note": "Quick Links 'Schematic' is exactly the quoted <a> tag to basys-3-sch-public-rev-d.pdf; it is the only _media link on the page."
+    },
+    {
+      "id": "F3",
+      "verdict": "confirmed",
+      "note": "All 8 title blocks: 'Basys 3', Rev 'D.1', '2/5/2021', Doc# '500-183', 'out of 8', 'Copyright 2021'; sheet names as listed."
+    },
+    {
+      "id": "F4",
+      "verdict": "confirmed",
+      "note": "PDF page 4 draws only the title block 'USB PROG/UART' and 'This page left intentionally blank.' (the text layer holds hidden Altium net tokens for IC1, IC3-IC5, J4, LD17, LD18, but nothing is drawn)."
+    },
+    {
+      "id": "F5",
+      "verdict": "confirmed",
+      "note": "Page 1: 'Revised July 10, 2019', 'This manual applies to the Basys 3 rev. C', 'DOC#: 502-183'."
+    },
+    {
+      "id": "F6",
+      "verdict": "confirmed",
+      "note": "shop-page feature list, verbatim."
+    },
+    {
+      "id": "F7",
+      "verdict": "confirmed",
+      "note": "'XC7A35T-1CPG236C' under IC7A-IC7H on sheets 5, 6 and 7."
+    },
+    {
+      "id": "F8",
+      "verdict": "confirmed",
+      "note": "board.xml line 27 'C.0', line 29 file_version 1.2, line 32 part_name xc7a35tcpg236-1."
+    },
+    {
+      "id": "F9",
+      "verdict": "confirmed",
+      "note": "Basys-3-Master.xdc line 1, verbatim."
+    },
+    {
+      "id": "F10",
+      "verdict": "confirmed",
+      "note": "Manual p7 section 4, verbatim."
+    },
+    {
+      "id": "F11",
+      "verdict": "confirmed",
+      "note": "Sheet 6 bottom left: IC9 DSC1033CC1-100.0000T, VDD 4, STBY 1, OUT 3 to CLK100MHZ, GND 2; bank 34 IO_L12P_T1_MRCC_34 W5 CLK100MHZ."
+    },
+    {
+      "id": "F12",
+      "verdict": "confirmed",
+      "note": "XDC lines 7-8, verbatim."
+    },
+    {
+      "id": "F13",
+      "verdict": "confirmed",
+      "note": "board.xml line 226 frequency 100000000, line 763 '100 MHz System Clock'; part0_pins.xml index 0 clk W5."
+    },
+    {
+      "id": "F14",
+      "verdict": "confirmed",
+      "note": "Manual p6 section 3, verbatim."
+    },
+    {
+      "id": "F15",
+      "verdict": "confirmed",
+      "note": "Manual p6 section 3, verbatim."
+    },
+    {
+      "id": "F16",
+      "verdict": "confirmed",
+      "note": "Sheet 5: IC6 S25FL032P0XNFI00 'No Load'; IC8 MX25L3233FMI-08G, pins 15, 8, 9, 1, 2, 16, 7, 10, no No Load mark; note 'Load either the MLP8 or the SOIC16 package, not both.'"
+    },
+    {
+      "id": "F17",
+      "verdict": "confirmed",
+      "note": "Rev C PDF page 4 (sheet 5): IC8 S25FL032P0XMFI00, IC6 S25FL032P0XNFI00 'No Load'."
+    },
+    {
+      "id": "F18",
+      "verdict": "confirmed",
+      "note": "Sheet 7: VCCO_0 (V9, G12), VCCO_14 (F17...), VCCO_16 (B19...), VCCO_34 (M8...), VCCO_35 (H3...) all drawn to VCC3V3."
+    },
+    {
+      "id": "F19",
+      "verdict": "confirmed",
+      "note": "XDC lines 153-159 are the only active lines; every port line uses LVCMOS33."
+    },
+    {
+      "id": "F20",
+      "verdict": "confirmed",
+      "note": "Manual Table 2 p3, verbatim."
+    },
+    {
+      "id": "F21",
+      "verdict": "confirmed",
+      "note": "Sheet 8: IC10 LTC3633EUFD#PBF outputs '1A VCC1V0' (L1 NR5040T1R5N 1.5uH) and '2A VCC3V3' (L2 NR5040T2R2N 2.2uH); IC11 LTC3621EMS8E#PBF '300mA VCC1V8' (L3 NRS4018T3R3MDGJ 3.3uH)."
+    },
+    {
+      "id": "F22",
+      "verdict": "confirmed",
+      "note": "Manual p2 section 1, verbatim."
+    },
+    {
+      "id": "F23",
+      "verdict": "confirmed",
+      "note": "Manual p2 section 1, verbatim."
+    },
+    {
+      "id": "F24",
+      "verdict": "confirmed",
+      "note": "Manual p3, verbatim."
+    },
+    {
+      "id": "F25",
+      "verdict": "confirmed",
+      "note": "Manual p3, verbatim."
+    },
+    {
+      "id": "F26",
+      "verdict": "confirmed",
+      "note": "Sheet 8 drawing: J6 1x2 pin 1 VEXT, pin 2 GND, C27 10uF 10V across; JP2 pins VEXT / VU (middle) / VBUS; SW16 'POWER SWITCH' to EN through R186 10K."
+    },
+    {
+      "id": "F27",
+      "verdict": "confirmed",
+      "note": "Read on photo-top: 'EXT' [two pins] 'GND', 'J6', '5V Only!'; 'JP2' with 'EXT' above and 'USB' below; 'SW16' 'POWER' 'ON' 'OFF'; 'LD20' 'POWER'."
+    },
+    {
+      "id": "F28",
+      "verdict": "confirmed",
+      "note": "Manual p17 section 9, verbatim."
+    },
+    {
+      "id": "F29",
+      "verdict": "confirmed",
+      "note": "Figure 20 drawing: board at the bottom; top row has VCC (red) at the left labelled 'Pin 6', GND (blue) next, 'Pin 1' at the right; bottom row starts with 'Pin 12' (VCC) at the left."
+    },
+    {
+      "id": "F30",
+      "verdict": "confirmed",
+      "note": "Table 6 p17, column Pmod JA."
+    },
+    {
+      "id": "F31",
+      "verdict": "confirmed",
+      "note": "XDC lines 75-82; each port tied to JA1-JA4, JA7-JA10 by its 'Sch name' comment."
+    },
+    {
+      "id": "F32",
+      "verdict": "confirmed",
+      "note": "Sheet 1 drawing traced pin by pin: JA1-R1-1, JA2-R5-2, JA3-R9-3, JA4-R13-4, JA7-R2-7, JA8-R6-8, JA9-R10-9, JA10-R14-10, all 200; 5 and 11 GND; 6 and 12 VCC3V3; D1, D2."
+    },
+    {
+      "id": "F33",
+      "verdict": "confirmed",
+      "note": "Sheet 6 IC7D bank 35, read ball by ball."
+    },
+    {
+      "id": "F34",
+      "verdict": "confirmed",
+      "note": "part0_pins.xml lines 84-91 (index 57-64)."
+    },
+    {
+      "id": "F35",
+      "verdict": "confirmed",
+      "note": "Table 6 p17, column Pmod JB."
+    },
+    {
+      "id": "F36",
+      "verdict": "confirmed",
+      "note": "XDC lines 85-92."
+    },
+    {
+      "id": "F37",
+      "verdict": "confirmed",
+      "note": "Sheet 1 drawing traced: JB1-R17-1, JB2-R19-2, JB3-R21-3, JB4-R23-4, JB7-R18-7, JB8-R20-8, JB9-R22-9, JB10-R24-10, all 200; D5, D6."
+    },
+    {
+      "id": "F38",
+      "verdict": "confirmed",
+      "note": "Sheet 6 IC7B bank 16, read ball by ball."
+    },
+    {
+      "id": "F39",
+      "verdict": "confirmed",
+      "note": "part0_pins.xml index 65-72."
+    },
+    {
+      "id": "F40",
+      "verdict": "confirmed",
+      "note": "Table 6 p17, column Pmod JC."
+    },
+    {
+      "id": "F41",
+      "verdict": "confirmed",
+      "note": "XDC lines 95-102."
+    },
+    {
+      "id": "F42",
+      "verdict": "confirmed",
+      "note": "Sheet 1 drawing traced: JC1-R3-1, JC2-R7-2, JC3-R11-3, JC4-R15-4, JC7-R4-7, JC8-R8-8, JC9-R12-9, JC10-R16-10, all 200; D3, D4."
+    },
+    {
+      "id": "F43",
+      "verdict": "confirmed",
+      "note": "Sheet 6 IC7A bank 14, read ball by ball."
+    },
+    {
+      "id": "F44",
+      "verdict": "confirmed",
+      "note": "part0_pins.xml index 73-80."
+    },
+    {
+      "id": "F45",
+      "verdict": "confirmed",
+      "note": "Table 6 p17, fourth column headed 'Pmod XDAC'."
+    },
+    {
+      "id": "F46",
+      "verdict": "confirmed",
+      "note": "XDC lines 105-112; comments are XA1_P..XA4_N, not pin numbers."
+    },
+    {
+      "id": "F47",
+      "verdict": "confirmed",
+      "note": "Sheet 1 drawing traced: XADC1_P-1, XADC2_P-2, XADC3_P-3, XADC4_P-4, XADC1_N-7, XADC2_N-8, XADC3_N-9, XADC4_N-10, no resistors; D7, D8."
+    },
+    {
+      "id": "F48",
+      "verdict": "confirmed",
+      "note": "Sheet 6 zone A4-B4: R154-R161 100, C33-C36 '1nF No Load'."
+    },
+    {
+      "id": "F49",
+      "verdict": "confirmed",
+      "note": "Sheet 6 IC7D bank 35: J3/K3 L7 AD6, L3/M3 L8 AD14, M2/M1 L9 AD7, N2/N1 L10 AD15."
+    },
+    {
+      "id": "F50",
+      "verdict": "confirmed",
+      "note": "part0_pins.xml index 81-88."
+    },
+    {
+      "id": "F51",
+      "verdict": "confirmed",
+      "note": "Manual p18 section 9.1, verbatim."
+    },
+    {
+      "id": "F52",
+      "verdict": "confirmed",
+      "note": "Manual p18 section 9.1, verbatim."
+    },
+    {
+      "id": "F53",
+      "verdict": "confirmed",
+      "note": "UG480 v1.11 p10 'External Analog Inputs', verbatim."
+    },
+    {
+      "id": "F54",
+      "verdict": "confirmed",
+      "note": "DS181 Table 65 p57. The -0.1 V to VCCADC row is given as the range within which adjacent channels are not corrupted, so 'should stay' is a fair reading."
+    },
+    {
+      "id": "F55",
+      "verdict": "confirmed",
+      "note": "UG480 p23, verbatim."
+    },
+    {
+      "id": "F56",
+      "verdict": "confirmed",
+      "note": "Sheet 7: VCC1V8 - FB3 600Ohm/100MHz - VCCADC (C13); sheet 5: VREFN_0 A13, VREFP_0 B12, VP_0 A12, VN_0 B13 all tied to XADCGND. What this wiring selects is in 'missing' (UG480 p64)."
+    },
+    {
+      "id": "F57",
+      "verdict": "confirmed",
+      "note": "Silk read on photo-top and the flipped Figure 1 as described; JB's square pin-1 pad is on the inner row."
+    },
+    {
+      "id": "F58",
+      "verdict": "confirmed",
+      "note": "Manual p5 section 2.1, verbatim."
+    },
+    {
+      "id": "F59",
+      "verdict": "confirmed",
+      "note": "Sheet 5 zone A1 drawing: J5 1x6 pins 1 TMS_JTAG, 2 TDI_JTAG, 3 TDO_JTAG, 4 TCK_JTAG, 5 GND, 6 VCC3V3, 'No Load'; D9, R131-R134."
+    },
+    {
+      "id": "F60",
+      "verdict": "confirmed",
+      "note": "Rev C PDF page 4 zone A1: J5 1x6 'No Load'."
+    },
+    {
+      "id": "F61",
+      "verdict": "confirmed",
+      "note": "photo-bottom right edge: six gold holes, square pad marked '1', D9, R131-R134; left edge: six gold holes (square pad at one end) beside R103-R106, D5, D6; no header in either. No 'J3' silk is legible: calling it J3 rests on R103-R106 being J3's resistors on schematic-rev-d sheet 3."
+    },
+    {
+      "id": "F62",
+      "verdict": "confirmed",
+      "note": "Sheet 3: J3 1x6 pin 1 PIC_MCLR via R104 100 (pull-up R103 10K), pin 2 VCC3V3, pin 3 GND, pin 4 PIC_PGD2 via R105, pin 5 PIC_PGC2 via R106, pin 6 unconnected. J3 has no 'No Load' mark on the schematic, though photo-bottom shows it bare."
+    },
+    {
+      "id": "F63",
+      "verdict": "confirmed",
+      "note": "Manual p7 section 5, verbatim."
+    },
+    {
+      "id": "F64",
+      "verdict": "confirmed",
+      "note": "photo-top: IC1 marked 'FTDI 1424-C ... FT2232HQ'; silk 'J4' 'PROG', 'LD17' 'RX', 'LD18' 'TX'."
+    },
+    {
+      "id": "F65",
+      "verdict": "confirmed",
+      "note": "XDC lines 133-134."
+    },
+    {
+      "id": "F66",
+      "verdict": "confirmed",
+      "note": "Sheet 6 bank 16: IO_L19P_T3_16 B18 UART_TXD_IN, IO_L19N_T3_VREF_16 A18 UART_RXD_OUT. The 'computer's side' reading comes from reference-manual p7 (DTE = the PC), not from the schematic."
+    },
+    {
+      "id": "F67",
+      "verdict": "confirmed",
+      "note": "part0_pins.xml index 55-56."
+    },
+    {
+      "id": "F68",
+      "verdict": "confirmed",
+      "note": "Manual p7-8 section 6 and 6.1, verbatim."
+    },
+    {
+      "id": "F69",
+      "verdict": "confirmed",
+      "note": "Sheet 3: IC2 PIC24FJ128GB106-I/MR; PIC_BUSY - LD16 - R94 470 - VCC3V3; PS2_CLK, PS2_DATA, INIT (R95), MODE1 (R97), MODE2 (R98), DONE (R99), PROG (R100), QSPI_DQ1 (R101), QSPI_SCK (R102); J2 'USB A'; Q6 FDN338P between VU and J2."
+    },
+    {
+      "id": "F70",
+      "verdict": "confirmed",
+      "note": "XDC lines 138-139."
+    },
+    {
+      "id": "F71",
+      "verdict": "confirmed",
+      "note": "Manual p8 section 6.1, verbatim."
+    },
+    {
+      "id": "F72",
+      "verdict": "confirmed",
+      "note": "Manual p5 section 2.3, verbatim."
+    },
+    {
+      "id": "F73",
+      "verdict": "confirmed",
+      "note": "Manual p11 section 7, verbatim."
+    },
+    {
+      "id": "F74",
+      "verdict": "confirmed",
+      "note": "Sheet 2: J1 DB15F 1-1734530-3; R51 4K, R52 2K, R54 1K, R57 510 (and the same ladders on green and blue); R72, R73 100; shield R55 1MEG, C1 1nF/250V."
+    },
+    {
+      "id": "F75",
+      "verdict": "confirmed",
+      "note": "XDC lines 116-129."
+    },
+    {
+      "id": "F76",
+      "verdict": "confirmed",
+      "note": "Manual p14 section 8, verbatim."
+    },
+    {
+      "id": "F77",
+      "verdict": "confirmed",
+      "note": "Sheet 1: each SWn switches VCC3V3/GND into a 10K series resistor (R26, R28, R30, R31, R33, R35, R36, R42, R43-R50); each button feeds a 10K pull-down (R37-R41) and a 10K series resistor (R25, R27, R29, R32, R34); value 'PTA-142'."
+    },
+    {
+      "id": "F78",
+      "verdict": "confirmed",
+      "note": "XDC lines 12-27."
+    },
+    {
+      "id": "F79",
+      "verdict": "confirmed",
+      "note": "The ball labels are about 6 px tall in photo-top (blurrier in Figure 1). Magnified, V and U render the same glyph: LD8 (XDC V13), LD9 (V3), LD7 (V14), LD3 (V19) look identical to LD0 (U16), LD11 (U3), LD6 (U14), LD2 (U19), and SW8 (V2) reads like '(U2)'. Digits and the letters W, E, L, N, P, R, T match the XDC, and the button and 'CLK100MHZ (W5)' labels read as stated, but the photo cannot show whether any switch or LED label prints V or U. So 'the printed balls match the constraint file' is unsupported for those labels. Take every ball from master-xdc and do not cite photo-top for a V or U letter.",
+      "fix": "Correction round 1 (2026-11-25): photo-top downloaded again into a new folder (HTTP 200, 927,079 bytes, SHA-256 93b78e53b01b..., identical to the builder's copy) and the label rows magnified 4x (Lanczos) on a white background. Confirmed the reader: in the switch and LED rows V and U are one glyph (LD9 '(V3)' and LD11 '(U3)' look the same, SW8 '(V2)' reads like '(U2)'); the larger button labels and the clock label read clearly. No other allowed source shows the silk sharper (Figure 1 is blurrier). The claim, value and quote now keep only the legible labels and say that the rest come from master-xdc alone. The clock label prints a lower-case z ('CLK100MHz'), so the quote now spells it that way.",
+      "recheck": "Round 1 recheck (2026-11-25): photo-top downloaded again (HTTP 200, 927,079 bytes, SHA-256 93b78e53b01b..., same as the fix); master-xdc read at commit c8644a9 (10,311 bytes). The label rows were flattened on white and magnified 4x to 14x (Lanczos and nearest neighbour). In the small labels V and U are one glyph (LD11 '(U3)' and LD9 '(V3)', LD3 '(V19)' and LD2 '(U19)' give the same pixels); W reads as a U with a middle stroke, not an H. Every label the value calls legible reads as listed and matches the XDC: switches R2 T1 W2 R3 T2 T3 W13 W14 W15 W17 W16; LEDs L1 P1 N3 P3 W3 W18 E19; buttons 'BTNU (T18)' 'BTNL (W19)' 'BTNC (U18)' 'BTNR (T17)' 'BTND (U17)' (larger text, round-bottomed U); 'CLK100MHz (W5)' with a lower-case z, below the FPGA. The 5 switches and 9 LEDs left to master-xdc are exactly the V/U labels. Quote nit, not a claim error: its closing '(each '...' is a label ...)' is not true. In the LED row the '...' between '(W3)' and '(W18)' stands for five labels (LD9 to LD5) and the one between '(W18)' and '(E19)' for two (LD3, LD2); the switch row's last '...' stands for two (SW1, SW0). Read as one label each, the quote would put W18 on LD8 and E19 on LD6. Reword it to 'each ... stands for one or more labels' when the fact is next touched; the value's explicit lists are right."
+    },
+    {
+      "id": "F80",
+      "verdict": "confirmed",
+      "note": "XDC lines 67-71."
+    },
+    {
+      "id": "F81",
+      "verdict": "confirmed",
+      "note": "board.xml line 186 rst_polarity 1, line 748 'Push buttons 3 to 0 [Down Right Left Up]'; part0_pins index 33-36 T18, W19, T17, U17 and 42 reset U18."
+    },
+    {
+      "id": "F82",
+      "verdict": "confirmed",
+      "note": "Manual p15, verbatim."
+    },
+    {
+      "id": "F83",
+      "verdict": "confirmed",
+      "note": "XDC lines 31-46."
+    },
+    {
+      "id": "F84",
+      "verdict": "confirmed",
+      "note": "Manual p15-16 section 8.1, verbatim."
+    },
+    {
+      "id": "F85",
+      "verdict": "confirmed",
+      "note": "XDC lines 50-63."
+    },
+    {
+      "id": "F86",
+      "verdict": "confirmed",
+      "note": "Sheet 2: DISP1 'TOF-2481BE-N' and 'KW4-281ASB', R80-R93 100 on CA-DP, Q1A/Q1B/Q2A/Q2B with R84, R87, R90, R92 2.2K driving AN3, AN2, AN1, AN0; sheet 6 bank 34 balls read as quoted."
+    },
+    {
+      "id": "F87",
+      "verdict": "confirmed",
+      "note": "Manual p4: 'An on-board \"mode\" jumper (JP1) selects between the programming modes.' Note: p5 adds that JTAG programming works 'regardless of what the mode jumper (JP1) is set to', so JP1 only picks what loads at power-on or after PROG (see 'missing')."
+    },
+    {
+      "id": "F88",
+      "verdict": "confirmed",
+      "note": "Sheet 5 zone D1: JP1 1x4 pins 1 GND, 2 MODE2, 3 VCC3V3, 4 MODE1; legend Master SPI / JTAG / Slave Serial; R151 1K pulls MODE2 up, R153 1K pulls MODE1 down, R152 1K pulls MODE0 up; M0 V12, M1 W11, M2 U10; BTNPROG 'PTA-142 Red Knob' on PROG V10; LD19 (R140 200) on DONE U12; CFGBVS_0 V11 via R145 4.7K. The three jumper positions give M[2:0] 001, 101, 111, which UG470 p17 names Master SPI, JTAG and Slave Serial."
+    },
+    {
+      "id": "F89",
+      "verdict": "confirmed",
+      "note": "photo-top: 'JP1', '1', 'MODE', 'QSPI' / 'JTAG' / 'USB'; 'PROG'; 'LD19' 'DONE'; 'LD16' 'BUSY'; 'J2' 'USB'."
+    },
+    {
+      "id": "F90",
+      "verdict": "confirmed",
+      "note": "XDC lines 142-149."
+    },
+    {
+      "id": "F91",
+      "verdict": "confirmed",
+      "note": "photo-bottom: 16-pin SOIC at IC8 marked 'FL032PIF ... SPANSION'; IC10 between L1 and L2; IC11, L3, IC9, Q1, Q2 visible; silk 'PB200-183', 'REV C'; four clear feet."
+    },
+    {
+      "id": "F92",
+      "verdict": "confirmed",
+      "note": "photo-top layout as described."
+    },
+    {
+      "id": "F93",
+      "verdict": "confirmed",
+      "note": "Figure 1 rendered on p2: VGA at the top, callouts 1-16 match Table 1."
+    },
+    {
+      "id": "F94",
+      "verdict": "confirmed",
+      "note": "DS181 v1.27.1 Table 1 p1-2: VCCO -0.5 to 3.6 V, VIN -0.4 to VCCO+0.55 V, TSTG -65 to 150 C, Tj max +125 C."
+    },
+    {
+      "id": "F95",
+      "verdict": "confirmed",
+      "note": "DS181 Table 2 p2-3: VCCO 1.14-3.465 V, VIN -0.20 to VCCO+0.20 V and IIN 10 mA are right. But '200 mA' is note 8, attached only to IIN ('Maximum current through any pin in a powered or unpowered bank when forward biasing the clamp diode'): 'A total of 200 mA per bank should not be exceeded.' That is a total clamp-diode current per bank, not a general per-bank current limit. The claim drops that qualifier, and a limits row built from it would read as a drive-current budget.",
+      "fix": "Correction round 1 (2026-11-25): DS181 downloaded again into a new folder (HTTP 200, 2,010,373 bytes, SHA-256 3f0cb482d645..., unchanged) and pages 2-3 read with pypdf. Note marker (8) appears only on the IIN (clamp-diode current) row of Table 2, and note 8 reads 'A total of 200 mA per bank should not be exceeded.' The claim and value now tie the 200 mA to the clamp current and say it is not an output-drive budget; the locator names the IIN row and note 8.",
+      "recheck": "Round 1 recheck (2026-11-25): DS181 downloaded again (HTTP 200, 2,010,373 bytes, SHA-256 3f0cb482d645..., same as the fix); pages 2-3 read with pypdf. Table 2, page 2: 'VCCO(4)(5) Supply voltage for HR I/O banks 1.14 – 3.465 V', 'VIN(6) I/O input voltage –0.20 – VCCO +0.20 V', 'IIN(8) Maximum current through any pin in a powered or unpowered bank when forward biasing the clamp diode. –– 10mA'. The markers in Table 2 are (1)(2) on the title, (3) VCCINT and VCCBRAM, (4)(5) VCCO, (6) VIN, (7) the VREF/differential VIN row, (8) IIN, (9) VCCBATT, (10) the GTP rows, so (8) is on IIN alone. Note 8 on page 3 reads 'A total of 200 mA per bank should not be exceeded.' Quote word for word; claim, value and locator match."
+    },
+    {
+      "id": "F96",
+      "verdict": "confirmed",
+      "note": "DS181 Table 8 p9 row LVCMOS33 '-0.300 0.8 2.000 3.450 0.400 VCCO -0.400 Note 4 Note 4'; note 4 p10 '4, 8, 12, or 16 mA in HR I/O banks'."
+    },
+    {
+      "id": "F97",
+      "verdict": "confirmed",
+      "note": "DS181 Table 2 p3: 'commercial (C) temperature devices 0 - 85 C'. That this part is commercial grade rests on its 'C' suffix matching DS181's '(C)' label; no opened source decodes the ordering code (that is DS180)."
+    },
+    {
+      "id": "F98",
+      "verdict": "confirmed",
+      "note": "Footer of every manual page, verbatim."
+    },
+    {
+      "id": "F99",
+      "verdict": "confirmed",
+      "note": "Title blocks read 'Copyright 2021' (C.0: 'Copyright 2014'); no licence text."
+    },
+    {
+      "id": "F100",
+      "verdict": "confirmed",
+      "note": "digilent-xdc License.txt: 'MIT License', 'Copyright (c) 2017 Digilent'."
+    },
+    {
+      "id": "F101",
+      "verdict": "confirmed",
+      "note": "vivado-boards License.txt and the part0_pins.xml header: 'MIT License', 'Copyright (c) 2021 Digilent, Inc.'."
+    },
+    {
+      "id": "F102",
+      "verdict": "confirmed",
+      "note": "DS181 p64, verbatim."
+    },
+    {
+      "id": "F103",
+      "verdict": "confirmed",
+      "note": "UG480 p82, verbatim."
+    },
+    {
+      "id": "F104",
+      "verdict": "confirmed",
+      "note": "shop-page feature list, verbatim."
+    },
+    {
+      "id": "F105",
+      "verdict": "confirmed",
+      "note": "board.xml lines 741-778; part0_pins.xml index 0-88 all LVCMOS33 and equal to the XDC ball for ball (switches, LEDs, buttons, reset, display, QSPI, UART, Pmods, clock); no VGA or PS/2 entries."
+    },
+    {
+      "id": "F106",
+      "verdict": "confirmed",
+      "note": "Sheet 1 parts strip: F1-F4 'Foot'; photo-bottom shows four clear feet at the corners."
+    },
+    {
+      "id": "F107",
+      "verdict": "confirmed",
+      "note": "shop-page footer '(c) 2026 Digilent'."
+    },
+    {
+      "id": "F108",
+      "verdict": "confirmed",
+      "note": "pymupdf: page 2 image xref 43, JPEG 1000 x 627, transform (390.32, 0, 0, -244.06, 111.39, 350.64); flipped, it matches photo-top; IC1 marking reads '1225-C'."
+    },
+    {
+      "id": "F109",
+      "verdict": "confirmed",
+      "note": "Re-measured the flipped Figure 1: board edges x 41-962 px, y 76-613 px; JA and JB leg peaks 170-269 and 169-268 px (about 99 px from pin 1 to pin 6). Consistent with 921.1 x 538.8 px and 98.12 px per 12.7 mm."
+    },
+    {
+      "id": "F110",
+      "verdict": "confirmed",
+      "note": "Re-measured photo-top: board x 53-949 px at mid rows, y 95-615 px. Consistent."
+    },
+    {
+      "id": "F111",
+      "verdict": "confirmed",
+      "note": "Measurement; percentages recomputed from the stated numbers."
+    },
+    {
+      "id": "F112",
+      "verdict": "confirmed",
+      "note": "mm values recomputed from the stated pixel centres, origin (40.9, 75.2) and 7.726 px/mm; all agree."
+    },
+    {
+      "id": "F113",
+      "verdict": "confirmed",
+      "note": "Pin-1 mm values recomputed from the stated pixels; photo-top and photo-oblique show the visible top-row legs landing on the inner (far) row, with JB's square pin-1 pad there."
+    },
+    {
+      "id": "F114",
+      "verdict": "confirmed",
+      "note": "mm values recomputed from the stated pixels."
+    },
+    {
+      "id": "F115",
+      "verdict": "confirmed",
+      "note": "photo-top alpha: top silhouette 32 px at the VGA column, sides 31 and 972 px. Overhangs recompute as stated."
+    },
+    {
+      "id": "F116",
+      "verdict": "confirmed",
+      "note": "Mirrored mm centres recomputed from the stated boxes with the stated formula; all agree to 0.1 mm."
+    },
+    {
+      "id": "F117",
+      "verdict": "confirmed",
+      "note": "photo-oblique: J6 two upright bare pins on a black base; JP2 blue jumper with one pin bare; Pmod openings face outward."
+    },
+    {
+      "id": "F118",
+      "verdict": "confirmed",
+      "note": "Added from the second reader's 'missing' list (2026-11-25), item 1 (PUDC_B pulled high on this board).",
+      "fix": "Correction round 1 (2026-11-25): schematic-rev-d downloaded again into a new folder (HTTP 200, 2,624,610 bytes, SHA-256 17641d0a8d5b..., unchanged). Page 5 text read with pypdf ('R137', 'R138', 'No Load', 'IO_L3P_T0_DQS_PUDC_B_14E18'), and the area rendered at 6x with pymupdf: VCC3V3 runs through R137 1K to the E18 net, and R138 1K 'No Load' runs from that net to GND. On the full-page render the parts sit in column 1, row B of the border, so zone B1.",
+      "recheck": "Round 1 recheck (2026-11-25): schematic-rev-d downloaded again (HTTP 200, 2,624,610 bytes, SHA-256 17641d0a8d5b..., same as the fix); page 5 rendered with pymupdf (whole page, then the area at 5x). VCC3V3 runs through R137 1K to a junction that goes to IC7F ball E18 'IO_L3P_T0_DQS_PUDC_B_14'; R138 1K 'No Load' runs from that junction to GND. The parts sit in border column 1, row B (zone B1) of sheet 5 'CONFIG, SPI FLASH'. Quote, value and locator match."
+    },
+    {
+      "id": "F119",
+      "verdict": "confirmed",
+      "note": "Added from the second reader's 'missing' list (2026-11-25), item 2 (what PUDC_B high means; new source config-guide (UG470)).",
+      "fix": "Correction round 1 (2026-11-25): UG470 downloaded into a new folder from the PDF link the reader gave (HTTP 200, 3,921,767 bytes, SHA-256 52aa1f1943cd..., identical to the reader's copy; 174 pages, 'UG470 (v1.17) December 5, 2023'); the viewer page https://docs.amd.com/v/u/en-US/ug470_7Series_Config returns HTTP 200. Added as source config-guide. Table 2-4's PUDC_B row is on page 22 (printed and PDF page agree) and matches the reader's quote word for word. The reader's 'undriven until DONE' needs the I/O state too, so the quote adds the page 81 sentence (I/Os High-Z through GTS while configuration memory is cleared) and Table 5-11 on page 85 (DONE released in phase 4, GTS negated in phase 5); the claim says 'by default' because a design can change the startup order.",
+      "recheck": "Round 1 recheck (2026-11-25): UG470 downloaded again from the khub content link (HTTP 200, 3,921,767 bytes, SHA-256 52aa1f1943cd..., same as the fix; 174 pages; page 1 'UG470 (v1.17) December 5, 2023'); viewer page HTTP 200 (HTML shell). Page 22 (Table 2-4, Cont'd) PUDC_B row, page 81 'Clear Configuration Memory (Step 2, Initialization)' and page 85 Table 5-11 ('4 Release DONE pin', '5 Negate GTS, activating I/O') read with pypdf: all three quote parts word for word. 'By default' is right: page 85 says the order is user-programmable and Table 5-11 is the default. PUDC_B is high on this board (F118). The page 81 exception for 'a few configuration output pins' does not reach the Pmods: the configuration pins drawn on schematic sheet 5 go to the QSPI flash (D00-D03, FCS_B) and to LD1-LD4 (EMCCLK E19, RDWR_B U19, DOUT_CSO_B V19, CSI_B W18)."
+    },
+    {
+      "id": "F120",
+      "verdict": "confirmed",
+      "note": "Added from the second reader's 'missing' list (2026-11-25), item 3 (consequence of exceeding absolute maximum).",
+      "fix": "Correction round 1 (2026-11-25): DS181 downloaded again into a new folder (HTTP 200, 2,010,373 bytes, SHA-256 3f0cb482d645..., unchanged); page 2 read with pypdf: note 1 under Table 1 matches word for word, and the quote now gives the whole note. The claim speaks of the input at the FPGA ball; what the board's 200 Ω resistors and diode arrays allow at the Pmod socket stays in leftOut (not specified by Digilent).",
+      "recheck": "Round 1 recheck (2026-11-25): DS181 (same download as F95) page 2: note 1 under Table 1 reads word for word as quoted; Table 1 (page 1) gives VIN max 'VCCO +0.55 V'. Claim, value and locator match. Nuance, not an error: Table 1 note 4 says the VIN maximum applies to DC signals (AC overshoot is in Table 4), so 'an I/O input above VCCO + 0.55 V' is a DC level, as F94 already gives it."
+    },
+    {
+      "id": "F121",
+      "verdict": "confirmed",
+      "note": "Added from the second reader's 'missing' list (2026-11-25), item 4 (JXADC uses the on-chip reference).",
+      "fix": "Correction round 1 (2026-11-25): UG480 downloaded again into a new folder (HTTP 200, 2,076,696 bytes, SHA-256 67e2bca671c5..., unchanged; 'UG480 (v1.11) June 13, 2022'); page 64 (printed 64) read with pypdf: the reader's sentences match word for word. The quote adds the sentence before them that names the external 1.25 V reference the on-chip one is compared with.",
+      "recheck": "Round 1 recheck (2026-11-25): UG480 downloaded again (HTTP 200, 2,076,696 bytes, SHA-256 67e2bca671c5..., same as the fix; 'UG480 (v1.11) June 13, 2022'); page 64 read with pypdf: both quoted parts are word for word under 'Reference Inputs (VREFP and VREFN)' in Chapter 6 Application Guidelines. UG480 names the ground ADCGND. On schematic-rev-d sheet 5, VREFN_0 (A13) and VREFP_0 (B12) join XADCGND, and on sheet 7 GNDADC (C12) is the XADCGND net (FB4 600Ohm/100MHz to GND), so the board does select the on-chip reference."
+    },
+    {
+      "id": "F122",
+      "verdict": "confirmed",
+      "note": "Added from the second reader's 'missing' list (2026-11-25), item 5 (JTAG works whatever JP1 says).",
+      "fix": "Correction round 1 (2026-11-25): reference-manual downloaded again into a new folder (HTTP 200, 1,047,939 bytes, SHA-256 167f87633b34..., unchanged); pages 4-5 read with pypdf. The reader's sentence (2.1, page 5) matches word for word; the quote adds the next two sentences of 2.1 and the page 4 sentences that say what JP1 does choose (the source tried after PROG).",
+      "recheck": "Round 1 recheck (2026-11-25): reference-manual downloaded again (HTTP 200, 1,047,939 bytes, SHA-256 167f87633b34..., same as the fix); pages 4-5 read with pypdf. Section 2.1 (page 5) and the PROG sentences of section 2 (page 4) read word for word as quoted. J4 is the port 'labeled \"PROG\"' and the 'Micro-AB USB Connector (J4)' of Figure 3 (page 4). The power-on half of 'at power-on or after PROG' is not in this quote but is on the cited page 5 (2.2: 'at a subsequent power-on or reset event as determined by the mode jumper setting'; 2.3 step 5: 'Push the PROG button or power-cycle the Basys 3'), and page 4 says JP1 'selects between the programming modes'."
+    },
+    {
+      "id": "F123",
+      "verdict": "confirmed",
+      "note": "Added from the second reader's 'missing' list (2026-11-25), item 6 (JTAG-loaded design is lost at power-off).",
+      "fix": "Correction round 1 (2026-11-25): reference-manual downloaded again into a new folder (HTTP 200, 1,047,939 bytes, SHA-256 167f87633b34..., unchanged); pages 4-5 read with pypdf. The reader's sentence (section 2, page 4) matches word for word. The reader's 'only the flash (or a USB stick) keeps it' needed its own sentence, so the quote adds section 2.2's lines on flash contents surviving power cycles; the USB stick part is left to alsoWorthKnowing's existing USB-stick entry (section 2.3).",
+      "recheck": "Round 1 recheck (2026-11-25): same reference-manual download as F122. The page 4 section 2 sentence (SRAM-based cells; valid until erased by removing board power, by PROG, or by a new JTAG configuration) and the page 5 section 2.2 sentences (flash configures the FPGA 'at a subsequent power-on or reset event as determined by the mode jumper setting'; files 'will remain until they are overwritten, regardless of power-cycle events') read word for word. Page 5 does head 2.2 'JTAG Programming' a second time. 'After PROG' for the reset event follows page 4: 'After being reset, the FPGA will immediately attempt to reprogram itself from whatever method has been selected by the programming mode jumper.'"
+    }
+  ],
+  "missing": []
+}
