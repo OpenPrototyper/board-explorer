@@ -7,9 +7,10 @@ import type { Category, WarningLevel } from '../schema/board';
 export interface Theme { stage: string; text: string; highlight: string }
 
 /**
- * The shared materials of one viewer. Builders use these instances and never make their own, so a theme
- * change or a dispose reaches every part. Colours are hex strings in sRGB; three.js converts them to its
- * linear working space.
+ * The shared materials of one viewer. Builders use these instances and never make their own (a printed label's
+ * material is the one exception). The assembler (scene.ts) then gives every part its own copies, so one part can
+ * glow alone; the scene's dispose walk frees those copies, and `dispose` frees these and the cached ones. Colours
+ * are hex strings in sRGB; three.js converts them to its linear working space.
  */
 export type Materials = {
   /** Solder mask, the board's own colour. */
@@ -45,8 +46,17 @@ export type Materials = {
    * ring is drawn in the silk colour, as the flat pinout does. One cached instance per pair.
    */
   keyColour(category: Category, warning?: WarningLevel): THREE.MeshStandardMaterial;
+  /**
+   * A see-through copy of a marker's material, for a pin out of focus: opacity FADED, no depth writes, so it never
+   * hides what is behind it. One cached copy per material.
+   */
+  faded(material: THREE.Material): THREE.Material;
+  /** Frees every material here, the cached key colours and faded copies included. */
+  dispose(): void;
 };
 
+/** How visible a pin marker out of focus stays. */
+export const FADED = 0.14;
 /** Careful, from the colour key (global constraints); key.ts carries the five categories only. */
 const CAREFUL = '#FFD43B';
 /** Control and nc pins: the flat pinout's plain pad fill. */
@@ -58,7 +68,8 @@ function std(name: string, color: string, roughness: number, metalness: number):
 
 export function makeMaterials(appearance: ViewerModel['appearance'], theme: Theme): Materials {
   const keyed = new Map<string, THREE.MeshStandardMaterial>();
-  return {
+  const faint = new Map<THREE.Material, THREE.Material>();
+  const m: Materials = {
     mask: std('mask', appearance.mask, 0.55, 0),
     silk: std('silk', appearance.silk, 0.8, 0),
     pad: std('pad', appearance.pad, 0.35, 0.9),
@@ -83,13 +94,30 @@ export function makeMaterials(appearance: ViewerModel['appearance'], theme: Them
     }),
     keyColour(category, warning) {
       const id = `${category}:${warning ?? 'none'}`;
-      let m = keyed.get(id);
-      if (!m) {
+      let mat = keyed.get(id);
+      if (!mat) {
         const colour = warning === 'do-not-use' ? appearance.silk : (KEY.find((k) => k.id === category)?.color ?? PLAIN);
-        m = std(`key:${id}`, colour, 0.6, 0);
-        keyed.set(id, m);
+        mat = std(`key:${id}`, colour, 0.6, 0);
+        keyed.set(id, mat);
       }
-      return m;
+      return mat;
+    },
+    faded(material) {
+      let f = faint.get(material);
+      if (!f) {
+        f = material.clone();
+        f.name = `${material.name}:faded`;
+        Object.assign(f, { transparent: true, opacity: FADED, depthWrite: false });
+        faint.set(material, f);
+      }
+      return f;
+    },
+    dispose() {
+      for (const v of Object.values(m)) if ((v as THREE.Material).isMaterial) (v as THREE.Material).dispose();
+      for (const v of [...keyed.values(), ...faint.values()]) v.dispose();
+      keyed.clear();
+      faint.clear();
     },
   };
+  return m;
 }

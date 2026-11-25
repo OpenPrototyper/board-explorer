@@ -1,0 +1,148 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/*
+ * Where the camera stands and how it moves. Poses are three.js Spherical angles of the camera about its target: phi
+ * from +y (straight above), theta about y from +z toward +x. The camera's up is always +y, as OrbitControls keeps it.
+ */
+
+export type View = '3d' | 'top' | 'underside';
+
+/** Vertical field of view, degrees. */
+export const FOV = 32;
+/** The share of the view's half-size kept clear round a fitted model. */
+export const MARGIN = 0.12;
+/** How long a camera move takes, ms. */
+export const MOVE_MS = 600;
+/** One idle turn takes this long, s. */
+export const TURN_S = 40;
+/** How far the top and underside views stand off the vertical, radians: straight, but not exactly on the pole. */
+const POLE = 1e-3;
+
+/**
+ * The three views.
+ * - 3d: three-quarter, from above the +z (front) edge and a little toward -x.
+ * - top: straight down. Theta π/2 stands the camera off toward +x, so -x is at the top and +z on the left, as in the
+ *   flat drawing.
+ * - underside: straight up from below the +z edge (theta 0): +x to the right and +z at the top. Underside parts (turned
+ *   over about x by place.ts) and the underside print (board-mesh.ts) read upright here; the prototype's theta π would
+ *   show them upside down. A move to it from above swings over the long +z edge, as you tip a board toward you.
+ */
+export const VIEWS: Record<View, { phi: number; theta: number }> = {
+  '3d': { phi: 0.92, theta: -0.5 },
+  top: { phi: POLE, theta: Math.PI / 2 },
+  underside: { phi: Math.PI - POLE, theta: 0 },
+};
+
+export interface Pose { target: THREE.Vector3; radius: number; phi: number; theta: number }
+
+/** The camera's right, up and backward directions when it looks along (phi, theta), as `lookAt` builds them with up +y. */
+function basis(phi: number, theta: number) {
+  const back = new THREE.Vector3().setFromSphericalCoords(1, phi, theta);
+  const right = new THREE.Vector3(0, 1, 0).cross(back).normalize();
+  return { right, up: back.clone().cross(right), back };
+}
+
+function corners(b: THREE.Box3): THREE.Vector3[] {
+  return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+}
+
+/**
+ * The least distance from `target` at which a camera looking along (phi, theta) sees every corner of `box`, `margin` of
+ * the half-size clear of the edges of a view `aspect` wide. Exact for a perspective camera: each corner needs
+ * d >= depth + |offset| / tan(half angle), across and up.
+ */
+export function fitRadius(box: THREE.Box3, target: THREE.Vector3, phi: number, theta: number, aspect: number, fov = FOV, margin = MARGIN): number {
+  const { right, up, back } = basis(phi, theta);
+  const tanV = Math.tan(THREE.MathUtils.degToRad(fov) / 2) * (1 - margin);
+  const tanH = tanV * aspect;
+  let d = 0;
+  for (const c of corners(box)) {
+    const rel = c.sub(target);
+    const z = rel.dot(back);
+    d = Math.max(d, z + Math.abs(rel.dot(right)) / tanH, z + Math.abs(rel.dot(up)) / tanV);
+  }
+  return d;
+}
+
+/** Puts the camera at a pose, looking at its target. */
+export function poseCamera(camera: THREE.PerspectiveCamera, pose: Pose) {
+  camera.position.setFromSphericalCoords(pose.radius, pose.phi, pose.theta).add(pose.target);
+  camera.lookAt(pose.target);
+  camera.updateMatrixWorld();
+}
+
+/** The camera's pose about a target. */
+export function poseOf(camera: THREE.Camera, target: THREE.Vector3): Pose {
+  const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target));
+  return { target: target.clone(), radius: s.radius, phi: s.phi, theta: s.theta };
+}
+
+/** Slow, fast, slow: cubic ease in and out. */
+export const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+
+/** The pose a share `k` of the way from a to b, turning about y the short way round. */
+export function lerpPose(a: Pose, b: Pose, k: number): Pose {
+  let turn = b.theta - a.theta;
+  turn -= 2 * Math.PI * Math.round(turn / (2 * Math.PI));
+  return {
+    target: a.target.clone().lerp(b.target, k),
+    radius: a.radius + (b.radius - a.radius) * k,
+    phi: a.phi + (b.phi - a.phi) * k,
+    theta: a.theta + turn * k,
+  };
+}
+
+/**
+ * Where to look at one part: from its own face of the board (a part underneath is seen from below, swung over the +z
+ * edge so its print reads), tilted between 0.5 and 0.95 rad off the vertical, close enough to fill about a third of
+ * the view but never nearer than `min` or farther than `max`.
+ */
+export function partPose(box: THREE.Box3, from: Pose, below: boolean, aspect: number, min: number, max: number): Pose {
+  const target = box.getCenter(new THREE.Vector3());
+  let { phi, theta } = from;
+  if (below !== phi > Math.PI / 2) {
+    phi = Math.PI - phi;
+    if (below) theta = 0;
+  }
+  const tilt = THREE.MathUtils.clamp(below ? Math.PI - phi : phi, 0.5, 0.95);
+  phi = below ? Math.PI - tilt : tilt;
+  const size = box.getSize(new THREE.Vector3());
+  const room = box.clone().expandByScalar(Math.max(4, Math.max(size.x, size.z)));
+  const radius = THREE.MathUtils.clamp(fitRadius(room, target, phi, theta, aspect), min, max);
+  return { target, radius, phi, theta };
+}
+
+/**
+ * Near and far planes hugging the model's bounding sphere, so the depth buffer's precision is spent on the model.
+ * (SwiftShader, the tests' software renderer, still lets a few thin parts show through the board as 1 px lines when
+ * multisampling is on, however tight the planes: that is its multisampling, gone with antialias off.)
+ */
+export function fitClipping(camera: THREE.PerspectiveCamera, sphere: THREE.Sphere) {
+  const d = camera.position.distanceTo(sphere.center);
+  const near = Math.max(d - sphere.radius, d * 0.05, 0.01);
+  const far = d + sphere.radius;
+  if (Math.abs(camera.near - near) > 1e-6 || Math.abs(camera.far - far) > 1e-6) {
+    camera.near = near;
+    camera.far = far;
+    camera.updateProjectionMatrix();
+  }
+}
+
+/**
+ * Orbit controls with damping: one finger or the left button turns, two fingers or the wheel zoom (two fingers also
+ * pan), zoom limited by the model's size. The target stays within the model's radius of its centre, so it cannot be
+ * lost off screen.
+ */
+export function makeControls(camera: THREE.PerspectiveCamera, canvas: HTMLCanvasElement, sphere: THREE.Sphere): OrbitControls {
+  const c = new OrbitControls(camera, canvas);
+  c.enableDamping = true;
+  c.dampingFactor = 0.09;
+  c.minDistance = Math.max(sphere.radius * 0.3, 4);
+  c.maxDistance = sphere.radius * 8;
+  c.screenSpacePanning = true;
+  c.cursor.copy(sphere.center);
+  c.maxTargetRadius = sphere.radius;
+  c.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+  return c;
+}

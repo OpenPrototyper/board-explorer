@@ -1,0 +1,238 @@
+import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
+import { viewerModel, type ViewerModel } from '../../src/lib/viewer-model';
+import { makeMaterials, type Materials } from '../../src/viewer/materials';
+import { FOV, MARGIN, VIEWS, ease, fitRadius, lerpPose, poseCamera, type Pose } from '../../src/viewer/camera';
+import { LIFT, layoutLabels } from '../../src/viewer/labels';
+import { TAP_SLOP, isTap, pick } from '../../src/viewer/picking';
+import { assemble, disposeTree } from '../../src/viewer/scene';
+import { loadBoardFrom } from './helpers';
+
+const esp = () => viewerModel(loadBoardFrom('boards/esp32-devkitc-v4'));
+const everything = () => viewerModel(loadBoardFrom('tests/fixtures/boards/zz-test-everything'));
+const shapes = () => viewerModel(loadBoardFrom('tests/fixtures/boards/zz-test-shapes'));
+const theme = { stage: '#16233B', text: '#E9EDF5', highlight: '#8CCBFF' };
+const materials = (model: ViewerModel) => makeMaterials(model.appearance, theme);
+
+function meshesOf(o: THREE.Object3D): THREE.Mesh[] {
+  const out: THREE.Mesh[] = [];
+  o.traverse((x) => { if ((x as THREE.Mesh).isMesh) out.push(x as THREE.Mesh); });
+  return out;
+}
+const materialsOf = (mesh: THREE.Mesh) => (Array.isArray(mesh.material) ? mesh.material : [mesh.material]);
+const sharedOf = (m: Materials) => (Object.values(m) as unknown[]).filter((v): v is THREE.Material => (v as THREE.Material)?.isMaterial === true);
+
+function corners(b: THREE.Box3): THREE.Vector3[] {
+  return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+}
+
+function camera(pose: Pose, aspect = 1): THREE.PerspectiveCamera {
+  const cam = new THREE.PerspectiveCamera(FOV, aspect, 0.1, 10000);
+  poseCamera(cam, pose);
+  return cam;
+}
+
+describe('camera', () => {
+  const box = new THREE.Box3(new THREE.Vector3(-30, -10, -15), new THREE.Vector3(26, 4, 14));
+  const centre = box.getCenter(new THREE.Vector3());
+
+  it('fits every corner of the box inside the view, MARGIN clear of the nearest edge, at any stage shape', () => {
+    for (const view of ['3d', 'top', 'underside'] as const) {
+      for (const aspect of [0.45, 1, 1.6, 2.4]) {
+        const { phi, theta } = VIEWS[view];
+        const radius = fitRadius(box, centre, phi, theta, aspect);
+        const cam = camera({ target: centre, radius, phi, theta }, aspect);
+        const reach = Math.max(...corners(box).map((c) => c.project(cam)).map((p) => Math.max(Math.abs(p.x), Math.abs(p.y))));
+        expect(reach, `${view} at ${aspect}`).toBeLessThanOrEqual(1 - MARGIN + 1e-9);
+        expect(reach, `${view} at ${aspect}`).toBeGreaterThan(1 - MARGIN - 1e-3);
+      }
+    }
+  });
+
+  /** Where a board point lands on screen (NDC: x right, y up) seen from a view. */
+  const seen = (view: keyof typeof VIEWS, x: number, y: number, z: number) =>
+    new THREE.Vector3(x, y, z).project(camera({ target: new THREE.Vector3(), radius: 100, ...VIEWS[view] }));
+  const looking = (view: keyof typeof VIEWS) => camera({ target: new THREE.Vector3(), radius: 100, ...VIEWS[view] }).getWorldDirection(new THREE.Vector3());
+
+  it('top looks straight down, the -x end up and +z on the left, as the flat drawing', () => {
+    expect(looking('top').y).toBeLessThan(-0.9999);
+    expect(seen('top', -10, 0, 0).y).toBeGreaterThan(seen('top', 10, 0, 0).y);
+    expect(seen('top', 0, 0, 10).x).toBeLessThan(seen('top', 0, 0, -10).x);
+  });
+
+  it('underside looks straight up from below the +z side: +x to the right, +z at the top, where underside print reads', () => {
+    expect(looking('underside').y).toBeGreaterThan(0.9999);
+    expect(seen('underside', 10, 0, 0).x).toBeGreaterThan(seen('underside', -10, 0, 0).x);
+    expect(seen('underside', 0, 0, 10).y).toBeGreaterThan(seen('underside', 0, 0, -10).y);
+  });
+
+  it('3d is a three-quarter view from above', () => {
+    expect(VIEWS['3d'].phi).toBeGreaterThan(0.6);
+    expect(VIEWS['3d'].phi).toBeLessThan(1.2);
+    expect(Math.abs(VIEWS['3d'].theta)).toBeGreaterThan(0.2);
+    expect(Math.abs(VIEWS['3d'].theta)).toBeLessThan(Math.PI / 2 - 0.2);
+  });
+
+  it('eases in and out over a move', () => {
+    expect(ease(0)).toBe(0);
+    expect(ease(1)).toBe(1);
+    expect(ease(0.5)).toBeCloseTo(0.5);
+    for (let k = 0; k < 1; k += 0.05) expect(ease(k + 0.05)).toBeGreaterThanOrEqual(ease(k));
+  });
+
+  it('moves between two poses, turning the short way round', () => {
+    const a: Pose = { target: new THREE.Vector3(0, 0, 0), radius: 100, phi: 0.9, theta: 3 };
+    const b: Pose = { target: new THREE.Vector3(10, 0, -4), radius: 50, phi: 0.2, theta: -3 };
+    const start = lerpPose(a, b, 0);
+    const end = lerpPose(a, b, 1);
+    expect(start.target.toArray()).toEqual([0, 0, 0]);
+    expect([start.radius, start.phi, start.theta]).toEqual([100, 0.9, 3]);
+    expect(end.target.toArray()).toEqual([10, 0, -4]);
+    expect(end.radius).toBe(50);
+    expect(end.phi).toBeCloseTo(0.2);
+    expect(Math.cos(end.theta)).toBeCloseTo(Math.cos(-3));
+    expect(Math.sin(end.theta)).toBeCloseTo(Math.sin(-3));
+    // 3 to -3 the short way passes through pi, not through 0.
+    expect(Math.abs(Math.cos(lerpPose(a, b, 0.5).theta) + 1)).toBeLessThan(1e-3);
+  });
+});
+
+describe('layoutLabels', () => {
+  const label = (x: number, y: number, show = true) => ({ x, y, w: 100, h: 44, show });
+
+  it('puts each label above its point, hides those that face away, leave the canvas or overlap an earlier one', () => {
+    const out = layoutLabels([label(200, 200), label(230, 210), label(600, 300), label(400, 400, false), label(20, 300), label(400, 30)], 800, 600);
+    expect(out[0]).toEqual({ left: 150, top: 200 - 44 - LIFT });
+    expect(out[1]).toBeNull();
+    expect(out[2]).toEqual({ left: 550, top: 300 - 44 - LIFT });
+    expect(out[3]).toBeNull();
+    expect(out[4]).toBeNull();
+    expect(out[5]).toBeNull();
+  });
+});
+
+describe('picking', () => {
+  it('counts a pointer-up within 6 px of its pointer-down as a tap', () => {
+    expect(TAP_SLOP).toBe(6);
+    expect(isTap({ x: 10, y: 10 }, { x: 14, y: 14 })).toBe(true);
+    expect(isTap({ x: 10, y: 10 }, { x: 15, y: 14 })).toBe(false);
+  });
+
+  const a = assemble(esp(), materials(esp()));
+  a.root.updateMatrixWorld(true);
+  const ray = (from: THREE.Vector3, dir: THREE.Vector3) => new THREE.Raycaster(from, dir.normalize());
+  const down = new THREE.Vector3(0, -1, 0);
+  const up = new THREE.Vector3(0, 1, 0);
+
+  it('hits a pin\'s target, which is not drawn', () => {
+    const pin = a.pins.get('io23')!;
+    expect(pin.target.visible).toBe(false);
+    const p = pin.target.getWorldPosition(new THREE.Vector3());
+    expect(pick(ray(new THREE.Vector3(p.x, 50, p.z), down), a.pickables)).toEqual({ pin: 'io23' });
+  });
+
+  it('hits a part from its side of the board, and the board blocks it from the other side', () => {
+    const chip = a.parts.get('usb-bridge')!;
+    const c = chip.box.getCenter(new THREE.Vector3());
+    expect(pick(ray(new THREE.Vector3(c.x, 50, c.z), down), a.pickables)).toEqual({ part: 'usb-bridge' });
+    expect(pick(ray(new THREE.Vector3(c.x, -50, c.z), up), a.pickables)).toBeNull();
+  });
+
+  it('hits nothing off the board', () => {
+    expect(pick(ray(new THREE.Vector3(0, 50, 60), down), a.pickables)).toBeNull();
+  });
+});
+
+describe('assemble', () => {
+  it('builds one group per part with shapes, whose materials are its own copies', () => {
+    const model = shapes();
+    const m = materials(model);
+    const a = assemble(model, m);
+    expect([...a.parts.keys()]).toEqual(model.parts.filter((p) => p.shapes.length > 0).map((p) => p.id));
+    const owner = new Map<THREE.Material, string>();
+    const shared = new Set(sharedOf(m));
+    for (const [id, part] of a.parts) {
+      expect(part.group.name).toBe(`part:${id}`);
+      expect(part.group.userData.partId).toBe(id);
+      for (const mesh of meshesOf(part.group)) {
+        for (const mat of materialsOf(mesh)) {
+          expect(shared.has(mat), `${id} uses a shared material`).toBe(false);
+          expect(owner.get(mat) ?? id, `${id} shares a material with ${owner.get(mat)}`).toBe(id);
+          owner.set(mat, id);
+        }
+      }
+      expect(part.glow.length).toBeGreaterThan(0);
+      for (const g of part.glow) expect(owner.get(g)).toBe(id);
+    }
+  });
+
+  it('lets parts and headers cast shadows and the board receive them; markers and targets do neither, and targets are hidden', () => {
+    const model = esp();
+    const a = assemble(model, materials(model));
+    for (const part of a.parts.values()) for (const mesh of meshesOf(part.group)) expect(mesh.castShadow).toBe(true);
+    expect(a.board.receiveShadow).toBe(true);
+    const headers = a.root.getObjectByName('headers')!;
+    for (const h of headers.children.filter((c) => c.name.startsWith('header:'))) for (const mesh of meshesOf(h)) expect(mesh.castShadow).toBe(true);
+    for (const pin of a.pins.values()) {
+      expect(pin.marker.castShadow || pin.marker.receiveShadow).toBe(false);
+      expect(pin.target.visible).toBe(false);
+    }
+  });
+
+  it('picks from pin targets, every part mesh and the board, nothing else', () => {
+    const model = esp();
+    const a = assemble(model, materials(model));
+    const partMeshes = [...a.parts.values()].flatMap((p) => meshesOf(p.group));
+    const targets = [...a.pins.values()].map((p) => p.target);
+    expect(new Set(a.pickables)).toEqual(new Set([...targets, ...partMeshes, a.board]));
+  });
+
+  it('anchors a part\'s label on the faces it has shapes on, at the top or bottom of its box', () => {
+    const model = everything();
+    const a = assemble(model, materials(model));
+    const t = model.size.t;
+    const fpga = a.parts.get('fpga')!;
+    expect(fpga.bottom).toBeNull();
+    expect(fpga.top!.y).toBeCloseTo(fpga.box.max.y);
+    const under = a.parts.get('under-chip')!;
+    expect(under.top).toBeNull();
+    expect(under.bottom!.y).toBeCloseTo(under.box.min.y);
+    expect(under.bottom!.y).toBeLessThan(-t);
+  });
+
+  it('measures the whole model', () => {
+    const model = esp();
+    const a = assemble(model, materials(model));
+    const b = new THREE.Box3().setFromObject(a.root);
+    expect(a.box.min.toArray()).toEqual(b.min.toArray());
+    expect(a.box.max.toArray()).toEqual(b.max.toArray());
+  });
+});
+
+describe('disposeTree and Materials.dispose', () => {
+  it('free every geometry, material and texture of the model, including faded and cached ones no mesh holds', () => {
+    const model = esp();
+    const m = materials(model);
+    const a = assemble(model, m);
+    const map = new THREE.Texture();
+    const firstGlow = a.parts.values().next().value!.glow[0]!;
+    firstGlow.map = map;
+    const lit = a.pins.get('io23')!.marker.material as THREE.Material;
+    const faded = m.faded(lit);
+    expect(m.faded(lit)).toBe(faded);
+    expect(faded.opacity).toBe(0.14);
+    expect(faded.transparent).toBe(true);
+    expect(faded.depthWrite).toBe(false);
+
+    const things = new Set<THREE.EventDispatcher<{ dispose: object }>>([map, faded, ...sharedOf(m)]);
+    for (const mesh of meshesOf(a.root)) {
+      things.add(mesh.geometry);
+      for (const mat of materialsOf(mesh)) things.add(mat);
+    }
+    const freed = new Set<unknown>();
+    for (const t of things) t.addEventListener('dispose', () => freed.add(t));
+    disposeTree(a.root);
+    m.dispose();
+    expect([...things].filter((t) => !freed.has(t)).map((t) => (t as { name?: string; type?: string }).name || (t as { type?: string }).type)).toEqual([]);
+  });
+});

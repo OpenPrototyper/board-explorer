@@ -46,20 +46,19 @@ function wound(pts: THREE.Vector2[], clockwise: boolean): THREE.Vector2[] {
 }
 
 /**
- * The board's outline in its own plane, x along the shape's x and z along its y (or -z with `flipZ`), mounting holes
- * as hole paths. Outline counter-clockwise and holes clockwise, the winding ExtrudeGeometry corrects for.
+ * The board's outline in its own plane, x along the shape's x and z along its y, mounting holes as hole paths.
+ * Outline counter-clockwise and holes clockwise, the winding ExtrudeGeometry corrects for.
  */
-export function outlineShape(model: ViewerModel, flipZ = false): THREE.Shape {
-  const k = flipZ ? -1 : 1;
+export function outlineShape(model: ViewerModel): THREE.Shape {
   const o = model.outline;
   const outer = o.type === 'rounded-rect'
-    ? roundedRect(model.size.x, model.size.z, o.radius).getPoints(CORNER_STEPS).map((p) => new THREE.Vector2(p.x, k * p.y))
-    : o.points.map(([x, z]) => new THREE.Vector2(x, k * z));
+    ? roundedRect(model.size.x, model.size.z, o.radius).getPoints(CORNER_STEPS)
+    : o.points.map(([x, z]) => new THREE.Vector2(x, z));
   const shape = new THREE.Shape(wound(outer, false));
   for (const h of model.holes) {
     const pts = Array.from({ length: HOLE_STEPS }, (_, i) => {
       const a = (i / HOLE_STEPS) * Math.PI * 2;
-      return new THREE.Vector2(h.x + (h.d / 2) * Math.cos(a), k * h.z + (h.d / 2) * Math.sin(a));
+      return new THREE.Vector2(h.x + (h.d / 2) * Math.cos(a), h.z + (h.d / 2) * Math.sin(a));
     });
     shape.holes.push(new THREE.Path(wound(pts, true)));
   }
@@ -84,7 +83,8 @@ const around = (x: number, z: number, hx: number, hz: number): Box => ({ x0: x -
 /**
  * What a face carries, in board millimetres: a pad for every pin on that face, and each pin's printed name (`printed`,
  * else `name`) beside its pad, on the side away from the nearer board edge (`labelSide`). A name that would run into a
- * pad, a mounting hole, another name or off the board is left out. Pure, so it can be checked without a canvas.
+ * pad, a mounting hole, a part standing on that face, another name or off the board is left out. Pure, so it can be
+ * checked without a canvas.
  */
 export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; labels: FaceLabel[] } {
   const pads: FacePad[] = [];
@@ -101,6 +101,9 @@ export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; la
   const blocked: Box[] = [
     ...pads.map((p) => (p.r !== undefined ? around(p.x, p.z, p.r, p.r) : around(p.x, p.z, p.sx! / 2, p.sz! / 2))),
     ...model.holes.map((h) => around(h.x, h.z, h.d / 2, h.d / 2)),
+    // A part covers the print under its footprint (w along x and d along z, swapped by a quarter turn).
+    ...model.parts.flatMap((p) => p.shapes).filter((s) => s.face === side)
+      .map((s) => (s.rot % 180 === 0 ? around(s.x, s.z, s.w / 2, s.d / 2) : around(s.x, s.z, s.d / 2, s.w / 2))),
   ];
   const board = around(0, 0, model.size.x / 2 - MARGIN, model.size.z / 2 - MARGIN);
   const labels: FaceLabel[] = [];

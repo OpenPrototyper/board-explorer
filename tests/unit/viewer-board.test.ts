@@ -175,6 +175,29 @@ describe('pin markers', () => {
     expect(yellow.max.x - yellow.min.x).toBeLessThanOrEqual(0.9 * 2.54 + 1e-6);
   });
 
+  it('gives every pin a hidden highlight ring just outside its marker, on its marker\'s face, clear of its neighbours', () => {
+    const m = everything();
+    const { group, pins } = buildHeaders(m, mats);
+    group.updateMatrixWorld(true);
+    for (const h of m.headers) for (const pin of h.pins) {
+      const { marker, ring } = pins.get(pin.id)!;
+      expect(ring.visible).toBe(false);
+      expect(ring.material).toBe(mats.highlight);
+      expect(ring.name).toBe(`ring:${pin.id}`);
+      const s = h.rows === 2 ? Math.min(h.pitch, h.rowPitch) : h.pitch;
+      const R = 0.45 * s;
+      const out = h.face === 'bottom' ? -1 : 1;
+      expect(out * (worldOf(ring).y - worldOf(marker).y)).toBeGreaterThan(0);
+      if (pin.span === 1) {
+        expect(ringHits(ring, 1.08 * R, out > 0)).toBe(48);
+        // Not over the colour ring, and not out to the neighbouring marker, which starts at s - R.
+        expect(ringHits(ring, 0.8 * R, out > 0)).toBe(0);
+        const b = new THREE.Box3().setFromObject(ring);
+        expect(b.max.x - b.min.x).toBeLessThan(2 * (s - R));
+      }
+    }
+  });
+
   it('hides the whole printed pad under a colour ring, so a gold pad never shows as a yellow ring; dashes lie outside the pad', () => {
     const m = esp();
     const { pins } = buildHeaders(m, mats);
@@ -546,12 +569,20 @@ describe('facePrint', () => {
   type Label = ReturnType<typeof facePrint>['labels'][number];
   const overlaps = (a: Label, b: Label) => a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1;
 
-  it('prints every ESP32 pin\'s name beside its pad on both faces, away from the edge, none overlapping', () => {
+  /** The board area a shape covers, turned by its rot. */
+  const footprint = (s: ViewerModel['parts'][number]['shapes'][number]) => {
+    const [hx, hz] = s.rot % 180 === 0 ? [s.w / 2, s.d / 2] : [s.d / 2, s.w / 2];
+    return { x0: s.x - hx, x1: s.x + hx, z0: s.z - hz, z1: s.z + hz };
+  };
+
+  it('prints every ESP32 pin\'s name beside its pad, away from the edge, none overlapping, all of them underneath', () => {
     const m = esp();
     for (const side of ['top', 'bottom'] as const) {
       const { pads, labels } = facePrint(m, side);
       expect(pads).toHaveLength(38);
-      expect(labels).toHaveLength(38);
+      // The top face loses the names its parts would cover; the bottom face has no parts.
+      if (side === 'bottom') expect(labels).toHaveLength(38);
+      else expect(labels.length).toBeGreaterThan(30);
       const pins = new Map(m.headers.flatMap((h) => h.pins).map((p) => [p.id, p]));
       for (const l of labels) {
         const pin = pins.get(l.pinId)!;
@@ -565,6 +596,19 @@ describe('facePrint', () => {
       }
       for (let i = 0; i < labels.length; i++) for (let j = i + 1; j < labels.length; j++) expect(overlaps(labels[i]!, labels[j]!)).toBe(false);
     }
+  });
+
+  it('leaves out a name a part on the same face would cover, as the ESP32\'s CMD under its EN button', () => {
+    for (const m of [esp(), everything()]) {
+      for (const side of ['top', 'bottom'] as const) {
+        const covers = m.parts.flatMap((p) => p.shapes).filter((s) => s.face === side).map(footprint);
+        for (const l of facePrint(m, side).labels) {
+          for (const f of covers) expect(l.x0 < f.x1 && f.x0 < l.x1 && l.z0 < f.z1 && f.z0 < l.z1, `${m.id} ${side}: ${l.text} under a part`).toBe(false);
+        }
+      }
+    }
+    expect(facePrint(esp(), 'top').labels.map((l) => l.text)).not.toContain('CMD');
+    expect(facePrint(esp(), 'bottom').labels.map((l) => l.text)).toContain('CMD');
   });
 
   it('leaves out a label that would run into a neighbour, and keeps each pad on the faces it is on', () => {

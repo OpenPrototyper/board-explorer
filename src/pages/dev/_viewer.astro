@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/atkinson-hyperlegible-mono';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import { viewerModel } from '../../lib/viewer-model';
+
+/*
+ * The viewer's harness, for looking at shapes and for the end-to-end tests: /dev/viewer/?board=<id> mounts the viewer
+ * full window for any board, fixture boards included. Optional: &view=top|underside, &theme=light|dark.
+ * It is a route only in a build with BX_FIXTURE_BOARDS=1 (playwright.config.ts): the underscore keeps Astro's router
+ * off this file, and astro.config.mjs injects the route under that switch alone. A normal build neither has the page
+ * nor bundles its script (three.js).
+ */
+const boards = await getCollection('boards');
+const models = Object.fromEntries(boards.map((b) => [b.id, viewerModel(b.data)]));
+// JSON inside <script>: escape "<" so no string in the data can close the element.
+const json = JSON.stringify(models).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Viewer harness</title>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        var t = new URLSearchParams(location.search).get('theme');
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        d.dataset.theme = t === 'light' || t === 'dark' ? t : dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="host"></div>
+    <div class="views" role="group" aria-label="View">
+      <button type="button" data-view="3d" aria-pressed="true">3D</button>
+      <button type="button" data-view="top" aria-pressed="false">Pinout</button>
+      <button type="button" data-view="underside" aria-pressed="false">Underside</button>
+    </div>
+    <script type="application/json" id="bx-models" is:inline set:html={json}></script>
+    <script>
+      import { mountViewer, type View, type ViewerHandle } from '../../viewer/index';
+      import type { ViewerModel } from '../../lib/viewer-model';
+
+      declare global {
+        interface Window { __bxViewer?: ViewerHandle }
+      }
+
+      const html = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const models = JSON.parse(document.getElementById('bx-models')!.textContent!) as Record<string, ViewerModel>;
+      const id = params.get('board') ?? 'esp32-devkitc-v4';
+      const model = models[id];
+      const host = document.getElementById('host')!;
+      const css = (name: string) => getComputedStyle(html).getPropertyValue(name).trim();
+      const theme = () => ({ stage: css('--stage'), text: css('--ink'), highlight: css('--link') });
+      // The last viewer event, for the tests.
+      const say = (event: string, what: string | null) => { html.dataset.last = `${event} ${what}`; };
+
+      if (!model) {
+        document.body.textContent = `No board "${id}". Boards: ${Object.keys(models).join(', ')}`;
+      } else {
+        const viewer = mountViewer(host, model, theme(), {
+          onPinHover(pin) {
+            viewer.setHoverPin(pin);
+            say('onPinHover', pin);
+          },
+          onPinTap(pin) {
+            viewer.setHoverPin(pin);
+            say('onPinTap', pin);
+          },
+          onPartTap(part) {
+            viewer.selectPart(part);
+            say('onPartTap', part);
+          },
+          onInteract() {
+            html.dataset.interacted = '1';
+          },
+        }, { reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, testHooks: true });
+        window.__bxViewer = viewer;
+
+        const buttons = document.querySelectorAll<HTMLButtonElement>('[data-view]');
+        const show = (v: View, instant = false) => {
+          viewer.setView(v, { instant });
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+        };
+        buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.view as View)));
+        const start = params.get('view');
+        if (start === 'top' || start === 'underside') show(start, true);
+        addEventListener('resize', () => viewer.resize());
+        new MutationObserver(() => viewer.setTheme(theme())).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+
+        // Ready once the fonts are in and a frame has been drawn with them.
+        const frame = () => new Promise((done) => requestAnimationFrame(done));
+        document.fonts.ready.then(frame).then(frame).then(() => { html.dataset.ready = '1'; });
+      }
+    </script>
+    <style is:global>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body {
+        min-height: 0;
+        background: var(--stage);
+      }
+
+      #host {
+        position: fixed;
+        inset: 0;
+      }
+
+      .views {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .views button {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .views button[aria-pressed='true'] {
+        background: var(--btn);
+        color: var(--on-btn);
+      }
+    </style>
+  </body>
+</html>

@@ -54,6 +54,8 @@ const markerRadius = (h: VHeader) => 0.45 * spacing(h);
 const RING = { r: 0.615, w: 0.37 };
 const CAREFUL = { r: 0.92, w: 0.16 };
 const DASHED = { r: 0.9, w: 0.2 };
+/** The hover and selection ring: just outside the marker (0.96 R to 1.2 R), short of the neighbour's (from 1.22 R). */
+const HIGHLIGHT = { r: 1.08, w: 0.24 };
 /** Standard 0.64 mm square pins, thinner on finer pitches. */
 const pinSide = (h: VHeader) => Math.min(0.64, 0.3 * h.pitch);
 /** Half a strip's or socket's width across one row. */
@@ -389,13 +391,16 @@ export interface PinView {
   marker: THREE.Mesh;
   /** The invisible box a pointer or tap hits, `userData.pinId` set. */
   target: THREE.Object3D;
+  /** A ring in the highlight colour just outside the marker, a hair above it; hidden until the pin is pointed at or lit. */
+  ring: THREE.Mesh;
   /** Where the pin's pop-up is anchored: its tip, or the top of what it stands on, on its marker's side. */
   top: THREE.Vector3;
 }
 
 /**
- * Every header of the board: `group` holds one group per header (`header:<id>`, its body only), then all markers
- * (`markers`) and all pick targets (`targets`). `pins` maps each pin id to its marker, target and pop-up anchor.
+ * Every header of the board: `group` holds one group per header (`header:<id>`, its body only), then all markers and
+ * highlight rings (`markers`) and all pick targets (`targets`). `pins` maps each pin id to its marker, target, ring and
+ * pop-up anchor.
  */
 export function buildHeaders(model: ViewerModel, m: Materials): { group: THREE.Group; pins: Map<string, PinView> } {
   const group = new THREE.Group();
@@ -448,6 +453,13 @@ export function buildHeaders(model: ViewerModel, m: Materials): { group: THREE.G
       marker.rotation.set(bottom ? Math.PI : 0, h.axis === 'z' ? Math.PI / 2 : 0, 0);
       markers.add(marker);
 
+      const ring = new THREE.Mesh(once(`highlight:${key}`, () => band(HIGHLIGHT.r * R, HIGHLIGHT.w * R, len, false)), m.highlight);
+      ring.name = `ring:${p.id}`;
+      ring.visible = false;
+      ring.position.set(p.x, world(c, body.surface + 2 * PROUD), p.z);
+      ring.rotation.copy(marker.rotation);
+      markers.add(ring);
+
       const a = p.span > 1 ? p.span * h.pitch : Math.max(h.pitch, Math.min(TARGET_MIN, 2 * h.pitch));
       let w = h.rows === 2 ? Math.max(h.rowPitch, Math.min(TARGET_MIN, 2 * h.rowPitch)) : Math.max(TARGET_MIN, h.pitch);
       if (h.style === 'edge') {
@@ -461,7 +473,7 @@ export function buildHeaders(model: ViewerModel, m: Materials): { group: THREE.G
       target.position.set(p.x, (lo + hi) / 2, p.z);
       targets.add(target);
 
-      pins.set(p.id, { marker, target, top: new THREE.Vector3(p.x, world(c, Math.max(body.tip, body.surface + PROUD)), p.z) });
+      pins.set(p.id, { marker, target, ring, top: new THREE.Vector3(p.x, world(c, Math.max(body.tip, body.surface + PROUD)), p.z) });
     }
   }
   group.add(markers, targets);
