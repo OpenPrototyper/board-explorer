@@ -1,7 +1,7 @@
 {
   "board": "arduino-leonardo",
   "checkedOn": "2026-11-24",
-  "about": "Research file for the Arduino Leonardo, SKU A000057 (with headers), the ATmega32U4 board drawn in the Eagle design Leonardo_Rev3d with the TQFP U2 fitted and the QFN U1 footprint not used; every source was opened on 2026-11-24.",
+  "about": "Research file for the Arduino Leonardo, SKU A000057 (with headers), the ATmega32U4 board drawn in the Eagle design Leonardo_Rev3d with the TQFP U2 fitted and the QFN U1 footprint not used; every source was opened on 2026-11-24. The builder opened four of them again on 2026-11-25 and read F141 to F146 from them: the ATmega32U4 datasheet, pins_arduino.h and the NCP1117 datasheet in fix round 1 (F141 to F145), and the CAD zip in fix round 2 (F146). Fix round 3 (2026-11-25) read F147 from the fix round 2 copy of the CAD zip and F148 from the fix round 1 copy of the ATmega32U4 datasheet; neither was downloaded again.",
   "sources": {
     "product-page": {
       "label": "Arduino Leonardo hardware page (Overview, Features and Tech Specs tabs)",
@@ -28,7 +28,7 @@
       "kind": "schematic",
       "covers": "Board outline, mounting holes, header pads and their order, part designators, values, packages, positions, rotations and sides, silk text, and the netlist. Linked from the hardware page Downloads; the /static/HASH/ part of the URL changes when Arduino updates the file, so cite the hardware page as its parent.",
       "resolved": true,
-      "linkNote": "HTTP 200, 414486 bytes, Last-Modified 05 Oct 2026. Zip lists A000057-cad-files/Leonardo_Rev3d.sch (2205890 bytes), Leonardo_Rev3d.brd (1715692 bytes, 22756 lines), License.txt (211 bytes) and a __MACOSX entry (skipped). Both Eagle files start <eagle version=\"9.3.0\">."
+      "linkNote": "HTTP 200, 414486 bytes, Last-Modified 05 Oct 2026. Zip lists A000057-cad-files/Leonardo_Rev3d.sch (2205890 bytes), Leonardo_Rev3d.brd (1715692 bytes, 22756 lines), License.txt (211 bytes) and a __MACOSX entry (skipped). Both Eagle files start <eagle version=\"9.3.0\">. Downloaded again on 2026-11-25 for F146 (fix round 2): HTTP 200, 414486 bytes, the same Last-Modified; the extracted .brd and .sch are byte-identical to the first build's copy."
     },
     "leonardo-pinout": {
       "label": "Arduino Leonardo full pinout (A000057-full-pinout.pdf)",
@@ -91,7 +91,7 @@
       "kind": "datasheet",
       "covers": "The ATmega32U4 main chip: features, memory, operating voltage, pin configuration, port C alternate functions, fuse bytes, absolute maximum ratings, DC characteristics, ordering codes and the TQFP44 package drawing",
       "resolved": true,
-      "linkNote": "HTTP 200, 5610594 bytes, 438 pages, footer \"Atmel-7766J-USB-ATmega16U4/32U4-Datasheet_04/2016\". Pages cited: 1, 2, 3, 77, 340, 354, 355, 383, 384, 385, 422, 423 (354, 355, 422 and 423 rendered at 100 to 110 dpi). No open licence printed: facts and links only."
+      "linkNote": "HTTP 200, 5610594 bytes, 438 pages, footer \"Atmel-7766J-USB-ATmega16U4/32U4-Datasheet_04/2016\". Pages cited: 1, 2, 3, 7, 74, 77, 78, 79, 340, 354, 355, 383, 384, 385, 422, 423 (354, 355, 422 and 423 rendered at 100 to 110 dpi; 7, 78 and 79 added in fix round 1 on 2026-11-25, with 7 rendered at 110 dpi and 78 at 130 dpi; 74 added in fix round 3, rendered at 130 dpi). No open licence printed: facts and links only."
     },
     "attachinterrupt-ref": {
       "label": "attachInterrupt() language reference",
@@ -551,7 +551,7 @@
       "claim": "The TX and RX pins (on the Leonardo pins 0 and 1, Serial1, F34) use TTL logic levels, and connecting them directly to an RS232 serial port, which works at +/- 12 V, can damage the board.",
       "value": "TTL levels; RS232 at +/- 12 V can damage the board",
       "source": "serial-ref",
-      "locator": "Description section, third paragraph after the second board table, beginning \"Serial communication on pins TX/RX\" (page-data.json, en/01.functions/12.communication/serial/function.md)",
+      "locator": "Description section, fourth paragraph after the second board table, beginning \"Serial communication on pins TX/RX\" (page-data.json, en/01.functions/12.communication/serial/function.md)",
       "quote": "Serial communication on pins TX/RX uses TTL logic levels (5V or 3.3V depending on the board). Don’t connect these pins directly to an RS232 serial port; they operate at +/- 12V and can damage your Arduino board."
     },
     {
@@ -1385,6 +1385,70 @@
       "source": "atmega32u4-datasheet",
       "locator": "Table 10-6 Port C Pins Alternate Functions, p.77",
       "quote": "PC7 ICP3/CLKO/OC4A(Input Capture Timer 3 or CLK0 (Divided System Clock) or Output Compare and direct PWM output A for Timer 4) / PC6 OC.3A/OC4A (Output Compare and PWM output A for Timer/Counter3 or Output Compare and complementary PWM output A for Timer 4)"
+    },
+    {
+      "id": "F141",
+      "claim": "Microchip's datasheet puts timer 4's output OC4D on PD7 (pin 6, F36) and the complementary, inverted OC4D on PD6 (pin 12, F36).",
+      "value": "PD7: T0/OC.4D/ADC10, Output Compare D; PD6: T1/OC.4D (with a bar)/ADC9, Output Complementary Compare D",
+      "source": "atmega32u4-datasheet",
+      "locator": "Section 10.3.3, Table 10-8 Port D Pins Alternate Functions, p.78 (rendered at 130 dpi: the bar is over OC.4D on PD6 only), and the PD6 entry, p.79. Added by the builder in fix round 1.",
+      "quote": "PD7 T0/OC.4D/ADC10 (Timer/Counter0 Clock Input or Timer 4 Output Compare D / PWM output or Analog to Digital Converter channel 10) | PD6 T1/OC.4D/ADC9 (Timer/Counter1 Clock Input or Timer 4 Output Complementary Compare D / PWM output or Analog to Digital Converter channel 9) | OC.4D: Timer 4 Output Compare D. This pin can be used to generate a high-speed PWM signal from Timer 4 module, complementary to OC.4D (PD7) signal."
+    },
+    {
+      "id": "F142",
+      "claim": "The comment table in the core's pin file writes #OC4D for both D6 (PD7) and D12 (PD6), the same # it puts before OC4A on D5 and RTS on D11.",
+      "value": "D6 #OC4D/ADC10; D12 T1/#OC4D/ADC9; D5 OC3A/#OC4A; D11 0C0A/OC1C/#RTS/PCINT7",
+      "source": "pins-arduino-h",
+      "locator": "Comment table, lines 175, 176, 182 and 183 (file of 9870 bytes, the same size as in the source's link note). Added by the builder in fix round 1.",
+      "quote": "// D5#\t\t\t\tPC6\t\t???\t\t\tOC3A/#OC4A | // D6#\t\tA7\t\tPD7\t\tFastPWM\t\t#OC4D/ADC10 | // D11#\t\t\t\tPB7\t\tPWM8/16\t\t0C0A/OC1C/#RTS/PCINT7 | // D12\t\tA11\t\tPD6\t\t\t\t\tT1/#OC4D/ADC9"
+    },
+    {
+      "id": "F143",
+      "claim": "A low level on the ATmega32U4's RESET pin for longer than the minimum pulse length resets the chip.",
+      "value": "RESET is active low",
+      "source": "atmega32u4-datasheet",
+      "locator": "Section 2.2.14 RESET, p.7 (rendered at 110 dpi; the heading prints RESET with a bar). Added by the builder in fix round 1.",
+      "quote": "Reset input. A low level on this pin for longer than the minimum pulse length will generate a reset, even if the clock is not running."
+    },
+    {
+      "id": "F144",
+      "claim": "Microchip warns that stresses beyond the ATmega32U4's absolute maximum ratings (F91) may cause permanent damage to the chip.",
+      "value": "Above the absolute maximum ratings: permanent damage possible",
+      "source": "atmega32u4-datasheet",
+      "locator": "Section 29.1 Absolute Maximum Ratings, *NOTICE, p.383. Added by the builder in fix round 1.",
+      "quote": "Stresses beyond those listed under “Absolute Maximum Ratings” may cause permanent damage to the device."
+    },
+    {
+      "id": "F145",
+      "claim": "onsemi lists the NCP1117's 20 V input voltage (F100) in its Maximum Ratings table and warns that stresses exceeding that table may damage the device.",
+      "value": "Input voltage 20 V, a maximum rating; exceeding it may damage the regulator",
+      "source": "ncp1117-datasheet",
+      "locator": "p.2, MAXIMUM RATINGS table and the paragraph under it. Added by the builder in fix round 1.",
+      "quote": "MAXIMUM RATINGS | Input Voltage (Note 1) Vin 20 V | Stresses exceeding those listed in the Maximum Ratings table may damage the device."
+    },
+    {
+      "id": "F146",
+      "claim": "The ATmega32U4's supply pins VCC (pads 14 and 34) and UVCC (pad 2) are on the board's +5V net, the same net as the 5V pin (J3 pad 5), ICSP pad 2, the 5 V regulator's output (IC1 pads 2 and 4) and the USB power switch (T1 pad 2); its AVCC pins (pads 24 and 44) are on a separate net, AVCC, fed from +5V through L1.",
+      "value": "+5V: U2.14 (VCC), U2.34 (VCC1), U2.2 (UVCC), J3.5, J3.2, ICSP.2, IC1.2, IC1.4, T1.2, L1.1; AVCC: L1.2, C5.1, U2.44 (AVCC1), U2.24 (AVCC)",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd signal +5V (opens line 20956; ICSP pad 2 line 20957, L1 pad 1 line 20960, U2 pads 14 and 34 lines 20964-20965, IC1 pads 2 and 4 lines 20967-20968, J3 pad 5 line 20974, U2 pad 2 line 20977, T1 pad 2 line 20979) and signal AVCC (lines 22217-22223); Leonardo_Rev3d.sch deviceset ATMEGA32U4-XU, device AU (line 18000), connects on lines 18029-18030 and 18041-18044. Added by the builder in fix round 2 (CAD zip downloaded again on 2026-11-25: 414486 bytes, the .brd and .sch byte-identical to the first build's copy).",
+      "quote": "<signal name=\"+5V\" class=\"3\"> <contactref element=\"ICSP\" pad=\"2\"/> ... <contactref element=\"L1\" pad=\"1\"/> ... <contactref element=\"U2\" pad=\"14\"/> <contactref element=\"U2\" pad=\"34\"/> ... <contactref element=\"IC1\" pad=\"2\"/> <contactref element=\"IC1\" pad=\"4\"/> ... <contactref element=\"J3\" pad=\"5\"/> ... <contactref element=\"U2\" pad=\"2\"/> ... <contactref element=\"T1\" pad=\"2\"/> | <signal name=\"AVCC\"> <contactref element=\"L1\" pad=\"2\"/> <contactref element=\"C5\" pad=\"1\"/> ... <contactref element=\"U2\" pad=\"44\"/> ... <contactref element=\"U2\" pad=\"24\"/> | <connect gate=\"G$1\" pin=\"AVCC\" pad=\"24\"/> <connect gate=\"G$1\" pin=\"AVCC1\" pad=\"44\"/> | <connect gate=\"G$1\" pin=\"UVCC\" pad=\"2\"/> <connect gate=\"G$1\" pin=\"VBUS\" pad=\"7\"/> <connect gate=\"G$1\" pin=\"VCC\" pad=\"14\"/> <connect gate=\"G$1\" pin=\"VCC1\" pad=\"34\"/>"
+    },
+    {
+      "id": "F147",
+      "claim": "RN2, the four-resistor array whose parts RN2A, RN2C and RN2D feed the ON, TX and RX LEDs (F70), has the value 1K, so each of its four resistors is 1 kOhm: RN2A is pads 1 and 8, RN2C pads 3 and 6, RN2D pads 4 and 5.",
+      "value": "RN2 = 1K (deviceset 4R-N, gates A to D, package CAY16); A = pads 1, 8; B = 2, 7; C = 3, 6; D = 4, 5",
+      "source": "cad-files",
+      "locator": "Leonardo_Rev3d.brd line 20856 (element RN2); Leonardo_Rev3d.sch line 33158 (part RN2), deviceset 4R-N (line 19771, gates on lines 19775-19778) and its device CAY16 (line 19826, connects on lines 19828-19835). Added by the builder in fix round 3 (2026-11-25), read from the fix round 2 copy of the CAD zip (the .brd's SHA-256 is 4c453e3f8c70275ff14fd190df49f240063b61ef2d1507fe096fa45b65d116ba, the same as round 1's copy).",
+      "quote": "<element name=\"RN2\" library=\"resistor-dil\" package=\"CAY16\" value=\"1K\" x=\"12.7\" y=\"24.765\" smashed=\"yes\" rot=\"R90\"> | <part name=\"RN2\" library=\"resistor-dil\" deviceset=\"4R-N\" device=\"CAY16\" value=\"1K\"/> | <deviceset name=\"4R-N\" prefix=\"RN\" uservalue=\"yes\"> <description>&lt;b&gt;Array Chip Resistor&lt;/b&gt; ... <gate name=\"A\" symbol=\"R1NV\" .../> <gate name=\"B\" .../> <gate name=\"C\" .../> <gate name=\"D\" .../> | <device name=\"CAY16\" package=\"CAY16\"> <connect gate=\"A\" pin=\"1\" pad=\"1\"/> <connect gate=\"A\" pin=\"2\" pad=\"8\"/> <connect gate=\"B\" pin=\"1\" pad=\"2\"/> <connect gate=\"B\" pin=\"2\" pad=\"7\"/> <connect gate=\"C\" pin=\"1\" pad=\"3\"/> <connect gate=\"C\" pin=\"2\" pad=\"6\"/> <connect gate=\"D\" pin=\"1\" pad=\"4\"/> <connect gate=\"D\" pin=\"2\" pad=\"5\"/>"
+    },
+    {
+      "id": "F148",
+      "claim": "Microchip's port B table names the alternate functions of PB7 (pin 11) OC0A, OC1C, PCINT7 and RTS with a bar, of PB6 (pin 10) OC1B, PCINT6, OC.4B and ADC13, and of PB5 (pin 9) OC1A, PCINT5, OC.4B with a bar (the complementary output) and ADC12; each timer output starts with the letter O, where Arduino's pinout prints 0C0A on pin 11 and 0C4B on pin 10 (F58).",
+      "value": "PB7 OC0A/OC1C/PCINT7/RTS (bar); PB6 OC1B/PCINT6/OC.4B/ADC13; PB5 OC1A/PCINT5/OC.4B (bar)/ADC12",
+      "source": "atmega32u4-datasheet",
+      "locator": "Section 10.3.1 Alternate Functions of Port B, Table 10-3 Port B Pins Alternate Functions, p.74 (rendered at 130 dpi: the bars are over RTS on PB7 and over OC.4B on PB5; the text layer gives OC0A as the characters O, C, zero, A). Pin numbers from pins_arduino.h (F36). Added by the builder in fix round 3 (2026-11-25), read from the copy downloaded in fix round 1 (5610594 bytes, SHA-256 8e8c81dd4119062397bc08d677e7033d7abb4292628414c4e6e0a234cc53203a).",
+      "quote": "PB7 OC0A/OC1C/PCINT7/RTS (Output Compare and PWM Output A for Timer/Counter0, Output Compare and PWM Output C for Timer/Counter1 or Pin Change Interrupt 7 or UART flow control RTS signal) | PB6 OC1B/PCINT6/OC.4B/ADC13 (Output Compare and PWM Output B for Timer/Counter1 or Pin Change Interrupt 6 or Timer 4 Output Compare B / PWM output or Analog to Digital Converter channel 13) | PB5 OC1A/PCINT5/OC.4B/ADC12 (Output Compare and PWM Output A for Timer/Counter1 or Pin Change Interrupt 5 or Timer 4 Complementary Output Compare B / PWM output or Analog to Digital Converter channel 12)"
     }
   ],
   "conflictsBetweenSources": [
@@ -1397,11 +1461,12 @@
     "Pin 1 of the power header. leonardo-pinout page 1 labels it \"NC\"; cad-files puts J3 pad 1 in no signal; the schematic text beside it reads \"RFU\" (Leonardo_Rev3d.sch line 33233, reserved for future use); retired-leonardo-eth (sibling) says \"Next to the IOREF pin you can find another (currently not in use) pin, that is reserved for future usage.\" All agree it is unconnected; the page uses the pinout name NC.",
     "SPI pin names. leonardo-pinout uses CIPO and COPI (\"NOTE: CIPO/COPI have previously been referred to as MISO/MOSI\"); pins-arduino-h constants and cad-files nets use MISO and MOSI. Same pins; the page uses one name and mentions the other (recipe pitfall 12).",
     "The schematic's own pin-function table. leonardo-schematic (Leonardo_Rev3d.sch layer-98 texts, lines 33208-33243) prints an IO/ALT1/ALT2/ALT3 table whose ALT2 column pairs \"+A11\" with \"10#\", \"+A10\" with \"9#\", \"+A9\" with \"8\", \"+A8\" with \"6#\", \"+A7\" with \"12\" and \"+AIN0\" with \"7\"; pins-arduino-h says A7 = D6, A8 = D8, A9 = D9, A10 = D10, A11 = D12 (\"static const uint8_t A11 = PIN_A11;\\t// D12\"), and leonardo-pinout and the .brd silk agree with the code. Only \"+A6\" beside \"4\" and \"+AIN0\" beside \"7\" match. The page follows pins_arduino.h (README rule 3: code beats any PDF). The same table also leaves the # PWM mark off \"13\" (its ALT1 says \"#PWM 10bit\"), and the net for pin 3 is named \"D3/SCL\" without the \"*\" the other PWM nets carry; code (digitalPinHasPWM), silk and pinout all make 3 and 13 PWM pins.",
-    "ICP3 on pin 5 or pin 13. leonardo-pinout page 2 lists \"ICP3/OC3A/OC4A\" for ~D5 (PC6) and \"CLK0/OC4A\" for ~D13 (PC7); atmega32u4-datasheet Table 10-6 (p.77) gives \"PC7 ICP3/CLKO/OC4A\" and \"PC6 OC.3A/OC4A\", so ICP3 is on pin 13, not pin 5; pins-arduino-h comments agree with Microchip that D5 is \"OC3A/#OC4A\" and D13 \"CLK0/OC4A\" (neither lists ICP3). README rule 3 has no row for alternate-function names, and its default (the newer dated document) would pick the pinout (25/11/2025) over the datasheet (04/2016). Recommended: follow Microchip (the chip maker) for these two pins, or leave ICP3 off both; the coordinator should confirm (listed as a recipe gap).",
+    "ICP3 on pin 5 or pin 13. leonardo-pinout page 2 lists \"ICP3/OC3A/OC4A\" for ~D5 (PC6) and \"CLK0/OC4A\" for ~D13 (PC7); atmega32u4-datasheet Table 10-6 (p.77) gives \"PC7 ICP3/CLKO/OC4A\" and \"PC6 OC.3A/OC4A\", so ICP3 is on pin 13, not pin 5; pins-arduino-h comments agree with Microchip that D5 is \"OC3A/#OC4A\" and D13 \"CLK0/OC4A\" (neither lists ICP3). README rule 3 has no row for alternate-function names, and its default (the newer dated document) would pick the pinout (25/11/2025) over the datasheet (04/2016). Recommended: follow Microchip (the chip maker) for these two pins, or leave ICP3 off both; the coordinator should confirm (listed as a recipe gap). Fix round 2 (builder, on the reviewer's finding): the page follows Microchip, as it does for OC4D ([14]): pin 13 lists ICP3 and pin 5 does not.",
     "tone() and PWM. tone-ref says \"Use of the tone() function will interfere with PWM output on pins 3 and 11 (on boards other than the Mega).\" On the ATmega32U4 the core's tone() uses timer 3 (tone-cpp lines 107-112, \"#define USE_TIMER3\"), and timer 3 drives PWM pin 5 only (\"TIMER3A,\\t\\t/* 5 */\", pins-arduino-h line 319). The page follows the code (README rule 3): on the Leonardo tone() disturbs PWM on pin 5, not on 3 and 11.",
     "analogWrite() caveats written for other boards. analogwrite-ref (English) says \"The PWM outputs generated on pins 5 and 6 may have higher-than-expected duty cycles. This is because of interactions with the millis() and delay() functions, which share the same internal timer\" and, with no board named, \"Only 4 different pins can be used at the same time.\" On the Leonardo millis() runs on timer 0 (wiring-c lines 42-46) and timer 0 drives pins 3 and 11 (pins-arduino-h lines 317 and 326), not 5 and 6; product-page \"PWM pins: 7\", the Features text \"of which 7 can be used as PWM outputs\" and digitalPinHasPWM give seven PWM pins. The page does not put the pins 5 and 6 caveat on 5 and 6 and does not repeat the four-pin limit.",
     "Board size. cad-files outline 68.58 x 53.34 mm against product-page Tech Specs \"Width: 53.3 mm\", \"Length: 68.6 mm\". Both Tech Specs figures are the Eagle numbers rounded, so this is not a conflict (recipe decision \"Board size\"); the page uses the Eagle outline.",
-    "Licence of the docs-content repository. docs-content-licence opens \"The Arduino Documentation is licensed under a [Creative Commons Attribution 4.0 International Licence](http://creativecommons.org/licenses/by-sa/4.0/).\" while the link and the full text that follows are CC BY-SA 4.0. The CAD files, schematic and pinout each print CC BY-SA 4.0. No Arduino text or drawing is copied, so this does not change the page."
+    "Licence of the docs-content repository. docs-content-licence opens \"The Arduino Documentation is licensed under a [Creative Commons Attribution 4.0 International Licence](http://creativecommons.org/licenses/by-sa/4.0/).\" while the link and the full text that follows are CC BY-SA 4.0. The CAD files, schematic and pinout each print CC BY-SA 4.0. No Arduino text or drawing is copied, so this does not change the page.",
+    "Inverted OC4D on pin 6 or pin 12. leonardo-pinout page 2 draws a bar over OC4D on both ~D6 (PD7, \"T0/OC4D\") and D12 (PD6, \"T1/OC4D\") (F54, F58), and the pins-arduino-h comment table writes \"#OC4D/ADC10\" for D6 and \"T1/#OC4D/ADC9\" for D12 (F142); atmega32u4-datasheet Table 10-8 (p.78) gives PD7 \"Timer 4 Output Compare D\" and PD6 \"Timer 4 Output Complementary Compare D\", and p.79 says PD6 is \"complementary to OC.4D (PD7) signal\" (F141); pins-arduino-h drives pin 6 with \"TIMER4D\" (F38). The page follows the chip maker, as for ICP3: D6 lists OC4D and D12 lists OC4D (inverted). Added by the builder in fix round 1 on the reviewer's finding."
   ],
   "alsoWorthKnowing": [
     "JTAG is off on a board with Arduino's bootloader fuses. leonardo-pinout page 2 lists \"TDI JTAG DATA INPUT\", \"TDO JTAG DATA OUTPUT\", \"TMS JTAG TEST MODE SLECT\" and \"TCK JTAG TEST CLOCK\" on A0 to A3; boards-txt line 414 sets \"leonardo.bootloader.high_fuses=0xd8\", whose bit 6 (JTAGEN, atmega32u4-datasheet Table 28-4 p.355) is 1, \"unprogrammed\", so JTAG is disabled and A0 to A3 work as ordinary pins. The page need not warn about JTAG on A0 to A3.",
@@ -2168,6 +2233,36 @@
       "id": "F137",
       "verdict": "confirmed",
       "note": "Table 10-6 p.77 matches."
+    },
+    {
+      "id": "F141",
+      "verdict": "confirmed",
+      "note": "Fix round 2 reviewer, 2026-11-25, against a live copy of the source (recorded by the builder): Atmel-7766 PDF downloaded again (5610594 bytes). p.78 Table 10-8: PD7 \"Timer 4 Output Compare D\", PD6 \"Output Complementary Compare D\"; p.79 PD6 entry \"complementary to OC.4D (PD7) signal\". Matches."
+    },
+    {
+      "id": "F142",
+      "verdict": "confirmed",
+      "note": "Fix round 2 reviewer, 2026-11-25, against a live copy of the source (recorded by the builder): pins_arduino.h downloaded again (9870 bytes). Comment-table lines 175, 176, 182 and 183 match."
+    },
+    {
+      "id": "F143",
+      "verdict": "confirmed",
+      "note": "Fix round 2 reviewer, 2026-11-25, against a live copy of the source (recorded by the builder): Atmel-7766 p.7, section 2.2.14 RESET, matches."
+    },
+    {
+      "id": "F144",
+      "verdict": "confirmed",
+      "note": "Fix round 2 reviewer, 2026-11-25, against a live copy of the source (recorded by the builder): Atmel-7766 p.383, the NOTICE under section 29.1, matches."
+    },
+    {
+      "id": "F145",
+      "verdict": "confirmed",
+      "note": "Fix round 2 reviewer, 2026-11-25, against a live copy of the source (recorded by the builder): ncp1117-d.pdf downloaded again (1750668 bytes). p.2 \"Input Voltage (Note 1) Vin 20 V\" and \"Stresses exceeding those listed in the Maximum Ratings table may damage the device.\" match."
+    },
+    {
+      "id": "F146",
+      "verdict": "confirmed",
+      "note": "Fix round 3 reviewer, 2026-11-25, against the board file (recorded by the builder): Leonardo_Rev3d.brd (SHA-256 4c453e3f..., 1715692 bytes), line 20956 <signal name=\"+5V\">, 20957 ICSP pad 2, 20960 L1 pad 1, 20964-20965 U2 pads 14 and 34, 20967-20968 IC1 pads 2 and 4, 20974 J3 pad 5, 20977 U2 pad 2, 20979 T1 pad 2; line 22217 <signal name=\"AVCC\"> holds L1.2, C5.1, U2.44 and U2.24 (line 22223). Leonardo_Rev3d.sch: device AU maps AVCC to pad 24, AVCC1 to 44, UVCC to 2, VCC to 14 and VCC1 to 34. All lines match the locator."
     }
   ],
   "missing": []

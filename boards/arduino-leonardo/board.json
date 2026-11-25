@@ -1,0 +1,2343 @@
+{
+  "id": "arduino-leonardo",
+  "name": "Arduino Leonardo",
+  "maker": "arduino",
+  "families": [
+    "arduino"
+  ],
+  "kind": "mcu",
+  "variant": "A000057, with headers (design Leonardo_Rev3d)",
+  "summary": "A board built around an ATmega32U4, with 5 V pins. {product-page} The chip handles USB itself, so the board can appear to a computer as a keyboard or a mouse. {product-page} One micro-USB cable powers it and uploads your code. {leonardo-schematic} {leonardo-micro-guide}",
+  "aliases": [
+    "Leonardo",
+    "Arduino Leonardo Rev3",
+    "Leonardo Rev3",
+    "Arduino Leonardo with headers",
+    "A000057",
+    "A000052"
+  ],
+  "facts": [
+    {
+      "label": "ATmega32U4 at 16 MHz",
+      "src": [
+        "product-page",
+        "boards-txt"
+      ]
+    },
+    {
+      "label": "5 V logic",
+      "src": [
+        "product-page"
+      ]
+    },
+    {
+      "label": "32 KB flash, 2.5 KB RAM",
+      "src": [
+        "product-page"
+      ]
+    },
+    {
+      "label": "20 I/O pins, 12 of them analog",
+      "src": [
+        "product-page"
+      ]
+    },
+    {
+      "label": "Micro-USB",
+      "src": [
+        "product-page",
+        "cad-files"
+      ]
+    },
+    {
+      "label": "Works as a USB keyboard or mouse",
+      "src": [
+        "product-page"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "5 V logic",
+    "20 I/O pins, 12 analog",
+    "USB keyboard and mouse"
+  ],
+  "filters": {
+    "logic": "5",
+    "wireless": [],
+    "shape": [
+      "uno-shield"
+    ],
+    "core": "AVR",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#0E7C86",
+    "silk": "#E9EDF5",
+    "pad": "#C3CBD8"
+  },
+  "size": {
+    "x": 68.58,
+    "z": 53.34,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "polygon",
+    "points": [
+      [
+        30.226,
+        -26.67
+      ],
+      [
+        31.75,
+        -25.146
+      ],
+      [
+        31.75,
+        -13.716
+      ],
+      [
+        34.29,
+        -11.176
+      ],
+      [
+        34.29,
+        21.59
+      ],
+      [
+        31.75,
+        24.13
+      ],
+      [
+        31.75,
+        25.67
+      ],
+      [
+        31.716,
+        25.929
+      ],
+      [
+        31.616,
+        26.17
+      ],
+      [
+        31.457,
+        26.377
+      ],
+      [
+        31.25,
+        26.536
+      ],
+      [
+        31.009,
+        26.636
+      ],
+      [
+        30.75,
+        26.67
+      ],
+      [
+        -33.29,
+        26.67
+      ],
+      [
+        -33.549,
+        26.636
+      ],
+      [
+        -33.79,
+        26.536
+      ],
+      [
+        -33.997,
+        26.377
+      ],
+      [
+        -34.156,
+        26.17
+      ],
+      [
+        -34.256,
+        25.929
+      ],
+      [
+        -34.29,
+        25.67
+      ],
+      [
+        -34.29,
+        -25.67
+      ],
+      [
+        -34.256,
+        -25.929
+      ],
+      [
+        -34.156,
+        -26.17
+      ],
+      [
+        -33.997,
+        -26.377
+      ],
+      [
+        -33.79,
+        -26.536
+      ],
+      [
+        -33.549,
+        -26.636
+      ],
+      [
+        -33.29,
+        -26.67
+      ]
+    ]
+  },
+  "headers": [
+    {
+      "id": "j3",
+      "label": "J3",
+      "title": "Power, header J3",
+      "axis": "x",
+      "origin": {
+        "x": -6.35,
+        "z": 24.13
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "nc",
+          "name": "NC",
+          "category": "nc",
+          "note": "Connected to nothing on this board. {cad-files}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout"
+          ]
+        },
+        {
+          "id": "ioref",
+          "name": "IOREF",
+          "type": "P",
+          "category": "control",
+          "functions": [
+            "IOREF"
+          ],
+          "note": "Wired to the board's 5 V. {cad-files}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout"
+          ]
+        },
+        {
+          "id": "reset",
+          "name": "RESET",
+          "printed": "RST",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "RESET"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the reset button; pulling it low resets the ATmega32U4 and drops the USB connection to your computer. {cad-files} {atmega32u4-datasheet} {leonardo-micro-guide}"
+          },
+          "note": "Same pin as RESET on the ICSP header. It has a pull-up resistor to 5 V on the board. {cad-files}",
+          "sharedWith": [
+            "reset-button"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "atmega32u4-datasheet",
+            "leonardo-micro-guide"
+          ]
+        },
+        {
+          "id": "3v3",
+          "name": "+3V3",
+          "printed": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V output"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "An output, 50 mA at most. {leonardo-pinout} Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}"
+          },
+          "note": "3.3 V from the board's 3.3 V regulator, which runs from the board's 5 V. {cad-files}",
+          "sharedWith": [
+            "regulator-3v3"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "power-pins-guide"
+          ]
+        },
+        {
+          "id": "5v",
+          "name": "+5V",
+          "printed": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "5 V output"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "An output. {leonardo-pinout} Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}"
+          },
+          "note": "5 V from USB, or from the 5 V regulator when a supply is on VIN. {leonardo-schematic}",
+          "sharedWith": [
+            "regulator-5v",
+            "usb-power-switch"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "leonardo-schematic",
+            "power-pins-guide"
+          ]
+        },
+        {
+          "id": "gnd-j3-6",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout"
+          ]
+        },
+        {
+          "id": "gnd-j3-7",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout"
+          ]
+        },
+        {
+          "id": "vin",
+          "name": "VIN",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "Voltage input"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired straight to the barrel jack and the 5 V regulator's input. {cad-files} It has no reverse-polarity protection (protection against a supply connected the wrong way round). {power-pins-guide}"
+          },
+          "note": "Takes 7 to 12 V. {product-page} {power-pins-guide} With a supply in the barrel jack, this pin carries that supply's voltage. {cad-files} {power-pins-guide}",
+          "sharedWith": [
+            "power-jack",
+            "regulator-5v",
+            "vin-diode"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "product-page",
+            "power-pins-guide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j4",
+      "label": "J4",
+      "title": "Analog in, header J4",
+      "axis": "x",
+      "origin": {
+        "x": 16.51,
+        "z": 24.13
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "code": "A0",
+          "type": "I/O",
+          "category": "analog",
+          "functions": [
+            "PF7",
+            "ADC[7]",
+            "TDI"
+          ],
+          "note": "Also works as digital pin 18. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "code": "A1",
+          "type": "I/O",
+          "category": "analog",
+          "functions": [
+            "PF6",
+            "ADC[6]",
+            "TDO"
+          ],
+          "note": "Also works as digital pin 19. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "code": "A2",
+          "type": "I/O",
+          "category": "analog",
+          "functions": [
+            "PF5",
+            "ADC[5]",
+            "TMS"
+          ],
+          "note": "Also works as digital pin 20. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "code": "A3",
+          "type": "I/O",
+          "category": "analog",
+          "functions": [
+            "PF4",
+            "ADC[4]",
+            "TCK"
+          ],
+          "note": "Also works as digital pin 21. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "code": "A4",
+          "type": "I/O",
+          "category": "analog",
+          "functions": [
+            "PF1",
+            "ADC[1]"
+          ],
+          "note": "Also works as digital pin 22. {pins-arduino-h} Not an I2C pin on this board. {cad-files}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "a5",
+          "name": "A5",
+          "code": "A5",
+          "type": "I/O",
+          "category": "analog",
+          "functions": [
+            "PF0",
+            "ADC[0]"
+          ],
+          "note": "Also works as digital pin 23. {pins-arduino-h} Not an I2C pin on this board. {cad-files}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "label": "J2",
+      "title": "Digital 0 to 7, header J2",
+      "axis": "x",
+      "origin": {
+        "x": 29.21,
+        "z": -24.13
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "d0",
+          "name": "D0/RX",
+          "printed": "RX1 0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive (Serial1)",
+              "signal": "RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "PD2",
+            "RXD1",
+            "INT[2]"
+          ],
+          "note": "The receive pin of `Serial1`; `Serial` is the USB serial port. {serial-ref} {pins-arduino-h} Never wire it straight to an RS232 port, which runs at ±12 V. {serial-ref}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "serial-ref",
+            "attachinterrupt-ref"
+          ]
+        },
+        {
+          "id": "d1",
+          "name": "D1/TX",
+          "printed": "TX1 1",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit (Serial1)",
+              "signal": "TX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "PD3",
+            "TXD1",
+            "INT[3]"
+          ],
+          "note": "The transmit pin of `Serial1`; `Serial` is the USB serial port. {serial-ref} {pins-arduino-h} Never wire it straight to an RS232 port, which runs at ±12 V. {serial-ref}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "serial-ref",
+            "attachinterrupt-ref"
+          ]
+        },
+        {
+          "id": "d2",
+          "name": "D2",
+          "printed": "2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "PD1",
+            "SDA",
+            "INT[1]"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the D2/SDA pin beside AREF, so anything on either one is on both. {cad-files}"
+          },
+          "note": "Same pin as D2/SDA.",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "attachinterrupt-ref"
+          ]
+        },
+        {
+          "id": "d3",
+          "name": "D3",
+          "printed": "3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "PD0",
+            "SCL",
+            "OC0B",
+            "INT[0]"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the D3/SCL pin beside AREF, so anything on either one is on both. {cad-files}"
+          },
+          "note": "Same pin as D3/SCL. PWM here runs at about 980 Hz. {analogwrite-ref-de}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "attachinterrupt-ref",
+            "analogwrite-ref-de"
+          ]
+        },
+        {
+          "id": "d4",
+          "name": "D4",
+          "printed": "4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "PD4",
+            "A6",
+            "ADC[8]",
+            "ICP1"
+          ],
+          "note": "Also analog input A6: use `A6` with `analogRead()`. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "d5",
+          "name": "D5",
+          "printed": "5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "PC6",
+            "OC3A",
+            "OC4A (inverted)"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "tone-cpp",
+            "atmega32u4-datasheet"
+          ]
+        },
+        {
+          "id": "d6",
+          "name": "D6",
+          "printed": "6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "PD7",
+            "A7",
+            "ADC[10]",
+            "T0",
+            "OC4D"
+          ],
+          "note": "Also analog input A7: use `A7` with `analogRead()`. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "atmega32u4-datasheet"
+          ]
+        },
+        {
+          "id": "d7",
+          "name": "D7",
+          "printed": "7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "PE6",
+            "AIN[0]",
+            "INT[6]"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "attachinterrupt-ref"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jp1",
+      "label": "JP1",
+      "title": "Digital 8 to 13, GND, AREF, SDA and SCL, header JP1",
+      "axis": "x",
+      "origin": {
+        "x": 7.366,
+        "z": -24.13
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "d8",
+          "name": "D8",
+          "printed": "8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "PB4",
+            "A8",
+            "ADC[11]",
+            "PCINT[4]"
+          ],
+          "note": "Also analog input A8: use `A8` with `analogRead()`. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "d9",
+          "name": "D9",
+          "printed": "9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            },
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "PB5",
+            "A9",
+            "ADC[12]",
+            "OC1A",
+            "OC4B (inverted)",
+            "PCINT[5]"
+          ],
+          "note": "Also analog input A9: use `A9` with `analogRead()`. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "servo-library-docs"
+          ]
+        },
+        {
+          "id": "d10",
+          "name": "D10",
+          "printed": "10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            },
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "PB6",
+            "A10",
+            "ADC[13]",
+            "OC4B",
+            "OC1B",
+            "PCINT[6]"
+          ],
+          "note": "Also analog input A10: use `A10` with `analogRead()`. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "servo-library-docs",
+            "atmega32u4-datasheet"
+          ]
+        },
+        {
+          "id": "d11",
+          "name": "D11",
+          "printed": "11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PB7",
+            "RTS (active low)",
+            "OC1C",
+            "OC0A",
+            "PCINT[7]"
+          ],
+          "note": "Not an SPI pin on this board. {cad-files} PWM here runs at about 980 Hz. {analogwrite-ref-de}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "analogwrite-ref-de",
+            "atmega32u4-datasheet"
+          ]
+        },
+        {
+          "id": "d12",
+          "name": "D12",
+          "printed": "12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            }
+          ],
+          "functions": [
+            "PD6",
+            "A11",
+            "ADC[9]",
+            "T1",
+            "OC4D (inverted)"
+          ],
+          "note": "Also analog input A11: use `A11` with `analogRead()`. {pins-arduino-h} Not an SPI pin on this board. {cad-files}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "atmega32u4-datasheet"
+          ]
+        },
+        {
+          "id": "d13",
+          "name": "D13",
+          "printed": "13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PC7",
+            "ICP3",
+            "CLKO",
+            "OC4A"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Also drives the L LED on the board, through the op amp and a 1 kΩ resistor. {leonardo-schematic}"
+          },
+          "note": "`LED_BUILTIN` in code. {pins-arduino-h} Not an SPI pin on this board. {cad-files}",
+          "sharedWith": [
+            "led-l",
+            "op-amp"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "leonardo-schematic",
+            "atmega32u4-datasheet"
+          ]
+        },
+        {
+          "id": "gnd-jp1",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout"
+          ]
+        },
+        {
+          "id": "aref",
+          "name": "AREF",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "AREF"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "0 to 5 V only. Call `analogReference(EXTERNAL)` before `analogRead()` when something drives this pin, or the chip can be damaged. {analogreference-ref}"
+          },
+          "note": "The reference voltage for analog readings. {analogreference-ref} It has a 100 nF capacitor on the board. {cad-files}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "analogreference-ref"
+          ]
+        },
+        {
+          "id": "sda",
+          "name": "D2/SDA",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "PD1",
+            "SDA",
+            "INT[1]"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to D2, so anything on either one is on both. {cad-files}"
+          },
+          "note": "Same pin as D2.",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "attachinterrupt-ref"
+          ]
+        },
+        {
+          "id": "scl",
+          "name": "D3/SCL",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "interrupt"
+            }
+          ],
+          "functions": [
+            "PD0",
+            "SCL",
+            "OC0B",
+            "INT[0]"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to D3, so anything on either one is on both. {cad-files}"
+          },
+          "note": "Same pin as D3.",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h",
+            "attachinterrupt-ref"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icsp",
+      "label": "ICSP",
+      "title": "ICSP header: the ATmega32U4's SPI pins and RESET",
+      "axis": "z",
+      "origin": {
+        "x": 29.337,
+        "z": -3.81
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {
+          "id": "icsp-miso",
+          "name": "MISO",
+          "code": "14",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "MISO",
+              "default": true
+            }
+          ],
+          "functions": [
+            "CIPO",
+            "PB3",
+            "PCINT[3]"
+          ],
+          "note": "The constant `MISO` is pin 14. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "icsp-5v",
+          "name": "+5V",
+          "type": "P",
+          "category": "power",
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the 5V pin. {cad-files} Feeding power into the 5V pin is not recommended: it can damage the board's regulator. {power-pins-guide}"
+          },
+          "note": "The board's 5 V supply. {cad-files}",
+          "sharedWith": [
+            "regulator-5v",
+            "usb-power-switch"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "power-pins-guide"
+          ]
+        },
+        {
+          "id": "icsp-sck",
+          "name": "SCK",
+          "code": "15",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SCK",
+              "default": true
+            }
+          ],
+          "functions": [
+            "PB1",
+            "SCLK",
+            "PCINT[1]"
+          ],
+          "note": "The constant `SCK` is pin 15. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "icsp-mosi",
+          "name": "MOSI",
+          "code": "16",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "MOSI",
+              "default": true
+            }
+          ],
+          "functions": [
+            "COPI",
+            "PB2",
+            "PCINT[2]"
+          ],
+          "note": "The constant `MOSI` is pin 16. {pins-arduino-h}",
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "pins-arduino-h"
+          ]
+        },
+        {
+          "id": "icsp-reset",
+          "name": "RESET",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "RESET"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the reset button; pulling it low resets the ATmega32U4 and drops the USB connection to your computer. {cad-files} {atmega32u4-datasheet} {leonardo-micro-guide}"
+          },
+          "note": "Same pin as RESET on the power header.",
+          "sharedWith": [
+            "reset-button"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout",
+            "atmega32u4-datasheet",
+            "leonardo-micro-guide"
+          ]
+        },
+        {
+          "id": "icsp-gnd",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "cad-files",
+            "leonardo-pinout"
+          ]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "x": 31.75,
+      "z": -8.89,
+      "d": 3.2
+    },
+    {
+      "x": 31.75,
+      "z": 19.05,
+      "d": 3.2
+    },
+    {
+      "x": -19.05,
+      "z": -24.13,
+      "d": 3.2
+    },
+    {
+      "x": -20.32,
+      "z": 24.13,
+      "d": 3.2
+    }
+  ],
+  "tagFootnote": "PWM*: The Servo library turns PWM off on pins 9 and 10, whether or not a servo is on them. {servo-library-docs} Using `tone()` disturbs PWM on pin 5, because both use timer 3. {tone-cpp} {pins-arduino-h}",
+  "pinIntro": "Pins are listed header by header, in the order of the board file's pads. {cad-files} The number in code is what a sketch types, such as `13` or `A0`. {pins-arduino-h} The I2C and SPI pins are the core's defaults. {pins-arduino-h} `Serial` is the USB serial port, and pins 0 and 1 are `Serial1`. {pins-arduino-h} {serial-ref} Only pins 0, 1, 2, 3 and 7 work with `attachInterrupt()`. {attachinterrupt-ref} Pins 4, 6, 8, 9, 10 and 12 also read analog as A6 to A11, which are separate numbers in code, 24 to 29. {pins-arduino-h} The SPI pins are 14 to 16 in code and reach only the 2 × 3 ICSP header, six pins wired straight to the ATmega32U4's SPI pins and RESET plus the board's 5 V and ground. {pins-arduino-h} {cad-files} SPI's SS pin, 17 in code, drives the RX LED and is on no header. {pins-arduino-h} {cad-files} Arduino's newer documents call MISO and MOSI by the names CIPO and COPI. {leonardo-pinout} Function names such as INT[0], PCINT[4], OC1A, T0, ICP1 and the JTAG names TDI, TDO, TMS and TCK come from Arduino's full pinout. {leonardo-pinout} Where Microchip's ATmega32U4 datasheet differs from the pinout, this page follows Microchip, the chip's maker: the inverted OC4D is on pin 12 only, ICP3 is on pin 13, not pin 5 (see Where sources disagree), and OC0A, OC4B and CLKO are spelled with the letter O where the pinout prints a zero. {atmega32u4-datasheet} {leonardo-pinout} Arduino's fuse settings for this board leave JTAG turned off. {boards-txt} {atmega32u4-datasheet}",
+  "watchOuts": [
+    {
+      "id": "signals-5v",
+      "title": "Signals are 5 V, at most 10 mA per pin",
+      "text": "Signal pins work at 5 V. {product-page} Arduino's Tech Specs give 10 mA per I/O pin. {product-page} The ATmega32U4's absolute maximum ratings are the limits past which the chip can be damaged for good. {atmega32u4-datasheet} They are 0.5 V below ground to 0.5 V above its own supply voltage on any signal pin, 40 mA per pin and 200 mA through its supply and ground pins. {atmega32u4-datasheet} The chip's supply pins are wired to the 5V pin, so a signal pin takes at most 0.5 V more than the 5V pin: 5.5 V when the 5V pin is at 5.0 V. {cad-files} {atmega32u4-datasheet} Arduino warns that the ±12 V of an RS232 serial port can damage the board, so never wire pins 0 and 1 straight to one. {serial-ref}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-in",
+      "title": "Power: 7 to 12 V into the jack or VIN; 5V and 3V3 are outputs",
+      "text": "The barrel jack and the VIN pin take 7 to 12 V. {product-page} {power-pins-guide} The jack is wired straight to VIN. {cad-files} VIN has no reverse-polarity protection (protection against a supply connected the wrong way round). {power-pins-guide} The 5V and 3V3 pins are outputs. {leonardo-pinout} Feeding power into them is not recommended, because it can damage the board's regulator. {power-pins-guide} USB power passes a 500 mA resettable fuse. {leonardo-schematic} {mf-msmf-datasheet}",
+      "badge": "power",
+      "pins": [
+        "vin",
+        "5v",
+        "3v3",
+        "icsp-5v"
+      ]
+    },
+    {
+      "id": "spi-icsp",
+      "title": "SPI is only on the ICSP header",
+      "text": "The SPI pins are 14 (MISO), 15 (SCK) and 16 (MOSI) in code. {pins-arduino-h} On the board they come out only on the 2 × 3 ICSP header; pins 11, 12 and 13 are separate pins with no SPI on them. {cad-files} A shield that expects SPI on pins 11 to 13 gets none there. {cad-files}",
+      "badge": "careful",
+      "pins": [
+        "icsp-miso",
+        "icsp-sck",
+        "icsp-mosi",
+        "d11",
+        "d12",
+        "d13"
+      ]
+    },
+    {
+      "id": "i2c-2-3",
+      "title": "I2C is on pins 2 and 3, not A4 and A5",
+      "text": "The core's I2C pins are 2 (SDA) and 3 (SCL). {pins-arduino-h} The D2/SDA and D3/SCL pins beside AREF are wired to pins 2 and 3, so anything on one of a pair is on both. {cad-files} The SDA and SCL lines reach no other header pin, so A4 and A5 carry no I2C on this board. {cad-files}",
+      "badge": "careful",
+      "pins": [
+        "d2",
+        "d3",
+        "sda",
+        "scl"
+      ]
+    },
+    {
+      "id": "serial-usb",
+      "title": "Serial is the USB serial port; pins 0 and 1 are Serial1",
+      "text": "`Serial` talks to your computer over USB and is not connected to pins 0 and 1. {leonardo-micro-guide} To use pins 0 and 1, use `Serial1`. {leonardo-micro-guide} Every reset breaks the USB connection: the board's USB serial port disappears from the computer's list of serial ports and comes back, and a program that had it open loses its connection. {leonardo-micro-guide} Opening the USB serial port does not restart the sketch, so text sent in `setup()` is missed unless the sketch waits with `while (!Serial);`. {leonardo-micro-guide}",
+      "badge": "note",
+      "pins": [
+        "d0",
+        "d1"
+      ]
+    },
+    {
+      "id": "uploads",
+      "title": "A sketch can stop uploads from starting",
+      "text": "A sketch that runs the Keyboard or Mouse library all the time makes the board hard to program, so turn that on with a switch or another input you control. {product-page} An upload starts with an automatic reset over USB, which fails if the sketch disturbs USB, for example by turning interrupts off. {leonardo-micro-guide} Then hold the reset button, start the upload, and let go once \"Uploading...\" appears. {leonardo-micro-guide}",
+      "badge": "careful",
+      "pins": [
+        "reset",
+        "icsp-reset"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Voltage at VIN or the barrel jack",
+        "unit": "V",
+        "src": [
+          "product-page",
+          "leonardo-pinout"
+        ],
+        "note": "Not specified by Arduino. Arduino's full pinout gives 6 to 20 V for VIN as an input range. {leonardo-pinout}"
+      },
+      {
+        "parameter": "Voltage on any signal pin",
+        "min": "−0.5",
+        "max": "5.5",
+        "unit": "V",
+        "src": [
+          "atmega32u4-datasheet",
+          "cad-files"
+        ],
+        "note": "The maximum is 0.5 V above the chip's supply voltage. {atmega32u4-datasheet} The chip's supply pins are wired to the 5V pin, so this is 5.5 V when the 5V pin is at 5.0 V, and 0.5 V above the 5V pin at any other voltage. {cad-files}"
+      },
+      {
+        "parameter": "Current into or out of one signal pin",
+        "max": "40",
+        "unit": "mA",
+        "src": [
+          "atmega32u4-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current through the chip's supply and ground pins",
+        "max": "200",
+        "unit": "mA",
+        "src": [
+          "atmega32u4-datasheet"
+        ]
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply at the barrel jack or VIN",
+        "min": "7",
+        "max": "12",
+        "unit": "V",
+        "src": [
+          "product-page",
+          "power-pins-guide",
+          "leonardo-pinout"
+        ],
+        "note": "Arduino's full pinout gives 6 to 20 V; this page uses the narrower range. {leonardo-pinout}"
+      },
+      {
+        "parameter": "Signal level",
+        "typ": "5",
+        "unit": "V",
+        "src": [
+          "product-page"
+        ]
+      },
+      {
+        "parameter": "Board temperature",
+        "unit": "°C",
+        "src": [
+          "product-page"
+        ],
+        "note": "Not specified by Arduino."
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current per signal pin",
+        "max": "10",
+        "unit": "mA",
+        "src": [
+          "product-page",
+          "leonardo-pinout"
+        ],
+        "note": "Arduino's full pinout gives 20 mA; this page uses the lower figure. {leonardo-pinout}"
+      },
+      {
+        "parameter": "Output high while giving 10 mA",
+        "min": "4.2",
+        "unit": "V",
+        "src": [
+          "atmega32u4-datasheet"
+        ],
+        "note": "Microchip's figure for the chip at 5 V."
+      },
+      {
+        "parameter": "Output low while taking 10 mA",
+        "max": "0.7",
+        "unit": "V",
+        "src": [
+          "atmega32u4-datasheet"
+        ],
+        "note": "Microchip's figure for the chip at 5 V."
+      },
+      {
+        "parameter": "Current from the 3V3 pin",
+        "max": "50",
+        "unit": "mA",
+        "src": [
+          "leonardo-pinout",
+          "power-pins-guide"
+        ],
+        "note": "Arduino's power guide gives 150 mA; this page uses the lower figure. {power-pins-guide}"
+      },
+      {
+        "parameter": "Current from the 5V pin on USB power",
+        "unit": "mA",
+        "src": [
+          "leonardo-schematic",
+          "mf-msmf-datasheet",
+          "power-pins-guide"
+        ],
+        "note": "Not specified by Arduino. USB power passes a fuse that holds 500 mA, and a computer's USB socket usually gives 500 mA at most."
+      },
+      {
+        "parameter": "Current through all signal pins together",
+        "unit": "mA",
+        "src": [
+          "atmega32u4-datasheet"
+        ],
+        "note": "Not specified by Arduino. The chip takes 200 mA at most through its supply and ground pins."
+      }
+    ],
+    "driveNote": "Arduino's Tech Specs rate each pin at 10 mA. {product-page} 40 mA is the chip's absolute maximum, not a working figure. {atmega32u4-datasheet}",
+    "note": "Arduino's hardware page for this board lists no datasheet. {product-page} So each limit in these tables comes from Tech Specs, Arduino's full pinout or Microchip's ATmega32U4 datasheet, and a row that none of them gives says \"Not specified by Arduino\". {product-page} {leonardo-pinout} {atmega32u4-datasheet} Feeding power into the 5V or 3V3 pins is not recommended. {power-pins-guide}"
+  },
+  "features": [
+    "ATmega32U4, an 8-bit AVR chip with USB built in, at 16 MHz {atmega32u4-datasheet} {product-page}",
+    "32 KB flash (28672 bytes free for sketches), 2.5 KB SRAM and 1 KB EEPROM {product-page} {boards-txt}",
+    "20 I/O pins: 7 with PWM and 12 that read analog at 10 bits (0 to 1023) {product-page} {analogread-ref}",
+    "PWM at about 490 Hz, or about 980 Hz on pins 3 and 11 {analogwrite-ref-de}",
+    "Appears to a computer as a keyboard, a mouse and a serial port, with no second chip for USB {product-page}",
+    "Micro-USB socket for power and for the link to your computer {product-page} {leonardo-schematic}",
+    "Barrel jack for 7 to 12 V, centre positive {power-pins-guide} {product-page}",
+    "5 V regulator NCP1117 and 3.3 V regulator LP2985 {cad-files}",
+    "A 2 × 3 ICSP header, the only place the SPI pins come out {cad-files} {pins-arduino-h}",
+    "A reset button {product-page} {cad-files}",
+    "Circuit board 68.58 × 53.34 mm with four 3.2 mm mounting holes {cad-files}"
+  ],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "ATmega32U4",
+      "partNumber": "ATmega32U4-AU",
+      "summary": "The main chip, which runs your sketch and handles USB itself. {product-page}",
+      "body": [
+        "It is an 8-bit AVR chip with a USB 2.0 full-speed device controller built in. {atmega32u4-datasheet} It runs at 16 MHz, with 32 KB of flash memory, 2.5 KB of RAM and 1 KB of EEPROM (memory that keeps its contents with the power off). {product-page}",
+        "Because it handles USB itself, the board needs no second chip for USB and can appear to a computer as a mouse, a keyboard and a serial port. {product-page}",
+        "It is a 44-lead TQFP, a square package with legs on all four sides, 10 × 10 mm. {cad-files} {atmega32u4-datasheet} The board file also has a footprint for a QFN version at the same place. {cad-files} The schematic marks that one NOT USED. {leonardo-schematic}"
+      ],
+      "facts": [
+        [
+          "Package",
+          "44-lead TQFP, 10 × 10 mm"
+        ],
+        [
+          "Clock",
+          "16 MHz"
+        ],
+        [
+          "Flash",
+          "32 KB, 28672 bytes for sketches"
+        ],
+        [
+          "RAM",
+          "2.5 KB"
+        ],
+        [
+          "EEPROM",
+          "1 KB"
+        ],
+        [
+          "USB",
+          "Built in, full speed"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip-leaded",
+          "x": 12.7,
+          "z": 10.16,
+          "w": 12.0,
+          "d": 12.0,
+          "h": 1.2,
+          "rot": 270,
+          "label": "ATmega32U4"
+        }
+      ],
+      "src": [
+        "product-page",
+        "atmega32u4-datasheet",
+        "cad-files",
+        "leonardo-schematic",
+        "boards-txt"
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "summary": "Power in, and the link to your computer. {leonardo-schematic} {product-page}",
+      "body": [
+        "There is no separate USB chip on this board: the ATmega32U4 handles USB itself. {product-page}",
+        "USB power passes a 500 mA resettable fuse, then the USB power switch, before it reaches the board's 5 V. {leonardo-schematic} A computer's USB socket usually gives 500 mA at most. {power-pins-guide}",
+        "Every reset makes the board's USB serial port disappear from the computer and come back, so a program that had it open loses its connection. {leonardo-micro-guide}"
+      ],
+      "facts": [
+        [
+          "Type",
+          "Micro-USB B"
+        ],
+        [
+          "Fuse",
+          "500 mA, resettable"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": -32.588,
+          "z": -11.43,
+          "w": 5.08,
+          "d": 7.11,
+          "h": 2.6,
+          "rot": 180,
+          "label": "USB",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "product-page",
+        "cad-files",
+        "leonardo-schematic",
+        "power-pins-guide",
+        "leonardo-micro-guide"
+      ]
+    },
+    {
+      "id": "power-jack",
+      "name": "Barrel jack",
+      "summary": "Power in from a 7 to 12 V supply, positive in the centre. {power-pins-guide}",
+      "body": [
+        "It takes a plug with a 5.5 mm sleeve and a 2.1 mm pin. {power-pins-guide} Arduino recommends a 7 to 12 V supply that can give 1 A. {power-pins-guide}",
+        "It is wired straight to the VIN pin and the 5 V regulator's input. {cad-files} So with a supply in the jack, the VIN pin carries that supply's voltage. {cad-files} {power-pins-guide}"
+      ],
+      "facts": [
+        [
+          "Plug",
+          "5.5 mm sleeve, 2.1 mm pin"
+        ],
+        [
+          "Polarity",
+          "Centre positive"
+        ],
+        [
+          "Voltage",
+          "7 to 12 V"
+        ]
+      ],
+      "pins": [
+        "vin"
+      ],
+      "shapes": [
+        {
+          "kind": "barrel-jack",
+          "x": -29.35,
+          "z": 18.872,
+          "w": 13.49,
+          "d": 8.99,
+          "h": 11.0,
+          "rot": 180,
+          "label": "Power",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "power-pins-guide",
+        "cad-files"
+      ]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "summary": "Pressing it connects RESET to ground, which resets the ATmega32U4. {cad-files} {atmega32u4-datasheet}",
+      "body": [
+        "The board prints RESET beside it. {cad-files} The same RESET is on the power header and the ICSP header. {cad-files}",
+        "On this board every reset also makes the board's USB serial port disappear from the computer and come back. {leonardo-micro-guide}",
+        "If an upload does not start by itself, hold this button, start the upload, and let go once \"Uploading...\" appears. {leonardo-micro-guide}"
+      ],
+      "facts": [
+        [
+          "Printed",
+          "RESET"
+        ],
+        [
+          "Wired between",
+          "RESET and GND"
+        ]
+      ],
+      "pins": [
+        "reset",
+        "icsp-reset"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": -27.94,
+          "z": -22.733,
+          "w": 5.95,
+          "d": 5.78,
+          "h": 2.5,
+          "rot": 0,
+          "label": "Reset"
+        }
+      ],
+      "src": [
+        "cad-files",
+        "atmega32u4-datasheet",
+        "leonardo-micro-guide"
+      ]
+    },
+    {
+      "id": "regulator-5v",
+      "name": "5 V regulator",
+      "partNumber": "NCP1117ST50T3G",
+      "summary": "Makes the board's 5 V from the barrel jack or VIN supply. {cad-files}",
+      "body": [
+        "An NCP1117, rated for more than 1 A out. {ncp1117-datasheet}",
+        "Its absolute maximum input is 20 V: onsemi, its maker, warns that going past its maximum ratings can damage it. {ncp1117-datasheet} Arduino recommends a 7 to 12 V supply for this board. {power-pins-guide}"
+      ],
+      "facts": [
+        [
+          "Output",
+          "5.0 V"
+        ],
+        [
+          "Rated current",
+          "More than 1 A"
+        ],
+        [
+          "Package",
+          "SOT-223"
+        ]
+      ],
+      "pins": [
+        "vin",
+        "5v",
+        "icsp-5v"
+      ],
+      "shapes": [
+        {
+          "kind": "regulator",
+          "x": -17.771,
+          "z": 9.525,
+          "w": 7.0,
+          "d": 6.5,
+          "h": 1.8,
+          "rot": 0,
+          "label": "5 V"
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-schematic",
+        "ncp1117-datasheet",
+        "power-pins-guide"
+      ]
+    },
+    {
+      "id": "regulator-3v3",
+      "name": "3.3 V regulator",
+      "partNumber": "LP2985-33DBVR",
+      "summary": "Makes 3.3 V for the 3V3 pin from the board's 5 V. {cad-files}",
+      "body": [
+        "An LP2985, rated for 150 mA. {lp2985-datasheet} Arduino's full pinout allows 50 mA from the 3V3 pin. {leonardo-pinout}",
+        "Its 3.3 V also goes to the op amp, which compares it with half of VIN. {cad-files} {leonardo-schematic}"
+      ],
+      "facts": [
+        [
+          "Output",
+          "3.3 V"
+        ],
+        [
+          "Rated current",
+          "150 mA"
+        ],
+        [
+          "Package",
+          "SOT-23, 5 legs"
+        ]
+      ],
+      "pins": [
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "chip-soic",
+          "x": -9.525,
+          "z": 9.525,
+          "w": 2.9,
+          "d": 3.0,
+          "h": 1.45,
+          "rot": 90
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-schematic",
+        "lp2985-datasheet",
+        "leonardo-pinout"
+      ]
+    },
+    {
+      "id": "op-amp",
+      "name": "Op amp",
+      "partNumber": "LMV358IDGKR",
+      "summary": "A dual op amp, two amplifiers in one chip: one half drives the L LED from pin 13, and the other compares half of the VIN supply with 3.3 V and drives the gate of the USB power switch. {cad-files} {leonardo-schematic}",
+      "body": [
+        "Pin 13 goes into one half, and its output drives the L LED through a 1 kΩ resistor. {leonardo-schematic}",
+        "The other half compares VIN, halved by two 10 kΩ resistors, with the board's 3.3 V. {leonardo-schematic} Its output drives the gate of the USB power switch. {leonardo-schematic} The schematic calls this block the +5V auto selector. {leonardo-schematic}"
+      ],
+      "facts": [
+        [
+          "Type",
+          "Dual op amp"
+        ],
+        [
+          "Package",
+          "VSSOP-8, 3 × 3 mm"
+        ]
+      ],
+      "pins": [
+        "d13"
+      ],
+      "shapes": [
+        {
+          "kind": "chip-soic",
+          "x": -13.336,
+          "z": -7.62,
+          "w": 3.0,
+          "d": 4.9,
+          "h": 1.1,
+          "rot": 0
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-schematic",
+        "lmv358-datasheet"
+      ]
+    },
+    {
+      "id": "usb-power-switch",
+      "name": "USB power switch",
+      "partNumber": "FDN340P",
+      "summary": "A transistor between USB power and the board's 5 V, switched by the op amp. {cad-files} {leonardo-schematic}",
+      "body": [
+        "It is a P-channel MOSFET, a kind of transistor. {cad-files} {fdn340p-datasheet}",
+        "USB power reaches it through the USB fuse, and the op amp drives its gate. {leonardo-schematic}"
+      ],
+      "facts": [
+        [
+          "Type",
+          "P-channel MOSFET"
+        ],
+        [
+          "Package",
+          "SuperSOT-3"
+        ]
+      ],
+      "pins": [
+        "5v",
+        "icsp-5v"
+      ],
+      "shapes": [
+        {
+          "kind": "chip-soic",
+          "x": -16.51,
+          "z": -1.88,
+          "w": 2.92,
+          "d": 2.51,
+          "h": 1.12,
+          "rot": 270
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-schematic",
+        "fdn340p-datasheet"
+      ]
+    },
+    {
+      "id": "usb-fuse",
+      "name": "USB fuse",
+      "partNumber": "MF-MSMF050-2",
+      "summary": "A resettable fuse between the micro-USB socket and the board. {cad-files} It holds 500 mA and trips at 1 A. {mf-msmf-datasheet}",
+      "body": [
+        "It sits between the micro-USB socket and the USB power switch. {leonardo-schematic}",
+        "Power from the barrel jack or the VIN pin does not pass it. {leonardo-schematic}"
+      ],
+      "facts": [
+        [
+          "Holds",
+          "500 mA"
+        ],
+        [
+          "Trips",
+          "1 A, at 23 °C"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "fuse",
+          "x": -21.59,
+          "z": -17.145,
+          "w": 4.55,
+          "d": 3.24,
+          "h": 0.85
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-schematic",
+        "mf-msmf-datasheet"
+      ]
+    },
+    {
+      "id": "vin-diode",
+      "name": "VIN diode",
+      "summary": "A diode beside the barrel jack, wired between ground and VIN. {cad-files}",
+      "body": [
+        "Its anode is on ground and its cathode on VIN. {cad-files} The board file gives its value as M7, in an SMB package. {cad-files}"
+      ],
+      "facts": [
+        [
+          "Value in the board file",
+          "M7"
+        ],
+        [
+          "Package",
+          "SMB"
+        ]
+      ],
+      "pins": [
+        "vin"
+      ],
+      "shapes": [
+        {
+          "kind": "diode",
+          "x": -12.7,
+          "z": 19.05,
+          "w": 5.59,
+          "d": 3.81,
+          "h": 2.3,
+          "rot": 270
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-schematic"
+      ]
+    },
+    {
+      "id": "supply-capacitors",
+      "name": "Supply capacitors",
+      "summary": "Three 10 µF capacitors: one on USB power, one on VIN and one on 5 V. {cad-files}",
+      "body": [
+        "The board file's library describes them as polar tantalum capacitors, in case B. {cad-files}"
+      ],
+      "facts": [
+        [
+          "Value",
+          "10 µF"
+        ],
+        [
+          "Library description",
+          "Polar tantalum"
+        ],
+        [
+          "Case",
+          "B (footprint SMC_B)"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "capacitor",
+          "x": -21.59,
+          "z": -1.905,
+          "w": 3.5,
+          "d": 2.7,
+          "h": 1.9,
+          "label": "USB"
+        },
+        {
+          "kind": "capacitor",
+          "x": -16.51,
+          "z": 19.05,
+          "w": 2.7,
+          "d": 3.5,
+          "h": 1.9,
+          "label": "VIN"
+        },
+        {
+          "kind": "capacitor",
+          "x": -8.89,
+          "z": 19.05,
+          "w": 2.7,
+          "d": 3.5,
+          "h": 1.9,
+          "label": "5 V"
+        }
+      ],
+      "src": [
+        "cad-files"
+      ]
+    },
+    {
+      "id": "crystal",
+      "name": "16 MHz crystal",
+      "summary": "Sets the ATmega32U4's 16 MHz clock. {cad-files} {product-page}",
+      "body": [
+        "It is a 3.2 × 2.5 mm part. {cad-files} The board file names it 16MHz KX-7. {cad-files}"
+      ],
+      "facts": [
+        [
+          "Frequency",
+          "16 MHz"
+        ],
+        [
+          "Package",
+          "3.2 × 2.5 mm"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "crystal-smd",
+          "x": 14.605,
+          "z": -1.905,
+          "w": 2.5,
+          "d": 3.2,
+          "h": 0.8
+        }
+      ],
+      "src": [
+        "cad-files",
+        "product-page"
+      ]
+    },
+    {
+      "id": "led-on",
+      "name": "ON LED",
+      "summary": "The green LED, printed ON. {cad-files} It is lit from the board's 5 V through a 1 kΩ resistor. {cad-files}",
+      "body": [
+        "Arduino's full pinout labels it Power. {leonardo-pinout}"
+      ],
+      "facts": [
+        [
+          "Colour",
+          "Green"
+        ],
+        [
+          "Printed",
+          "ON"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -29.845,
+          "z": 10.16,
+          "w": 2.0,
+          "d": 1.25,
+          "h": 0.8
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-pinout"
+      ]
+    },
+    {
+      "id": "led-l",
+      "name": "L LED",
+      "summary": "Yellow, printed L. {cad-files} Pin 13 drives it. {leonardo-schematic}",
+      "body": [
+        "The signal from pin 13 passes one half of the op amp and a 1 kΩ resistor on its way to the LED. {leonardo-schematic}",
+        "In code, `LED_BUILTIN` is pin 13. {pins-arduino-h}"
+      ],
+      "facts": [
+        [
+          "Colour",
+          "Yellow"
+        ],
+        [
+          "Printed",
+          "L"
+        ],
+        [
+          "Pin",
+          "13, `LED_BUILTIN`"
+        ]
+      ],
+      "pins": [
+        "d13"
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -29.845,
+          "z": 6.35,
+          "w": 2.0,
+          "d": 1.25,
+          "h": 0.8
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-schematic",
+        "pins-arduino-h"
+      ]
+    },
+    {
+      "id": "led-tx",
+      "name": "TX LED",
+      "summary": "Yellow, printed TX. {cad-files} The core lights it when data goes out over USB. {usbcore-cpp}",
+      "body": [
+        "It hangs from the board's 5 V through a 1 kΩ resistor, and the chip's PD5 pin lights it by pulling it low. {cad-files} {leonardo-pinout} In code it is pin 30, `LED_BUILTIN_TX`. {pins-arduino-h}"
+      ],
+      "facts": [
+        [
+          "Colour",
+          "Yellow"
+        ],
+        [
+          "Printed",
+          "TX"
+        ],
+        [
+          "Chip pin",
+          "PD5"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -29.845,
+          "z": 2.54,
+          "w": 2.0,
+          "d": 1.25,
+          "h": 0.8
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-pinout",
+        "usbcore-cpp",
+        "pins-arduino-h"
+      ]
+    },
+    {
+      "id": "led-rx",
+      "name": "RX LED",
+      "summary": "Yellow, printed RX. {cad-files} The core lights it when data comes in over USB. {usbcore-cpp}",
+      "body": [
+        "It hangs from the board's 5 V through a 1 kΩ resistor, and the chip's PB0 pin lights it by pulling it low. {cad-files} {leonardo-pinout} PB0 is also SPI's SS pin, 17 in code, and `LED_BUILTIN_RX`. {pins-arduino-h}"
+      ],
+      "facts": [
+        [
+          "Colour",
+          "Yellow"
+        ],
+        [
+          "Printed",
+          "RX"
+        ],
+        [
+          "Chip pin",
+          "PB0"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -29.845,
+          "z": -1.27,
+          "w": 2.0,
+          "d": 1.25,
+          "h": 0.8
+        }
+      ],
+      "src": [
+        "cad-files",
+        "leonardo-pinout",
+        "usbcore-cpp",
+        "pins-arduino-h"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Current per pin",
+      "text": "Tech Specs give 10 mA per I/O pin. {product-page} The full pinout gives 20 mA. {leonardo-pinout} The ATmega32U4's absolute maximum is 40 mA. {atmega32u4-datasheet} The retired page for the Leonardo ETH, a sibling board, also gives 40 mA. {retired-leonardo-eth} This page uses 10 mA as the working figure and 40 mA only as the absolute maximum."
+    },
+    {
+      "topic": "Input voltage",
+      "text": "Tech Specs give 7 to 12 V. {product-page} The power guide gives 7 to 12 V for the barrel jack and for VIN. {power-pins-guide} The full pinout gives 6 to 20 V for VIN and prints 6 to 20 V beside the jack. {leonardo-pinout} The retired Leonardo ETH page says the board can run from 6 to 20 V and recommends 7 to 12 V. {retired-leonardo-eth} This page uses 7 to 12 V."
+    },
+    {
+      "topic": "Current from the 3V3 pin",
+      "text": "The full pinout gives 50 mA. {leonardo-pinout} Arduino's power guide gives 150 mA. {power-pins-guide} That is the rating of the 3.3 V regulator itself. {lp2985-datasheet} This page uses the lower figure."
+    },
+    {
+      "topic": "Two chip footprints",
+      "text": "The board file has two footprints for the ATmega32U4 at the same place: U2, a 44-lead TQFP, and U1, a 44-pad QFN. {cad-files} The schematic marks U1 NOT USED. {leonardo-schematic} This page draws U2 only."
+    },
+    {
+      "topic": "Which SKU has headers",
+      "text": "Tech Specs name one SKU, A000057, and the hardware page's shop link is for the Leonardo with headers. {product-page} The hardware page lists A000052 and A000057. {product-page} Arduino's EU declaration covers \"Arduino Leonardo (with/without headers)\" under A000052 and A000057. {ce-declaration} Read in order, the declaration pairs A000052 with \"with headers\", the opposite of the pairing this page uses. {ce-declaration} No document says in words which SKU has headers. This page models A000057, with headers."
+    },
+    {
+      "topic": "USB socket name",
+      "text": "Tech Specs call the socket \"Micro USB (USB-B)\". {product-page} The board file places a micro-USB B socket. {cad-files} This page calls it the micro-USB socket."
+    },
+    {
+      "topic": "First pin of the power header",
+      "text": "The full pinout names it NC. {leonardo-pinout} The schematic labels it RFU. {cad-files} The board file connects it to nothing. {cad-files} This page uses NC."
+    },
+    {
+      "topic": "SPI pin names",
+      "text": "The full pinout calls the SPI data pins CIPO and COPI. {leonardo-pinout} The core and the board file call them MISO and MOSI. {pins-arduino-h} {cad-files} They are the same pins; this page uses MISO and MOSI."
+    },
+    {
+      "topic": "Analog names in the schematic's pin table",
+      "text": "A pin table printed on the schematic pairs A7 with pin 12, A8 with pin 6, A9 with pin 8, A10 with pin 9 and A11 with pin 10, and leaves the PWM mark off pin 13. {leonardo-schematic} {cad-files} The core makes A7 pin 6, A8 pin 8, A9 pin 9, A10 pin 10 and A11 pin 12, and gives pin 13 PWM. {pins-arduino-h} The full pinout and the board file's silk texts agree with the core. {leonardo-pinout} {cad-files} This page follows the core."
+    },
+    {
+      "topic": "ICP3 on pin 5 or pin 13",
+      "text": "The full pinout lists ICP3 on pin 5 (PC6). {leonardo-pinout} Microchip's datasheet puts ICP3 on PC7, which is pin 13. {atmega32u4-datasheet} {pins-arduino-h} The core's notes for pins 5 and 13 do not name ICP3. {pins-arduino-h} This page follows Microchip, the chip's maker, as it does for OC4D: ICP3 on pin 13, not on pin 5."
+    },
+    {
+      "topic": "Inverted OC4D on pin 6 or pin 12",
+      "text": "The full pinout draws OC4D with a bar, the mark for the inverted output, on both pin 6 and pin 12. {leonardo-pinout} The core's comment table also writes `#OC4D` for both. {pins-arduino-h} Microchip's datasheet puts OC4D on PD7, which is pin 6, and the inverted (complementary) OC4D on PD6, which is pin 12. {atmega32u4-datasheet} {pins-arduino-h} The core makes pin 6's PWM with timer 4's D output. {pins-arduino-h} This page follows Microchip: OC4D on pin 6, the inverted OC4D on pin 12."
+    },
+    {
+      "topic": "tone() and PWM",
+      "text": "The tone() reference says that on boards other than the Mega, tone() interferes with PWM on pins 3 and 11. {tone-ref} On this board's chip the core runs tone() on timer 3. {tone-cpp} Timer 3 makes the PWM on pin 5, not on pins 3 and 11. {pins-arduino-h} This page follows the code and marks pin 5."
+    },
+    {
+      "topic": "analogWrite() notes for other boards",
+      "text": "The analogWrite() reference says PWM on pins 5 and 6 can come out higher than set, because millis() and delay() share their timer. {analogwrite-ref} On this board millis() runs on timer 0, and timer 0 makes the PWM on pins 3 and 11, not 5 and 6. {wiring-c} {pins-arduino-h} The same reference says, with no board named, that only 4 pins can use PWM at the same time. {analogwrite-ref} Tech Specs and the core give this board seven PWM pins. {product-page} {pins-arduino-h} This page follows the sources for this board."
+    }
+  ],
+  "sources": [
+    {
+      "key": "product-page",
+      "label": "Arduino Leonardo hardware page (Overview, Features and Tech Specs tabs)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/leonardo/",
+      "kind": "product-page"
+    },
+    {
+      "key": "leonardo-pinout",
+      "label": "Arduino Leonardo full pinout (A000057-full-pinout.pdf)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/pinouts/A000057-full-pinout.pdf",
+      "kind": "pinout"
+    },
+    {
+      "key": "atmega32u4-datasheet",
+      "label": "ATmega16U4/32U4 datasheet, Atmel-7766J-USB-ATmega16U4/32U4-Datasheet_04/2016",
+      "publisher": "Microchip (Atmel)",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "ncp1117-datasheet",
+      "label": "NCP1117 1.0 A low-dropout regulator datasheet, NCP1117/D Rev. 31",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "lp2985-datasheet",
+      "label": "LP2985 150 mA low-noise LDO datasheet, SLVS522S",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "lmv358-datasheet",
+      "label": "LMV3xx low-voltage rail-to-rail output op amp datasheet, SLOS263Y",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lmv358.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "fdn340p-datasheet",
+      "label": "FDN340P P-channel MOSFET datasheet, FDN340P/D Rev. 9",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/fdn340p-d.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "mf-msmf-datasheet",
+      "label": "MF-MSMF Series PTC resettable fuses datasheet",
+      "publisher": "Bourns",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/mfmsmf.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "leonardo-schematic",
+      "label": "Arduino Leonardo schematic (A000057-schematics.pdf), title block Leonardo_Rev3d",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/schematics/A000057-schematics.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "cad-files",
+      "label": "A000057-cad-files.zip, Eagle files Leonardo_Rev3d.brd and Leonardo_Rev3d.sch (hardware page, Downloads)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/leonardo/",
+      "kind": "schematic"
+    },
+    {
+      "key": "pins-arduino-h",
+      "label": "ArduinoCore-avr variants/leonardo/pins_arduino.h",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/leonardo/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "boards-txt",
+      "label": "ArduinoCore-avr boards.txt, leonardo.* entries",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "wiring-c",
+      "label": "ArduinoCore-avr cores/arduino/wiring.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/wiring.c",
+      "kind": "code"
+    },
+    {
+      "key": "tone-cpp",
+      "label": "ArduinoCore-avr cores/arduino/Tone.cpp",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/Tone.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "usbcore-cpp",
+      "label": "ArduinoCore-avr cores/arduino/USBCore.cpp",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/USBCore.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "attachinterrupt-ref",
+      "label": "attachInterrupt() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/",
+      "kind": "reference"
+    },
+    {
+      "key": "serial-ref",
+      "label": "Serial language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/serial/",
+      "kind": "reference"
+    },
+    {
+      "key": "analogwrite-ref",
+      "label": "analogWrite() language reference (English)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
+      "kind": "reference"
+    },
+    {
+      "key": "analogwrite-ref-de",
+      "label": "analogWrite() language reference (German)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/de/funktionen/analog-io/analogWrite/",
+      "kind": "reference"
+    },
+    {
+      "key": "analogread-ref",
+      "label": "analogRead() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+      "kind": "reference"
+    },
+    {
+      "key": "analogreference-ref",
+      "label": "analogReference() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/",
+      "kind": "reference"
+    },
+    {
+      "key": "tone-ref",
+      "label": "tone() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/",
+      "kind": "reference"
+    },
+    {
+      "key": "servo-library-docs",
+      "label": "Servo library documentation (docs/readme.md)",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/docs/readme.md",
+      "kind": "reference"
+    },
+    {
+      "key": "power-pins-guide",
+      "label": "Powering Alternatives for Arduino Boards (Learn article)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/learn/electronics/power-pins/",
+      "kind": "user-guide"
+    },
+    {
+      "key": "leonardo-micro-guide",
+      "label": "Getting Started with the Arduino Leonardo, Leonardo ETH and Micro (retired guide)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/retired/getting-started-guides/ArduinoLeonardoMicro/",
+      "kind": "user-guide"
+    },
+    {
+      "key": "ce-declaration",
+      "label": "EU Declaration of Conformity, Arduino Leonardo (with/without headers) (hardware page, certification files)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/leonardo/",
+      "kind": "other"
+    },
+    {
+      "key": "retired-leonardo-eth",
+      "label": "Arduino Leonardo ETH (retired page, a sibling board; used only under Where sources disagree)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/retired/boards/arduino-leonardo-eth/",
+      "kind": "product-page"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Outline, holes, header pads and part positions are read from Arduino's Eagle board file for this design, Leonardo_Rev3d, with the site's position tool. These sizes are estimates: the board's 1.6 mm thickness; the body sizes and heights of the micro-USB socket, the barrel jack, the reset button, the VIN diode, the three supply capacitors and the four LEDs; the crystal's height; and the 3.3 V regulator's width across its legs. The crystal's 3.2 × 2.5 mm comes from its footprint in the board file. The other parts take their sizes from their makers' datasheets."
+}
