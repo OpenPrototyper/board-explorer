@@ -131,17 +131,17 @@ const boxOf = (el: Element): Box => {
 };
 
 /** The page's pop-up, once `initPopups` has set it up: what the exported functions below drive. */
-let current: { show(pinId: string, at: () => Box): void; hide(soon: boolean): void; follow(): void } | null = null;
+let current: { show(pinId: string, at: () => Box): boolean; hide(soon: boolean): void; follow(): void } | null = null;
 /** Where a pin's pop-up points instead of at the drawing's own pill or pad; null for the drawing. */
 let pinAnchor: ((pinId: string) => Box | null) | null = null;
 
 /**
  * Opens a pin's pop-up (the same content as from its pill) beside `anchor`, in viewport pixels, such as a 1 px box
  * at the pin on the 3D model. Given a function, the pop-up asks it again whenever the page scrolls or resizes, so it
- * follows the pin.
+ * follows the pin. Returns whether it is open now: false for a pin with nothing to show, or before `initPopups`.
  */
-export function showPop(pinId: string, anchor: Box | (() => Box)): void {
-  current?.show(pinId, typeof anchor === 'function' ? anchor : () => anchor);
+export function showPop(pinId: string, anchor: Box | (() => Box)): boolean {
+  return current?.show(pinId, typeof anchor === 'function' ? anchor : () => anchor) ?? false;
 }
 
 /** Closes the pop-up; `soon`: after the short grace a pointer gets to move onto it. */
@@ -205,11 +205,11 @@ export function initPopups(root: Document = document): void {
     clearTimeout(timer);
     timer = window.setTimeout(() => { if (!overPop) hide(); }, 160);
   };
-  /** Opens pin `id`'s pop-up, filled with `tone` and `careful` as its pill or pad wears them. */
-  const openPop = (id: string, from: Element | null, tone: string, careful: boolean, at: () => Box): void => {
+  /** Opens pin `id`'s pop-up, filled with `tone` and `careful` as its pill or pad wears them; false if it has none. */
+  const openPop = (id: string, from: Element | null, tone: string, careful: boolean, at: () => Box): boolean => {
     clearTimeout(timer);
     const info = pins[id];
-    if (!info) { hide(); return; }
+    if (!info) { hide(); return false; }
     const was = open;
     if (was?.id !== id || was.from !== from) {
       was?.from?.closest('.pill')?.removeAttribute('aria-describedby');
@@ -219,6 +219,7 @@ export function initPopups(root: Document = document): void {
     open = { id, from, at };
     placeAt(pop, at());
     if (was?.id !== id) tell(id);
+    return true;
   };
   const toneOf = (el: Element | undefined): string => (el ? [...el.classList].find((c) => /^c-/.test(c)) : undefined) ?? 'c-control';
   // A pill or pad of the drawing; it points at itself unless the pins are shown elsewhere.
@@ -239,7 +240,7 @@ export function initPopups(root: Document = document): void {
     // Filled as the pin's pill is: its key colour, and the Careful ring.
     show(id, at) {
       const pill = pillOf(id);
-      openPop(id, null, toneOf(pill), !!pill?.classList.contains('w-careful'), at);
+      return openPop(id, null, toneOf(pill), !!pill?.classList.contains('w-careful'), at);
     },
     hide: (soon) => (soon ? hideSoon() : hide()),
     follow,
@@ -350,9 +351,10 @@ export function initPopups(root: Document = document): void {
   });
   root.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || pop.hidden) return;
-    const id = open?.id;
+    const was = open;
     hide();
-    const pill = id ? pillOf(id) : undefined;
+    // Only a pop-up the drawing opened (`from`) hands focus back to its pin; one opened on the model just closes.
+    const pill = was?.from ? pillOf(was.id) : undefined;
     const at = root.activeElement;
     // Back to the pin only when focus was in the drawing (or the pop-up); never pull it in from elsewhere.
     if (pill && at !== pill && at && (stage.contains(at) || pop.contains(at))) {

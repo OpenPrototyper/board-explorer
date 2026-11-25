@@ -46,14 +46,16 @@ export function initTheme(): void {
       paint();
     }),
   );
+  paint();
   // Nothing picked: the head script followed the device when the page loaded, and this follows it when it changes
-  // (a phone going dark at sunset). Everything that reads the theme, the 3D stage too, follows data-theme.
-  const device = matchMedia('(prefers-color-scheme: dark)');
+  // (a phone going dark at sunset). Everything that reads the theme, the 3D stage too, follows data-theme. A browser
+  // without matchMedia, or whose media lists cannot be listened to, just keeps the theme it loaded with.
+  const device = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (typeof device?.addEventListener !== 'function') return;
   device.addEventListener('change', () => {
     if (picked) return;
     const t = resolveTheme(stored(), device.matches);
     if (root.dataset.theme !== t) root.dataset.theme = t;
     paint();
   });
-  paint();
 }

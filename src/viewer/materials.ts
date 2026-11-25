@@ -51,12 +51,21 @@ export type Materials = {
    * hides what is behind it. One cached copy per material.
    */
   faded(material: THREE.Material): THREE.Material;
-  /** Frees every material here, the cached key colours and faded copies included. */
+  /**
+   * A glowing copy of a marker's material, for a pin in focus: its own colour given off as light (LIT_GLOW), so a
+   * beginner finds it at a glance. It writes no depth: grown markers overlap their neighbours, and drawn after the
+   * rest of the scene (the caller sets the render order) the overlaps resolve by draw order, without flicker.
+   * One cached copy per material.
+   */
+  lit(material: THREE.Material): THREE.Material;
+  /** Frees every material here, the cached key colours, faded and glowing copies included. */
   dispose(): void;
 };
 
 /** How visible a pin marker out of focus stays. */
 export const FADED = 0.14;
+/** How strongly a marker in focus gives off its own colour. */
+export const LIT_GLOW = 0.9;
 /** Careful, from the colour key (global constraints); key.ts carries the five categories only. */
 const CAREFUL = '#FFD43B';
 /** Control and nc pins: the flat pinout's plain pad fill. */
@@ -69,6 +78,7 @@ function std(name: string, color: string, roughness: number, metalness: number):
 export function makeMaterials(appearance: ViewerModel['appearance'], theme: Theme): Materials {
   const keyed = new Map<string, THREE.MeshStandardMaterial>();
   const faint = new Map<THREE.Material, THREE.Material>();
+  const glowing = new Map<THREE.Material, THREE.Material>();
   const m: Materials = {
     mask: std('mask', appearance.mask, 0.55, 0),
     silk: std('silk', appearance.silk, 0.8, 0),
@@ -112,11 +122,27 @@ export function makeMaterials(appearance: ViewerModel['appearance'], theme: Them
       }
       return f;
     },
+    lit(material) {
+      let g = glowing.get(material);
+      if (!g) {
+        g = material.clone();
+        g.name = `${material.name}:lit`;
+        const s = g as THREE.MeshStandardMaterial;
+        if (s.emissive) {
+          s.emissive.copy(s.color);
+          s.emissiveIntensity = LIT_GLOW;
+        }
+        g.depthWrite = false;
+        glowing.set(material, g);
+      }
+      return g;
+    },
     dispose() {
       for (const v of Object.values(m)) if ((v as THREE.Material).isMaterial) (v as THREE.Material).dispose();
-      for (const v of [...keyed.values(), ...faint.values()]) v.dispose();
+      for (const v of [...keyed.values(), ...faint.values(), ...glowing.values()]) v.dispose();
       keyed.clear();
       faint.clear();
+      glowing.clear();
     },
   };
   return m;

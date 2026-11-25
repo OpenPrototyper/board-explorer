@@ -9,6 +9,12 @@ declare global {
 
 /** How long "Ctrl + scroll to zoom" stays up, the first time a plain wheel lands on the model. */
 const ZOOM_HINT_MS = 2000;
+/**
+ * Below this window width (CSS px) the part labels start off. It is the window, not the stage: the stage is narrower
+ * than this at every width (571 px at most, 351 px at 768 where the page goes to two columns), and the labels are
+ * only in the way on a phone.
+ */
+const PHONE_WIDTH = 600;
 
 const isView = (v: string | undefined): v is View => v === '3d' || v === 'top' || v === 'underside';
 
@@ -98,8 +104,8 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
       else hidePop({ soon: true }); // a moment to move onto the pop-up and its link
     },
     onPinTap(id) {
-      showPop(id, () => onModel(id));
-      tapped = true;
+      // Only an open pop-up holds off the hovers: a pin with nothing to show must not leave them off for good.
+      tapped = showPop(id, () => onModel(id));
     },
     // A tap on a part, the board or empty stage is a tap elsewhere. (Parts get their own panel in task 9.)
     onPartTap() {
@@ -144,10 +150,20 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     const v = b.dataset.view;
     if (isView(v)) b.addEventListener('click', () => show(v), { signal: off.signal });
   }
-  labels?.addEventListener('click', () => {
-    const on = labels.getAttribute('aria-pressed') !== 'true';
-    labels.setAttribute('aria-pressed', String(on));
+  // Part labels sit over the pins, and a finger near one lands on it, so pins come first: the labels start off in a
+  // phone-sized window, and hide while a colour is picked (its pins are what to look at then). The Labels button
+  // shows whether they are on screen; pressed, it always does what it says, a picked colour or not.
+  let labelsWanted = root.documentElement.clientWidth >= PHONE_WIDTH;
+  let colourHides = false;
+  const showLabels = (): void => {
+    const on = labelsWanted && !colourHides;
+    labels?.setAttribute('aria-pressed', String(on));
     viewer?.setLabels(on);
+  };
+  labels?.addEventListener('click', () => {
+    labelsWanted = labels.getAttribute('aria-pressed') !== 'true';
+    colourHides = false;
+    showLabels();
   }, { signal: off.signal });
 
   // The colour key (src/scripts/focus.ts) lights its pins on the model too. Picking a colour is a touch: the idle turn
@@ -155,6 +171,8 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
   const light = (pins: string[] | null): void => {
     viewer?.setFocus(pins);
     viewer?.interact();
+    colourHides = pins !== null;
+    showLabels();
   };
   root.addEventListener('bx:focus', (e) => {
     const { focus, pins } = (e as CustomEvent<{ focus: string | null; pins: string[] }>).detail;
@@ -163,6 +181,7 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
   // A colour picked before the model was drawn, such as by a "Show on board" button that brought the stage on screen.
   const picked = root.documentElement.dataset.focus;
   if (picked) light((JSON.parse(root.getElementById('bx-focus')?.textContent || '{}') as Record<string, string[]>)[picked] ?? []);
+  else showLabels();
 
   // The ring is on the pin whose pop-up is open (src/scripts/popup.ts says which), whatever opened it.
   root.addEventListener('bx:pop', (e) => {

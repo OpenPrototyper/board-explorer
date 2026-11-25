@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { viewerModel, type ViewerModel } from '../../src/lib/viewer-model';
-import { makeMaterials, type Materials } from '../../src/viewer/materials';
+import { LIT_GLOW, makeMaterials, type Materials } from '../../src/viewer/materials';
 import { FOV, MARGIN, VIEWS, ease, fitRadius, lerpPose, poseCamera, type Pose } from '../../src/viewer/camera';
 import { LIFT, layoutLabels } from '../../src/viewer/labels';
 import { TAP_SLOP, isTap, listenPointer, pick } from '../../src/viewer/picking';
@@ -241,8 +241,16 @@ describe('disposeTree and Materials.dispose', () => {
     expect(faded.opacity).toBe(0.14);
     expect(faded.transparent).toBe(true);
     expect(faded.depthWrite).toBe(false);
+    // In focus: a cached glowing copy, its own colour given off as light, writing no depth.
+    const glowing = m.lit(lit) as THREE.MeshStandardMaterial;
+    expect(m.lit(lit)).toBe(glowing);
+    expect(glowing).not.toBe(lit);
+    expect(glowing.emissive.getHex()).toBe((lit as THREE.MeshStandardMaterial).color.getHex());
+    expect(glowing.emissiveIntensity).toBe(LIT_GLOW);
+    expect(glowing.depthWrite).toBe(false);
+    expect((lit as THREE.MeshStandardMaterial).emissive.getHex()).toBe(0);
 
-    const things = new Set<THREE.EventDispatcher<{ dispose: object }>>([map, faded, ...sharedOf(m)]);
+    const things = new Set<THREE.EventDispatcher<{ dispose: object }>>([map, faded, glowing, ...sharedOf(m)]);
     for (const mesh of meshesOf(a.root)) {
       things.add(mesh.geometry);
       for (const mat of materialsOf(mesh)) things.add(mat);

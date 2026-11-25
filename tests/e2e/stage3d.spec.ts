@@ -126,6 +126,17 @@ const opacities = (page: Page, ids: string[]): Promise<Record<string, number | n
 
 const ringed = (page: Page): Promise<string[]> => page.evaluate(() => window.__bxViewer!.test!.ringed());
 
+/** Part labels off, so nothing but the model is under the pointer. (They start off in a window under 600 px.) */
+async function labelsOff(page: Page): Promise<void> {
+  const button = pressed(page, 'Labels');
+  if ((await button.getAttribute('aria-pressed')) === 'true') await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+}
+
+/** Waits for two frames, so whatever the last change asked the viewer to draw has been drawn. */
+const frames = (page: Page): Promise<void> => page.evaluate(() => new Promise<void>((done) =>
+  requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+
 /**
  * Presses a view button, then takes the mouse off the stage: left over the stage, it would point at whatever pin of
  * the drawing scrolls under it, and that pin's pop-up would cover the drawing.
@@ -405,10 +416,11 @@ test.describe('on a phone', () => {
     await page.goto(`${url}?bxtest=1`);
     await page.locator('#stage').scrollIntoViewIfNeeded();
     await opened(page);
-    // Labels off: a finger near a label would be moved onto it by the browser's touch adjustment. The tap also leaves
-    // focus on a stage button, which the tap on the pin then takes away, after it has opened the pop-up: that must not
-    // close it.
-    await pressed(page, 'Labels').tap();
+    // Labels start off on a phone (a finger near one would be moved onto it by the browser's touch adjustment). A tap
+    // on a stage button leaves focus there, which the tap on the pin then takes away, after it has opened the pop-up:
+    // that must not close it.
+    await expect(pressed(page, 'Labels')).toHaveAttribute('aria-pressed', 'false');
+    await pressed(page, '3D').tap();
     await page.locator('#stage canvas').evaluate((c) => c.scrollIntoView({ block: 'center', behavior: 'instant' }));
     const p = await onModel(page, 'io34');
     expect(p.visible).toBe(true);
@@ -428,6 +440,80 @@ test.describe('on a phone', () => {
     await page.touchscreen.tap(c.x + 10, c.y + 10);
     await expect(pop).toBeHidden();
     expect(await ringed(page)).toEqual([]);
+  });
+
+  test('part labels start off on a phone; the Labels button turns them on', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await page.locator('#stage').scrollIntoViewIfNeeded();
+    await opened(page);
+    const button = pressed(page, 'Labels');
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#stage .bx-label:visible')).toHaveCount(0);
+    await button.tap();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => page.locator('#stage .bx-label:visible').count()).toBeGreaterThan(0);
+  });
+});
+
+test('picking a colour hides the part labels until it is cleared; labels the visitor turned off stay off', async ({ page }) => {
+  // A two-column page: the stage is 351 px wide, but the window is not a phone's, so the labels start on.
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto(`${url}?bxtest=1`);
+  await page.locator('#stage').scrollIntoViewIfNeeded();
+  await opened(page);
+  const button = pressed(page, 'Labels');
+  const shown = page.locator('#stage .bx-label:visible');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => shown.count()).toBeGreaterThan(0);
+
+  const power = page.locator('.kbtn[data-focus="power"]');
+  const ground = page.locator('.kbtn[data-focus="ground"]');
+  await power.click();
+  await expect(shown).toHaveCount(0);
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await ground.click(); // another colour: still hidden
+  await expect(shown).toHaveCount(0);
+  await ground.click(); // cleared: back
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => shown.count()).toBeGreaterThan(0);
+
+  await button.click(); // the visitor turns them off
+  await power.click();
+  await power.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await expect(shown).toHaveCount(0);
+});
+
+test.describe('lit pins, with the model still', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('while a colour is picked its pins grow and glow, the rest fade, and no draw call is added', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    const ids = await pinIds(page);
+    const look = () => page.evaluate((list) => Object.fromEntries(list.map((id) => {
+      const t = window.__bxViewer!.test!;
+      return [id, { scale: t.markerScale(id), glow: t.markerGlow(id), opacity: t.markerOpacity(id) }];
+    })), ids);
+    const calls = () => page.evaluate(() => window.__bxViewer!.test!.render().calls);
+    await frames(page);
+    const before = await calls();
+    for (const v of Object.values(await look())) expect(v).toEqual({ scale: 1, glow: 0, opacity: 1 });
+
+    await page.locator('.kbtn[data-focus="power"]').click();
+    await frames(page);
+    const lit = await look();
+    for (const id of ['3v3', '5v']) {
+      expect(lit[id]!.scale, id).toBeCloseTo(1.6, 5);
+      expect(lit[id]!.glow, id).toBeGreaterThan(0);
+      expect(lit[id]!.opacity, id).toBe(1);
+    }
+    for (const [id, v] of Object.entries(lit)) if (id !== '3v3' && id !== '5v') expect(v, id).toEqual({ scale: 1, glow: 0, opacity: 0.14 });
+    expect(await calls(), 'draw calls with a colour picked').toBeLessThanOrEqual(before);
+
+    await page.locator('.kbtn[data-focus="power"]').click();
+    await frames(page);
+    for (const v of Object.values(await look())) expect(v).toEqual({ scale: 1, glow: 0, opacity: 1 });
   });
 });
 
@@ -482,8 +568,7 @@ test.describe('pin pop-ups on the model, with the model still', () => {
       await page.goto(`${url}?bxtest=1`);
       await page.locator('#stage').scrollIntoViewIfNeeded();
       await opened(page);
-      // Labels off, so nothing but the model is under the pointer.
-      await pressed(page, 'Labels').click();
+      await labelsOff(page);
       await page.locator('#stage canvas').evaluate((c) => c.scrollIntoView({ block: 'center', behavior: 'instant' }));
       const p = await onModel(page, 'io34');
       expect(p.visible).toBe(true);
@@ -509,10 +594,82 @@ test.describe('pin pop-ups on the model, with the model still', () => {
     });
   }
 
+  test('Escape closes a pop-up opened on the model and leaves focus where it was', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await labelsOff(page); // a click: focus stays on the Labels button
+    await expect(pressed(page, 'Labels')).toBeFocused();
+    const p = await onModel(page, 'io34');
+    await page.mouse.move(p.x, p.y);
+    const pop = page.locator('#bx-pop');
+    await expect(pop).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(pop).toBeHidden();
+    await expect(pressed(page, 'Labels')).toBeFocused();
+    expect(await page.evaluate(() => document.activeElement?.matches('.pill') ?? false)).toBe(false);
+  });
+
+  test('a tap on a pin with nothing to show does not stop pointing at the others', async ({ page }) => {
+    // The page as served, less io34's pop-up data.
+    await page.route((u) => u.pathname === url && u.search === '?bxtest=1', async (route) => {
+      const res = await route.fetch();
+      const body = (await res.text()).replace(/(<script type="application\/json" id="bx-pins">)([^<]*)(<\/script>)/, (_, open: string, json: string, close: string) => {
+        const pins = JSON.parse(json) as Record<string, unknown>;
+        delete pins.io34;
+        return open + JSON.stringify(pins).replace(/</g, '\\u003c') + close;
+      });
+      await route.fulfill({ response: res, body });
+    });
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await labelsOff(page);
+    const pop = page.locator('#bx-pop');
+    const a = await onModel(page, 'io34');
+    await page.mouse.click(a.x, a.y);
+    await page.waitForTimeout(300);
+    await expect(pop).toBeHidden();
+    const b = await onModel(page, 'io35');
+    expect(b.visible).toBe(true);
+    await page.mouse.move(b.x, b.y, { steps: 3 });
+    await expect(pop).toBeVisible();
+    await expect(pop.locator('.pop-head')).toContainText('IO35');
+  });
+
+  test('in full screen, pointing at a pin opens its pop-up over the stage, wholly inside the window', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await pressed(page, 'Full screen').click();
+    await expect(page.locator('#stage')).toHaveClass(/\bis-full\b/);
+    await labelsOff(page);
+    await page.mouse.move(0, 0);
+    // The canvas settles into its full-screen box, and the camera refits to it.
+    await expect.poll(async () => {
+      const one = await onModel(page, 'io34');
+      await frames(page);
+      const two = await onModel(page, 'io34');
+      return Math.hypot(one.x - two.x, one.y - two.y);
+    }).toBeLessThan(0.5);
+    const p = await onModel(page, 'io34');
+    expect(p.visible).toBe(true);
+    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.tagName, [p.x, p.y])).toBe('CANVAS');
+    await page.mouse.move(p.x, p.y);
+    const pop = page.locator('#bx-pop');
+    await expect(pop).toBeVisible();
+    await expect(pop.locator('.pop-head')).toContainText('IO34');
+    const box = await pop.boundingBox();
+    expectInside(box, page.viewportSize()!);
+    expect(gapTo(p, box!), 'the pop-up leaves the pin in sight').toBeGreaterThanOrEqual(6);
+    // On top: what the page shows at the pop-up's middle is the pop-up, not the full-screen stage.
+    expect(await pop.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    })).toBe(true);
+  });
+
   test('the mouse can go from the pin onto its pop-up and use the link', async ({ page }) => {
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
-    await pressed(page, 'Labels').click();
+    await labelsOff(page);
     const p = await onModel(page, 'io34');
     await page.mouse.move(p.x, p.y);
     const pop = page.locator('#bx-pop');

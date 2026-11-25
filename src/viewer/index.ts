@@ -19,7 +19,7 @@ export { webglAvailable } from './support';
 
 export interface ViewerHandle {
   setView(view: View, opts?: { instant?: boolean }): void;
-  /** null lights every pin; otherwise every other pin's marker fades to 0.14. */
+  /** null lights every pin as built; otherwise those pins' markers grow 1.6 times and glow, every other fades to 0.14. */
   setFocus(pinIds: string[] | null): void;
   /** A highlight ring on that pin. */
   setHoverPin(pinId: string | null): void;
@@ -61,6 +61,10 @@ export interface ViewerTest {
   looping(): boolean;
   /** The opacity a pin's marker is drawn with: 1 when lit, 0.14 when out of focus. */
   markerOpacity(pinId: string): number | null;
+  /** How much a pin's marker is scaled: 1, or LIT_SCALE while its colour is picked. */
+  markerScale(pinId: string): number | null;
+  /** How strongly a pin's marker glows (its material's emissive intensity, 0 when it has no emissive colour). */
+  markerGlow(pinId: string): number | null;
   /** The pins that wear a highlight ring now, sorted. */
   ringed(): string[];
   /** The stage colour behind the model, `#rrggbb`. */
@@ -89,6 +93,8 @@ const GLOW = 0.42;
 const MAX_GLOW = 8;
 /** The overview fits the model at every angle of the idle turn, sampled this many times round. */
 const TURN_SAMPLES = 24;
+/** How much a pin's marker grows while its colour is picked. */
+const LIT_SCALE = 1.6;
 
 type Opts = { reducedMotion?: boolean; testHooks?: boolean };
 
@@ -185,9 +191,9 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
   });
   undo.push(() => labels.dispose());
   const partPins = new Map(model.parts.map((p) => [p.id, p.pins]));
-  // Each marker's own material, kept while it wears its faded copy.
-  const lit = new Map<THREE.Mesh, THREE.Material>();
-  for (const p of a.pins.values()) p.marker.traverse((o) => { if ((o as THREE.Mesh).isMesh) lit.set(o as THREE.Mesh, (o as THREE.Mesh).material as THREE.Material); });
+  // Each marker's own material, kept while it wears its faded or glowing copy.
+  const ownMaterial = new Map<THREE.Mesh, THREE.Material>();
+  for (const p of a.pins.values()) p.marker.traverse((o) => { if ((o as THREE.Mesh).isMesh) ownMaterial.set(o as THREE.Mesh, (o as THREE.Mesh).material as THREE.Material); });
 
   let width = 1;
   let height = 1;
@@ -503,10 +509,16 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
     setFocus(pinIds) {
       const focus = pinIds ? new Set(pinIds) : null;
       for (const [id, p] of a.pins) {
-        const on = !focus || focus.has(id);
+        // In focus: grown and glowing, so it is found at a glance. Out of focus: faded. No focus: as built.
+        const state = !focus ? 'plain' : focus.has(id) ? 'lit' : 'faded';
+        p.marker.scale.setScalar(state === 'lit' ? LIT_SCALE : 1);
         p.marker.traverse((o) => {
-          const own = lit.get(o as THREE.Mesh);
-          if (own) (o as THREE.Mesh).material = on ? own : m.faded(own);
+          const mesh = o as THREE.Mesh;
+          const own = ownMaterial.get(mesh);
+          if (!own) return;
+          mesh.material = state === 'lit' ? m.lit(own) : state === 'faded' ? m.faded(own) : own;
+          // After every opaque thing (0), so the surface under a glowing marker, which writes no depth, is drawn first.
+          mesh.renderOrder = state === 'lit' ? 1 : 0;
         });
       }
       invalidate();
@@ -590,6 +602,13 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
         markerOpacity: (id) => {
           const p = a.pins.get(id);
           return p ? (p.marker.material as THREE.Material).opacity : null;
+        },
+        markerScale: (id) => a.pins.get(id)?.marker.scale.x ?? null,
+        markerGlow: (id) => {
+          const p = a.pins.get(id);
+          if (!p) return null;
+          const mat = p.marker.material as THREE.MeshStandardMaterial;
+          return mat.emissive && mat.emissive.getHex() !== 0 ? mat.emissiveIntensity : 0;
         },
         ringed: () => [...a.pins].filter(([, p]) => p.ring.visible).map(([id]) => id).sort(),
         background: () => `#${(scene.background as THREE.Color).getHexString()}`,

@@ -11,6 +11,18 @@ test('theme follows the device, switches, and is remembered', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Switch to dark' })).toBeVisible();
 });
 
+test('without matchMedia the theme switch still says what it does and still switches', async ({ page }) => {
+  // An old or stripped-down browser: the head script already guards for it, and so must the switch.
+  await page.addInitScript(() => { Object.defineProperty(window, 'matchMedia', { value: undefined, configurable: true }); });
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.locator('.site-header').getByRole('button', { name: 'Switch to dark' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(errors).toEqual([]);
+});
+
 test('a corrupt stored theme falls back to the device setting', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bx-theme', 'banana'));
   await page.emulateMedia({ colorScheme: 'light' });
