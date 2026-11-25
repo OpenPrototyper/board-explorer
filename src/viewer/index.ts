@@ -1,0 +1,502 @@
+import * as THREE from 'three';
+import type { ViewerModel } from '../lib/viewer-model';
+import { FOV, MOVE_MS, TURN_S, VIEWS, ease, fitClipping, fitRadius, lerpPose, makeControls, partPose, poseCamera, poseOf, type Pose, type View } from './camera';
+import { makeLabels } from './labels';
+import { makeMaterials, type Theme } from './materials';
+import { listenPointer, pick, type Hit } from './picking';
+import { assemble, disposeTree, makeStage } from './scene';
+
+export type { View } from './camera';
+export type { Theme } from './materials';
+
+/*
+ * The 3D viewer: mountViewer draws a board's view model into a host element and returns a handle. All runtime state
+ * lives here, in maps keyed by id; the view model is never changed (handoff brief, gotcha 1). Points are CSS pixels
+ * from the canvas's top-left corner.
+ */
+
+export interface ViewerHandle {
+  setView(view: View, opts?: { instant?: boolean }): void;
+  /** null lights every pin; otherwise every other pin's marker fades to 0.14. */
+  setFocus(pinIds: string[] | null): void;
+  /** A highlight ring on that pin. */
+  setHoverPin(pinId: string | null): void;
+  /** Glow, fly to it, ring its pins; null clears and returns to the overview. */
+  selectPart(partId: string | null): void;
+  setLabels(on: boolean): void;
+  setTheme(theme: Theme): void;
+  /** Where a pin or part is drawn, in CSS pixels inside the canvas; `visible` when it faces the camera, unhidden, on screen. */
+  project(id: { pin: string } | { part: string }): { x: number; y: number; visible: boolean } | null;
+  resize(): void;
+  /** Removes the canvas, labels and listeners, and frees every geometry, material and texture. */
+  dispose(): void;
+  /** Test hooks, present only when mounted with `testHooks`. */
+  readonly test?: ViewerTest;
+}
+
+export interface ViewerTest {
+  /** The renderer's geometry and texture counts (renderer.info.memory), live. */
+  memory(): { geometries: number; textures: number };
+  /**
+   * The counts once dispose had freed the viewer's own geometries and textures, read before it let the renderer go
+   * (the renderer's own dispose frees whatever is left, so the final counts alone prove nothing). One texture is
+   * the renderer's, not the viewer's: three's 16 by 16 DFG lookup table, which it uploads for any physically based
+   * material and frees in its own dispose. Null before dispose.
+   */
+  leftAtDispose(): { geometries: number; textures: number } | null;
+  /** Draw calls and triangles of the last frame, shadow pass included. */
+  render(): { calls: number; triangles: number };
+  /** The camera's azimuth about its target, radians. */
+  azimuth(): number;
+  /** The opacity a pin's marker is drawn with: 1 when lit, 0.14 when out of focus. */
+  markerOpacity(pinId: string): number | null;
+}
+
+export interface ViewerEvents {
+  /** The pointer moved onto a pin (its point is the pin's projected anchor) or off every pin (null). Never from touch. */
+  onPinHover(pinId: string | null, point: { x: number; y: number } | null): void;
+  onPinTap(pinId: string, point: { x: number; y: number }): void;
+  /** A tap or a label picked a part; null for a tap on the board or empty stage. */
+  onPartTap(partId: string | null): void;
+  /** The first drag, zoom or tap: the caller stops the hint. Called once. */
+  onInteract(): void;
+}
+
+/** Whether this browser can draw the viewer (three.js needs WebGL 2). */
+export function webglAvailable(): boolean {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return gl !== null;
+  } catch {
+    return false;
+  }
+}
+
+/** A selected part glows with this much of the highlight colour in its brightest channel, dark highlights too. */
+const GLOW = 0.42;
+const MAX_GLOW = 8;
+/** The overview fits the model at every angle of the idle turn, sampled this many times round. */
+const TURN_SAMPLES = 24;
+
+export function mountViewer(
+  canvasHost: HTMLElement,
+  model: ViewerModel,
+  theme: Theme,
+  events: ViewerEvents,
+  opts: { reducedMotion?: boolean; testHooks?: boolean } = {},
+): ViewerHandle {
+  const reduced = opts.reducedMotion ?? false;
+  const m = makeMaterials(model.appearance, theme);
+  const a = assemble(model, m);
+  const sphere = a.box.getBoundingSphere(new THREE.Sphere());
+  const centre = a.box.getCenter(new THREE.Vector3());
+  const t = model.size.t;
+
+  const restorePosition = getComputedStyle(canvasHost).position === 'static';
+  if (restorePosition) canvasHost.style.position = 'relative';
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'display:block;width:100%;height:100%';
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', `3D model of ${model.name}`);
+  canvasHost.append(canvas);
+
+  const { renderer, scene, environment } = makeStage(canvas, theme, sphere);
+  scene.add(a.root);
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 1000);
+  const controls = makeControls(camera, canvas, sphere);
+  controls.target.copy(centre);
+  const shaped = model.parts.filter((p) => a.parts.has(p.id));
+  const labels = makeLabels(canvasHost, shaped, theme, (id) => events.onPartTap(id));
+  const partPins = new Map(model.parts.map((p) => [p.id, p.pins]));
+  // Each marker's own material, kept while it wears its faded copy.
+  const lit = new Map<THREE.Mesh, THREE.Material>();
+  for (const p of a.pins.values()) p.marker.traverse((o) => { if ((o as THREE.Mesh).isMesh) lit.set(o as THREE.Mesh, (o as THREE.Mesh).material as THREE.Material); });
+
+  let width = 1;
+  let height = 1;
+  let view: View = '3d';
+  /** The camera is where the last setView or selectPart sent it (no drag since), so a resize refits it. */
+  let atGoal = true;
+  /** The distance the current goal needs for a direction. */
+  let fit: (phi: number, theta: number) => number = () => sphere.radius * 3;
+  let interacted = false;
+  let selected: string | null = null;
+  let hoverPin: string | null = null;
+  let pointerPin: string | null = null;
+  let labelsOn = true;
+  let flight: { from: Pose; to: Pose; t0: number; ms: number } | null = null;
+  let disposed = false;
+  let onScreen = true;
+  let raf = 0;
+  let last = 0;
+  let pendingHover: { x: number; y: number } | null = null;
+  let memoryAtDispose: { geometries: number; textures: number } | null = null;
+
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  /** Whether the camera is on the top face's side of the board. */
+  const above = () => camera.position.y > -t / 2;
+
+  /* ---------- camera ---------- */
+
+  function fitView(v: View) {
+    const { phi } = VIEWS[v];
+    return v === '3d'
+      ? () => Math.max(...Array.from({ length: TURN_SAMPLES }, (_, i) => fitRadius(a.box, centre, phi, (i / TURN_SAMPLES) * 2 * Math.PI, camera.aspect)))
+      : (p: number, th: number) => fitRadius(a.box, centre, p, th, camera.aspect);
+  }
+  const viewPose = (v: View): Pose => ({ target: centre.clone(), radius: fitView(v)(VIEWS[v].phi, VIEWS[v].theta), ...VIEWS[v] });
+
+  function place(p: Pose) {
+    poseCamera(camera, p);
+    controls.target.copy(p.target);
+    controls.update();
+  }
+
+  /** Ends the damped glide of the last drag at once, so it cannot nudge a move that starts now. */
+  function settle() {
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = true;
+  }
+
+  function moveTo(to: Pose, instant: boolean) {
+    settle();
+    if (instant || reduced) {
+      flight = null;
+      place(to);
+    } else flight = { from: poseOf(camera, controls.target), to, t0: performance.now(), ms: MOVE_MS };
+    invalidate();
+  }
+
+  const idle = () => !interacted && !reduced && view === '3d' && selected === null && atGoal && flight === null;
+
+  /* ---------- drawing ---------- */
+
+  function toCanvas(p: THREE.Vector3) {
+    const v = p.clone().project(camera);
+    return { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height, front: v.z > -1 && v.z < 1 };
+  }
+
+  function placeLabels() {
+    if (!labelsOn) return;
+    const up = above();
+    labels.place((id) => {
+      const part = a.parts.get(id)!;
+      const anchor = up ? part.top : part.bottom;
+      if (!anchor) return null;
+      const s = toCanvas(anchor);
+      return { x: s.x, y: s.y, show: s.front };
+    }, width, height);
+  }
+
+  function draw() {
+    fitClipping(camera, sphere);
+    renderer.render(scene, camera);
+    placeLabels();
+  }
+
+  function frame(now: number) {
+    raf = 0;
+    if (disposed) return;
+    // Real time, so a slow device still turns at the same pace; the clock restarts whenever the loop pauses.
+    const dt = last ? Math.min((now - last) / 1000, 1) : 0;
+    last = now;
+    let moving: boolean;
+    if (flight) {
+      const k = flight.ms > 0 ? Math.min(1, (now - flight.t0) / flight.ms) : 1;
+      const p = lerpPose(flight.from, flight.to, ease(k));
+      poseCamera(camera, p);
+      controls.target.copy(p.target);
+      if (k >= 1) {
+        flight = null;
+        controls.update();
+      }
+      moving = true;
+    } else {
+      // The idle turn moves the camera itself, by the time passed: OrbitControls' autoRotate would go through its
+      // per-frame damping and start slowly where frames are slow.
+      const turning = idle();
+      if (turning) {
+        const p = poseOf(camera, controls.target);
+        poseCamera(camera, { ...p, theta: p.theta - (dt * 2 * Math.PI) / TURN_S });
+      }
+      moving = controls.update() || turning;
+    }
+    if (pendingHover) {
+      hoverAt(pendingHover.x, pendingHover.y);
+      pendingHover = null;
+    }
+    draw();
+    if (moving) invalidate();
+    else last = 0;
+  }
+
+  /** Asks for a frame; the loop runs only while something moves, and never off screen or in a hidden tab. */
+  function invalidate() {
+    if (!raf && !disposed && onScreen && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- state ---------- */
+
+  function setGlow(id: string | null, on: boolean) {
+    const part = id ? a.parts.get(id) : undefined;
+    if (!part) return;
+    const c = m.highlight.color;
+    const k = on ? Math.min(GLOW / Math.max(c.r, c.g, c.b, 1e-3), MAX_GLOW) : 0;
+    for (const g of part.glow) {
+      g.emissive.copy(c);
+      g.emissiveIntensity = k;
+    }
+  }
+
+  function refreshRings() {
+    const lit = new Set(selected ? partPins.get(selected) : []);
+    for (const [id, p] of a.pins) p.ring.visible = id === hoverPin || lit.has(id);
+  }
+
+  function hitAt(x: number, y: number): Hit {
+    ndc.set((x / width) * 2 - 1, 1 - (y / height) * 2);
+    raycaster.setFromCamera(ndc, camera);
+    return pick(raycaster, a.pickables);
+  }
+
+  /** Where a pin's pop-up points: its anchor on the camera's side of the board where it has one there. */
+  function pinAnchor(id: string): THREE.Vector3 | null {
+    const p = a.pins.get(id);
+    if (!p) return null;
+    const box = new THREE.Box3().setFromObject(p.target);
+    const far = new THREE.Vector3(p.top.x, p.top.y > -t / 2 ? box.min.y : box.max.y, p.top.z);
+    const side = (v: THREE.Vector3) => v.y > -t / 2;
+    return side(p.top) === above() ? p.top : side(far) === above() ? far : p.top;
+  }
+
+  /** Whether something other than `own` (the board, a part) stands between the camera and a point. */
+  function hidden(point: THREE.Vector3, own: THREE.Object3D | null): boolean {
+    const dir = point.clone().sub(camera.position);
+    const dist = dir.length();
+    raycaster.set(camera.position, dir.normalize());
+    raycaster.near = 0;
+    raycaster.far = dist - 0.2;
+    const blockers = a.pickables.filter((o) => o.visible && !(own && isUnder(o, own)));
+    const hit = raycaster.intersectObjects(blockers, false).length > 0;
+    raycaster.far = Infinity;
+    return hit;
+  }
+
+  function project(id: { pin: string } | { part: string }) {
+    camera.updateMatrixWorld();
+    fitClipping(camera, sphere);
+    let anchor: THREE.Vector3 | null;
+    let own: THREE.Object3D | null = null;
+    if ('pin' in id) anchor = pinAnchor(id.pin);
+    else {
+      const part = a.parts.get(id.part);
+      if (!part) return null;
+      anchor = (above() ? part.top ?? part.bottom : part.bottom ?? part.top)!;
+      own = part.group;
+    }
+    if (!anchor) return null;
+    const s = toCanvas(anchor);
+    const facing = (anchor.y > -t / 2) === above();
+    const inside = s.front && s.x >= 0 && s.x <= width && s.y >= 0 && s.y <= height;
+    return { x: s.x, y: s.y, visible: facing && inside && !hidden(anchor, own) };
+  }
+
+  const pinPoint = (id: string) => {
+    const p = project({ pin: id });
+    return p ? { x: p.x, y: p.y } : { x: 0, y: 0 };
+  };
+
+  function hoverAt(x: number, y: number) {
+    const hit = hitAt(x, y);
+    canvas.style.cursor = hit ? 'pointer' : '';
+    const pin = hit && 'pin' in hit ? hit.pin : null;
+    if (pin !== pointerPin) {
+      pointerPin = pin;
+      events.onPinHover(pin, pin ? pinPoint(pin) : null);
+    }
+  }
+
+  function leave() {
+    pendingHover = null;
+    canvas.style.cursor = '';
+    if (pointerPin) {
+      pointerPin = null;
+      events.onPinHover(null, null);
+    }
+  }
+
+  function interact() {
+    if (interacted) return;
+    interacted = true;
+    events.onInteract();
+  }
+
+  /* ---------- listeners ---------- */
+
+  controls.addEventListener('start', () => {
+    flight = null;
+    atGoal = false;
+    leave();
+    interact();
+    invalidate();
+  });
+  controls.addEventListener('change', invalidate);
+  const stopPointer = listenPointer(canvas, {
+    hover(x, y) {
+      pendingHover = { x, y };
+      invalidate();
+    },
+    leave,
+    tap(x, y) {
+      interact();
+      const hit = hitAt(x, y);
+      if (hit && 'pin' in hit) events.onPinTap(hit.pin, pinPoint(hit.pin));
+      else events.onPartTap(hit && 'part' in hit ? hit.part : null);
+    },
+  });
+  const io = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((entries) => {
+    onScreen = entries.some((e) => e.isIntersecting);
+    last = 0;
+    invalidate();
+  });
+  io?.observe(canvas);
+  const onVisibility = () => {
+    last = 0;
+    invalidate();
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  // Labels and printed text drawn before the web fonts loaded are redrawn by their textures; draw again then.
+  const onFonts = () => {
+    if (disposed) return;
+    labels.measure();
+    invalidate();
+  };
+  document.fonts?.addEventListener('loadingdone', onFonts);
+  document.fonts?.ready.then(onFonts, () => {});
+
+  /* ---------- the handle ---------- */
+
+  const handle: ViewerHandle = {
+    setView(v, o) {
+      view = v;
+      atGoal = true;
+      fit = fitView(v);
+      moveTo(viewPose(v), o?.instant ?? false);
+    },
+    setFocus(pinIds) {
+      const focus = pinIds ? new Set(pinIds) : null;
+      for (const [id, p] of a.pins) {
+        const on = !focus || focus.has(id);
+        p.marker.traverse((o) => {
+          const own = lit.get(o as THREE.Mesh);
+          if (own) (o as THREE.Mesh).material = on ? own : m.faded(own);
+        });
+      }
+      invalidate();
+    },
+    setHoverPin(pinId) {
+      hoverPin = pinId;
+      refreshRings();
+      invalidate();
+    },
+    selectPart(partId) {
+      const part = partId ? a.parts.get(partId) : undefined;
+      setGlow(selected, false);
+      selected = part ? part.id : null;
+      setGlow(selected, true);
+      labels.setSelected(selected);
+      refreshRings();
+      atGoal = true;
+      if (part) {
+        const below = part.top ? (part.bottom ? !above() : false) : true;
+        const box = (below ? part.faces.bottom : part.faces.top)!;
+        const max = viewPose('3d').radius;
+        fit = (phi, theta) => partPose(box, { target: centre, radius: 0, phi, theta }, below, camera.aspect, controls.minDistance, max).radius;
+        moveTo(partPose(box, poseOf(camera, controls.target), below, camera.aspect, controls.minDistance, max), false);
+      } else {
+        view = '3d';
+        fit = fitView('3d');
+        moveTo(viewPose('3d'), false);
+      }
+    },
+    setLabels(on) {
+      labelsOn = on;
+      labels.setVisible(on);
+      if (on) labels.measure();
+      invalidate();
+    },
+    setTheme(th) {
+      (scene.background as THREE.Color).set(th.stage);
+      m.highlight.color.set(th.highlight);
+      setGlow(selected, true);
+      labels.setTheme(th);
+      invalidate();
+    },
+    project,
+    resize() {
+      width = Math.max(1, canvasHost.clientWidth);
+      height = Math.max(1, canvasHost.clientHeight);
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      controls.maxDistance = Math.max(sphere.radius * 8, 1.5 * viewPose('3d').radius, 1.5 * viewPose('top').radius);
+      if (atGoal) {
+        if (flight) flight.to.radius = fit(flight.to.phi, flight.to.theta);
+        else {
+          const p = poseOf(camera, controls.target);
+          place({ ...p, radius: fit(p.phi, p.theta) });
+        }
+      }
+      labels.measure();
+      invalidate();
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      cancelAnimationFrame(raf);
+      stopPointer();
+      controls.dispose();
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      document.fonts?.removeEventListener('loadingdone', onFonts);
+      labels.dispose();
+      disposeTree(scene);
+      m.dispose();
+      environment.dispose();
+      memoryAtDispose = { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures };
+      renderer.dispose();
+      canvas.remove();
+      if (restorePosition) canvasHost.style.position = '';
+    },
+  };
+
+  if (opts.testHooks) {
+    Object.defineProperty(handle, 'test', {
+      value: {
+        memory: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }),
+        leftAtDispose: () => memoryAtDispose,
+        render: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+        azimuth: () => poseOf(camera, controls.target).theta,
+        markerOpacity: (id) => {
+          const p = a.pins.get(id);
+          return p ? (p.marker.material as THREE.Material).opacity : null;
+        },
+      } satisfies ViewerTest,
+    });
+  }
+
+  fit = fitView('3d');
+  handle.resize();
+  place(viewPose('3d'));
+  draw();
+  return handle;
+}
+
+/** Whether `o` is `root` or inside it. */
+function isUnder(o: THREE.Object3D, root: THREE.Object3D): boolean {
+  for (let x: THREE.Object3D | null = o; x; x = x.parent) if (x === root) return true;
+  return false;
+}
