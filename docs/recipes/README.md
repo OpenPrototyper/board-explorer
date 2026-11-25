@@ -156,6 +156,14 @@ A part that matters on its own (the power LED, the reset button) is its own part
   centre of the part's body (its bounding box), and say which you used.
 - **`printed`** comes only from a picture or silk layer of this board. If none can be read, leave
   it out.
+- **A connector whose pin 1 no source places** (a battery socket whose polarity no document or
+  photo shows) is drawn as a part with the `jst` shape, not a header. Its text names the signals
+  from the schematic and says the maker does not mark which contact is which, so check with a
+  meter before connecting a battery.
+- **Buttons whose wiring the maker's documents disagree on** are parts with no pin tied to either
+  one. The text says which signals the buttons reach, and the disagreement goes in the conflicts.
+- **A pin name with no maker pin table** (community boards): `name` is the fitted module's GPIO
+  name (`GPIO26`), and the board's printed label goes in `printed` (`D26`).
 - **A header the documents give no pin order for** (a 2x2 PoE header for an add-on board) is
   drawn as a part, not a header, and its signals are named in the part's text.
 - **A metal cover or shield that no board file names** but the maker's own photos show is a part
