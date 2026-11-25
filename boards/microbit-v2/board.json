@@ -1,0 +1,501 @@
+{
+  "id": "microbit-v2",
+  "name": "BBC micro:bit V2",
+  "maker": "microbit-foundation",
+  "families": ["microbit"],
+  "kind": "mcu",
+  "variant": "V2.2x (V2.21 schematic and bill of materials, nRF52820 interface chip)",
+  "summary": "A board from the Micro:bit Educational Foundation with a 5 × 5 LED display, two buttons, a microphone and a motion sensor built in {rev-22-page}. It also has a speaker {bom-v221} and a touch-sensitive logo {accessory-makers-article}, and the large rings on its edge take crocodile clips {edge-connector-page}.",
+  "aliases": ["micro:bit V2", "microbit V2", "micro:bit V2.2", "BBC microbit", "micro:bit"],
+  "facts": [
+    {"label": "3.3 V logic", "src": ["bom-v221", "edge-connector-page"]},
+    {"label": "Bluetooth 5.1", "src": ["rev-22-page"]},
+    {"label": "512 KB flash", "src": ["rev-22-page"]},
+    {"label": "Micro-USB", "src": ["rev-22-page"]},
+    {"label": "5 × 5 LED display", "src": ["rev-22-page"]}
+  ],
+  "cardFacts": ["3.3 V logic", "Bluetooth 5.1", "Display, buttons and sensors"],
+  "filters": {"logic": "3.3", "wireless": ["bluetooth"], "shape": [], "core": "Arm Cortex-M4", "armCortex": true, "linux": false},
+  "appearance": {"mask": "#1B2333", "silk": "#E9EDF5", "pad": "#D4AF37"},
+  "size": {"x": 42.0, "z": 51.6, "t": 1.6},
+  "outline": {
+    "type": "polygon",
+    "points": [
+      [21.0, 19.693],
+      [21.0, 13.337],
+      [20.889, 12.936],
+      [20.589, 12.648],
+      [20.347, 12.369],
+      [20.26, 12.01],
+      [20.261, 10.86],
+      [20.347, 10.501],
+      [20.589, 10.222],
+      [20.889, 9.934],
+      [20.999, 9.533],
+      [21.0, 1.907],
+      [20.889, 1.506],
+      [20.589, 1.218],
+      [20.347, 0.939],
+      [20.26, 0.58],
+      [20.261, -0.57],
+      [20.347, -0.929],
+      [20.589, -1.208],
+      [20.889, -1.496],
+      [20.999, -1.897],
+      [21.0, -9.523],
+      [20.889, -9.924],
+      [20.589, -10.212],
+      [20.347, -10.491],
+      [20.26, -10.85],
+      [20.261, -12.0],
+      [20.347, -12.359],
+      [20.589, -12.638],
+      [20.889, -12.926],
+      [20.999, -13.327],
+      [21.0, -19.683],
+      [20.889, -20.084],
+      [20.589, -20.372],
+      [20.347, -20.652],
+      [20.26, -21.01],
+      [20.261, -22.16],
+      [20.347, -22.519],
+      [20.589, -22.798],
+      [20.749, -22.913],
+      [20.876, -23.064],
+      [20.875, -23.65],
+      [20.455, -24.524],
+      [19.796, -25.203],
+      [18.957, -25.643],
+      [18.0, -25.8],
+      [-18.0, -25.8],
+      [-19.168, -25.564],
+      [-20.121, -24.921],
+      [-20.764, -23.968],
+      [-21.0, -22.8],
+      [-21.0, 22.8],
+      [-20.764, 23.968],
+      [-20.121, 24.921],
+      [-19.168, 25.564],
+      [-18.0, 25.8],
+      [18.0, 25.8],
+      [18.954, 25.644],
+      [19.791, 25.207],
+      [20.45, 24.531],
+      [20.873, 23.662],
+      [20.873, 23.069],
+      [20.747, 22.921],
+      [20.589, 22.808],
+      [20.347, 22.529],
+      [20.26, 22.171],
+      [20.261, 21.02],
+      [20.347, 20.661],
+      [20.589, 20.382],
+      [20.889, 20.094]
+    ]
+  },
+  "headers": [
+    {
+      "id": "j1",
+      "label": "J1",
+      "title": "Edge connector",
+      "axis": "z",
+      "origin": {"x": 14.14, "z": 24.765},
+      "pitch": 1.27,
+      "step": -1,
+      "style": "edge",
+      "pins": [
+        {"id": "p3", "name": "P3", "code": "P3", "type": "I/O", "category": "digital", "tags": [{"id": "analog-in", "limited": true}, {"id": "pwm", "limited": true}], "functions": ["(GPIO)", "(ANALOG)", "LEDCOL(3)", "(PWM)", "(UART)"], "warning": {"level": "careful", "text": "Drives column 3 of the LED display. Turn the display off in code before you use this pin for anything else. {edge-connector-page}"}, "note": "Chip pin P0.31. {codal-microbitio}", "sharedWith": ["display"], "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p0", "name": "P0", "printed": "0", "code": "P0", "type": "I/O", "span": 4, "category": "digital", "tags": [{"id": "analog-in"}, {"id": "touch"}, {"id": "pwm", "limited": true}], "functions": ["GPIO", "ANALOG", "TOUCH", "PWM", "UART"], "warning": {"level": "careful", "text": "By default, sound a program plays also comes out on this pin, so whatever is wired here gets the audio signal {accessory-makers-article} {codal-microbit-main} {codal-microbit-audio}. A program that registers an event handler on P0 (code that runs when something happens on the pin) turns this off {codal-microbit-main}."}, "note": "Chip pin P0.02, with a 10 MΩ pull-up resistor on the board for touch sensing {codal-microbitio} {schematic-page}. Take care that a crocodile clip here does not also touch P3 or P4 beside it {edge-connector-page}.", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221", "schematic-page", "accessory-makers-article", "codal-microbit-main", "codal-microbit-audio", "overview-22-picture"]},
+        {"id": "p4", "name": "P4", "code": "P4", "type": "I/O", "category": "digital", "tags": [{"id": "analog-in", "limited": true}, {"id": "pwm", "limited": true}], "functions": ["(GPIO)", "(ANALOG)", "LEDCOL(1)", "(PWM)", "(UART)"], "warning": {"level": "careful", "text": "Drives column 1 of the LED display. Turn the display off in code before you use this pin for anything else. {edge-connector-page}"}, "note": "Chip pin P0.28. {codal-microbitio}", "sharedWith": ["display"], "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p5", "name": "P5", "code": "P5", "type": "I/O", "category": "digital", "tags": [{"id": "pwm", "limited": true}], "functions": ["(GPIO)", "BUTTON(A)", "(PWM)", "(UART)"], "warning": {"level": "careful", "text": "Wired to button A, with a 10 kΩ pull-up resistor on the board. The schematic says to use it as a button signal, not as a general pin. {schematic-v221}"}, "note": "Chip pin P0.14. It reads low while the button is pressed. {codal-microbitio} {schematic-v221}", "sharedWith": ["button-a"], "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p6", "name": "P6", "code": "P6", "type": "I/O", "category": "digital", "tags": [{"id": "pwm", "limited": true}], "functions": ["(GPIO)", "LEDCOL(4)", "(PWM)", "(UART)"], "warning": {"level": "careful", "text": "Drives column 4 of the LED display. Turn the display off in code before you use this pin for anything else. {edge-connector-page}"}, "note": "Chip pin P1.05. {codal-microbitio}", "sharedWith": ["display"], "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p7", "name": "P7", "code": "P7", "type": "I/O", "category": "digital", "tags": [{"id": "pwm", "limited": true}], "functions": ["(GPIO)", "LEDCOL(2)", "(PWM)", "(UART)"], "warning": {"level": "careful", "text": "Drives column 2 of the LED display. Turn the display off in code before you use this pin for anything else. {edge-connector-page}"}, "note": "Chip pin P0.11. {codal-microbitio}", "sharedWith": ["display"], "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p1", "name": "P1", "printed": "1", "code": "P1", "type": "I/O", "span": 4, "category": "digital", "tags": [{"id": "analog-in"}, {"id": "touch"}, {"id": "pwm", "limited": true}], "functions": ["GPIO", "ANALOG", "TOUCH", "PWM", "UART"], "note": "Chip pin P0.03, with a 10 MΩ pull-up resistor on the board for touch sensing {codal-microbitio} {schematic-page}. Take care that a crocodile clip here does not also touch P7 or P8 beside it {edge-connector-page}.", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221", "schematic-page", "overview-22-picture"]},
+        {"id": "p8", "name": "P8", "code": "P8", "type": "I/O", "category": "digital", "tags": [{"id": "pwm", "limited": true}], "functions": ["GPIO", "PWM", "UART", "(NFC2)"], "note": "Chip pin P0.10 {codal-microbitio}. It can also be an NFC pin (NFC is near-field communication, a radio link that works only at very short range), which is off by default {edge-connector-page}.", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p9", "name": "P9", "code": "P9", "type": "I/O", "category": "digital", "tags": [{"id": "pwm", "limited": true}], "functions": ["(GPIO)", "(PWM)", "(UART)", "(NFC1)"], "note": "Chip pin P0.09 {codal-microbitio}. It starts as an output, the V2 pin table marks all its uses with caution, and it can also be an NFC pin, which is off by default {edge-connector-page}.", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p10", "name": "P10", "code": "P10", "type": "I/O", "category": "digital", "tags": [{"id": "analog-in", "limited": true}, {"id": "pwm", "limited": true}], "functions": ["(GPIO)", "LEDCOL(5)", "(ANALOG)", "(PWM)", "(UART)"], "warning": {"level": "careful", "text": "Drives column 5 of the LED display. Turn the display off in code before you use this pin for anything else. {edge-connector-page}"}, "note": "Chip pin P0.30. {codal-microbitio}", "sharedWith": ["display"], "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p11", "name": "P11", "code": "P11", "type": "I/O", "category": "digital", "tags": [{"id": "pwm", "limited": true}], "functions": ["(GPIO)", "BUTTON(B)", "(PWM)", "(UART)"], "warning": {"level": "careful", "text": "Wired to button B, with a 10 kΩ pull-up resistor on the board. The schematic says to use it as a button signal, not as a general pin. {schematic-v221}"}, "note": "Chip pin P0.23. It reads low while the button is pressed. {codal-microbitio} {schematic-v221}", "sharedWith": ["button-b"], "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p12", "name": "P12", "code": "P12", "type": "I/O", "category": "digital", "tags": [{"id": "pwm", "limited": true}], "functions": ["(GPIO)", "ACCESSIBILITY", "(PWM)", "(UART)"], "warning": {"level": "careful", "text": "Reserved for the board's accessibility mode. The Foundation says not to use it for anything else, and future editors may stop allowing writes to it. {edge-connector-page} {schematic-v221}"}, "note": "Chip pin P0.12. {codal-microbitio}", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p2", "name": "P2", "printed": "2", "code": "P2", "type": "I/O", "span": 4, "category": "digital", "tags": [{"id": "analog-in"}, {"id": "touch"}, {"id": "pwm", "limited": true}], "functions": ["GPIO", "ANALOG", "TOUCH", "PWM", "UART"], "note": "Chip pin P0.04, with a 10 MΩ pull-up resistor on the board for touch sensing {codal-microbitio} {schematic-page}. Take care that a crocodile clip here does not also touch P12 or P13 beside it {edge-connector-page}.", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221", "schematic-page", "overview-22-picture"]},
+        {"id": "p13", "name": "P13", "code": "P13", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Clock", "signal": "SCK", "default": true}], "tags": [{"id": "pwm", "limited": true}], "functions": ["GPIO", "SPI(SCLK)", "PWM", "UART"], "note": "Chip pin P0.17. It is a plain pin until your program starts SPI. {codal-microbitio} {edge-connector-page}", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p14", "name": "P14", "code": "P14", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Data in", "signal": "MISO", "default": true}], "tags": [{"id": "pwm", "limited": true}], "functions": ["GPIO", "SPI(MISO)", "PWM", "UART"], "note": "Chip pin P0.01. It is a plain pin until your program starts SPI. {codal-microbitio} {edge-connector-page}", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p15", "name": "P15", "code": "P15", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Data out", "signal": "MOSI", "default": true}], "tags": [{"id": "pwm", "limited": true}], "functions": ["GPIO", "SPI(MOSI)", "PWM", "UART"], "note": "Chip pin P0.13. It is a plain pin until your program starts SPI. {codal-microbitio} {edge-connector-page}", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p16", "name": "P16", "code": "P16", "type": "I/O", "category": "digital", "tags": [{"id": "pwm", "limited": true}], "functions": ["GPIO", "PWM", "UART"], "note": "Chip pin P1.02. {codal-microbitio}", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "3v", "name": "3V", "type": "P", "span": 6, "category": "power", "functions": ["PSU(V_TGT)"], "warning": {"level": "careful", "text": "This ring connects straight to the chips. Feed power in here only from a regulated supply through a protection diode. {schematic-page} {power-supply-page}"}, "note": "3.3 V out when the board runs from USB {bom-v221} {schematic-v221}. Guard strips on both sides keep a slipping clip off the signal pins {edge-connector-page}.", "sharedWith": ["regulator", "battery-pads"], "src": ["edge-connector-page", "schematic-v221", "bom-v221", "schematic-page", "power-supply-page", "overview-22-picture"]},
+        {"id": "p19", "name": "P19", "code": "P19", "type": "I/O", "category": "digital", "buses": [{"bus": "i2c", "role": "Clock", "signal": "SCL", "default": true}], "tags": [{"id": "pwm", "limited": true}], "functions": ["(GPIO)", "I2C(SCL)", "(PWM)", "(UART)"], "note": "Chip pin P0.26. A 4.7 kΩ pull-up resistor on the board holds it high. {codal-microbitio} {schematic-v221}", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "p20", "name": "P20", "code": "P20", "type": "I/O", "category": "digital", "buses": [{"bus": "i2c", "role": "Data", "signal": "SDA", "default": true}], "tags": [{"id": "pwm", "limited": true}], "functions": ["(GPIO)", "I2C(SDA)", "(PWM)", "(UART)"], "note": "Chip pin P1.00. A 4.7 kΩ pull-up resistor on the board holds it high. {codal-microbitio} {schematic-v221}", "src": ["edge-connector-page", "codal-microbitio", "schematic-v221"]},
+        {"id": "gnd", "name": "GND", "type": "G", "span": 6, "category": "ground", "functions": ["PSU(GND)"], "note": "Guard strips on both sides keep a slipping clip off the signal pins. {edge-connector-page}", "sharedWith": ["battery-pads"], "src": ["edge-connector-page", "schematic-v221", "overview-22-picture"]}
+      ]
+    }
+  ],
+  "holes": [
+    {"x": 14.14, "z": 21.59, "d": 4.0},
+    {"x": 14.14, "z": 11.43, "d": 4.0},
+    {"x": 14.14, "z": 0.0, "d": 4.0},
+    {"x": 14.14, "z": -11.43, "d": 4.0},
+    {"x": 14.14, "z": -21.59, "d": 4.0},
+    {"x": 0.045, "z": 24.257, "d": 1.0},
+    {"x": 0.045, "z": -24.257, "d": 1.0}
+  ],
+  "tagFootnote": "PWM*: all pins share 4 PWM channels, so at most 4 pins output PWM at once, and starting another can stop one that is running {codal-nrf52-pin-header} {codal-nrf52-pin-source}. Analog in*: P3, P4 and P10 read analog only with the display turned off {edge-connector-page}.",
+  "pinIntro": "Contacts are listed from the left end of the front, where P3 is. The name you use in code is the edge name, such as `P0` {edge-connector-page}, and MicroPython writes it `pin0` {micropython-modmicrobit}. A function in brackets needs the pin's usual job turned off in software first, or other features may stop working {edge-connector-page}. The SPI and I2C pins shown are the defaults in CODAL, the micro:bit runtime that MicroPython is built on {codal-microbitio} {micropython-codal-config}. Any of the 19 signal pins can carry the serial send and receive lines {rev-22-page}. The 3V and GND rings each include a guard strip on both sides {edge-connector-page}. On rings 0, 1 and 2, take care that a crocodile clip does not also touch the small strips beside the ring {edge-connector-page}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "A signal pin takes at most 0.3 V more than the board's supply {edge-connector-page}. The supply is 3.3 V on USB and 3 V or less on batteries {bom-v221} {schematic-v221}, so a pin's limit is 3.6 V on USB and lower on batteries. The 3V ring connects straight to every chip on the board {schematic-page}, so it must stay at or below 3.6 V, the motion sensor's absolute maximum (the voltage above which a chip can be damaged) {power-supply-page}. The processor's absolute maximum is 3.9 V, but the motion sensor on the same supply sets the lower limit {power-supply-page}. Out-of-range voltages can damage the micro:bit, and the Foundation says never to exceed any chip's operating range {power-supply-page}. A 5 V signal is above all of these limits {edge-connector-page} {power-supply-page}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-in",
+      "title": "Feed the 3V ring with care",
+      "text": "Power the board from USB or from a 3 V battery pack in the battery socket {rev-22-page}. The 3V ring and the battery pads on the back connect straight to the chips, so power fed in there must come from a regulated supply through a protection diode {schematic-page} {power-supply-page}. Do not use a USB power bank: some give voltages that can damage the board {power-supply-page}.",
+      "badge": "power",
+      "pins": ["3v", "gnd"]
+    },
+    {
+      "id": "display-buttons",
+      "title": "Seven pins belong to the display and buttons",
+      "text": "P3, P4, P6, P7 and P10 drive the LED display's columns. Turn the display off in code before you use them {edge-connector-page}. P5 and P11 are wired to buttons A and B, each with a 10 kΩ pull-up resistor {schematic-v221}.",
+      "badge": "careful",
+      "pins": ["p3", "p4", "p6", "p7", "p10", "p5", "p11"]
+    },
+    {
+      "id": "p0-sound",
+      "title": "P0 also plays sound",
+      "text": "By default, sound goes to P0 as well as to the speaker {accessory-makers-article} {codal-microbit-main}. Whatever is wired to P0 receives the audio signal when a program plays sound {codal-microbit-audio}. A program that registers an event handler on P0 (code that runs when something happens on the pin) turns that output off {codal-microbit-main}.",
+      "badge": "careful",
+      "pins": ["p0"]
+    },
+    {
+      "id": "p12-reserved",
+      "title": "P12 is reserved",
+      "text": "P12 turns the board's accessibility mode on and off. The Foundation says not to use it for anything else {edge-connector-page}.",
+      "badge": "careful",
+      "pins": ["p12"]
+    },
+    {
+      "id": "i2c-serial",
+      "title": "I2C on P19 and P20, serial over USB",
+      "text": "P19 and P20 are the I2C bus for accessories, with 4.7 kΩ pull-up resistors on the board {schematic-v221}. The motion sensor is on a separate internal bus {i2c-page}. Serial messages to your computer go through the USB interface chip, not the edge connector {schematic-page} {codal-microbitio}.",
+      "badge": "bus",
+      "pins": ["p19", "p20"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {"parameter": "Voltage on the 3V ring", "max": "3.6", "unit": "V", "src": ["power-supply-page"], "note": "The motion sensor's limit. The processor and the USB interface chip have an absolute maximum of 3.9 V."},
+      {"parameter": "Voltage on any signal pin", "min": "−0.3", "max": "VDD + 0.3", "unit": "V", "src": ["edge-connector-page"], "note": "VDD is the board's supply."}
+    ],
+    "recommended": [
+      {"parameter": "Supply on the 3V ring", "min": "1.8", "typ": "3.3", "max": "3.6", "unit": "V", "src": ["rev-22-page", "bom-v221"], "note": "3.3 V is the regulator's output when the board runs from USB."},
+      {"parameter": "Current the whole board can draw", "max": "300", "unit": "mA", "src": ["rev-22-page"]},
+      {"parameter": "Current for circuits on the edge connector", "max": "190", "unit": "mA", "src": ["rev-22-page", "power-supply-page"]},
+      {"parameter": "Battery pack", "typ": "3", "unit": "V", "src": ["schematic-v221"], "note": "The schematic names a 3 V pack such as 2 × AA. No maximum is specified by the Micro:bit Educational Foundation."}
+    ],
+    "drive": [
+      {"parameter": "Current a pin can sink or source, standard drive", "min": "1", "max": "4", "unit": "mA", "src": ["edge-connector-page"]},
+      {"parameter": "Current a pin can sink, high drive", "min": "6", "max": "15", "unit": "mA", "src": ["edge-connector-page"], "note": "With the supply at 2.7 V or more."},
+      {"parameter": "Current a pin can source, high drive", "min": "6", "max": "14", "unit": "mA", "src": ["edge-connector-page"], "note": "With the supply at 2.7 V or more."},
+      {"parameter": "Internal pull-up or pull-down resistor", "min": "11", "max": "16", "unit": "kΩ", "src": ["edge-connector-page"]},
+      {"parameter": "Highest current per pin", "unit": "mA", "src": ["edge-connector-page"], "note": "Not specified by the Micro:bit Educational Foundation."},
+      {"parameter": "Current out of all signal pins together", "unit": "mA", "src": ["edge-connector-page"], "note": "Not specified by the Micro:bit Educational Foundation."}
+    ],
+    "driveNote": "Currents with the pin 0.4 V away from the supply or ground, from the edge page's table of Nordic's figures. A pin reads low below 0.3 × VDD and high above 0.7 × VDD. {edge-connector-page}",
+    "note": "Up to 190 mA is left for circuits on the edge connector. Power anything hungrier, such as lots of NeoPixels or a motor, from its own supply. {power-supply-page}"
+  },
+  "features": ["Nordic nRF52833 processor: Arm Cortex-M4 with floating point, 64 MHz {rev-22-page}", "512 KB flash and 128 KB RAM {rev-22-page}", "Bluetooth 5.1 Low Energy and the micro:bit radio, 2.4 GHz {rev-22-page}", "5 × 5 red LED display that can also sense light {rev-22-page}", "Buttons A and B on the front, a touch-sensitive logo, a reset button on the back {rev-22-page} {accessory-makers-article}", "Speaker, and a microphone with an LED that shows when it is on {rev-22-page} {schematic-v221}", "LSM303AGR accelerometer and magnetometer {bom-v221}", "Edge connector with 25 contacts: 5 rings for crocodile clips or 4 mm plugs, the rest at 1.27 mm {edge-connector-page} {rev-22-page}", "Micro-USB for power, programs and serial, through an nRF52820 interface chip {rev-22-page}", "Battery socket for a 3 V pack such as 2 × AA {schematic-v221}", "Board 51.60 × 42.00 mm, 11.65 mm deep with its parts {rev-22-page} {front-assembly-drawing}"],
+  "parts": [
+    {
+      "id": "nrf52833",
+      "name": "nRF52833 processor",
+      "partNumber": "nRF52833-QIAA-R",
+      "summary": "The board's processor, on the back {assembly-drawing-pdf}. Your program runs here, and every signal pin on the edge connector comes from it {rev-22-page}.",
+      "body": ["An Arm Cortex-M4 with floating point at 64 MHz, with 512 KB of flash for programs and 128 KB of RAM {rev-22-page}.", "Its radio does Bluetooth 5.1 and the simple micro:bit radio between boards, through the antenna on the board {rev-22-page}."],
+      "facts": [["Designator", "U2"], ["Core", "Arm Cortex-M4 with FPU, 64 MHz"], ["Memory", "512 KB flash, 128 KB RAM"], ["Radio", "Bluetooth 5.1, 2.4 GHz"]],
+      "pins": ["p3", "p0", "p4", "p5", "p6", "p7", "p1", "p8", "p9", "p10", "p11", "p12", "p2", "p13", "p14", "p15", "p16", "p19", "p20"],
+      "shapes": [
+        {"kind": "chip", "face": "bottom", "x": -4.146, "z": -13.794, "w": 7.0, "d": 7.0, "h": 0.85, "label": "nRF52833"}
+      ],
+      "src": ["rev-22-page", "bom-v221", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "interface-chip",
+      "name": "USB interface chip",
+      "partNumber": "nRF52820-QDAA-R",
+      "summary": "A chip on the back {assembly-drawing-pdf} that handles USB: it copies your program onto the board and passes serial messages to and from your computer {rev-22-page}.",
+      "body": ["It has no connection to the edge connector pins {schematic-page}.", "The first V2.00 boards used an NXP KL27 here, and a limited run of V2.2x boards used an nRF52833 {rev-20-page} {rev-22-page}. The V2.2x versions run the same firmware {rev-22-page}."],
+      "facts": [["Designator", "U5"], ["Core", "Arm Cortex-M4, 64 MHz"], ["On V2.00 boards", "NXP MKL27Z256VFM4"]],
+      "shapes": [
+        {"kind": "chip", "face": "bottom", "x": -3.262, "z": 15.0, "w": 5.0, "d": 5.0, "h": 0.85, "label": "Interface"}
+      ],
+      "src": ["rev-22-page", "rev-20-page", "bom-v221", "schematic-page", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "display",
+      "name": "LED display",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "summary": "25 red LEDs in a 5 × 5 grid that can also sense light. {rev-22-page} {bom-v221}",
+      "body": ["The rows are driven from chip pins P0.21, P0.22, P0.15, P0.24 and P0.19, none of which is on the edge connector {codal-microbitio} {edge-connector-page}. The five columns are P4, P7, P3, P6 and P10, from left to right, so those edge pins are busy while the display is on {schematic-v221} {edge-connector-page}.", "Turn the display off in your program to use those pins for something else {edge-connector-page}."],
+      "facts": [["Designators", "D2 to D50, even numbers"], ["Columns, left to right", "P4, P7, P3, P6, P10"], ["Colour", "Red"]],
+      "pins": ["p4", "p7", "p3", "p6", "p10"],
+      "shapes": [
+        {"kind": "led", "x": -7.0, "z": 8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -7.0, "z": 4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -7.0, "z": 0.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -7.0, "z": -4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -7.0, "z": -8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -3.0, "z": 8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -3.0, "z": 4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -3.0, "z": 0.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -3.0, "z": -4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": -3.0, "z": -8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 1.0, "z": 8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 1.0, "z": 4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 1.0, "z": 0.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 1.0, "z": -4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 1.0, "z": -8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 5.0, "z": 8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 5.0, "z": 4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 5.0, "z": 0.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 5.0, "z": -4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 5.0, "z": -8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 9.0, "z": 8.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 9.0, "z": 4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 9.0, "z": 0.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 9.0, "z": -4.0, "w": 1.6, "d": 0.8, "h": 0.8},
+        {"kind": "led", "x": 9.0, "z": -8.0, "w": 1.6, "d": 0.8, "h": 0.8}
+      ],
+      "src": ["rev-22-page", "bom-v221", "schematic-v221", "edge-connector-page", "codal-microbitio", "front-assembly-drawing"]
+    },
+    {
+      "id": "button-a",
+      "name": "Button A",
+      "partNumber": "DTSJ-61K-Q-T/R",
+      "summary": "The left button on the front {rev-22-page} {front-assembly-drawing}. It is read on P5, which reads low while you press it {schematic-v221} {edge-connector-page}.",
+      "body": ["A 10 kΩ resistor on the board pulls P5 high while the button is up {schematic-v221}."],
+      "facts": [["Designator", "SW2"], ["Edge pin", "P5"], ["Pull-up", "10 kΩ"]],
+      "pins": ["p5"],
+      "shapes": [
+        {"kind": "button", "x": 0.045, "z": 19.939, "w": 6.5, "d": 6.0, "h": 4.55, "label": "A"}
+      ],
+      "src": ["schematic-v221", "bom-v221", "edge-connector-page", "front-assembly-drawing", "rev-22-page"]
+    },
+    {
+      "id": "button-b",
+      "name": "Button B",
+      "partNumber": "DTSJ-61K-Q-T/R",
+      "summary": "The right button on the front {rev-22-page} {front-assembly-drawing}. It is read on P11, which reads low while you press it {schematic-v221} {edge-connector-page}.",
+      "body": ["A 10 kΩ resistor on the board pulls P11 high while the button is up {schematic-v221}."],
+      "facts": [["Designator", "SW3"], ["Edge pin", "P11"], ["Pull-up", "10 kΩ"]],
+      "pins": ["p11"],
+      "shapes": [
+        {"kind": "button", "x": 0.045, "z": -19.939, "w": 6.5, "d": 6.0, "h": 4.55, "label": "B"}
+      ],
+      "src": ["schematic-v221", "bom-v221", "edge-connector-page", "front-assembly-drawing", "rev-22-page"]
+    },
+    {
+      "id": "touch-logo",
+      "name": "Touch logo",
+      "summary": "The gold micro:bit logo above the display {overview-22-picture}. It senses a finger by capacitive touch, like the large rings {accessory-makers-article}.",
+      "body": ["It is not on the edge connector. MicroPython calls it `pin_logo` {micropython-modmicrobit}, and CODAL reads it on chip pin P1.04 {codal-microbitio}."],
+      "facts": [["Designator", "LOGO1"], ["Chip pin", "P1.04"]],
+      "shapes": [
+        {"kind": "pad", "x": -13.021, "z": 0.0, "w": 4.879, "d": 8.679, "h": 0.05, "label": "Logo"}
+      ],
+      "src": ["accessory-makers-article", "schematic-v221", "codal-microbitio", "micropython-modmicrobit", "front-assembly-drawing", "overview-22-picture"]
+    },
+    {
+      "id": "microphone",
+      "name": "Microphone",
+      "partNumber": "SPU0410LR5H-QB-7",
+      "summary": "A MEMS microphone, a tiny microphone made the way chips are made {rev-22-page}. It sits on the back and listens through a small hole on the front {accessory-makers-article}, to the upper right of the display {overview-22-picture}.",
+      "body": ["The processor switches it on and off, and the red microphone LED lights whenever it is on {schematic-v221}."],
+      "facts": [["Designator", "U4"], ["Type", "Analog MEMS microphone"]],
+      "shapes": [
+        {"kind": "microphone", "face": "bottom", "x": -10.259, "z": -7.58, "w": 3.0, "d": 3.8, "h": 1.1, "label": "Mic"}
+      ],
+      "src": ["bom-v221", "rev-22-page", "schematic-v221", "accessory-makers-article", "overview-22-picture", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "mic-led",
+      "name": "Microphone LED",
+      "partNumber": "48-213/RAC-BP2Q2VY/3C",
+      "summary": "A red LED that lights whenever the microphone is on. {schematic-v221} {accessory-makers-article}",
+      "body": ["The Foundation's pages put this indicator on the front, beside the sound hole {rev-22-page} {accessory-makers-article}. The assembly drawing fits the LED itself on the back, next to the microphone, and the model follows the drawing {assembly-drawing-pdf}."],
+      "facts": [["Designator", "D70"], ["Type", "Red side-view LED"]],
+      "shapes": [
+        {"kind": "led", "face": "bottom", "x": -12.628, "z": -9.912, "w": 1.0, "d": 1.8, "h": 0.8}
+      ],
+      "src": ["bom-v221", "schematic-v221", "accessory-makers-article", "rev-22-page", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "speaker",
+      "name": "Speaker",
+      "partNumber": "MLT-8530",
+      "summary": "A magnetic speaker on the back {bom-v221} {assembly-drawing-pdf}. The processor drives it through a transistor, from a chip pin that is not on the edge connector {schematic-v221}.",
+      "body": ["By default, sound also goes to P0 on the edge connector {accessory-makers-article}. MicroPython calls the speaker `pin_speaker` {micropython-modmicrobit}."],
+      "facts": [["Designator", "SP1"], ["Height above the board", "3.00 mm"]],
+      "shapes": [
+        {"kind": "speaker", "face": "bottom", "x": -0.746, "z": 0.0, "w": 8.0, "d": 8.0, "h": 3.0, "label": "Speaker"}
+      ],
+      "src": ["bom-v221", "schematic-v221", "accessory-makers-article", "micropython-modmicrobit", "rev-22-page", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "motion-sensor",
+      "name": "Motion sensor",
+      "partNumber": "LSM303AGRTR",
+      "summary": "An accelerometer and a magnetometer (compass) in one chip, on the back. {bom-v221} {back-assembly-drawing}",
+      "body": ["It talks to the processor on an internal I2C bus, at addresses 0x19 and 0x1E, separate from P19 and P20 {i2c-page} {schematic-v221}.", "The board has room for an NXP FXOS8700CQ instead, and only one of the two is ever fitted {rev-22-page}."],
+      "facts": [["Designator", "U6"], ["I2C addresses", "0x19, 0x1E"]],
+      "shapes": [
+        {"kind": "chip", "face": "bottom", "x": 8.925, "z": -16.901, "w": 2.0, "d": 2.0, "h": 1.0, "label": "Motion"}
+      ],
+      "src": ["bom-v221", "i2c-page", "schematic-v221", "rev-22-page", "back-assembly-drawing", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "NCP114BMX330TCG",
+      "summary": "Makes 3.3 V for the whole board from USB or the battery, up to 300 mA, with a thermal cut-out. {bom-v221} {rev-22-page}",
+      "body": ["On batteries its input is at most 3 V, so the board runs below 3.3 V {schematic-v221}. Its output is the 3V ring on the edge connector {schematic-v221}."],
+      "facts": [["Designator", "U3"], ["Output", "3.3 V, 300 mA"]],
+      "pins": ["3v"],
+      "shapes": [
+        {"kind": "chip", "face": "bottom", "x": -13.425, "z": 13.8, "w": 1.0, "d": 1.0, "h": 0.5}
+      ],
+      "src": ["bom-v221", "rev-22-page", "schematic-v221", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "partNumber": "MCR-B-S-RA-SMT-CS5-T/R",
+      "summary": "Power in, and the link to your computer for new programs and serial messages. {rev-22-page}",
+      "body": ["USB 2.0 full speed, 12 Mbit/s, handled by the USB interface chip {rev-22-page}."],
+      "facts": [["Designator", "J3"], ["USB", "2.0 full speed"]],
+      "shapes": [
+        {"kind": "usb-micro", "face": "bottom", "x": -18.569, "z": -0.127, "w": 4.862, "d": 8.0, "h": 2.6, "rot": 180, "label": "USB"}
+      ],
+      "src": ["rev-22-page", "bom-v221", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "battery-socket",
+      "name": "Battery socket",
+      "partNumber": "WB200SW-02SR01",
+      "summary": "A 2-pin JST PH style socket for a 3 V battery pack, such as 2 × AA. {schematic-v221} {bom-v221}",
+      "body": ["The silkscreen marks it 3V DC, and on batteries the board runs below 3.3 V {schematic-v221}.", "The Foundation's assembly drawing, which shows a V2.00 board, marks its two contacts: seen from the back with the USB socket at the top, the right-hand one, nearer the board's side edge, is + (positive) and the left-hand one is 0 (0 V) {assembly-drawing-pdf}."],
+      "facts": [["Designator", "J2"], ["Pitch", "2 mm"], ["Height above the board", "5.50 mm"], ["Contact marks", "+ nearer the side edge, 0 beside it"]],
+      "shapes": [
+        {"kind": "jst", "face": "bottom", "x": -16.262, "z": 18.822, "w": 8.6, "d": 7.9, "h": 5.5, "rot": 180, "label": "Battery"}
+      ],
+      "src": ["schematic-v221", "bom-v221", "rev-22-page", "front-assembly-drawing", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "DTSJ-61K-Q-T/R",
+      "summary": "The button on the back, beside the USB socket {rev-22-page} {assembly-drawing-pdf}. Press it to restart the board {rev-22-page}.",
+      "body": ["It is wired to both chips for resetting the board {rev-22-page}."],
+      "facts": [["Designator", "SW1"]],
+      "shapes": [
+        {"kind": "button", "face": "bottom", "x": -17.863, "z": 9.525, "w": 6.0, "d": 6.5, "h": 4.55, "label": "Reset"}
+      ],
+      "src": ["rev-22-page", "schematic-v221", "bom-v221", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "crystal",
+      "name": "32 MHz crystal",
+      "partNumber": "X32M000000S045",
+      "summary": "The processor's 32 MHz crystal (a part that keeps its clock steady) {bom-v221}, on the back {assembly-drawing-pdf}.",
+      "facts": [["Designator", "X1"], ["Size", "3.2 × 2.5 × 0.6 mm"]],
+      "shapes": [
+        {"kind": "crystal-smd", "face": "bottom", "x": 1.428, "z": -20.3, "w": 2.5, "d": 3.2, "h": 0.6}
+      ],
+      "src": ["bom-v221", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "power-led",
+      "name": "Power LED",
+      "partNumber": "19-217/R6C-AL1M2VY/3T",
+      "summary": "A red LED on the back, to the left of the USB socket seen from the back {power-supply-page} {assembly-drawing-pdf}. The USB interface chip drives it {schematic-v221}.",
+      "body": ["On batteries it stays lit unless the board is asleep {power-supply-page}."],
+      "facts": [["Designator", "D60"], ["Colour", "Red"]],
+      "shapes": [
+        {"kind": "led", "face": "bottom", "x": -18.951, "z": -7.3, "w": 1.6, "d": 0.8, "h": 0.8}
+      ],
+      "src": ["power-supply-page", "schematic-v221", "bom-v221", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "usb-led",
+      "name": "USB LED",
+      "partNumber": "19-217/Y5C-AM1N1VY/3T",
+      "summary": "A yellow LED on the back, to the right of the USB socket seen from the back {assembly-drawing-pdf}. The USB interface chip drives it {schematic-v221} {bom-v221}.",
+      "facts": [["Designator", "D61"], ["Colour", "Yellow"]],
+      "shapes": [
+        {"kind": "led", "face": "bottom", "x": -19.276, "z": 4.975, "w": 1.6, "d": 0.8, "h": 0.8}
+      ],
+      "src": ["schematic-v221", "bom-v221", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "battery-pads",
+      "name": "Battery pads",
+      "summary": "Two rounded pads on the far right of the back, seen from the back. The upper one is GND and the lower one is 3V, the same net as the 3V ring. {power-supply-page} {schematic-page}",
+      "body": ["You can power the board here, with a protection diode so that the board's other supplies cannot feed your pack {accessory-makers-article} {power-supply-page}."],
+      "facts": [["Designators", "TP10 (GND), TP9 (3V)"]],
+      "pins": ["3v", "gnd"],
+      "shapes": [
+        {"kind": "pad", "face": "bottom", "x": -6.102, "z": 24.53, "w": 0.979, "d": 0.979, "h": 0.05, "label": "GND"},
+        {"kind": "pad", "face": "bottom", "x": 4.414, "z": 24.53, "w": 0.979, "d": 0.979, "h": 0.05, "label": "3V"}
+      ],
+      "src": ["power-supply-page", "schematic-page", "schematic-v221", "accessory-makers-article", "assembly-drawing-pdf"]
+    },
+    {
+      "id": "antenna",
+      "name": "Bluetooth antenna",
+      "summary": "The radio antenna, a copper trace in the top left corner of the back, seen from the back with the USB socket at the top {overview-22-picture} {back-assembly-drawing}. It is set at an angle and copper coated so you can see it {accessory-makers-article}.",
+      "body": ["The processor uses it for Bluetooth and for the micro:bit radio {rev-22-page}."],
+      "shapes": [
+        {"kind": "antenna", "face": "bottom", "x": -14.05, "z": -19.2, "w": 11.9, "d": 10.8, "h": 0.05}
+      ],
+      "src": ["accessory-makers-article", "back-assembly-drawing", "rev-22-page", "overview-22-picture"]
+    }
+  ],
+  "conflicts": [
+    {"topic": "Current for the edge connector", "text": "The revision page, the schematics page, the accessory article and the power page's USB section give 190 mA {rev-22-page} {schematic-page} {accessory-makers-article} {power-supply-page}. The power page's overview gives 270 mA {power-supply-page}, and the edge page gives 270 mA, marked as still to be confirmed {edge-connector-page}. This page uses the lower figure, 190 mA."},
+    {"topic": "Current for the board's own parts", "text": "The revision page gives 90 mA {rev-22-page} and the accessory article 110 mA {accessory-makers-article}. The power page's overview allows 30 mA in the worst case, in the same sentence as its 270 mA for the edge connector, and that point sits between two points about the V1 board's interface chip {power-supply-page}. The edge page says the V1 board's 90 mA for the edge connector was set from that 30 mA budget and the V1 interface chip's 120 mA regulator {edge-connector-page}. The limits table gives no figure for this budget. For circuits on the edge connector, plan with the table's 190 mA."},
+    {"topic": "Supply range", "text": "The revision page gives 1.8 V to 3.6 V {rev-22-page}. The power page gives 1.7 V to 3.6 V {power-supply-page}. This page uses the narrower range."},
+    {"topic": "PWM pins at once", "text": "The edge page and the revision page say 3 pins can output PWM at once {edge-connector-page} {rev-22-page}. CODAL, the runtime that MicroPython for V2 is built on, shares 4 PWM channels among all pins {codal-nrf52-pin-header} {micropython-codal-config}. This page follows the code: 4."},
+    {"topic": "Button pull-ups", "text": "The schematic and the bill of materials fit 10 kΩ resistors on buttons A and B {schematic-v221} {bom-v221}, and the edge page agrees {edge-connector-page}. The revision page says 4.7 kΩ {rev-22-page}. This page follows the schematic."},
+    {"topic": "Battery socket part number", "text": "The bill of materials lists an MTCONN WB200SW-02SR01 {bom-v221}. The revision page names a JST S2B-PH-SM4-TB {rev-22-page}. The schematic calls it a JST PH style socket {schematic-v221}. This page follows the bill of materials."},
+    {"topic": "Pins used by the display", "text": "The revision page counts 6 display pins {rev-22-page}. That is the count in the edge page's V1 table, where P9 is also a column {edge-connector-page}. The V2 pin table marks 5: P3, P4, P6, P7 and P10 {edge-connector-page}, and the runtime drives 5 columns {codal-microbitio}. This page follows 5."},
+    {"topic": "V1 text on the edge page", "text": "Parts of the edge page still describe the V1 board: P19 and P20 shared with the motion sensor, and P9 among the display pins {edge-connector-page}. On V2 the motion sensor has its own bus {i2c-page} {accessory-makers-article}, and P9 is no longer shared with the display {edge-connector-page}. This page follows the V2 text."},
+    {"topic": "Number of edge contacts", "text": "The edge page counts 25 strips {edge-connector-page}, and the schematic numbers the guard strips beside the 3V and GND rings on their own {schematic-v221}. This page shows 21 pins: each of those two rings is one pin together with its guard strips, which are on the same net."},
+    {"topic": "Microphone LED", "text": "The revision page and the accessory article put the microphone's LED indicator on the front, beside the sound hole {rev-22-page} {accessory-makers-article}. The assembly drawing fits that LED, D70, on the back next to the microphone {assembly-drawing-pdf}. The model draws it where the drawing puts it."},
+    {"topic": "Board size", "text": "The drawing and the revision page give 51.60 × 42.00 mm {front-assembly-drawing} {rev-22-page}. The bill of materials rounds it to 42 × 52 mm {bom-v221}. This page uses the drawing."}
+  ],
+  "sources": [
+    {"key": "rev-22-page", "label": "micro:bit 2.2x revision hardware page", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/hardware/2-2-revision/", "kind": "user-guide"},
+    {"key": "edge-connector-page", "label": "Edge connector and pinout", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/hardware/edge-connector/", "kind": "pinout"},
+    {"key": "power-supply-page", "label": "Power supply", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/hardware/power-supply/", "kind": "user-guide"},
+    {"key": "schematic-page", "label": "Schematics page (V2 pinmap, key features, dimensions, test points)", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/hardware/schematic/", "kind": "reference"},
+    {"key": "i2c-page", "label": "I2C bus", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/hardware/i2c/", "kind": "reference"},
+    {"key": "rev-20-page", "label": "micro:bit 2.0 revision hardware page", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/hardware/2-0-revision/", "kind": "user-guide"},
+    {"key": "accessory-makers-article", "label": "Guidance on using the latest micro:bit revision for accessory makers", "publisher": "Micro:bit Educational Foundation (support.microbit.org)", "url": "https://support.microbit.org/support/solutions/articles/19000119053-guidance-on-using-the-latest-micro-bit-revision-for-accessory-makers", "kind": "reference"},
+    {"key": "overview-22-picture", "label": "micro:bit V2.2 board overview picture", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/assets/images/microbit-overview-2-2-ceca0445bf1a5732d2d54bfca3ea856b.png", "kind": "pinout"},
+    {"key": "schematic-v221", "label": "micro:bit V2.2.1 schematic (nRF52820 interface chip)", "publisher": "Micro:bit Educational Foundation", "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/MicroBit_V2.2.1_nRF52820%20schematic.PDF", "kind": "schematic"},
+    {"key": "bom-v221", "label": "Bill of materials, micro:bit V2.2.1", "publisher": "Micro:bit Educational Foundation", "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/Bill%20of%20Materials%20MicroBit_V2.2.1.csv", "kind": "reference"},
+    {"key": "front-assembly-drawing", "label": "micro:bit V2 front assembly drawing (dimensioned)", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/assets/images/microbit-v2-assembly-front-e8f614f153f5c6c8fbe4f12be9aa1ad4.png", "kind": "dimensions"},
+    {"key": "back-assembly-drawing", "label": "micro:bit V2 back assembly drawing (test points)", "publisher": "Micro:bit Educational Foundation", "url": "https://tech.microbit.org/assets/images/microbit-v2-assembly-back-1a15a1a3646ade1cf6b4752ddc4ab7d9.png", "kind": "dimensions"},
+    {"key": "assembly-drawing-pdf", "label": "micro:bit V2 assembly drawing (PDF, drawn by Avid)", "publisher": "Micro:bit Educational Foundation (drawing by Avid, an Avnet company)", "url": "https://tech.microbit.org/hardware/assets/Microbit_V2_Assembly.pdf", "kind": "dimensions"},
+    {"key": "codal-microbitio", "label": "CODAL MicroBitIO.h (micro:bit V2 pin definitions)", "publisher": "Lancaster University", "url": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/model/MicroBitIO.h", "kind": "code"},
+    {"key": "codal-microbit-main", "label": "CODAL MicroBit.cpp (micro:bit V2 device set-up)", "publisher": "Lancaster University", "url": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/model/MicroBit.cpp", "kind": "code"},
+    {"key": "codal-microbit-audio", "label": "CODAL MicroBitAudio.cpp", "publisher": "Lancaster University", "url": "https://github.com/lancaster-university/codal-microbit-v2/blob/master/source/MicroBitAudio.cpp", "kind": "code"},
+    {"key": "codal-nrf52-pin-header", "label": "CODAL nRF52 NRF52Pin.h", "publisher": "Lancaster University", "url": "https://github.com/lancaster-university/codal-nrf52/blob/master/inc/NRF52Pin.h", "kind": "code"},
+    {"key": "codal-nrf52-pin-source", "label": "CODAL nRF52 NRF52Pin.cpp", "publisher": "Lancaster University", "url": "https://github.com/lancaster-university/codal-nrf52/blob/master/source/NRF52Pin.cpp", "kind": "code"},
+    {"key": "micropython-codal-config", "label": "MicroPython for micro:bit V2, codal.json", "publisher": "Micro:bit Educational Foundation", "url": "https://github.com/microbit-foundation/micropython-microbit-v2/blob/master/src/codal_app/codal.json", "kind": "code"},
+    {"key": "micropython-modmicrobit", "label": "MicroPython for micro:bit V2, modmicrobit.c", "publisher": "Micro:bit Educational Foundation", "url": "https://github.com/microbit-foundation/micropython-microbit-v2/blob/master/src/codal_port/modmicrobit.c", "kind": "code"}
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Measured from the Foundation's V2 assembly drawing. Its back sheet shows a V2.00 board, so the area around the USB interface chip is approximate for V2.2x {assembly-drawing-pdf} {back-assembly-drawing}. Parts fitted at 45 degrees (the processor, the USB interface chip, the speaker, the microphone, its LED and the crystal) are drawn square to the board, and the antenna area is read from the overview picture {overview-22-picture}. The five rings are plated on both faces and joined; the small strips on the back are not connected {schematic-page} {edge-connector-page}."
+}

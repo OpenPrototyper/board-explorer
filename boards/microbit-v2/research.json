@@ -1162,6 +1162,14 @@
       "quote": "You should allow a worst case budget of 30mA for when all on-board peripherals are in use, leaving 90mA V1 / 270mA V2 for circuits plugged into the edge connector."
     },
     {
+      "id": "F189",
+      "claim": "On the power page, the 30 mA worst-case budget (F109) is one bullet in the Overview's list of design parameters. The bullet before it is about USB power through the V1 board's KL26 interface chip, rated at 120 mA, and the bullet after it says the KL chip is not powered from a battery; the 30 mA bullet itself gives what is left for both boards, 90 mA on V1 and 270 mA on V2.",
+      "value": "context of F109: between two bullets about the V1 (KL26) interface chip",
+      "source": "power-supply-page",
+      "locator": "Overview, the list after \"It's is important to stay within the design parameters of the board:\", bullets 1 to 3 (reopened in fix rounds 1 and 2, 2026-11-24)",
+      "quote": "When powered from USB, the on-board interface chip on V1 (KL26) uses its on-chip regulator to provide power, and this chip is rated at a maximum of 120mA. / The on-board current budget will vary depending on the use of the display, the Bluetooth, microphone, speaker and other peripherals. You should allow a worst case budget of 30mA for when all on-board peripherals are in use, leaving 90mA V1 / 270mA V2 for circuits plugged into the edge connector. / When powered from a battery, the KL chip is not powered up and the USB Indicator LED will not light up."
+    },
+    {
       "id": "F110",
       "claim": "The edge page gives 270 mA for the latest revision and marks it TBC.",
       "value": "V2 270 mA, TBC",
@@ -1442,6 +1450,14 @@
       "quote": "JST PH style connector for 3V battery, e.g. 2x AA. / \"3V DC\""
     },
     {
+      "id": "F188",
+      "claim": "On the assembly drawing's back sheet, the silkscreen marks the battery socket J2's two signal contacts: '+' at the contact 6.0 mm from the board edge that is the front's left edge, and '0' at the contact 8.0 mm from it, with '3V' and the DC symbol printed between the socket and that edge. Seen from the back with the USB edge at the top, '+' is the right-hand contact, nearer the board edge. The sheet shows a V2.00 board (silk 'V2 .00', F166), so the marks are V2.00 silk; no V2.2x drawing exists.",
+      "value": "'+' on the pad 5.51 to 6.49 mm from the front's left edge; '0' on the pad 7.51 to 8.49 mm from it; both pads 5.74 to 9.22 mm from the USB edge. Site coordinates: '+' at x about -13.5, z about +19.8; '0' at x about -13.5, z about +17.8. V2.00 silk.",
+      "source": "assembly-drawing-pdf",
+      "locator": "Sheet 2 (BOTTOM), J2 at the top right of the back view: grey silkscreen glyphs just below the two signal pads (on the side away from the USB edge), and the rotated '3V' with the DC symbol between the socket and the board edge. Read from the vector paths (the glyphs are drawn shapes, not text: '+' a 12-sided 0.65 mm cross under the 6.0 mm pad, '0' a 0.48 x 0.66 mm ring under the 8.0 mm pad) and from the sheet rendered at 6x, fix round 2, 2026-11-24. The back PNG (back-assembly-drawing), the same sheet, shows the same '0' and '+' under the socket and '3V' beside it.",
+      "quote": "[silkscreen glyphs, no text layer] 0 (under the pad 7.51 to 8.49 mm from the edge) | + (under the pad 5.51 to 6.49 mm from the edge) / 3V ⎓"
+    },
+    {
       "id": "F141",
       "claim": "The 32 MHz crystals X1 (for the nRF52833) and X2 (for the interface chip) are AEL X32M000000S045, 3.2 x 2.5 x 0.6 mm.",
       "value": "X32M000000S045 (X1, X2), 3.2 x 2.5 x 0.6 mm",
@@ -1488,6 +1504,14 @@
       "source": "accessory-makers-article",
       "locator": "Board changes > Antenna",
       "quote": "The position of the antenna has altered so that it is on an angle and it has also been copper coated to make it more visible."
+    },
+    {
+      "id": "F190",
+      "claim": "The overview picture's back view (marked \"Back\"), drawn with the USB socket at the top, shows the gold zigzag antenna trace in the top left corner, with the back silkscreen's \"BLE ANTENNA\" leader line running left to it.",
+      "value": "antenna: top left corner of the back, USB socket at the top",
+      "source": "overview-22-picture",
+      "locator": "Back view (marked \"Back\"), top left corner; read by eye at full size, fix round 2, 2026-11-24",
+      "quote": "[picture, Back view] gold zigzag trace in the top left corner; silk \"USB / BLE ANTENNA / MICROPHONE / RESET / BATTERY\", the BLE ANTENNA leader running left to the trace"
     },
     {
       "id": "F147",
@@ -1756,11 +1780,11 @@
   ],
   "conflictsBetweenSources": [
     "Current available at the edge connector. 190 mA: rev-22-page Power supply table (F105), accessory-makers-article Power (F106), schematic-page Key features > Power supply (F107), power-supply-page USB powering (F108). 270 mA: power-supply-page Overview bullet (F109) and edge-connector-page NOTE 4, marked TBC (F110). The page follows 190 mA: recipe Answer 2, the safer value.",
-    "On-board peripheral budget. 90 mA: rev-22-page Power supply table (F105). 110 mA: accessory-makers-article Power (F106). 30 mA worst case: power-supply-page Overview bullet (F109), the same sentence that gives 270 mA for the edge. The page follows 30 mA: recipe Answer 2, \"the lowest peripheral budget\". The other two sentences imply 300 - 190 = 110.",
+    "On-board peripheral budget. 90 mA: rev-22-page Power supply table (F105). 110 mA: accessory-makers-article Power (F106). 30 mA worst case: power-supply-page Overview bullet (F109), the same sentence that gives 270 mA for the edge; that bullet sits between two bullets about the V1 board's KL26 interface chip and its 120 mA regulator (F189). edge-connector-page, GPIO capabilities > NRF51, NOTE 4 (reopened 2026-11-25; V1/V2 tags written before the numbers, as in F110) says the 30 mA is the V1 budget: \"NOTE 4: The BBC suggest in the safety guide, that the maximum current you can draw from the whole edge connector at any one time is V190mA. This is set based on the 30mA budget for on-board peripherals, and the fact that the on-board regulator of the KL26 when powered from USB is rated at a maximum of 120mA. On the latest board revision the maximum current is V2270mA, though it is possible that the on-board mic and speaker can draw more current, so this value is TBC.\" Recipe Answer 2 (\"the lowest peripheral budget\") read literally gives 30 mA; NOTE 4 makes 30 mA a V1 figure, which supports the revision page's 90 mA, the lower of the two figures given for V2 alone (the builder's choice in fix rounds 1 and 2). The coordinator has not signed off a departure from Answer 2, so from fix round 3 (2026-11-25) the page has no limits row for this budget: the page's conflict entry gives all three figures and NOTE 4's explanation, and the README lists the row under \"Left out\" until the coordinator confirms 90 mA or picks another figure. The 110 mA is the article's figure; with 190 mA for the edge it adds up to the 300 mA regulator (F105, F106).",
     "Operating voltage range. 1.8 V to 3.6 V: rev-22-page Power supply table (F94). 1.7 V to 3.6 V: power-supply-page V2.2x table and the sentence under it (F95, F96). The page follows 1.8 V to 3.6 V: recipe Answer 2, the narrower range.",
     "Battery connector part number. WB200SW-02SR01 (MTCONN, \"2 Pin RA 2mm SMT Connector\"): bom-v221 line 12 (F138) and bom-v200. JST S2B-PH-SM4-TB: rev-22-page and rev-20-page Power supply table (F139). schematic-v221 sheet 1 calls it a \"JST PH style connector\" (F140). The page follows the V2.21 bill of materials: recipe Answer 2.",
     "Button A and B pull-up value. 10 kOhm: schematic-v221 sheet 2 Buttons, R4 10k and R5 10k (F74; schematic-v200 the same), bom-v221 line 34 (F75; bom-v200 the same), edge-connector-page V2 table pull column \"e10Ku\" and Uncoupling P5/P11 (F73). 4K7: rev-22-page Buttons table (F76). The page follows 10 kOhm: README rule 3, the schematic and bill of materials of the modelled revision beat prose for part values. The recipe's watch-out text says 4K7 and is wrong.",
-    "How many pins can output PWM at once. 3: edge-connector-page Notes (F82), text written for the V1 runtime (DAL), and rev-22-page GPIO features (F22). 4: codal-nrf52-pin-header line 44 (F83), with round-robin reuse in codal-nrf52-pin-source (F84). The V2 runtime builds codal-nrf52 master (micropython-codal-config, codal-target-v0267), and the speaker uses NRF_PWM1 (F85). README rule 3 makes the maker's code win for PWM, so the page says 4 pins at once and shows 3 here. The recipe's watch-out says 3; the coordinator should confirm.",
+    "How many pins can output PWM at once. 3: edge-connector-page Notes (F82), text written for the V1 runtime (DAL), and rev-22-page GPIO features (F22). 4: codal-nrf52-pin-header line 44 (F83), with round-robin reuse in codal-nrf52-pin-source (F84). The V2 runtime builds codal-nrf52 master (micropython-codal-config, codal-target-v0267), and the speaker uses NRF_PWM1 (F85). The page says 4 pins at once and shows 3 here. Settled: recipe Answer 2 ranks the sources by the defaults in README rule 3, and rule 3 gives PWM to the maker's code. The recipe's per-board watch-out still says 3, so the disagreement stays on the page.",
     "UART direction between the nRF52833 and the interface chip. codal-microbitio (F59): \"MICROBIT_PIN_UART_TX P0_06\", \"MICROBIT_PIN_UART_RX P1_08\". schematic-page V2 pinmap footnote (F66): \"UART_INT_TX corresponds to the MCU's RX pin, and UART_INT_RX to the MCU's TX pin\", which agrees with the code. schematic-v221 sheet 1 notes: \"UART_INT_RX is serial data from interface MCU to nRF52833\" and \"UART_INT_TX is serial data from nRF52833 to interface MCU\" (schematic-v200 says the same with KL27), the opposite. The page follows the code (README rule 3, pin numbers) and should not state a direction from the schematic notes.",
     "V1 text inside the V2 edge page. edge-connector-page Uncoupling \"pins: P19, P20\" says the I2C bus \"is used by both the on-board motion sensor\" and that the motion sensor stays on the bus. i2c-page V2 tab, accessory-makers-article I2C bus and schematic-v221 (U6 on I2C_INT, J1 on I2C_EXT) say the buses are separate on V2. The same edge page lists P9 among the display pins and describes an \"LED 3x9 matrix\", while its V2 paragraph says \"Pin 9 is no longer jointly shared with the LED display\" and schematic-v221 shows P9 as GPIO2 (NFC1) and a 5x5 matrix. The page follows the V2 pages and the V2.21 schematic. The V2 table still brackets every P9 function and starts P9 as an output; no V2 source gives a reason beyond NFC.",
     "Board size. 51.60 x 42.00 mm: front-assembly-drawing, rev-22-page Mechanical row, schematic-page Dimensions, accessory-makers-article. \"42x52mm\": bom-v221 line 1 (PCB description, rounded). The page follows the dimensioned drawing.",
@@ -1815,20 +1839,20 @@
     "Answer 5: every contact sits on the 6.86 mm ring-centre line. The small strips run from the bottom edge up toward the rings, and their length is not dimensioned.",
     "Outline: the notches in the bottom edge are centred under the rings, not between them as recipe step 13 says. There is also a 0.127 mm step at each bottom corner. Corner radius and notch size are not dimensioned, so measure them against the 51.60 mm width and label them.",
     "Front drawing frame for the placement CSV (Answer 1): origin at the bottom-left corner, x to the right, y up, board 51.60 x 42.00 mm. The USB edge is at the top, so `--top up` makes the USB edge -x and the drawing's left (the P3 end) +z. Mirror check: P3 and ring 0 at +z, GND ring at -z, USB at -x.",
-    "tools/positions/table.py, which Answer 1 requires, does not exist in the repository on any branch checked (main checkout on first-build, catalogue worktree). Stop and report before placing parts.",
+    "Out of date (fix round 1, 2026-11-24): tools/positions/table.py now exists in the repository and was run for this board (README, \"Vendor files used for the model\"). The original note said the tool did not exist on any branch checked and to stop and report before placing parts.",
     "Back drawings are mirrored. On assembly sheet 2 and the back PNG, the right edge is the front's left edge: x_front = 51.60 - x_back. The three back dimensions are already measured from that edge: J3 25.93 mm, SW1 16.27 mm, J2 7.00 mm, so in front terms J3 is 25.93 mm from the left edge (0.13 mm right of centre). The recipe gives no `--top` or layer rule for the mirrored back drawing in a CSV, so convert to the front frame before typing rows, or ask.",
     "The assembly PDF (assembly-drawing-pdf) is vector, and the PNGs are taken from it. Its sheet 2 names each back part by designator, which the back PNG does not. Use it to identify and measure back parts at any zoom. Never copy it: it carries an Avnet proprietary-rights notice.",
     "Several back parts are drawn at about 45 degrees on sheet 2: U2 (nRF52833), U5 (interface chip), SP1 (speaker), X1 (crystal), and U4 (microphone) with D70 beside it. U6 (motion sensor) is square to the board. README Turns: draw them square and say so.",
     "Lozenge pads (TP10 upper = GND, TP9 lower = 3V/VREG) are on the far right of the back view, which is the left side seen from the front. They are on the same net as the 3V ring.",
     "The 3V ring is VREG, the regulator output, which feeds every chip directly. Its watch-out needs both voltages: signal pins tolerate VDD + 0.3 V, the nRF52 absolute maximum is 3.9 V, and the LSM303 on the same rail has a 3.6 V absolute maximum. Under \"the safer value wins\", the 3V-rail absolute maximum row is 3.6 V.",
     "Logic level: 3.3 V on USB (NCP114 3.3 V regulator). On batteries VCOMBINED is \"up to 3V\", so pins run below 3 V. Not 5 V tolerant: VIO max is VDD + 0.3 V.",
-    "Peripheral budget: Answer 2 picks the lowest figure (30 mA), but that sentence pairs it with 270 mA. Do not show 30 + 190 as adding up to 300; give each figure with its own source.",
+    "Out of date (fix round 3, 2026-11-25): the page has no limits row for the on-board peripheral budget until the coordinator confirms a figure against recipe Answer 2 (conflict entry 2, README \"Left out\"). Fix rounds 1 and 2 showed the revision page's 90 mA (F105). The original note said: Answer 2 picks the lowest figure (30 mA), but that sentence pairs it with 270 mA; do not show 30 + 190 as adding up to 300, give each figure with its own source.",
     "Appearance from the V2.21 BOM: black solder mask, white silkscreen, ENIG (gold) finish, so mask #1B2333, silk #E9EDF5, pad #D4AF37.",
     "Single LEDs: D60 red power LED and D61 yellow USB LED (back, either side of the USB socket, driven by the interface chip), and D70 red side-view microphone LED (back, by U4). The recipe's shape table lists only one single LED.",
     "Part summaries: U5 is the nRF52820 on V2.2x (limited run nRF52833-QDAA, V2.00 KL27). modelNote should say the back interface-chip area is from a V2.00 drawing.",
     "MicroPython names `pin0`... come from modmicrobit.c (source micropython-modmicrobit), not microbit_pin.c, which the recipe names.",
     "Link sources as the GitHub pages listed in `sources` (readable pages); the raw files were what the scripts read.",
-    "Schema: the catalogue worktree's src/schema/board.ts has header style `edge`, pin `span` and every shape kind the recipe needs. The main checkout (branch first-build) does not, so build against the catalogue worktree.",
+    "Out of date (fix round 1, 2026-11-24): the repository's src/schema/board.ts now has header style `edge`, pin `span` and every shape kind the recipe needs, and the board validates against it. The original note said only the catalogue worktree's schema had them.",
     "P0 sound: in CODAL, audio goes to P0 by default as well as to the speaker (F180, F181, F127), so whatever is wired to P0 receives the audio PWM signal once audio starts, until a program registers an event handler on P0. Give P0 a Careful warning that says so.",
     "Display pins: 5 on V2 (P3, P4, P6, P7, P10; F182), not the revision page's 6, which is the V1 count (F22, F183, conflict 13).",
     "Ring labels: `printed` for the rings is 0, 1, 2, 3V and GND (F184). No source shows a label for any small strip, so those pins get no `printed`.",
@@ -2775,6 +2799,21 @@
       "id": "F187",
       "verdict": "confirmed",
       "note": "Round 1 recheck (new fact): rev-22-page, in the same table as F22, the 'Rings' and 'Pads' rows match word for word. Reading the 5 pads as the 5 rings is supported. The counts match (3 + 2). The edge page says 'There are 25 strips/pins including 5 rings for using with 4mm banana plugs or crocodile clips', and its V1 table names the rings PAD1 to PAD3."
+    },
+    {
+      "id": "F188",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review recheck, 2026-11-25: assembly PDF sheet 2 rendered at 6x shows '0' under the left pad and '+' under the right pad, the one nearer the edge, with '3V' and the DC symbol beside the socket. The builder's rendering of the same sheet (fix round 2) shows the same marks. Matches the claim, value and quote."
+    },
+    {
+      "id": "F189",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review recheck, 2026-11-25: the power page's Overview bullets match the quote word for word. Builder recheck the same day: the page fetched again, and all four quoted sentences are present verbatim, in that order, after \"It's is important to stay within the design parameters of the board:\"."
+    },
+    {
+      "id": "F190",
+      "verdict": "confirmed",
+      "note": "Fix round 3 review recheck, 2026-11-25: in the overview PNG back view, with the USB socket at the top, the gold zigzag antenna is in the top left corner. Matches the claim and quote."
     }
   ],
   "missing": []
