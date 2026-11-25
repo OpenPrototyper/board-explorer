@@ -1,8 +1,9 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { lockOwner, running, takeLock, takeOver } from '../../tools/board-lock.mjs';
 
 const run = (...args: string[]) => {
   const r = spawnSync('node', ['tools/board-validate.mjs', ...args], { encoding: 'utf8' });
@@ -157,6 +158,24 @@ describe('board:validate', { timeout: 60_000 }, () => {
     expect(r.status).toBe(1);
     expect(r.stdout + r.stderr).toContain('board.json is missing'); // it went on to validate
     expect(existsSync(checkLock)).toBe(false);
+  });
+
+  it('lets exactly one of two runs take over the same stale lock', () => {
+    const dir = mkdtempSync(join(tmp, 'race-'));
+    const path = join(dir, 'check.lock');
+    const dead = spawnSync('node', ['-e', '']).pid!;
+    writeFileSync(path, String(dead));
+    // Runs a and b both read the lock before either acts, so both see the same process that no longer runs.
+    const [a, b] = [process.pid, process.ppid];
+    expect([lockOwner(path), lockOwner(path)]).toEqual([dead, dead]);
+    expect(running(dead)).toBe(false);
+    // Then a takes it over, and b, a moment late, tries the same.
+    expect([takeOver(path, dead, a), takeOver(path, dead, b)]).toEqual([true, false]);
+    expect(lockOwner(path)).toBe(a);
+    expect(readdirSync(dir)).toEqual(['check.lock']); // nothing renamed is left behind
+    // b, starting afresh, finds a running and is turned away.
+    expect(takeLock(path, b, () => {})).toBe(false);
+    expect(lockOwner(path)).toBe(a);
   });
 
   it('matches the part id in the box rule as a whole word', () => {

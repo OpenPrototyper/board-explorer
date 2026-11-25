@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import mini from '../fixtures/mini-board.json';
 import type { Board } from '../../src/schema/board';
 import { validateBoard } from '../../src/schema/validate';
-import { POSTER, isAligned, layoutPoster, type Poster, type PosterMark } from '../../src/lib/poster';
+import { POSTER, isAligned, layoutPoster, markLabelBox, type Poster, type PosterMark } from '../../src/lib/poster';
 import { drawingIssues } from './drawing-issues';
 import { ctx, loadBoardFrom, loadBoards } from './helpers';
 
@@ -12,19 +12,19 @@ const everything = loadBoardFrom('tests/fixtures/boards/zz-test-everything');
 const crowded = loadBoardFrom('tests/fixtures/boards/zz-test-crowded');
 
 type Box = { x: number; y: number; w: number; h: number };
-/**
- * A mark label's box, measured here as the layout measures text: 0.6 em per character, each line markLabelSize
- * tall from 0.75 em above its baseline, lines markLabelLineH apart.
- */
+/** A line's width, measured here as the layout measures text: 0.68 em for a capital or digit, else 0.6 em. */
+const lineW = (l: string) => POSTER.markLabelSize * [...l].reduce((s, c) => s + (/[A-Z0-9]/.test(c) ? 0.68 : 0.6), 0);
+/** A mark label's box: its widest line, each line markLabelSize tall from 0.75 em above its baseline, markLabelLineH apart. */
 const labelBox = (m: PosterMark): Box => ({
   x: m.labelX,
   y: m.labelY - 0.75 * POSTER.markLabelSize,
-  w: Math.max(...m.labelLines.map((l) => 0.6 * POSTER.markLabelSize * l.length)),
+  w: Math.max(...m.labelLines.map(lineW)),
   h: POSTER.markLabelSize + (m.labelLines.length - 1) * POSTER.markLabelLineH,
 });
 const overlaps = (a: Box, b: Box) =>
   a.x < b.x + b.w - 1e-9 && b.x < a.x + a.w - 1e-9 && a.y < b.y + b.h - 1e-9 && b.y < a.y + a.h - 1e-9;
-const padBox = (p: Poster['pads'][number]): Box => ({ x: p.cx - p.w / 2, y: p.cy - p.h / 2, w: p.w, h: p.h });
+/** A pad and what a label must keep clear of round it: a careful pad's ring (0.25 mm outside it) and 0.2 mm more. */
+const padBox = (p: Poster['pads'][number]): Box => ({ x: p.cx - p.w / 2 - 0.45, y: p.cy - p.h / 2 - 0.45, w: p.w + 0.9, h: p.h + 0.9 });
 
 /** Every mark label's box lies on the board. */
 function expectLabelsOnBoard(p: Poster) {
@@ -37,7 +37,7 @@ function expectLabelsOnBoard(p: Poster) {
   }
 }
 
-/** Every mark label clear of every pad drawn and of every other mark's label. */
+/** Every mark label clear of every pad drawn (ring and gap included) and of every other mark's label. */
 function expectLabelsClear(p: Poster) {
   for (const m of p.marks) {
     expect(p.pads.filter((pad) => overlaps(labelBox(m), padBox(pad))).map((pad) => pad.pinId), `pads under ${m.headerId}`).toEqual([]);
@@ -326,9 +326,13 @@ describe('mark labels', () => {
     expect(p.marks.find((m) => m.headerId === 'pads-24-33')!.labelLines).toEqual(['Pads 24-33', '(underside)']);
   });
 
-  /** The mini board's J1 on the underside, so its own pads are not drawn, and a one-pad row at each x in `xs`. */
+  /**
+   * The mini board, 12 mm wide so a label cannot slide round a pad, with J1 on the underside (its own pads are not
+   * drawn) and a one-pad row at each x in `xs`.
+   */
   function blocked(xs: number[]): Board {
     const b = structuredClone(mini) as unknown as Board;
+    b.size.z = 12;
     b.headers[0].face = 'bottom';
     xs.forEach((x, i) =>
       b.headers.push({
@@ -358,5 +362,30 @@ describe('mark labels', () => {
     expect(where(p.marks[0])).toBe('above');
     expect(p.marks[0].labelLines).toEqual(['J1 (underside)']);
     expect(drawingIssues(p)).toEqual(["flat drawing: label of j1 covers pins; shorten the header's label"]);
+  });
+
+  it('measure a capital or digit at 0.68 em and any other character at 0.6 em', () => {
+    const w = (labelLines: string[]) => markLabelBox({ labelLines, labelX: 0, labelY: 0 }).w;
+    expect(w(['VUSB'])).toBeCloseTo(4 * 0.68 * POSTER.markLabelSize, 9);
+    expect(w(['Pads 24-33'])).toBeCloseTo((5 * 0.68 + 5 * 0.6) * POSTER.markLabelSize, 9);
+    expect(w(['Pads 24-33', '(underside)'])).toBeCloseTo(11 * 0.6 * POSTER.markLabelSize, 9);
+  });
+
+  it('keep 0.2 mm clear of a careful pad’s ring, which reaches 0.25 mm outside the pad', () => {
+    // The label above J1's mark spans -5.44 to -4.24 along the board. A pad at -6.4 ends at -5.6, clear of it, but
+    // its ring reaches -5.35 and the gap -5.15, so the label goes below. A pad at -6.75: ring and gap end at -5.5.
+    expect(where(layoutPoster(blocked([-6.4])).marks[0])).toBe('below');
+    expect(where(layoutPoster(blocked([-6.75])).marks[0])).toBe('above');
+  });
+
+  it('prefer, among the places that fit, one clear of parts', () => {
+    const b = blocked([]);
+    const chip = (x: number, w: number) => ({ kind: 'chip' as const, x, z: 0, w, d: 4, h: 1 });
+    // A part just above J1's mark: the label goes below it, where nothing is drawn.
+    b.parts[0].shapes = [chip(-6, 4)];
+    expect(where(layoutPoster(b).marks[0])).toBe('below');
+    // One part under every place: the first place that fits wins, above.
+    b.parts[0].shapes = [chip(0, 16)];
+    expect(where(layoutPoster(b).marks[0])).toBe('above');
   });
 });

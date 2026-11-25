@@ -306,10 +306,16 @@ code {
   stroke-linecap: round;
 }
 
+/* The label may cross a part (lib/poster.ts): a halo in the board's own colour, drawn under the letters,
+   keeps light silkscreen text readable on a light-grey part. Screen and print alike, in both themes. */
 .poster .mark text {
   fill: var(--silk);
   font-family: 'Atkinson Hyperlegible Next Variable', Verdana, sans-serif;
   font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--mask);
+  stroke-width: 0.35;
+  stroke-linejoin: round;
 }
 
 /* Callouts under the board: the header's title, then each pin's number beside its pill. */

@@ -5,11 +5,14 @@ import { pinNumber, pinPosition } from './pins';
 // titleSize: the title's font size; its width is estimated at 0.6 em per character. titleLineH: each further
 // title line, when a long title wraps. calloutGap: the space above each callout. markPad: how far a mark
 // reaches outside its pads; markLabelSize and markLabelLineH: its label's font size and line height.
-// nameMin: the smallest pin-name text a pill may shrink to and still be read.
+// nameMin: the smallest pin-name text a pill may shrink to and still be read. padRing: how far a careful pad's
+// ring reaches outside the pad (half its 0.5 mm stroke, .poster .pad.w-careful in base.css); labelClear: the
+// space a mark label keeps beyond that.
 export const POSTER = {
   pillW: 5.9, pillH: 2.1, gap: 0.6, margin: 0.8, padR: 0.8,
   numW: 5, titleH: 3, titleSize: 1.5, titleLineH: 1.8, calloutGap: 3,
   markPad: 0.6, markLabelSize: 1.2, markLabelLineH: 1.45, nameMin: 0.9,
+  padRing: 0.25, labelClear: 0.2,
 } as const;
 
 /** A pin name's font size in a pill `w` wide: about 0.6 em per character, shrunk from 1.45 mm only if it would not fit. */
@@ -25,13 +28,15 @@ export interface PosterPart { partId: string; kind: ShapeKind; x: number; y: num
 /**
  * Outline around a called-out header on the board, where its pads are. `underside`: the pads are on the
  * bottom face, so the drawing shows only this outline (dashed apart) and the label says "underside".
- * The label, like silkscreen, goes at the first of these places where it covers no pad and no other mark's
- * label and stays on the board: just above the mark, just below it, inside it at its top, inside it at its
- * bottom. It is wrapped into `labelLines` no wider than the board, and narrower only when no place fits that
- * way. In each place it starts at the mark's left edge, else is centred on the mark, else ends at its right
- * edge (inside: a little in from the edges), moved sideways to stay on the board. When no place fits it keeps
- * the first, and the drawing check names it. Labels may cross parts. (labelX, labelY): the start of its first
- * line's baseline; markLabelBox gives the box it fills.
+ * The label, like silkscreen, goes at the first of these places where it stays on the board and covers no pad
+ * (nor a pad's keep-out, padKeepOut) and no other mark's label: just above the mark, just below it, inside it at
+ * its top, inside it at its bottom. It is wrapped into `labelLines` no wider than the board, and narrower only
+ * when no place fits that way. In each place it starts at the mark's left edge, else is centred on the mark,
+ * else ends at its right edge (inside: a little in from the edges), else slides just clear of what is in its way
+ * while still spanning part of the mark; always moved sideways to stay on the board. Of
+ * the places that fit, the first clear of parts wins; else the first. Labels may cross parts: the drawing gives
+ * the text a halo in the board's colour. When no place fits it keeps the first, and the drawing check names it.
+ * (labelX, labelY): the start of its first line's baseline; markLabelBox gives the box it fills.
  */
 export interface PosterMark {
   headerId: string; label: string; underside: boolean; x: number; y: number; w: number; h: number;
@@ -103,7 +108,8 @@ export function layoutPoster(board: Board): Poster {
   const parts = board.parts.flatMap(layoutParts);
   const holes = (board.holes ?? []).map((h): PosterHole => ({ cx: -h.z, cy: h.x, r: h.d / 2 }));
   const { box, outline } = layoutOutline(board);
-  const marks = placeLabels(board.headers.flatMap((h, i) => (aligned[i] ? [] : [layoutMark(h, padsOf[i])])), pads.map(padRect), box);
+  const unplaced = board.headers.flatMap((h, i) => (aligned[i] ? [] : [layoutMark(h, padsOf[i])]));
+  const marks = placeLabels(unplaced, pads.map(padKeepOut), parts, box);
 
   // Everything drawn on the board; the pill columns sit outside it.
   const onBoard = bounds([box, ...pads.map(padRect), ...parts, ...marks, ...holes.map(holeRect)]);
@@ -178,8 +184,12 @@ function layoutMark(header: Header, pads: PosterPad[]): Unplaced {
   return { headerId: header.id, label, underside, x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m };
 }
 
-/** A mark label's estimated width: 0.6 em per character. */
-const labelW = (s: string): number => 0.6 * POSTER.markLabelSize * s.length;
+/**
+ * A mark label line's estimated width: 0.68 em for a capital or a digit, which run wider in the bold label face
+ * ("VUSB" measures 3.08 mm at 1.2 mm), and 0.6 em for any other character.
+ */
+const labelW = (s: string): number =>
+  POSTER.markLabelSize * [...s].reduce((w, c) => w + (/[A-Z0-9]/.test(c) ? 0.68 : 0.6), 0);
 
 /** The box a mark label fills: its widest line across, each line markLabelSize tall from 0.75 em above its baseline. */
 export function markLabelBox(m: Pick<PosterMark, 'labelLines' | 'labelX' | 'labelY'>): Rect {
@@ -187,11 +197,17 @@ export function markLabelBox(m: Pick<PosterMark, 'labelLines' | 'labelX' | 'labe
   return { x: m.labelX, y: m.labelY - 0.75 * size, w: Math.max(...m.labelLines.map(labelW)), h: size + (m.labelLines.length - 1) * lineH };
 }
 
-/** Labels in board order, each clear of the pads drawn and of the labels placed before it. */
-function placeLabels(marks: Unplaced[], pads: Rect[], board: Rect): PosterMark[] {
+/** What a mark label keeps clear of round a pad: the pad, a careful pad's ring, and labelClear beyond. */
+export function padKeepOut(p: PosterPad): Rect {
+  const k = POSTER.padRing + POSTER.labelClear;
+  return { x: p.cx - p.w / 2 - k, y: p.cy - p.h / 2 - k, w: p.w + 2 * k, h: p.h + 2 * k };
+}
+
+/** Labels in board order, each clear of the pads' keep-outs and of the labels placed before it. */
+function placeLabels(marks: Unplaced[], keepOuts: Rect[], parts: Rect[], board: Rect): PosterMark[] {
   const taken: Rect[] = [];
   return marks.map((mark) => {
-    const placed = placeLabel(mark, [...pads, ...taken], board);
+    const placed = placeLabel(mark, [...keepOuts, ...taken], parts, board);
     taken.push(markLabelBox(placed));
     return placed;
   });
@@ -201,18 +217,33 @@ function placeLabels(marks: Unplaced[], pads: Rect[], board: Rect): PosterMark[]
 const LABEL_GAP = 0.3;
 
 /**
- * The first place where the label stays on the board and covers nothing in `avoid`: for the widest wrapping that
- * fits anywhere, the first row (above, below, inside at the top, inside at the bottom), then the first of the
- * three positions across. None: the first place of all.
+ * For the widest wrapping that fits anywhere: of its places that stay on the board and cover nothing in `avoid`
+ * (rows above, below, inside at the top, inside at the bottom; in each, three positions across and then the slid
+ * ones), the first that crosses no part, else the first. None fits: the first place of the first wrapping.
  */
-function placeLabel(mark: Unplaced, avoid: Rect[], board: Rect): PosterMark {
+function placeLabel(mark: Unplaced, avoid: Rect[], parts: Rect[], board: Rect): PosterMark {
   const g = LABEL_GAP;
-  const places: PosterMark[] = [];
+  const fits = (m: PosterMark) => {
+    const r = markLabelBox(m);
+    return within(r, board) && !avoid.some((a) => overlap(r, a));
+  };
+  const clearOfParts = (m: PosterMark) => !parts.some((p) => overlap(markLabelBox(m), p));
+  let first: PosterMark | undefined;
   for (const labelLines of wrappings(mark.label, board.w)) {
+    const places: PosterMark[] = [];
     const { w, h } = markLabelBox({ labelLines, labelX: 0, labelY: 0 });
     const onBoard = (x: number) => Math.max(board.x, Math.min(x, board.x + board.w - w));
     // From the mark's left edge, centred on it, or to its right edge; inside the mark, `inset` in from its edges.
-    const across = (inset: number) => [mark.x + inset, mark.x + (mark.w - w) / 2, mark.x + mark.w - inset - w].map(onBoard);
+    // Else slid just clear of something in its row, as long as it still spans part of the mark: nearest the centre first.
+    const across = (inset: number, top: number) => {
+      const centre = mark.x + (mark.w - w) / 2;
+      const slid = avoid
+        .filter((a) => a.y < top + h && top < a.y + a.h)
+        .flatMap((a) => [a.x - w, a.x + a.w])
+        .filter((x) => x < mark.x + mark.w && x + w > mark.x)
+        .sort((p, q) => Math.abs(p - centre) - Math.abs(q - centre));
+      return [mark.x + inset, centre, mark.x + mark.w - inset - w, ...slid].map(onBoard);
+    };
     const rows: [number, number][] = [
       [0, mark.y - g - h], // above
       [0, mark.y + mark.h + g], // below
@@ -220,13 +251,12 @@ function placeLabel(mark: Unplaced, avoid: Rect[], board: Rect): PosterMark {
       [g, mark.y + mark.h - g - h], // inside at the bottom
     ];
     for (const [inset, top] of rows)
-      for (const labelX of across(inset)) places.push({ ...mark, labelLines, labelX, labelY: top + 0.75 * POSTER.markLabelSize });
+      for (const labelX of across(inset, top)) places.push({ ...mark, labelLines, labelX, labelY: top + 0.75 * POSTER.markLabelSize });
+    first ??= places[0];
+    const fitting = places.filter(fits);
+    if (fitting.length > 0) return fitting.find(clearOfParts) ?? fitting[0];
   }
-  const fits = (m: PosterMark) => {
-    const r = markLabelBox(m);
-    return within(r, board) && !avoid.some((a) => overlap(r, a));
-  };
-  return places.find(fits) ?? places[0];
+  return first!;
 }
 
 /** Each way to wrap `text` that makes it narrower, from the widest (no wider than `room`) down. */

@@ -118,3 +118,20 @@ test('the keyboard walks callouts as headers, in header order', async ({ page })
   await page.keyboard.press('Enter');
   await expect(page.locator('#pin-tp-1')).toBeFocused();
 });
+
+test('mark labels carry a halo in the board colour, so they read over parts: both themes, on screen and in print', async ({ page }) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    for (const media of ['screen', 'print'] as const) {
+      await page.emulateMedia({ colorScheme, media });
+      await page.goto(url);
+      const mask = await page.locator('#stage svg .pcb').evaluate((e) => getComputedStyle(e).fill);
+      const halos = await page.locator('#stage svg .mark text').evaluateAll((els) =>
+        els.map((e) => {
+          const s = getComputedStyle(e);
+          return [s.paintOrder, s.stroke, s.strokeWidth, s.strokeLinejoin].join(' | ');
+        }),
+      );
+      expect(halos).toEqual(Array(5).fill(`stroke | ${mask} | 0.35px | round`));
+    }
+  }
+});

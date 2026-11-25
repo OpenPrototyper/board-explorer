@@ -6,7 +6,7 @@ const pill = (pinId: string, x: number, y: number): PosterPill =>
   ({ pinId, x, y, w: 10, h: 4, side: 'left', name: pinId, category: 'digital', no: 1 }) as PosterPill;
 const poster = (over: Partial<Poster>): Poster =>
   ({ width: 100, height: 100, board: { x: 0, y: 0, w: 100, h: 100, r: 0 }, holes: [], pads: [], pills: [], parts: [], marks: [], callouts: [], ...over }) as Poster;
-/** A mark with a one-line label whose box (1.2 mm tall, 0.72 mm a character) starts at (x, y). */
+/** A mark with a one-line label whose box (1.2 mm tall; 0.816 mm a capital or digit, else 0.72) starts at (x, y). */
 const mark = (headerId: string, label: string, x: number, y: number): PosterMark => ({
   headerId, label, underside: false, x: 40, y: 40, w: 5, h: 5,
   labelLines: [label], labelX: x, labelY: y + 0.75 * POSTER.markLabelSize,
@@ -45,17 +45,19 @@ describe('drawingIssues', () => {
     ]);
   });
   it('reports a mark label over a pad, off the board or over another label, naming the header', () => {
-    // "J9" is 1.44 mm wide and 1.2 mm tall. The pad at (11, 11) reaches from 10.2 to 11.8 both ways.
+    // "J9" is 1.632 mm wide and 1.2 mm tall. The pad at (11, 11) reaches from 10.2 to 11.8 both ways; a careful
+    // pad's ring 0.25 mm further, and a label keeps 0.2 mm more: it must end by 9.75.
     const pads = [pad('p1', 11, 11)];
-    expect(drawingIssues(poster({ pads, marks: [mark('j9', 'J9', 10, 8.9)] }))).toEqual([]); // ends at 10.1, above the pad
-    expect(drawingIssues(poster({ pads, marks: [mark('j9', 'J9', 10, 9.1)] }))).toEqual([
-      "flat drawing: label of j9 covers pins; shorten the header's label",
-    ]);
+    expect(drawingIssues(poster({ pads, marks: [mark('j9', 'J9', 10, 8.5)] }))).toEqual([]); // ends at 9.7
+    for (const y of [8.6, 8.9, 9.1]) // ends at 9.8, in the gap; at 10.1, on the ring; at 10.3, on the pad
+      expect(drawingIssues(poster({ pads, marks: [mark('j9', 'J9', 10, y)] }))).toEqual([
+        "flat drawing: label of j9 covers pins; shorten the header's label",
+      ]);
     expect(drawingIssues(poster({ marks: [mark('j9', 'J9', 99, 50), mark('j8', 'J8', 20, -1)] }))).toEqual([
       "flat drawing: label of j9 runs off the board; shorten the header's label",
       "flat drawing: label of j8 runs off the board; shorten the header's label",
     ]);
-    expect(drawingIssues(poster({ marks: [mark('j9', 'J9', 20, 20), mark('j8', 'J8', 21, 20.5), mark('j7', 'J7', 22.44, 20)] }))).toEqual([
+    expect(drawingIssues(poster({ marks: [mark('j9', 'J9', 20, 20), mark('j8', 'J8', 21, 20.5), mark('j7', 'J7', 22.7, 20)] }))).toEqual([
       'flat drawing: labels of j9 and j8 overlap; shorten one of the two labels',
     ]);
   });

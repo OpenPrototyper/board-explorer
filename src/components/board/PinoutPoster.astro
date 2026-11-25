@@ -49,7 +49,7 @@ const label = `Flat pinout of the ${board.name}, with every pin coloured by what
   viewBox={`${mm(x0)} ${mm(y0)} ${mm(x1 - x0)} ${mm(y1 - y0)}`}
   role="group"
   aria-label={label}
-  style={`--silk: ${board.appearance.silk}; --pad-edge: ${board.appearance.pad}`}
+  style={`--silk: ${board.appearance.silk}; --pad-edge: ${board.appearance.pad}; --mask: ${board.appearance.mask}`}
 >
   {poster.outline ? (
     <polygon class="pcb" points={poster.outline.map(([x, y]) => `${mm(x)},${mm(y)}`).join(' ')} fill={board.appearance.mask} />

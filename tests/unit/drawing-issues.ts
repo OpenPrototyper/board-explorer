@@ -1,4 +1,4 @@
-import { POSTER, markLabelBox, pillNameSize, type Poster } from '../../src/lib/poster';
+import { POSTER, markLabelBox, padKeepOut, pillNameSize, type Poster } from '../../src/lib/poster';
 
 const EPS = 1e-9;
 type R = { x: number; y: number; w: number; h: number };
@@ -8,7 +8,7 @@ const overlap = (a: R, b: R) => a.x < b.x + b.w - EPS && b.x < a.x + a.w - EPS &
 /**
  * Problems in the flat drawing: anything outside [0, width] x [0, height], overlapping pills, a pin name
  * so long that its pill would shrink its text below POSTER.nameMin, and a mark label (measured as the layout
- * measures it) that covers a pad, leaves the board or overlaps another mark's label.
+ * measures it) that covers a pad or its keep-out, leaves the board or overlaps another mark's label.
  */
 export function drawingIssues(poster: Poster): string[] {
   const out: string[] = [];
@@ -29,7 +29,8 @@ export function drawingIssues(poster: Poster): string[] {
     for (let j = i + 1; j < pills.length; j++)
       if (overlap(pills[i], pills[j])) out.push(`flat drawing: pills of "${pills[i].pinId}" and "${pills[j].pinId}" overlap`);
 
-  const pads = poster.pads.map((p) => ({ x: p.cx - p.w / 2, y: p.cy - p.h / 2, w: p.w, h: p.h }));
+  // A label is measured as the layout measures it, and must keep clear of a pad's ring and a gap beyond.
+  const pads = poster.pads.map(padKeepOut);
   const labels = poster.marks.map(markLabelBox);
   poster.marks.forEach((m, i) => {
     if (pads.some((p) => overlap(labels[i], p))) out.push(`flat drawing: label of ${m.headerId} covers pins; shorten the header's label`);
