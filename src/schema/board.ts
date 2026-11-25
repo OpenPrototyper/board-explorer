@@ -16,6 +16,8 @@ export const HEADER_STYLES = [
 const face = z.enum(['top', 'bottom']);
 const colour = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 const srcKeys = z.array(z.string());
+/** A length that must be more than zero: a pitch, a width, a diameter. */
+const size = z.number().positive();
 
 const category = z.enum(['power', 'ground', 'digital', 'analog', 'bus', 'control', 'nc']);
 const warningLevel = z.enum(['careful', 'do-not-use']);
@@ -59,15 +61,15 @@ const header = z.object({
   title: z.string(),
   axis: z.enum(['x', 'z']),
   origin: z.object({ x: z.number(), z: z.number() }),
-  pitch: z.number(),
+  pitch: size,
   step: z.union([z.literal(1), z.literal(-1)]),
   rows: z.union([z.literal(1), z.literal(2)]).optional(),
-  rowPitch: z.number().optional(),
+  rowPitch: size.optional(),
   rowStep: z.union([z.literal(1), z.literal(-1)]).optional(),
   order: z.enum(['zigzag', 'by-row']).optional(),
   face: face.optional(),
   style: z.enum(HEADER_STYLES),
-  pins: z.array(pin),
+  pins: z.array(pin).min(1),
 });
 
 const shape = z.object({
@@ -75,10 +77,12 @@ const shape = z.object({
   face: face.optional(),
   x: z.number(),
   z: z.number(),
-  w: z.number(),
-  d: z.number(),
-  h: z.number(),
-  rot: z.number().optional(),
+  w: size,
+  d: size,
+  // 0 is a flat shape, such as a pad.
+  h: z.number().min(0),
+  // Right angles only: the recipe allows no others and the flat drawing cannot turn a shape by any other.
+  rot: z.number().multipleOf(90, 'rot must be a multiple of 90').optional(),
   label: z.string().optional(),
   overhang: z.boolean().optional(),
 });
@@ -138,13 +142,13 @@ export const boardSchema = z.object({
     linux: z.boolean(),
   }),
   appearance: z.object({ mask: colour, silk: colour, pad: colour }),
-  size: z.object({ x: z.number(), z: z.number(), t: z.number() }),
-  outline: z.union([
-    z.object({ type: z.literal('rounded-rect'), radius: z.number() }),
-    z.object({ type: z.literal('polygon'), points: z.array(z.tuple([z.number(), z.number()])) }),
+  size: z.object({ x: size, z: size, t: size }),
+  outline: z.discriminatedUnion('type', [
+    z.object({ type: z.literal('rounded-rect'), radius: z.number().min(0) }),
+    z.object({ type: z.literal('polygon'), points: z.array(z.tuple([z.number(), z.number()])).min(3) }),
   ]),
   headers: z.array(header),
-  holes: z.array(z.object({ x: z.number(), z: z.number(), d: z.number() })).optional(),
+  holes: z.array(z.object({ x: z.number(), z: z.number(), d: size })).optional(),
   tagFootnote: z.string().optional(),
   pinIntro: z.string(),
   watchOuts: z.array(watchOut),

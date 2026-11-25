@@ -49,6 +49,29 @@ describe('format additions', () => {
     c.headers[0].pins[0].span = 0;
     expect(boardSchema.safeParse(c).success).toBe(false);
   });
+  it('rejects degenerate geometry, naming the field', () => {
+    const rejects = (edit: (b: any) => void) => {
+      const b = base();
+      b.parts[0].shapes[0].rot = 0;
+      edit(b);
+      const parsed = boardSchema.safeParse(b);
+      return parsed.success ? [] : parsed.error.issues.map((i) => i.path.join('.'));
+    };
+    expect(rejects(() => {})).toEqual([]);
+    expect(rejects((b) => (b.outline = { type: 'polygon', points: [[0, 0], [1, 1]] }))).toEqual(['outline.points']);
+    expect(rejects((b) => (b.outline.radius = -1))).toEqual(['outline.radius']);
+    expect(rejects((b) => (b.headers[0].pitch = 0))).toEqual(['headers.0.pitch']);
+    expect(rejects((b) => (b.headers[0].pitch = -2.54))).toEqual(['headers.0.pitch']);
+    expect(rejects((b) => Object.assign(b.headers[0], { rows: 2, rowPitch: 0 }))).toEqual(['headers.0.rowPitch']);
+    expect(rejects((b) => (b.headers[0].pins = []))).toEqual(['headers.0.pins']);
+    expect(rejects((b) => (b.size = { x: 0, z: -1, t: 0 }))).toEqual(['size.x', 'size.z', 'size.t']);
+    expect(rejects((b) => Object.assign(b.parts[0].shapes[0], { w: 0, d: -1, h: -0.1 }))).toEqual(['parts.0.shapes.0.w', 'parts.0.shapes.0.d', 'parts.0.shapes.0.h']);
+    expect(rejects((b) => (b.holes = [{ x: 0, z: 0, d: 0 }]))).toEqual(['holes.0.d']);
+    expect(rejects((b) => (b.parts[0].shapes[0].rot = 45))).toEqual(['parts.0.shapes.0.rot']);
+    // Flat is allowed, and so is any right angle, either way round.
+    expect(rejects((b) => (b.parts[0].shapes[0].h = 0))).toEqual([]);
+    for (const rot of [90, 180, 270, -90, 360]) expect(rejects((b) => (b.parts[0].shapes[0].rot = rot))).toEqual([]);
+  });
   it('exports the closed lists', () => {
     expect(SHAPE_KINDS).toHaveLength(47);
     expect(HEADER_STYLES).toHaveLength(11);
