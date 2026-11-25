@@ -1,5 +1,5 @@
 import type { Board, LimitRow, Pin } from '../schema/board';
-import { BUS_LABEL } from './key';
+import { BUS_LABEL, categoryLabel } from './key';
 import { longDate } from './text';
 
 export { longDate };
@@ -12,10 +12,11 @@ export interface Sheet {
   parts: { name: string; partNumber: string; summary: string; src: string[] }[];
 }
 
-/** Warning, then the pin's buses, then "Input only". Citations stay as {keys}; the page renders them. */
+/** "Not connected", then the warning, the pin's buses and "Input only". Citations stay as {keys}; the page renders them. */
 function pinNote(pin: Pin): string {
   const level = pin.warning?.level;
   const bits: string[] = [];
+  if (pin.category === 'nc') bits.push(categoryLabel('nc'));
   if (level === 'do-not-use') bits.push('Do not use');
   else if (level === 'careful') bits.push(pin.warning!.text);
   for (const b of pin.buses ?? []) bits.push(`${b.default ? 'Default ' : ''}${BUS_LABEL[b.bus]} ${b.signal ?? b.role}`);
@@ -51,8 +52,8 @@ export function sheetModel(board: Board, makerName: string): Sheet {
         no: i + 1,
         // The vendor's name, and what the board prints where that differs: "IO34 (printed 34)".
         name: pin.printed !== undefined && pin.printed !== pin.name ? `${pin.name} (printed ${pin.printed})` : pin.name,
-        // The number is what you type in code; a pin to avoid must not look like one to type.
-        code: pin.warning?.level === 'do-not-use' ? '' : (pin.code ?? ''),
+        // The number is what you type in code; a pin to avoid, or one not connected, must not look like one to type.
+        code: pin.warning?.level === 'do-not-use' || pin.category === 'nc' ? '' : (pin.code ?? ''),
         type: pin.type ?? '',
         functions: (pin.functions ?? []).join(', '),
         note: pinNote(pin),

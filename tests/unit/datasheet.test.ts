@@ -52,6 +52,13 @@ describe('sheetModel', () => {
     expect(m.limitTables).toEqual([]);
     expect(m.titleFacts.map((f) => f[0])).toEqual(['Maker', 'Checked against sources']);
   });
+  it('says a position that is not connected is not connected, and gives it nothing to type', () => {
+    const fx = loadBoardFrom('tests/fixtures/boards/zz-test-everything');
+    const nc = () => sheetModel(fx, 'Community design').headers[0].rows[8];
+    expect(nc()).toEqual({ no: 9, name: 'NC', code: '', type: '', functions: '', note: 'Not connected' });
+    fx.headers[0].pins[8].code = '9';
+    expect([nc().code, nc().note]).toEqual(['', 'Not connected']);
+  });
   it('says a community board is a community design, right after the maker', () => {
     const m = sheetModel(loadBoardFrom('tests/fixtures/boards/zz-test-everything'), 'Community design');
     expect(m.titleFacts).toEqual([['Maker', 'Community design'], ['Design', 'Community design'], ['Checked against sources', '24 November 2026']]);
