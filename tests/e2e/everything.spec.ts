@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // The fixture board (tests/fixtures/boards), built only for these tests: every header arrangement, a community design.
@@ -21,31 +20,7 @@ test('the fixture board is not listed anywhere', async ({ page }) => {
     await expect(page.locator('a[href*="zz-test-"]')).toHaveCount(0);
   }
 });
-test('no sideways scroll and no axe violations on the fixture board', async ({ page }) => {
-  for (const width of [320, 360, 390, 768, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto(url);
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(over, `${url} at ${width}px`).toBe(0);
-  }
-  for (const scheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme: scheme });
-    await page.goto(url);
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-    expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`), scheme).toEqual([]);
-  }
-});
-
-test('the fixture board has no console errors and no failed requests', async ({ page }) => {
-  const problems: string[] = [];
-  page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
-  page.on('pageerror', (e) => problems.push(String(e)));
-  page.on('requestfailed', (r) => problems.push(`failed: ${r.url()}`));
-  await page.goto(url);
-  await page.waitForLoadState('networkidle');
-  expect(problems).toEqual([]);
-});
-
+// Console errors, sideways scroll, axe and 44 px targets for this board and its datasheet: quality.spec.ts.
 test('the banner sits under the "made by" line, with the exact words and the note', async ({ page }) => {
   await page.goto(url);
   const banner = page.locator('p.maker + aside.community[role="note"][aria-label="Community design"]');

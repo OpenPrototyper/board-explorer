@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, globSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Every board folder gives its page and its datasheet, so each new board is checked with no edit here. The fixture
@@ -12,6 +12,15 @@ const boardIds = (dir: string) =>
     .map((d) => d.name)
     .sort();
 const boards = [...boardIds('boards'), ...boardIds('tests/fixtures/boards')];
+// The list must not shrink silently (a wrong path, a renamed board.json): count the files a second way, name two boards.
+const files = globSync('{boards,tests/fixtures/boards}/*/board.json', { cwd: repo });
+const missing = ['esp32-devkitc-v4', 'zz-test-everything'].filter((id) => !boards.includes(id));
+if (missing.length > 0 || boards.length !== files.length) {
+  throw new Error(
+    `quality.spec page list is wrong: ${boards.length} boards listed, ${files.length} board.json files found, ` +
+      `missing ${missing.join(', ') || 'none'}`,
+  );
+}
 const pages = [
   '/',
   '/families/esp32/',
