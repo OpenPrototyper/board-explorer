@@ -1745,6 +1745,22 @@
       "source": "wiki-main",
       "locator": "Section 'Questions', heading 'The UART of the onboard debugger cannot be used', second item (nano-20k.md line 199; same text on the rendered page)",
       "quote": "IF the actual baudrate is always four times the set baudrate or the UART continuously outputs garbled characters. try update to the latest firmware and try again."
+    },
+    {
+      "id": "F177",
+      "claim": "The microSD slot J7 is on the bottom side at the USB-C end of the board, the end where the USB-C socket J1 sits; the HDMI socket J3 is at the other end.",
+      "value": "J7 layer B, footprint anchor x 133.125 mm; J1 anchor x 129.68 (layer F); J3 anchor x 174.2 (layer F); board edges x 126.288 to 180.380. tools/positions/ibom.py --top left: J7 pad-area centre (-22.472, 1.262), face bottom, nearest edge -x, the USB end (J1 pad-area centre x -24.529; board half-length 27.021).",
+      "source": "ibom-3921",
+      "locator": "Decoded footprints J7, J1 and J3 (bbox.pos, layer) and edges_bbox, iBOM sheet coordinates in mm (x grows toward the HDMI end); site coordinates from tools/positions/ibom.py --top left",
+      "quote": "\"edges_bbox\": {\"minx\": 126.288046, \"miny\": 87.086027, \"maxx\": 180.380019, \"maxy\": 109.69} ... {\"ref\": \"J1\", \"bbox\": {\"pos\": [129.68, 98.36], ...}, \"layer\": \"F\"} ... {\"ref\": \"J7\", \"bbox\": {\"pos\": [133.125, 99.775], ...}, \"layer\": \"B\"} ... {\"ref\": \"J3\", \"bbox\": {\"pos\": [174.2, 98.3], ...}, \"layer\": \"F\"}"
+    },
+    {
+      "id": "F178",
+      "claim": "In Sipeed's 3D file the microSD slot's body has its only opening at the USB-C end: a cut through the body shows a gap about 1 mm high that enters from the end nearest the USB-C socket and runs about 2.7 mm in, with solid material over the rest of the body.",
+      "value": "Body solid x 0.899 to 12.299, y 4.150 to 16.100, z -0.890 to 0.560 (11.40 x 11.95 x 1.45 mm), the solid tools/positions/step.py reports as '97'. Cut at y = 10.13: empty from z -0.71 to 0.14 for x 0.90 to about 3.56, solid from there to x 12.30; the cut at y = 7.74 is the same. The USB-C body is centred at x 2.16 and the HDMI body at x 50.46 (F156), so low x is the USB end.",
+      "source": "step-3921",
+      "locator": "Tang_Nano_20K_3921.step, the one solid in the microSD slot's place, read with OCP: point-in-solid test on a 60 x 12 grid in the x-z plane at y = 10.13 and y = 7.74 (STEP axes, board bottom face at z = 0, columns 0.19 mm wide from x 0.90)",
+      "quote": "solid #149 bbox x 0.899..12.299 y 4.150..16.100 z -0.890..0.560 size 11.40 x 11.95 x 1.45 ... slice at y = 10.13 ... 0.26 .....####################################################### ... 0.14 ..............############################################## ... -0.71 ..............############################################## ... -0.83 .......#####################################################"
     }
   ],
   "conflictsBetweenSources": [

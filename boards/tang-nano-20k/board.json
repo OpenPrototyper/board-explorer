@@ -1,0 +1,621 @@
+{
+  "id": "tang-nano-20k",
+  "name": "Tang Nano 20K",
+  "maker": "sipeed",
+  "families": ["fpga"],
+  "kind": "fpga",
+  "variant": "Board revision v3921 (v3922 has the same circuit)",
+  "summary": "A small FPGA board with a Gowin GW2AR-18 chip, whose logic you design yourself. One USB-C cable powers it, programs it and gives you a serial port, and HDMI, an LCD connector, a microSD slot and an audio amplifier are on board.",
+  "aliases": ["Sipeed Tang Nano 20K", "TangNano 20K", "Tang Nano 20K FPGA", "Nano 20K", "GW2AR-18 board", "GW2AR-LV18QN88C8/I7 board"],
+  "facts": [
+    { "label": "GW2AR-18 FPGA", "src": ["wiki-main", "gowin-ds226"] },
+    { "label": "20,736 logic cells", "src": ["wiki-main", "gowin-ds226"] },
+    { "label": "3.3 V logic", "src": ["pin-diagram", "schematic-3921"] },
+    { "label": "64 Mbit SDRAM", "src": ["wiki-main", "gowin-ds226"] },
+    { "label": "USB-C", "src": ["datasheet-v13"] },
+    { "label": "40 header holes", "src": ["datasheet-v13", "schematic-3921"] }
+  ],
+  "cardFacts": ["GW2AR-18 FPGA", "3.3 V logic", "HDMI, LCD and microSD"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [],
+    "shape": [],
+    "core": "Gowin GW2AR-18",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B2333", "silk": "#E9EDF5", "pad": "#D4AF37" },
+  "size": { "x": 54.04, "z": 22.55, "t": 1.6 },
+  "outline": { "type": "rounded-rect", "radius": 2.54 },
+  "headers": [
+    {
+      "id": "j6",
+      "label": "J6",
+      "title": "Left row, header J6",
+      "axis": "x",
+      "origin": { "x": -24.414, "z": 10.152 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        { "id": "j6-1", "name": "IOT40A", "printed": "73", "code": "73", "type": "I/O", "category": "digital", "functions": ["HSPI_DIN2"], "note": "Free on this revision: nothing else on the board is wired to it, though Sipeed's datasheet labels it HSPI_DIN2. {schematic-3921} {datasheet-v13}", "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "datasheet-v13"] },
+        { "id": "j6-2", "name": "IOT34B", "printed": "74", "code": "74", "type": "I/O", "category": "digital", "functions": ["HSPI_DIN3"], "note": "Free on this revision: nothing else on the board is wired to it, though Sipeed's datasheet labels it HSPI_DIN3. {schematic-3921} {datasheet-v13}", "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "datasheet-v13"] },
+        {
+          "id": "j6-3", "name": "IOT34A", "printed": "75", "code": "75", "type": "I/O", "category": "digital",
+          "functions": ["HSPI_DIR"],
+          "warning": { "level": "careful", "text": "Wired to the debugger chip's boot pin, the UPDATE button and a 10 kΩ pull-down, so a high level here as the board powers up starts the debugger chip in download mode. {schematic-3921} {bl616-datasheet}" },
+          "note": "Part of the debugger chip's SPI link (a serial link with its own clock line) to the FPGA. Revision v3923 takes the boot pin off this line. {schematic-3921} {schematic-3923}",
+          "sharedWith": ["debugger", "update-button"],
+          "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "datasheet-v13", "bl616-datasheet", "schematic-3923"]
+        },
+        { "id": "j6-4", "name": "IOT4B", "printed": "85", "code": "85", "type": "I/O", "category": "digital", "functions": ["SDIO_D1"], "warning": { "level": "careful", "text": "Also wired to the microSD slot's DAT1 line, with a 10 kΩ pull-up to 3.3 V. {schematic-3921}" }, "sharedWith": ["microsd"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-5", "name": "IOT30A", "printed": "77", "code": "77", "type": "I/O", "category": "digital", "functions": ["LCD_CLK", "GCLKT_1"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's clock line (CLK). {schematic-3921}" }, "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-6", "name": "IOL47A", "printed": "15", "code": "15", "type": "I/O", "category": "digital", "functions": ["LED0", "LPLL2_T_fb"], "warning": { "level": "careful", "text": "Also wired to LED0, which lights when this pin is low. {schematic-3921}" }, "sharedWith": ["leds"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-7", "name": "IOL47B", "printed": "16", "code": "16", "type": "I/O", "category": "digital", "functions": ["LED1", "LPLL2_C_fb"], "warning": { "level": "careful", "text": "Also wired to LED1, which lights when this pin is low. {schematic-3921}" }, "sharedWith": ["leds"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-8", "name": "IOB8A", "printed": "27", "code": "27", "type": "I/O", "category": "digital", "functions": ["LCD_B7"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's B7 line. {schematic-3921}" }, "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-9", "name": "IOB8B", "printed": "28", "code": "28", "type": "I/O", "category": "digital", "functions": ["LCD_B6"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's B6 line. {schematic-3921}" }, "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        {
+          "id": "j6-10", "name": "IOB6A", "printed": "26", "code": "25", "type": "I/O", "category": "digital",
+          "functions": ["LCD_HS"],
+          "warning": { "level": "careful", "text": "Sipeed's documents disagree on whether this position is FPGA pin 25 or 26. Check with a multimeter before relying on it. {schematic-3921} {ibom-3921}" },
+          "note": "The schematic makes it pin 25, wired to the LCD connector's HSYNC and, through 100 Ω, to the HDMI CEC line with its 27 kΩ pull-up. The board prints 26 here. {schematic-3921} {ibom-3921}",
+          "sharedWith": ["lcd-connector", "hdmi"],
+          "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "assembly-3921", "example-repo"]
+        },
+        {
+          "id": "j6-11", "name": "IOB6B", "printed": "25", "code": "26", "type": "I/O", "category": "digital",
+          "functions": ["LCD_VS"],
+          "warning": { "level": "careful", "text": "Sipeed's documents disagree on whether this position is FPGA pin 25 or 26. Check with a multimeter before relying on it. {schematic-3921} {ibom-3921}" },
+          "note": "The schematic makes it pin 26, wired to the LCD connector's VSYNC, held low by a 5.1 kΩ pull-down, and through 2.2 kΩ to the HDMI hot-plug line (HPD). The board prints 25 here. {schematic-3921} {ibom-3921}",
+          "sharedWith": ["lcd-connector", "hdmi"],
+          "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "assembly-3921", "example-repo"]
+        },
+        { "id": "j6-12", "name": "IOB14A", "printed": "29", "code": "29", "type": "I/O", "category": "digital", "functions": ["LCD_B5"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's B5 line. {schematic-3921}" }, "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-13", "name": "IOB14B", "printed": "30", "code": "30", "type": "I/O", "category": "digital", "functions": ["LCD_B4"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's B4 line. {schematic-3921}" }, "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "gowin-ug115", "ibom-3921", "example-repo"] },
+        { "id": "j6-14", "name": "IOB18A", "printed": "31", "code": "31", "type": "I/O", "category": "digital", "functions": ["LCD_B3"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's B3 line. {schematic-3921}" }, "note": "Sipeed's pin diagram names it IOB29A. Gowin's pin list says IOB18A. {pin-diagram} {gowin-ug115}", "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "gowin-ug115", "ibom-3921", "example-repo"] },
+        { "id": "j6-15", "name": "IOL49A", "printed": "17", "code": "17", "type": "I/O", "category": "digital", "functions": ["LED2", "DS2_CLK"], "warning": { "level": "careful", "text": "Also wired to LED2, which lights when this pin is low, and to the LCD connector's YU line. {schematic-3921}" }, "sharedWith": ["leds", "lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-16", "name": "IOL51B", "printed": "20", "code": "20", "type": "I/O", "category": "digital", "functions": ["LED5", "DS2_CMD"], "warning": { "level": "careful", "text": "Also wired to LED5, which lights when this pin is low, and to the LCD connector's XL line. {schematic-3921}" }, "sharedWith": ["leds", "lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-17", "name": "IOL51A", "printed": "19", "code": "19", "type": "I/O", "category": "digital", "functions": ["LED4", "DS2_DATA"], "warning": { "level": "careful", "text": "Also wired to LED4, which lights when this pin is low, and to the LCD connector's YD line. {schematic-3921}" }, "sharedWith": ["leds", "lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-18", "name": "IOL49B", "printed": "18", "code": "18", "type": "I/O", "category": "digital", "functions": ["LED3", "DS2_ATTN"], "warning": { "level": "careful", "text": "Also wired to LED3, which lights when this pin is low, and to the LCD connector's XR line. {schematic-3921}" }, "sharedWith": ["leds", "lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j6-19", "name": "3V3", "type": "P", "category": "power", "functions": ["3.3 V supply", "DS2_3V3"], "note": "3.3 V out, from the board's DC-DC converter. {schematic-3921}", "sharedWith": ["dc-dc"], "src": ["schematic-3921", "pin-diagram", "ibom-3921"] },
+        { "id": "j6-20", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground", "DS2_GND"], "src": ["schematic-3921", "pin-diagram", "ibom-3921"] }
+      ]
+    },
+    {
+      "id": "j5",
+      "label": "J5",
+      "title": "Right row, header J5",
+      "axis": "x",
+      "origin": { "x": -24.414, "z": -10.168 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        { "id": "j5-1", "name": "5V", "type": "P", "category": "power", "functions": ["5 V supply"], "note": "The 5 V from USB-C, after the fuse {schematic-3921}. Sipeed does not say whether the board may be powered through this pin.", "sharedWith": ["usb-c"], "src": ["schematic-3921", "pin-diagram", "ibom-3921"] },
+        { "id": "j5-2", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["schematic-3921", "pin-diagram", "ibom-3921"] },
+        { "id": "j5-3", "name": "IOT30B", "printed": "76", "code": "76", "type": "I/O", "category": "digital", "functions": ["HSPI_DAT", "GCLKC_1"], "warning": { "level": "careful", "text": "Also wired to the debugger chip, as part of its SPI link to the FPGA. {schematic-3921}" }, "sharedWith": ["debugger"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "datasheet-v13"] },
+        { "id": "j5-4", "name": "IOT27A", "printed": "80", "code": "80", "type": "I/O", "category": "digital", "functions": ["SDIO_D2", "GCLKT_0"], "warning": { "level": "careful", "text": "Also wired to the microSD slot's DAT2 line, with a 10 kΩ pull-up to 3.3 V. {schematic-3921}" }, "sharedWith": ["microsd"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j5-5", "name": "IOB42B", "printed": "42", "code": "42", "type": "I/O", "category": "digital", "functions": ["LCD_R3"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's R3 line. {schematic-3921}" }, "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "gowin-ug115", "ibom-3921", "example-repo"] },
+        { "id": "j5-6", "name": "IOB43A", "printed": "41", "code": "41", "type": "I/O", "category": "digital", "functions": ["LCD_R4"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's R4 line. {schematic-3921}" }, "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "gowin-ug115", "ibom-3921", "example-repo"] },
+        {
+          "id": "j5-7", "name": "IOR36A", "printed": "56", "code": "56", "type": "I/O", "category": "digital",
+          "functions": ["I2S_BCLK", "SO/D1"],
+          "warning": { "level": "careful", "text": "Also wired to the audio amplifier's bit clock input (BCLK). {schematic-3921}" },
+          "note": "Also an FPGA configuration pin. Sipeed's audio example, which uses it, turns on the SSPI dual-purpose option in its project settings. {gowin-ug115-xlsx} {example-repo}",
+          "sharedWith": ["audio-amp"],
+          "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"]
+        },
+        {
+          "id": "j5-8", "name": "IOR38A", "printed": "54", "code": "54", "type": "I/O", "category": "digital",
+          "functions": ["I2S_DIN", "DIN/CLKHOLD_N"],
+          "warning": { "level": "careful", "text": "Also wired to the audio amplifier's data input (DIN). {schematic-3921}" },
+          "note": "Also an FPGA configuration pin. Sipeed's audio example, which uses it, turns on the SSPI dual-purpose option in its project settings. {gowin-ug115-xlsx} {example-repo}",
+          "sharedWith": ["audio-amp"],
+          "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"]
+        },
+        { "id": "j5-9", "name": "IOR45A", "printed": "51", "code": "51", "type": "I/O", "category": "digital", "functions": ["PA_EN", "RPLL2_T_in"], "warning": { "level": "careful", "text": "Also wired to the audio amplifier's SD_MODE input, and holding it low switches the amplifier off. {schematic-3921} {max98357-datasheet}" }, "sharedWith": ["audio-amp"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo", "max98357-datasheet"] },
+        { "id": "j5-10", "name": "IOR49B", "printed": "48", "code": "48", "type": "I/O", "category": "digital", "functions": ["LCD_DE"], "warning": { "level": "careful", "text": "Also wired to the LCD connector's DE line. {schematic-3921}" }, "sharedWith": ["lcd-connector"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        {
+          "id": "j5-11", "name": "IOR36B", "printed": "55", "code": "55", "type": "I/O", "category": "digital",
+          "functions": ["I2S_LRCK", "SSPI_CS_N/D0"],
+          "warning": { "level": "careful", "text": "Also wired to the audio amplifier's word select input (LRCLK). {schematic-3921}" },
+          "note": "Also an FPGA configuration pin. Sipeed's audio example, which uses it, turns on the SSPI dual-purpose option in its project settings. {gowin-ug115-xlsx} {example-repo}",
+          "sharedWith": ["audio-amp"],
+          "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"]
+        },
+        { "id": "j5-12", "name": "IOR49A", "printed": "49", "code": "49", "type": "I/O", "category": "digital", "functions": ["LCD_BL"], "warning": { "level": "careful", "text": "Also wired to the enable input of the LCD backlight driver, with a 27 kΩ pull-up to 3.3 V. {schematic-3921}" }, "sharedWith": ["backlight-driver"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921"] },
+        { "id": "j5-13", "name": "IOT4A", "printed": "86", "code": "86", "type": "I/O", "category": "digital", "functions": ["HSPI_CSN"], "warning": { "level": "careful", "text": "Also wired to the debugger chip, as part of its SPI link to the FPGA. {schematic-3921}" }, "sharedWith": ["debugger"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "datasheet-v13"] },
+        { "id": "j5-14", "name": "IOT27B", "printed": "79", "code": "79", "type": "I/O", "category": "digital", "functions": ["2812_DIN", "GCLKC_0"], "warning": { "level": "careful", "text": "Also wired to the RGB LED's data input through 100 Ω, with a 5.1 kΩ pull-down. {schematic-3921}" }, "sharedWith": ["rgb-led"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j5-15", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground", "DS2_GND"], "src": ["schematic-3921", "pin-diagram", "ibom-3921"] },
+        { "id": "j5-16", "name": "3V3", "type": "P", "category": "power", "functions": ["3.3 V supply", "DS2_3V3"], "note": "3.3 V out, from the board's DC-DC converter. {schematic-3921}", "sharedWith": ["dc-dc"], "src": ["schematic-3921", "pin-diagram", "ibom-3921"] },
+        { "id": "j5-17", "name": "IOT40B", "printed": "72", "code": "72", "type": "I/O", "category": "digital", "functions": ["HSPI_DIN1", "DS2_ATTN"], "note": "Free on this revision: nothing else on the board is wired to it, though Sipeed's datasheet labels it HSPI_DIN1. {schematic-3921} {datasheet-v13}", "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "datasheet-v13"] },
+        { "id": "j5-18", "name": "IOT44A", "printed": "71", "code": "71", "type": "I/O", "category": "digital", "functions": ["HSPI_DIN0", "DS2_DATA"], "note": "Free on this revision: nothing else on the board is wired to it, though Sipeed's datasheet labels it HSPI_DIN0. {schematic-3921} {datasheet-v13}", "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "datasheet-v13"] },
+        { "id": "j5-19", "name": "IOR38B", "printed": "53", "code": "53", "type": "I/O", "category": "digital", "functions": ["EDID_CLK", "DS2_CMD", "DOUT/WE_N"], "warning": { "level": "careful", "text": "Also the HDMI socket's display-data clock (DDC SCL), through a level shifter, with a 2.2 kΩ pull-up to 3.3 V. {schematic-3921}" }, "note": "Also an FPGA configuration pin. Sipeed's NES example, which uses it for a second joystick, turns on the SSPI dual-purpose option in its project settings. {gowin-ug115-xlsx} {example-repo}", "sharedWith": ["hdmi"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] },
+        { "id": "j5-20", "name": "IOR39A", "printed": "52", "code": "52", "type": "I/O", "category": "digital", "functions": ["EDID_DAT", "DS2_CLK", "SCLK"], "warning": { "level": "careful", "text": "Also the HDMI socket's display-data line (DDC SDA), through a level shifter, with a 2.2 kΩ pull-up to 3.3 V. {schematic-3921}" }, "note": "Also an FPGA configuration pin. Sipeed's NES example, which uses it for a second joystick, turns on the SSPI dual-purpose option in its project settings. {gowin-ug115-xlsx} {example-repo}", "sharedWith": ["hdmi"], "src": ["schematic-3921", "pin-diagram", "gowin-ug115-xlsx", "ibom-3921", "example-repo"] }
+      ]
+    }
+  ],
+  "pinIntro": "Positions are counted from the USB end. Each I/O pin is named by its FPGA IO name as in Sipeed's pin diagram and Gowin's pin list, and for pin 31, where the two differ, by Gowin's {pin-diagram} {gowin-ug115-xlsx}. The board prints each I/O pin's FPGA pin number beside its hole on the underside, and that number is what goes in a Gowin constraint file: `IO_LOC \"leds[0]\" 15;` puts LED0 on pin 15 {ibom-3921} {example-repo}. The exception is J6 positions 10 and 11, where the printed numbers and Sipeed's schematic disagree {ibom-3921} {schematic-3921}. A name after a slash in Gowin's list, such as GCLKT_1 or SCLK, is an extra function, and the pin is ordinary I/O while that function is unused {gowin-ug115-xlsx}. Function labels starting DS2_ are Sipeed's joystick labels {pin-diagram}. Many pins also have a pull-up or pull-down on the board: a resistor that holds the line high or low when nothing drives it {schematic-3921}. Gowin's I/O pins are, by default, inputs with a weak pull-up {gowin-ds226}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Every header I/O pin runs at 3.3 V {pin-diagram} {schematic-3921}. The FPGA takes at most 3.75 V on an I/O pin {gowin-ds226}, and Sipeed warns that a pin driven above its rated voltage is damaged for good {datasheet-v13}. A 5 V signal is above that limit, so a 5 V sensor or an Uno needs a level shifter (a small adapter that changes 5 V signals to 3.3 V) between it and this board {gowin-ds226}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "five-volt-pin",
+      "title": "The 5V pin is two holes from a signal pin",
+      "text": "J5 position 1 carries the 5 V from USB-C, after the fuse, and position 3, two holes along, is an I/O pin {schematic-3921}. Keep 5 V wires away from the I/O pins. Power the board through USB-C, since Sipeed does not say whether it may be powered through the 5V pin {datasheet-v13}.",
+      "badge": "power",
+      "pins": ["j5-1", "j5-3"]
+    },
+    {
+      "id": "boot-pin",
+      "title": "J6 position 3 is the debugger chip's boot pin",
+      "text": "On this revision FPGA pin 75 is wired to the debugger chip's boot pin, the same line as the UPDATE button {schematic-3921}. The debugger chip reads that pin as it starts, and high makes it start in download mode instead of running its firmware {bl616-datasheet}. Leave position 3 unconnected or low while you plug the board in. Revision v3923 no longer joins the two {schematic-3923}.",
+      "badge": "careful",
+      "pins": ["j6-3"]
+    },
+    {
+      "id": "pins-25-26",
+      "title": "J6 positions 10 and 11 may be swapped",
+      "text": "Sipeed's schematic and pin diagram put FPGA pin 25 at position 10 and pin 26 at position 11 {schematic-3921} {pin-diagram}. The board's own printing says 26 and then 25 {ibom-3921} {assembly-3921}. This page follows the schematic. Sipeed's documents disagree on whether each position is FPGA pin 25 or 26, so check with a multimeter before relying on it.",
+      "badge": "careful",
+      "pins": ["j6-10", "j6-11"]
+    },
+    {
+      "id": "shared-pins",
+      "title": "Most header pins are wired to parts on the board",
+      "text": "Sipeed's datasheet calls all 34 I/O pins free {datasheet-v13}, but only four reach the header alone: 71, 72, 73 and 74 {schematic-3921}. The others are also wired to the LEDs, the microSD slot, the LCD connector, the LCD backlight driver, HDMI, the audio amplifier, the RGB LED or the debugger chip, often with a pull-up or pull-down {schematic-3921}. Read a pin's pop-up before you wire to it.",
+      "badge": "careful",
+      "pins": ["j6-3", "j6-4", "j6-5", "j6-6", "j6-7", "j6-8", "j6-9", "j6-10", "j6-11", "j6-12", "j6-13", "j6-14", "j6-15", "j6-16", "j6-17", "j6-18", "j5-3", "j5-4", "j5-5", "j5-6", "j5-7", "j5-8", "j5-9", "j5-10", "j5-11", "j5-12", "j5-13", "j5-14", "j5-19", "j5-20"]
+    },
+    {
+      "id": "programming",
+      "title": "Close the serial port before programming",
+      "text": "The FPGA cannot be programmed while the USB serial port is open {example-repo}. Loading a design into SRAM, memory inside the FPGA, is for trying it: the design is lost at power-off, so write it to the flash chip to keep it {wiki-led}.",
+      "badge": "note",
+      "badgeLabel": "Programming"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Voltage on any I/O pin", "min": "−0.5", "max": "3.75", "unit": "V", "src": ["gowin-ds226"], "note": "Overshoot to −2 V, or to 2 V above the input high maximum, is allowed for less than 20 ns." },
+      { "parameter": "FPGA bank supply (VCCO) and auxiliary supply (VCCX)", "min": "−0.5", "max": "3.75", "unit": "V", "src": ["gowin-ds226", "schematic-3921"], "note": "On this board VCCX and banks 0, 1, 2, 3, 6 and 7 run from the 3.3 V supply that the 3V3 pins carry. Banks 4 and 5 have their own 3.3 V regulators." },
+      { "parameter": "FPGA storage temperature", "min": "−65", "max": "150", "unit": "°C", "src": ["gowin-ds226"] }
+    ],
+    "recommended": [
+      { "parameter": "USB-C supply", "min": "4.5", "typ": "5", "max": "5.5", "unit": "V", "src": ["datasheet-v13"], "note": "Given as 5 V ±10 %." },
+      { "parameter": "Current the USB supply must be able to give", "min": "0.5", "unit": "A", "src": ["datasheet-v13"] },
+      { "parameter": "FPGA bank supply for 3.3 V I/O (LVCMOS33)", "min": "3.135", "typ": "3.3", "max": "3.6", "unit": "V", "src": ["gowin-ds226", "schematic-3921"], "note": "The board supplies every bank with 3.3 V." },
+      { "parameter": "Voltage a pin reads as high", "min": "2.0", "max": "3.6", "unit": "V", "src": ["gowin-ds226", "example-repo"], "note": "For LVCMOS33, the I/O standard Sipeed's examples use." },
+      { "parameter": "Voltage a pin reads as low", "min": "−0.3", "max": "0.8", "unit": "V", "src": ["gowin-ds226"], "note": "For LVCMOS33." },
+      { "parameter": "Current you can draw from the 3V3 and 5V pins", "unit": "mA", "src": ["datasheet-v13", "schematic-3921"], "note": "Not specified by Sipeed." },
+      { "parameter": "Air temperature around the board", "min": "0", "max": "65", "unit": "°C", "src": ["datasheet-v13"], "note": "Sipeed gives the board's own temperature rise as under 30 K." }
+    ],
+    "drive": [
+      { "parameter": "Current from one I/O pin", "unit": "mA", "src": ["datasheet-v13", "gowin-ds226"], "note": "Not specified by Sipeed or Gowin. The drive settings below are settings, not limits." },
+      { "parameter": "Drive setting of a 3.3 V output (LVCMOS33)", "min": "4", "max": "24", "unit": "mA", "src": ["gowin-ds226", "datasheet-v13"], "note": "Settings of 4, 8, 12, 16 or 24 mA. Sipeed's datasheet lists 4, 8, 16 and 24." },
+      { "parameter": "Total current of all I/O pins in one bank", "max": "8 × n", "unit": "mA", "src": ["gowin-ds226"], "note": "n is the number of I/O pins the bank brings out of the chip. Current out of and into the pins both count." }
+    ],
+    "driveNote": "Gowin gives drive settings and a total for each bank, not a maximum current for one pin. A pin's setting goes in its constraint line, as `DRIVE=8` in Sipeed's examples. {gowin-ds226} {example-repo}",
+    "note": "Power the board through USB-C {datasheet-v13}. Sipeed does not say whether it may be powered through the 5V pin."
+  },
+  "features": [
+    "Gowin GW2AR-18 FPGA with 20,736 LUT4 logic cells (small lookup tables that your logic is built from) and 15,552 flip-flops (each stores one bit) {wiki-main} {gowin-ds226}",
+    "64 Mbit of 32-bit SDR SDRAM inside the FPGA package and 828 Kbit of block SRAM, both memory your design can use, plus 48 multipliers and 2 PLLs (circuits that make new clock frequencies from an incoming clock) {wiki-main} {gowin-ds226}",
+    "64 Mbit flash chip keeps your design when the power is off {wiki-main}",
+    "27 MHz oscillator on FPGA pin 4, and three more clocks from an MS5351 clock generator on pins 10, 11 and 13 {schematic-3921} {wiki-unbox}",
+    "BL616 debugger chip on USB-C: programming over JTAG (the standard port for programming and testing chips), a USB serial port, and a USB link to the FPGA over SPI (a serial link with its own clock line) {wiki-main}",
+    "HDMI socket, 40-pin RGB LCD connector, microSD slot and MAX98357A audio amplifier with speaker pads {wiki-main} {schematic-3921}",
+    "6 orange LEDs, 1 WS2812 RGB LED and 2 user buttons {wiki-main} {schematic-3921}",
+    "40 header positions: two rows of 20 bare holes, 2.54 mm pitch, rows 20.32 mm apart {datasheet-v13} {dimension-drawing} {ibom-3921}",
+    "Circuit board 54.04 × 22.55 × 1.6 mm, with no mounting holes {wiki-main} {step-3921} {ibom-3921}"
+  ],
+  "parts": [
+    {
+      "id": "fpga",
+      "name": "GW2AR-18 FPGA",
+      "partNumber": "GW2AR-LV18-QN88C8/I7",
+      "summary": "The chip you design for: a Gowin GW2AR-18 with 20,736 LUT4 logic cells (small lookup tables that your logic is built from), 15,552 flip-flops (each stores one bit) and 64 Mbit of SDRAM memory in the same package. {wiki-main} {gowin-ds226}",
+      "body": [
+        "An FPGA (field-programmable gate array) is a chip whose logic you design yourself. Gowin's tools turn your design into a bitstream, the file that sets up the chip, and the debugger chip loads it over USB. {wiki-main} {wiki-led}",
+        "In Gowin's IDE choose GW2AR-LV18QN88C8/I7. Sipeed notes that the device version is GW2AR-18C. {wiki-led}",
+        "Loading into SRAM is for trying a design, and it is lost at power-off. Writing to the flash chip keeps it. {wiki-led}"
+      ],
+      "facts": [
+        ["Logic", "20,736 LUT4, 15,552 flip-flops {wiki-main} {gowin-ds226}"],
+        ["Memory", "828 Kbit block SRAM, 64 Mbit SDR SDRAM in the package {wiki-main} {gowin-ds226}"],
+        ["Clocks", "2 PLLs, which make new clock frequencies; 27 MHz in on pin 4 {wiki-main} {schematic-3921}"],
+        ["Core voltage", "1.0 V {gowin-ds226}"],
+        ["Package", "QN88, 10 × 10 mm {ibom-3921}"]
+      ],
+      "shapes": [{ "kind": "chip", "x": -13.41, "z": -0.88, "w": 10.31, "d": 10.31, "h": 1.41, "rot": 0, "label": "GW2AR-18" }],
+      "src": ["wiki-main", "gowin-ds226", "wiki-led", "schematic-3921", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "debugger",
+      "name": "BL616 debugger chip",
+      "partNumber": "BL616C-50-Q2I-QFN40",
+      "summary": "The debugger chip, a BL616, sits between USB-C and the FPGA. It programs the FPGA over JTAG, the standard port for programming and testing chips, gives you a USB serial port, and sets the clock generator. {wiki-main}",
+      "body": [
+        "Your design reaches the serial port on FPGA pins 69 (TX) and 70 (RX), which are not on the header. The FPGA cannot be programmed while that port is open. {example-repo}",
+        "On this revision it also has an SPI link to the FPGA on pins 75, 76, 86 and 13, and pin 75 shares a line with its boot pin {schematic-3921}. Its 40 MHz crystal sits beside it {schematic-3921} {ibom-3921}.",
+        "To update its firmware, hold the UPDATE button while you plug in USB. {wiki-update-debugger}"
+      ],
+      "facts": [
+        ["Serial port", "FPGA pins 69 (TX) and 70 (RX) {example-repo}"],
+        ["Crystal", "40 MHz {schematic-3921}"],
+        ["Package", "QFN40, 5 × 5 mm {ibom-3921}"]
+      ],
+      "pins": ["j6-3", "j5-3", "j5-13"],
+      "shapes": [
+        { "kind": "chip", "x": -2.70, "z": -0.47, "w": 5.0, "d": 5.0, "h": 0.82, "rot": 90, "label": "BL616" },
+        { "kind": "crystal-smd", "x": -0.04, "z": -4.85, "w": 2.0, "d": 1.6, "h": 0.45 }
+      ],
+      "src": ["wiki-main", "example-repo", "schematic-3921", "wiki-update-debugger", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "usb-c",
+      "name": "USB-C socket",
+      "summary": "Power in, and the link to your computer through the debugger chip. {datasheet-v13} {wiki-main}",
+      "body": ["It needs 5 V ±10 % and 0.5 A. The 5 V passes a 6 V 2 A fuse and reaches the 5V pin. {datasheet-v13} {schematic-3921}"],
+      "facts": [
+        ["Power in", "5 V ±10 %, 0.5 A {datasheet-v13}"],
+        ["Fuse", "6 V, 2 A {schematic-3921}"]
+      ],
+      "pins": ["j5-1"],
+      "shapes": [{ "kind": "usb-c", "x": -24.86, "z": -0.03, "w": 7.58, "d": 8.94, "h": 3.3, "rot": 180, "label": "USB-C", "overhang": true }],
+      "src": ["datasheet-v13", "wiki-main", "schematic-3921", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "hdmi",
+      "name": "HDMI socket",
+      "summary": "A full-size HDMI socket {ibom-3921}. Your design makes the video signal itself, on FPGA pins 33 to 40 {schematic-3921} {example-repo}.",
+      "body": [
+        "Those eight pins are also the LCD connector's red and green lines, so HDMI and an LCD cannot be used at the same time. {schematic-3921}",
+        "Its control lines reach the header: CEC and hot-plug detect on J6 positions 10 and 11, and the display-data pair, through a level shifter, on pins 52 and 53. {schematic-3921}"
+      ],
+      "facts": [
+        ["Video pins", "33 to 40, as four differential pairs, each pair carrying one signal on two lines at opposite voltages {example-repo}"],
+        ["Protection", "Two RCLAMP0524P chips on the video lines, which protect them from ESD (discharges of static electricity) {schematic-3921}"]
+      ],
+      "pins": ["j6-10", "j6-11", "j5-19", "j5-20"],
+      "shapes": [{ "kind": "hdmi", "x": 23.59, "z": -0.01, "w": 11.55, "d": 15.0, "h": 6.58, "label": "HDMI", "overhang": true }],
+      "src": ["schematic-3921", "example-repo", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "lcd-connector",
+      "name": "RGB LCD connector",
+      "summary": "A 40-pin flat-cable connector for an RGB LCD screen. {wiki-main} {schematic-3921}",
+      "body": [
+        "It uses many header pins: blue B3 to B7 (31 to 27), red R3 and R4 (42 and 41), the clock (77), DE (48), HSYNC and VSYNC (J6 positions 10 and 11), and pins 17 to 20, which also drive four LEDs. {schematic-3921} {example-repo}",
+        "Push the cable in fully and straight, with its pin 1 at the connector's pin 1, marked 1 on the board. {datasheet-v13} {ibom-3921}",
+        "A separate driver chip powers the screen's backlight, and pin 49 switches it on. {schematic-3921}"
+      ],
+      "facts": [
+        ["Contacts", "40, 0.5 mm pitch {ibom-3921}"],
+        ["Sipeed's example", "`lcd_dclk` 77, `lcd_hs` 25, `lcd_vs` 26, `lcd_de` 48 {example-repo}"]
+      ],
+      "pins": ["j6-5", "j6-8", "j6-9", "j6-10", "j6-11", "j6-12", "j6-13", "j6-14", "j6-15", "j6-16", "j6-17", "j6-18", "j5-5", "j5-6", "j5-10"],
+      "shapes": [{ "kind": "fpc", "x": 4.17, "z": 5.64, "w": 5.9, "d": 23.5, "h": 2.11, "rot": 90, "label": "LCD" }],
+      "src": ["wiki-main", "schematic-3921", "example-repo", "datasheet-v13", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "microsd",
+      "name": "microSD slot",
+      "summary": "A slot for a microSD card on the underside, at the USB end, with its opening facing that end {ibom-3921} {step-3921} {datasheet-v13}. The FPGA reads the card directly, on pins 80 to 85 {schematic-3921}.",
+      "body": [
+        "Two of its lines reach the header: DAT1 on pin 85 and DAT2 on pin 80. Its data and command lines have 10 kΩ pull-ups to 3.3 V. {schematic-3921}",
+        "Sipeed's NES example uses pin 83 for the clock, 82 for the command and 84, 85, 80 and 81 for data 0 to 3. {example-repo}"
+      ],
+      "facts": [
+        ["Card pins", "80 to 85 {schematic-3921} {example-repo}"],
+        ["Side", "Underside {ibom-3921}"]
+      ],
+      "pins": ["j6-4", "j5-4"],
+      "shapes": [{ "kind": "microsd", "face": "bottom", "x": -20.42, "z": 1.17, "w": 11.4, "d": 11.95, "h": 1.45, "rot": 180, "label": "microSD" }],
+      "src": ["datasheet-v13", "schematic-3921", "example-repo", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "flash",
+      "name": "Flash chip",
+      "summary": "A 64 Mbit flash chip that keeps your FPGA design when the power is off. {wiki-main}",
+      "body": [
+        "Sipeed's v3921 files name it only as \"64Mbit Flash\" {ibom-3921}. The v3923 schematic names an XT25F64FWOIGT, a 3.3 V quad-SPI flash chip (one that moves data over four lines at once) in a 6 × 5 mm package {schematic-3923} {xt25f64f-datasheet}.",
+        "The FPGA pins that read it (57 and 59 to 63) do not reach the header. {schematic-3921}"
+      ],
+      "facts": [
+        ["Size", "64 Mbit {wiki-main}"],
+        ["Package", "8 pads, 6 × 5 mm {ibom-3921}"]
+      ],
+      "shapes": [{ "kind": "chip", "x": 5.92, "z": -0.13, "w": 4.9, "d": 6.0, "h": 1.15, "rot": 270, "label": "Flash" }],
+      "src": ["wiki-main", "ibom-3921", "schematic-3923", "xt25f64f-datasheet", "schematic-3921", "step-3921"]
+    },
+    {
+      "id": "leds",
+      "name": "Six LEDs",
+      "summary": "Six orange LEDs on FPGA pins 15 to 20. Each lights when its pin is driven low. {schematic-3921} {wiki-main}",
+      "body": [
+        "Each goes to 3.3 V through 510 Ω. In Sipeed's example, `leds[0]` to `leds[5]` are pins 15 to 20. {schematic-3921} {example-repo}",
+        "Pins 17 to 20 are also lines of the LCD connector. {schematic-3921}"
+      ],
+      "facts": [
+        ["Pins", "LED0 15, LED1 16, LED2 17, LED3 18, LED4 19, LED5 20 {schematic-3921} {example-repo}"],
+        ["Lights when", "Its pin is low {wiki-main} {schematic-3921}"]
+      ],
+      "pins": ["j6-6", "j6-7", "j6-15", "j6-18", "j6-17", "j6-16"],
+      "shapes": [
+        { "kind": "led", "x": -17.37, "z": 7.64, "w": 0.8, "d": 1.6, "h": 0.65, "label": "LED0" },
+        { "kind": "led", "x": -15.91, "z": 7.64, "w": 0.8, "d": 1.6, "h": 0.65, "label": "LED1" },
+        { "kind": "led", "x": -14.44, "z": 7.65, "w": 0.8, "d": 1.6, "h": 0.65, "label": "LED2" },
+        { "kind": "led", "x": -12.96, "z": 7.64, "w": 0.8, "d": 1.6, "h": 0.65, "label": "LED3" },
+        { "kind": "led", "x": -11.50, "z": 7.65, "w": 0.8, "d": 1.6, "h": 0.65, "label": "LED4" },
+        { "kind": "led", "x": -10.04, "z": 7.64, "w": 0.8, "d": 1.6, "h": 0.65, "label": "LED5" }
+      ],
+      "src": ["schematic-3921", "wiki-main", "example-repo", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "rgb-led",
+      "name": "RGB LED",
+      "partNumber": "WS2812B-2020",
+      "summary": "A WS2812 RGB LED, driven from FPGA pin 79. {wiki-main} {example-repo}",
+      "body": ["It runs from 5 V, while its data input comes from a 3.3 V pin through 100 Ω. {schematic-3921}"],
+      "facts": [
+        ["Data pin", "79 {example-repo}"],
+        ["Supply", "5 V {schematic-3921}"]
+      ],
+      "pins": ["j5-14"],
+      "shapes": [{ "kind": "led-rgb", "x": 11.34, "z": -4.99, "w": 2.0, "d": 2.2, "h": 0.89 }],
+      "src": ["wiki-main", "example-repo", "schematic-3921", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "button-s1",
+      "name": "Button S1",
+      "summary": "A user button on FPGA pin 88. It reads high while pressed. {schematic-3921}",
+      "body": ["A 1 kΩ pull-down holds it low when released {schematic-3921}. Sipeed's examples use it as a reset {example-repo}. Pin 88 is also the FPGA's MODE0 input, one of two inputs that select the FPGA's configuration mode, the way it loads its design {gowin-ug115-xlsx}. It is not on the header {schematic-3921}."],
+      "facts": [
+        ["FPGA pin", "88 {schematic-3921} {example-repo}"],
+        ["When pressed", "High {schematic-3921}"]
+      ],
+      "shapes": [{ "kind": "button", "x": -23.83, "z": 7.22, "w": 4.6, "d": 3.2, "h": 2.55, "label": "S1" }],
+      "src": ["schematic-3921", "example-repo", "gowin-ug115-xlsx", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "button-s2",
+      "name": "Button S2",
+      "summary": "A user button on FPGA pin 87. It reads high while pressed. {schematic-3921}",
+      "body": ["A 1 kΩ pull-down holds it low when released {schematic-3921}. Sipeed's HDMI example reads it as a key {example-repo}. Pin 87 is also the FPGA's MODE1 input, the other of the two inputs that select the FPGA's configuration mode {gowin-ug115-xlsx}. It is not on the header {schematic-3921}."],
+      "facts": [
+        ["FPGA pin", "87 {schematic-3921} {example-repo}"],
+        ["When pressed", "High {schematic-3921}"]
+      ],
+      "shapes": [{ "kind": "button", "x": -23.88, "z": -7.19, "w": 4.6, "d": 3.2, "h": 2.55, "label": "S2" }],
+      "src": ["schematic-3921", "example-repo", "gowin-ug115-xlsx", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "update-button",
+      "name": "UPDATE button",
+      "summary": "The debugger chip's button, not one for your design. Hold it while you plug in USB to update the debugger chip's firmware. {wiki-update-debugger}",
+      "body": ["On this revision it sits on the same line as header J6 position 3, FPGA pin 75. {schematic-3921}"],
+      "pins": ["j6-3"],
+      "shapes": [{ "kind": "button", "x": 11.33, "z": -0.46, "w": 2.9, "d": 3.9, "h": 2.05, "label": "UPDATE" }],
+      "src": ["wiki-update-debugger", "schematic-3921", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "audio-amp",
+      "name": "Audio amplifier",
+      "partNumber": "MAX98357AEWL+T",
+      "summary": "A MAX98357A class D amplifier, a kind that works by switching its output on and off very fast {schematic-3921} {max98357-datasheet}. It takes digital audio from the FPGA and drives a speaker on the speaker pads {wiki-main} {schematic-3921}.",
+      "body": [
+        "It uses pins 56 (bit clock), 54 (data), 55 (word select) and 51 (enable), all on header J5. Holding 51 low switches it off. {example-repo} {max98357-datasheet}",
+        "It runs from 5 V. The chip can give 3.2 W into 4 Ω at 5 V, and Sipeed gives no speaker rating for the board. Sipeed calls its audio example a bit loud. {schematic-3921} {max98357-datasheet} {example-repo}"
+      ],
+      "facts": [
+        ["Pins", "51 enable, 54 data, 55 word select, 56 bit clock {example-repo}"],
+        ["Supply", "5 V {schematic-3921}"],
+        ["Package", "9-ball WLP, a wafer-level package: the bare chip with solder balls underneath {max98357-datasheet}"]
+      ],
+      "pins": ["j5-7", "j5-8", "j5-9", "j5-11"],
+      "shapes": [{ "kind": "chip", "x": -6.64, "z": -4.83, "w": 1.35, "d": 1.44, "h": 0.64 }],
+      "src": ["wiki-main", "schematic-3921", "max98357-datasheet", "example-repo", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "speaker-pads",
+      "name": "Speaker pads",
+      "summary": "Two plated pads for a speaker, marked SPK on the underside: SPEAKER_P and SPEAKER_N, the audio amplifier's outputs. {pin-diagram} {ibom-3921} {schematic-3921}",
+      "body": ["Sipeed's parts list names a 2-pin connector here, but the board in Sipeed's photos has bare pads. {ibom-3921} {datasheet-v13}"],
+      "shapes": [
+        { "kind": "pad", "x": -9.01, "z": -7.60, "w": 1.8, "d": 1.1, "h": 0, "label": "SPEAKER_P" },
+        { "kind": "pad", "x": -6.81, "z": -7.60, "w": 1.8, "d": 1.1, "h": 0, "label": "SPEAKER_N" }
+      ],
+      "src": ["pin-diagram", "ibom-3921", "schematic-3921", "datasheet-v13"]
+    },
+    {
+      "id": "clock-generator",
+      "name": "Clock generator",
+      "partNumber": "MS5351M",
+      "summary": "An MS5351M on the underside {schematic-3921} {ibom-3921} {datasheet-v13}. It gives the FPGA three more clocks, on pins 10, 11 and 13, at frequencies the debugger chip sets {schematic-3921} {wiki-unbox}.",
+      "body": [
+        "Set them with the `pll_clk` command in the debugger chip's terminal {wiki-unbox}. Its 25 MHz crystal sits beside it {schematic-3921} {ibom-3921}.",
+        "Pin 13 is also the clock of the debugger chip's SPI link. {schematic-3921}"
+      ],
+      "facts": [
+        ["Outputs", "3, from 2.5 kHz to 200 MHz {ms5351m-datasheet}"],
+        ["FPGA pins", "10, 11, 13 {wiki-unbox} {schematic-3921}"]
+      ],
+      "shapes": [
+        { "kind": "chip-soic", "face": "bottom", "x": -10.71, "z": 1.67, "w": 3.0, "d": 4.9, "h": 1.0, "rot": 90, "label": "MS5351M" },
+        { "kind": "crystal-smd", "face": "bottom", "x": -10.96, "z": -1.48, "w": 1.6, "d": 2.0, "h": 0.45 }
+      ],
+      "src": ["schematic-3921", "wiki-unbox", "ms5351m-datasheet", "ibom-3921", "datasheet-v13", "step-3921"]
+    },
+    {
+      "id": "oscillator",
+      "name": "27 MHz oscillator",
+      "summary": "The FPGA's main clock, on pin 4, which Sipeed's LED example calls `clk` {schematic-3921} {example-repo}. It sits on the underside {ibom-3921} {datasheet-v13}.",
+      "facts": [
+        ["Frequency", "27 MHz {schematic-3921}"],
+        ["FPGA pin", "4 {schematic-3921} {example-repo}"]
+      ],
+      "shapes": [{ "kind": "crystal-smd", "face": "bottom", "x": -10.75, "z": 7.13, "w": 2.0, "d": 1.6, "h": 0.45 }],
+      "src": ["schematic-3921", "example-repo", "ibom-3921", "datasheet-v13", "step-3921"]
+    },
+    {
+      "id": "jtag-pads",
+      "name": "JTAG test points",
+      "summary": "Six pads for your own JTAG debugger, if you want to use one instead of the debugger chip. {wiki-main}",
+      "body": ["TMS, TCK, TDI and TDO sit in a row beside the TANG NANO print. GND and RECONFIG_N sit beside S1. {dimension-drawing} {schematic-3921}"],
+      "facts": [["Signals", "TMS (FPGA pin 5), TCK (6), TDI (7), TDO (8), RECONFIG_N (9), GND {schematic-3921}"]],
+      "shapes": [
+        { "kind": "pad", "x": 2.92, "z": -5.43, "w": 1.0, "d": 1.0, "h": 0, "label": "TMS" },
+        { "kind": "pad", "x": 4.81, "z": -5.41, "w": 1.0, "d": 1.0, "h": 0, "label": "TCK" },
+        { "kind": "pad", "x": 6.84, "z": -5.41, "w": 1.0, "d": 1.0, "h": 0, "label": "TDI" },
+        { "kind": "pad", "x": 8.82, "z": -5.41, "w": 1.0, "d": 1.0, "h": 0, "label": "TDO" },
+        { "kind": "pad", "x": -18.95, "z": 6.88, "w": 1.0, "d": 1.0, "h": 0, "label": "GND" },
+        { "kind": "pad", "x": -18.95, "z": 8.36, "w": 1.0, "d": 1.0, "h": 0, "label": "RECONFIG_N" }
+      ],
+      "src": ["wiki-main", "dimension-drawing", "schematic-3921", "ibom-3921"]
+    },
+    {
+      "id": "dc-dc",
+      "name": "DC-DC converters",
+      "partNumber": "MT3520B",
+      "summary": "Two MT3520B converters on the underside {schematic-3921} {ibom-3921} {datasheet-v13}. They make the 3.3 V and 1.0 V supplies from 5 V {schematic-3921}.",
+      "body": ["The 3.3 V supply also reaches the 3V3 pins {schematic-3921}. Sipeed does not say how much current you can draw from them."],
+      "facts": [["Outputs", "3.3 V from U9, 1.0 V from U10 {schematic-3921}"]],
+      "pins": ["j6-19", "j5-16"],
+      "shapes": [
+        { "kind": "chip-soic", "face": "bottom", "x": 10.12, "z": -3.99, "w": 2.9, "d": 2.8, "h": 1.6, "rot": 90, "label": "3.3 V" },
+        { "kind": "chip-soic", "face": "bottom", "x": 10.13, "z": -0.39, "w": 2.9, "d": 2.8, "h": 1.6, "rot": 90, "label": "1.0 V" }
+      ],
+      "src": ["schematic-3921", "datasheet-v13", "ibom-3921", "step-3921"]
+    },
+    {
+      "id": "ldo",
+      "name": "3.3 V regulators for banks 4 and 5",
+      "partNumber": "ME6211C33",
+      "summary": "Two ME6211C33 regulators on the underside {schematic-3921} {ibom-3921} {datasheet-v13}. Each powers one I/O bank of the FPGA at 3.3 V from 5 V {schematic-3921}.",
+      "body": ["Bank 4 holds pins 41 and 42 on the header, and bank 5 holds pins 25 to 31. {schematic-3921} {gowin-ug115-xlsx}"],
+      "facts": [["Banks", "4 from U4, 5 from U11 {schematic-3921}"]],
+      "shapes": [
+        { "kind": "chip-soic", "face": "bottom", "x": -4.05, "z": -4.02, "w": 2.9, "d": 2.8, "h": 1.6, "rot": 90, "label": "Bank 4" },
+        { "kind": "chip-soic", "face": "bottom", "x": -4.95, "z": 6.46, "w": 2.9, "d": 2.8, "h": 1.6, "rot": 90, "label": "Bank 5" }
+      ],
+      "src": ["schematic-3921", "gowin-ug115-xlsx", "ibom-3921", "datasheet-v13", "step-3921"]
+    },
+    {
+      "id": "backlight-driver",
+      "name": "LCD backlight driver",
+      "partNumber": "LP3320",
+      "summary": "An LP3320 on the underside {schematic-3921} {ibom-3921} {datasheet-v13}. It powers the LCD's backlight from 5 V, and FPGA pin 49 switches it on {schematic-3921}.",
+      "body": ["Its enable input has a 27 kΩ pull-up to 3.3 V. Its output reaches pins 1 and 2 of the LCD connector. {schematic-3921}"],
+      "pins": ["j5-12"],
+      "shapes": [{ "kind": "chip-soic", "face": "bottom", "x": 10.13, "z": 3.21, "w": 2.9, "d": 2.8, "h": 1.6, "rot": 90, "label": "LCD-BL" }],
+      "src": ["schematic-3921", "ibom-3921", "datasheet-v13", "step-3921"]
+    },
+    {
+      "id": "fuse",
+      "name": "Fuse",
+      "summary": "A 6 V 2 A fuse between the USB-C socket and the board's 5 V supply {schematic-3921}. It sits on the underside {ibom-3921}.",
+      "shapes": [{ "kind": "fuse", "face": "bottom", "x": -22.76, "z": -6.17, "w": 2.0, "d": 1.2, "h": 0.5 }],
+      "src": ["schematic-3921", "ibom-3921", "step-3921"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "FPGA pins 25 and 26",
+      "text": "Sipeed's v3921 and v3923 schematics, its pin diagram and the pinout page of its datasheet put FPGA pin 25 at J6 position 10 and pin 26 at position 11 {schematic-3921} {schematic-3923} {pin-diagram} {datasheet-v13}. The board's printing, the v3921 assembly drawing and the photo of a v3921 board in the same datasheet say 26 and then 25 {ibom-3921} {assembly-3921} {datasheet-v13}. This page follows the schematic. Check with a multimeter before relying on either position."
+    },
+    {
+      "topic": "Free I/O pins",
+      "text": "The datasheet says the headers carry 34 free I/O pins {datasheet-v13}. The schematic shows 30 of those 34 also wired to parts on the board, and only 71, 72, 73 and 74 reaching the header alone {schematic-3921}. This page follows the schematic."
+    },
+    {
+      "topic": "IO names of pins 30 and 31",
+      "text": "Sipeed's pin diagram names pin 31 IOB29A, and the schematic names pin 30 IOR14B {pin-diagram} {schematic-3921}. Gowin's own pin list gives IOB18A and IOB14B {gowin-ug115}. This page uses Gowin's names."
+    },
+    {
+      "topic": "Bank of pins 41 and 42",
+      "text": "The pin diagram colours pins 41 and 42 as bank 5 {pin-diagram}. Gowin's pin list and the schematic put them in bank 4 {gowin-ug115} {schematic-3921}. Both banks run at 3.3 V on this board, so the logic level is the same."
+    },
+    {
+      "topic": "FPGA part number",
+      "text": "The schematic and the interactive BOM write GW2AR-LV18-QN88C8/I7 {schematic-3921} {ibom-3921}. The wiki and its LED example write GW2AR-LV18QN88C8/I7, the spelling Gowin's IDE lists {wiki-main} {wiki-led}. This page gives the schematic's spelling as the part number."
+    },
+    {
+      "topic": "Number of extra clocks",
+      "text": "The wiki and the schematic give the MS5351 three clock outputs, on pins 10, 11 and 13 {wiki-unbox} {schematic-3921}. The datasheet says it provides two {datasheet-v13}. This page follows the schematic."
+    },
+    {
+      "topic": "Audio codec",
+      "text": "The datasheet lists a mono audio codec {datasheet-v13}. The schematic shows only the MAX98357A amplifier, with no microphone input {schematic-3921}. This page follows the schematic."
+    },
+    {
+      "topic": "Flash chip",
+      "text": "Sipeed's v3921 files name the flash chip only as \"64Mbit Flash\" {ibom-3921}. The v3923 schematic names an XT25F64FWOIGT {schematic-3923}. This page gives no part number for the v3921 flash chip."
+    },
+    {
+      "topic": "Debugger chip link on v3923",
+      "text": "Sipeed's v3921 schematic names pins 75, 76 and 86 HSPI_DIR, HSPI_DAT and HSPI_CSN, and joins pin 75 to the debugger chip's boot pin (GPIO_2) and the UPDATE button {schematic-3921}. The v3923 schematic names them SPI_MISO, SPI_MOSI and SPI_DIR, puts SPI_DIR on the debugger chip's GPIO_0, and leaves GPIO_2 to the boot pin alone {schematic-3923}. It also renames the nets of pins 71 to 74 (HSPI_D0 to HSPI_D3) and of 52 and 53 (DCD_DAT and DCD_CLK), with the header order unchanged {schematic-3923}. This page models v3921."
+    },
+    {
+      "topic": "Speaker connector",
+      "text": "The interactive BOM and the schematic list a 2-pin connector, J4, for the speaker {ibom-3921} {schematic-3921}. Sipeed's photos show two bare pads with nothing fitted {datasheet-v13}, and its 3D file has no part there {step-3921}. This page draws the pads only."
+    },
+    {
+      "topic": "Header pins",
+      "text": "Sipeed's 3D file draws two 20-pin strips under the board {step-3921}. Sipeed's photos show bare holes, and the interactive BOM leaves both headers out of its parts list {datasheet-v13} {ibom-3921}. This page shows bare holes."
+    },
+    {
+      "topic": "Drive settings",
+      "text": "Gowin lists 4, 8, 12, 16 and 24 mA for 3.3 V outputs {gowin-ds226}. Sipeed's datasheet lists 4, 8, 16 and 24 mA {datasheet-v13}. This page uses Gowin's list."
+    },
+    {
+      "topic": "LiteX board file",
+      "text": "The LiteX board file, written outside Sipeed, swaps pins 75 and 76 between the rows, lists 26 before 25 on J6, swaps the HDMI display-data clock and data (52 and 53) and sets pins 25 and 26 to 1.8 V logic {litex-platform}. Sipeed's schematic puts 75 on J6 and 76 on J5, makes 53 the clock, and runs bank 5 at 3.3 V {schematic-3921}. This page follows Sipeed."
+    },
+    {
+      "topic": "Older pinout pictures",
+      "text": "Datasheet V1.1 shows an older pin order, starting 72, 73, 74 on J6 {datasheet-v11}. Version 1.3 fixed the pinout picture {datasheet-v13}. This page follows the v3921 schematic {schematic-3921}."
+    },
+    {
+      "topic": "LED example page",
+      "text": "Sipeed's LED example page mentions the Primer 20K core board and links that board's schematic {wiki-led}. Its values, 27 MHz on pin 4, match this board's schematic {schematic-3921}, but the linked schematic is for another board."
+    },
+    {
+      "topic": "Board size",
+      "text": "The wiki, the datasheet and the drawing give 54.04 × 22.55 mm {wiki-main} {datasheet-v13} {dimension-drawing}. The interactive BOM's box is 54.09 × 22.60 mm because it counts the width of the edge line {ibom-3921}. This page uses 54.04 × 22.55 mm."
+    }
+  ],
+  "sources": [
+    { "key": "wiki-main", "label": "Tang Nano 20K, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html", "kind": "product-page" },
+    { "key": "wiki-led", "label": "Tang Nano 20K blink LED example, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html", "kind": "user-guide" },
+    { "key": "wiki-unbox", "label": "Tang Nano 20K unboxing, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/unbox.html", "kind": "user-guide" },
+    { "key": "wiki-update-debugger", "label": "Update the on-board debugger, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/en/tang/common-doc/update_debugger.html", "kind": "user-guide" },
+    { "key": "pin-diagram", "label": "Tang Nano 20K pin diagram", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/zh/tang/tang-nano-20k/assets/nano_20k/tang_nano_20k_pinlabel.png", "kind": "pinout" },
+    { "key": "datasheet-v13", "label": "Tang Nano 20K datasheet, version 1.3", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/1_Datasheet/Sipeed%20Tang%20nano%2020K%20Datasheet%20V1.3-en_US.pdf", "kind": "datasheet" },
+    { "key": "datasheet-v11", "label": "Tang Nano 20K datasheet, version 1.1 (for board v3920)", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/1_Datasheet/Sipeed%20Tang%20Nano%2020K%20Datasheet%20V1.1-en_US.pdf", "kind": "datasheet" },
+    { "key": "gowin-ds226", "label": "GW2AR series FPGA data sheet, DS226-2.1.2E", "publisher": "Gowin Semiconductor", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/6_Chip_manual/DS226E-GW2AR%20series%20of%20FPGA%20Products.pdf", "kind": "datasheet" },
+    { "key": "gowin-ug115", "label": "GW2AR-18 pinout, UG115-1.7E (PDF)", "publisher": "Gowin Semiconductor", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/8_Gowin_manual/EN/UG115-1.7E_GW2AR-18%20Pinout.pdf", "kind": "pinout" },
+    { "key": "gowin-ug115-xlsx", "label": "GW2AR-18 pinout, UG115-1.7E (spreadsheet)", "publisher": "Gowin Semiconductor", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/8_Gowin_manual/EN/UG115-1.7E_GW2AR-18%20Pinout.xlsx", "kind": "pinout" },
+    { "key": "bl616-datasheet", "label": "BL616/BL618 datasheet, version 1.0", "publisher": "Bouffalo Lab", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/6_Chip_manual/BL616_BL618_DS_1.0_en.pdf", "kind": "datasheet" },
+    { "key": "max98357-datasheet", "label": "MAX98357A/MAX98357B datasheet", "publisher": "Maxim Integrated", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/6_Chip_manual/MAX98357AETE+T_2021-01-06.PDF", "kind": "datasheet" },
+    { "key": "ms5351m-datasheet", "label": "MS5351M clock generator datasheet (Chinese)", "publisher": "Relmon", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/6_Chip_manual/MS5351M_2020-12-24.PDF", "kind": "datasheet" },
+    { "key": "xt25f64f-datasheet", "label": "XT25F64F SPI NOR flash datasheet, Rev 1.0", "publisher": "XTX Technology", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/6_Chip_manual/XTX_SPI_NOR_XT25F64F_Rev%201.0.pdf", "kind": "datasheet" },
+    { "key": "schematic-3921", "label": "Tang Nano 20K schematic for v3921 and v3922, Rev 1.31", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/v3921_3922/Tang_Nano_20K_3921_Schematics.pdf", "kind": "schematic" },
+    { "key": "schematic-3923", "label": "Tang Nano 20K schematic for v3923, Rev 1.31", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/v3923/Tang_Nano_20K_3923_Schematics.pdf", "kind": "schematic" },
+    { "key": "schematic-readme-3921", "label": "Note on what v3922 changed (readme.txt)", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/2_Schematic/v3921_3922/readme.txt", "kind": "other" },
+    { "key": "dl-version-readme", "label": "Note on where the board revision is printed (readme.txt)", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/3_Bit_number_map/readme.txt", "kind": "other" },
+    { "key": "dimension-drawing", "label": "Tang Nano 20K v3921 dimension drawing", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/4_Dimensional_drawing/v3921/Tang_Nano_20K_3921_Demension.pdf", "kind": "dimensions" },
+    { "key": "ibom-3921", "label": "Tang Nano 20K v3921 interactive BOM", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/3_Bit_number_map/v3921/Tang_Nano_20K_3921_ibom.html", "kind": "other" },
+    { "key": "assembly-3921", "label": "Tang Nano 20K v3921 assembly drawing", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/3_Bit_number_map/v3921/Tang_Nano_20K_3921-Assembly.pdf", "kind": "other" },
+    { "key": "step-3921", "label": "Tang Nano 20K v3921 3D model (STEP in a 7z archive)", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano_20K/5_3D_file/v3921/Tang_Nano_20K_3921_Step.7z", "kind": "other" },
+    { "key": "example-repo", "label": "TangNano-20K-example, Sipeed's example projects", "publisher": "Sipeed", "url": "https://github.com/sipeed/TangNano-20K-example", "kind": "repository" },
+    { "key": "litex-platform", "label": "LiteX board file sipeed_tang_nano_20k.py (not by Sipeed)", "publisher": "LiteX-Hub community", "url": "https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/sipeed_tang_nano_20k.py", "kind": "code" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "This page models board revision v3921, whose number is printed on the underside {dl-version-readme}. v3922 has the same circuit: only the circuit-board supplier and one underside label changed {schematic-readme-3921}. On v3923 the flash chip is named XT25F64FWOIGT and the debugger chip's SPI link is rewired, so pin 75 is no longer the debugger chip's boot pin {schematic-3923}. Positions come from Sipeed's v3921 interactive BOM, and sizes and heights from its v3921 3D model {ibom-3921} {step-3921}."
+}
