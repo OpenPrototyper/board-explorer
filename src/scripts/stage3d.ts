@@ -1,6 +1,7 @@
 import type { ViewerModel } from '../lib/viewer-model';
 import type { Theme, View, ViewerEvents, ViewerHandle } from '../viewer/index';
 import { webglAvailable } from '../viewer/support';
+import { anchorPillsTo, followPop, hidePop, showPop, type Box } from './popup';
 
 declare global {
   interface Window { __bxViewer?: ViewerHandle }
@@ -58,8 +59,10 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     for (const w of watchers) w.disconnect();
     watchers = [];
     clearTimeout(zoomTimer);
+    anchorPillsTo(null);
     const gone = viewer;
     viewer = null;
+    if (gone) hidePop(); // it may point at the model
     try {
       gone?.dispose();
     } catch {
@@ -72,12 +75,36 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     if (testing) delete window.__bxViewer;
   };
 
+  /** A 1 px box at the pin where the model draws it, in viewport pixels; `keys`: the stage's corner if it is out of sight. */
+  const onModel = (id: string, keys = false): Box => {
+    const p = viewer?.project({ pin: id });
+    if (!p || (keys && !p.visible)) {
+      const s = stage.getBoundingClientRect();
+      return { left: s.left, top: s.top, width: 1, height: 1 };
+    }
+    // The viewer's points are canvas pixels; the canvas fills the host.
+    const r = host.getBoundingClientRect();
+    return { left: r.left + p.x, top: r.top + p.y, width: 1, height: 1 };
+  };
+  // The open pop-up came from a tap on the model: it stays until a tap elsewhere, whatever the pointer passes over.
+  let tapped = false;
+
   let zoomHinted = false;
   const events: ViewerEvents = {
-    // Pins and parts on the model are wired to the pop-up, the colour key and the part panel in tasks 8 and 9.
-    onPinHover() {},
-    onPinTap() {},
-    onPartTap() {},
+    // The pop-up asks where the pin is each time it is placed, so it follows the pin when the page scrolls.
+    onPinHover(id) {
+      if (tapped) return;
+      if (id) showPop(id, () => onModel(id));
+      else hidePop({ soon: true }); // a moment to move onto the pop-up and its link
+    },
+    onPinTap(id) {
+      showPop(id, () => onModel(id));
+      tapped = true;
+    },
+    // A tap on a part, the board or empty stage is a tap elsewhere. (Parts get their own panel in task 9.)
+    onPartTap() {
+      hidePop();
+    },
     onInteract() {
       hint?.remove();
     },
@@ -123,11 +150,46 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     viewer?.setLabels(on);
   }, { signal: off.signal });
 
-  // The theme switch (src/scripts/theme.ts) sets data-theme on <html>.
+  // The colour key (src/scripts/focus.ts) lights its pins on the model too. Picking a colour is a touch: the idle turn
+  // stops, so the lit pins hold still to be looked at.
+  const light = (pins: string[] | null): void => {
+    viewer?.setFocus(pins);
+    viewer?.interact();
+  };
+  root.addEventListener('bx:focus', (e) => {
+    const { focus, pins } = (e as CustomEvent<{ focus: string | null; pins: string[] }>).detail;
+    light(focus ? pins : null);
+  }, { signal: off.signal });
+  // A colour picked before the model was drawn, such as by a "Show on board" button that brought the stage on screen.
+  const picked = root.documentElement.dataset.focus;
+  if (picked) light((JSON.parse(root.getElementById('bx-focus')?.textContent || '{}') as Record<string, string[]>)[picked] ?? []);
+
+  // The ring is on the pin whose pop-up is open (src/scripts/popup.ts says which), whatever opened it.
+  root.addEventListener('bx:pop', (e) => {
+    const { pin } = (e as CustomEvent<{ pin: string | null }>).detail;
+    viewer?.setHoverPin(pin);
+    if (pin === null) tapped = false;
+    // A pop-up opened on the model, by pointer or keyboard, is a touch: the turn stops, so the pin stays by its pop-up.
+    else if (stage.dataset.view !== 'top') viewer?.interact();
+  }, { signal: off.signal });
+  // Keyboard: the drawing's pills stay the tab stop in 3D and Underside; a pill's pop-up points at its pin on the model.
+  anchorPillsTo((id) => (stage.dataset.view === 'top' ? null : onModel(id, true)));
+  followPop(); // a pop-up already open on a pill now points at the model
+  // Ctrl or Cmd + wheel zooms the model, moving the pins out from under an open pop-up.
+  host.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) hidePop();
+  }, { signal: off.signal, passive: true });
+
+  // The theme switch (src/scripts/theme.ts) sets data-theme on <html>, as does a light/dark change of the device
+  // while the visitor has not picked a theme.
   const theme = new MutationObserver(() => viewer?.setTheme(themeOf(root)));
   theme.observe(root.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   // The canvas's box changes with the stage, whatever moved it (the page's layout, full screen, a phone's toolbar).
-  const size = new ResizeObserver(() => viewer?.resize());
+  // The camera refits to it, so an open pop-up is placed again.
+  const size = new ResizeObserver(() => {
+    viewer?.resize();
+    followPop();
+  });
   size.observe(host);
   watchers = [theme, size];
 }

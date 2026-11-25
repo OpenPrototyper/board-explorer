@@ -91,6 +91,41 @@ async function onCanvas(page: Page): Promise<{ x: number; y: number }> {
 
 const pressed = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
+/** Where the model draws a pin, in viewport pixels, and whether it is in sight from the camera. */
+async function onModel(page: Page, pin: string): Promise<{ x: number; y: number; visible: boolean }> {
+  return page.evaluate((id) => {
+    const p = window.__bxViewer!.project({ pin: id })!;
+    const r = document.querySelector('#stage .stage-3d')!.getBoundingClientRect();
+    return { x: r.left + p.x, y: r.top + p.y, visible: p.visible };
+  }, pin);
+}
+
+type Rect = { x: number; y: number; width: number; height: number };
+
+/** How far a point is from a box: 0 inside it. */
+const gapTo = (p: { x: number; y: number }, b: Rect): number =>
+  Math.hypot(Math.max(b.x - p.x, 0, p.x - (b.x + b.width)), Math.max(b.y - p.y, 0, p.y - (b.y + b.height)));
+
+/** The box lies wholly inside the viewport. */
+function expectInside(b: Rect | null, viewport: { width: number; height: number }): void {
+  expect(b, 'the pop-up has a box').not.toBeNull();
+  expect(b!.x).toBeGreaterThanOrEqual(0);
+  expect(b!.y).toBeGreaterThanOrEqual(0);
+  expect(b!.x + b!.width).toBeLessThanOrEqual(viewport.width);
+  expect(b!.y + b!.height).toBeLessThanOrEqual(viewport.height);
+}
+
+/** Every pin id of the page's board, from the view model the stage was built from. */
+const pinIds = (page: Page): Promise<string[]> => page.evaluate(() =>
+  (JSON.parse(document.getElementById('bx-model')!.textContent!) as { headers: { pins: { id: string }[] }[] })
+    .headers.flatMap((h) => h.pins.map((p) => p.id)));
+
+/** Each pin's marker opacity on the model: 1 lit, 0.14 faded. */
+const opacities = (page: Page, ids: string[]): Promise<Record<string, number | null>> => page.evaluate((list) =>
+  Object.fromEntries(list.map((id) => [id, window.__bxViewer!.test!.markerOpacity(id)])), ids);
+
+const ringed = (page: Page): Promise<string[]> => page.evaluate(() => window.__bxViewer!.test!.ringed());
+
 /**
  * Presses a view button, then takes the mouse off the stage: left over the stage, it would point at whatever pin of
  * the drawing scrolls under it, and that pin's pop-up would cover the drawing.
@@ -358,7 +393,265 @@ test.describe('on a phone', () => {
     const top = (await stage.boundingBox())!.y;
     await touchDrag(cdp, { x: 195, y: top - 30 }, { x: 195, y: top - 230 });
     await expect.poll(scrollY).toBeGreaterThan(y0 + 50);
+
+    // A smaller phone keeps the rule: at least 15% of the screen's height is page outside the canvas.
+    await page.setViewportSize({ width: 375, height: 667 });
+    const canvas = page.locator('#stage canvas');
+    await expect.poll(async () => (await canvas.boundingBox())!.width).toBeLessThan(box.width);
+    expect((await canvas.boundingBox())!.height, 'page left outside the canvas at 375 x 667').toBeLessThanOrEqual(667 * 0.85);
   });
+
+  test('a tap on a pin of the model shows its pop-up, inside the screen; a tap on empty stage hides it', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await page.locator('#stage').scrollIntoViewIfNeeded();
+    await opened(page);
+    // Labels off: a finger near a label would be moved onto it by the browser's touch adjustment. The tap also leaves
+    // focus on a stage button, which the tap on the pin then takes away, after it has opened the pop-up: that must not
+    // close it.
+    await pressed(page, 'Labels').tap();
+    await page.locator('#stage canvas').evaluate((c) => c.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const p = await onModel(page, 'io34');
+    expect(p.visible).toBe(true);
+    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.tagName, [p.x, p.y])).toBe('CANVAS');
+    await page.touchscreen.tap(p.x, p.y);
+    const pop = page.locator('#bx-pop');
+    await expect(pop).toBeVisible();
+    await expect(pop.locator('.pop-head')).toContainText('IO34');
+    const box = await pop.boundingBox();
+    expectInside(box, page.viewportSize()!);
+    expect(gapTo(p, box!), 'the pop-up leaves the pin in sight').toBeGreaterThanOrEqual(6);
+    expect(await ringed(page)).toEqual(['io34']);
+
+    // Empty stage: just inside the canvas's top left corner, where only the stage colour is.
+    const c = (await page.locator('#stage canvas').boundingBox())!;
+    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.tagName, [c.x + 10, c.y + 10])).toBe('CANVAS');
+    await page.touchscreen.tap(c.x + 10, c.y + 10);
+    await expect(pop).toBeHidden();
+    expect(await ringed(page)).toEqual([]);
+  });
+});
+
+test('the colour key lights the model: Power lights its two pins, fades the rest and stops the idle turn', async ({ page }) => {
+  await page.goto(`${url}?bxtest=1`);
+  await opened(page);
+  const ids = await pinIds(page);
+  expect(ids.length).toBeGreaterThan(30);
+  const looping = () => page.evaluate(() => window.__bxViewer!.test!.looping());
+  const azimuth = () => page.evaluate(() => window.__bxViewer!.test!.azimuth());
+  // The model turns by itself until the visitor touches it or picks a colour.
+  await expect.poll(looping, { timeout: 15_000 }).toBe(true);
+
+  await page.locator('.kbtn[data-focus="power"]').click();
+  const lit = await opacities(page, ids);
+  expect(Object.keys(lit).filter((id) => lit[id] === 1).sort()).toEqual(['3v3', '5v']);
+  expect(Object.values(lit).filter((o) => o !== 1).every((o) => o === 0.14)).toBe(true);
+  // Picking a colour is a touch: the turn stops for good, and the hint goes.
+  await expect.poll(looping, { timeout: 15_000 }).toBe(false);
+  const a = await azimuth();
+  await page.waitForTimeout(600);
+  expect(await azimuth()).toBe(a);
+  await expect(page.locator('#stage .hint')).toHaveCount(0);
+
+  // Pressed again, the key lets go: every pin lit.
+  await page.locator('.kbtn[data-focus="power"]').click();
+  expect(Object.values(await opacities(page, ids)).every((o) => o === 1)).toBe(true);
+});
+
+test('a colour picked before the model is drawn lights it once it is', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 400 });
+  await page.goto(`${url}?bxtest=1`);
+  // "Show on board" in the watch-outs, far below the stage: it picks its pins and brings the stage on screen.
+  const reveal = page.locator('.kbtn[data-reveal][data-focus="watch:one-supply"]');
+  await reveal.scrollIntoViewIfNeeded();
+  await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
+  await reveal.click();
+  await opened(page);
+  const ids = await pinIds(page);
+  await expect.poll(async () => {
+    const o = await opacities(page, ids);
+    return Object.keys(o).filter((id) => o[id] === 1).sort();
+  }).toEqual(['3v3', '5v']);
+});
+
+test.describe('pin pop-ups on the model, with the model still', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 320, height: 700 }]) {
+    test(`pointing at a pin shows its pop-up beside it, wholly inside a ${viewport.width} px screen`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`${url}?bxtest=1`);
+      await page.locator('#stage').scrollIntoViewIfNeeded();
+      await opened(page);
+      // Labels off, so nothing but the model is under the pointer.
+      await pressed(page, 'Labels').click();
+      await page.locator('#stage canvas').evaluate((c) => c.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const p = await onModel(page, 'io34');
+      expect(p.visible).toBe(true);
+      expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.tagName, [p.x, p.y])).toBe('CANVAS');
+      await expect(page.locator('#stage .hint')).toHaveCount(1);
+      await page.mouse.move(p.x, p.y);
+      const pop = page.locator('#bx-pop');
+      await expect(pop).toBeVisible();
+      await expect(pop.locator('.pop-head')).toContainText('IO34');
+      await expect(pop.getByRole('link', { name: 'See it in the list' })).toHaveAttribute('href', '#pin-io34');
+      const box = await pop.boundingBox();
+      expectInside(box, viewport);
+      expect(gapTo(p, box!), 'the pop-up leaves the pin in sight').toBeGreaterThanOrEqual(6);
+      expect(await ringed(page)).toEqual(['io34']);
+      // Pointing at a pin is a touch: the hint goes (and the idle turn would stop).
+      await expect(page.locator('#stage .hint')).toHaveCount(0);
+
+      // Off the pin, onto empty stage: the pop-up and the ring go.
+      const c = (await page.locator('#stage canvas').boundingBox())!;
+      await page.mouse.move(c.x + 10, c.y + 10, { steps: 4 });
+      await expect(pop).toBeHidden();
+      expect(await ringed(page)).toEqual([]);
+    });
+  }
+
+  test('the mouse can go from the pin onto its pop-up and use the link', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await pressed(page, 'Labels').click();
+    const p = await onModel(page, 'io34');
+    await page.mouse.move(p.x, p.y);
+    const pop = page.locator('#bx-pop');
+    await expect(pop).toBeVisible();
+    const link = pop.getByRole('link', { name: 'See it in the list' });
+    const l = (await link.boundingBox())!;
+    await page.mouse.move(l.x + 20, l.y + l.height / 2, { steps: 8 });
+    await page.waitForTimeout(400); // longer than the pop-up's grace before it hides
+    await expect(pop).toBeVisible();
+    await link.click();
+    await expect(page).toHaveURL(/#pin-io34$/);
+  });
+
+  test('in 3D, Tab into the stage then ArrowDown shows the second pin\'s pop-up, pointing at that pin on the model', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await pressed(page, 'Full screen').focus();
+    await page.keyboard.press('Tab');
+    const pop = page.locator('#bx-pop');
+    await expect(page.locator('#stage svg .pill.pn[data-pin="3v3"]')).toBeFocused();
+    await expect(pop.locator('.pop-head')).toContainText('3V3');
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('#stage svg .pill.pn[data-pin="en"]')).toBeFocused();
+    await expect(page.locator('#stage')).toHaveAttribute('data-view', '3d');
+    await expect(pop).toBeVisible();
+    await expect(pop.locator('.pop-head')).toContainText('EN');
+    expect(await ringed(page)).toEqual(['en']);
+    // Beside the pin where the model shows it, or by the stage's top left corner where it does not.
+    await expect.poll(async () => {
+      const p = await onModel(page, 'en');
+      const s = (await page.locator('#stage').boundingBox())!;
+      const at = p.visible ? p : { x: s.x, y: s.y };
+      const g = gapTo(at, (await pop.boundingBox())!);
+      return g >= 6 && g <= 12;
+    }).toBe(true);
+    expectInside(await pop.boundingBox(), page.viewportSize()!);
+    await page.keyboard.press('Escape');
+    await expect(pop).toBeHidden();
+    expect(await ringed(page)).toEqual([]);
+  });
+
+  test('a pill whose pin is out of sight from the camera has its pop-up by the stage\'s top left corner', async ({ page }) => {
+    await page.goto('/boards/zz-test-everything/?bxtest=1');
+    await opened(page);
+    // The stage's corner well on screen, so the pop-up can sit right beside it.
+    await page.locator('#stage').evaluate((s) => window.scrollBy(0, s.getBoundingClientRect().top - 100));
+    const p = await onModel(page, 'tp-1');
+    expect(p.visible, 'a test pad under the board, seen from above').toBe(false);
+    await page.locator('#stage svg .pill.pn[data-pin="tp-1"]').focus();
+    const pop = page.locator('#bx-pop');
+    await expect(pop).toBeVisible();
+    await expect(page.locator('#stage')).toHaveAttribute('data-view', '3d');
+    await expect.poll(async () => {
+      const s = (await page.locator('#stage').boundingBox())!;
+      const g = gapTo({ x: s.x, y: s.y }, (await pop.boundingBox())!);
+      return g >= 6 && g <= 12;
+    }).toBe(true);
+    expectInside(await pop.boundingBox(), page.viewportSize()!);
+    expect(await ringed(page)).toEqual(['tp-1']);
+  });
+});
+
+test('a throw while the model mounts leaves nothing behind: no canvas, no WebGL context, no listener', async ({ page }) => {
+  const errors = errorsOf(page);
+  const warnings: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'warning') warnings.push(m.text()); });
+  await page.addInitScript(() => {
+    const w = window as unknown as { __contexts: WebGLRenderingContext[]; __live: Set<unknown[]> };
+    // Every WebGL context made on a canvas in the page (the support check's own canvas is never in the page).
+    w.__contexts = [];
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: unknown[]) {
+      const ctx = (getContext as (...a: unknown[]) => unknown).apply(this, args);
+      if (ctx && this.isConnected && /webgl/.test(String(args[0]))) w.__contexts.push(ctx as WebGLRenderingContext);
+      return ctx;
+    } as typeof getContext;
+    // Every listener the viewer or three.js adds and has not removed (told apart by the script it comes from).
+    w.__live = new Set();
+    const ours = () => /\/(viewer|three)\.[\w-]+\.js/.test(new Error().stack ?? '');
+    const capture = (o: unknown) => (typeof o === 'boolean' ? o : !!(o as { capture?: boolean } | undefined)?.capture);
+    const add = EventTarget.prototype.addEventListener;
+    const remove = EventTarget.prototype.removeEventListener;
+    EventTarget.prototype.addEventListener = function (this: EventTarget, type: string, fn: unknown, o?: unknown) {
+      if (ours()) w.__live.add([this, type, fn, capture(o)]);
+      return add.call(this, type, fn as EventListener, o as AddEventListenerOptions);
+    };
+    EventTarget.prototype.removeEventListener = function (this: EventTarget, type: string, fn: unknown, o?: unknown) {
+      for (const e of w.__live) if (e[0] === this && e[1] === type && e[2] === fn && e[3] === capture(o)) w.__live.delete(e);
+      return remove.call(this, type, fn as EventListener, o as EventListenerOptions);
+    };
+    // The mount throws late, once the renderer, the controls, the labels and the listeners are all made: the viewer
+    // asks for the screen's pixel density last.
+    const matchMedia = window.matchMedia.bind(window);
+    window.matchMedia = (q: string) => {
+      if (q.includes('resolution')) throw new Error('test: the mount fails here');
+      return matchMedia(q);
+    };
+  });
+  await page.goto(url);
+  await expect.poll(() => warnings.some((t) => t.includes('could not be drawn')), { timeout: 30_000 }).toBe(true);
+  await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
+  await expect(page.locator('#stage canvas')).toHaveCount(0);
+  expect(await seen(page.locator('#stage svg .pill.pn').first())).toBe(true);
+  const left = await page.evaluate(() => {
+    const w = window as unknown as { __contexts: WebGLRenderingContext[]; __live: Set<[EventTarget, string]> };
+    return {
+      contexts: w.__contexts.length,
+      lost: w.__contexts.every((c) => c.isContextLost()),
+      // Listeners on a canvas or a label that has left the page go with it; any other would outlive the viewer.
+      listeners: [...w.__live].filter(([t]) => !(t instanceof Node) || t.isConnected).map(([t, type]) => `${t.constructor.name} ${type}`),
+    };
+  });
+  expect(left.contexts, 'the viewer made a context before it threw').toBeGreaterThan(0);
+  expect(left.lost, 'every context it made is let go').toBe(true);
+  expect(left.listeners).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('with no theme picked, a light/dark flip of the device repaints the page and the model; a picked theme stays', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(`${url}?bxtest=1`);
+  await opened(page);
+  const html = page.locator('html');
+  const background = () => page.evaluate(() => window.__bxViewer!.test!.background());
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  expect(await background()).toBe('#e3e9f1');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect.poll(background).toBe('#16233b');
+
+  // The visitor picks light: the device's next flip changes nothing.
+  await page.locator('.site-header [data-theme-switch]').click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await expect.poll(background).toBe('#e3e9f1');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForTimeout(200);
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  expect(await background()).toBe('#e3e9f1');
 });
 
 for (const board of ['esp32-devkitc-v4', 'zz-test-everything']) {

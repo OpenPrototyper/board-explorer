@@ -25,9 +25,18 @@ export function initTheme(): void {
       if (text) text.textContent = label(t);
     });
   };
+  let picked = false;
+  const stored = (): string | null => {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch {
+      return null;
+    }
+  };
   buttons.forEach((b) =>
     b.addEventListener('click', () => {
       const t = nextTheme(resolveTheme(root.dataset.theme ?? null, false));
+      picked = true;
       root.dataset.theme = t;
       try {
         localStorage.setItem(THEME_KEY, t);
@@ -37,5 +46,14 @@ export function initTheme(): void {
       paint();
     }),
   );
+  // Nothing picked: the head script followed the device when the page loaded, and this follows it when it changes
+  // (a phone going dark at sunset). Everything that reads the theme, the 3D stage too, follows data-theme.
+  const device = matchMedia('(prefers-color-scheme: dark)');
+  device.addEventListener('change', () => {
+    if (picked) return;
+    const t = resolveTheme(stored(), device.matches);
+    if (root.dataset.theme !== t) root.dataset.theme = t;
+    paint();
+  });
   paint();
 }

@@ -31,6 +31,24 @@ describe('placePop', () => {
     const at = placePop({ left: 140, top: 700, width: 20, height: 20 }, pop, { width: 320, height: 740 });
     expect(at.top).toBe(532);
   });
+  it('never covers a pin on the 3D model (a 1 px target) where there is room beside, below or above it', () => {
+    for (const view of [{ width: 320, height: 700 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+      const size = { width: Math.min(280, view.width - 16), height: 230 };
+      for (let x = 0; x < view.width; x += 7) {
+        for (let y = 0; y < view.height; y += 11) {
+          const at = placePop({ left: x, top: y, width: 1, height: 1 }, size, view);
+          expect(at.left).toBeGreaterThanOrEqual(8);
+          expect(at.top).toBeGreaterThanOrEqual(8);
+          expect(at.left + size.width).toBeLessThanOrEqual(view.width - 8);
+          expect(at.top + size.height).toBeLessThanOrEqual(view.height - 8);
+          const room = x + 9 + size.width <= view.width - 8 || x - 8 - size.width >= 8
+            || y + 9 + size.height <= view.height - 8 || y - 8 - size.height >= 8;
+          const covers = x + 1 > at.left && x < at.left + size.width && y + 1 > at.top && y < at.top + size.height;
+          if (room) expect(covers, `${view.width}x${view.height} at ${x},${y}`).toBe(false);
+        }
+      }
+    }
+  });
   it('clamps vertically at the top and bottom edges', () => {
     expect(placePop({ left: 40, top: 4, width: 20, height: 20 }, pop, view).top).toBe(8);
     expect(placePop({ left: 40, top: 780, width: 20, height: 20 }, pop, view).top).toBe(632);

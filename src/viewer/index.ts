@@ -30,6 +30,11 @@ export interface ViewerHandle {
   /** Where a pin or part is drawn, in CSS pixels inside the canvas; `visible` when it faces the camera, unhidden, on screen. */
   project(id: { pin: string } | { part: string }): { x: number; y: number; visible: boolean } | null;
   resize(): void;
+  /**
+   * Counts as the visitor's first touch, as a drag or a tap on the model does: the idle turn stops for good and
+   * `onInteract` fires (once). The stage calls it when the visitor picks a colour or opens a pin's pop-up.
+   */
+  interact(): void;
   /** Removes the canvas, labels and listeners, and frees every geometry, material and texture. */
   dispose(): void;
   /** Test hooks, present only when mounted with `testHooks`. */
@@ -56,6 +61,10 @@ export interface ViewerTest {
   looping(): boolean;
   /** The opacity a pin's marker is drawn with: 1 when lit, 0.14 when out of focus. */
   markerOpacity(pinId: string): number | null;
+  /** The pins that wear a highlight ring now, sorted. */
+  ringed(): string[];
+  /** The stage colour behind the model, `#rrggbb`. */
+  background(): string;
 }
 
 export interface ViewerEvents {
@@ -81,17 +90,49 @@ const MAX_GLOW = 8;
 /** The overview fits the model at every angle of the idle turn, sampled this many times round. */
 const TURN_SAMPLES = 24;
 
+type Opts = { reducedMotion?: boolean; testHooks?: boolean };
+
 /**
  * `reducedMotion`: no idle turn, no glide after a drag, every camera move instant. Given, it stays as given; left out,
  * it follows the page's `prefers-reduced-motion` and changes when that does.
+ *
+ * A throw while mounting leaves nothing behind: whatever was already made (the canvas, the renderer and its WebGL
+ * context, the labels, the listeners and observers, a frame asked for) is undone before the throw is passed on.
  */
-export function mountViewer(
-  canvasHost: HTMLElement,
-  model: ViewerModel,
-  theme: Theme,
-  events: ViewerEvents,
-  opts: { reducedMotion?: boolean; testHooks?: boolean } = {},
-): ViewerHandle {
+export function mountViewer(canvasHost: HTMLElement, model: ViewerModel, theme: Theme, events: ViewerEvents, opts: Opts = {}): ViewerHandle {
+  const undo: (() => void)[] = [];
+  try {
+    return build(undo, canvasHost, model, theme, events, opts);
+  } catch (e) {
+    try {
+      unwind(undo);
+    } catch {
+      /* the mount's own throw is the one to pass on */
+    }
+    throw e;
+  }
+}
+
+/**
+ * Runs the undo steps, newest first: each thing set up is taken down before what it was built on. A step that throws
+ * does not keep the others from running; the first such throw is passed on at the end.
+ */
+function unwind(undo: (() => void)[]): void {
+  let failed = false;
+  let first: unknown;
+  for (const step of undo.splice(0).reverse()) {
+    try {
+      step();
+    } catch (e) {
+      if (!failed) first = e;
+      failed = true;
+    }
+  }
+  if (failed) throw first;
+}
+
+/** Sets the viewer up, adding to `undo`, as it goes, how to take down each thing it has just made. */
+function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel, theme: Theme, events: ViewerEvents, opts: Opts): ViewerHandle {
   const motion = opts.reducedMotion === undefined ? matchMedia('(prefers-reduced-motion: reduce)') : null;
   let reduced = opts.reducedMotion ?? motion!.matches;
   const m = makeMaterials(model.appearance, theme);
@@ -100,6 +141,15 @@ export function mountViewer(
   const centre = a.box.getCenter(new THREE.Vector3());
   const t = model.size.t;
 
+  let disposed = false;
+  let raf = 0;
+  let memoryAtDispose: { geometries: number; textures: number } | null = null;
+  // Last of all: no frame drawn after this, and nothing arriving later (the fonts' promise) asks for one.
+  undo.push(() => {
+    disposed = true;
+    cancelAnimationFrame(raf);
+  });
+
   const restorePosition = getComputedStyle(canvasHost).position === 'static';
   if (restorePosition) canvasHost.style.position = 'relative';
   const canvas = document.createElement('canvas');
@@ -107,11 +157,25 @@ export function mountViewer(
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', `3D model of ${model.name}`);
   canvasHost.append(canvas);
+  undo.push(() => {
+    canvas.remove();
+    if (restorePosition) canvasHost.style.position = '';
+  });
 
   const { renderer, scene, environment } = makeStage(canvas, theme, sphere);
   scene.add(a.root);
+  undo.push(() => {
+    disposeTree(scene);
+    m.dispose();
+    environment.dispose();
+    memoryAtDispose = { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures };
+    renderer.dispose();
+    // Let the context go now: browsers allow only a few at once, and a removed canvas keeps its own until collected.
+    if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
+  });
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 1000);
   const controls = makeControls(camera, canvas, sphere);
+  undo.push(() => controls.dispose());
   controls.target.copy(centre);
   controls.enableDamping = !reduced;
   const shaped = model.parts.filter((p) => a.parts.has(p.id));
@@ -119,6 +183,7 @@ export function mountViewer(
     interact();
     events.onPartTap(id);
   });
+  undo.push(() => labels.dispose());
   const partPins = new Map(model.parts.map((p) => [p.id, p.pins]));
   // Each marker's own material, kept while it wears its faded copy.
   const lit = new Map<THREE.Mesh, THREE.Material>();
@@ -137,12 +202,9 @@ export function mountViewer(
   let pointerPin: string | null = null;
   let labelsOn = true;
   let flight: { from: Pose; to: Pose; t0: number; ms: number } | null = null;
-  let disposed = false;
   let onScreen = true;
-  let raf = 0;
   let last = 0;
   let pendingHover: { x: number; y: number } | null = null;
-  let memoryAtDispose: { geometries: number; textures: number } | null = null;
 
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
@@ -368,17 +430,20 @@ export function mountViewer(
       else events.onPartTap(hit && 'part' in hit ? hit.part : null);
     },
   });
+  undo.push(stopPointer);
   const io = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((entries) => {
     onScreen = entries.some((e) => e.isIntersecting);
     last = 0;
     invalidate();
   });
   io?.observe(canvas);
+  undo.push(() => io?.disconnect());
   const onVisibility = () => {
     last = 0;
     invalidate();
   };
   document.addEventListener('visibilitychange', onVisibility);
+  undo.push(() => document.removeEventListener('visibilitychange', onVisibility));
   // Labels and printed text drawn before the web fonts loaded are redrawn by their textures; draw again then.
   const onFonts = () => {
     if (disposed) return;
@@ -386,6 +451,7 @@ export function mountViewer(
     invalidate();
   };
   document.fonts?.addEventListener('loadingdone', onFonts);
+  undo.push(() => document.fonts?.removeEventListener('loadingdone', onFonts));
   document.fonts?.ready.then(onFonts, () => {});
   // A plain wheel scrolls the page past the model; only Ctrl or Cmd + wheel (a trackpad pinch sends Ctrl) reaches
   // OrbitControls on the canvas and zooms. Stopped here, on the way down, it never gets there, and the page scrolls.
@@ -395,10 +461,12 @@ export function mountViewer(
     if (e.target === canvas) events.onWheelScroll?.();
   };
   canvasHost.addEventListener('wheel', onWheel, { capture: true });
+  undo.push(() => canvasHost.removeEventListener('wheel', onWheel, { capture: true }));
   const onLost = () => {
     if (!disposed) events.onContextLost?.();
   };
   canvas.addEventListener('webglcontextlost', onLost);
+  undo.push(() => canvas.removeEventListener('webglcontextlost', onLost));
   // Reduced motion, when it follows the page: a move under way ends where it was going, and the glide stops.
   const onMotion = () => {
     reduced = motion!.matches;
@@ -411,6 +479,7 @@ export function mountViewer(
     invalidate();
   };
   motion?.addEventListener('change', onMotion);
+  undo.push(() => motion?.removeEventListener('change', onMotion));
   // The pixel ratio changes when the window moves to another screen, often with no resize to say so.
   let density: MediaQueryList | null = null;
   const onDensity = () => {
@@ -420,6 +489,7 @@ export function mountViewer(
     density.addEventListener('change', onDensity);
     handle.resize();
   };
+  undo.push(() => density?.removeEventListener('change', onDensity));
 
   /* ---------- the handle ---------- */
 
@@ -498,29 +568,13 @@ export function mountViewer(
       labels.measure();
       invalidate();
     },
+    interact,
     dispose() {
       if (disposed) return;
       disposed = true;
       cancelAnimationFrame(raf);
-      stopPointer();
-      controls.dispose();
-      io?.disconnect();
-      document.removeEventListener('visibilitychange', onVisibility);
-      document.fonts?.removeEventListener('loadingdone', onFonts);
-      canvasHost.removeEventListener('wheel', onWheel, { capture: true });
-      canvas.removeEventListener('webglcontextlost', onLost);
-      motion?.removeEventListener('change', onMotion);
-      density?.removeEventListener('change', onDensity);
-      labels.dispose();
-      disposeTree(scene);
-      m.dispose();
-      environment.dispose();
-      memoryAtDispose = { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures };
-      renderer.dispose();
-      // Let the context go now: browsers allow only a few at once, and a removed canvas keeps its own until collected.
-      if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
-      canvas.remove();
-      if (restorePosition) canvasHost.style.position = '';
+      // Listeners and observers, the labels, the controls, then the GPU's share and the canvas (the undo steps above).
+      unwind(undo);
     },
   };
 
@@ -537,6 +591,8 @@ export function mountViewer(
           const p = a.pins.get(id);
           return p ? (p.marker.material as THREE.Material).opacity : null;
         },
+        ringed: () => [...a.pins].filter(([, p]) => p.ring.visible).map(([id]) => id).sort(),
+        background: () => `#${(scene.background as THREE.Color).getHexString()}`,
       } satisfies ViewerTest,
     });
   }

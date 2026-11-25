@@ -168,6 +168,18 @@ export interface Stage {
  */
 export function makeStage(canvas: HTMLCanvasElement, theme: Theme, sphere: THREE.Sphere): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  try {
+    return { renderer, ...dress(renderer, theme, sphere) };
+  } catch (e) {
+    // The renderer holds a WebGL context, and a browser allows only a few at once: let it go before passing the throw on.
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw e;
+  }
+}
+
+/** The renderer's settings, and the scene with its environment and lights. */
+function dress(renderer: THREE.WebGLRenderer, theme: Theme, sphere: THREE.Sphere): Omit<Stage, 'renderer'> {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -199,5 +211,5 @@ export function makeStage(canvas: HTMLCanvasElement, theme: Theme, sphere: THREE
   fill.position.copy(FILL_FROM).multiplyScalar(3 * R).add(sphere.center);
   fill.target.position.copy(sphere.center);
   scene.add(key, key.target, fill, fill.target);
-  return { renderer, scene, environment };
+  return { scene, environment };
 }

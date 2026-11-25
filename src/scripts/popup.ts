@@ -1,7 +1,8 @@
 import type { PinPop } from '../lib/pins';
 import { leaveFullscreen } from './fullscreen';
 
-interface Box { left: number; top: number; width: number; height: number }
+/** A box in viewport pixels. */
+export interface Box { left: number; top: number; width: number; height: number }
 interface Size { width: number; height: number }
 
 const MARGIN = 8;
@@ -114,23 +115,59 @@ export function fillPop(pop: HTMLElement, data: PinPop, tone: string, careful: b
 }
 
 /** Shows the filled pop-up next to `anchor`, inside the viewport. */
-export function showPop(pop: HTMLElement, anchor: Element): void {
+function placeAt(pop: HTMLElement, anchor: Box): void {
   pop.hidden = false;
   pop.style.left = '0px';
   pop.style.top = '0px';
   const view = { width: document.documentElement.clientWidth, height: window.innerHeight };
-  const r = anchor.getBoundingClientRect();
-  const at = placePop(
-    { left: r.left, top: r.top, width: r.width, height: r.height },
-    { width: pop.offsetWidth, height: pop.offsetHeight },
-    view,
-  );
+  const at = placePop(anchor, { width: pop.offsetWidth, height: pop.offsetHeight }, view);
   pop.style.left = `${Math.round(at.left)}px`;
   pop.style.top = `${Math.round(at.top)}px`;
 }
 
+const boxOf = (el: Element): Box => {
+  const r = el.getBoundingClientRect();
+  return { left: r.left, top: r.top, width: r.width, height: r.height };
+};
+
+/** The page's pop-up, once `initPopups` has set it up: what the exported functions below drive. */
+let current: { show(pinId: string, at: () => Box): void; hide(soon: boolean): void; follow(): void } | null = null;
+/** Where a pin's pop-up points instead of at the drawing's own pill or pad; null for the drawing. */
+let pinAnchor: ((pinId: string) => Box | null) | null = null;
+
+/**
+ * Opens a pin's pop-up (the same content as from its pill) beside `anchor`, in viewport pixels, such as a 1 px box
+ * at the pin on the 3D model. Given a function, the pop-up asks it again whenever the page scrolls or resizes, so it
+ * follows the pin.
+ */
+export function showPop(pinId: string, anchor: Box | (() => Box)): void {
+  current?.show(pinId, typeof anchor === 'function' ? anchor : () => anchor);
+}
+
+/** Closes the pop-up; `soon`: after the short grace a pointer gets to move onto it. */
+export function hidePop(opts: { soon?: boolean } = {}): void {
+  current?.hide(opts.soon ?? false);
+}
+
+/** Places the open pop-up again, after something moved its pin without a scroll or resize of the page. */
+export function followPop(): void {
+  current?.follow();
+}
+
+/**
+ * While the stage shows its pins elsewhere (the 3D model), a pill that takes focus has its pop-up point where
+ * `fn` says; `fn` returns null where the drawing's own pill is the place. `null` turns it off.
+ */
+export function anchorPillsTo(fn: ((pinId: string) => Box | null) | null): void {
+  pinAnchor = fn;
+}
+
 const PIN = '.pn[data-pin]';
 
+/**
+ * The pin pop-up of the stage's drawing. It tells the page which pin's pop-up is open with a `bx:pop` event on
+ * `root`, detail `{ pin }` (null once it closes).
+ */
 export function initPopups(root: Document = document): void {
   const stage = root.getElementById('stage');
   const data = root.getElementById('bx-pins');
@@ -148,8 +185,10 @@ export function initPopups(root: Document = document): void {
   const rowOf = (id: string): HTMLElement | null => root.getElementById(`pin-${id}`);
   const rowHref = (id: string): string => (rowOf(id) ? `#pin-${id}` : `/boards/${stage.dataset.board}/#pin-${id}`);
   const inFull = (): boolean => root.documentElement.classList.contains('bx-full');
+  const tell = (pin: string | null): void => { root.dispatchEvent(new CustomEvent('bx:pop', { detail: { pin } })); };
 
-  let open: { id: string; anchor: Element } | null = null;
+  // `from`: the drawing's pill or pad it was opened from, if it was; `at`: where it points now.
+  let open: { id: string; from: Element | null; at: () => Box } | null = null;
   let timer: number | undefined;
   let overPop = false;
   let moving = false; // true while this script moves focus itself, so the focus handler stays out of it
@@ -157,26 +196,35 @@ export function initPopups(root: Document = document): void {
   const hide = (): void => {
     clearTimeout(timer);
     pop.hidden = true;
-    open?.anchor.closest('.pill')?.removeAttribute('aria-describedby');
+    const was = open;
     open = null;
+    was?.from?.closest('.pill')?.removeAttribute('aria-describedby');
+    if (was) tell(null);
   };
   const hideSoon = (): void => {
     clearTimeout(timer);
     timer = window.setTimeout(() => { if (!overPop) hide(); }, 160);
   };
-  const show = (anchor: Element): void => {
+  /** Opens pin `id`'s pop-up, filled with `tone` and `careful` as its pill or pad wears them. */
+  const openPop = (id: string, from: Element | null, tone: string, careful: boolean, at: () => Box): void => {
     clearTimeout(timer);
-    const id = (anchor as HTMLElement | SVGElement).dataset.pin!;
     const info = pins[id];
     if (!info) { hide(); return; }
-    if (open?.id !== id || open.anchor !== anchor) {
-      open?.anchor.closest('.pill')?.removeAttribute('aria-describedby');
-      const tone = [...anchor.classList].find((c) => /^c-/.test(c)) ?? 'c-control';
-      fillPop(pop, info, tone, anchor.classList.contains('w-careful'), rowHref(id));
-      open = { id, anchor };
-      anchor.closest('.pill')?.setAttribute('aria-describedby', 'bx-pop');
+    const was = open;
+    if (was?.id !== id || was.from !== from) {
+      was?.from?.closest('.pill')?.removeAttribute('aria-describedby');
+      fillPop(pop, info, tone, careful, rowHref(id));
+      from?.closest('.pill')?.setAttribute('aria-describedby', 'bx-pop');
     }
-    showPop(pop, anchor);
+    open = { id, from, at };
+    placeAt(pop, at());
+    if (was?.id !== id) tell(id);
+  };
+  const toneOf = (el: Element | undefined): string => (el ? [...el.classList].find((c) => /^c-/.test(c)) : undefined) ?? 'c-control';
+  // A pill or pad of the drawing; it points at itself unless the pins are shown elsewhere.
+  const show = (anchor: Element): void => {
+    const id = (anchor as HTMLElement | SVGElement).dataset.pin!;
+    openPop(id, anchor, toneOf(anchor), anchor.classList.contains('w-careful'), () => pinAnchor?.(id) ?? boxOf(anchor));
   };
   // The pop-up is fixed to the viewport, so it is placed again when the pin moves under it.
   let frame = 0;
@@ -184,8 +232,17 @@ export function initPopups(root: Document = document): void {
     if (open === null || pop.hidden || frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (open !== null && !pop.hidden) showPop(pop, open.anchor);
+      if (open !== null && !pop.hidden) placeAt(pop, open.at());
     });
+  };
+  current = {
+    // Filled as the pin's pill is: its key colour, and the Careful ring.
+    show(id, at) {
+      const pill = pillOf(id);
+      openPop(id, null, toneOf(pill), !!pill?.classList.contains('w-careful'), at);
+    },
+    hide: (soon) => (soon ? hideSoon() : hide()),
+    follow,
   };
   window.addEventListener('scroll', follow, { capture: true, passive: true });
   window.addEventListener('resize', follow);
@@ -267,6 +324,11 @@ export function initPopups(root: Document = document): void {
     follow(); // focus() scrolls the pill into view after this event, so place the pop-up again then
   });
   stage.addEventListener('focusout', (e) => {
+    // Only focus leaving a pill (or the pop-up, which is in the stage in full screen) closes it. A stage button that
+    // loses focus has nothing to do with it: on touch, a tap on the model moves focus off the last button tapped
+    // only after the tap has opened a pin's pop-up.
+    const from = e.target as Node;
+    if (!(from instanceof Element && from.matches(`.pill${PIN}`)) && !pop.contains(from)) return;
     const to = e.relatedTarget as Node | null;
     const toPill = to instanceof Element && stage.contains(to) && to.matches('.pill');
     if (moving || overPop || toPill || (to && pop.contains(to))) return;
