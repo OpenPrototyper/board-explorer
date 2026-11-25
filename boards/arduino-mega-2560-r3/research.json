@@ -84,6 +84,15 @@
       "resolved": true,
       "linkNote": "HTTP 200, 11951 bytes, opened 2026-11-24. Raw file cited because GitHub blob pages refuse scripted requests (recipe pitfall 14). Header: GNU Lesser General Public License 2.1 or later."
     },
+    "wiring-analog-c": {
+      "label": "ArduinoCore-avr cores/arduino/wiring_analog.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/wiring_analog.c",
+      "kind": "code",
+      "covers": "What analogWrite() changes on a PWM pin, including timer 5's pins 44 to 46",
+      "resolved": true,
+      "linkNote": "HTTP 200, 7637 bytes, opened 2026-11-25 by the builder in fix round 1. Raw file cited because GitHub blob pages refuse scripted requests (recipe pitfall 14). Header: GNU Lesser General Public License 2.1 or later."
+    },
     "atmega2560-datasheet": {
       "label": "ATmega640/V-1280/V-1281/V-2560/V-2561/V datasheet, Atmel-2549 (2549Q-AVR-02/2014)",
       "publisher": "Microchip (Atmel)",
@@ -200,6 +209,15 @@
       "covers": "Which 16-bit timers the Servo library takes on the ATmega2560 and in what order, how many servos each timer drives, and the timer mode it sets",
       "resolved": true,
       "linkNote": "HTTP 200 on 2026-11-24 for all three files: ServoTimers.h 2174 bytes; https://raw.githubusercontent.com/arduino-libraries/Servo/master/src/avr/Servo.cpp 10791 bytes; https://raw.githubusercontent.com/arduino-libraries/Servo/master/src/Servo.h 5528 bytes. Raw files cited because GitHub blob pages refuse scripted requests (recipe pitfall 14). Each file header: GNU Lesser General Public License 2.1 or later."
+    },
+    "servo-cpp": {
+      "label": "Servo library AVR source: src/avr/Servo.cpp",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/src/avr/Servo.cpp",
+      "kind": "code",
+      "covers": "What attach() and detach() do to timer 5 on the ATmega2560: attach() starts the timer in normal counting mode (initISR, lines 173-180), and detach() leaves it so (lines 255-262, finISR lines 184-208). These are the Servo.cpp parts of F171 and F180, which name servo-library-code as their source.",
+      "resolved": true,
+      "linkNote": "HTTP 200, 10791 bytes, on 2026-11-24 (recorded under servo-library-code) and again on 2026-11-25 by the builder in fix round 2. Given its own key in fix round 2 so the page can link the file that holds attach(), initISR(), detach() and finISR(); servo-library-code links ServoTimers.h, which holds only the timer order. Raw file cited because GitHub blob pages refuse scripted requests (recipe pitfall 14). Header: GNU Lesser General Public License 2.1 or later."
     },
     "power-pins-guide": {
       "label": "Powering Alternatives for Arduino Boards (Learn article)",
@@ -1688,6 +1706,22 @@
       "source": "atmega2560-datasheet",
       "locator": "Section 31.1 DC Characteristics table, row VIH, p.355; note 2, p.356",
       "quote": "VIH Input High Voltage, Except XTAL1 and RESET pins VCC = 1.8V - 2.4V VCC = 2.4V - 5.5V 0.7VCC (2) 0.6VCC (2) VCC + 0.5 VCC + 0.5 | 2. \"Min\" means the lowest value where the pin is guaranteed to be read as high."
+    },
+    {
+      "id": "F180",
+      "claim": "In the Arduino build of the Servo library (not the Wiring platform), detach() calls finISR() once no servo is left on a timer, and finISR() changes nothing, so timer 5 stays in the normal counting mode that attach() set (F171).",
+      "value": "detach() leaves timer 5 in normal counting mode",
+      "source": "servo-library-code",
+      "locator": "src/avr/Servo.cpp lines 255-262 (detach) and 184-208 (finISR); the file downloaded again on 2026-11-25 (10791 bytes, the size the research recorded)",
+      "quote": "void Servo::detach()\n{\n  servos[this->servoIndex].Pin.isActive = false;\n  timer16_Sequence_t timer = SERVO_INDEX_TO_TIMER(servoIndex);\n  if(isTimerActive(timer) == false) {\n    finISR(timer);\n  }\n} | static void finISR(timer16_Sequence_t timer)\n{\n    //disable use of the given timer\n#if defined WIRING   // Wiring | #else\n  //For Arduino - in future: call here to a currently undefined function to reset the timer\n  (void) timer;  // squash \"unused parameter 'timer' [-Wunused-parameter]\" warning\n#endif\n}"
+    },
+    {
+      "id": "F181",
+      "claim": "analogWrite() on a timer 5 pin (TIMER5A, TIMER5B, TIMER5C: pins 46, 45 and 44, F40) only connects the pin to the timer's compare output and sets the duty value; wiring_analog.c never sets a timer's waveform mode (no WGM bit appears in the file), so it does not put timer 5 back into PWM mode.",
+      "value": "analogWrite() on 44-46 sets COM5x1 and OCR5x only",
+      "source": "wiring-analog-c",
+      "locator": "cores/arduino/wiring_analog.c, analogWrite() (from line 96), lines 252-256 (TIMER5A), 260-264 (TIMER5B), 268-272 (TIMER5C); a search of the file finds no WGM",
+      "quote": "case TIMER5A:\n\t\t\t\t// connect pwm to pin on timer 5, channel A\n\t\t\t\tsbi(TCCR5A, COM5A1);\n\t\t\t\tOCR5A = val; // set pwm duty | case TIMER5B:\n\t\t\t\t// connect pwm to pin on timer 5, channel B\n\t\t\t\tsbi(TCCR5A, COM5B1);\n\t\t\t\tOCR5B = val; // set pwm duty | case TIMER5C:\n\t\t\t\t// connect pwm to pin on timer 5, channel C\n\t\t\t\tsbi(TCCR5A, COM5C1);\n\t\t\t\tOCR5C = val; // set pwm duty"
     }
   ],
   "conflictsBetweenSources": [

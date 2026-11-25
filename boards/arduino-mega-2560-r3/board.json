@@ -1,0 +1,1900 @@
+{
+  "id": "arduino-mega-2560-r3",
+  "name": "Arduino Mega 2560 Rev3",
+  "maker": "arduino",
+  "families": ["arduino"],
+  "kind": "mcu",
+  "variant": "A000067, Rev3 (design MEGA2560_Rev3e)",
+  "summary": "A board built around an ATmega2560, with 54 digital pins and 16 analog inputs that work at 5 V. One USB-B cable powers the board and uploads your code.",
+  "aliases": ["Arduino Mega", "Arduino Mega 2560", "Arduino Mega 2560 R3", "Mega 2560 Rev3", "Mega 2560 R3", "Arduino Mega or Mega 2560", "A000067"],
+  "facts": [
+    {"label": "ATmega2560 at 16 MHz", "src": ["product-page", "boards-txt"]},
+    {"label": "5 V logic", "src": ["product-page"]},
+    {"label": "256 KB flash, 8 KB RAM", "src": ["product-page"]},
+    {"label": "54 digital, 16 analog pins", "src": ["product-page"]},
+    {"label": "4 serial ports", "src": ["product-page", "serial-ref"]},
+    {"label": "USB-B", "src": ["product-page"]}
+  ],
+  "cardFacts": ["5 V logic", "54 digital, 16 analog pins", "4 serial ports"],
+  "filters": {"logic": "5", "wireless": [], "shape": [], "core": "AVR", "armCortex": false, "linux": false},
+  "appearance": {"mask": "#0E7C86", "silk": "#E9EDF5", "pad": "#C3CBD8"},
+  "size": {"x": 101.6, "z": 53.34, "t": 1.6},
+  "outline": {
+    "type": "polygon",
+    "points": [
+      [46.736, -26.67],
+      [48.26, -25.146],
+      [48.26, -13.716],
+      [50.8, -11.176],
+      [50.8, 21.59],
+      [48.26, 24.13],
+      [48.26, 25.67],
+      [48.226, 25.929],
+      [48.126, 26.17],
+      [47.967, 26.377],
+      [47.76, 26.536],
+      [47.519, 26.636],
+      [47.26, 26.67],
+      [-49.8, 26.67],
+      [-50.059, 26.636],
+      [-50.3, 26.536],
+      [-50.507, 26.377],
+      [-50.666, 26.17],
+      [-50.766, 25.929],
+      [-50.8, 25.67],
+      [-50.8, -25.67],
+      [-50.766, -25.929],
+      [-50.666, -26.17],
+      [-50.507, -26.377],
+      [-50.3, -26.536],
+      [-50.059, -26.636],
+      [-49.8, -26.67]
+    ]
+  },
+  "headers": [
+    {
+      "id": "power",
+      "label": "POWER",
+      "title": "Power, header POWER",
+      "axis": "x",
+      "origin": {"x": -22.834, "z": 24.117},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {"id": "nc", "name": "NC", "category": "nc", "src": ["cad-files", "mega-datasheet", "mega-pinout"]},
+        {
+          "id": "ioref",
+          "name": "IOREF",
+          "type": "P",
+          "category": "control",
+          "functions": ["IOREF"],
+          "note": "Reference for the board's logic voltage. It is wired to 5 V on this board. {mega-datasheet}",
+          "src": ["cad-files", "mega-datasheet", "mega-pinout"]
+        },
+        {
+          "id": "reset",
+          "name": "RESET",
+          "type": "I",
+          "category": "control",
+          "functions": ["RESET"],
+          "warning": {"level": "careful", "text": "Wired to the reset button, and through a capacitor to the USB chip. {cad-files}"},
+          "note": "The ATmega2560's reset line. {cad-files} Same pin as RESET on the ICSP header.",
+          "sharedWith": ["reset-button", "usb-chip"],
+          "src": ["cad-files", "mega-pinout"]
+        },
+        {
+          "id": "3v3",
+          "name": "+3V3",
+          "printed": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": ["3.3 V output"],
+          "warning": {
+            "level": "careful",
+            "text": "An output, 50 mA at most. {mega-pinout} Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}"
+          },
+          "note": "3.3 V from the board's own 3.3 V regulator. {cad-files}",
+          "sharedWith": ["regulator-3v3"],
+          "src": ["cad-files", "mega-pinout", "power-pins-guide"]
+        },
+        {
+          "id": "5v",
+          "name": "+5V",
+          "printed": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": ["5 V output"],
+          "warning": {"level": "careful", "text": "An output. Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}"},
+          "note": "5 V from USB or from the 5 V regulator. {cad-files}",
+          "sharedWith": ["regulator-5v"],
+          "src": ["cad-files", "mega-pinout", "power-pins-guide"]
+        },
+        {"id": "gnd-power-6", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "mega-pinout"]},
+        {"id": "gnd-power-7", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "mega-pinout"]},
+        {
+          "id": "vin",
+          "name": "VIN",
+          "type": "P",
+          "category": "power",
+          "functions": ["Voltage input"],
+          "warning": {
+            "level": "careful",
+            "text": "Wired straight to the 5 V regulator's input, with no reverse-polarity protection (protection against a supply connected the wrong way round). {power-pins-guide}"
+          },
+          "note": "Takes 7 to 12 V. {mega-datasheet} {power-pins-guide} A supply in the barrel jack reaches this pin through the jack diode; a supply on this pin skips that diode. {cad-files}",
+          "sharedWith": ["power-jack", "jack-diode", "regulator-5v"],
+          "src": ["cad-files", "mega-pinout", "mega-datasheet", "power-pins-guide"]
+        }
+      ]
+    },
+    {
+      "id": "adcl",
+      "label": "ADCL",
+      "title": "Analog in 0 to 7, header ADCL",
+      "axis": "x",
+      "origin": {"x": 0.026, "z": 24.117},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "printed": "0",
+          "code": "A0",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PF0", "ADC[0]"],
+          "note": "Also works as digital pin 54. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "printed": "1",
+          "code": "A1",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PF1", "ADC[1]"],
+          "note": "Also works as digital pin 55. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "printed": "2",
+          "code": "A2",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PF2", "ADC[2]"],
+          "note": "Also works as digital pin 56. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "printed": "3",
+          "code": "A3",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PF3", "ADC[3]"],
+          "note": "Also works as digital pin 57. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "printed": "4",
+          "code": "A4",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PF4", "ADC[4]", "TCK"],
+          "note": "Also works as digital pin 58. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a5",
+          "name": "A5",
+          "printed": "5",
+          "code": "A5",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PF5", "ADC[5]", "TMS"],
+          "note": "Also works as digital pin 59. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a6",
+          "name": "A6",
+          "printed": "6",
+          "code": "A6",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PF6", "ADC[6]", "TDO"],
+          "note": "Also works as digital pin 60. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a7",
+          "name": "A7",
+          "printed": "7",
+          "code": "A7",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PF7", "ADC[7]", "TDI"],
+          "note": "Also works as digital pin 61. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        }
+      ]
+    },
+    {
+      "id": "adch",
+      "label": "ADCH",
+      "title": "Analog in 8 to 15, header ADCH",
+      "axis": "x",
+      "origin": {"x": 22.886, "z": 24.117},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "a8",
+          "name": "A8",
+          "printed": "8",
+          "code": "A8",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PK0", "ADC[8]", "PCINT[16]"],
+          "note": "Also works as digital pin 62. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a9",
+          "name": "A9",
+          "printed": "9",
+          "code": "A9",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PK1", "ADC[9]", "PCINT[17]"],
+          "note": "Also works as digital pin 63. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a10",
+          "name": "A10",
+          "printed": "10",
+          "code": "A10",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PK2", "ADC[10]", "PCINT[18]"],
+          "note": "Also works as digital pin 64. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a11",
+          "name": "A11",
+          "printed": "11",
+          "code": "A11",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PK3", "ADC[11]", "PCINT[19]"],
+          "note": "Also works as digital pin 65. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a12",
+          "name": "A12",
+          "printed": "12",
+          "code": "A12",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PK4", "ADC[12]", "PCINT[20]"],
+          "note": "Also works as digital pin 66. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a13",
+          "name": "A13",
+          "printed": "13",
+          "code": "A13",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PK5", "ADC[13]", "PCINT[21]"],
+          "note": "Also works as digital pin 67. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a14",
+          "name": "A14",
+          "printed": "14",
+          "code": "A14",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PK6", "ADC[14]", "PCINT[22]"],
+          "note": "Also works as digital pin 68. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "a15",
+          "name": "A15",
+          "printed": "15",
+          "code": "A15",
+          "type": "I/O",
+          "category": "analog",
+          "functions": ["PK7", "ADC[15]", "PCINT[23]"],
+          "note": "Also works as digital pin 69. {pins-arduino-h}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        }
+      ]
+    },
+    {
+      "id": "jp6",
+      "label": "JP6",
+      "title": "Digital 8 to 13, GND, AREF, SDA and SCL, header JP6",
+      "axis": "x",
+      "origin": {"x": -31.978, "z": -24.143},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "jp6-d21",
+          "name": "D21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "i2c", "role": "Clock", "signal": "SCL", "default": true}],
+          "tags": [{"id": "interrupt", "limited": true}],
+          "functions": ["PD0", "SCL", "INT[0]"],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to D21 on the COMMUNICATION header, so anything on either one is on both. {cad-files} It has a 10 kΩ pull-up resistor to 5 V on the board. {cad-files} Arduino says this pull-up cannot be turned off. {attachinterrupt-ref}"
+          },
+          "note": "Same pin as D21 on the COMMUNICATION header. It cannot be used for interrupts while I2C is in use. {attachinterrupt-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "wire-ref", "attachinterrupt-ref"]
+        },
+        {
+          "id": "jp6-d20",
+          "name": "D20",
+          "code": "20",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "i2c", "role": "Data", "signal": "SDA", "default": true}],
+          "tags": [{"id": "interrupt", "limited": true}],
+          "functions": ["PD1", "SDA", "INT[1]"],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to D20 on the COMMUNICATION header, so anything on either one is on both. {cad-files} It has a 10 kΩ pull-up resistor to 5 V on the board. {cad-files} Arduino says this pull-up cannot be turned off. {attachinterrupt-ref}"
+          },
+          "note": "Same pin as D20 on the COMMUNICATION header. It cannot be used for interrupts while I2C is in use. {attachinterrupt-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "wire-ref", "attachinterrupt-ref"]
+        },
+        {
+          "id": "aref",
+          "name": "AREF",
+          "type": "I",
+          "category": "control",
+          "functions": ["AREF"],
+          "warning": {
+            "level": "careful",
+            "text": "0 to 5 V only. Call `analogReference(EXTERNAL)` before `analogRead()` when something drives this pin, or the chip can be damaged. {analogreference-ref}"
+          },
+          "note": "The reference voltage for analog readings. It has a 100 nF capacitor to ground on the board. {cad-files}",
+          "src": ["cad-files", "mega-pinout", "analogreference-ref"]
+        },
+        {"id": "gnd-jp6", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "mega-pinout"]},
+        {
+          "id": "d13",
+          "name": "D13",
+          "printed": "13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm"}],
+          "functions": ["PB7", "OC0A", "OC1C", "PCINT[7]"],
+          "warning": {"level": "careful", "text": "Also drives the L LED on the board, through the op amp. {cad-files}"},
+          "note": "`LED_BUILTIN` in code. {pins-arduino-h} PWM here runs at about 980 Hz. {analogwrite-ref-de}",
+          "sharedWith": ["led-l", "op-amp"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "analogwrite-ref-de"]
+        },
+        {
+          "id": "d12",
+          "name": "D12",
+          "printed": "12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm", "limited": true}],
+          "functions": ["PB6", "OC1B", "PCINT[6]"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "servo-library-docs"]
+        },
+        {
+          "id": "d11",
+          "name": "D11",
+          "printed": "11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm", "limited": true}],
+          "functions": ["PB5", "OC1A", "PCINT[5]"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "servo-library-docs"]
+        },
+        {
+          "id": "d10",
+          "name": "D10",
+          "printed": "10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm", "limited": true}],
+          "functions": ["PB4", "OC2A", "PCINT[4]"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "tone-cpp"]
+        },
+        {
+          "id": "d9",
+          "name": "D9",
+          "printed": "9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm", "limited": true}],
+          "functions": ["PH6", "OC2B"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "tone-cpp"]
+        },
+        {
+          "id": "d8",
+          "name": "D8",
+          "printed": "8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm"}],
+          "functions": ["PH5", "OC4C"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        }
+      ]
+    },
+    {
+      "id": "pwml",
+      "label": "PWML",
+      "title": "Digital 0 to 7, header PWML",
+      "axis": "x",
+      "origin": {"x": 12.726, "z": -24.143},
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "d0",
+          "name": "D0",
+          "printed": "RX 0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "serial", "role": "Receive", "signal": "RX", "default": true}],
+          "functions": ["PE0", "RXD0", "PCINT[8]"],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the USB chip through a 1 kΩ resistor. {cad-files} Anything connected here can disturb the link to your computer and make uploads fail. {serial-ref}"
+          },
+          "note": "Never wire it straight to an RS232 port, which runs at ±12 V. {serial-ref}",
+          "sharedWith": ["usb-chip"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "serial-ref"]
+        },
+        {
+          "id": "d1",
+          "name": "D1",
+          "printed": "TX 1",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX", "default": true}],
+          "functions": ["PE1", "TXD0"],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the USB chip through a 1 kΩ resistor. {cad-files} Anything connected here can disturb the link to your computer and make uploads fail. {serial-ref}"
+          },
+          "note": "Never wire it straight to an RS232 port, which runs at ±12 V. {serial-ref}",
+          "sharedWith": ["usb-chip"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "serial-ref"]
+        },
+        {
+          "id": "d2",
+          "name": "D2",
+          "printed": "2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm"}, {"id": "interrupt"}],
+          "functions": ["PE4", "OC3B", "INT[4]"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "attachinterrupt-ref"]
+        },
+        {
+          "id": "d3",
+          "name": "D3",
+          "printed": "3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm"}, {"id": "interrupt"}],
+          "functions": ["PE5", "OC3C", "INT[5]"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "attachinterrupt-ref"]
+        },
+        {
+          "id": "d4",
+          "name": "D4",
+          "printed": "4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm"}],
+          "functions": ["PG5", "OC0B"],
+          "note": "PWM here runs at about 980 Hz. {analogwrite-ref-de}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "analogwrite-ref-de"]
+        },
+        {
+          "id": "d5",
+          "name": "D5",
+          "printed": "5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm"}],
+          "functions": ["PE3", "OC3A", "AIN[1]"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d6",
+          "name": "D6",
+          "printed": "6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm"}],
+          "functions": ["PH3", "OC4A"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d7",
+          "name": "D7",
+          "printed": "7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm"}],
+          "functions": ["PH4", "OC4B"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "label": "COMMUNICATION",
+      "title": "Serial ports and I2C, digital 14 to 21, header COMMUNICATION",
+      "axis": "x",
+      "origin": {"x": 35.586, "z": -24.143},
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "d21",
+          "name": "D21",
+          "printed": "SCL 21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "i2c", "role": "Clock", "signal": "SCL", "default": true}],
+          "tags": [{"id": "interrupt", "limited": true}],
+          "functions": ["PD0", "SCL", "INT[0]"],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to D21 beside AREF, so anything on either one is on both. {cad-files} It has a 10 kΩ pull-up resistor to 5 V on the board. {cad-files} Arduino says this pull-up cannot be turned off. {attachinterrupt-ref}"
+          },
+          "note": "Same pin as D21 beside AREF. It cannot be used for interrupts while I2C is in use. {attachinterrupt-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "wire-ref", "attachinterrupt-ref"]
+        },
+        {
+          "id": "d20",
+          "name": "D20",
+          "printed": "SDA 20",
+          "code": "20",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "i2c", "role": "Data", "signal": "SDA", "default": true}],
+          "tags": [{"id": "interrupt", "limited": true}],
+          "functions": ["PD1", "SDA", "INT[1]"],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to D20 beside AREF, so anything on either one is on both. {cad-files} It has a 10 kΩ pull-up resistor to 5 V on the board. {cad-files} Arduino says this pull-up cannot be turned off. {attachinterrupt-ref}"
+          },
+          "note": "Same pin as D20 beside AREF. It cannot be used for interrupts while I2C is in use. {attachinterrupt-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "wire-ref", "attachinterrupt-ref"]
+        },
+        {
+          "id": "d19",
+          "name": "D19",
+          "printed": "RX1 19",
+          "code": "19",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "serial", "role": "Receive", "signal": "RX1", "default": true}],
+          "tags": [{"id": "interrupt"}],
+          "functions": ["PD2", "RXD1", "INT[2]"],
+          "note": "`Serial1` receives on this pin. {serial-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "serial-ref", "attachinterrupt-ref"]
+        },
+        {
+          "id": "d18",
+          "name": "D18",
+          "printed": "TX1 18",
+          "code": "18",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX1", "default": true}],
+          "tags": [{"id": "interrupt"}],
+          "functions": ["PD3", "TXD1", "INT[3]"],
+          "note": "`Serial1` sends on this pin. {serial-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "serial-ref", "attachinterrupt-ref"]
+        },
+        {
+          "id": "d17",
+          "name": "D17",
+          "printed": "RX2 17",
+          "code": "17",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "serial", "role": "Receive", "signal": "RX2", "default": true}],
+          "functions": ["PH0", "RXD2"],
+          "note": "`Serial2` receives on this pin. {serial-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "serial-ref"]
+        },
+        {
+          "id": "d16",
+          "name": "D16",
+          "printed": "TX2 16",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX2", "default": true}],
+          "functions": ["PH1", "TXD2"],
+          "note": "`Serial2` sends on this pin. {serial-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "serial-ref"]
+        },
+        {
+          "id": "d15",
+          "name": "D15",
+          "printed": "RX3 15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "serial", "role": "Receive", "signal": "RX3", "default": true}],
+          "functions": ["PJ0", "RXD3", "PCINT[9]"],
+          "note": "`Serial3` receives on this pin. {serial-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "serial-ref"]
+        },
+        {
+          "id": "d14",
+          "name": "D14",
+          "printed": "TX3 14",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX3", "default": true}],
+          "functions": ["PJ1", "TXD3", "PCINT[10]"],
+          "note": "`Serial3` sends on this pin. {serial-ref}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "serial-ref"]
+        }
+      ]
+    },
+    {
+      "id": "xio",
+      "label": "XIO",
+      "title": "Digital 22 to 53, with 5 V at one end and GND at the other, header XIO",
+      "axis": "z",
+      "origin": {"x": 43.206, "z": -24.143},
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "xio-5v-1",
+          "name": "+5V",
+          "printed": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": ["5 V output"],
+          "warning": {"level": "careful", "text": "An output. Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}"},
+          "note": "The board's 5 V supply, the same as the 5V pin. {cad-files}",
+          "sharedWith": ["regulator-5v"],
+          "src": ["cad-files", "mega-pinout", "mega-datasheet", "power-pins-guide"]
+        },
+        {
+          "id": "xio-5v-2",
+          "name": "+5V",
+          "printed": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": ["5 V output"],
+          "warning": {"level": "careful", "text": "An output. Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}"},
+          "note": "The board's 5 V supply, the same as the 5V pin. {cad-files}",
+          "sharedWith": ["regulator-5v"],
+          "src": ["cad-files", "mega-pinout", "mega-datasheet", "power-pins-guide"]
+        },
+        {
+          "id": "d22",
+          "name": "D22",
+          "printed": "22",
+          "code": "22",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PA0", "AD0"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d23",
+          "name": "D23",
+          "code": "23",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PA1", "AD1"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d24",
+          "name": "D24",
+          "printed": "24",
+          "code": "24",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PA2", "AD2"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d25",
+          "name": "D25",
+          "code": "25",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PA3", "AD3"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d26",
+          "name": "D26",
+          "printed": "26",
+          "code": "26",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PA4", "AD4"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d27",
+          "name": "D27",
+          "code": "27",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PA5", "AD5"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d28",
+          "name": "D28",
+          "printed": "28",
+          "code": "28",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PA6", "AD6"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d29",
+          "name": "D29",
+          "code": "29",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PA7", "AD7"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d30",
+          "name": "D30",
+          "printed": "30",
+          "code": "30",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PC7", "A15"],
+          "note": "A15 here is an address line of the chip's external-memory bus, not analog input A15. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {
+          "id": "d31",
+          "name": "D31",
+          "printed": "31",
+          "code": "31",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PC6", "A14"],
+          "note": "A14 here is an address line of the chip's external-memory bus, not analog input A14. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {
+          "id": "d32",
+          "name": "D32",
+          "printed": "32",
+          "code": "32",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PC5", "A13"],
+          "note": "A13 here is an address line of the chip's external-memory bus, not analog input A13. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {
+          "id": "d33",
+          "name": "D33",
+          "printed": "33",
+          "code": "33",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PC4", "A12"],
+          "note": "A12 here is an address line of the chip's external-memory bus, not analog input A12. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {
+          "id": "d34",
+          "name": "D34",
+          "printed": "34",
+          "code": "34",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PC3", "A11"],
+          "note": "A11 here is an address line of the chip's external-memory bus, not analog input A11. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {
+          "id": "d35",
+          "name": "D35",
+          "printed": "35",
+          "code": "35",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PC2", "A10"],
+          "note": "A10 here is an address line of the chip's external-memory bus, not analog input A10. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {
+          "id": "d36",
+          "name": "D36",
+          "printed": "36",
+          "code": "36",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PC1", "A9"],
+          "note": "A9 here is an address line of the chip's external-memory bus, not analog input A9. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {
+          "id": "d37",
+          "name": "D37",
+          "printed": "37",
+          "code": "37",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PC0", "A8"],
+          "note": "A8 here is an address line of the chip's external-memory bus, not analog input A8. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {
+          "id": "d38",
+          "name": "D38",
+          "printed": "38",
+          "code": "38",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PD7", "T0"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d39",
+          "name": "D39",
+          "printed": "39",
+          "code": "39",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PG2", "ALE"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d40",
+          "name": "D40",
+          "printed": "40",
+          "code": "40",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PG1", "RD"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d41",
+          "name": "D41",
+          "printed": "41",
+          "code": "41",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PG0", "WR"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d42",
+          "name": "D42",
+          "printed": "42",
+          "code": "42",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PL7"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d43",
+          "name": "D43",
+          "printed": "43",
+          "code": "43",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PL6"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d44",
+          "name": "D44",
+          "printed": "44",
+          "code": "44",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm", "limited": true}],
+          "functions": ["PL5", "OC5C"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet", "servo-library-code", "servo-cpp"]
+        },
+        {
+          "id": "d45",
+          "name": "D45",
+          "printed": "45",
+          "code": "45",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm", "limited": true}],
+          "functions": ["PL4", "OC5B"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet", "servo-library-code", "servo-cpp"]
+        },
+        {
+          "id": "d46",
+          "name": "D46",
+          "printed": "46",
+          "code": "46",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [{"id": "pwm", "limited": true}],
+          "functions": ["PL3", "OC5A"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet", "servo-library-code", "servo-cpp"]
+        },
+        {
+          "id": "d47",
+          "name": "D47",
+          "printed": "47",
+          "code": "47",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PL2"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d48",
+          "name": "D48",
+          "printed": "48",
+          "code": "48",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PL1"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d49",
+          "name": "D49",
+          "printed": "49",
+          "code": "49",
+          "type": "I/O",
+          "category": "digital",
+          "functions": ["PL0"],
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d50",
+          "name": "D50",
+          "printed": "50",
+          "code": "50",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "spi", "role": "Data in", "signal": "MISO", "default": true}],
+          "functions": ["PB3", "CIPO", "PCINT[3]"],
+          "warning": {"level": "careful", "text": "Wired to MISO on the ICSP header, so anything on either one is on both. {cad-files}"},
+          "note": "Same pin as MISO on the ICSP header.",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d51",
+          "name": "D51",
+          "printed": "51",
+          "code": "51",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "spi", "role": "Data out", "signal": "MOSI", "default": true}],
+          "functions": ["PB2", "COPI", "PCINT[2]"],
+          "warning": {"level": "careful", "text": "Wired to MOSI on the ICSP header, so anything on either one is on both. {cad-files}"},
+          "note": "Same pin as MOSI on the ICSP header.",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d52",
+          "name": "D52",
+          "printed": "52",
+          "code": "52",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "spi", "role": "Clock", "signal": "SCK", "default": true}],
+          "functions": ["PB1", "SCK", "PCINT[1]"],
+          "warning": {"level": "careful", "text": "Wired to SCK on the ICSP header, so anything on either one is on both. {cad-files}"},
+          "note": "Same pin as SCK on the ICSP header.",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "d53",
+          "name": "D53",
+          "printed": "53",
+          "code": "53",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [{"bus": "spi", "role": "Chip select", "signal": "SS", "default": true}],
+          "functions": ["PB0", "SS", "PCINT[0]"],
+          "note": "While SPI runs as the controller, this pin must be an output, or an input held high. {atmega2560-datasheet}",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h", "atmega2560-datasheet"]
+        },
+        {"id": "xio-gnd-35", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "mega-pinout"]},
+        {"id": "xio-gnd-36", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "mega-pinout"]}
+      ]
+    },
+    {
+      "id": "icsp",
+      "label": "ICSP",
+      "title": "ICSP header: the ATmega2560's SPI and RESET pins",
+      "axis": "z",
+      "origin": {"x": 12.853, "z": -3.823},
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {
+          "id": "icsp-miso",
+          "name": "MISO",
+          "code": "50",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [{"bus": "spi", "role": "Data in", "signal": "MISO", "default": true}],
+          "functions": ["CIPO", "PB3", "PCINT[3]"],
+          "warning": {"level": "careful", "text": "Wired to D50, so anything on either one is on both. {cad-files}"},
+          "note": "Same pin as D50.",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "icsp-5v",
+          "name": "+5V",
+          "type": "P",
+          "category": "power",
+          "functions": ["5 V output"],
+          "warning": {"level": "careful", "text": "An output. Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}"},
+          "note": "The board's 5 V supply, the same as the 5V pin. {cad-files}",
+          "sharedWith": ["regulator-5v"],
+          "src": ["cad-files", "mega-pinout", "power-pins-guide"]
+        },
+        {
+          "id": "icsp-sck",
+          "name": "SCK",
+          "code": "52",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [{"bus": "spi", "role": "Clock", "signal": "SCK", "default": true}],
+          "functions": ["SCK", "PB1", "PCINT[1]"],
+          "warning": {"level": "careful", "text": "Wired to D52, so anything on either one is on both. {cad-files}"},
+          "note": "Same pin as D52.",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "icsp-mosi",
+          "name": "MOSI",
+          "code": "51",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [{"bus": "spi", "role": "Data out", "signal": "MOSI", "default": true}],
+          "functions": ["COPI", "PB2", "PCINT[2]"],
+          "warning": {"level": "careful", "text": "Wired to D51, so anything on either one is on both. {cad-files}"},
+          "note": "Same pin as D51.",
+          "src": ["cad-files", "mega-pinout", "pins-arduino-h"]
+        },
+        {
+          "id": "icsp-reset",
+          "name": "RESET",
+          "type": "I",
+          "category": "control",
+          "functions": ["RESET"],
+          "warning": {"level": "careful", "text": "Wired to the reset button, and through a capacitor to the USB chip. {cad-files}"},
+          "note": "The ATmega2560's reset line. {cad-files} Same pin as RESET on the power header.",
+          "sharedWith": ["reset-button", "usb-chip"],
+          "src": ["cad-files", "mega-pinout"]
+        },
+        {"id": "icsp-gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "mega-pinout"]}
+      ]
+    },
+    {
+      "id": "icsp1",
+      "label": "ICSP1",
+      "title": "ICSP1 header: the USB chip's programming pins",
+      "axis": "x",
+      "origin": {"x": -29.946, "z": -20.841},
+      "pitch": 2.54,
+      "step": -1,
+      "rows": 2,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {
+          "id": "icsp1-miso",
+          "name": "MISO",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [{"bus": "debug", "role": "Programming data out (PDO)", "signal": "MISO"}],
+          "functions": ["CIPO", "PB3", "PDO"],
+          "note": "Wired to the USB chip, the ATmega16U2. {cad-files} Microchip names this pin the chip's programming data output, PDO. {atmega16u2-datasheet}",
+          "sharedWith": ["usb-chip"],
+          "src": ["cad-files", "mega-pinout", "atmega16u2-datasheet"]
+        },
+        {
+          "id": "icsp1-5v",
+          "name": "+5V",
+          "type": "P",
+          "category": "power",
+          "functions": ["5 V output"],
+          "warning": {"level": "careful", "text": "An output. Feeding power into it is not recommended: it can damage the board's regulator. {power-pins-guide}"},
+          "note": "The board's 5 V supply, the same as the 5V pin. {cad-files}",
+          "sharedWith": ["regulator-5v"],
+          "src": ["cad-files", "mega-pinout", "power-pins-guide"]
+        },
+        {
+          "id": "icsp1-sck",
+          "name": "SCK",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [{"bus": "debug", "role": "Clock (SCLK)", "signal": "SCK"}],
+          "functions": ["SCK", "PB1", "SCLK"],
+          "note": "Wired to the USB chip, the ATmega16U2. {cad-files} Microchip names this pin SCLK, the chip's SPI clock. {atmega16u2-datasheet}",
+          "sharedWith": ["usb-chip"],
+          "src": ["cad-files", "mega-pinout", "atmega16u2-datasheet"]
+        },
+        {
+          "id": "icsp1-mosi",
+          "name": "MOSI",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [{"bus": "debug", "role": "Programming data in (PDI)", "signal": "MOSI"}],
+          "functions": ["COPI", "PB2", "PDI"],
+          "note": "Wired to the USB chip, the ATmega16U2. {cad-files} Microchip names this pin the chip's programming data input, PDI. {atmega16u2-datasheet}",
+          "sharedWith": ["usb-chip"],
+          "src": ["cad-files", "mega-pinout", "atmega16u2-datasheet"]
+        },
+        {
+          "id": "icsp1-reset",
+          "name": "RESET",
+          "type": "I",
+          "category": "control",
+          "functions": ["PC1", "RESET"],
+          "note": "Resets the USB chip, not the ATmega2560. {cad-files}",
+          "sharedWith": ["usb-chip"],
+          "src": ["cad-files", "mega-pinout"]
+        },
+        {"id": "icsp1-gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "mega-pinout"]}
+      ]
+    }
+  ],
+  "holes": [
+    {"x": 45.746, "z": 24.117, "d": 3.2},
+    {"x": -35.534, "z": -24.143, "d": 3.2},
+    {"x": 39.396, "z": -24.143, "d": 3.2},
+    {"x": -36.804, "z": 24.117, "d": 3.2},
+    {"x": 15.266, "z": -8.903, "d": 3.2},
+    {"x": 15.266, "z": 19.037, "d": 3.2}
+  ],
+  "tagFootnote": "PWM*: `tone()` switches timer 2 out of PWM mode from the first tone until `noTone()`. {tone-cpp} Timer 2 runs PWM on pins 9 and 10, so PWM stops there meanwhile. {pins-arduino-h} {wiring-c} The Servo library takes timer 5 for its first servo and switches it out of PWM mode. {servo-library-code} {servo-cpp} Timer 5 runs PWM on pins 44, 45 and 46, so PWM stops there from the first `attach()`. {pins-arduino-h} {wiring-c} `detach()` does not put timer 5 back into PWM mode, and neither does `analogWrite()`, so PWM on those pins stays off until the board is reset. {servo-cpp} {wiring-analog-c} {wiring-c} The Servo library's documentation says that 12 to 23 servos stop PWM on pins 11 and 12. {servo-library-docs} Interrupt*: pins 20 and 21 cannot be used for interrupts while I2C is in use. {attachinterrupt-ref}",
+  "pinIntro": "Pins are listed header by header, in the order of the board file's pads. {cad-files} The number in code is what a sketch types, such as `13` or `A0`. {pins-arduino-h} The I2C and SPI pins are the core's defaults. {pins-arduino-h} `Serial` uses pins 0 and 1, `Serial1` pins 19 and 18, `Serial2` pins 17 and 16, and `Serial3` pins 15 and 14. {serial-ref} Only pins 2, 3, 18, 19, 20 and 21 work with `attachInterrupt()`. {attachinterrupt-ref} Each chip has its own 2 × 3 ICSP header, six pins wired straight to that chip's SPI pins and RESET plus the board's 5 V and ground: ICSP for the ATmega2560, ICSP1 for the USB chip. {cad-files} Arduino's newer documents call MISO and MOSI by the names CIPO and COPI. {mega-pinout} On XIO, the function names AD0 to AD7, A8 to A15, ALE, RD and WR belong to the chip's external-memory bus, not to the analog inputs. {atmega2560-datasheet}",
+  "watchOuts": [
+    {
+      "id": "signals-5v",
+      "title": "Signals are 5 V, at most 20 mA per pin",
+      "text": "Signal pins work at 5 V. {product-page} Each pin can supply or take at most 20 mA. {mega-pinout} The ATmega2560's absolute maximum is −0.5 to 5.5 V on any pin except RESET, 40 mA per pin and 200 mA through its supply pins. {atmega2560-datasheet} An input is sure to read high only from 3.0 V up. {atmega2560-datasheet} Arduino warns that the ±12 V of an RS232 serial port can damage the board, so never wire the serial pins straight to one. {serial-ref}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-in",
+      "title": "Power it through USB, the jack or VIN",
+      "text": "A USB cable powers the board. {mega-datasheet} The barrel jack and the VIN pin take 7 to 12 V. {mega-datasheet} {power-pins-guide} VIN has no reverse-polarity protection (protection against a supply connected the wrong way round). {power-pins-guide} Feeding power into the 5V or 3V3 pins is not recommended, because it can damage the board's regulator. {power-pins-guide} USB power passes a 500 mA resettable fuse. {mega-schematic} {mf-msmf-datasheet}",
+      "badge": "power",
+      "pins": ["vin", "5v", "3v3", "xio-5v-1", "xio-5v-2", "icsp-5v", "icsp1-5v"]
+    },
+    {
+      "id": "aref",
+      "title": "Set EXTERNAL before using AREF",
+      "text": "Keep AREF between 0 and 5 V. {analogreference-ref} If you connect a reference voltage to it, call `analogReference(EXTERNAL)` before `analogRead()`, or the chip's own reference is shorted to your voltage, which can damage it. {analogreference-ref}",
+      "badge": "careful",
+      "pins": ["aref"]
+    },
+    {
+      "id": "pins-0-1",
+      "title": "Pins 0 and 1 carry the USB link",
+      "text": "They are wired to the USB chip through 1 kΩ resistors. {cad-files} Anything connected to them can disturb the link to your computer and make uploads fail. {serial-ref} `Serial1`, `Serial2` and `Serial3` on pins 14 to 19 are not connected to the USB chip. {serial-ref}",
+      "badge": "careful",
+      "pins": ["d0", "d1"]
+    },
+    {
+      "id": "spi-i2c-pins",
+      "title": "SPI is on pins 50 to 53, I2C on 20 and 21",
+      "text": "The core's SPI pins are 50 (MISO), 51 (MOSI), 52 (SCK) and 53 (SS), not pins 10 to 13. {pins-arduino-h} MISO, MOSI and SCK are also on the ICSP header. {spi-ref} The core's I2C pins are 20 (SDA) and 21 (SCL). {pins-arduino-h} Pins 20 and 21 also come out beside AREF, so anything on one position is on the other. {cad-files}",
+      "badge": "bus",
+      "pins": ["d50", "d51", "d52", "d53", "icsp-miso", "icsp-mosi", "icsp-sck", "d20", "d21", "jp6-d20", "jp6-d21"]
+    },
+    {
+      "id": "i2c-pull-ups",
+      "title": "Pins 20 and 21 have pull-ups to 5 V",
+      "text": "Pins 20 and 21 each have a 10 kΩ pull-up resistor to 5 V on the board, a resistor that pulls the line up to 5 V whenever nothing pulls it down. {cad-files} Arduino says these pull-ups cannot be turned off. {attachinterrupt-ref} The two pins cannot be used for interrupts while I2C is in use. {attachinterrupt-ref}",
+      "badge": "careful",
+      "pins": ["d20", "d21", "jp6-d20", "jp6-d21"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Voltage at VIN",
+        "max": "12",
+        "unit": "V",
+        "src": ["power-pins-guide"],
+        "note": "Arduino gives 7 and 12 V as the minimum and maximum voltages for VIN. No Arduino document gives a separate absolute maximum."
+      },
+      {
+        "parameter": "Voltage on any signal pin",
+        "min": "−0.5",
+        "max": "5.5",
+        "unit": "V",
+        "src": ["atmega2560-datasheet"],
+        "note": "The chip's VCC + 0.5 V, with VCC at 5 V on this board."
+      },
+      {"parameter": "Current into or out of one signal pin", "max": "40", "unit": "mA", "src": ["atmega2560-datasheet"]},
+      {"parameter": "Current through the chip's VCC and GND pins", "max": "200", "unit": "mA", "src": ["atmega2560-datasheet"]},
+      {
+        "parameter": "The chip's supply voltage",
+        "max": "6.0",
+        "unit": "V",
+        "src": ["atmega2560-datasheet"],
+        "note": "Microchip's maximum operating voltage. The board runs the chip from its 5 V supply."
+      }
+    ],
+    "recommended": [
+      {"parameter": "Supply at the barrel jack or VIN", "min": "7", "max": "12", "unit": "V", "src": ["mega-datasheet", "product-page", "power-pins-guide"]},
+      {"parameter": "Current the jack supply should be able to give", "typ": "1", "unit": "A", "src": ["power-pins-guide"]},
+      {"parameter": "Voltage at the USB socket", "min": "4.8", "typ": "5.0", "max": "5.5", "unit": "V", "src": ["mega-datasheet"]},
+      {"parameter": "Signal level", "typ": "5", "unit": "V", "src": ["product-page"]},
+      {
+        "parameter": "Lowest input voltage sure to read high",
+        "min": "3.0",
+        "unit": "V",
+        "src": ["atmega2560-datasheet"],
+        "note": "0.6 × VCC, with VCC at 5 V on this board."
+      },
+      {"parameter": "Board temperature", "min": "−40", "max": "85", "unit": "°C", "src": ["mega-datasheet"], "note": "Arduino's operating temperature for the board."}
+    ],
+    "drive": [
+      {"parameter": "Current per signal pin", "max": "20", "unit": "mA", "src": ["mega-pinout", "product-page"]},
+      {
+        "parameter": "Current from the 3V3 pin",
+        "max": "50",
+        "unit": "mA",
+        "src": ["mega-pinout", "power-pins-guide"],
+        "note": "The 3.3 V regulator itself is rated 150 mA. {lp2985-datasheet}"
+      },
+      {
+        "parameter": "Current from the 5V pin on USB power",
+        "unit": "mA",
+        "src": ["mega-schematic", "mf-msmf-datasheet", "power-pins-guide"],
+        "note": "Not specified by Arduino. USB power passes a fuse that holds 500 mA. {mf-msmf-datasheet} A computer's USB port usually gives 500 mA at most. {power-pins-guide}"
+      },
+      {
+        "parameter": "Current from the 5V pin on jack or VIN power",
+        "max": "750",
+        "unit": "mA",
+        "src": ["mega-datasheet", "cad-files"],
+        "note": "The datasheet's power tree gives this for its 5 V regulator, an SPX1117M3-L-5-0/TR, a regulator part this board does not carry: the board file fits an LD1117S50CTR. {mega-datasheet} {cad-files} Arduino's power guide gives 0.8 A for the 5V pin; this page uses the lower figure. {power-pins-guide}"
+      },
+      {
+        "parameter": "Current through all signal pins together",
+        "unit": "mA",
+        "src": ["atmega2560-datasheet"],
+        "note": "Not specified by Arduino. The chip takes 200 mA at most through its VCC and GND pins, and the groups below have limits of their own."
+      },
+      {
+        "parameter": "Current from pins 0 to 5 together",
+        "max": "100",
+        "unit": "mA",
+        "src": ["atmega2560-datasheet", "pins-arduino-h"],
+        "note": "The chip's port E and PG5."
+      },
+      {"parameter": "Current from A0 to A15 together", "max": "100", "unit": "mA", "src": ["atmega2560-datasheet", "pins-arduino-h"], "note": "The chip's ports F and K."},
+      {
+        "parameter": "Current from pins 6 to 13, 16, 17 and 50 to 53 together",
+        "max": "200",
+        "unit": "mA",
+        "src": ["atmega2560-datasheet", "pins-arduino-h"],
+        "note": "The chip's ports B and H."
+      },
+      {
+        "parameter": "Current from pins 14, 15, 22 to 29 and 39 together",
+        "max": "200",
+        "unit": "mA",
+        "src": ["atmega2560-datasheet", "pins-arduino-h"],
+        "note": "The chip's ports A and J, and PG2."
+      },
+      {
+        "parameter": "Current from pins 18 to 21, 30 to 38 and 40 to 49 together",
+        "max": "200",
+        "unit": "mA",
+        "src": ["atmega2560-datasheet", "pins-arduino-h"],
+        "note": "The chip's ports C, D and L, and PG0 and PG1."
+      }
+    ],
+    "driveNote": "Arduino rates each pin at 20 mA. {mega-pinout} 40 mA is the chip's absolute maximum, not a working figure. {atmega2560-datasheet} The group limits are Microchip's, for pins on the same ports of the chip, whether the pins supply current or take it. {atmega2560-datasheet}",
+    "note": "Power the board through USB, the barrel jack or VIN. {mega-datasheet} {power-pins-guide} Feeding power into the 5V or 3V3 pins is not recommended. {power-pins-guide}"
+  },
+  "features": [
+    "ATmega2560, an 8-bit AVR chip, at 16 MHz {atmega2560-datasheet} {product-page}",
+    "256 KB flash (253952 bytes free for sketches), 8 KB SRAM and 4 KB EEPROM {product-page} {boards-txt}",
+    "54 digital pins, 15 of them with PWM, and 16 analog inputs read at 10 bits (0 to 1023) {product-page} {atmega2560-datasheet} {analogread-ref}",
+    "PWM at about 490 Hz, or about 980 Hz on pins 4 and 13 {analogwrite-ref-de}",
+    "Four hardware serial ports: `Serial` on pins 0 and 1, `Serial1` on 19 and 18, `Serial2` on 17 and 16, `Serial3` on 15 and 14 {product-page} {serial-ref}",
+    "I2C on pins 20 and 21, SPI on pins 50 to 53 and the ICSP header {pins-arduino-h} {spi-ref}",
+    "USB-B socket for power and for the link to your computer {product-page} {mega-datasheet}",
+    "An ATmega16U2 USB chip links the USB socket to pins 0 and 1 {product-page} {cad-files}",
+    "Barrel jack for 7 to 12 V, centre positive {mega-datasheet} {power-pins-guide}",
+    "5 V regulator LD1117S50CTR and 3.3 V regulator LP2985 {cad-files}",
+    "Two 2 × 3 ICSP headers, each wired straight to one chip's SPI pins and RESET: ICSP for the ATmega2560, ICSP1 for the USB chip {cad-files}",
+    "A reset button {product-page} {cad-files}",
+    "Circuit board 101.6 × 53.34 mm with six 3.2 mm mounting holes {cad-files}"
+  ],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "ATmega2560",
+      "partNumber": "ATmega2560-16AU",
+      "summary": "The main chip, which runs your sketch. {product-page} {boards-txt}",
+      "body": [
+        "It is an 8-bit AVR chip. {atmega2560-datasheet} It runs at 16 MHz, with 256 KB of flash memory for your sketch, 8 KB of RAM and 4 KB of EEPROM (memory that keeps its contents with the power off). {product-page} Of the flash, 8 KB holds the bootloader, the program that loads new sketches. {mega-datasheet}",
+        "It is a 100-lead TQFP, a square package with legs on all four sides. {cad-files} {atmega2560-datasheet} The ICSP header near the middle of the board reaches its SPI pins and RESET directly. {cad-files}"
+      ],
+      "facts": [["Package", "100-lead TQFP, 14 × 14 mm"], ["Clock", "16 MHz"], ["Flash", "256 KB, 253952 bytes for sketches"], ["RAM", "8 KB"], ["EEPROM", "4 KB"]],
+      "shapes": [{"kind": "chip-leaded", "x": 0.026, "z": -1.689, "w": 16.0, "d": 16.0, "h": 1.2, "rot": 90, "label": "ATmega2560"}],
+      "src": ["product-page", "cad-files", "atmega2560-datasheet", "boards-txt", "mega-datasheet"]
+    },
+    {
+      "id": "usb-chip",
+      "name": "USB chip",
+      "partNumber": "ATmega16U2-MU",
+      "summary": "An ATmega16U2 that links the USB-B socket to the ATmega2560's serial pins 0 and 1. {product-page} {cad-files}",
+      "body": [
+        "Pins 0 and 1 are how the computer talks to your sketch and uploads new ones. {serial-ref}",
+        "Arduino's Tech Specs call it the USB-serial processor. {product-page} It is a 32-pad QFN chip, 5 × 5 × 1 mm. {atmega16u2-datasheet} It runs at 16 MHz. {product-page} Its clock comes from its own crystal. {cad-files}",
+        "It also drives the TX and RX LEDs; pins 0 and 1 do not. {cad-files}",
+        "One of its signals, which the board file names DTR, reaches RESET, the ATmega2560's reset line, through a capacitor and the RESET-EN solder jumper. {cad-files} Arduino's pinout says that cutting this jumper turns off auto-reset, an automatic reset of the ATmega2560. {mega-pinout}",
+        "Cutting the jumper also takes the board's 10 kΩ pull-up resistor off RESET. {cad-files} The chip's own pull-up on RESET, 30 to 60 kΩ, stays. {atmega2560-datasheet}"
+      ],
+      "facts": [["Package", "32-pad QFN, 5 × 5 mm"], ["Clock", "16 MHz"], ["Memory", "16 KB flash, 512 bytes RAM"]],
+      "pins": ["d0", "d1", "icsp1-miso", "icsp1-sck", "icsp1-mosi", "icsp1-reset", "reset", "icsp-reset"],
+      "shapes": [{"kind": "chip", "x": -30.835, "z": -8.141, "w": 5.0, "d": 5.0, "h": 1.0, "rot": 0, "label": "ATmega16U2"}],
+      "src": ["product-page", "cad-files", "atmega16u2-datasheet", "serial-ref", "mega-pinout", "atmega2560-datasheet", "mega-datasheet"]
+    },
+    {
+      "id": "usb",
+      "name": "USB-B socket",
+      "summary": "Power in, and the link to your computer. {product-page} {mega-datasheet}",
+      "body": [
+        "USB power passes a 500 mA resettable fuse, then the USB power switch, before it reaches the board's 5 V. {cad-files} {mega-schematic}",
+        "A computer's USB port usually gives 500 mA at most. {power-pins-guide}"
+      ],
+      "facts": [["Type", "USB-B"], ["Fuse", "500 mA, resettable"]],
+      "shapes": [{"kind": "usb-b", "x": -49.239, "z": -11.443, "w": 15.75, "d": 11.8, "h": 10.9, "rot": 180, "label": "USB", "overhang": true}],
+      "src": ["product-page", "mega-datasheet", "cad-files", "mega-schematic", "power-pins-guide"]
+    },
+    {
+      "id": "power-jack",
+      "name": "Barrel jack",
+      "summary": "Power in from a 7 to 12 V supply, positive in the centre. {mega-datasheet} {power-pins-guide}",
+      "body": [
+        "It takes a plug with a 5.5 mm sleeve and a 2.1 mm pin. {power-pins-guide} Arduino recommends a 7 to 12 V supply that can give 1 A. {power-pins-guide}",
+        "The supply passes the jack diode and then reaches the VIN pin and the 5 V regulator. {cad-files}"
+      ],
+      "facts": [["Plug", "5.5 mm sleeve, 2.1 mm pin"], ["Polarity", "Centre positive"], ["Voltage", "7 to 12 V"]],
+      "pins": ["vin"],
+      "shapes": [{"kind": "barrel-jack", "x": -45.834, "z": 18.859, "w": 13.487, "d": 8.992, "h": 11.0, "rot": 180, "label": "Power", "overhang": true}],
+      "src": ["mega-datasheet", "power-pins-guide", "cad-files"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "TS42031-160W-TR-7260",
+      "summary": "Pressing it pulls RESET, the ATmega2560's reset line, to ground. {cad-files}",
+      "body": ["The board prints RESET beside it. {cad-files} The same RESET is on the power header and the ICSP header. {cad-files}"],
+      "facts": [["Printed", "RESET"], ["Wired between", "RESET and GND"]],
+      "pins": ["reset", "icsp-reset"],
+      "shapes": [{"kind": "button", "x": -44.551, "z": -22.112, "w": 6.0, "d": 6.0, "h": 4.3, "rot": 0, "label": "Reset"}],
+      "src": ["cad-files", "mega-schematic"]
+    },
+    {
+      "id": "regulator-5v",
+      "name": "5 V regulator",
+      "partNumber": "LD1117S50CTR",
+      "summary": "Makes the board's 5 V from the barrel jack or VIN supply. {cad-files}",
+      "body": [
+        "It takes its input from the VIN pin, which the barrel jack also feeds through the jack diode. {cad-files} On USB power the board's 5 V comes from the USB socket, through the USB fuse and the USB power switch. {cad-files}"
+      ],
+      "facts": [["Output", "5 V"], ["Package", "SOT-223"]],
+      "pins": ["vin", "5v", "xio-5v-1", "xio-5v-2", "icsp-5v", "icsp1-5v"],
+      "shapes": [{"kind": "regulator", "x": -42.138, "z": 8.877, "w": 7.0, "d": 6.5, "h": 1.8, "rot": 0, "label": "5 V"}],
+      "src": ["cad-files", "mega-schematic"]
+    },
+    {
+      "id": "regulator-3v3",
+      "name": "3.3 V regulator",
+      "partNumber": "LP2985-33DBVR",
+      "summary": "Makes 3.3 V for the 3V3 pin from the board's 5 V. {cad-files}",
+      "body": ["An LP2985, rated for 150 mA. {lp2985-datasheet} Arduino's pinout allows 50 mA from the 3V3 pin. {mega-pinout}"],
+      "facts": [["Output", "3.3 V"], ["Rated current", "150 mA"], ["Package", "SOT-23, 5 legs"]],
+      "pins": ["3v3"],
+      "shapes": [{"kind": "chip-soic", "x": -22.834, "z": 1.486, "w": 2.9, "d": 2.8, "h": 1.45, "rot": 180}],
+      "src": ["cad-files", "mega-schematic", "lp2985-datasheet", "mega-pinout"]
+    },
+    {
+      "id": "op-amp",
+      "name": "Op amp",
+      "partNumber": "LMV358IDGKR",
+      "summary": "A dual op amp, two amplifiers in one chip: one half drives the L LED from pin 13, and the other compares half of the VIN supply with 3.3 V to switch USB power. {cad-files}",
+      "body": [
+        "Pin 13 goes into one half, and its output drives the L LED through a 1 kΩ resistor. {cad-files}",
+        "The other half compares VIN, halved by two 10 kΩ resistors, with the board's 3.3 V. {cad-files} Its output drives the gate of the USB power switch. {cad-files}"
+      ],
+      "facts": [["Type", "Dual op amp"], ["Package", "VSSOP-8, 3 × 3 mm"]],
+      "pins": ["d13"],
+      "shapes": [{"kind": "chip-soic", "x": -32.359, "z": 5.322, "w": 3.0, "d": 4.9, "h": 1.1, "rot": 270}],
+      "src": ["cad-files", "lmv358-datasheet"]
+    },
+    {
+      "id": "usb-power-switch",
+      "name": "USB power switch",
+      "partNumber": "PMV48XP",
+      "summary": "A transistor between USB power and the board's 5 V, switched by the op amp. {cad-files}",
+      "body": [
+        "It is a P-channel MOSFET, a kind of transistor, rated 20 V and 3.5 A. {cad-files}",
+        "USB power reaches it through the USB fuse, and the op amp drives its gate. {cad-files}"
+      ],
+      "facts": [["Type", "P-channel MOSFET"], ["Package", "SOT-23"]],
+      "shapes": [{"kind": "chip-soic", "x": -41.63, "z": 0.775, "w": 2.9, "d": 2.4, "h": 1.1, "rot": 270}],
+      "src": ["cad-files"]
+    },
+    {
+      "id": "usb-fuse",
+      "name": "USB fuse",
+      "partNumber": "MF-MSMF050-2",
+      "summary": "A resettable fuse between the USB socket and the board. {cad-files}",
+      "body": [
+        "It holds 500 mA and trips at 1 A. {mf-msmf-datasheet} It sits between the USB socket and the USB power switch. {cad-files}",
+        "Power from the barrel jack or the VIN pin does not pass it. {cad-files}"
+      ],
+      "facts": [["Holds", "500 mA"], ["Trips", "1 A, at 23 °C"]],
+      "shapes": [{"kind": "fuse", "x": -46.329, "z": -0.013, "w": 3.24, "d": 4.55, "h": 0.85}],
+      "src": ["cad-files", "mega-schematic", "mf-msmf-datasheet"]
+    },
+    {
+      "id": "jack-diode",
+      "name": "Jack diode",
+      "summary": "A diode between the barrel jack and VIN. {cad-files}",
+      "body": [
+        "A supply in the barrel jack passes through it before it reaches the VIN pin and the 5 V regulator, and a supply on the VIN pin does not pass through it. {cad-files}",
+        "The board file gives its value as M7. {cad-files} Arduino's datasheet calls it a general purpose rectifier. {mega-datasheet}"
+      ],
+      "facts": [["Value in the board file", "M7"], ["Package", "SMB"]],
+      "pins": ["vin"],
+      "shapes": [{"kind": "diode", "x": -29.184, "z": 23.863, "w": 5.4, "d": 3.6, "h": 2.3, "rot": 0}],
+      "src": ["cad-files", "mega-datasheet"]
+    },
+    {
+      "id": "supply-capacitors",
+      "name": "Supply capacitors",
+      "summary": "Two 47 µF capacitors, one on VIN and one on 5 V. {cad-files}",
+      "body": ["Arduino's datasheet lists them as aluminium electrolytic capacitors. {mega-datasheet}"],
+      "facts": [["Value", "47 µF"]],
+      "shapes": [
+        {"kind": "capacitor-can", "x": -32.359, "z": 17.513, "w": 6.3, "d": 6.3, "h": 5.4, "rot": 270, "label": "VIN"},
+        {"kind": "capacitor-can", "x": -25.247, "z": 17.513, "w": 6.3, "d": 6.3, "h": 5.4, "rot": 270, "label": "5 V"}
+      ],
+      "src": ["cad-files", "mega-datasheet"]
+    },
+    {
+      "id": "crystal",
+      "name": "16 MHz crystal",
+      "summary": "Sets the USB chip's 16 MHz clock. {cad-files} {product-page}",
+      "body": ["It is a through-hole part. {cad-files} The ATmega2560 has a clock part of its own, the 16 MHz resonator. {cad-files}"],
+      "facts": [["Frequency", "16 MHz"]],
+      "shapes": [{"kind": "crystal", "x": -32.359, "z": 0.622, "w": 11.43, "d": 4.572, "h": 3.5}],
+      "src": ["cad-files", "product-page"]
+    },
+    {
+      "id": "resonator",
+      "name": "16 MHz resonator",
+      "partNumber": "CSTCE16M0V53-R0",
+      "summary": "A resonator that sets the ATmega2560's 16 MHz clock. {cad-files} {product-page}",
+      "body": ["It is wired to the ATmega2560's XTAL1 and XTAL2 pins. {cad-files}", "The USB chip has a clock part of its own, the 16 MHz crystal. {cad-files}"],
+      "facts": [["Frequency", "16 MHz"], ["Type", "Resonator"]],
+      "shapes": [{"kind": "crystal-smd", "x": -12.42, "z": 12.052, "w": 1.6, "d": 2.8, "h": 1.0}],
+      "src": ["cad-files", "product-page"]
+    },
+    {
+      "id": "led-on",
+      "name": "ON LED",
+      "partNumber": "KPT-2012SGC",
+      "summary": "The green LED, printed ON. {cad-files}",
+      "body": ["It is wired to the board's 5 V supply. {cad-files}", "Arduino's pinout labels it Power. {mega-pinout}"],
+      "facts": [["Colour", "Green"], ["Printed", "ON"]],
+      "shapes": [{"kind": "led", "x": 25.426, "z": -10.173, "w": 2.0, "d": 1.25, "h": 0.8}],
+      "src": ["cad-files", "mega-pinout"]
+    },
+    {
+      "id": "led-l",
+      "name": "L LED",
+      "partNumber": "KPT-2012YC",
+      "summary": "The yellow LED printed L, driven by pin 13. {cad-files}",
+      "body": [
+        "The signal from pin 13 passes one half of the op amp and a 1 kΩ resistor on its way to the LED. {cad-files}",
+        "In code, `LED_BUILTIN` is pin 13. {pins-arduino-h}"
+      ],
+      "facts": [["Colour", "Yellow"], ["Printed", "L"], ["Pin", "13, `LED_BUILTIN`"]],
+      "pins": ["d13"],
+      "shapes": [{"kind": "led", "x": -22.834, "z": -15.507, "w": 2.0, "d": 1.25, "h": 0.8}],
+      "src": ["cad-files", "pins-arduino-h"]
+    },
+    {
+      "id": "led-tx",
+      "name": "TX LED",
+      "partNumber": "KPT-2012YC",
+      "summary": "The yellow LED printed TX, driven by the USB chip, not by pin 1. {cad-files}",
+      "body": ["Arduino's pinout puts it on the USB chip's PD5 pin. {mega-pinout}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "TX"]],
+      "shapes": [{"kind": "led", "x": -22.834, "z": -9.919, "w": 2.0, "d": 1.25, "h": 0.8}],
+      "src": ["cad-files", "mega-pinout"]
+    },
+    {
+      "id": "led-rx",
+      "name": "RX LED",
+      "partNumber": "KPT-2012YC",
+      "summary": "The yellow LED printed RX, driven by the USB chip, not by pin 0. {cad-files}",
+      "body": ["Arduino's pinout puts it on the USB chip's PD4 pin. {mega-pinout}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "RX"]],
+      "shapes": [{"kind": "led", "x": -22.834, "z": -7.633, "w": 2.0, "d": 1.25, "h": 0.8}],
+      "src": ["cad-files", "mega-pinout"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Input voltage",
+      "text": "The datasheet gives 7 to 12 V at VIN or the barrel jack. {mega-datasheet} Tech Specs and the power guide also say 7 to 12 V. {product-page} {power-pins-guide} The full pinout says 6 to 20 V. {mega-pinout} So does the retired page for the Mega ADK, a sibling board. {retired-mega-adk} This page follows the datasheet and uses the narrower range."
+    },
+    {
+      "topic": "Current per pin",
+      "text": "The full pinout and Tech Specs give 20 mA per I/O pin. {mega-pinout} {product-page} The retired page for the Mega ADK, a sibling board, gives 40 mA. {retired-mega-adk} That is the chip's absolute maximum. {atmega2560-datasheet} This page uses 20 mA as the working figure."
+    },
+    {
+      "topic": "Current from the 3V3 pin",
+      "text": "The full pinout and the power guide give 50 mA. {mega-pinout} {power-pins-guide} The 3.3 V regulator itself is rated 150 mA. {lp2985-datasheet} The datasheet's power tree also labels it 150 mA. {mega-datasheet} This page uses the lower figure."
+    },
+    {
+      "topic": "Current from the 5V pin",
+      "text": "The power guide gives 0.8 A. {power-pins-guide} The datasheet's power tree gives the 5 V regulator 750 mA. {mega-datasheet} It names that regulator SPX1117M3-L-5-0/TR, a part the schematic and board file do not have. {cad-files} This page uses the lower figure. On USB power the fuse holds 500 mA. {mf-msmf-datasheet}"
+    },
+    {
+      "topic": "Board size",
+      "text": "The board file's outline is 101.6 × 53.34 mm. {cad-files} Tech Specs give 101.5 × 53.3 mm. {product-page} The datasheet's drawing gives 99 × 53 mm. {mega-datasheet} Its 99 mm ends where the far edge steps in, so it measures the shorter part of the board. {cad-files} The retired Mega ADK page gives a length of 101.52 mm. {retired-mega-adk} This page uses the board file."
+    },
+    {
+      "topic": "Mounting holes",
+      "text": "The board file has six 3.2 mm holes. {cad-files} The datasheet's drawing labels a mounting hole 3 mm and a small circle near the USB end 2 mm. {mega-datasheet} That circle sits where the board file puts the USB socket's 2.2 mm shield-tab holes, so it is not a mounting hole. {cad-files} This page uses the board file."
+    },
+    {
+      "topic": "PWM on pins 0 and 1",
+      "text": "The full pinout marks D0 and D1 with ~, its PWM mark. {mega-pinout} The core gives PWM only to pins 2 to 13 and 44 to 46. {pins-arduino-h} This page follows the core: pins 0 and 1 have no PWM."
+    },
+    {
+      "topic": "Number of PWM channels",
+      "text": "The datasheet's feature list says Four 8-bit PWM Channels. {mega-datasheet} Microchip's feature list for the chip has the same line and goes on to twelve more PWM channels of 2 to 16 bits. {atmega2560-datasheet} Tech Specs, the datasheet's I/O list and the core give 15 PWM pins. {product-page} {mega-datasheet} {pins-arduino-h} This page says 15."
+    },
+    {
+      "topic": "Servo and PWM on pins 44 to 46",
+      "text": "The Servo library's documentation says up to 12 servos leave PWM alone on the Mega. {servo-library-docs} Its code gives servos 1 to 12 timer 5 and switches that timer out of PWM mode. {servo-library-code} {servo-cpp} The core runs PWM on pins 44, 45 and 46 from timer 5. {wiring-c} {pins-arduino-h} So the first servo stops PWM on those three pins. This page follows the code."
+    },
+    {
+      "topic": "Interrupt numbers",
+      "text": "The full pinout gives the chip's own interrupt numbers: INT[0] on D21, INT[1] on D20, INT[2] on D19, INT[3] on D18, INT[4] on D2 and INT[5] on D3. {mega-pinout} The core numbers the same pins differently: 2 is 0, 3 is 1, 21 is 2, 20 is 3, 19 is 4 and 18 is 5, as `digitalPinToInterrupt()` returns them. {pins-arduino-h} Both are right in their own scheme. This page lists INT[n] only among the chip's function names."
+    },
+    {
+      "topic": "USB chip pins beside pins 0 and 1",
+      "text": "Page 4 of the full pinout pairs pin 0 (RXD0) with the USB chip's PD2 and pin 1 (TXD0) with its PD3. {mega-pinout} The schematic and board file wire pin 0 to PD3, the USB chip's transmit pin, and pin 1 to PD2, its receive pin, each through a 1 kΩ resistor. {cad-files} This page follows the schematic."
+    },
+    {
+      "topic": "Datasheet digital table",
+      "text": "The datasheet's digital table calls D0 D0/Tx1, and describes both D21/SCL and D20/SDA as the I2C data line. {mega-datasheet} D0 is RX0, the receive pin of the first serial port. {pins-arduino-h} {mega-pinout} D21 is SCL, the I2C clock. {pins-arduino-h} {atmega2560-datasheet} This page follows the core, the board file and the pinout."
+    },
+    {
+      "topic": "Header numbering",
+      "text": "The datasheet numbers the headers as connectors of 24 and 26 pins, and splits XIO into two tables of 18. {mega-datasheet} The board file has seven headers along the edges and the far end, POWER, ADCL, ADCH, JP6, PWML, COMMUNICATION and XIO, each with its own pad numbers. {cad-files} This page lists pins by the board file's headers and pad order."
+    },
+    {
+      "topic": "SPI pin names",
+      "text": "The full pinout, the SPI reference and the datasheet call the SPI data pins CIPO and COPI. {mega-pinout} {spi-ref} {mega-datasheet} The core and the board file call them MISO and MOSI. {pins-arduino-h} {cad-files} They are the same pins; this page uses MISO and MOSI."
+    },
+    {
+      "topic": "Auto-reset jumper",
+      "text": "The schematic draws both ends of the RESET-EN solder jumper on the reset line, so on paper cutting it changes nothing. {mega-schematic} In the board's copper the jumper sits between the auto-reset capacitor and the 10 kΩ pull-up on one side and the rest of the reset line on the other. {cad-files} The full pinout says cutting it turns off auto-reset. {mega-pinout} This page follows the copper and the pinout."
+    },
+    {
+      "topic": "Main chip part number",
+      "text": "The schematic and board file give the main chip the value ATMEGA2560-15AU. {mega-schematic} {cad-files} The same part's device name and part number in the board file say ATMEGA2560-16AU. {cad-files} Microchip sells an ATmega2560-16AU and no -15AU. {atmega2560-datasheet} This page names the chip ATmega2560-16AU."
+    },
+    {
+      "topic": "5 V regulator part number",
+      "text": "The schematic and the board file name an LD1117S50CTR. {mega-schematic} {cad-files} The description stored with that part in the schematic file also names an LM1117IMPX-5.0. {cad-files} The datasheet's power tree names an SPX1117M3-L-5-0/TR. {mega-datasheet} This page follows the schematic."
+    },
+    {
+      "topic": "Other part numbers",
+      "text": "The datasheet's parts list calls F1 a chip capacitor. {mega-datasheet} The schematic and board file have an MF-MSMF050-2, a 500 mA resettable fuse. {mega-schematic} {mf-msmf-datasheet} The datasheet's power tree also names an LMV358LIST-A.9, an ATMEGA16U2-A.3 and an LP2985-33DBVR-A.2. {mega-datasheet} The schematic has an LMV358IDGKR, an ATMEGA16U2-MU and an LP2985-33DBVR. {cad-files} This page follows the schematic."
+    },
+    {
+      "topic": "Power tree wiring",
+      "text": "The datasheet's power tree draws VIN feeding the op amp and the jack feeding the 5 V regulator. {mega-datasheet} In the board file the jack feeds VIN through the jack diode, VIN feeds the regulator, and the op amp reads VIN only through two resistors. {cad-files} This page follows the board file."
+    },
+    {
+      "topic": "Reset button part number",
+      "text": "The schematic labels the button TS42. {mega-schematic} Its device name in the schematic file is TS42031-160W-TR-7260, and the part number stored with it is IT-1157AHNP-160G-G_GTR. {cad-files} This page follows the schematic's device name."
+    },
+    {
+      "topic": "Main chip's clock part",
+      "text": "Arduino's Features text says the board has a 16 MHz crystal oscillator. {product-page} In the board file a resonator, the CSTCE16M0V53-R0, clocks the ATmega2560, and the 16 MHz crystal clocks the USB chip. {cad-files} This page follows the board file."
+    },
+    {
+      "topic": "JP5",
+      "text": "The datasheet lists JP5 as plated holes carrying the USB chip's pins PB4 to PB7, and the full pinout draws it. {mega-datasheet} {mega-pinout} The board file marks it not fitted. {cad-files} This page leaves it out."
+    },
+    {
+      "topic": "PWM notes that name no board",
+      "text": "The English analogWrite() reference says, without naming a board, that pins 5 and 6 may give higher duty cycles than expected and that only 4 pins can use PWM at the same time. {analogwrite-ref} On this board the core and Tech Specs give 15 PWM pins. {pins-arduino-h} {product-page} Its timer 0 pins are 4 and 13. {pins-arduino-h} This page does not repeat either note for this board."
+    }
+  ],
+  "sources": [
+    {
+      "key": "product-page",
+      "label": "Arduino Mega 2560 Rev3 hardware page (Features and Tech Specs tabs)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/mega-2560/",
+      "kind": "product-page"
+    },
+    {
+      "key": "mega-datasheet",
+      "label": "Arduino Mega 2560 Rev3 User Manual (datasheet), SKU A000067",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "mega-pinout",
+      "label": "Arduino Mega 2560 Rev3 full pinout (A000067-full-pinout.pdf)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf",
+      "kind": "pinout"
+    },
+    {
+      "key": "atmega2560-datasheet",
+      "label": "ATmega640/V-1280/V-1281/V-2560/V-2561/V datasheet, Atmel-2549 (2549Q-AVR-02/2014)",
+      "publisher": "Microchip (Atmel)",
+      "url": "https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "atmega16u2-datasheet",
+      "label": "ATmega8U2/16U2/32U2 datasheet, 7799D-AVR-11/10",
+      "publisher": "Microchip (Atmel)",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc7799.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "lp2985-datasheet",
+      "label": "LP2985 150 mA low-noise LDO datasheet, SLVS522S",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "lmv358-datasheet",
+      "label": "LMV3xx low-voltage rail-to-rail output op amp datasheet, SLOS263Y",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lmv358.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "mf-msmf-datasheet",
+      "label": "MF-MSMF Series PTC resettable fuses datasheet",
+      "publisher": "Bourns",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/mfmsmf.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "mega-schematic",
+      "label": "Arduino Mega 2560 Rev3 schematic (A000067-schematics.pdf), title block MEGA2560_Rev3e",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/schematics/A000067-schematics.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "cad-files",
+      "label": "A000067-cad-files.zip, Eagle files MEGA2560_Rev3e.brd and MEGA2560_Rev3e.sch (hardware page, Downloads)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/mega-2560/",
+      "kind": "schematic"
+    },
+    {
+      "key": "pins-arduino-h",
+      "label": "ArduinoCore-avr variants/mega/pins_arduino.h",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/mega/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "boards-txt",
+      "label": "ArduinoCore-avr boards.txt, mega.* entries",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "tone-cpp",
+      "label": "ArduinoCore-avr cores/arduino/Tone.cpp",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/Tone.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "wiring-c",
+      "label": "ArduinoCore-avr cores/arduino/wiring.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/wiring.c",
+      "kind": "code"
+    },
+    {
+      "key": "wiring-analog-c",
+      "label": "ArduinoCore-avr cores/arduino/wiring_analog.c",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/cores/arduino/wiring_analog.c",
+      "kind": "code"
+    },
+    {
+      "key": "servo-library-code",
+      "label": "Servo library AVR source, src/avr/ServoTimers.h, the order the library takes its timers in (with src/Servo.h)",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/src/avr/ServoTimers.h",
+      "kind": "code"
+    },
+    {
+      "key": "servo-cpp",
+      "label": "Servo library AVR source, src/avr/Servo.cpp, what attach() and detach() do to the timer",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/src/avr/Servo.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "attachinterrupt-ref",
+      "label": "attachInterrupt() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/",
+      "kind": "reference"
+    },
+    {
+      "key": "serial-ref",
+      "label": "Serial language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/serial/",
+      "kind": "reference"
+    },
+    {
+      "key": "spi-ref",
+      "label": "SPI language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/SPI/",
+      "kind": "reference"
+    },
+    {
+      "key": "wire-ref",
+      "label": "Wire language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/wire/",
+      "kind": "reference"
+    },
+    {
+      "key": "analogwrite-ref",
+      "label": "analogWrite() language reference (English)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
+      "kind": "reference"
+    },
+    {
+      "key": "analogwrite-ref-de",
+      "label": "analogWrite() language reference (German)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/de/funktionen/analog-io/analogWrite/",
+      "kind": "reference"
+    },
+    {
+      "key": "analogread-ref",
+      "label": "analogRead() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+      "kind": "reference"
+    },
+    {
+      "key": "analogreference-ref",
+      "label": "analogReference() language reference",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/",
+      "kind": "reference"
+    },
+    {
+      "key": "servo-library-docs",
+      "label": "Servo library documentation (docs/readme.md)",
+      "publisher": "Arduino (GitHub)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Servo/master/docs/readme.md",
+      "kind": "reference"
+    },
+    {
+      "key": "power-pins-guide",
+      "label": "Powering Alternatives for Arduino Boards (Learn article)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/learn/electronics/power-pins/",
+      "kind": "user-guide"
+    },
+    {
+      "key": "retired-mega-adk",
+      "label": "Arduino Mega ADK Rev3 (retired page, a sibling board; used only under Where sources disagree)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/retired/boards/arduino-mega-adk-rev3/",
+      "kind": "product-page"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Outline, holes, header pads and part positions are read from Arduino's Eagle board file for this design, MEGA2560_Rev3e, with the site's position tool. These sizes are estimates: the board's 1.6 mm thickness; the body sizes and heights of the USB-B socket, the barrel jack, the reset button, the 5 V regulator, the USB power switch, the 16 MHz crystal and resonator, the jack diode, the two supply capacitors and the four LEDs. The other parts take their sizes from their makers' datasheets."
+}
