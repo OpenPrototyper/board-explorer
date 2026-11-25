@@ -67,6 +67,17 @@ test('callouts are titled and hold each pin once, in order', async ({ page }) =>
   await expect(page.locator('#stage .kbtn[data-focus]')).toHaveText(['Power', 'Ground', 'Digital', 'Analog in', 'Bus', 'Careful']);
 });
 
+test('a header numbered from 21 shows 21 onwards in the drawing, the pin list and the datasheet', async ({ page }) => {
+  const from21 = ['21', '22', '23', '24', '25', '26'];
+  await page.goto(url);
+  await expect(page.locator('#stage svg .callout[aria-label="J5: Inner row"] .no')).toHaveText(from21);
+  await expect(page.locator('#pins [id^="pin-j5-"] .no')).toHaveText(from21);
+  await expect(page.locator('#pins [id^="pin-j1-"] .no').first()).toHaveText('1');
+  await page.goto(`${url}datasheet/`);
+  const j5 = page.locator('#pins h3:text("Header J5") + * tbody tr');
+  await expect(j5.locator('td:first-child')).toHaveText(from21);
+});
+
 test('a callout pill opens its pop-up and dims with the colour key', async ({ page }) => {
   await page.goto(url);
   await page.locator('#stage svg .pill.pn[data-pin="j3-3"]').focus();

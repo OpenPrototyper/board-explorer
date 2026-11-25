@@ -35,12 +35,15 @@ export function pinPosition(header: Header, index: number): { x: number; z: numb
   };
 }
 
+/** The number shown for pin `index` (from 0): counted from the header's `firstNumber`, 1 unless it says otherwise. */
+export const pinNumber = (header: Header, index: number): number => (header.firstNumber ?? 1) + index;
+
 /** Every pin with its position on the board, in header order, then pin order. */
 export function placedPins(board: Board): PlacedPin[] {
   return board.headers.flatMap((header) =>
     header.pins.map((pin, i) => {
       const { x, z, row } = pinPosition(header, i);
-      return { pin, header, no: i + 1, x, z, row };
+      return { pin, header, no: pinNumber(header, i), x, z, row };
     }),
   );
 }

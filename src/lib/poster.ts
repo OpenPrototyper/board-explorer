@@ -1,5 +1,5 @@
 import type { Board, Category, Header, Part, Pin, ShapeKind, WarningLevel } from '../schema/board';
-import { pinPosition } from './pins';
+import { pinNumber, pinPosition } from './pins';
 
 // Millimetres. numW: the pin-number column beside a callout pill. titleH: a callout's title line.
 // titleSize: the title's font size; its width is estimated at 0.6 em per character. titleLineH: each further
@@ -18,7 +18,7 @@ export const pillNameSize = (name: string, w: number): number =>
 
 /** w, h: 2 * padR, longer along the header for a span (span * pitch), narrower where the pitch is under 2.29 mm. */
 export interface PosterPad { pinId: string; cx: number; cy: number; w: number; h: number; category: Category; warning?: WarningLevel }
-/** `no`: the pin's position number on its header, from 1. */
+/** `no`: the pin's number on its header, from the header's `firstNumber` (1 unless it says otherwise). */
 export interface PosterPill { pinId: string; x: number; y: number; w: number; h: number; side: 'left' | 'right'; name: string; category: Category; warning?: WarningLevel; no: number }
 /** w, h already swapped for rot 90 and 270. */
 export interface PosterPart { partId: string; kind: ShapeKind; x: number; y: number; w: number; h: number; label?: string }
@@ -194,7 +194,7 @@ function layoutAlignedPills(header: Header, pads: PosterPad[], onBoard: Rect): P
   const { pillW, pillH, gap } = POSTER;
   const side: Side = header.origin.z > 0 ? 'left' : 'right';
   const x = side === 'left' ? onBoard.x - gap - pillW : onBoard.x + onBoard.w + gap;
-  return header.pins.map((pin, i) => layoutPill(pin, i, x, pads[i].cy - pillH / 2, side));
+  return header.pins.map((pin, i) => layoutPill(pin, pinNumber(header, i), x, pads[i].cy - pillH / 2, side));
 }
 
 /** How wide a callout's pills and their number columns are. */
@@ -224,9 +224,10 @@ function layoutCallout(header: Header, room: number): PosterCallout {
   const top = titleH + (titleLines.length - 1) * titleLineH; // each further title line's height is reserved
   const lineY = (line: number) => top + line * (pillH + gap);
   const pills = header.pins.map((pin, i) => {
-    if (!twoRows) return layoutPill(pin, i, numW, lineY(i), 'right');
+    const no = pinNumber(header, i);
+    if (!twoRows) return layoutPill(pin, no, numW, lineY(i), 'right');
     const { row, along } = pinPosition(header, i); // zigzag or by-row: the two pins at one step share a line
-    return row === 0 ? layoutPill(pin, i, 0, lineY(along), 'left') : layoutPill(pin, i, pillW + 2 * numW, lineY(along), 'right');
+    return row === 0 ? layoutPill(pin, no, 0, lineY(along), 'left') : layoutPill(pin, no, pillW + 2 * numW, lineY(along), 'right');
   });
   const lines = twoRows ? Math.ceil(header.pins.length / 2) : header.pins.length;
   const w = Math.max(calloutContentW(header), ...titleLines.map(titleW));
@@ -234,9 +235,9 @@ function layoutCallout(header: Header, room: number): PosterCallout {
   return { headerId: header.id, title, titleLines, x: 0, y: 0, w, h, twoRows, pills };
 }
 
-function layoutPill(pin: Pin, i: number, x: number, y: number, side: Side): PosterPill {
+function layoutPill(pin: Pin, no: number, x: number, y: number, side: Side): PosterPill {
   const { pillW, pillH } = POSTER;
-  return { pinId: pin.id, x, y, w: pillW, h: pillH, side, name: pin.name, category: pin.category, ...warning(pin), no: i + 1 };
+  return { pinId: pin.id, x, y, w: pillW, h: pillH, side, name: pin.name, category: pin.category, ...warning(pin), no };
 }
 
 const warning = (pin: Pin): { warning?: WarningLevel } => (pin.warning ? { warning: pin.warning.level } : {});

@@ -1,7 +1,7 @@
 ---
 import type { Board, Pin } from '../../schema/board';
 import Rich from '../Rich.astro';
-import { pinTags } from '../../lib/pins';
+import { pinNumber, pinTags } from '../../lib/pins';
 
 interface Props {
   board: Board;
@@ -36,7 +36,7 @@ function row(pin: Pin) {
     {board.headers.map((header) => (
       <div>
         <h3>{header.title}</h3>
-        <ol class="rows">
+        <ol class="rows" start={pinNumber(header, 0)}>
           {header.pins.map((pin, i) => {
             const r = row(pin);
             return (
@@ -46,7 +46,7 @@ function row(pin: Pin) {
                 data-pin={pin.id}
                 tabindex="-1"
               >
-                <span class="no">{i + 1}</span>
+                <span class="no">{pinNumber(header, i)}</span>
                 <span class:list={['pill', r.pill]}>{pin.name}</span>
                 {r.printed !== undefined && <span class="printed">printed {r.printed}</span>}
                 {r.tags.length > 0 && (

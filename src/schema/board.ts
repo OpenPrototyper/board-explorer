@@ -63,6 +63,8 @@ const header = z.object({
   origin: z.object({ x: z.number(), z: z.number() }),
   pitch: size,
   step: z.union([z.literal(1), z.literal(-1)]),
+  // The number printed beside the header's first pin (default 1): 21 where a row of 40 is drawn as two headers.
+  firstNumber: z.number().int().min(1).optional(),
   rows: z.union([z.literal(1), z.literal(2)]).optional(),
   rowPitch: size.optional(),
   rowStep: z.union([z.literal(1), z.literal(-1)]).optional(),

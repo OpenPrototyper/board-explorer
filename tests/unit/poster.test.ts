@@ -172,6 +172,26 @@ describe('layoutPoster for every arrangement', () => {
     expect(block.x).toBeCloseTo(Math.min(...pads.map((p) => p.cx - p.w / 2)) - 0.6, 5);
     expect(block.y + block.h).toBeCloseTo(Math.max(...pads.map((p) => p.cy + p.h / 2)) + 0.6, 5);
   });
+  it('numbers callout pills from the header firstNumber, odd and even on their own sides', () => {
+    const b = structuredClone(everything);
+    // J5, an inner row of six, numbered from 21 in the fixture; and J3, two rows, numbered from 21 here.
+    expect(t.callouts.find((c) => c.headerId === 'inner')!.pills.map((p) => p.no)).toEqual([21, 22, 23, 24, 25, 26]);
+    b.headers.find((h) => h.id === 'block')!.firstNumber = 21;
+    const block = layoutPoster(b).callouts.find((c) => c.headerId === 'block')!;
+    expect(block.pills.filter((p) => p.side === 'left').map((p) => p.no)).toEqual([21, 23, 25, 27, 29]);
+    expect(block.pills.filter((p) => p.side === 'right').map((p) => p.no)).toEqual([22, 24, 26, 28, 30]);
+  });
+  it('numbers a Pico-like right row 21 to 40, beside the board and in a callout', () => {
+    const b = structuredClone(esp);
+    b.headers[1].firstNumber = 21;
+    b.headers[1].pins.push({ ...b.headers[1].pins[0], id: 'extra' });
+    b.headers[1].origin.x = -24.13;
+    const nos = (p: ReturnType<typeof layoutPoster>) => p.pills.filter((x) => x.side === 'right').map((x) => x.no);
+    expect(nos(layoutPoster(b))).toEqual(Array.from({ length: 20 }, (_, i) => 21 + i));
+    b.headers[1].axis = 'z'; // now called out
+    const c = layoutPoster(b).callouts[0];
+    expect(c.pills.map((x) => x.no)).toEqual(Array.from({ length: 20 }, (_, i) => 21 + i));
+  });
   it('carries warnings into callouts', () => {
     expect(t.callouts[0].pills.find((p) => p.pinId === 'j3-3')!.warning).toBe('careful');
   });

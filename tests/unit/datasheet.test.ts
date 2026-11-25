@@ -52,6 +52,14 @@ describe('sheetModel', () => {
     expect(m.limitTables).toEqual([]);
     expect(m.titleFacts.map((f) => f[0])).toEqual(['Maker', 'Checked against sources']);
   });
+  it('numbers a header from its firstNumber', () => {
+    const b = structuredClone(esp);
+    b.headers[1].firstNumber = 21;
+    b.headers[1].pins.push({ ...b.headers[1].pins[0], id: 'extra' });
+    const sheet = sheetModel(b, 'Espressif');
+    expect(sheet.headers[1].rows.map((r) => r.no)).toEqual(Array.from({ length: 20 }, (_, i) => 21 + i));
+    expect(sheet.headers[0].rows[0].no).toBe(1);
+  });
   it('says a position that is not connected is not connected, and gives it nothing to type', () => {
     const fx = loadBoardFrom('tests/fixtures/boards/zz-test-everything');
     const nc = () => sheetModel(fx, 'Community design').headers[0].rows[8];

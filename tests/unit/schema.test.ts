@@ -68,6 +68,9 @@ describe('format additions', () => {
     expect(rejects((b) => Object.assign(b.parts[0].shapes[0], { w: 0, d: -1, h: -0.1 }))).toEqual(['parts.0.shapes.0.w', 'parts.0.shapes.0.d', 'parts.0.shapes.0.h']);
     expect(rejects((b) => (b.holes = [{ x: 0, z: 0, d: 0 }]))).toEqual(['holes.0.d']);
     expect(rejects((b) => (b.parts[0].shapes[0].rot = 45))).toEqual(['parts.0.shapes.0.rot']);
+    expect(rejects((b) => (b.headers[0].firstNumber = 0))).toEqual(['headers.0.firstNumber']);
+    expect(rejects((b) => (b.headers[0].firstNumber = 1.5))).toEqual(['headers.0.firstNumber']);
+    expect(rejects((b) => (b.headers[0].firstNumber = 21))).toEqual([]);
     // Flat is allowed, and so is any right angle, either way round.
     expect(rejects((b) => (b.parts[0].shapes[0].h = 0))).toEqual([]);
     for (const rot of [90, 180, 270, -90, 360]) expect(rejects((b) => (b.parts[0].shapes[0].rot = rot))).toEqual([]);

@@ -15,6 +15,14 @@ describe('pins', () => {
     expect(placed[18].x).toBeCloseTo(-22.88 + 18 * 2.54, 5);
     expect([placed[19].header.label, placed[19].no]).toEqual(['J3', 1]);
   });
+  it('numbers a header from its firstNumber, as the Pico numbers its right row 21 to 40', () => {
+    const b = structuredClone(esp);
+    b.headers[1].firstNumber = 21;
+    b.headers[1].pins.push({ ...b.headers[1].pins[0], id: 'extra' });
+    const right = placedPins(b).filter((p) => p.header.id === b.headers[1].id).map((p) => p.no);
+    expect(right).toEqual(Array.from({ length: 20 }, (_, i) => 21 + i));
+    expect(placedPins(b)[0].no).toBe(1);
+  });
   it('builds focus sets with the approved sizes', () => {
     const size = (f: string) => focusPins(esp, f).length;
     expect([size('power'), size('ground'), size('digital'), size('analog'), size('bus')]).toEqual([2, 3, 20, 15, 8]);

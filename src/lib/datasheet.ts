@@ -1,5 +1,6 @@
 import type { Board, LimitRow, Pin } from '../schema/board';
 import { BUS_LABEL, categoryLabel } from './key';
+import { pinNumber } from './pins';
 import { longDate } from './text';
 
 export { longDate };
@@ -49,7 +50,7 @@ export function sheetModel(board: Board, makerName: string): Sheet {
     headers: board.headers.map((h) => ({
       label: h.label,
       rows: h.pins.map((pin, i) => ({
-        no: i + 1,
+        no: pinNumber(h, i),
         // The vendor's name, and what the board prints where that differs: "IO34 (printed 34)".
         name: pin.printed !== undefined && pin.printed !== pin.name ? `${pin.name} (printed ${pin.printed})` : pin.name,
         // The number is what you type in code; a pin to avoid, or one not connected, must not look like one to type.

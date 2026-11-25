@@ -469,6 +469,9 @@ bending the truth. All additions are optional; a board that does not need one le
   (card-edge contacts), `smt-pad` (flat signal pads), `socket` (pins inside a shrouded
   wire-to-board connector).
 - `face`: `top` (default) or `bottom`.
+- `firstNumber` (a whole number, 1 or more; default 1): the number shown for the header's first pin,
+  counting up from there in the pin list, the datasheet and the drawing. The Pico's 40 castellated pins
+  are two one-row headers, numbered from 1 and from 21.
 - A pin may carry `span` (default 1): how many pitch steps its contact covers. Only on
   single-row headers. The micro:bit's large rings use it.
 - Position of a pin, counting from `origin` in the direction of `step`: on a single row,
