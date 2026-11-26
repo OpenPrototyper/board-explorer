@@ -168,9 +168,24 @@ $ uv run --with ezdxf python3 -I tools/positions/dxf.py board.dxf --layers Parts
 **step.py.** A 3D model. One part per solid, with its box and `base` and `height`: where the
 solid starts and ends above the board's top face (negative below it). The board is the solid
 with the largest footprint, and its box is the outline's box (`outline` is null). A solid whose
-top is not above the board's top face is on the bottom. Names are the file's labels
-(designators or product names), with `#n` when one label holds several solids. `--up y` for
+top is not above the board's top face is on the bottom. Names are the file's labels: an
+occurrence's own name (a designator) first, else the outermost product name above the solid,
+so a designator wins over the footprint or model name inside it. Running numbers some
+exporters write in place of names (`1`, `NAUO12`) are skipped. `#n` is added in file order
+when one name holds several solids, and solids with no name at all are `solid#n`. `--up y` for
 files exported with y as the height axis.
+
+`--board-solids <label or index> ...` makes the board the union of those solids, for a PCB
+exported in several pieces; the outline's box is the box around all of them and none of them
+is printed as a part. Each item is a name as printed (`Board#2`), a label without its `#n`
+(`Board`: every solid it holds), or a number: the nth solid in the file, counting from 1 in the
+order parts are printed with the board's own solid in its place. The warning names the
+solids taken. A name that matches nothing is an error.
+
+`--flip` views the board from the other side of its height axis, for a board whose display or
+other main face is the file's -z face. That face becomes the top: `face`, `base` and `height`
+are measured out of it, and the picture is mirrored as a person turning the board over sees
+it (right and left swap, up stays up), so `--top` then names an edge of that view.
 
 ```
 $ uv run --python 3.11 --with cadquery-ocp==7.7.2 python3 -I tools/positions/step.py board.step --top left
@@ -181,6 +196,16 @@ $ uv run --python 3.11 --with cadquery-ocp==7.7.2 python3 -I tools/positions/ste
 ```
 
 On the 1.6 mm tiny board, J3 hangs from the bottom face (-1.6) to 2 mm below it (-3.6).
+
+```
+$ uv run ... tools/positions/step.py split.step --top left --board-solids Board --flip
+  {"name": "J1", ..., "face": "bottom", "x": 16.0, "z": 0.0, ..., "base": -4.6, "height": -1.6},
+  {"name": "J3", ..., "face": "top", "x": -5.5, "z": -2.0, ..., "base": 0.0, "height": 2.0}
+ "warnings": ["board: solids 'Board#1', 'Board#2', 1.600 thick, seen from the other side (--flip); the box around them is taken as the outline's box"]
+```
+
+The same board with its PCB in two solids, seen from below: J1 moves to the other end and J3
+stands on the face that is now the top.
 
 **altium.py.** A binary Altium `.PcbDoc`. Parts from the Components6 stream (designator,
 position, layer, library reference as value, footprint as package), the outline from the

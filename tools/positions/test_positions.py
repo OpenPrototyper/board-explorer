@@ -637,50 +637,85 @@ class DxfTest(Close, unittest.TestCase):
         self.close(out['parts'][1]['d'], 8)
 
 
-class StepTest(Close, unittest.TestCase):
-    @unittest.skipUnless(has_module('OCP'), 'step: OCP not importable; run under '
-                         'uv run --python 3.11 --with cadquery-ocp==7.7.2')
-    def test_boxes_names_and_faces(self):
-        from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
-        from OCP.gp import gp_Pnt, gp_Trsf, gp_Vec
-        from OCP.STEPCAFControl import STEPCAFControl_Writer
-        from OCP.STEPControl import STEPControl_AsIs
-        from OCP.TCollection import TCollection_ExtendedString
-        from OCP.TDataStd import TDataStd_Name
-        from OCP.TDocStd import TDocStd_Document
-        from OCP.TopLoc import TopLoc_Location
-        from OCP.XCAFDoc import XCAFDoc_DocumentTool
+NEEDS_OCP = unittest.skipUnless(has_module('OCP'), 'step: OCP not importable; run under '
+                                'uv run --python 3.11 --with cadquery-ocp==7.7.2')
 
-        doc = TDocStd_Document(TCollection_ExtendedString('XmlOcaf'))
-        tool = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
-        asm = tool.NewShape()
-        TDataStd_Name.Set_s(asm, TCollection_ExtendedString('tiny'))
-        # name, box made at the origin (size), placed by a translation. Board top face at z = 0.
-        boxes = [('PCB', (40, 20, 1.6), (0, 0, -1.6)), ('J1', (6, 8, 3), (1, 6, 0)),
-                 ('J3', (1.4, 3.4, 2), (24.8, 10.3, -3.6))]
-        for name, (sx, sy, sz), (tx, ty, tz) in boxes:
-            shape = BRepPrimAPI_MakeBox(gp_Pnt(0, 0, 0), gp_Pnt(sx, sy, sz)).Shape()
-            label = tool.AddShape(shape, False)
-            TDataStd_Name.Set_s(label, TCollection_ExtendedString(name))
-            t = gp_Trsf()
-            t.SetTranslation(gp_Vec(tx, ty, tz))
-            comp = tool.AddComponent(asm, label, TopLoc_Location(t))
-            TDataStd_Name.Set_s(comp, TCollection_ExtendedString(name))
-        tool.UpdateAssemblies()
+
+def write_step(path, items):
+    """Write a STEP assembly of boxes. items: [(occurrence name or None, product name, child)]
+    where child is a box ((sx, sy, sz), (tx, ty, tz)) made at the origin and moved, a list of
+    boxes for one product holding several solids, or a list of items for a sub-assembly."""
+    from OCP.BRep import BRep_Builder
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
+    from OCP.gp import gp_Pnt, gp_Trsf, gp_Vec
+    from OCP.STEPCAFControl import STEPCAFControl_Writer
+    from OCP.STEPControl import STEPControl_AsIs
+    from OCP.TCollection import TCollection_ExtendedString
+    from OCP.TDataStd import TDataStd_Name
+    from OCP.TDocStd import TDocStd_Document
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS_Compound
+    from OCP.XCAFDoc import XCAFDoc_DocumentTool
+
+    doc = TDocStd_Document(TCollection_ExtendedString('XmlOcaf'))
+    tool = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+
+    def name(label, text):
+        TDataStd_Name.Set_s(label, TCollection_ExtendedString(text))
+
+    def build(asm, children):
+        for occ, product, child in children:
+            loc = TopLoc_Location()
+            if isinstance(child, list) and len(child[0]) == 3:
+                label = tool.NewShape()
+                build(label, child)
+            else:
+                boxes = child if isinstance(child, list) else [child]
+                shapes = []
+                for (sx, sy, sz), (tx, ty, tz) in boxes:
+                    t = gp_Trsf()
+                    t.SetTranslation(gp_Vec(tx, ty, tz))
+                    shapes.append(BRepPrimAPI_MakeBox(gp_Pnt(0, 0, 0), gp_Pnt(sx, sy, sz)).Shape().Moved(TopLoc_Location(t)))
+                shape = shapes[0]
+                if len(shapes) > 1:
+                    shape = TopoDS_Compound()
+                    builder = BRep_Builder()
+                    builder.MakeCompound(shape)
+                    for one in shapes:
+                        builder.Add(shape, one)
+                label = tool.AddShape(shape, False)
+            name(label, product)
+            comp = tool.AddComponent(asm, label, loc)
+            if occ:
+                name(comp, occ)
+
+    asm = tool.NewShape()
+    name(asm, 'tiny')
+    build(asm, items)
+    tool.UpdateAssemblies()
+    writer = STEPCAFControl_Writer()
+    writer.SetNameMode(True)
+    sys.stdout.flush()
+    saved, null = os.dup(1), os.open(os.devnull, os.O_WRONLY)
+    os.dup2(null, 1)  # Open CASCADE prints transfer statistics; keep the test output clean
+    try:
+        writer.Transfer(doc, STEPControl_AsIs)
+        writer.Write(path)
+    finally:
+        os.dup2(saved, 1)
+        os.close(saved)
+        os.close(null)
+
+
+class StepTest(Close, unittest.TestCase):
+    @NEEDS_OCP
+    def test_boxes_names_and_faces(self):
+        # Board top face at z = 0.
+        items = [('PCB', 'PCB', ((40, 20, 1.6), (0, 0, -1.6))), ('J1', 'J1', ((6, 8, 3), (1, 6, 0))),
+                 ('J3', 'J3', ((1.4, 3.4, 2), (24.8, 10.3, -3.6)))]
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, 'tiny.step')
-            writer = STEPCAFControl_Writer()
-            writer.SetNameMode(True)
-            sys.stdout.flush()
-            saved, null = os.dup(1), os.open(os.devnull, os.O_WRONLY)
-            os.dup2(null, 1)  # Open CASCADE prints transfer statistics; keep the test output clean
-            try:
-                writer.Transfer(doc, STEPControl_AsIs)
-                writer.Write(path)
-            finally:
-                os.dup2(saved, 1)
-                os.close(saved)
-                os.close(null)
+            write_step(path, items)
             out = run_tool('step.py', path, '--top', 'left')
         self.close(out['size']['x'], 40)
         self.close(out['size']['z'], 20)
@@ -695,6 +730,69 @@ class StepTest(Close, unittest.TestCase):
         self.at(j3, 5.5, -2)
         self.assertEqual(j3['face'], 'bottom')
         self.assertNotIn('PCB', [p['name'] for p in out['parts']])
+
+    # The same tiny board as some makers export it: the PCB as one product holding two solids
+    # (25 and 15 mm wide), occurrences named only by the exporter's running numbers, and J1 a
+    # sub-assembly whose own solid is a product named after its footprint.
+    SPLIT = [('1', 'Board', [((25, 20, 1.6), (0, 0, -1.6)), ((15, 20, 1.6), (25, 0, -1.6))]),
+             ('3', 'J1', [('2', 'HDR-6x8', ((6, 8, 3), (1, 6, 0)))]),
+             ('4', 'J3', ((1.4, 3.4, 2), (24.8, 10.3, -3.6)))]
+
+    def split(self, *args):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'split.step')
+            write_step(path, self.SPLIT)
+            return run_tool('step.py', path, *args)
+
+    @NEEDS_OCP
+    def test_names_are_the_files_labels_not_its_numbers(self):
+        out = self.split('--top', 'left')
+        names = [p['name'] for p in out['parts']]
+        self.assertFalse([n for n in names if n.split('#')[0].isdigit()], names)
+        self.part(out, 'J1')  # the designator, not the footprint product inside it
+        self.part(out, 'J3')
+        # Without --board-solids the board is the widest solid alone; the other half is a part.
+        self.close(out['size']['x'], 25)
+        self.assertEqual([n for n in names if n.startswith('Board')], ['Board#2'])
+
+    @NEEDS_OCP
+    def test_board_solids_by_label_and_by_index(self):
+        for chosen in (['Board'], ['Board#1', 'Board#2'], ['1', '2']):
+            out = self.split('--top', 'left', '--board-solids', *chosen)
+            self.close(out['size']['x'], 40)
+            self.close(out['size']['z'], 20)
+            self.assertEqual([p['name'] for p in out['parts']], ['J1', 'J3'], chosen)
+            self.at(self.part(out, 'J1'), -16, 0)
+            self.at(self.part(out, 'J3'), 5.5, -2)
+            self.assertIn('Board#1', ' '.join(out['warnings']))
+
+    @NEEDS_OCP
+    def test_board_solids_that_match_nothing_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'split.step')
+            write_step(path, self.SPLIT)
+            p = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'step.py'), path,
+                                '--top', 'left', '--board-solids', 'PCB'], capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn('PCB', p.stderr)
+
+    @NEEDS_OCP
+    def test_flip_views_the_minus_z_face(self):
+        # Seen from below, x runs right to left: J1 (left end from above) is at the right end,
+        # J3 (just right of centre from above) just left of it, and J3 is now on the top face.
+        out = self.split('--top', 'left', '--board-solids', 'Board', '--flip')
+        self.close(out['size']['x'], 40)
+        self.close(out['size']['z'], 20)
+        j1, j3 = self.part(out, 'J1'), self.part(out, 'J3')
+        self.at(j1, 16, 0)
+        self.at(j3, -5.5, -2)
+        self.close(j3['w'], 1.4)
+        self.close(j3['d'], 3.4)
+        self.assertEqual((j3['face'], j1['face']), ('top', 'bottom'))
+        self.close(j3['base'], 0)
+        self.close(j3['height'], 2)
+        self.close(j1['base'], -4.6)
+        self.close(j1['height'], -1.6)
 
 
 if __name__ == '__main__':
