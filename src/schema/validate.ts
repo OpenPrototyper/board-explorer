@@ -223,6 +223,7 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
         return [s.x + lx * cos - lz * sin, s.z + lx * sin + lz * cos];
       });
       const path = `parts[${pi}].shapes[${si}]`;
+      if (s.digits !== undefined && s.kind !== 'seven-segment') add(`${path}.digits`, `only a seven-segment shape has digits (part "${p.id}")`);
       if (s.overhang) {
         const xs = corners.map((c) => c[0]);
         const zs = corners.map((c) => c[1]);

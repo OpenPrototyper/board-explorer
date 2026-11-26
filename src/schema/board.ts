@@ -87,6 +87,8 @@ const shape = z.object({
   rot: z.number().multipleOf(90, 'rot must be a multiple of 90').optional(),
   label: z.string().optional(),
   overhang: z.boolean().optional(),
+  // A seven-segment display's number of digits; without it, the viewer works it out from the size.
+  digits: z.number().int().min(1).optional(),
 });
 
 const part = z.object({

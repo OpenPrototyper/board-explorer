@@ -546,6 +546,10 @@ name; each is drawn from `w`, `d`, `h`, `rot` and `face`.
 - `box`: a plain block for anything the list does not cover. The board's README must say
   why it was needed.
 
+A `seven-segment` shape may say how many digits it shows with `digits`, a whole number from
+1 (the Basys 3's display has 4). Without it, the viewer counts as many as the shape's size
+holds. No other shape takes `digits`.
+
 ### 18.7 Community boards
 
 A board with `provenance: community` shows a highlighted banner under its title, with a

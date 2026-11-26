@@ -244,6 +244,18 @@ describe('validateBoard, final review checks', () => {
       { path: 'limits.recommended[0].max', message: plain },
     ]);
   });
+  it('takes digits on a seven-segment shape only, as a whole number from 1', () => {
+    const b = clone();
+    b.parts[0].shapes = [{ kind: 'seven-segment', x: 0, z: 0, w: 8, d: 4, h: 2, digits: 2 }];
+    expect(only(b)).toEqual([]);
+    b.parts[0].shapes = [{ kind: 'chip', x: 0, z: 0, w: 8, d: 4, h: 2, digits: 2 }];
+    expect(only(b)).toEqual([{ path: 'parts[0].shapes[0].digits', message: 'only a seven-segment shape has digits (part "chip")' }]);
+    for (const digits of [0, 1.5]) {
+      const raw = { ...clone(), parts: [{ ...clone().parts[0], shapes: [{ kind: 'seven-segment', x: 0, z: 0, w: 8, d: 4, h: 2, digits }] }] };
+      expect(boardSchema.safeParse(raw).success, `digits ${digits}`).toBe(false);
+    }
+  });
+
   it('still wants an overhanging shape to overlap the board', () => {
     const b = clone();
     // A socket 100 mm off the board.

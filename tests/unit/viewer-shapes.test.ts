@@ -170,6 +170,19 @@ describe('shape builders', () => {
     for (const { b } of pads) expect(b.max.x).toBeLessThan(s.w / 4);
   });
 
+  it('seven-segment draws as many digits as `digits` says, else as many as its size holds', () => {
+    // Eight boxes a digit (seven segments and a point), 12 triangles a box, merged into the last mesh.
+    const digitsOf = (s: { w: number; d: number; h: number; digits?: number }) => {
+      const geo = meshesOf(BUILDERS['seven-segment'](s, mats)).at(-1)!.geometry;
+      return (geo.index ? geo.index.count : geo.getAttribute('position').count) / 3 / (8 * 12);
+    };
+    // The Basys 3's display (boards/basys-3): four digits, which its size alone would count as five.
+    const basys = { w: 32.84, d: 10.19, h: 7 };
+    expect(digitsOf(basys)).toBe(5);
+    expect(digitsOf({ ...basys, digits: 4 })).toBe(4);
+    expect(digitsOf({ ...basys, digits: 1 })).toBe(1);
+  });
+
   it('switch has a slot along x for its slider', () => {
     const g = BUILDERS.switch(SIZES, mats);
     const top = meshesOf(g).map((mesh) => new THREE.Box3().setFromObject(mesh)).sort((a, b) => b.max.y - a.max.y)[0]!;

@@ -12,7 +12,7 @@ import { UI } from './ui';
  * never positions itself; `placeShape` does that. The one exception to shared materials is a printed `label`,
  * whose material (named "label") owns its canvas texture.
  */
-export type Builder = (s: { w: number; d: number; h: number; label?: string }, m: Materials) => THREE.Group;
+export type Builder = (s: { w: number; d: number; h: number; label?: string; digits?: number }, m: Materials) => THREE.Group;
 
 /** One builder per shape name. */
 export const BUILDERS: Record<ShapeKind, Builder> = { ...SOCKETS, ...SMALL, ...CHIPS, ...UI };

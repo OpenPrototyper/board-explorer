@@ -3,7 +3,7 @@ import { pinNumber, pinPosition } from './pins';
 
 export interface VPin { id: string; headerId: string; no: number; x: number; z: number; row: 0 | 1; span: number; name: string; printed?: string; category: Category; warning?: WarningLevel }
 export interface VHeader { id: string; label: string; axis: 'x' | 'z'; style: HeaderStyle; face: 'top' | 'bottom'; rows: 1 | 2; pitch: number; rowPitch: number; pins: VPin[] }
-export interface VShape { kind: ShapeKind; x: number; z: number; w: number; d: number; h: number; rot: 0 | 90 | 180 | 270; face: 'top' | 'bottom'; label?: string }
+export interface VShape { kind: ShapeKind; x: number; z: number; w: number; d: number; h: number; rot: 0 | 90 | 180 | 270; face: 'top' | 'bottom'; label?: string; digits?: number }
 export interface VPart { id: string; name: string; shapes: VShape[]; pins: string[] }
 export interface ViewerModel {
   id: string; name: string;
@@ -61,6 +61,7 @@ export function viewerModel(board: Board): ViewerModel {
       shapes: (p.shapes ?? []).map((s) => {
         const v: VShape = { kind: s.kind, x: s.x, z: s.z, w: s.w, d: s.d, h: s.h, rot: turn(s.rot), face: s.face ?? 'top' };
         if (s.label !== undefined) v.label = s.label;
+        if (s.digits !== undefined) v.digits = s.digits;
         return v;
       }),
     })),

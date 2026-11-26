@@ -129,15 +129,15 @@ const display: Builder = ({ w, d, h, label }, m) => {
 
 /**
  * Seven-segment display: a white block with a black face and a row of digits along x, each seven segments and a
- * point in pale diffuser, the digits' tops toward -z. The number of digits follows from the size.
+ * point in pale diffuser, the digits' tops toward -z. The number of digits is `digits`, else follows from the size.
  */
-const sevenSegment: Builder = ({ w, d, h }, m) => {
+const sevenSegment: Builder = ({ w, d, h, digits }, m) => {
   const g = new THREE.Group();
   const face = Math.min(h * 0.1, 0.4);
   g.add(at(box(w, d, h - face), m.plasticWhite));
   g.add(at(box(w, d, face), m.plasticBlack, 0, h - face));
   // A digit steps along about 0.6 of the block's depth (0.36 in four-digit: 30 by 14; 0.56 in: 12.6 by 19 a digit).
-  const n = clamp(Math.round(w / (d * 0.6)), 1, 8);
+  const n = digits ?? clamp(Math.round(w / (d * 0.6)), 1, 8);
   const cell = (w * 0.92) / n;
   const gh = d * 0.62;
   const gw = Math.min(cell * 0.6, gh * 0.55);
