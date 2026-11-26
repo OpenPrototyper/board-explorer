@@ -1,0 +1,407 @@
+{
+  "id": "digispark-attiny85",
+  "name": "Digispark USB Development Board",
+  "maker": "community",
+  "provenance": "community",
+  "provenanceNote": "This page follows Digistump's Digispark production design (DIGISPARK_PRODUCTION_REV3) published by Digistump {digispark-eagle-sources}. Check these on the board in your hand: which pin the LED is on (P1 on boards marked rev2, rev3 or rev4, P0 on boards with no mark) {digistump-quickref} {digistump-model-id}; whether it is marked rev3, which Digistump says it never made {digistump-quickref}.",
+  "families": ["arduino"],
+  "kind": "mcu",
+  "variant": "DIGISPARK_PRODUCTION_REV3 (ATtiny85, headers not fitted)",
+  "summary": "A tiny board built around the ATtiny85 chip that plugs straight into a USB port. {digispark-eagle-sources} You program it from the Arduino IDE, and it has six pins for your circuit. {digistump-product-page}",
+  "aliases": ["Digispark", "Digispark ATtiny85", "Digistump Digispark", "ATtiny85 USB board", "Digispark rev3"],
+  "facts": [
+    { "label": "5 V logic", "src": ["digispark-eagle-sources"] },
+    { "label": "ATtiny85", "src": ["digistump-product-page", "digispark-eagle-sources"] },
+    { "label": "8 KB flash, about 6 KB free", "src": ["digistump-product-page"] },
+    { "label": "USB-A plug on the board", "src": ["digispark-eagle-sources"] },
+    { "label": "9 pins", "src": ["digispark-eagle-sources"] }
+  ],
+  "cardFacts": ["5 V logic", "ATtiny85", "Plugs straight into USB"],
+  "filters": {
+    "logic": "5",
+    "wireless": [],
+    "shape": [],
+    "core": "AVR",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B2333", "silk": "#E9EDF5", "pad": "#D4AF37" },
+  "size": { "x": 19.0, "z": 26.5, "t": 1.6 },
+  "outline": {
+    "type": "polygon",
+    "points": [[-6.0, -13.25], [-6.0, -4.25], [-9.5, -4.25], [-9.5, 13.25], [9.5, 13.25], [9.5, -4.25], [6.03, -4.25], [6.03, -13.25]]
+  },
+  "headers": [
+    {
+      "id": "jp3",
+      "label": "JP3",
+      "title": "Left side, header JP3",
+      "axis": "x",
+      "origin": { "x": -5.25, "z": 11.5 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "p0", "name": "P0", "code": "0", "type": "I/O", "category": "digital",
+          "buses": [
+            { "bus": "i2c", "role": "Data", "signal": "SDA", "default": true },
+            { "bus": "spi", "role": "Data in", "signal": "DI" }
+          ],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PB0", "MOSI", "DI", "SDA", "AIN0", "OC0A", "OC1A", "AREF", "PCINT0"],
+          "warning": { "level": "careful", "text": "On Digistump's boards with no rev mark the on-board LED is wired to this pin, and Digistump says its trace must be cut to use I2C. {digistump-model-id}" },
+          "note": "I2C data in Digistump's Wire and TinyWireM libraries. PWM at about 504 Hz. {digistump-wire-usi} {digistump-tinywirem-usi} {digistump-pinguide}",
+          "src": ["digispark-eagle-sources", "digistump-core-pins", "attiny85-datasheet", "digistump-wire-usi", "digistump-tinywirem-usi", "digistump-pinguide", "digistump-model-id"]
+        },
+        {
+          "id": "p1", "name": "P1", "code": "1", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "DO" }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PB1", "MISO", "DO", "AIN1", "OC0B", "OC1A", "PCINT1"],
+          "warning": { "level": "careful", "text": "The user LED is wired to this pin and lights when it is high. The LED also stops the chip's weak internal pull-up working reliably here. {digispark-eagle-sources} {digistump-basics}" },
+          "note": "PWM at about 504 Hz. {digistump-pinguide}",
+          "sharedWith": ["led"],
+          "src": ["digispark-eagle-sources", "digistump-core-pins", "attiny85-datasheet", "digistump-basics", "digistump-pinguide"]
+        },
+        {
+          "id": "p2", "name": "P2", "code": "2", "type": "I/O", "category": "digital",
+          "buses": [
+            { "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true },
+            { "bus": "serial", "role": "Transmit", "signal": "TX", "default": true },
+            { "bus": "spi", "role": "Clock", "signal": "USCK" }
+          ],
+          "tags": [{ "id": "analog-in" }, { "id": "interrupt" }],
+          "functions": ["PB2", "SCK", "USCK", "SCL", "ADC1", "T0", "INT0", "PCINT2"],
+          "note": "Read it with `analogRead(1)`, not `analogRead(2)`. {digistump-quickref} `Serial` sends here and cannot receive, and P2 is also I2C SCL. {digistump-quickref} {digistump-tinydebugserial-h} {digistump-wire-usi}",
+          "src": ["digispark-eagle-sources", "digistump-core-pins", "attiny85-datasheet", "digistump-wire-usi", "digistump-tinywirem-usi", "digistump-quickref", "digistump-tinydebugserial-h", "digistump-tinydebugserial-cpp"]
+        },
+        {
+          "id": "p3", "name": "P3", "code": "3", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "usb", "role": "Data minus", "signal": "D-", "default": true }],
+          "tags": [{ "id": "analog-in" }],
+          "functions": ["PB3", "ADC3", "XTAL1", "CLKI", "OC1B", "PCINT3"],
+          "warning": { "level": "careful", "text": "This is the USB D- line. Through a 66.5 Ω resistor it reaches the USB plug, a 3.6 V Zener diode and a 1.5 kΩ pull-up to 5 V, so a circuit here can stop uploads. {digispark-eagle-sources} {digistump-quickref}" },
+          "note": "Read it with `analogRead(3)`. To pull it low your circuit has to overpower the 1.5 kΩ pull-up. {digistump-quickref} {digistump-basics}",
+          "sharedWith": ["usb-plug", "usb-zeners"],
+          "src": ["digispark-eagle-sources", "digistump-core-pins", "attiny85-datasheet", "digistump-cdc-usbconfig", "micronucleus-repo", "digistump-quickref", "digistump-basics"]
+        },
+        {
+          "id": "p4", "name": "P4", "code": "4", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "usb", "role": "Data plus", "signal": "D+", "default": true }],
+          "tags": [{ "id": "pwm" }, { "id": "analog-in" }],
+          "functions": ["PB4", "ADC2", "XTAL2", "CLKO", "OC1B", "PCINT4"],
+          "warning": { "level": "careful", "text": "This is the USB D+ line. Through a 66.5 Ω resistor it reaches the USB plug and a 3.6 V Zener diode, so a circuit here can stop uploads. {digispark-eagle-sources} {digistump-quickref}" },
+          "note": "Read it with `analogRead(2)`, not `analogRead(4)`. PWM at about 1007 Hz. {digistump-quickref} {digistump-pinguide}",
+          "sharedWith": ["usb-plug", "usb-zeners"],
+          "src": ["digispark-eagle-sources", "digistump-core-pins", "attiny85-datasheet", "digistump-cdc-usbconfig", "micronucleus-repo", "digistump-quickref", "digistump-pinguide"]
+        },
+        {
+          "id": "p5", "name": "P5", "code": "5", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }],
+          "functions": ["PB5", "RESET", "dW", "ADC0", "PCINT5"],
+          "warning": { "level": "careful", "text": "P5 is the chip's RESET pin, which Digistump's bootloader build leaves on unless a separate step turns it off, though Digistump does not say how its shipped boards were set {digistump-micronucleus-fork}. With RESET on, P5 cannot drive and a level below 1.0 V restarts the chip; with it off, P5 gives only about 3 V when high, from a weak driver {digistump-pinguide} {attiny85-datasheet}." },
+          "note": "Read it with `analogRead(0)`. {digistump-quickref}",
+          "src": ["digispark-eagle-sources", "digistump-core-pins", "attiny85-datasheet", "digistump-pinguide", "digistump-basics", "digistump-quickref", "digistump-micronucleus-fork"]
+        }
+      ]
+    },
+    {
+      "id": "jp2",
+      "label": "JP2",
+      "title": "Top end, power header JP2",
+      "axis": "z",
+      "origin": { "x": -7.75, "z": 3.75 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "vin", "name": "VIN", "type": "P", "category": "power",
+          "functions": ["Regulator input"],
+          "note": "Input of the 5 V regulator. Feed it 7 to 12 V. {digispark-eagle-sources} {digistump-quickref}",
+          "sharedWith": ["regulator"],
+          "src": ["digispark-eagle-sources", "digistump-quickref"]
+        },
+        { "id": "gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["digispark-eagle-sources"] },
+        {
+          "id": "5v", "name": "5V", "type": "P", "category": "power",
+          "functions": ["5 V supply"],
+          "note": "The board's 5 V rail: 5 V out when the board runs from USB or VIN, or 4.5 to 5.5 V in. {digispark-eagle-sources} {digistump-quickref}",
+          "sharedWith": ["regulator", "power-led", "usb-plug"],
+          "src": ["digispark-eagle-sources", "digistump-quickref"]
+        }
+      ]
+    }
+  ],
+  "pinIntro": "Pins are named P0 to P5, as the board prints them, and the number after the P is what you type in code: P1 is `digitalWrite(1, HIGH)`. {digispark-eagle-sources} {digistump-quickref} {digistump-core-pins} Analog inputs use other numbers; see the watch-out. All six pins can raise a pin-change interrupt, and only P2 is the chip's external interrupt INT0, so only P2 carries the interrupt tag. {digistump-variant-pins-h} {digistump-core-pins} The I2C pins are the ones Digistump's Wire and TinyWireM libraries use. The core sets no SPI pins, so the SPI labels are the chip's own USI names DI, DO and USCK. {digistump-wire-usi} {digistump-tinywirem-usi} {attiny85-datasheet} The back of the board prints them as DI, DO and SCK. {digispark-eagle-sources} `Serial` is a send-only port on P2. {digistump-tinydebugserial-h}",
+  "watchOuts": [
+    {
+      "id": "no-protection",
+      "title": "No protection against power wired backwards",
+      "text": "Digistump says the board has no short-circuit or reverse-polarity protection, and power connected backwards to its power pins will almost certainly destroy it {digistump-connecting}. Test a new circuit with an external supply first, and plug the board in through a USB hub, which often limits the damage of a short to the hub {digistump-connecting}.",
+      "badge": "power",
+      "pins": ["vin", "gnd", "5v"]
+    },
+    {
+      "id": "voltages",
+      "title": "Signals are 5 V, and VIN takes 7 to 12 V",
+      "text": "The chip runs from the board's 5 V rail, so its pins work at 5 V {digispark-eagle-sources}. P0 to P4 may not go more than 0.5 V above that rail, the chip's absolute maximum, so a signal from anything powered above 5 V needs a level shifter (a small adapter that brings a signal down to 5 V) before it reaches them. Only P5, the chip's RESET pin, is rated higher {attiny85-datasheet}. At 5 V the chip reads anything above 3.0 V as high, so a 3.3 V signal is read as high {attiny85-datasheet}. Feed VIN 7 to 12 V {digistump-quickref}: the 35 V on the product page is the regulator's own absolute maximum, not a working supply {digistump-product-page} {mc78m00-datasheet}. Feed the 5V pin 4.5 to 5.5 V {digistump-quickref}.",
+      "badge": "power",
+      "pins": ["vin", "5v", "p0", "p1", "p2", "p3", "p4"]
+    },
+    {
+      "id": "usb-pins",
+      "title": "P3 and P4 are the USB lines",
+      "text": "USB and uploads use P3 and P4. A circuit on them can stop the board uploading, so make it possible to disconnect {digistump-quickref} {digistump-basics}. Each reaches the USB plug through a 66.5 Ω resistor, and on the plug side 3.6 V Zener diodes clamp both lines and a 1.5 kΩ resistor pulls the D- line up to 5 V {digispark-eagle-sources}.",
+      "badge": "careful",
+      "pins": ["p3", "p4"]
+    },
+    {
+      "id": "analog-numbers",
+      "title": "Analog inputs have their own numbers",
+      "text": "`analogRead()` takes the analog channel, not the pin number: P2 is 1, P3 is 3, P4 is 2 and P5 is 0 {digistump-quickref}. So `analogRead(2)` reads P4, not P2 {digistump-basics}. `A1` names the same channel as 1, so `analogRead(A1)` reads P2 too {digistump-wiring-analog} {digistump-wprogram}.",
+      "badge": "analog",
+      "pins": ["p2", "p3", "p4", "p5"]
+    },
+    {
+      "id": "led-pin",
+      "title": "The LED may be on P1 or P0",
+      "text": "On this design the user LED is on P1 {digispark-eagle-sources}. Digistump's boards marked rev2 or rev4 have it on P1, but boards with no mark have it on P0, and on those the LED trace must be cut to use I2C. The mark is on the top of the USB end, the side with the gold fingers {digistump-model-id}.",
+      "badge": "careful",
+      "pins": ["p0", "p1"]
+    },
+    {
+      "id": "uploading",
+      "title": "Plug it in when the IDE asks",
+      "text": "Choose the board `Digispark (Default - 16.5mhz)`, press upload, and plug the board in when the IDE asks for it {digistump-connecting}. Each time it is plugged in or powered, it waits 5 seconds for new code before your sketch runs {digistump-connecting}. A sketch can be up to 6012 bytes {digistump-boards-txt}. Digistump says the Serial Monitor and Burn Bootloader do not work with this board {digistump-connecting}.",
+      "badge": "note",
+      "badgeLabel": "Uploading"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Voltage on P0 to P4", "min": "−0.5", "max": "VCC + 0.5", "unit": "V", "src": ["attiny85-datasheet"], "note": "The ATtiny85's own limit. VCC is the board's 5 V rail." },
+      { "parameter": "Voltage on P5, the chip's RESET pin", "min": "−0.5", "max": "13.0", "unit": "V", "src": ["attiny85-datasheet"], "note": "The ATtiny85's own limit." },
+      { "parameter": "Supply of the chip", "max": "6.0", "unit": "V", "src": ["attiny85-datasheet"], "note": "The ATtiny85's maximum operating voltage." },
+      { "parameter": "Current per pin", "max": "40", "unit": "mA", "src": ["attiny85-datasheet"], "note": "The ATtiny85's own limit. Digistump gives 20 mA; see the drive table." },
+      { "parameter": "Current through the chip's VCC and GND pins", "max": "200", "unit": "mA", "src": ["attiny85-datasheet"] },
+      { "parameter": "Supply on VIN, the regulator's own maximum", "max": "35", "unit": "V", "src": ["mc78m00-datasheet"], "note": "The MC78M05's absolute maximum, not a working supply. Digistump's product page gives 7 to 35 V; this page uses 7 to 12 V. {digistump-product-page} {digistump-quickref}" },
+      { "parameter": "Operating temperature", "min": "−55", "max": "125", "unit": "°C", "src": ["attiny85-datasheet"], "note": "The ATtiny85's absolute maximum. Digistump gives no figure for the board." }
+    ],
+    "recommended": [
+      { "parameter": "Supply on VIN", "min": "7", "max": "12", "unit": "V", "src": ["digistump-quickref", "digistump-product-page"], "note": "Digistump's quick reference. The product page gives 7 to 35 V with 12 V or less recommended; this page uses the narrower range. Above 12 V the regulator will probably need heat sinking, Digistump says. {digistump-quickref} {digistump-product-page}" },
+      { "parameter": "Supply on the 5V pin", "min": "4.5", "max": "5.5", "unit": "V", "src": ["digistump-quickref"], "note": "Digistump says 3 V and up may work but is not supported." },
+      { "parameter": "Supply on USB", "typ": "5", "unit": "V", "src": ["digistump-quickref"], "note": "Digistump says 4.5 to 6 V may work but is not supported." },
+      { "parameter": "Supply of the chip at the board's 16.5 MHz", "min": "4.5", "max": "5.5", "unit": "V", "src": ["attiny85-datasheet", "digistump-boards-txt"], "note": "The datasheet's speed chart puts the board's 16.5 MHz inside the chip's safe area from 4.5 to 5.5 V. Below 4.5 V the chip's highest clock falls, down to 10 MHz at 2.7 V. The chip alone runs from 2.7 V, but not at 16.5 MHz. {attiny85-datasheet} {digistump-boards-txt}" },
+      { "parameter": "Input voltage read as high", "min": "0.6 × VCC", "max": "VCC + 0.5", "unit": "V", "src": ["attiny85-datasheet"], "note": "3.0 V with the chip at 5 V. P5 has its own levels while it is RESET." },
+      { "parameter": "Input voltage read as low", "min": "−0.5", "max": "0.3 × VCC", "unit": "V", "src": ["attiny85-datasheet"], "note": "1.5 V with the chip at 5 V." },
+      { "parameter": "Internal pull-up resistor", "min": "20", "max": "50", "unit": "kΩ", "src": ["attiny85-datasheet"], "note": "The chip's own figure, given at a 5.5 V supply. Digistump calls them weak, about 25 kΩ. {attiny85-datasheet} {digistump-basics}" },
+      { "parameter": "Air temperature for the chip's figures", "min": "−40", "max": "85", "unit": "°C", "src": ["attiny85-datasheet"], "note": "The range the ATtiny85's electrical table is given for. Digistump gives no figure for the board." }
+    ],
+    "drive": [
+      { "parameter": "Current per pin", "max": "20", "unit": "mA", "src": ["digistump-quickref"], "note": "Digistump's figure. The chip's absolute maximum is 40 mA. {attiny85-datasheet}" },
+      { "parameter": "Current at which the chip guarantees its output levels", "max": "10", "unit": "mA", "src": ["attiny85-datasheet"], "note": "At 5 V a pin stays above 4.3 V when high and below 0.6 V when low at 10 mA. The chip guarantees nothing beyond that. Not for P5." },
+      { "parameter": "Current out of all pins together", "max": "60", "unit": "mA", "src": ["attiny85-datasheet"], "note": "The ATtiny85's own figure, for pins driven high." },
+      { "parameter": "Current into all pins together", "max": "60", "unit": "mA", "src": ["attiny85-datasheet"], "note": "The ATtiny85's own figure, for pins driven low." },
+      { "parameter": "Current from the 5 V regulator", "max": "500", "unit": "mA", "src": ["digistump-product-page", "digistump-quickref", "mc78m00-datasheet"], "note": "Above 100 to 200 mA it might need heat sinking, Digistump says. The regulator's chip warms about 92 °C above the air for each watt it turns into heat. {digistump-quickref} {mc78m00-datasheet}" },
+      { "parameter": "Current from the 5V pin when the board runs from USB", "unit": "mA", "src": ["digistump-product-page"], "note": "Not specified by Digistump." }
+    ],
+    "driveNote": "Current per pin is Digistump's figure. {digistump-quickref} The other pin figures are the ATtiny85's own limits; the parts on a board you buy may lower them. {attiny85-datasheet}",
+    "note": "The board has no short-circuit or reverse-polarity protection. {digistump-connecting}"
+  },
+  "features": [
+    "ATtiny85 8-bit AVR microcontroller, run at 16.5 MHz {attiny85-datasheet} {digistump-boards-txt}",
+    "8 KB flash, about 6 KB of it free for your sketch after the bootloader; 512 bytes of SRAM and 512 bytes of EEPROM {digistump-product-page} {attiny85-datasheet}",
+    "6 I/O pins: PWM on 3, analog input on 4, and I2C and SPI through the chip's USI {digistump-product-page}",
+    "USB made in software by the chip, through a USB-A plug formed by the board itself {digistump-connecting} {digispark-eagle-sources}",
+    "Power from USB, from 4.5 to 5.5 V on the 5V pin, or from 7 to 12 V on VIN through a 500 mA 5 V regulator {digistump-product-page} {digistump-quickref}",
+    "Power LED, and a user LED on P1 {digistump-product-page} {digispark-eagle-sources}",
+    "Headers ship loose, for you to solder {digistump-product-page}",
+    "Board 26.5 × 19.0 mm, including the USB plug {digispark-eagle-sources}",
+    "Set up in the Arduino IDE with Digistump's board package. Digistump's guide gives a digistump.com address for the package index {digistump-connecting}. Paste the address of Digistump's GitHub copy instead: `https://raw.githubusercontent.com/digistump/arduino-boards-index/master/package_digistump_index.json` {digistump-board-index}",
+    "On Windows with Arduino 1.6.6 or later, Digistump says to install its drivers by hand; on Linux, its udev rules {digistump-connecting}"
+  ],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "ATtiny85 microcontroller",
+      "partNumber": "ATtiny85",
+      "summary": "The chip that runs your sketch. It also makes the USB connection in software, without a separate USB chip. {digispark-eagle-sources} {digistump-connecting}",
+      "body": [
+        "Digistump says doing USB in software is borderline out of spec. {digistump-connecting}",
+        "The bootloader that takes uploads over USB shares the chip's 8 KB of flash, which leaves about 6 KB for your sketch. {digistump-product-page}",
+        "It has no crystal. {digispark-eagle-sources} It runs at 16.5 MHz from the chip's own internal clock. {digistump-micronucleus-fork} {digistump-boards-txt}"
+      ],
+      "facts": [
+        ["Core", "8-bit AVR {attiny85-datasheet}"],
+        ["Clock on this board", "16.5 MHz {digistump-boards-txt}"],
+        ["Memory", "8 KB flash, 512 B SRAM, 512 B EEPROM {attiny85-datasheet}"],
+        ["Package", "8S2, the wide SOIC-8 {attiny85-datasheet} {digispark-eagle-sources}"],
+        ["Supply", "The board's 5 V rail {digispark-eagle-sources}"]
+      ],
+      "pins": ["p0", "p1", "p2", "p3", "p4", "p5"],
+      "shapes": [{ "kind": "chip-soic", "x": 6.11, "z": 4.221, "w": 5.24, "d": 7.98, "h": 2.16, "rot": 180, "label": "ATtiny85" }],
+      "src": ["digispark-eagle-sources", "digispark-schematic", "attiny85-datasheet", "digistump-connecting", "digistump-product-page", "digistump-boards-txt", "digistump-micronucleus-fork"]
+    },
+    {
+      "id": "usb-plug",
+      "name": "USB plug",
+      "summary": "The end of the board is itself a USB-A plug: four gold fingers that go straight into a computer's USB port. {digispark-eagle-sources} {digistump-product-photos}",
+      "body": [
+        "The outer fingers are 5 V and GND, and the two thinner ones between them are the data lines, D- next to 5 V. P3 and P4 drive those lines. {digispark-eagle-sources} {digistump-cdc-usbconfig}",
+        "If the computer does not see the board, Digistump suggests a USB extension cable or hub: some MacBook ports sit too deep for the fingers to touch. {digistump-connecting}",
+        "A Schottky diode, D3, sits between the plug's 5 V finger and the board's 5 V rail. {digispark-eagle-sources}"
+      ],
+      "facts": [
+        ["Type", "USB-A plug made of the board's own copper {digispark-eagle-sources}"],
+        ["Data lines", "D- on P3, D+ on P4 {digistump-cdc-usbconfig} {micronucleus-repo}"]
+      ],
+      "pins": ["p3", "p4", "5v"],
+      "shapes": [
+        { "kind": "pad", "x": -3.5, "z": -8.45, "w": 1.5, "d": 7.5, "h": 0, "label": "5V" },
+        { "kind": "pad", "x": -1.0, "z": -7.95, "w": 1.0, "d": 6.5, "h": 0, "label": "D-" },
+        { "kind": "pad", "x": 1.0, "z": -7.95, "w": 1.0, "d": 6.5, "h": 0, "label": "D+" },
+        { "kind": "pad", "x": 3.5, "z": -8.45, "w": 1.5, "d": 7.5, "h": 0, "label": "GND" }
+      ],
+      "src": ["digispark-eagle-sources", "digistump-cdc-usbconfig", "micronucleus-repo", "digistump-connecting"]
+    },
+    {
+      "id": "regulator",
+      "name": "5 V regulator",
+      "partNumber": "MC78M05BDTRKG",
+      "summary": "An onsemi MC78M05 in a DPAK package. It makes the board's 5 V from VIN. {digispark-eagle-sources} {mc78m00-datasheet}",
+      "body": [
+        "Its 35 V maximum input is the part's own limit. Digistump says to feed VIN 7 to 12 V, and above 12 V it will probably need heat sinking. {mc78m00-datasheet} {digistump-quickref}",
+        "It needs about 2 V more at its input than the 5 V it puts out. {mc78m00-datasheet}",
+        "Digistump's own product photo shows a 78M05 made by ST in this place. {digistump-product-photos}"
+      ],
+      "facts": [
+        ["Input", "VIN, 35 V at most {digispark-eagle-sources} {mc78m00-datasheet}"],
+        ["Output", "The 5V pin and the chip {digispark-eagle-sources}"],
+        ["Current", "500 mA with heat sinking {mc78m00-datasheet} {digistump-product-page}"],
+        ["Package", "DPAK-3, 6.10 × 6.54 × 2.28 mm {mc78m00-datasheet}"]
+      ],
+      "pins": ["vin", "5v"],
+      "shapes": [{ "kind": "regulator", "x": -1.544, "z": 2.838, "w": 9.91, "d": 6.54, "h": 2.28, "rot": 90, "label": "78M05" }],
+      "src": ["digispark-eagle-sources", "mc78m00-datasheet", "digistump-quickref", "digistump-product-page", "digistump-product-photos"]
+    },
+    {
+      "id": "usb-zeners",
+      "name": "USB Zener diodes",
+      "summary": "Two 3.6 V Zener diodes, D1 and D2, that clamp the USB data lines at 3.6 V. {digispark-eagle-sources} {digistump-pinguide}",
+      "body": [
+        "They sit on the plug side of the 66.5 Ω resistors R1 and R2, so P3 and P4 reach them only through those resistors. {digispark-eagle-sources}",
+        "The 1.5 kΩ pull-up R3 on the D- line sits on the same side. {digispark-eagle-sources}"
+      ],
+      "facts": [
+        ["D1", "On D-, toward P3 {digispark-eagle-sources}"],
+        ["D2", "On D+, toward P4 {digispark-eagle-sources}"],
+        ["Package", "SOD-323 {digispark-eagle-sources}"]
+      ],
+      "pins": ["p3", "p4"],
+      "shapes": [
+        { "kind": "diode", "x": 5.25, "z": -3.25, "w": 2.5, "d": 1.3, "h": 0.9, "label": "D1" },
+        { "kind": "diode", "x": 2.75, "z": 2.0, "w": 2.5, "d": 1.3, "h": 0.9, "rot": 270, "label": "D2" }
+      ],
+      "src": ["digispark-eagle-sources", "digistump-pinguide"]
+    },
+    {
+      "id": "led",
+      "name": "User LED",
+      "summary": "Wired to P1 on this design. It lights when P1 is high. {digispark-eagle-sources}",
+      "body": ["On Digistump's boards with no rev mark it is on P0 instead. {digistump-model-id}"],
+      "pins": ["p1"],
+      "tryIt": "`pinMode(1, OUTPUT); digitalWrite(1, HIGH);` lights it.",
+      "shapes": [{ "kind": "led", "x": 2.504, "z": 7.123, "w": 0.8, "d": 1.6, "h": 0.6 }],
+      "src": ["digispark-eagle-sources", "digistump-model-id"]
+    },
+    {
+      "id": "power-led",
+      "name": "Power LED",
+      "summary": "Lights whenever the board has power. {digispark-eagle-sources} {digistump-product-page}",
+      "pins": ["5v"],
+      "shapes": [{ "kind": "led", "x": -7.77, "z": 5.97, "w": 1.6, "d": 0.8, "h": 0.6 }],
+      "src": ["digispark-eagle-sources", "digistump-product-page"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Which pin the LED is on",
+      "text": "The board file and schematic put the user LED on P1 {digispark-eagle-sources}. Digistump's quick reference and model page say it is on P1 on boards marked rev2 or rev4 and on P0 on boards with no mark {digistump-quickref} {digistump-model-id}. The pin guide calls the P0 board Rev 1 {digistump-pinguide}, and the first example sketch calls the boards Model B (P0) and Model A (P1) {digistump-start-example}. This page follows the board file."
+    },
+    {
+      "topic": "The rev3 mark",
+      "text": "The published files are named DIGISPARK_PRODUCTION_REV3 and print rev3 on the USB plug {digispark-eagle-sources}. Digistump's quick reference says every Rev3 Digispark is counterfeit and that Digistump never made a rev3 {digistump-quickref}, and its model page calls rev3 boards clones that seem to work like revisions 2 and 4 {digistump-model-id}. This page models the published file."
+    },
+    {
+      "topic": "USB+ and USB- labels",
+      "text": "The back of the board prints USB+ at P3 and USB- at P4 {digispark-eagle-sources}, and Digistump's set-up guide says the same {digistump-connecting}. The schematic wires P3 to the plug's D- finger, with the pull-up, and P4 to D+ {digispark-eagle-sources}, and Digistump's USB code and the bootloader use P3 as D- and P4 as D+ {digistump-cdc-usbconfig} {micronucleus-repo}. This page follows the code."
+    },
+    {
+      "topic": "Supply on VIN",
+      "text": "Digistump's product page gives 7 to 35 V, with 12 V or less recommended {digistump-product-page}. Its quick reference gives 7 to 12 V {digistump-quickref}. 35 V is the regulator's absolute maximum, and onsemi specifies its 5 V output for 7 to 20 V in {mc78m00-datasheet}. This page uses 7 to 12 V, the narrower range."
+    },
+    {
+      "topic": "Current per pin",
+      "text": "Digistump gives 20 mA per pin {digistump-quickref}. The ATtiny85 datasheet gives 40 mA as the absolute maximum, guarantees output levels only up to 10 mA, and limits all pins together to 60 mA {attiny85-datasheet}. This page shows each figure where it belongs."
+    },
+    {
+      "topic": "P3 and P4 output level",
+      "text": "Digistump's pin guide gives P3 and P4 an output of 3.6 V and calls their Zener diodes 3.6 V maximum in and out {digistump-pinguide}. The schematic puts the Zeners and the 1.5 kΩ pull-up on the USB side of the 66.5 Ω resistors, not on the pins {digispark-eagle-sources}, so 3.6 V is the clamp on the USB lines. This page does not give 3.6 V as the pins' output level or limit."
+    },
+    {
+      "topic": "P5 output level",
+      "text": "Digistump's pin guide and basics page give about 3 V on P5 when high {digistump-pinguide} {digistump-basics}. The quick reference says more like 3.6 V {digistump-quickref}. The chip maker says the RESET pin has a weak driver {attiny85-datasheet}. This page uses the newer pages: about 3 V."
+    },
+    {
+      "topic": "SPI pin names",
+      "text": "Digistump's pin guide labels P0 MISO and P1 MOSI, and notes that MISO is really DI and MOSI really DO {digistump-pinguide}. The ATtiny85 datasheet names PB0 MOSI and DI and PB1 MISO and DO, MOSI and MISO being their roles when the chip itself is programmed {attiny85-datasheet}. The back of the board prints DI, DO and SCK {digispark-eagle-sources}. This page uses the USI names DI, DO and USCK."
+    },
+    {
+      "topic": "Direction of the USB diode",
+      "text": "The schematic and board file draw the Schottky diode D3 with its anode on the board's 5 V rail and its cathode on the plug's 5 V finger {digispark-eagle-sources}. Read literally, that would not let USB power the board, yet Digistump says the board runs from USB {digistump-product-page}. This page names D3 without a direction."
+    },
+    {
+      "topic": "Bootloader version",
+      "text": "Digistump's set-up guide says the board runs micronucleus 1.02 {digistump-connecting}. Digistump's copy of the micronucleus repository says the last official Digispark release is 1.06 {digistump-micronucleus-fork}. Neither says which a given board carries, so this page states no version."
+    },
+    {
+      "topic": "Regulator maker",
+      "text": "The schematic names an onsemi MC78M05BDTRKG {digispark-eagle-sources} {mc78m00-datasheet}. Digistump's product photo shows a 78M05 with the ST logo {digistump-product-photos}. This page follows the schematic."
+    },
+    {
+      "topic": "SRAM size",
+      "text": "The ATtiny85 datasheet gives 512 bytes of SRAM in its features list and memory section, and 256 bytes in its overview {attiny85-datasheet}. This page uses 512 bytes, two places against one."
+    }
+  ],
+  "sources": [
+    { "key": "digistump-product-page", "label": "Digispark USB Development Board, product page (archived copy, 2024-02-21)", "publisher": "Digistump LLC (copy kept by the Internet Archive)", "url": "https://web.archive.org/web/20240221090917/http://digistump.com/products/1", "kind": "product-page" },
+    { "key": "digistump-connecting", "label": "Connecting and Programming Your Digispark (archived copy, 2024-02-29)", "publisher": "Digistump LLC wiki (copy kept by the Internet Archive)", "url": "https://web.archive.org/web/20240229063724/http://digistump.com/wiki/digispark/tutorials/connecting", "kind": "user-guide" },
+    { "key": "digistump-quickref", "label": "Digispark Quick Reference (archived copy, 2024-02-25)", "publisher": "Digistump LLC wiki (copy kept by the Internet Archive)", "url": "https://web.archive.org/web/20240225173937/https://digistump.com/wiki/digispark/quickref", "kind": "user-guide" },
+    { "key": "digistump-basics", "label": "Digispark Basics, differences and limitations (archived copy, 2023-12-20)", "publisher": "Digistump LLC wiki (copy kept by the Internet Archive)", "url": "https://web.archive.org/web/20231220004447/https://digistump.com/wiki/digispark/tutorials/basics", "kind": "user-guide" },
+    { "key": "digistump-pinguide", "label": "Digispark Pin Usage Guide (archived copy, 2024-02-29)", "publisher": "Digistump LLC wiki (copy kept by the Internet Archive)", "url": "https://web.archive.org/web/20240229061148/http://digistump.com/wiki/digispark/tutorials/pinguide", "kind": "pinout" },
+    { "key": "digistump-model-id", "label": "Digispark Model Identification (archived copy, 2024-02-29)", "publisher": "Digistump LLC wiki (copy kept by the Internet Archive)", "url": "https://web.archive.org/web/20240229055021/http://digistump.com/wiki/digispark/tutorials/modelbi2c", "kind": "user-guide" },
+    { "key": "attiny85-datasheet", "label": "ATtiny25/V, ATtiny45/V, ATtiny85/V datasheet, 2586Q-AVR-08/2013", "publisher": "Atmel (now Microchip Technology)", "url": "https://ww1.microchip.com/downloads/en/devicedoc/atmel-2586-avr-8-bit-microcontroller-attiny25-attiny45-attiny85_datasheet.pdf", "kind": "datasheet" },
+    { "key": "mc78m00-datasheet", "label": "MC78M00 series 500 mA positive voltage regulators, Rev. 29", "publisher": "onsemi", "url": "https://www.onsemi.com/download/data-sheet/pdf/mc78m00-d.pdf", "kind": "datasheet" },
+    { "key": "digispark-schematic", "label": "Digispark schematic (DIGISPARK_PRODUCTION_REV3)", "publisher": "Digistump LLC", "url": "https://s3.amazonaws.com/digistump-resources/files/97a1bb28_DigisparkSchematic.pdf", "kind": "schematic" },
+    { "key": "digispark-eagle-sources", "label": "Digispark Eagle files, DIGISPARK_PRODUCTION_REV3 board and schematic", "publisher": "Digistump LLC", "url": "https://s3.amazonaws.com/digistump-resources/files/3a5187f5_digispark_sources.zip", "kind": "other" },
+    { "key": "digistump-core-pins", "label": "DigistumpArduino, cores/tiny/core_pins.h", "publisher": "Digistump LLC (file from Arduino-Tiny)", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/cores/tiny/core_pins.h", "kind": "code" },
+    { "key": "digistump-variant-pins-h", "label": "DigistumpArduino, variants/digispark/pins_arduino.h", "publisher": "Digistump LLC", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/variants/digispark/pins_arduino.h", "kind": "code" },
+    { "key": "digistump-wiring-analog", "label": "DigistumpArduino, cores/tiny/wiring_analog.c", "publisher": "Digistump LLC (file from Arduino-Tiny)", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/cores/tiny/wiring_analog.c", "kind": "code" },
+    { "key": "digistump-wprogram", "label": "DigistumpArduino, cores/tiny/WProgram.h", "publisher": "Digistump LLC (file from Arduino-Tiny)", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/cores/tiny/WProgram.h", "kind": "code" },
+    { "key": "digistump-tinydebugserial-h", "label": "DigistumpArduino, cores/tiny/TinyDebugSerial.h", "publisher": "Digistump LLC (file from Arduino-Tiny)", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/cores/tiny/TinyDebugSerial.h", "kind": "code" },
+    { "key": "digistump-tinydebugserial-cpp", "label": "DigistumpArduino, cores/tiny/TinyDebugSerial.cpp", "publisher": "Digistump LLC (file from Arduino-Tiny)", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/cores/tiny/TinyDebugSerial.cpp", "kind": "code" },
+    { "key": "digistump-wire-usi", "label": "DigistumpArduino, libraries/Wire/USI_TWI_Master.h", "publisher": "Digistump LLC", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/libraries/Wire/USI_TWI_Master.h", "kind": "code" },
+    { "key": "digistump-tinywirem-usi", "label": "DigistumpArduino, libraries/TinyWireM/USI_TWI_Master.h", "publisher": "Digistump LLC", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/libraries/TinyWireM/USI_TWI_Master.h", "kind": "code" },
+    { "key": "digistump-cdc-usbconfig", "label": "DigistumpArduino, libraries/DigisparkCDC/usbconfig.h", "publisher": "Digistump LLC", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/libraries/DigisparkCDC/usbconfig.h", "kind": "code" },
+    { "key": "digistump-boards-txt", "label": "DigistumpArduino, boards.txt", "publisher": "Digistump LLC", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/boards.txt", "kind": "code" },
+    { "key": "digistump-start-example", "label": "DigistumpArduino, Digispark_Examples/Start/Start.ino", "publisher": "Digistump LLC", "url": "https://raw.githubusercontent.com/digistump/DigistumpArduino/111396ffe5163c3613b9315cbea1a3eabc9ba6dc/digistump-avr/libraries/Digispark_Examples/Start/Start.ino", "kind": "code" },
+    { "key": "digistump-board-index", "label": "Digistump board-manager index, package_digistump_index.json (GitHub copy)", "publisher": "Digistump LLC", "url": "https://raw.githubusercontent.com/digistump/arduino-boards-index/f914873fb56062b4fcf70ac43fcd973db0323a1d/package_digistump_index.json", "kind": "code" },
+    { "key": "micronucleus-repo", "label": "micronucleus bootloader, tiny85 configuration", "publisher": "micronucleus project", "url": "https://github.com/micronucleus/micronucleus/tree/4dd1b49f39cd9d6fc736a720777ed62f4564e0e2/firmware/configuration/t85_default", "kind": "repository" },
+    { "key": "digistump-micronucleus-fork", "label": "Digistump's copy of the micronucleus bootloader repository", "publisher": "Digistump LLC", "url": "https://github.com/digistump/micronucleus/tree/605633faa1b3bee01bd4229b8dc14c424aa5fcb9", "kind": "repository" },
+    { "key": "digistump-product-photos", "label": "Digispark product photo 5 (chip and regulator markings)", "publisher": "Digistump LLC", "url": "https://s3.amazonaws.com/digistump-resources/images/l/62779e34f1553179532b56e213a64f21.jpg", "kind": "other" }
+  ],
+  "checkedOn": "2026-11-25",
+  "modelNote": "This page models Digistump's published production design, DIGISPARK_PRODUCTION_REV3, with its two headers left off as it ships, on a black board with gold fingers. {digispark-eagle-sources} {digistump-product-page} {digistump-product-photos} The outline, the header holes, the USB fingers and the part positions come from that board file. {digispark-eagle-sources} The chip's and the regulator's sizes come from their datasheets. {attiny85-datasheet} {mc78m00-datasheet} The LED and diode bodies, their heights and the 1.6 mm board thickness are estimates. Boards made by other factories may differ."
+}
