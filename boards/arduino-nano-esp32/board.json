@@ -1,0 +1,632 @@
+{
+  "id": "arduino-nano-esp32",
+  "name": "Arduino Nano ESP32",
+  "maker": "arduino",
+  "families": ["arduino", "esp32"],
+  "kind": "mcu",
+  "variant": "Without header pins, schematic V0.3 (ABX00083 / ABX00092)",
+  "summary": "A Nano-sized board built around a u-blox NORA-W106 module with an ESP32-S3 chip, so Wi-Fi and Bluetooth are on board {datasheet} {tech-specs}. Its pins work at 3.3 V {tech-specs}. Power comes in through USB-C or VIN {datasheet}, and `Serial` talks to your computer over the USB-C socket {cheat-sheet}.",
+  "aliases": ["Nano ESP32", "ABX00083", "ABX00092", "ABX00083_CN", "ABX00092_CN"],
+  "facts": [
+    { "label": "ESP32-S3 at 240 MHz", "src": ["tech-specs"] },
+    { "label": "3.3 V logic", "src": ["tech-specs", "datasheet"] },
+    { "label": "Wi-Fi and Bluetooth LE", "src": ["tech-specs"] },
+    { "label": "16 MB flash, 8 MB PSRAM", "src": ["tech-specs"] },
+    { "label": "USB-C", "src": ["tech-specs"] },
+    { "label": "30 pins", "src": ["datasheet", "cad-files"] }
+  ],
+  "cardFacts": ["3.3 V logic", "Wi-Fi and Bluetooth", "Nano form factor"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": ["wifi", "bluetooth"],
+    "shape": ["nano", "breadboard"],
+    "core": "Xtensa LX7",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#0E7C86", "silk": "#E9EDF5", "pad": "#C3CBD8" },
+  "size": { "x": 43.18, "z": 17.78, "t": 1.61 },
+  "outline": { "type": "rounded-rect", "radius": 0 },
+  "holes": [
+    { "x": -20.32, "z": 7.62, "d": 1.651 },
+    { "x": 20.32, "z": 7.62, "d": 1.651 },
+    { "x": 20.32, "z": -7.62, "d": 1.651 },
+    { "x": -20.32, "z": -7.62, "d": 1.651 }
+  ],
+  "headers": [
+    {
+      "id": "jp1",
+      "label": "JP1",
+      "title": "Left side, analog header JP1",
+      "axis": "x",
+      "origin": { "x": -17.78, "z": 7.62 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "d13", "name": "D13", "code": "13", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO48"],
+          "warning": { "level": "careful", "text": "Also switches the built-in LED through a transistor, so the LED turns on and off with this pin, SPI clock included, and a 976 kΩ resistor on the board pulls the pin down {schematic} {core-pins}." },
+          "note": "`LED_BUILTIN` in code {core-pins}.",
+          "sharedWith": ["led-builtin"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "3v3", "name": "3V3", "type": "P", "category": "power",
+          "note": "The output of the board's 3.3 V step-down converter, for powering outside parts {datasheet}. With the underside jumper SJ1 cut, it is instead the input for exactly 3.3 V {full-pinout} {cheat-sheet}.",
+          "sharedWith": ["step-down", "sj1"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "cheat-sheet"]
+        },
+        {
+          "id": "b0", "name": "B0", "code": "LED_RED", "type": "I/O", "category": "control",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO46"],
+          "warning": { "level": "careful", "text": "Read at reset to choose how the chip starts {schematic} {esp32s3-datasheet}, and wired to the red part of the RGB LED, which the core pulses at every start {full-pinout} {core-variant}." },
+          "note": "There is no `B0` in code: `LED_RED`, which is pin 14 with the default setting, reaches this pin {core-pins} {core-remap}.",
+          "sharedWith": ["rgb-led"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "core-remap", "core-variant", "esp32s3-datasheet", "tech-specs"]
+        },
+        {
+          "id": "a0", "name": "A0", "code": "A0", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["GPIO1", "ADC1_CH0"],
+          "note": "Also pin 17 in code with the default setting {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "a1", "name": "A1", "code": "A1", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["GPIO2", "ADC1_CH1"],
+          "note": "Also pin 18 in code with the default setting {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "a2", "name": "A2", "code": "A2", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["GPIO3", "ADC1_CH2"],
+          "note": "Also pin 19 in code with the default setting {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "a3", "name": "A3", "code": "A3", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["GPIO4", "ADC1_CH3"],
+          "note": "Also pin 20 in code with the default setting {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "a4", "name": "A4", "code": "A4", "type": "I/O", "category": "analog",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "pwm" }],
+          "functions": ["GPIO11", "ADC2_CH0"],
+          "note": "Also pin 21 in code with the default setting {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "cheat-sheet", "idf-adc-oneshot"]
+        },
+        {
+          "id": "a5", "name": "A5", "code": "A5", "type": "I/O", "category": "analog",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "pwm" }],
+          "functions": ["GPIO12", "ADC2_CH1"],
+          "note": "Also pin 22 in code with the default setting {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "cheat-sheet", "idf-adc-oneshot"]
+        },
+        {
+          "id": "a6", "name": "A6", "code": "A6", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "pwm" }],
+          "functions": ["GPIO13", "ADC2_CH2"],
+          "note": "Also pin 23 in code with the default setting {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "cheat-sheet", "idf-adc-oneshot"]
+        },
+        {
+          "id": "a7", "name": "A7", "code": "A7", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "pwm" }],
+          "functions": ["GPIO14", "ADC2_CH3"],
+          "note": "Also pin 24 in code with the default setting {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "cheat-sheet", "idf-adc-oneshot"]
+        },
+        {
+          "id": "vusb", "name": "VUSB", "type": "P", "category": "power",
+          "note": "5 V straight from the USB-C socket, and only while USB powers the board: on VIN power it stays off {datasheet}. Arduino's datasheet calls it VBUS {datasheet}.",
+          "sharedWith": ["usb-c"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files"]
+        },
+        {
+          "id": "b1", "name": "B1", "code": "LED_GREEN", "type": "I/O", "category": "control",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO0"],
+          "warning": { "level": "careful", "text": "Read at reset, when it must be high for your sketch to start {schematic} {esp32s3-datasheet}, and wired to the green part of the RGB LED, which the core pulses at every start {full-pinout} {core-variant}." },
+          "note": "There is no `B1` in code: `LED_GREEN`, which is pin 15 with the default setting, reaches this pin {core-pins} {core-remap}.",
+          "sharedWith": ["rgb-led"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "core-remap", "core-variant", "esp32s3-datasheet", "tech-specs"]
+        },
+        { "id": "gnd-jp1", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "full-pinout", "cad-files"] },
+        {
+          "id": "vin", "name": "VIN", "type": "P", "category": "power",
+          "note": "Takes 6 to 18 V, which the step-down converter turns into 3.3 V {datasheet} {cheat-sheet}.",
+          "sharedWith": ["step-down"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "cheat-sheet"]
+        }
+      ]
+    },
+    {
+      "id": "jp2",
+      "label": "JP2",
+      "title": "Right side, digital header JP2",
+      "axis": "x",
+      "origin": { "x": 17.78, "z": -7.62 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "d1", "name": "D1", "printed": "D1/TX0", "code": "1", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO43", "TX0"],
+          "warning": { "level": "careful", "text": "A 499 Ω resistor sits between the chip and this pin, so it gives less current than the other pins {full-pinout} {schematic}." },
+          "note": "`Serial0` in code, not `Serial`, which is the USB port {cheat-sheet}. The board prints a few messages on `Serial0` at every start {cheat-sheet}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "core-serial-h", "cheat-sheet"]
+        },
+        {
+          "id": "d0", "name": "D0", "printed": "D0/RX0", "code": "0", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "RX", "default": true }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO44", "RX0"],
+          "note": "`Serial0` in code, not `Serial`, which is the USB port {cheat-sheet}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "core-serial-h", "cheat-sheet"]
+        },
+        {
+          "id": "reset", "name": "RESET", "type": "I", "category": "control",
+          "warning": { "level": "careful", "text": "Drive it only with a switch or an open-drain output (one that can pull low but never drives high), as u-blox advises for the module's reset line, which this pin reaches {nora-datasheet} {schematic}." },
+          "note": "Pulled up to 3.3 V through 5.1 kΩ and shared with the reset button {schematic}. A low level restarts the board {nora-datasheet}.",
+          "sharedWith": ["reset-button"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "nora-datasheet"]
+        },
+        { "id": "gnd-jp2", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "full-pinout", "cad-files"] },
+        {
+          "id": "d2", "name": "D2", "code": "2", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO5", "ADC1_CH4"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "d3", "name": "D3", "code": "3", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO6", "ADC1_CH5"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "d4", "name": "D4", "code": "4", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO7", "ADC1_CH6"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "d5", "name": "D5", "code": "5", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO8", "ADC1_CH7"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "d6", "name": "D6", "code": "6", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO9", "ADC1_CH8"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "d7", "name": "D7", "code": "7", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2s", "role": "Clock", "signal": "SCK", "default": true }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO10", "ADC1_CH9"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "cheat-sheet"]
+        },
+        {
+          "id": "d8", "name": "D8", "code": "8", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2s", "role": "Frame sync", "signal": "FS", "default": true }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO17", "TX1", "ADC2_CH6"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "cheat-sheet"]
+        },
+        {
+          "id": "d9", "name": "D9", "code": "9", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2s", "role": "Data", "signal": "SD", "default": true }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO18", "RX1", "ADC2_CH7"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "cheat-sheet"]
+        },
+        {
+          "id": "d10", "name": "D10", "code": "10", "type": "I/O", "category": "digital",
+          "buses": [
+            { "bus": "spi", "role": "Chip select", "signal": "SS", "default": true },
+            { "bus": "i2s", "role": "Data in", "signal": "SD_IN", "default": true }
+          ],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO21"],
+          "note": "Any GPIO can be an SPI chip select {tech-specs}. The core's default is D10 {core-pins}.",
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins", "cheat-sheet", "tech-specs"]
+        },
+        {
+          "id": "d11", "name": "D11", "code": "11", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "COPI", "default": true }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO38"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        },
+        {
+          "id": "d12", "name": "D12", "code": "12", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "CIPO", "default": true }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["GPIO47"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files", "core-pins"]
+        }
+      ]
+    }
+  ],
+  "tagFootnote": "Analog in*: A4 to A7 use the chip's second analog converter, ADC2 {full-pinout}, which Wi-Fi also uses, so a reading can fail while Wi-Fi is on {cheat-sheet} {idf-adc-oneshot}.",
+  "pinIntro": "Pins are listed header by header and numbered as Arduino's board file numbers its pads: JP1 counts from the USB end, JP2 from the far end {cad-files} {schematic}. Names and printed labels follow Arduino's pinout {full-pinout}. The number in code is what a sketch types with the IDE's default setting, By Arduino pin, such as `13` or `A0`, and each pin's chip GPIO is listed with its functions {core-pins} {pin-setup}. Serial, I2C, SPI and I2S pins are the core's defaults {core-pins}. Every D and A pin can send PWM, but at most 5 at the same time {tech-specs} {cheat-sheet}. B0 and B1 can too: the Tech Specs say all pins, and the core's start-up code sends PWM on both {tech-specs} {core-variant}. Every GPIO can raise an interrupt, so no pin is marked for it {datasheet}. Arduino's documents say CIPO and COPI for the SPI lines once called MISO and MOSI {full-pinout}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Never put more than 3.3 V on a digital or analog pin: the 5 V signals of other Arduino boards damage the Nano ESP32 {tech-specs-note} {datasheet}. For 5 V parts, use a logic level translator, a part that converts signals between 3.3 V and 5 V {tech-specs-note}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-in",
+      "title": "Power it through USB-C or VIN",
+      "text": "Do not feed the USB-C socket more than 5 V {datasheet}. VIN takes 6 to 18 V {datasheet} {cheat-sheet}: Arduino's cheat sheet warns that more may damage the MP2322GQH step-down converter {cheat-sheet}, although the datasheet allows up to 21 V {datasheet}. There is no 5 V pin: VUSB gives the USB-C socket's 5 V, and only while USB powers the board {datasheet}.",
+      "badge": "power",
+      "pins": ["vin", "vusb"]
+    },
+    {
+      "id": "boot-pins",
+      "title": "B0 and B1 are read at reset",
+      "text": "B0 (GPIO46) and B1 (GPIO0) are the chip's boot pins, which it reads at reset {schematic} {esp32s3-datasheet}. Your sketch starts only if B1 is high at that moment {esp32s3-datasheet}. With B0 and B1 both low the chip starts in download mode, where it waits to be sent new code and does not run your sketch {esp32s3-datasheet}. They are also wired to the red and green parts of the RGB LED {full-pinout}, and the core drives them at every start, before your sketch runs {core-variant}.",
+      "badge": "careful",
+      "pins": ["b0", "b1"]
+    },
+    {
+      "id": "pin-numbers",
+      "title": "Pin numbers depend on a menu setting",
+      "text": "Under Tools > Pin Numbering the IDE's default is By Arduino pin, where a sketch types the board's own numbers, so `2` is D2 {core-boards} {pin-setup} {core-pins}. Some ESP32 libraries, such as OneWire, FastLED and ESP32Servo, need the chip's GPIO numbers instead (`17` for D8), so choose By GPIO number (legacy) for them {pin-setup}. Under that setting a bare number is a GPIO, so `2` is the A1 pin {core-pins}. Names such as `D2` mean the same pin under both settings {pin-setup}.",
+      "badge": "careful",
+      "badgeLabel": "Every D and A pin"
+    },
+    {
+      "id": "serial-usb",
+      "title": "Serial is USB, D0 and D1 are Serial0",
+      "text": "`Serial` talks to your computer over USB-C {core-boards} {cheat-sheet}. Pins D0 and D1 are `Serial0` {cheat-sheet} {core-serial-h}, which also prints a few messages from the board at every start {cheat-sheet}. `Serial1` and `Serial2` have no set pins, so give them pins in `begin()` {cheat-sheet}: given none, `Serial1` uses GPIO15 and GPIO16 {core-serial-h} {core-serial-cpp}, which carry the 32.768 kHz crystal and reach no header {schematic}.",
+      "badge": "bus",
+      "pins": ["d0", "d1"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Voltage on a signal pin", "min": "−0.3", "max": "3.6", "unit": "V", "src": ["nora-datasheet"], "note": "The rating of the u-blox module whose pins the headers reach {nora-datasheet}. Arduino says never to put more than 3.3 V on a pin {tech-specs-note}." },
+      { "parameter": "Supply at the 3V3 pin", "min": "−0.3", "max": "3.6", "unit": "V", "src": ["nora-datasheet"], "note": "The module's own supply rating {nora-datasheet}. With SJ1 cut, the board takes its supply on this pin {cheat-sheet}." },
+      { "parameter": "Current into the module", "max": "500", "unit": "mA", "src": ["nora-datasheet"], "note": "The most current the module may draw on its two supply inputs together {nora-datasheet}." },
+      { "parameter": "Voltage at VIN", "unit": "V", "src": ["datasheet"], "note": "Not specified by Arduino." },
+      { "parameter": "Storage temperature", "min": "−40", "max": "85", "unit": "°C", "src": ["nora-datasheet"] }
+    ],
+    "recommended": [
+      { "parameter": "Supply at VIN", "min": "6", "typ": "7", "max": "18", "unit": "V", "src": ["datasheet", "cheat-sheet"], "note": "The datasheet allows up to 21 V {datasheet}. Arduino's cheat sheet says to stay within 18 V or the step-down converter may be damaged {cheat-sheet}, so this page uses 18 V." },
+      { "parameter": "Supply at the USB-C socket", "min": "4.8", "typ": "5", "max": "5", "unit": "V", "src": ["datasheet"], "note": "The datasheet's table gives 5.5 V at most, but its USB section says not to go above 5 V, so this page uses 5 V {datasheet}." },
+      { "parameter": "Supply at the 3V3 pin, with SJ1 cut", "typ": "3.3", "unit": "V", "src": ["cheat-sheet", "nora-datasheet"], "note": "Arduino says exactly 3.3 V {cheat-sheet}. The module itself takes 3.0 to 3.6 V {nora-datasheet}." },
+      { "parameter": "Current a supply on the 3V3 pin should give, with SJ1 cut", "min": "500", "unit": "mA", "src": ["esp32s3-datasheet"], "note": "Espressif recommends 500 mA or more from a single supply feeding the chip {esp32s3-datasheet}. u-blox gives a typical 340 mA for the module alone while Wi-Fi sends {nora-datasheet}." },
+      { "parameter": "Signal level", "typ": "3.3", "unit": "V", "src": ["tech-specs", "datasheet"] },
+      { "parameter": "Air temperature around the board", "min": "−40", "max": "65", "unit": "°C", "src": ["nora-datasheet", "esp32s3-datasheet"], "note": "The limit of the module version on this board, the NORA-W106-10B {nora-datasheet}, and of its chip {esp32s3-datasheet}. Arduino's datasheet gives 105 °C in its operating table and 85 °C in its certification section {datasheet}." }
+    ],
+    "drive": [
+      { "parameter": "Current per signal pin", "max": "20", "unit": "mA", "src": ["nora-datasheet"], "note": "u-blox rates each module pin at 20 mA in or out {nora-datasheet}. Arduino gives 40 mA out and 28 mA in {datasheet} {tech-specs}, which are the chip's typical values at its strongest drive setting {esp32s3-datasheet}. This page uses 20 mA." },
+      { "parameter": "Current from D1", "unit": "mA", "src": ["full-pinout", "schematic"], "note": "Not specified by Arduino. A 499 Ω resistor in series limits it {full-pinout} {schematic}." },
+      { "parameter": "Current through all signal pins together", "unit": "mA", "src": ["datasheet", "nora-datasheet"], "note": "Not specified by Arduino. The whole module may draw at most 500 mA {nora-datasheet}." },
+      { "parameter": "Current from the 3V3 pin", "unit": "mA", "src": ["datasheet"], "note": "Not specified by Arduino. Its power tree rates the step-down converter at 1 A for the whole 3.3 V rail, the board's own parts included {datasheet}." },
+      { "parameter": "Current from the VUSB pin", "unit": "mA", "src": ["datasheet"], "note": "Not specified by Arduino." }
+    ],
+    "driveNote": "u-blox, the module's maker, rates each pin at 20 mA {nora-datasheet}. Arduino's 40 mA and 28 mA are the chip's typical values at its strongest drive setting {datasheet} {esp32s3-datasheet}, so this page uses 20 mA.",
+    "note": "Power the board through USB-C or VIN. With SJ1 cut, it runs only from exactly 3.3 V on the 3V3 pin. {datasheet} {cheat-sheet}"
+  },
+  "features": [
+    "u-blox NORA-W106-10B module with an Espressif ESP32-S3: two Xtensa LX7 cores at up to 240 MHz {datasheet} {tech-specs}",
+    "512 kB SRAM and 8 MB PSRAM in the module, and a 16 MB flash chip that stores your code {tech-specs} {nora-datasheet}",
+    "Wi-Fi 4 (802.11b/g/n) at 2.4 GHz and Bluetooth 5.0 Low Energy {tech-specs}",
+    "D0 to D13 and A0 to A7 in code, with 12-bit analog readings by default {core-pins} {cheat-sheet}",
+    "PWM on every D and A pin and on B0 and B1, at most 5 at a time {tech-specs} {cheat-sheet} {core-variant}",
+    "`Serial0` on D0 and D1, I2C on A4 and A5, SPI on D10 to D13 and I2S on D7 to D10 by default {core-pins} {cheat-sheet}",
+    "USB-C for power and `Serial`, wired to the ESP32-S3's own USB pins {datasheet} {cheat-sheet} {full-pinout}",
+    "VIN takes 6 to 18 V, and an MP2322GQH step-down converter makes the board's 3.3 V {datasheet} {cheat-sheet}",
+    "Reset button, an RGB LED, a yellow built-in LED and a green power LED {datasheet} {schematic}",
+    "Circuit board 43.18 × 17.78 mm with castellated edges and four 1.65 mm mounting holes {drawing} {cad-files}"
+  ],
+  "parts": [
+    {
+      "id": "module",
+      "name": "NORA-W106 radio module",
+      "partNumber": "NORA-W106-10B",
+      "summary": "The u-blox module, the part with the shield on top {step-model}. It holds the ESP32-S3 chip that runs your sketch, 8 MB of PSRAM, and an antenna printed on its own small board. {datasheet} {nora-datasheet}",
+      "body": [
+        "The ESP32-S3 has two Xtensa LX7 cores and runs at up to 240 MHz {datasheet} {tech-specs}. This module version has 8 MB of PSRAM, working memory, in place of flash, so your code is kept in the separate flash chip, U3 {nora-datasheet} {datasheet}.",
+        "It gives the board Wi-Fi 4 at 2.4 GHz and Bluetooth 5.0 Low Energy {tech-specs}."
+      ],
+      "facts": [
+        ["Designator", "M1 {datasheet}"],
+        ["Part number", "u-blox NORA-W106-10B {datasheet} {nora-datasheet}"],
+        ["Chip", "Espressif ESP32-S3R8 {nora-datasheet}"],
+        ["Size", "10.4 × 14.3 × 1.9 mm {nora-datasheet}"],
+        ["Air temperature", "−40 to 65 °C {nora-datasheet}"]
+      ],
+      "shapes": [
+        { "kind": "module", "x": 14.38, "z": 0.007, "w": 14.3, "d": 10.4, "h": 0.5 },
+        { "kind": "can", "x": 12.755, "z": 0.02, "w": 10.4, "d": 9.75, "h": 1.95, "label": "NORA-W106" }
+      ],
+      "src": ["datasheet", "nora-datasheet", "tech-specs", "cad-files", "step-model"]
+    },
+    {
+      "id": "usb-c",
+      "name": "USB-C socket",
+      "partNumber": "CX90B-16P",
+      "summary": "Powers the board and carries `Serial` to your computer. {datasheet} {cheat-sheet}",
+      "body": [
+        "Its data lines go to the ESP32-S3's own USB pins, GPIO19 and GPIO20, which reach no header {full-pinout} {schematic}. Do not feed it more than 5 V {datasheet}. Its 5 V also comes out on the VUSB pin {datasheet}."
+      ],
+      "facts": [
+        ["Designator", "J1 {datasheet} {schematic}"],
+        ["Part number", "CX90B-16P {datasheet} {schematic}"],
+        ["Highest voltage", "5 V {datasheet}"]
+      ],
+      "pins": ["vusb"],
+      "shapes": [{ "kind": "usb-c", "x": -19.302, "z": 0, "w": 6.8, "d": 9.54, "h": 3.17, "rot": 180, "label": "USB-C", "overhang": true }],
+      "src": ["datasheet", "schematic", "full-pinout", "cheat-sheet", "cad-files", "step-model"]
+    },
+    {
+      "id": "step-down",
+      "name": "3.3 V step-down converter",
+      "partNumber": "MP2322GQH",
+      "summary": "Turns the power from USB-C or VIN into the 3.3 V the whole board runs on. {datasheet}",
+      "body": [
+        "A step-down (buck) converter turns a higher voltage into a lower one. Arduino's power tree rates this one at 1 A, shared by the 3V3 pin and the board's own parts: the module, the flash chip, the button and the LEDs {datasheet}.",
+        "USB power reaches it through a Schottky diode, D2, on the same line as VIN {schematic}. Its output joins the 3.3 V rail through the solder jumper SJ1 on the underside {schematic} {cheat-sheet}."
+      ],
+      "facts": [
+        ["Designator", "U2 {datasheet}"],
+        ["Part number", "MP2322GQH {datasheet}"],
+        ["Rating in Arduino's power tree", "21 V in, 1 A out {datasheet}"]
+      ],
+      "pins": ["vin", "3v3"],
+      "shapes": [{ "kind": "chip", "x": -8.222, "z": 3.397, "w": 2.1, "d": 1.6, "h": 0.9, "rot": 90 }],
+      "src": ["datasheet", "schematic", "cheat-sheet", "cad-files", "step-model"]
+    },
+    {
+      "id": "flash",
+      "name": "Flash memory",
+      "partNumber": "GD25B128EWIGR",
+      "summary": "16 MB of flash memory, where your code is stored, since the module itself has PSRAM in place of flash. {datasheet} {nora-datasheet}",
+      "body": [
+        "It talks to the ESP32-S3 over quad SPI, a four-data-line version of SPI {datasheet}, on chip pins that reach no header {schematic}."
+      ],
+      "facts": [
+        ["Designator", "U3 {datasheet}"],
+        ["Part number", "GD25B128EWIGR {datasheet} {schematic}"],
+        ["Size", "128 Mbit (16 MB) {datasheet}"]
+      ],
+      "shapes": [{ "kind": "chip", "x": -3.601, "z": -2.42, "w": 5.1, "d": 6.1, "h": 0.6, "label": "Flash" }],
+      "src": ["datasheet", "nora-datasheet", "schematic", "cad-files", "step-model"]
+    },
+    {
+      "id": "rgb-led",
+      "name": "RGB LED",
+      "partNumber": "UHD1110-FKA-CL1A13R3Q1BBQFMF3",
+      "summary": "Red, green and blue in one package. A colour lights when its pin is written `LOW`. {cheat-sheet} {schematic}",
+      "body": [
+        "In code the colours are `LED_RED`, `LED_GREEN` and `LED_BLUE` {core-pins}. Red and green are also wired to the B0 and B1 header pins {full-pinout}, and the core pulses the LED at every start, before your sketch runs {core-variant}.",
+        "Some boards from the first production batch carry an LED with green and blue swapped {full-pinout}."
+      ],
+      "facts": [
+        ["Designator", "DL1 {datasheet}"],
+        ["Chip pins", "Red GPIO46, green GPIO0, blue GPIO45 {schematic} {full-pinout}"],
+        ["Part number", "UHD1110-FKA-CL1A13R3Q1BBQFMF3 {schematic}"]
+      ],
+      "pins": ["b0", "b1"],
+      "tryIt": "`pinMode(LED_GREEN, OUTPUT);` then `digitalWrite(LED_GREEN, LOW);` lights it green. {core-pins} {cheat-sheet}",
+      "shapes": [{ "kind": "led-rgb", "x": -10.796, "z": -3.55, "w": 1.0, "d": 1.0, "h": 0.2, "label": "RGB" }],
+      "src": ["datasheet", "schematic", "full-pinout", "core-pins", "core-variant", "cheat-sheet", "cad-files", "step-model"]
+    },
+    {
+      "id": "led-builtin",
+      "name": "Built-in LED",
+      "partNumber": "KPT-1608YC",
+      "summary": "Yellow. Pin 13, `LED_BUILTIN`, switches it through a transistor. {schematic} {core-pins}",
+      "body": ["Arduino's part list calls it the SCK LED, for serial clock {datasheet}. Pin 13 is also the SPI clock pin, SCK {core-pins}."],
+      "facts": [
+        ["Designator", "DL2 {datasheet}"],
+        ["Part number", "KPT-1608YC {schematic}"],
+        ["Colour", "Yellow {schematic}"]
+      ],
+      "pins": ["d13"],
+      "shapes": [{ "kind": "led", "x": -20.19, "z": 5.84, "w": 1.6, "d": 0.8, "h": 0.8, "label": "LED" }],
+      "src": ["datasheet", "schematic", "core-pins", "cad-files", "step-model"]
+    },
+    {
+      "id": "led-power",
+      "name": "Power LED",
+      "partNumber": "HSMG-C190",
+      "summary": "Green. Lights whenever the board's 3.3 V rail has power. {schematic}",
+      "facts": [
+        ["Designator", "DL3 {datasheet}"],
+        ["Part number", "HSMG-C190 {schematic}"],
+        ["Colour", "Green {datasheet} {schematic}"]
+      ],
+      "shapes": [{ "kind": "led", "x": -20.19, "z": -5.84, "w": 1.6, "d": 0.8, "h": 0.8, "label": "Power" }],
+      "src": ["datasheet", "schematic", "cad-files", "step-model"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "IT-1185AP1C-160G-GTR",
+      "summary": "Restarts the board. Double-tapping it right after power-up enters bootloader mode, and the RGB LED then pulses slowly in green. {datasheet} {cheat-sheet}",
+      "body": ["It shares one line with the RESET pin and a 5.1 kΩ pull-up resistor to 3.3 V {schematic}."],
+      "facts": [
+        ["Designator", "PB1 {datasheet}"],
+        ["Part number", "IT-1185AP1C-160G-GTR {schematic}"]
+      ],
+      "pins": ["reset"],
+      "shapes": [{ "kind": "button", "x": -10.796, "z": 0, "w": 2.9, "d": 4.5, "h": 2.0, "label": "Reset" }],
+      "src": ["datasheet", "schematic", "cheat-sheet", "cad-files", "step-model"]
+    },
+    {
+      "id": "crystal",
+      "name": "32.768 kHz crystal",
+      "partNumber": "CM315D32768DZFT",
+      "summary": "A 32.768 kHz crystal on the chip's GPIO15 and GPIO16, its XTAL32K pins. {schematic}",
+      "body": ["`Serial1` falls back to those same two GPIOs when a sketch gives it no pins {core-serial-h} {core-serial-cpp}, so always give `Serial1` its pins {cheat-sheet}."],
+      "facts": [
+        ["Designator", "Y1 {schematic}"],
+        ["Part number", "CM315D32768DZFT {schematic}"]
+      ],
+      "shapes": [{ "kind": "crystal-smd", "x": 5.465, "z": 1.726, "w": 1.651, "d": 3.302, "h": 0.9 }],
+      "src": ["schematic", "core-serial-h", "core-serial-cpp", "cheat-sheet", "cad-files", "step-model"]
+    },
+    {
+      "id": "sj1",
+      "name": "3.3 V solder jumper",
+      "summary": "Two pads on the underside, printed 3.3V, joined by a thin trace. Cutting the trace disconnects the step-down converter, and the board then runs only from exactly 3.3 V on the 3V3 pin. {cheat-sheet}",
+      "body": ["Arduino's pinout suggests it for running the board from a battery wired to GND and 3V3 {full-pinout}. A supply there should give 500 mA or more {esp32s3-datasheet}."],
+      "facts": [
+        ["Designator", "SJ1 {schematic} {full-pinout}"],
+        ["Printed", "3.3V {cheat-sheet}"],
+        ["As sold", "Closed {schematic}"]
+      ],
+      "pins": ["3v3"],
+      "shapes": [
+        { "kind": "pad", "face": "bottom", "x": -6.12, "z": 2.07, "w": 1.11, "d": 1.47, "h": 0 },
+        { "kind": "pad", "face": "bottom", "x": -4.42, "z": 2.07, "w": 1.11, "d": 1.47, "h": 0 }
+      ],
+      "src": ["cheat-sheet", "full-pinout", "schematic", "esp32s3-datasheet", "cad-files"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Numbering of the digital header",
+      "text": "The datasheet numbers JP2 from the USB end, D12 as pin 1 to D1 as pin 15 {datasheet}. The schematic and the board file number it from the far end, D1 as pin 1 {schematic} {cad-files}. This page follows the board file. All three number JP1 the same way."
+    },
+    {
+      "topic": "Pin table errors",
+      "text": "The datasheet's tables type D13 as not connected and describe D0 as \"Digital pin 1\" and D1 as \"Digital pin 0\" {datasheet}. One table in the cheat sheet calls D1 the receive pin and D0 the transmit pin {cheat-sheet}. The pinout and the core make D0 receive and D1 transmit {full-pinout} {core-pins}, and this page follows them."
+    },
+    {
+      "topic": "Names of B0 and B1",
+      "text": "The pinout prints B0 and B1 {full-pinout}. The datasheet calls them BOOT0 and BOOT1 {datasheet}. The schematic's header symbol names them AREF and RESETN, the classic Nano's names, while wiring them to GPIO46 and GPIO0 {schematic}. This page follows the pinout."
+    },
+    {
+      "topic": "VUSB or VBUS",
+      "text": "The pinout, the schematic and the board file call JP1 pin 12 VUSB {full-pinout} {schematic} {cad-files}. The datasheet and the Tech Specs note call it VBUS {datasheet} {tech-specs-note}. This page says VUSB."
+    },
+    {
+      "topic": "Name of the reset pin",
+      "text": "The pinout says RESET, the datasheet RST and the schematic RESETN {full-pinout} {datasheet} {schematic}. This page says RESET."
+    },
+    {
+      "topic": "Board size",
+      "text": "Arduino's Tech Specs give 18 × 45 mm {tech-specs}. The measurement drawing and the board file give 43.18 × 17.78 mm {drawing} {cad-files}. The USB-C socket sticks out 1.11 mm past one end {step-model}, which does not make up the difference. This page uses 43.18 × 17.78 mm."
+    },
+    {
+      "topic": "VIN range",
+      "text": "The datasheet and the Tech Specs give 6 to 21 V {datasheet} {tech-specs}. Arduino's cheat sheet says to stay within 5 to 18 V, or the step-down converter may be damaged, and two lines later recommends 6 to 21 V {cheat-sheet}. This page uses the narrower range, 6 to 18 V."
+    },
+    {
+      "topic": "Highest USB voltage",
+      "text": "The datasheet's operating table gives 4.8 to 5.5 V at the USB-C socket, and its USB section says not to power the board with more than 5 V through USB-C {datasheet}. This page uses 5 V."
+    },
+    {
+      "topic": "Air temperature",
+      "text": "The datasheet's operating table gives −40 to 105 °C, and its certification section says 85 °C at most {datasheet}. u-blox rates this module version, the NORA-W106-10B, for −40 to 65 °C, or 85 °C with its PSRAM error correction turned on {nora-datasheet}, and Espressif gives its chip the same 65 °C {esp32s3-datasheet}. This page uses 65 °C."
+    },
+    {
+      "topic": "Current per pin",
+      "text": "Arduino gives 40 mA out and 28 mA in per pin {datasheet} {tech-specs}. Espressif lists those as typical values at the chip's strongest drive setting {esp32s3-datasheet}, and u-blox rates the module's pins at 20 mA {nora-datasheet}. This page uses 20 mA."
+    },
+    {
+      "topic": "Total current",
+      "text": "Arduino gives none. Espressif's absolute maximum ratings, the limits past which a part can be damaged, give 1500 mA for the current out of all the chip's pins together {esp32s3-datasheet}. u-blox's give 500 mA for the current into the whole module {nora-datasheet}. The two measure different things, but the module's 500 mA bounds everything its pins can give, so this page uses it."
+    },
+    {
+      "topic": "Storage temperature",
+      "text": "u-blox's absolute maximum ratings give −40 to 85 °C for storing the module {nora-datasheet}. Espressif's give −40 to 150 °C for the bare chip {esp32s3-datasheet}. This page uses the module's figure."
+    },
+    {
+      "topic": "PWM outputs at once",
+      "text": "The Tech Specs and the cheat sheet allow 5 PWM outputs at once {tech-specs} {cheat-sheet}. Espressif gives the chip's LED PWM controller up to 8 channels {esp32s3-datasheet}. This page says 5, Arduino's figure for this board."
+    },
+    {
+      "topic": "PWM on B0 and B1",
+      "text": "Arduino's pinout puts its PWM mark, `~`, on every D and A pin but not on B0 or B1, and the cheat sheet's PWM list names only the D and A pins {full-pinout} {cheat-sheet}. The Tech Specs say all pins can send PWM {tech-specs}, and the core's start-up code sends PWM on B0 and B1 to pulse the RGB LED {core-variant}. This page follows the core and marks both for PWM."
+    },
+    {
+      "topic": "I2S pins",
+      "text": "The datasheet says I2S has no set pins and can use any free GPIO {datasheet}. The core and the cheat sheet make D7 to D10 its default pins {core-pins} {cheat-sheet}. This page follows the core."
+    },
+    {
+      "topic": "ADC channels of A4 to A7",
+      "text": "Arduino's cheat sheet gives A4 to A7 as ADC2_CH1 to ADC2_CH4 {cheat-sheet}. The pinout and Espressif's datasheet give ADC2_CH0 to ADC2_CH3 {full-pinout} {esp32s3-datasheet}. This page follows the pinout."
+    },
+    {
+      "topic": "RGB LED pin numbers",
+      "text": "The pinout's first page gives green as D15 and blue as D16, its third page the other way round {full-pinout}. The core makes `LED_GREEN` 15 and `LED_BLUE` 16 {core-pins}. This page follows the core."
+    },
+    {
+      "topic": "RGB LED on the headers",
+      "text": "Arduino's cheat sheet says the RGB LED's pins are not on the headers {cheat-sheet}. The pinout, the schematic and the board file put the red and green lines on B0 and B1 {full-pinout} {schematic} {cad-files}. Only blue stays off the headers. This page follows the design files."
+    },
+    {
+      "topic": "RGB LED part number",
+      "text": "The schematic names UHD1110-FKA-CL1A13R3Q1BBQFMF3 {schematic}. The board file and the 3D model name SMLP34RGB2W3 and SMLP34RGB {cad-files} {step-model}. The pinout says some first-batch boards carry a different LED with green and blue swapped {full-pinout}, but no source ties either part number to a batch. This page names the schematic's part."
+    },
+    {
+      "topic": "Reset button part",
+      "text": "The schematic and the board file name IT-1185AP1C-160G-GTR {schematic} {cad-files}. The board file's footprint and the 3D model's body are a C&K PTS820 {cad-files} {step-model}. This page names the schematic's part and draws the 3D model's body."
+    },
+    {
+      "topic": "Power LED designator",
+      "text": "One datasheet paragraph calls the power LED DL1 {datasheet}. The datasheet's own part list and the schematic make DL1 the RGB LED and DL3 the green power LED {datasheet} {schematic}. This page follows the part list."
+    },
+    {
+      "topic": "USB-C socket designator",
+      "text": "The datasheet's power tree labels the USB-C socket J3 {datasheet}. Its part list, the schematic and the board file call it J1 {datasheet} {schematic} {cad-files}. This page uses J1."
+    },
+    {
+      "topic": "Step-down converter rating",
+      "text": "Arduino's power tree rates U2 at 21 V and 1 A {datasheet}. The board file describes it as 1 A and 22 V {cad-files}. This page uses the lower 21 V, and keeps VIN to 18 V in any case."
+    },
+    {
+      "topic": "Dates on the pinout",
+      "text": "Pages 1 and 3 of Arduino's pinout say \"Last update: 5 Dec, 2023\", and page 4, the bottom view with the solder jumper SJ1, says \"Last update: 14 Jul, 2023\" {full-pinout}. This page takes only SJ1 and its battery note from page 4."
+    }
+  ],
+  "sources": [
+    { "key": "tech-specs", "label": "Nano ESP32 Tech Specs (the Tech Specs tab of the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/nano-esp32/", "kind": "product-page" },
+    { "key": "tech-specs-note", "label": "Nano ESP32 Tech Specs, note on operating voltage (above the Tech Specs table)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/nano-esp32/", "kind": "product-page" },
+    { "key": "cheat-sheet", "label": "Nano ESP32 cheat sheet", "publisher": "Arduino", "url": "https://docs.arduino.cc/tutorials/nano-esp32/cheat-sheet/", "kind": "user-guide" },
+    { "key": "pin-setup", "label": "Nano ESP32: selecting the pin configuration", "publisher": "Arduino", "url": "https://docs.arduino.cc/tutorials/nano-esp32/pin-setup/", "kind": "user-guide" },
+    { "key": "datasheet", "label": "Nano ESP32 user manual (datasheet), ABX00083, revision 12", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf", "kind": "datasheet" },
+    { "key": "nora-datasheet", "label": "u-blox NORA-W10 series data sheet, UBX-21036702 R05", "publisher": "u-blox", "url": "https://content.u-blox.com/sites/default/files/documents/NORA-W10_DataSheet_UBX-21036702.pdf", "kind": "datasheet" },
+    { "key": "esp32s3-datasheet", "label": "ESP32-S3 Series Datasheet, version 2.2", "publisher": "Espressif Systems", "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf", "kind": "datasheet" },
+    { "key": "full-pinout", "label": "Nano ESP32 full pinout, ABX00083, last update 5 Dec 2023 (page 4: 14 Jul 2023)", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf", "kind": "pinout" },
+    { "key": "schematic", "label": "Nano ESP32 schematic, V0.3", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/schematics/ABX00083-schematics.pdf", "kind": "schematic" },
+    { "key": "drawing", "label": "Nano ESP32 datasheet, section 13, Mounting Holes And Board Outline (measurement drawing)", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf", "kind": "dimensions" },
+    { "key": "cad-files", "label": "Nano ESP32 CAD files: Altium board file PCB.PcbDoc (ABX00083-cad-files.zip, under Downloads on the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/nano-esp32/", "kind": "dimensions" },
+    { "key": "step-model", "label": "Nano ESP32 3D model NANO_ESP32.step (ABX00083-step.zip, under Downloads on the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/nano-esp32/", "kind": "dimensions" },
+    { "key": "core-boards", "label": "Arduino core for ESP32, boards.txt (Arduino Nano ESP32 entry)", "publisher": "Espressif Systems", "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/boards.txt", "kind": "code" },
+    { "key": "core-pins", "label": "Arduino core for ESP32, variants/arduino_nano_nora/pins_arduino.h", "publisher": "Espressif Systems", "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/arduino_nano_nora/pins_arduino.h", "kind": "code" },
+    { "key": "core-remap", "label": "Arduino core for ESP32, variants/arduino_nano_nora/io_pin_remap.cpp", "publisher": "Espressif Systems", "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/arduino_nano_nora/io_pin_remap.cpp", "kind": "code" },
+    { "key": "core-variant", "label": "Arduino core for ESP32, variants/arduino_nano_nora/variant.cpp", "publisher": "Espressif Systems", "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/arduino_nano_nora/variant.cpp", "kind": "code" },
+    { "key": "core-serial-h", "label": "Arduino core for ESP32, cores/esp32/HardwareSerial.h", "publisher": "Espressif Systems", "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/cores/esp32/HardwareSerial.h", "kind": "code" },
+    { "key": "core-serial-cpp", "label": "Arduino core for ESP32, cores/esp32/HardwareSerial.cpp", "publisher": "Espressif Systems", "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/master/cores/esp32/HardwareSerial.cpp", "kind": "code" },
+    { "key": "idf-adc-oneshot", "label": "ESP-IDF Programming Guide, ADC oneshot mode driver (ESP32-S3)", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc/adc_oneshot.html", "kind": "reference" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Outline, mounting holes, edge pads and part positions are read from Arduino's Altium board file {cad-files}, and part bodies and heights from its 3D model {step-model}. Each edge position is a plated hole 1.27 mm in from the edge and a plated half-hole on the edge {cad-files}. This page shows the board without header pins; Arduino also sells it with headers {datasheet}. Arduino's schematic carries both of the board's part numbers, ABX00083 and ABX00092 {schematic}. No document opened for this page says which one has headers, so both are listed as search names. The 3D model carries four female 1 × 8 header strips {step-model}, which the board without pins does not have, so they are not drawn. The board colour is matched to Arduino's pinout picture {full-pinout} and the pad colour is a guess."
+}
