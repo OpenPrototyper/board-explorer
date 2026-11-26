@@ -1,0 +1,860 @@
+{
+  "id": "esp-01",
+  "name": "ESP-01 and ESP-01S",
+  "maker": "community",
+  "provenance": "community",
+  "provenanceNote": "This page follows the ESP-01S published by Ai-Thinker {esp-01s-spec}. Check these on the board in your hand: whether it is an ESP-01 or an ESP-01S, since Ai-Thinker asks for a supply of more than 300 mA for the ESP-01 and more than 500 mA for the ESP-01S {esp-01-spec} {esp-01s-spec}; and its length, 24.6 or 24.7 mm {esp-01s-spec} {esp-01-spec}.",
+  "families": [
+    "esp8266"
+  ],
+  "kind": "mcu",
+  "variant": "ESP-01S, Ai-Thinker specification V1.1 (2025-08-02)",
+  "summary": "A small Wi-Fi module by Ai-Thinker, built around Espressif's ESP8266EX chip, with 1 MB of flash and eight pins in a 2 × 4 header. {aithinker-esp8266-index} {esp-01s-spec} It has no USB and no regulator: you feed it 3.3 V and upload code through a USB-serial adapter. {esp-01s-spec} {arduino-boards-doc}",
+  "aliases": [
+    "ESP-01",
+    "ESP-01S",
+    "ESP01",
+    "ESP01S",
+    "ESP8266 ESP-01",
+    "ESP-01 ESP8266",
+    "Ai-Thinker ESP-01S"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "esp-01s-spec"
+      ]
+    },
+    {
+      "label": "Wi-Fi 802.11 b/g/n",
+      "src": [
+        "esp-01s-spec"
+      ]
+    },
+    {
+      "label": "1 MB flash",
+      "src": [
+        "esp-01s-spec"
+      ]
+    },
+    {
+      "label": "8 pins",
+      "src": [
+        "esp-01s-spec"
+      ]
+    },
+    {
+      "label": "No USB, no regulator",
+      "src": [
+        "esp-01s-spec",
+        "arduino-boards-doc"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Wi-Fi",
+    "8 pins"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi"
+    ],
+    "shape": [],
+    "core": "Tensilica L106",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1B2333",
+    "silk": "#E9EDF5",
+    "pad": "#D4AF37"
+  },
+  "size": {
+    "x": 14.4,
+    "z": 24.6,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 0
+  },
+  "headers": [
+    {
+      "id": "header",
+      "label": "Header",
+      "title": "2 × 4 pin header",
+      "axis": "x",
+      "origin": {
+        "x": -3.7,
+        "z": 8.26
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowPitch": 2.54,
+      "rowStep": 1,
+      "order": "by-row",
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "gnd",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "esp-01s-spec"
+          ]
+        },
+        {
+          "id": "io2",
+          "name": "IO2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit, Serial1",
+              "signal": "TXD1",
+              "default": true
+            },
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL"
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "GPIO2",
+            "UART1_TXD"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Read at start-up, and it must be high then. {esp-01s-spec} {esp8266ex-datasheet} The blue LED is wired to it and lights when IO2 is low. {esp-01s-spec}"
+          },
+          "note": "`LED_BUILTIN` is 2 in the Arduino core, with the Builtin Led menu at its first choice. `Serial1` sends on this pin and cannot receive. {arduino-boards-txt} {arduino-reference}",
+          "sharedWith": [
+            "led"
+          ],
+          "src": [
+            "esp-01s-spec",
+            "esp8266ex-datasheet",
+            "arduino-reference",
+            "arduino-uart",
+            "arduino-boards-txt",
+            "arduino-libraries-doc",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "io0",
+          "name": "IO0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA"
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "GPIO0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Read at start-up: held low, the chip waits for new code over serial instead of running your sketch. The module pulls it up to 3.3 V through resistor R3. {esp-01s-spec}"
+          },
+          "note": "For an upload, hold it at GND while the module starts. Leave it free or high to run your code. {esp-01s-spec} {arduino-boards-doc}",
+          "src": [
+            "esp-01s-spec",
+            "esp8266ex-datasheet",
+            "arduino-reference",
+            "arduino-boards-doc",
+            "arduino-libraries-doc",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "rxd",
+          "name": "RXD",
+          "printed": "RX",
+          "code": "3",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "UART0_RXD",
+            "GPIO3"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "One of only four signal pins, and it is the line your uploads and `Serial` arrive on, so anything else wired to it shares that line with the serial adapter. {esp-01s-spec} {esp8266ex-datasheet} {arduino-reference}"
+          },
+          "note": "GPIO3. `Serial` receives on it; wire it to the adapter's TX. {arduino-reference} {arduino-uart} {arduino-boards-doc}",
+          "src": [
+            "esp-01s-spec",
+            "esp8266ex-datasheet",
+            "arduino-reference",
+            "arduino-uart",
+            "arduino-boards-doc",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "txd",
+          "name": "TXD",
+          "printed": "TX",
+          "code": "1",
+          "type": "I/O",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "TX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "UART0_TXD",
+            "GPIO1"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "It must not be held low while the module powers up. {esp8266ex-datasheet} {esp-01s-spec} The chip prints its start-up messages on it at 74880 baud, the speed for this board's 26 MHz crystal. {esp8266ex-datasheet} {esp-01s-spec}"
+          },
+          "note": "GPIO1. `Serial` sends on it, so wire it to the adapter's RX. {arduino-reference} {arduino-boards-doc}",
+          "src": [
+            "esp-01s-spec",
+            "esp8266ex-datasheet",
+            "arduino-reference",
+            "arduino-uart",
+            "arduino-boards-doc",
+            "arduino-generic-common"
+          ]
+        },
+        {
+          "id": "en",
+          "name": "EN",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "Chip enable, active high",
+            "CHIP_EN"
+          ],
+          "note": "The module holds it high through resistor R2. Pulling it low switches the chip off. {esp-01s-spec} {esp8266ex-datasheet}",
+          "src": [
+            "esp-01s-spec",
+            "esp8266ex-datasheet"
+          ]
+        },
+        {
+          "id": "rst",
+          "name": "RST",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "Reset",
+            "EXT_RSTB"
+          ],
+          "note": "Pull it low to restart the module. It is held high through resistor R1, with capacitor C1 to ground. {esp8266ex-datasheet} {esp-01s-spec}",
+          "src": [
+            "esp-01s-spec",
+            "esp8266ex-datasheet"
+          ]
+        },
+        {
+          "id": "vcc",
+          "name": "VCC",
+          "printed": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V supply (VDD)"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Takes 3.0 V to 3.6 V. The module has no regulator, so this pin feeds the chip directly. {esp-01s-spec}"
+          },
+          "note": "Use a supply that can give more than 500 mA. {esp-01s-spec}",
+          "sharedWith": [
+            "led"
+          ],
+          "src": [
+            "esp-01s-spec"
+          ]
+        }
+      ]
+    }
+  ],
+  "pinIntro": "Names follow Ai-Thinker's pin table. Pins 1 to 4 run along one row and pins 5 to 8 along the row at the board's edge, so pin 5 sits across from pin 1. Ai-Thinker's drawing marks pin 1 with a dot; the square pad is pin 4, RXD. {esp-01s-spec} The board prints RX, TX and 3V3 for RXD, TXD and VCC. {esp-01s-spec} In the Arduino IDE choose Generic ESP8266 Module. {arduino-boards-txt} What you type in code is the GPIO number: IO2 is 2, IO0 is 0, RXD is 3 and TXD is 1. {arduino-reference} All four signal pins can do PWM, and all four can trigger an interrupt. {arduino-reference} {arduino-generic-common} The core's default I2C and SPI pins are not on this header; `Wire.begin(0, 2)` puts I2C on IO0 and IO2. {arduino-generic-pins} {arduino-generic-common} {arduino-libraries-doc}",
+  "watchOuts": [
+    {
+      "id": "supply-3v3",
+      "title": "VCC takes 3.0 V to 3.6 V, with no regulator",
+      "text": "Ai-Thinker gives 3.0 V to 3.6 V for the supply {esp-01s-spec}, and the module's schematic joins VCC straight to the chip's power pins with no regulator in between {esp-01s-spec}. A 5 V supply is outside that range. Ai-Thinker suggests a 3.3 V LDO regulator to feed it {esp-01s-spec}.",
+      "badge": "power",
+      "pins": [
+        "vcc"
+      ]
+    },
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, and each pin drives 12 mA at most",
+      "text": "The IO pins work at 3.3 V, and a board at another logic level needs a level shifter (a small circuit that converts the signals) between them {esp-01s-spec}. A high input is 3.6 V at most {esp-01s-spec} {esp8266ex-datasheet}. Each pin can carry 12 mA at most, and no limit is given for all pins together {esp-01s-spec} {esp8266ex-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin",
+      "pins": [
+        "io2",
+        "io0",
+        "rxd",
+        "txd"
+      ]
+    },
+    {
+      "id": "supply-current",
+      "title": "The supply must give more than 500 mA",
+      "text": "Ai-Thinker asks for a 3.3 V supply that can give more than 500 mA at its peaks {esp-01s-spec}. The Arduino core's documentation warns that USB-serial adapters usually cannot supply enough current to run an ESP8266 reliably {arduino-boards-doc}.",
+      "badge": "power",
+      "pins": [
+        "vcc",
+        "gnd"
+      ]
+    },
+    {
+      "id": "start-up",
+      "title": "How the pins must sit at start-up",
+      "text": "At start-up IO0 low makes the chip wait for new code; IO0 high runs your sketch. IO2 and TXD must be high, and EN and RST high too {esp-01s-spec}. The module pulls IO0, EN and RST up for you {esp-01s-spec}. A sensor, button or LED that pulls IO0 low at power-up stops your code starting {esp-01s-spec}. One that pulls IO2 or TXD low then can change how the module starts {esp-01s-spec} {esp8266ex-datasheet}. Use a resistor, not a plain wire, to hold a pin high or low: a direct wire can break uploads and the serial console {arduino-boards-doc}.",
+      "badge": "careful",
+      "pins": [
+        "io0",
+        "io2",
+        "txd",
+        "en",
+        "rst"
+      ]
+    },
+    {
+      "id": "upload",
+      "title": "No USB: you upload through a 3.3 V serial adapter",
+      "text": "Use a USB-serial adapter that works at 3.3 V {arduino-boards-doc}. Wire VCC to a 3.3 V supply that can give more than 500 mA {esp-01s-spec}, the module's TX to the adapter's RX, its RX to the adapter's TX, GND to GND and IO0 to GND, then restart the module: with RST on the adapter's RTS line, or by switching the power off and on {arduino-boards-doc}. Free IO0 again to run your code {esp-01s-spec}.",
+      "badge": "note",
+      "pins": [
+        "vcc",
+        "gnd",
+        "txd",
+        "rxd",
+        "io0",
+        "rst"
+      ]
+    },
+    {
+      "id": "esp-01",
+      "title": "An ESP-01 is not quite an ESP-01S",
+      "text": "Ai-Thinker documents the ESP-01 on a separate sheet, with the same eight pins in the same places {esp-01-spec}. It asks for a supply of more than 300 mA, measures 24.7 × 14.4 × 11.0 mm, and is rated for −20 °C to 85 °C {esp-01-spec}. That sheet has no schematic, so the LED and pull-up resistors on this page are the ESP-01S's {esp-01-spec}.",
+      "badge": "note",
+      "pins": [
+        "vcc"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Supply on VCC",
+        "unit": "V",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "Not specified by Ai-Thinker or Espressif. Ai-Thinker's electrical table gives the working range, in the rows below."
+      },
+      {
+        "parameter": "Voltage on any signal pin",
+        "unit": "V",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "Not specified by Ai-Thinker or Espressif. Both electrical tables read a high input up to 3.6 V."
+      },
+      {
+        "parameter": "Current out of all signal pins together",
+        "unit": "mA",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "Not specified by Ai-Thinker or Espressif."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply on VCC",
+        "min": "3.0",
+        "typ": "3.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "Ai-Thinker's range for the ESP-01S. Espressif gives 2.5 V to 3.6 V for the chip alone, and this page uses the narrower range."
+      },
+      {
+        "parameter": "Current your supply must be able to give",
+        "min": "500",
+        "unit": "mA",
+        "src": [
+          "esp-01s-spec",
+          "esp-01-spec"
+        ],
+        "note": "More than 500 mA at peaks, for the ESP-01S. Ai-Thinker's ESP-01 sheet asks for more than 300 mA."
+      },
+      {
+        "parameter": "Input voltage read as high",
+        "min": "0.75 × VIO",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "VIO is the chip's I/O supply. On this module every supply pin of the chip is wired straight to VCC, so VIO is the voltage on VCC: with 3.3 V there, 0.75 × VIO is about 2.5 V."
+      },
+      {
+        "parameter": "Input voltage read as low",
+        "min": "−0.3",
+        "max": "0.25 × VIO",
+        "unit": "V",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "VIO is the voltage on VCC on this module: with 3.3 V there, 0.25 × VIO is about 0.8 V."
+      },
+      {
+        "parameter": "Current drawn while sending over Wi-Fi",
+        "typ": "170",
+        "unit": "mA",
+        "src": [
+          "esp-01s-spec"
+        ],
+        "note": "802.11b at +17 dBm, measured by Ai-Thinker at 3.3 V and 25 °C."
+      },
+      {
+        "parameter": "Air temperature around the module",
+        "min": "−20",
+        "max": "70",
+        "unit": "°C",
+        "src": [
+          "esp-01s-spec",
+          "esp-01-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "Ai-Thinker's range for the ESP-01S. Its ESP-01 sheet gives −20 °C to 85 °C, and Espressif gives −40 °C to 125 °C for the chip alone."
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Most current through one pin",
+        "max": "12",
+        "unit": "mA",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ]
+      },
+      {
+        "parameter": "Output voltage when high",
+        "min": "0.8 × VIO",
+        "unit": "V",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "VIO is the voltage on VCC on this module: with 3.3 V there, 0.8 × VIO is about 2.6 V."
+      },
+      {
+        "parameter": "Output voltage when low",
+        "max": "0.1 × VIO",
+        "unit": "V",
+        "src": [
+          "esp-01s-spec",
+          "esp8266ex-datasheet"
+        ],
+        "note": "VIO is the voltage on VCC on this module: with 3.3 V there, 0.1 × VIO is about 0.3 V."
+      }
+    ],
+    "driveNote": "Ai-Thinker and Espressif both give 12 mA as the most one pin may carry, and neither gives a limit for all pins together. {esp-01s-spec} {esp8266ex-datasheet}",
+    "note": "These are Ai-Thinker's figures for the ESP-01S and Espressif's for the ESP8266EX chip. Neither publishes an absolute-maximum table. {esp-01s-spec} {esp8266ex-datasheet} A module from another factory may carry other parts, which may lower these limits."
+  },
+  "features": [
+    "Tensilica L106 32-bit processor at 80 MHz or 160 MHz; the Arduino core's menu offers 80 MHz first {esp-01s-spec} {arduino-boards-txt}",
+    "8 Mbit (1 MB) of flash, and about 50 kB of RAM left for your program with Wi-Fi connected {esp-01s-spec} {esp8266ex-datasheet}",
+    "Wi-Fi 802.11 b/g/n, 2400 to 2483.5 MHz, through an antenna printed on the board {esp-01s-spec}",
+    "8 pins in a 2 × 4 header at 2.54 mm pitch: two general IO pins, IO0 and IO2, plus the serial pins RXD and TXD {esp-01s-spec}",
+    "Blue LED on IO2 {esp-01s-spec}",
+    "No USB and no regulator: 3.3 V in on VCC, and uploads through a USB-serial adapter {esp-01s-spec} {arduino-boards-doc}",
+    "Circuit board 24.6 × 14.4 mm, 11.2 mm tall with its header {esp-01s-spec}"
+  ],
+  "parts": [
+    {
+      "id": "chip",
+      "name": "ESP8266EX chip",
+      "partNumber": "ESP8266EX",
+      "summary": "Espressif's Wi-Fi chip. It runs your code and handles Wi-Fi. {esp-01s-spec} {esp8266ex-datasheet}",
+      "body": [
+        "Its Tensilica L106 processor runs at 80 MHz or 160 MHz, and about 50 kB of RAM is left for your program while Wi-Fi is connected. {esp-01s-spec} {esp8266ex-datasheet}",
+        "Each signal pin on the header goes straight to one of its pins, with nothing in between. Its analog input is not on the header. {esp-01s-spec}",
+        "Espressif marks the ESP8266EX as not recommended for new designs. {esp8266ex-datasheet}"
+      ],
+      "facts": [
+        [
+          "On the schematic",
+          "U1 {esp-01s-spec}"
+        ],
+        [
+          "Package",
+          "QFN32, 5 × 5 mm {esp8266ex-datasheet}"
+        ],
+        [
+          "Processor",
+          "Tensilica L106, 32-bit, 80 or 160 MHz {esp-01s-spec}"
+        ],
+        [
+          "Status",
+          "Not recommended for new designs, datasheet v7.1 {esp8266ex-datasheet}"
+        ]
+      ],
+      "pins": [
+        "io2",
+        "io0",
+        "rxd",
+        "txd",
+        "en",
+        "rst",
+        "vcc"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -2.1,
+          "z": 1.56,
+          "w": 5.0,
+          "d": 5.0,
+          "h": 0.9,
+          "rot": 90,
+          "label": "ESP8266EX"
+        }
+      ],
+      "src": [
+        "esp-01s-spec",
+        "esp8266ex-datasheet"
+      ]
+    },
+    {
+      "id": "flash",
+      "name": "Flash memory",
+      "summary": "The chip that stores your code: 8 Mbit, which is 1 MB. {esp-01s-spec}",
+      "body": [
+        "Ai-Thinker names only its package, SO8W, and its size; it gives no part number. {esp-01s-spec}",
+        "Its lines run to four chip pins that are not on the header. {esp-01s-spec}",
+        "The Generic ESP8266 Module's Flash Size menu starts with 1 MB layouts, which fit this chip. {arduino-boards-txt} {esp-01s-spec}"
+      ],
+      "facts": [
+        [
+          "Size",
+          "8 Mbit (1 MB) {esp-01s-spec}"
+        ],
+        [
+          "Package",
+          "SO8W {esp-01s-spec}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip-soic",
+          "x": 4.34,
+          "z": 1.43,
+          "w": 5.3,
+          "d": 8.0,
+          "h": 1.8,
+          "label": "Flash"
+        }
+      ],
+      "src": [
+        "esp-01s-spec",
+        "arduino-boards-txt"
+      ]
+    },
+    {
+      "id": "crystal",
+      "name": "26 MHz crystal",
+      "summary": "A 26 MHz crystal on the chip's crystal pins, XTAL_IN and XTAL_OUT. {esp-01s-spec}",
+      "body": [
+        "Because it is 26 MHz, the chip prints its start-up messages on TXD at 74880 baud. {esp8266ex-datasheet} {esp-01s-spec} To read them, set the serial monitor to 74880 baud."
+      ],
+      "facts": [
+        [
+          "On the schematic",
+          "Y1, 26 MHz {esp-01s-spec}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "crystal-smd",
+          "x": -0.1,
+          "z": -3.37,
+          "w": 2.56,
+          "d": 2.07,
+          "h": 0.8
+        }
+      ],
+      "src": [
+        "esp-01s-spec",
+        "esp8266ex-datasheet"
+      ]
+    },
+    {
+      "id": "led",
+      "name": "Blue LED",
+      "summary": "A blue LED on IO2. It lights when IO2 is low. {esp-01s-spec}",
+      "body": [
+        "It runs from 3.3 V through resistor R4 into IO2, so `digitalWrite(2, LOW)` turns it on. {esp-01s-spec} {arduino-reference}",
+        "The Arduino core's `LED_BUILTIN` is 2, this LED, with the Builtin Led menu left at its first choice. {arduino-boards-txt}"
+      ],
+      "facts": [
+        [
+          "On the schematic",
+          "LED1, blue {esp-01s-spec}"
+        ]
+      ],
+      "pins": [
+        "io2",
+        "vcc"
+      ],
+      "tryIt": "`pinMode(2, OUTPUT); digitalWrite(2, LOW);` lights it.",
+      "shapes": [
+        {
+          "kind": "led",
+          "x": 5.36,
+          "z": -6.18,
+          "w": 2.07,
+          "d": 1.21,
+          "h": 0.6
+        }
+      ],
+      "src": [
+        "esp-01s-spec",
+        "arduino-boards-txt",
+        "arduino-reference"
+      ]
+    },
+    {
+      "id": "antenna",
+      "name": "Printed antenna",
+      "summary": "The Wi-Fi antenna: a copper track printed on the end of the board away from the header. {esp-01s-spec}",
+      "body": [
+        "Ai-Thinker marks an antenna area 6.7 mm deep across that end. {esp-01s-spec}",
+        "On a bigger board, place the module at the edge with its antenna area sticking out past it. {esp-01s-spec}"
+      ],
+      "facts": [
+        [
+          "On the schematic",
+          "AN1, 2.4 GHz {esp-01s-spec}"
+        ],
+        [
+          "Band",
+          "2400 to 2483.5 MHz {esp-01s-spec}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "antenna",
+          "x": -1.76,
+          "z": -8.56,
+          "w": 7.71,
+          "d": 6.7,
+          "h": 0
+        }
+      ],
+      "src": [
+        "esp-01s-spec"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Board length",
+      "text": "The ESP-01S specification's main table gives 24.6 × 14.4 × 11.2 mm, the main table of version 1.1, whose revision note says it corrected the size description {esp-01s-spec}. Its own dimension drawing labels the length 24.7 mm, and Ai-Thinker's ESP-01 sheet gives 24.7 × 14.4 × 11.0 mm {esp-01s-spec} {esp-01-spec}. This page uses 24.6 mm."
+    },
+    {
+      "topic": "Height with the header",
+      "text": "11.2 mm for the ESP-01S {esp-01s-spec}, 11.0 mm for the ESP-01 {esp-01-spec}. This page uses 11.2 mm."
+    },
+    {
+      "topic": "Supply current",
+      "text": "Ai-Thinker asks for more than 500 mA for the ESP-01S {esp-01s-spec} and more than 300 mA for the ESP-01 {esp-01-spec}. The Arduino core's documentation asks for 250 mA or more for any bare ESP8266 module {arduino-boards-doc}. This page uses 500 mA, the safer figure."
+    },
+    {
+      "topic": "Supply voltage range",
+      "text": "Ai-Thinker gives 3.0 V to 3.6 V for the module {esp-01s-spec}; Espressif gives 2.5 V to 3.6 V for the chip {esp8266ex-datasheet}. This page uses the narrower range."
+    },
+    {
+      "topic": "Operating temperature",
+      "text": "−20 °C to 70 °C for the ESP-01S {esp-01s-spec}, −20 °C to 85 °C for the ESP-01 {esp-01-spec}, −40 °C to 125 °C for the chip {esp8266ex-datasheet}. This page uses −20 °C to 70 °C."
+    },
+    {
+      "topic": "LED_BUILTIN",
+      "text": "The core's generic variant file falls back to `LED_BUILTIN` 1, which is TXD {arduino-generic-pins}. The Generic ESP8266 Module's Builtin Led menu lists 2 first, and the core makes 2 the default for generic boards {arduino-boards-txt} {arduino-boards-generator}. With the menu as installed it is 2, which matches the LED on IO2 {esp-01s-spec}."
+    },
+    {
+      "topic": "PWM pins",
+      "text": "Espressif's PWM table names four PWM outputs, none of them on this header {esp8266ex-datasheet}. The Arduino core gives software PWM on every pin from 0 to 16 except the flash pins {arduino-reference} {arduino-generic-common}. This page follows the core."
+    },
+    {
+      "topic": "I2C pins",
+      "text": "Espressif's I2C table puts SDA on GPIO2 and SCL on GPIO14 {esp8266ex-datasheet}. The core's defaults are SDA 4 and SCL 5, neither on this header {arduino-generic-pins}, and its documentation uses `Wire.begin(0, 2)` on the ESP-01 {arduino-libraries-doc}. This page shows I2C on IO0 and IO2 as a choice, not a default."
+    },
+    {
+      "topic": "Pin names and printed labels",
+      "text": "The pin table names pins 4, 5 and 8 RXD, TXD and VCC; the board prints RX, TX and 3V3 {esp-01s-spec}. This page uses the table's names and shows the printed ones beside them."
+    },
+    {
+      "topic": "Boot resistors",
+      "text": "The core's documentation says bare modules usually have no boot resistors and no reset circuit {arduino-boards-doc}. The ESP-01S schematic shows resistors pulling IO0, EN and RST up and GPIO15 down, with a capacitor on RST {esp-01s-spec}. This page follows the ESP-01S schematic."
+    },
+    {
+      "topic": "Square pad",
+      "text": "Ai-Thinker's drawing marks pin 1, GND, with a dot, but draws the square pad at pin 4, RXD, as its top-view picture does too {esp-01s-spec}. This page numbers the pins as the pin table does and does not take the square pad as pin 1."
+    },
+    {
+      "topic": "The original ESP-01",
+      "text": "Sold under the same name and not modelled here. Ai-Thinker's ESP-01 sheet shows the same eight pins in the same places, DIP-8, 8 Mbit of flash and two IO pins, and differs in size, supply current and temperature range {esp-01-spec}. It has no pin table and no schematic, so this page says nothing about the ESP-01's LED or pull-up resistors."
+    }
+  ],
+  "sources": [
+    {
+      "key": "aithinker-esp8266-index",
+      "label": "Ai-Thinker ESP8266 series documentation index (archived copy)",
+      "publisher": "Ai-Thinker; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20251206143735id_/https://docs.ai-thinker.com/en/esp8266/",
+      "kind": "product-page"
+    },
+    {
+      "key": "esp-01s-spec",
+      "label": "ESP-01S specification V1.1, Chinese (archived copy)",
+      "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20251231113237id_/https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Specification/ESP-01S_specification.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "esp-01-spec",
+      "label": "ESP-01 Wi-Fi Module product specification V1.2 (archived copy)",
+      "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd; copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20260111124204id_/http://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/_media_old/esp-01_product_specification_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "esp8266ex-datasheet",
+      "label": "ESP8266EX Datasheet, version 7.1",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "arduino-generic-pins",
+      "label": "ESP8266 Arduino core, variants/generic/pins_arduino.h",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://github.com/esp8266/Arduino/blob/7d5a4cec8f4639177995bd15f583a922ecd2f793/variants/generic/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-generic-common",
+      "label": "ESP8266 Arduino core, variants/generic/common.h",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://github.com/esp8266/Arduino/blob/7d5a4cec8f4639177995bd15f583a922ecd2f793/variants/generic/common.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-boards-txt",
+      "label": "ESP8266 Arduino core, boards.txt (Generic ESP8266 Module)",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://github.com/esp8266/Arduino/blob/7d5a4cec8f4639177995bd15f583a922ecd2f793/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-boards-generator",
+      "label": "ESP8266 Arduino core, tools/boards.txt.py",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://github.com/esp8266/Arduino/blob/7d5a4cec8f4639177995bd15f583a922ecd2f793/tools/boards.txt.py",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-uart",
+      "label": "ESP8266 Arduino core, cores/esp8266/uart.cpp",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://github.com/esp8266/Arduino/blob/7d5a4cec8f4639177995bd15f583a922ecd2f793/cores/esp8266/uart.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-boards-doc",
+      "label": "ESP8266 Arduino Core documentation, Boards: Generic ESP8266 Module",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://arduino-esp8266.readthedocs.io/en/latest/boards.html",
+      "kind": "reference"
+    },
+    {
+      "key": "arduino-reference",
+      "label": "ESP8266 Arduino Core documentation, Reference",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://arduino-esp8266.readthedocs.io/en/latest/reference.html",
+      "kind": "reference"
+    },
+    {
+      "key": "arduino-libraries-doc",
+      "label": "ESP8266 Arduino Core documentation, Libraries: I2C (Wire library)",
+      "publisher": "ESP8266 Community (esp8266/Arduino)",
+      "url": "https://arduino-esp8266.readthedocs.io/en/latest/libraries.html",
+      "kind": "reference"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "This page models Ai-Thinker's ESP-01S as its specification V1.1 draws it, with the 2 × 4 header fitted, pins down, on a black board. The outline and the header come from the dimensioned drawing in the specification; the chip, flash, crystal, LED and the antenna track are measured from Ai-Thinker's top-view picture, to about 0.3 mm. {esp-01s-spec} The board's thickness, 1.6 mm, and the heights of the parts are estimates: no source gives them. Boards from other factories may differ."
+}
