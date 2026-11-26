@@ -1,0 +1,488 @@
+{
+  "id": "xiao-esp32s3",
+  "name": "Seeed Studio XIAO ESP32-S3",
+  "maker": "seeed",
+  "families": ["xiao", "esp32"],
+  "kind": "mcu",
+  "variant": "Standard board V1.5 (SKU 113991114), without pins",
+  "summary": "A tiny board built around Espressif's ESP32-S3 chip, with Wi-Fi, Bluetooth LE and 8 MB of PSRAM, extra memory your program can use for its data {xiao-s3-datasheet}. Its edges are castellated (half-holes you can solder straight onto another board) {xiao-s3-kicad}, and one USB-C cable powers it and uploads your code {xiao-s3-datasheet} {xiao-s3-wiki}.",
+  "aliases": ["Seeed Studio XIAO ESP32S3", "XIAO ESP32S3", "XIAO ESP32-S3", "XIAO S3", "Seeed XIAO ESP32S3", "XIAO ESP32S3 Pre-Soldered", "113991114", "102010634"],
+  "facts": [
+    { "label": "3.3 V logic", "src": ["xiao-s3-datasheet"] },
+    { "label": "Wi-Fi and Bluetooth LE", "src": ["xiao-s3-datasheet"] },
+    { "label": "8 MB PSRAM and 8 MB flash", "src": ["xiao-s3-datasheet", "xiao-s3-kicad"] },
+    { "label": "USB-C", "src": ["xiao-s3-kicad"] },
+    { "label": "14 edge pins", "src": ["xiao-s3-kicad"] },
+    { "label": "Battery charger", "src": ["xiao-s3-datasheet"] }
+  ],
+  "cardFacts": ["3.3 V logic", "Wi-Fi and Bluetooth LE", "8 MB PSRAM, battery charger"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": ["wifi", "bluetooth"],
+    "shape": ["breadboard"],
+    "core": "Xtensa LX7",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B2333", "silk": "#E9EDF5", "pad": "#D4AF37" },
+  "size": { "x": 21.135, "z": 17.78, "t": 1.6 },
+  "outline": { "type": "rounded-rect", "radius": 1.905 },
+  "headers": [
+    {
+      "id": "u9-left",
+      "label": "U9, pins 1 to 7",
+      "title": "Left side, pins 1 to 7",
+      "axis": "x",
+      "origin": { "x": -7.647, "z": 7.62 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "d0", "name": "GPIO1", "printed": "D0", "code": "1", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D0 = GPIO1", "A0 = GPIO1", "T1 = GPIO1", "ADC1_CH0", "TOUCH1"],
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "d1", "name": "GPIO2", "printed": "D1", "code": "2", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D1 = GPIO2", "A1 = GPIO2", "T2 = GPIO2", "ADC1_CH1", "TOUCH2"],
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "d2", "name": "GPIO3", "printed": "D2", "code": "3", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D2 = GPIO3", "A2 = GPIO3", "T3 = GPIO3", "ADC1_CH2", "TOUCH3"],
+          "note": "Seeed lists it among the strapping pins the chip reads at reset, where it chooses the source of the chip's JTAG debug signals (the link a hardware debugger uses) {xiao-s3-wiki}. On a new board the chip ignores it, because it counts only after a one-time setting (an eFuse) has been burned {xiao-s3-datasheet} {s3-datasheet}.",
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet", "s3-datasheet"]
+        },
+        {
+          "id": "d3", "name": "GPIO4", "printed": "D3", "code": "4", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D3 = GPIO4", "A3 = GPIO4", "T4 = GPIO4", "ADC1_CH3", "TOUCH4"],
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "d4", "name": "GPIO5", "printed": "D4", "code": "5", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D4 = GPIO5", "A4 = GPIO5", "T5 = GPIO5", "ADC1_CH4", "TOUCH5"],
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "d5", "name": "GPIO6", "printed": "D5", "code": "6", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D5 = GPIO6", "A5 = GPIO6", "T6 = GPIO6", "ADC1_CH5", "TOUCH6"],
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "d6", "name": "GPIO43", "printed": "D6", "code": "43", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }],
+          "functions": ["D6 = GPIO43", "U0TXD"],
+          "warning": { "level": "careful", "text": "The chip prints its start-up messages on this pin at every reset, so a device connected here receives them. {s3-datasheet}" },
+          "note": "Reaches the chip through a 499 Ω resistor {xiao-s3-kicad}. It cannot wake the board from deep sleep, and in deep sleep or another low-power state it lets go of the level your code set, unless your code has set it to hold that level {xiao-s3-datasheet}.",
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet", "s3-datasheet"]
+        }
+      ]
+    },
+    {
+      "id": "u9-right",
+      "label": "U9, pins 8 to 14",
+      "title": "Right side, pins 8 to 14",
+      "axis": "x",
+      "origin": { "x": 7.593, "z": -7.62 },
+      "pitch": 2.54,
+      "step": -1,
+      "firstNumber": 8,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "d7", "name": "GPIO44", "printed": "D7", "code": "44", "type": "I/O", "category": "digital",
+          "buses": [
+            { "bus": "serial", "role": "Receive", "signal": "RX", "default": true },
+            { "bus": "spi", "role": "Chip select", "signal": "SS", "default": true }
+          ],
+          "functions": ["D7 = GPIO44", "U0RXD"],
+          "warning": { "level": "careful", "text": "The Arduino core gives this one pin two default jobs: serial receive (RX) and SPI chip select (SS) {arduino-pins}. Seeed leaves the chip-select pin to you, so to use serial and SPI together, choose another chip-select pin in code {xiao-s3-datasheet}." },
+          "note": "It cannot wake the board from deep sleep, and in deep sleep or another low-power state it lets go of the level your code set, unless your code has set it to hold that level. {xiao-s3-datasheet}",
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "d8", "name": "GPIO7", "printed": "D8", "code": "7", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D8 = GPIO7", "A8 = GPIO7", "T7 = GPIO7", "ADC1_CH6", "TOUCH7"],
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "d9", "name": "GPIO8", "printed": "D9", "code": "8", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D9 = GPIO8", "A9 = GPIO8", "T8 = GPIO8", "ADC1_CH7", "TOUCH8"],
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "d10", "name": "GPIO9", "printed": "D10", "code": "9", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["D10 = GPIO9", "A10 = GPIO9", "T9 = GPIO9", "ADC1_CH8", "TOUCH9"],
+          "src": ["xiao-s3-wiki", "arduino-pins", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        },
+        {
+          "id": "3v3", "name": "3V3", "type": "P", "category": "power",
+          "functions": ["3V3_OUT"],
+          "warning": { "level": "careful", "text": "Output only. Seeed says never to power the board through this pin. {xiao-s3-datasheet}" },
+          "note": "Gives out the 3.3 V rail from the board's regulator, up to 600 mA, and what the board itself uses counts against that. {xiao-s3-schematic} {xiao-s3-datasheet}",
+          "src": ["xiao-s3-wiki", "xiao-s3-kicad", "xiao-s3-datasheet", "xiao-s3-schematic"]
+        },
+        {
+          "id": "gnd", "name": "GND", "type": "G", "category": "ground",
+          "src": ["xiao-s3-wiki", "xiao-s3-kicad"]
+        },
+        {
+          "id": "5v", "name": "5V", "printed": "VUSB", "type": "P", "category": "power",
+          "functions": ["VBUS"],
+          "warning": { "level": "careful", "text": "To power the board through this pin, Seeed says to use a regulated 5 V supply with USB unplugged, through a Schottky diode (a one-way part that keeps your supply from feeding back into a USB computer) with its anode to the supply and its cathode to the pin {xiao-s3-datasheet}. The pin is wired straight to the USB-C socket's 5 V, with no fuse {xiao-s3-kicad}." },
+          "note": "5 V out from USB when a cable is plugged in. On battery power it has no voltage. {xiao-s3-datasheet} {xiao-s3-wiki}",
+          "sharedWith": ["usb"],
+          "src": ["xiao-s3-wiki", "xiao-s3-kicad", "xiao-s3-datasheet"]
+        }
+      ]
+    },
+    {
+      "id": "battery",
+      "label": "BAT",
+      "title": "Battery pads",
+      "axis": "x",
+      "origin": { "x": -0.407, "z": 4.445 },
+      "pitch": 1.905,
+      "step": -1,
+      "face": "bottom",
+      "style": "smt-pad",
+      "pins": [
+        {
+          "id": "bat-plus", "name": "BAT+", "type": "P", "category": "power",
+          "functions": ["VBAT"],
+          "warning": { "level": "careful", "text": "No reverse-polarity protection: a battery connected the wrong way round permanently damages the board. {xiao-s3-datasheet}" },
+          "note": "For the positive lead of a 3.7 V lithium battery, on the pad farther from the USB-C socket. The board prints BAT with + and - beside the two pads. {xiao-s3-wiki}",
+          "src": ["xiao-s3-wiki", "xiao-s3-kicad", "xiao-s3-datasheet", "xiao-symbols"]
+        },
+        {
+          "id": "bat-minus", "name": "BAT-", "type": "G", "category": "ground",
+          "functions": ["GND"],
+          "note": "Battery negative, joined to GND. It is the pad nearer the USB-C socket. {xiao-s3-kicad} {xiao-s3-wiki}",
+          "src": ["xiao-s3-wiki", "xiao-s3-kicad", "xiao-s3-datasheet", "xiao-symbols"]
+        }
+      ]
+    },
+    {
+      "id": "d11-d12",
+      "label": "D12, D11",
+      "title": "Pads D12 and D11, printed MTDI and MTMS",
+      "axis": "x",
+      "origin": { "x": -8.663, "z": 1.27 },
+      "pitch": 5.08,
+      "step": 1,
+      "face": "bottom",
+      "style": "smt-pad",
+      "pins": [
+        {
+          "id": "d12", "name": "GPIO41", "printed": "MTDI", "code": "41", "type": "I/O", "category": "digital",
+          "functions": ["D12 in Seeed's pin map", "MTDI (JTAG)"],
+          "warning": { "level": "careful", "text": "Also the chip's JTAG debug signal MTDI. Espressif lists the JTAG pins among those to use with caution. {s3-datasheet}" },
+          "note": "Seeed's pin map calls this pad D12, but the Arduino core has no D12, so type 41 {xiao-s3-wiki} {arduino-pins}. It cannot wake the board from deep sleep, and in deep sleep or another low-power state it lets go of its level unless your code has set it to hold it {xiao-s3-datasheet}.",
+          "src": ["xiao-s3-wiki", "xiao-s3-kicad", "arduino-pins", "s3-datasheet", "xiao-s3-datasheet", "xiao-symbols"]
+        },
+        {
+          "id": "d11", "name": "GPIO42", "printed": "MTMS", "code": "42", "type": "I/O", "category": "digital",
+          "functions": ["D11 in Seeed's pin map", "MTMS (JTAG)"],
+          "warning": { "level": "careful", "text": "Also the chip's JTAG debug signal MTMS. Espressif lists the JTAG pins among those to use with caution. {s3-datasheet}" },
+          "note": "Seeed's pin map calls this pad D11, but the Arduino core has no D11, so type 42 {xiao-s3-wiki} {arduino-pins}. It cannot wake the board from deep sleep, and in deep sleep or another low-power state it lets go of its level unless your code has set it to hold it {xiao-s3-datasheet}.",
+          "src": ["xiao-s3-wiki", "xiao-s3-kicad", "arduino-pins", "s3-datasheet", "xiao-s3-datasheet", "xiao-symbols"]
+        }
+      ]
+    }
+  ],
+  "pinIntro": "Names follow Seeed's pin map: the chip's GPIO name, with the board's D number beside it {xiao-s3-wiki}. The underside prints the D numbers, and the top prints no pin names {xiao-s3-kicad}. In code, type the GPIO number (1 for D0) or the core's names D0 to D10 {arduino-pins}. The left row counts from the USB end, the right row from the antenna end, as Seeed's board file numbers them {xiao-s3-kicad}. I2C, SPI and serial pins are the Arduino core's defaults, and you can move them in code {arduino-pins} {idf-gpio}. The board has no pull-up resistors for I2C, so add them to your circuit {xiao-s3-datasheet}. In the Arduino core, `Serial` talks over the USB-C socket, and D6 and D7 are a second serial port, `Serial0` {arduino-boards} {xiao-s3-datasheet}. The nine analog pins all use ADC1, one of the chip's analog-to-digital converters (circuits that turn a voltage into a number), which Seeed recommends while the radio is on, and read 0 to 2.5 V at the core's default setting {xiao-s3-datasheet}. A touch pin senses a finger on, or close to, the pin or a metal pad wired to it {idf-touch} {arduino-pins}. Deep sleep is a low-power state: the board draws very little current until something wakes it, such as a pin going high or low {xiao-s3-datasheet}. D0 to D5 and D8 to D10 can wake the board from deep sleep {xiao-s3-datasheet}. PWM is a fast on-off signal, often used to dim an LED. An interrupt runs a piece of your code the moment a pin changes. PWM can be sent out on any GPIO, and every GPIO can act as an input that raises interrupts, so no pin is marked for either {idf-gpio} {xiao-s3-datasheet}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "The pins take 3.6 V at most and are not 5 V tolerant {xiao-s3-datasheet} {esp-faq-hardware}. A higher voltage on a pin damages it {esp-faq-hardware}. Between a 5 V device and the board, Seeed asks for a level shifter (a small adapter that converts signals between 5 V and 3.3 V) or another circuit that limits the voltage {xiao-s3-datasheet}. Espressif suggests a voltage divider (two resistors that scale a voltage down) to protect a pin from more than 3.6 V {esp-faq-hardware}. A pin also handles little current: about 8 to 9 mA in or out before the 3.3 V rail (the board's 3.3 V power line from its regulator) drops by 5 %, and up to about 26 mA out if you let the pin's output fall to 2.64 V {xiao-s3-datasheet} {xiao-s3-schematic}. Do not drive a relay coil or a motor straight from a pin {xiao-s3-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "battery-polarity",
+      "title": "A battery connected backwards damages the board",
+      "text": "The battery pads have no reverse-polarity protection. A battery connected the wrong way round permanently damages the board, and can damage the ESP32-S3 chip itself {xiao-s3-datasheet}. The negative lead goes on the pad nearer the USB-C socket {xiao-s3-wiki}. Use a single-cell 3.7 V lithium battery with its own protection circuit {xiao-s3-datasheet}.",
+      "badge": "power",
+      "pins": ["bat-plus", "bat-minus"]
+    },
+    {
+      "id": "power",
+      "title": "Power from USB, a battery or the 5V pin",
+      "text": "Power the board from the USB-C socket, from a 3.7 V lithium battery on the BAT+ and BAT- pads underneath, or through the 5V pin, and never into the 3V3 pin {xiao-s3-datasheet}. The 5V pin is wired straight to the USB-C socket's 5 V {xiao-s3-kicad}. To feed power in there, use a regulated 5 V supply with USB unplugged, through a Schottky diode (a one-way part that keeps your supply from feeding back into a USB computer) with its anode to the supply and its cathode to the pin {xiao-s3-datasheet}. On battery power the 5V pin has no voltage {xiao-s3-wiki}. No pin reads the battery's voltage {xiao-s3-wiki}. To measure it, Seeed suggests wiring the battery to pins yourself {xiao-s3-wiki}. Put a voltage divider in between: a full battery reaches 4.2 V, and an analog pin reads only 0 to 2.5 V at the Arduino core's default setting, so the divider must bring 4.2 V below 2.5 V {xiao-s3-datasheet}.",
+      "badge": "power",
+      "pins": ["5v", "3v3", "bat-plus", "bat-minus"]
+    },
+    {
+      "id": "second-jobs",
+      "title": "Two edge pins have a second job",
+      "text": "D6 carries the chip's start-up messages at every reset {s3-datasheet}, and reaches the chip through a 499 Ω resistor {xiao-s3-kicad}. D7 is both the serial receive pin and the default SPI chip select in the Arduino core, so to use serial and SPI together, choose another chip-select pin {arduino-pins} {xiao-s3-datasheet}.",
+      "badge": "careful",
+      "pins": ["d6", "d7"]
+    },
+    {
+      "id": "antenna",
+      "title": "The radio needs the antenna plugged in",
+      "text": "The board has no antenna of its own. The radio reaches only the small U.FL antenna socket, and the antenna that comes with the board must be plugged in before use {xiao-s3-datasheet}. The socket is at the end opposite the USB-C socket {xiao-s3-wiki} {xiao-s3-kicad}. It is rated for about 30 plug-ins, so plug the antenna in once and leave it {xiao-s3-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Wi-Fi and Bluetooth"
+    },
+    {
+      "id": "underside-pads",
+      "title": "D11 and D12 are pads underneath",
+      "text": "Seeed's pin map lists D11 and D12 (GPIO42 and GPIO41), but on this board they reach only two small pads on the underside, printed MTMS and MTDI {xiao-s3-wiki} {xiao-s3-kicad}. They are also the chip's JTAG debug pins, which Espressif lists among those to use with caution {s3-datasheet}. The Arduino core has no D11 or D12, so type 42 or 41 {arduino-pins}. The other underside test pads (the JTAG pins GPIO39 and GPIO40, the USB data lines, EN and a ground pad) are not drawn here, and apart from the ground pad none of them shares a signal with an edge pin {xiao-s3-kicad}. If you solder the board flat onto another board, keep the copper under it covered, so the underside pads touch nothing {xiao-s3-datasheet}.",
+      "badge": "careful",
+      "pins": ["d12", "d11"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Voltage on any signal pin", "min": "−0.3", "max": "3.6", "unit": "V", "src": ["xiao-s3-datasheet", "esp-faq-hardware"], "note": "Not 5 V tolerant. {xiao-s3-datasheet}" },
+      { "parameter": "Voltage at the USB-C socket", "min": "−0.3", "max": "6.0", "unit": "V", "src": ["xiao-s3-datasheet"] },
+      { "parameter": "Battery voltage on the BAT pads", "min": "−0.3", "max": "4.5", "unit": "V", "src": ["xiao-s3-datasheet"], "note": "There is no reverse-polarity protection. {xiao-s3-datasheet}" },
+      { "parameter": "Voltage on the 5V pin", "unit": "V", "src": ["xiao-s3-datasheet"], "note": "Not specified by Seeed. The pin is wired to the USB-C socket's 5 V. {xiao-s3-kicad}" },
+      { "parameter": "Voltage on the 3.3 V rail", "min": "−0.3", "max": "3.6", "unit": "V", "src": ["s3-datasheet"], "note": "Espressif's limit for the chip's power pins {s3-datasheet}. The 3.3 V rail, the board's 3.3 V power line from its regulator, feeds them {xiao-s3-schematic} {xiao-s3-kicad}. The 3V3 pin is on this rail too {xiao-s3-kicad}, but it is an output only: never feed power into it {xiao-s3-datasheet}." },
+      { "parameter": "Current out of all signal pins together", "max": "1500", "unit": "mA", "src": ["s3-datasheet"], "note": "The chip's limit; not specified by Seeed for the board. The pins draw from the 3.3 V rail, which the schematic rates at 600 mA. {xiao-s3-schematic}" },
+      { "parameter": "Storage temperature", "min": "−40", "max": "125", "unit": "°C", "src": ["xiao-s3-datasheet"], "note": "The chip alone is rated to 150 °C {s3-datasheet}; this page follows the board's narrower range." }
+    ],
+    "recommended": [
+      { "parameter": "USB supply", "typ": "5.0", "unit": "V", "src": ["xiao-s3-datasheet"], "note": "A regulated 5 V USB supply. The board does not use USB Power Delivery (a USB-C feature that lets a charger and a device agree on a higher voltage), so it works at 5 V only. {xiao-s3-datasheet}" },
+      { "parameter": "Battery on BAT+ and BAT-", "min": "3.3", "typ": "3.7", "max": "4.2", "unit": "V", "src": ["xiao-s3-datasheet"], "note": "A single-cell lithium battery (Li-ion or Li-Po) with its own protection circuit. {xiao-s3-datasheet}" },
+      { "parameter": "Voltage into the 5V pin", "typ": "5.0", "unit": "V", "src": ["xiao-s3-datasheet"], "note": "A regulated 5 V supply, through a Schottky diode, with USB unplugged {xiao-s3-datasheet}. The allowed range is not specified by Seeed." },
+      { "parameter": "Current from the 3.3 V rail, the board's own use included", "max": "600", "unit": "mA", "src": ["xiao-s3-schematic"], "note": "For what your circuits can draw from the 3V3 pin, subtract what the board itself uses {xiao-s3-datasheet}. Seeed also gives 650, 700 and 1000 mA {xiao-s3-datasheet} {xiao-s3-wiki}; this page follows the lowest figure." },
+      { "parameter": "Current drawn from the 5V pin", "unit": "mA", "src": ["xiao-s3-datasheet"], "note": "Not specified by Seeed." },
+      { "parameter": "Battery charge current, fast charge", "typ": "50", "unit": "mA", "src": ["xiao-s3-wiki"], "note": "Seeed's guide also gives a trickle charge, a much smaller current, of 3.8 mA {xiao-s3-wiki}. Seeed's datasheet estimates about 100 mA from the USB current measured while charging {xiao-s3-datasheet}, and the schematic sets 110 mA {xiao-s3-schematic}. This page follows the lowest of the three fast-charge figures." },
+      { "parameter": "Air temperature around the board", "min": "−20", "typ": "25", "max": "65", "unit": "°C", "src": ["xiao-s3-datasheet", "xiao-s3-wiki"], "note": "The ESP32-S3R8 chip alone is rated from −40 °C {s3-datasheet}; this page follows the board's narrower range." },
+      { "parameter": "Air humidity, not condensing", "min": "10", "max": "90", "unit": "%", "src": ["xiao-s3-datasheet"] }
+    ],
+    "drive": [
+      { "parameter": "Current into or out of one pin before the 3.3 V rail drops by 5 %", "typ": "8", "max": "9", "unit": "mA", "src": ["xiao-s3-datasheet"] },
+      { "parameter": "Current one pin can give if its output may fall to 2.64 V", "typ": "26", "unit": "mA", "src": ["xiao-s3-datasheet"] },
+      { "parameter": "Absolute maximum current from one pin", "unit": "mA", "src": ["xiao-s3-datasheet"], "note": "Not specified by Seeed." }
+    ],
+    "driveNote": "Seeed's bench figures for one pin at 3.3 V and 25 °C {xiao-s3-datasheet}. Espressif rates the chip's pins at 40 mA out and 28 mA in at the strongest drive setting, and sets them to a weaker 20 mA setting by default {s3-datasheet}. This page follows Seeed's lower figures.",
+    "note": "Board figures are from Seeed's datasheet {xiao-s3-datasheet}, except the 600 mA, which is from the schematic {xiao-s3-schematic}, and the charge current, which is from Seeed's guide {xiao-s3-wiki}. Seeed's guide gives the same air temperature range {xiao-s3-wiki}. Chip figures are from Espressif's ESP32-S3 datasheet {s3-datasheet}."
+  },
+  "features": [
+    "Dual-core 32-bit Xtensa LX7 processor, up to 240 MHz {xiao-s3-wiki}",
+    "8 MB PSRAM inside the chip and 8 MB flash in a separate chip {xiao-s3-datasheet} {xiao-s3-kicad}",
+    "Wi-Fi 802.11 b/g/n at 2.4 GHz and Bluetooth 5 LE {xiao-s3-datasheet}",
+    "U.FL antenna socket, with an antenna in the box {xiao-s3-datasheet} {xiao-s3-kicad}",
+    "14 castellated edge pins at 2.54 mm pitch, with header holes 15.24 mm apart across the board (15.44 mm at the four end pins) {xiao-s3-kicad}",
+    "Underneath: two battery pads and eight small test pads, two of them the D11 and D12 pads {xiao-s3-kicad}",
+    "Nine analog inputs and nine touch pins {xiao-s3-wiki} {arduino-pins}",
+    "11 of the edge pins, D0 to D10, can each make PWM (a fast on-off signal, often used to dim an LED) {xiao-s3-wiki} {xiao-s3-datasheet}",
+    "USB-C socket for power, uploads and serial messages, wired to the chip's own USB {xiao-s3-datasheet} {arduino-boards}",
+    "Charges a 3.7 V lithium battery to 4.2 V {xiao-s3-datasheet}",
+    "SGM6029 switching regulator: 3.3 V for your circuits, up to 600 mA including the board's own use {xiao-s3-kicad} {xiao-s3-schematic} {xiao-s3-datasheet}",
+    "BOOT and RESET buttons, a yellow user LED on GPIO21 and a red charge LED {xiao-s3-kicad} {xiao-s3-datasheet} {arduino-pins}",
+    "About 14 µA, with a 3.8 V supply, in deep sleep: a low-power state the board stays in until something wakes it, such as a pin going high or low {xiao-s3-wiki} {xiao-s3-datasheet}",
+    "Circuit board 21.135 × 17.78 mm, 1.6 mm thick {xiao-s3-kicad}"
+  ],
+  "parts": [
+    {
+      "id": "esp32-s3",
+      "name": "ESP32-S3 chip, under the metal shield",
+      "partNumber": "ESP32-S3R8",
+      "summary": "The metal shield in the middle hides the ESP32-S3 chip, with 8 MB of PSRAM inside its package, the 8 MB flash chip that holds your code, and the parts that power and clock them {xiao-s3-kicad} {xiao-s3-datasheet} {s3-datasheet}.",
+      "body": [
+        "The shield carries a label that reads Model:XIAO-ESP32-S3 and FCC ID:Z4T-XIAOESP32S3. {xiao-s3-wiki}",
+        "Under it sit the chip, the flash chip, the 3.3 V regulator, the battery charger, a 40 MHz crystal for the chip's clock, and the small parts around them. {xiao-s3-kicad}",
+        "In the Arduino IDE, choose the board XIAO_ESP32S3 {xiao-s3-wiki}. To use the 8 MB PSRAM, set the PSRAM menu to OPI PSRAM, the setting for the chip's octal PSRAM, which talks to the processor over eight data lines {arduino-boards} {s3-datasheet}.",
+        "When you solder headers on, keep solder off the shield. {xiao-s3-wiki}"
+      ],
+      "facts": [
+        ["Chip", "ESP32-S3R8, QFN56, 7 × 7 mm {xiao-s3-kicad}"],
+        ["Processor", "Xtensa LX7, two cores, up to 240 MHz {xiao-s3-wiki}"],
+        ["Memory", "8 MB PSRAM in the chip {s3-datasheet}, 8 MB flash in a GD25Q64ENIGR chip {xiao-s3-kicad}"],
+        ["Regulator", "SGM6029CYG/TR switching regulator, 3.3 V {xiao-s3-kicad} {xiao-s3-datasheet}"],
+        ["Charger", "SGM40567-4.2XG/TR, charges to 4.2 V {xiao-s3-datasheet}"]
+      ],
+      "shapes": [{ "kind": "can", "x": 1.533, "z": 0, "w": 10.6, "d": 12.6, "h": 2.0, "label": "ESP32-S3" }],
+      "src": ["xiao-s3-kicad", "xiao-s3-3d-model", "xiao-s3-wiki", "xiao-s3-datasheet", "s3-datasheet", "arduino-boards"]
+    },
+    {
+      "id": "usb",
+      "name": "USB-C socket",
+      "partNumber": "UBF31-0171",
+      "summary": "Power in, and the link to your computer for uploads and serial messages. {xiao-s3-datasheet} {arduino-boards}",
+      "body": [
+        "It is wired straight to the chip's own USB, with no separate USB-to-serial chip, at USB 2.0 Full Speed (12 Mbps) {xiao-s3-datasheet}. Its data lines pass through two 22 Ω resistors {xiao-s3-kicad}.",
+        "It takes the standard 5 V only: the board does not use USB Power Delivery, the USB-C feature that lets a charger and a device agree on a higher voltage. {xiao-s3-datasheet}"
+      ],
+      "pins": ["5v"],
+      "shapes": [{ "kind": "usb-c", "x": -8.4, "z": 0, "w": 7.35, "d": 9.0, "h": 3.21, "rot": 180, "label": "USB-C", "overhang": true }],
+      "src": ["xiao-s3-kicad", "xiao-s3-3d-model", "xiao-s3-datasheet", "arduino-boards"]
+    },
+    {
+      "id": "antenna-socket",
+      "name": "U.FL antenna socket",
+      "partNumber": "U.FL-R-SMT-1",
+      "summary": "The chip's radio connects here, and the antenna that comes with the board plugs into it. {xiao-s3-kicad} {xiao-s3-datasheet}",
+      "body": ["U.FL is a very small socket type for a thin antenna cable. This one is rated for about 30 plug-ins, so plug the antenna in once and leave it. {xiao-s3-datasheet}"],
+      "shapes": [{ "kind": "ufl", "x": 8.838, "z": 4.788, "w": 2.6, "d": 2.667, "h": 1.25, "label": "Antenna" }],
+      "src": ["xiao-s3-kicad", "xiao-s3-3d-model", "xiao-s3-datasheet"]
+    },
+    {
+      "id": "boot",
+      "name": "BOOT button",
+      "partNumber": "SKTAAAE010",
+      "summary": "Hold it while you plug in USB, then let go, and the board waits for new code. {xiao-s3-wiki}",
+      "body": ["It connects the chip's GPIO0 to ground. GPIO0 reaches no edge pin. The board prints B beside it. {xiao-s3-kicad} {xiao-s3-datasheet}"],
+      "shapes": [{ "kind": "button", "x": -8.917, "z": -5.842, "w": 2.6, "d": 1.6, "h": 0.73, "label": "Boot" }],
+      "src": ["xiao-s3-wiki", "xiao-s3-kicad", "xiao-s3-3d-model", "xiao-s3-datasheet"]
+    },
+    {
+      "id": "reset",
+      "name": "RESET button",
+      "partNumber": "SKTAAAE010",
+      "summary": "Press it once to restart your program. {xiao-s3-wiki}",
+      "body": ["It pulls the chip's enable line, EN, to ground. EN reaches no edge pin, only a test pad underneath. The board prints R beside it. {xiao-s3-kicad}"],
+      "shapes": [{ "kind": "button", "x": -8.917, "z": 5.842, "w": 2.6, "d": 1.6, "h": 0.73, "label": "Reset" }],
+      "src": ["xiao-s3-wiki", "xiao-s3-kicad", "xiao-s3-3d-model", "xiao-s3-datasheet"]
+    },
+    {
+      "id": "user-led",
+      "name": "User LED",
+      "summary": "A yellow light your code can blink, on GPIO21, which reaches no edge pin. {xiao-s3-kicad} {arduino-pins}",
+      "body": [
+        "It lights when GPIO21 is low and goes out when it is high. {xiao-s3-wiki} {xiao-s3-kicad}",
+        "In the Arduino core its name is `LED_BUILTIN`. {arduino-pins}"
+      ],
+      "tryIt": "`pinMode(LED_BUILTIN, OUTPUT); digitalWrite(LED_BUILTIN, LOW);` lights it. {arduino-pins} {xiao-s3-wiki}",
+      "shapes": [{ "kind": "led", "x": -6.707, "z": -5.893, "w": 0.508, "d": 1.016, "h": 0.4 }],
+      "src": ["xiao-s3-kicad", "xiao-s3-wiki", "arduino-pins", "xiao-s3-datasheet"]
+    },
+    {
+      "id": "charge-led",
+      "name": "Charge LED",
+      "summary": "A red light worked by the battery charger, not by a pin, so your code cannot blink it. {xiao-s3-kicad} {xiao-s3-datasheet}",
+      "body": ["With a battery connected and USB plugged in, it flashes while the battery charges and goes out when the battery is full. With no battery, it comes on when you plug in USB and goes out after 30 seconds. {xiao-s3-wiki}"],
+      "shapes": [{ "kind": "led", "x": -6.707, "z": 5.842, "w": 0.508, "d": 1.016, "h": 0.4 }],
+      "src": ["xiao-s3-kicad", "xiao-s3-datasheet", "xiao-s3-wiki"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "D11 and D12",
+      "text": "Seeed's pin map lists D11 and D12 as pins of this board, on GPIO42 and GPIO41 {xiao-s3-wiki}. Seeed's datasheet says the names D11 and D12 belong to two pads on the Sense kit's expansion board, and that on this board they are board labels only {xiao-s3-datasheet}. The board prints MTMS and MTDI at those pads {xiao-s3-kicad}, and the Arduino core defines no D11 or D12 {arduino-pins}. This page shows the two pads as D11 and D12, as the pin map does, with their printed names beside them."
+    },
+    {
+      "topic": "Analog and touch on D11 and D12",
+      "text": "Seeed's pin map marks D11 and D12 as analog pins with touch channels 12 and 13 {xiao-s3-wiki}. A caution on the same page says GPIO41 and GPIO42 cannot read analog voltages {xiao-s3-wiki}, Espressif gives them no analog function {idf-gpio}, and Espressif's touch channels 12 and 13 are GPIO12 and GPIO13 {idf-touch}. This page marks neither pad as analog or touch."
+    },
+    {
+      "topic": "Order of the D11 and D12 pads",
+      "text": "Seeed's pin map lists D11 first {xiao-s3-wiki}. Seeed's KiCad symbol numbers the D12 pad (MTDI) 15 and the D11 pad (MTMS) 19 {xiao-symbols}, and the D12 pad is the one nearer the USB-C socket {xiao-s3-kicad}. This page numbers D12 first, as the symbol does."
+    },
+    {
+      "topic": "Flash memory",
+      "text": "Seeed's guide says the 8 MB of flash is on the chip {xiao-s3-wiki}. Seeed's datasheet puts it on the board {xiao-s3-datasheet}, the board file places a separate GD25Q64ENIGR flash chip {xiao-s3-kicad}, and Espressif's ESP32-S3R8 has no flash inside {s3-datasheet}. This page follows the board file."
+    },
+    {
+      "topic": "Current from the 3V3 pin",
+      "text": "The schematic marks 600 mA on the 3.3 V rail {xiao-s3-schematic}. Seeed's datasheet gives 650 mA on battery and 1000 mA on USB, both counting the board's own use {xiao-s3-datasheet}, and Seeed's guide says you can draw 700 mA {xiao-s3-wiki}. This page follows the lowest figure."
+    },
+    {
+      "topic": "Charging current",
+      "text": "Seeed's guide gives 50 mA fast and 3.8 mA trickle {xiao-s3-wiki}. Seeed's datasheet estimates about 100 mA from the USB current measured while charging {xiao-s3-datasheet}, and the schematic works the charger's setting out as 110 mA {xiao-s3-schematic}. This page follows the lowest fast-charge figure, the guide's."
+    },
+    {
+      "topic": "Deep-sleep current",
+      "text": "Seeed's guide gives 14 µA with a 3.8 V supply {xiao-s3-wiki}. Seeed's datasheet measured 18.39 µA on a 3.7 V battery {xiao-s3-datasheet}. This page uses the guide, the newer document, with its 3.8 V condition."
+    },
+    {
+      "topic": "D2 at reset",
+      "text": "Seeed's guide lists GPIO3, which is D2, among the strapping pins {xiao-s3-wiki}. Seeed's datasheet adds that the chip reads it only once an eFuse is burned, which is not done by default {xiao-s3-datasheet}, and Espressif's datasheet agrees {s3-datasheet}. This page gives D2 a note, not a Careful mark, because on a new board the chip ignores it."
+    },
+    {
+      "topic": "Current per pin",
+      "text": "Seeed measured about 8 to 9 mA per pin for a 5 % drop of the 3.3 V rail, and about 26 mA at 2.64 V {xiao-s3-datasheet}. Espressif rates the chip's pins at 40 mA out and 28 mA in at the strongest drive setting {s3-datasheet}. This page follows Seeed's lower figures."
+    },
+    {
+      "topic": "Analog input range",
+      "text": "Seeed gives 0 to 2.5 V at the Arduino core's default setting {xiao-s3-datasheet}. Seeed says that setting is Espressif's ATTEN3 {xiao-s3-datasheet}, for which Espressif gives 0 to 2.9 V {s3-datasheet}. This page follows the narrower range."
+    },
+    {
+      "topic": "Working temperature",
+      "text": "Seeed's guide and datasheet give −20 to 65 °C for the board {xiao-s3-wiki} {xiao-s3-datasheet}. Seeed's shop page gives −40 to 65 °C {xiao-s3-shop}, and Espressif rates the ESP32-S3R8 from −40 to 65 °C {s3-datasheet}. This page follows the narrower range."
+    },
+    {
+      "topic": "Storage temperature",
+      "text": "Seeed rates the board from −40 to 125 °C {xiao-s3-datasheet}. Espressif rates the chip to 150 °C {s3-datasheet}. This page follows the board's narrower range."
+    },
+    {
+      "topic": "Charge LED",
+      "text": "Seeed's guide says the red light flashes while a battery charges, goes out when it is full, and with no battery stays on for 30 seconds after you plug in USB {xiao-s3-wiki}. Seeed's datasheet says it stays on for about 51 seconds after charging completes, and with no battery lights only briefly {xiao-s3-datasheet}. This page follows the guide, the newer document."
+    },
+    {
+      "topic": "User LED colour",
+      "text": "The board file and Seeed's datasheet say yellow {xiao-s3-kicad} {xiao-s3-datasheet}. Seeed's guide calls it orange {xiao-s3-wiki}. This page follows the board file."
+    },
+    {
+      "topic": "Antenna in the box",
+      "text": "Seeed's datasheet says the board comes with a flexible printed antenna (FPC) {xiao-s3-datasheet}. The shop page mentions a rod antenna {xiao-s3-shop}. This page follows the datasheet."
+    },
+    {
+      "topic": "Pin headers in the box",
+      "text": "Seeed's guide says the board ships without pin headers, so have your own ready {xiao-s3-wiki}. Seeed's datasheet and shop page list two 7-pin headers in the box {xiao-s3-datasheet} {xiao-s3-shop}, and the shop page says only newer stock from Seeed's warehouse in China includes them {xiao-s3-shop}. Either way, none is soldered on."
+    },
+    {
+      "topic": "Board-to-board connector",
+      "text": "The board file includes a 30-pin board-to-board connector, J3, at the antenna end and does not mark it as unfitted {xiao-s3-kicad}. Seeed's datasheet says it is fitted only on the version with soldered headers {xiao-s3-datasheet}. This page leaves it out."
+    },
+    {
+      "topic": "Board revision",
+      "text": "The download is named v1.4, its project V1.5 and the schematic's title blocks V1.3, while the schematic's revision table ends at v1.3 of 2025-10-21 {xiao-s3-kicad} {xiao-s3-schematic}. Seeed's datasheet calls the board file V1.5 {xiao-s3-datasheet}. A newer revision, V1.51 of 2026-06-11, changes the crystal and two capacitors {xiao-s3-sense-schematic}, which sit under the shield {xiao-s3-kicad}. This page models the V1.5 board file, which the Standard board's resources link."
+    },
+    {
+      "topic": "Distance between the pin rows",
+      "text": "Seeed's datasheet gives 15.20 mm between the pad rows {xiao-s3-datasheet}. In the board file no two pads are exactly 15.20 mm apart: the header holes are 15.24 mm apart, 15.44 mm at the four end pins, and the half-holes on the edges 17.78 mm {xiao-s3-kicad}. The header-hole figures are the ones the datasheet's own hole table gives {xiao-s3-datasheet}. This page puts the pins on the 15.24 mm rows."
+    },
+    {
+      "topic": "Board size",
+      "text": "Seeed's specifications give 21 × 17.8 mm {xiao-s3-wiki} {xiao-s3-datasheet}. The board file's outline is 21.135 × 17.78 mm {xiao-s3-kicad}: 0.135 mm longer than 21.0 mm, outside the datasheet's ±0.10 mm {xiao-s3-datasheet}. Seeed's 3D model is 20.955 mm long {xiao-s3-3d-model}. This page uses the board file."
+    },
+    {
+      "topic": "Board thickness",
+      "text": "The board file sets 1.6 mm {xiao-s3-kicad}. The board in Seeed's 3D model is 1.25 mm thick {xiao-s3-3d-model}. This page uses the board file."
+    },
+    {
+      "topic": "USB-C socket overhang",
+      "text": "Seeed's datasheet says the USB-C socket sticks out 1.80 mm past the board's edge {xiao-s3-datasheet}. In the board file its outline sticks out 1.51 mm {xiao-s3-kicad}. This page draws the board file's."
+    }
+  ],
+  "sources": [
+    { "key": "xiao-s3-wiki", "label": "Getting Started with Seeed Studio XIAO ESP32-S3 Series (Seeed wiki)", "publisher": "Seeed Studio", "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/", "kind": "user-guide" },
+    { "key": "xiao-s3-shop", "label": "Seeed Studio XIAO ESP32-S3 (Seeed shop page)", "publisher": "Seeed Studio", "url": "https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html", "kind": "product-page" },
+    { "key": "xiao-s3-datasheet", "label": "Seeed Studio XIAO ESP32-S3 Series Datasheet, version 1.0 (2026-11-03)", "publisher": "Seeed Studio", "url": "https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf", "kind": "datasheet" },
+    { "key": "s3-datasheet", "label": "ESP32-S3 Series Datasheet, version 2.2", "publisher": "Espressif Systems", "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf", "kind": "datasheet" },
+    { "key": "xiao-s3-schematic", "label": "XIAO ESP32-S3 schematic (file named v1.4, title block V1.3)", "publisher": "Seeed Studio", "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf", "kind": "schematic" },
+    { "key": "xiao-s3-sense-schematic", "label": "XIAO ESP32-S3 Sense schematic, V1.51", "publisher": "Seeed Studio", "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_V1.51_SCH_260611.pdf", "kind": "schematic" },
+    { "key": "xiao-s3-kicad", "label": "XIAO ESP32-S3 KiCad project (zip named v1.4, board file V1.5)", "publisher": "Seeed Studio", "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH&PCB_260226.zip", "kind": "other" },
+    { "key": "xiao-s3-3d-model", "label": "XIAO ESP32-S3 3D model", "publisher": "Seeed Studio", "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip", "kind": "other" },
+    { "key": "xiao-symbols", "label": "XIAO Series KiCad schematic symbols", "publisher": "Seeed Studio", "url": "https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip", "kind": "other" },
+    { "key": "arduino-pins", "label": "Arduino core for ESP32, pins_arduino.h for the XIAO_ESP32S3 variant", "publisher": "Espressif Systems", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32S3/pins_arduino.h", "kind": "code" },
+    { "key": "arduino-boards", "label": "Arduino core for ESP32, boards.txt (XIAO_ESP32S3 entry)", "publisher": "Espressif Systems", "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt", "kind": "code" },
+    { "key": "idf-gpio", "label": "ESP-IDF Programming Guide (ESP32-S3), GPIO and RTC GPIO", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html", "kind": "reference" },
+    { "key": "idf-touch", "label": "ESP-IDF Programming Guide (ESP32-S3), capacitive touch sensor", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/cap_touch_sens.html", "kind": "reference" },
+    { "key": "esp-faq-hardware", "label": "ESP-FAQ, hardware design", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html", "kind": "reference" }
+  ],
+  "checkedOn": "2026-11-25",
+  "modelNote": "Positions come from Seeed's V1.5 KiCad board file, and heights from Seeed's 3D model {xiao-s3-kicad} {xiao-s3-3d-model}. The metal shield has no footprint in the board file, so its position and size come from the 3D model too {xiao-s3-3d-model}. The two LED heights are estimates. The board is also sold with its pin headers already soldered and a board-to-board connector fitted; this page shows it without either {xiao-s3-datasheet}."
+}
