@@ -1,0 +1,471 @@
+{
+  "id": "sparkfun-pro-micro",
+  "name": "SparkFun Pro Micro",
+  "maker": "sparkfun",
+  "families": ["arduino"],
+  "kind": "mcu",
+  "variant": "DEV-12640, 5 V and 16 MHz, board v13 with micro-USB",
+  "summary": "A small board built around an ATmega32U4, a chip that handles USB itself, so there is no separate USB chip. {product-page} One micro-USB cable uploads your code and powers the board. {product-page} {hookup-guide} Its pins work at 5 V. {hookup-guide}",
+  "aliases": ["Pro Micro", "Pro Micro - 5V/16MHz", "DEV-12640", "Pro Micro 5V 16MHz"],
+  "facts": [
+    { "label": "ATmega32U4 at 16 MHz", "src": ["product-page", "sparkfun-boards-txt"] },
+    { "label": "5 V logic", "src": ["product-page", "hookup-guide"] },
+    { "label": "18 I/O pins, 9 of them analog", "src": ["hookup-guide"] },
+    { "label": "Micro-USB", "src": ["product-page"] },
+    { "label": "24 pins", "src": ["schematic", "github-v13-board"] },
+    { "label": "No reset button", "src": ["hookup-guide"] }
+  ],
+  "cardFacts": ["5 V logic", "18 I/O pins, 9 analog", "Micro-USB, no USB chip"],
+  "filters": {
+    "logic": "5",
+    "wireless": [],
+    "shape": [],
+    "core": "AVR",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#A8322A", "silk": "#E9EDF5", "pad": "#C3CBD8" },
+  "size": { "x": 33.02, "z": 17.78, "t": 1.6 },
+  "outline": { "type": "rounded-rect", "radius": 0 },
+  "headers": [
+    {
+      "id": "jp7",
+      "label": "JP7",
+      "title": "Left side, header JP7",
+      "axis": "x",
+      "origin": { "x": 15.24, "z": 7.62 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "d9", "name": "9", "code": "9", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }, { "id": "analog-in" }],
+          "functions": ["PB5", "A9", "ADC12", "PCINT5", "OC1A", "OC4B (overlined)"],
+          "note": "Also analog input A9: use `A9` with `analogRead()`. {promicro-pins}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins"]
+        },
+        {
+          "id": "d8", "name": "8", "code": "8", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }],
+          "functions": ["PB4", "A8", "ADC11", "PCINT4"],
+          "note": "Also analog input A8: use `A8` with `analogRead()`. {promicro-pins}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins"]
+        },
+        {
+          "id": "d7", "name": "7", "code": "7", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["PE6", "INT6", "AIN0"],
+          "note": "Interrupt 4 in `attachInterrupt()`. {promicro-pins} {hookup-guide}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        },
+        {
+          "id": "d6", "name": "6", "code": "6", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }, { "id": "analog-in" }],
+          "functions": ["PD7", "A7", "ADC10", "T0", "OC4D"],
+          "note": "Also analog input A7: use `A7` with `analogRead()`. {promicro-pins}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "atmega32u4-datasheet"]
+        },
+        {
+          "id": "d5", "name": "5", "code": "5", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PC6", "OC3A", "OC4A (overlined)"],
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "atmega32u4-datasheet"]
+        },
+        {
+          "id": "d4", "name": "4", "code": "4", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }],
+          "functions": ["PD4", "A6", "ADC8", "ICP1"],
+          "note": "Also analog input A6: use `A6` with `analogRead()`. {promicro-pins}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins"]
+        },
+        {
+          "id": "d3", "name": "3", "code": "3", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "tags": [{ "id": "pwm" }, { "id": "interrupt" }],
+          "functions": ["PD0", "SCL", "INT0", "OC0B"],
+          "note": "Interrupt 0 in `attachInterrupt()`. {promicro-pins} The board has no pull-up resistor on this pin. {github-v13-board}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        },
+        {
+          "id": "d2", "name": "2", "code": "2", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["PD1", "SDA", "INT1"],
+          "note": "Interrupt 1 in `attachInterrupt()`. {promicro-pins} The board has no pull-up resistor on this pin. {github-v13-board}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        },
+        { "id": "gnd-jp7-9", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["schematic", "github-v13-board", "graphical-datasheet"] },
+        { "id": "gnd-jp7-10", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["schematic", "github-v13-board", "graphical-datasheet"] },
+        {
+          "id": "rxi", "name": "RXI", "code": "0", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "serial", "role": "Receive (Serial1)", "signal": "RX", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["PD2", "RX1", "INT2"],
+          "note": "Pin 0 in code, the receive pin of `Serial1`. {promicro-pins} {hookup-guide} Interrupt 2 in `attachInterrupt()`. {promicro-pins} {hookup-guide}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        },
+        {
+          "id": "txo", "name": "TXO", "code": "1", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "serial", "role": "Transmit (Serial1)", "signal": "TX", "default": true }],
+          "tags": [{ "id": "interrupt" }],
+          "functions": ["PD3", "TX1", "INT3"],
+          "note": "Pin 1 in code, the transmit pin of `Serial1`. {promicro-pins} {hookup-guide} Interrupt 3 in `attachInterrupt()`. {promicro-pins} {hookup-guide}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        }
+      ]
+    },
+    {
+      "id": "jp6",
+      "label": "JP6",
+      "title": "Right side, header JP6",
+      "axis": "x",
+      "origin": { "x": -12.7, "z": -7.62 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "raw", "name": "RAW", "type": "P", "category": "power",
+          "functions": ["Supply in, through the regulator"],
+          "warning": { "level": "careful", "text": "Keep a supply here above 6 V, at least 1 V more than the board's 5 V, and no more than 12 V. {hookup-guide}" },
+          "note": "The regulator brings it down to 5 V. On USB power this pin sits at about 4.8 V. {hookup-guide}",
+          "sharedWith": ["regulator", "diode"],
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "hookup-guide", "product-page"]
+        },
+        { "id": "gnd-jp6", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["schematic", "github-v13-board", "graphical-datasheet"] },
+        {
+          "id": "rst", "name": "RST", "type": "I", "category": "control",
+          "functions": ["RESET"],
+          "warning": { "level": "careful", "text": "There is no reset button. Connecting RST to GND resets the board, and it stays off until RST goes high again. {hookup-guide}" },
+          "note": "Held high by a 10 kΩ resistor on the board. Two resets in quick succession keep the bootloader running for eight seconds. {hookup-guide}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "hookup-guide"]
+        },
+        {
+          "id": "vcc", "name": "VCC", "type": "P", "category": "power",
+          "functions": ["5 V supply"],
+          "warning": { "level": "careful", "text": "Not regulated when you feed it: use only a clean, regulated 5 V supply. {hookup-guide} The chip works up to 5.5 V. 6.0 V is its absolute maximum rating. {atmega32u4-datasheet}" },
+          "note": "5 V out for other parts when the board runs from RAW or USB. {hookup-guide}",
+          "sharedWith": ["regulator", "power-led"],
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "hookup-guide", "atmega32u4-datasheet"]
+        },
+        {
+          "id": "a3", "name": "A3", "code": "A3", "type": "I/O", "category": "analog",
+          "functions": ["PF4", "ADC4", "TCK"],
+          "note": "Also works as digital pin 21. {promicro-pins} {hookup-guide}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        },
+        {
+          "id": "a2", "name": "A2", "code": "A2", "type": "I/O", "category": "analog",
+          "functions": ["PF5", "ADC5", "TMS"],
+          "note": "Also works as digital pin 20. {promicro-pins} {hookup-guide}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        },
+        {
+          "id": "a1", "name": "A1", "code": "A1", "type": "I/O", "category": "analog",
+          "functions": ["PF6", "ADC6", "TDO"],
+          "note": "Also works as digital pin 19. {promicro-pins} {hookup-guide}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        },
+        {
+          "id": "a0", "name": "A0", "code": "A0", "type": "I/O", "category": "analog",
+          "functions": ["PF7", "ADC7", "TDI"],
+          "note": "Also works as digital pin 18. {promicro-pins} {hookup-guide}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "hookup-guide"]
+        },
+        {
+          "id": "d15", "name": "15", "code": "15", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "functions": ["PB1", "SCK", "PCINT1"],
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins"]
+        },
+        {
+          "id": "d14", "name": "14", "code": "14", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
+          "functions": ["PB3", "MISO", "PCINT3", "PDO"],
+          "note": "SparkFun's pin table prints PD0 here, but Microchip's name is PDO. This is not port PD0, which is pin 3. {graphical-datasheet} {atmega32u4-datasheet}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins", "atmega32u4-datasheet"]
+        },
+        {
+          "id": "d16", "name": "16", "code": "16", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
+          "functions": ["PB2", "MOSI", "PCINT2", "PDI"],
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins"]
+        },
+        {
+          "id": "d10", "name": "10", "code": "10", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }, { "id": "analog-in" }],
+          "functions": ["PB6", "A10", "ADC13", "PCINT6", "OC1B", "OC4B"],
+          "note": "Also analog input A10: use `A10` with `analogRead()`. {promicro-pins}",
+          "src": ["schematic", "github-v13-board", "graphical-datasheet", "promicro-pins"]
+        }
+      ]
+    }
+  ],
+  "pinIntro": "Pins are listed header by header, in the order of the board file's pads, so JP7 starts at the end away from USB. {github-v13-board} {schematic} Each name is what the board prints. {github-v13-board} The number in code is what a sketch types in SparkFun's board package, such as `9` or `A0`. {promicro-pins} {hookup-guide} The I2C and SPI pins are the ones the chip itself names SDA, SCL, SCK, MOSI and MISO. {graphical-datasheet} {atmega32u4-datasheet} `Serial` is the USB connection, and RXI and TXO are `Serial1`. {promicro-pins} {hookup-guide} Only pins 0, 1, 2, 3 and 7 work with `attachInterrupt()`. {promicro-pins} {hookup-guide} Pins 4, 6, 8, 9 and 10 also read analog as A6 to A10. {promicro-pins} SPI's SS pin, 17 in code, drives the RX LED and is on no header. {promicro-pins} {schematic} Function names come from SparkFun's graphical datasheet, spelled as in Microchip's ATmega32U4 datasheet where the two differ; a name marked overlined has a bar over it there. {graphical-datasheet} {atmega32u4-datasheet}",
+  "watchOuts": [
+    {
+      "id": "signals-5v",
+      "title": "Signals are 5 V",
+      "text": "Every I/O pin works at the board's VCC, which is 5 V on this board, and that voltage is the most any I/O pin may take. {hookup-guide} The ATmega32U4's absolute maximum ratings are 0.5 V above VCC on a signal pin, 40 mA per pin and 200 mA through its VCC and GND pins. {atmega32u4-datasheet}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-in",
+      "title": "Power: 6 to 12 V into RAW, or a regulated 5 V into VCC",
+      "text": "A supply on RAW is regulated down to 5 V. It should be more than 6 V and no more than 12 V. {hookup-guide} Unregulated power goes to RAW, not VCC. {product-page} VCC is not regulated when you feed it, so use it only with a clean, regulated 5 V supply. {hookup-guide} The chip works up to 5.5 V, and needs at least 4.5 V at 16 MHz. 6.0 V is its absolute maximum rating. {atmega32u4-datasheet}",
+      "badge": "power",
+      "pins": ["raw", "vcc"]
+    },
+    {
+      "id": "regulator-current",
+      "title": "From RAW, the 5 V supply gives less as RAW goes up",
+      "text": "Microchip designs the MIC5219 regulator to give 200 mA without a break. {mic5219-datasheet} It must not get rid of more heat than its package allows, so the current falls as RAW rises. Worked from Microchip's equation at 25 °C: about 200 mA with RAW up to about 7 V, about 107 mA at 9 V and about 60 mA at 12 V. {mic5219-datasheet} Past that limit the regulator gets too hot and switches itself off. {mic5219-datasheet} That is everything the regulator gives: the board's own chip and LEDs run from it too. {github-v13-board}",
+      "badge": "power",
+      "pins": ["raw", "vcc"]
+    },
+    {
+      "id": "board-setting",
+      "title": "Choose the 5 V, 16 MHz setting before uploading",
+      "text": "In SparkFun's board package, pick SparkFun Pro Micro and the processor ATmega32U4 (5V, 16 MHz). {sparkfun-boards-txt} Uploading with the 8 MHz, 3.3 V setting is the most common way to \"brick\" this board: it takes the code, then fails to connect again over USB, and on Windows a \"USB device not recognized\" notice appears. {hookup-guide} Choosing the wrong board uploads the wrong USB IDs, and the computer can then no longer recognise or program the board. {hookup-guide} SparkFun also warns against sketches that change the chip's USB set-up registers, such as PLLCSR. {hookup-guide} To recover, reset twice quickly and upload again with the right setting while the bootloader waits. {hookup-guide}",
+      "badge": "careful",
+      "pins": ["rst"]
+    },
+    {
+      "id": "no-reset-button",
+      "title": "No reset button: touch RST to GND",
+      "text": "To reset, connect RST to GND with a short wire or an external button. {hookup-guide} After one reset the bootloader runs for less than 750 ms; two resets in quick succession keep it running for eight seconds, long enough to start an upload. {hookup-guide}",
+      "badge": "control",
+      "pins": ["rst", "gnd-jp6"]
+    },
+    {
+      "id": "no-led-13",
+      "title": "Blink on pin 13 shows nothing",
+      "text": "There is no LED on pin 13, and pin 13 is on no header. {hookup-guide} {schematic} The only LEDs are power, RX and TX. {hookup-guide} The RX LED is pin 17 and lights when the pin is LOW. {promicro-pins} {hookup-guide} The TX LED is pin 30, or the `TXLED1` and `TXLED0` macros. {promicro-pins}",
+      "badge": "note"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Voltage on any signal pin", "min": "−0.5", "max": "VCC + 0.5", "unit": "V", "src": ["atmega32u4-datasheet"], "note": "5.5 V when VCC is 5.0 V." },
+      { "parameter": "Supply at VCC", "max": "6.0", "unit": "V", "src": ["atmega32u4-datasheet"], "note": "Listed by Microchip among the absolute maximum ratings. The working range is 4.5 to 5.5 V, under Recommended." },
+      { "parameter": "Voltage on RST", "min": "−0.5", "max": "13.0", "unit": "V", "src": ["atmega32u4-datasheet"] },
+      { "parameter": "Voltage on the chip's USB supply input (VBUS)", "min": "−0.5", "max": "6.0", "unit": "V", "src": ["atmega32u4-datasheet"] },
+      { "parameter": "Current into or out of one signal pin", "max": "40", "unit": "mA", "src": ["atmega32u4-datasheet"] },
+      { "parameter": "Current through the chip's VCC and GND pins", "max": "200", "unit": "mA", "src": ["atmega32u4-datasheet"] },
+      { "parameter": "Input of the MIC5219 regulator", "min": "−20", "max": "20", "unit": "V", "src": ["mic5219-datasheet"], "note": "The regulator chip's own rating, not the board's. Keep RAW above 6 V and at most 12 V." },
+      { "parameter": "Air temperature around the chip while running", "min": "−40", "max": "85", "unit": "°C", "src": ["atmega32u4-datasheet"], "note": "Microchip's operating temperature for the chip. SparkFun gives none for the board." }
+    ],
+    "recommended": [
+      { "parameter": "Supply at RAW", "min": "6", "max": "12", "unit": "V", "src": ["hookup-guide", "product-page"], "note": "More than 6 V, at least 1 V above the board's 5 V. SparkFun's schematic note and graphical datasheet give 16 V as the maximum; this page uses the lower figure." },
+      { "parameter": "Supply at VCC", "min": "4.5", "typ": "5", "max": "5.5", "unit": "V", "src": ["atmega32u4-datasheet", "hookup-guide"], "note": "The chip needs at least 4.5 V to run at 16 MHz." },
+      { "parameter": "Input read as LOW", "max": "0.9", "unit": "V", "src": ["atmega32u4-datasheet"], "note": "0.2 × VCC − 0.1 V, worked out for VCC = 5 V." },
+      { "parameter": "Input read as HIGH", "min": "1.9", "unit": "V", "src": ["atmega32u4-datasheet"], "note": "0.2 × VCC + 0.9 V, worked out for VCC = 5 V. RST needs 0.9 × VCC." },
+      { "parameter": "Analog input voltage", "min": "0", "max": "5", "unit": "V", "src": ["atmega32u4-datasheet", "github-v13-board"], "note": "From ground up to the reference voltage, which is at most AVCC. AVCC is wired to VCC, 5 V." }
+    ],
+    "drive": [
+      { "parameter": "Current per signal pin, as Microchip tests it", "max": "20", "unit": "mA", "src": ["atmega32u4-datasheet"], "note": "Microchip's test condition; pins are not guaranteed to take more. 40 mA is the absolute maximum, not a working figure." },
+      { "parameter": "Current through each group of ports together", "max": "100", "unit": "mA", "src": ["atmega32u4-datasheet"], "note": "For each port group Microchip lists, sinking or sourcing." },
+      { "parameter": "Current through all signal pins together", "max": "200", "unit": "mA", "src": ["atmega32u4-datasheet", "graphical-datasheet"], "note": "The chip takes 200 mA at most through its VCC and GND pins. SparkFun's graphical datasheet gives the same 200 mA as the chip's maximum." },
+      { "parameter": "Output high while giving 10 mA", "min": "4.2", "unit": "V", "src": ["atmega32u4-datasheet"], "note": "Microchip's figure for the chip at 5 V." },
+      { "parameter": "Output low while taking 10 mA", "max": "0.7", "unit": "V", "src": ["atmega32u4-datasheet"], "note": "Microchip's figure for the chip at 5 V." },
+      { "parameter": "Internal pull-up resistor", "min": "20", "max": "50", "unit": "kΩ", "src": ["atmega32u4-datasheet"] },
+      { "parameter": "Current from VCC on RAW power", "max": "200", "unit": "mA", "src": ["mic5219-datasheet", "github-v13-board", "atmega32u4-datasheet"], "note": "The regulator's whole output, shared with the board's own chip (up to 27 mA running at 16 MHz and 5 V) and its LEDs. About 200 mA with RAW up to about 7 V, about 107 mA at 9 V and about 60 mA at 12 V, worked from Microchip's power equation for the regulator at 25 °C (455 mW, 3 mA ground current, smallest copper area); a warmer room gives less. Above that the regulator goes into thermal shutdown. Microchip works out that a steady 500 mA from the 5.0 V part needs no more than 5.683 V in, below the 6 V SparkFun asks for on RAW." },
+      { "parameter": "Current from VCC on USB power", "unit": "mA", "src": ["github-v13-board", "hookup-guide"], "note": "Not specified by SparkFun. On USB the board runs straight from the USB supply, through a 500 mA resettable fuse." }
+    ],
+    "driveNote": "Microchip publishes 40 mA per pin only as an absolute maximum rating, and tests its pins at 20 mA. {atmega32u4-datasheet}",
+    "note": "SparkFun publishes no per-pin limits of its own, so the chip rows come from Microchip's ATmega32U4 datasheet and the regulator rows from Microchip's MIC5219 datasheet. {atmega32u4-datasheet} {mic5219-datasheet} The supply rows for RAW and VCC come from SparkFun's hookup guide. {hookup-guide}"
+  },
+  "features": [
+    "ATmega32U4, an 8-bit AVR chip with USB built in, at 16 MHz {atmega32u4-datasheet} {product-page}",
+    "32 KB flash (28,672 bytes free for sketches), 2.5 KB SRAM and 1 KB EEPROM {atmega32u4-datasheet} {sparkfun-boards-txt}",
+    "18 I/O pins: 9 read analog at 10 bits and 5 do PWM {hookup-guide} {atmega32u4-datasheet}",
+    "Micro-USB socket for power and uploads, with a 500 mA resettable fuse {product-page} {github-v13-board}",
+    "MIC5219 regulator makes 5 V from 6 to 12 V on RAW {github-v13-board} {hookup-guide}",
+    "Power, RX and TX LEDs, and no reset button {hookup-guide}",
+    "Circuit board 33.02 × 17.78 mm (1.30 × 0.70 in), two rows of 12 holes 15.24 mm apart {github-v13-board} {board-dimensions}",
+    "Sold with bare header holes, no pins fitted {photo-top}"
+  ],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "ATmega32U4",
+      "partNumber": "ATmega32U4",
+      "summary": "The main chip, which runs your sketch and handles USB itself. {product-page}",
+      "body": [
+        "It is an 8-bit AVR chip with a USB 2.0 full-speed device controller built in. {atmega32u4-datasheet} It has 32 KB of flash memory, 2.5 KB of RAM and 1 KB of EEPROM (memory that keeps its contents with the power off). {atmega32u4-datasheet} SparkFun's board package lets a sketch use up to 28,672 bytes of the flash. {sparkfun-boards-txt}",
+        "Because the chip handles USB itself, the board needs no second chip for USB. {product-page} On USB it shows up with vendor ID 0x1B4F and product ID 0x9205 in the bootloader or 0x9206 when your sketch runs. {graphical-datasheet} {sparkfun-boards-txt} {hookup-guide}",
+        "It is a 44-pad QFN, a flat square package 7 × 7 mm with no legs. {atmega32u4-datasheet} {github-v13-board} The board file turns it 45 degrees; the drawing shows it square."
+      ],
+      "facts": [
+        ["Package", "44-pad QFN, 7 × 7 mm"],
+        ["Clock", "16 MHz crystal"],
+        ["Flash", "32 KB, 28,672 bytes for sketches"],
+        ["RAM", "2.5 KB"],
+        ["EEPROM", "1 KB"],
+        ["USB", "Built in, full speed"]
+      ],
+      "shapes": [{ "kind": "chip", "x": 2.54, "z": 0, "w": 7.0, "d": 7.0, "h": 0.9, "label": "ATmega32U4" }],
+      "src": ["product-page", "atmega32u4-datasheet", "github-v13-board", "sparkfun-boards-txt", "hookup-guide", "graphical-datasheet"]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "summary": "Power in, and the link to your computer. {product-page}",
+      "body": [
+        "Its data lines go straight to the ATmega32U4 through two 22 Ω resistors. {github-v13-board} Its 5 V passes a 500 mA resettable fuse on the way to VCC and RAW; the chip's own USB supply pins are joined to it before the fuse. {github-v13-board}",
+        "SparkFun says some people have had trouble on USB 3.0 ports; if that happens, try a USB 2.0 port. {hookup-guide}"
+      ],
+      "facts": [
+        ["Type", "Micro-USB B"],
+        ["Fuse", "500 mA, resettable"]
+      ],
+      "shapes": [{ "kind": "usb-micro", "x": -15.788, "z": 0, "w": 5.0, "d": 7.8, "h": 2.6, "rot": 180, "label": "USB", "overhang": true }],
+      "src": ["product-page", "github-v13-board", "board-dimensions", "hookup-guide"]
+    },
+    {
+      "id": "regulator",
+      "name": "5 V regulator",
+      "partNumber": "MIC5219",
+      "summary": "Makes the board's 5 V from a supply on RAW. {github-v13-board} {hookup-guide}",
+      "body": [
+        "RAW feeds the regulator, and its output is VCC. {github-v13-board} Microchip designs it for uses that need 200 mA without a break and a 500 mA spike for short moments at start-up; 500 mA is also the peak rating of this package. {mic5219-datasheet} The hotter it runs, the less it can give, so the current falls as RAW rises (see the limits). {mic5219-datasheet}",
+        "On USB power the 5 V board skips the regulator: a solder jumper, closed on this board, joins the USB supply straight to VCC. {github-v13-board} {graphical-datasheet} {hookup-guide}"
+      ],
+      "facts": [
+        ["Package", "SOT-23-5"],
+        ["Input", "6 to 12 V on RAW"],
+        ["Output", "5 V on VCC"],
+        ["Continuous current", "200 mA by design"]
+      ],
+      "pins": ["raw", "vcc"],
+      "shapes": [{ "kind": "chip-soic", "x": -5.344, "z": -0.246, "w": 2.8, "d": 2.8, "h": 1.1, "rot": 180, "label": "Regulator" }],
+      "src": ["github-v13-board", "mic5219-datasheet", "hookup-guide", "graphical-datasheet"]
+    },
+    {
+      "id": "crystal",
+      "name": "16 MHz crystal",
+      "summary": "Sets the chip's clock at 16 MHz. {github-v13-board} {sparkfun-boards-txt}",
+      "facts": [["Frequency", "16 MHz"], ["Footprint", "5 × 3.2 mm"]],
+      "shapes": [{ "kind": "crystal-smd", "x": 14.351, "z": 0, "w": 3.2, "d": 5.0, "h": 1.0 }],
+      "src": ["github-v13-board", "sparkfun-boards-txt"]
+    },
+    {
+      "id": "fuse",
+      "name": "USB fuse",
+      "summary": "A 500 mA resettable fuse between the USB socket's 5 V and the board's power path to VCC and RAW. {github-v13-board}",
+      "facts": [["Rating", "500 mA"], ["Kind", "PTC, resettable"]],
+      "shapes": [{ "kind": "fuse", "x": -8.255, "z": 0, "w": 1.5, "d": 3.0, "h": 0.8 }],
+      "src": ["github-v13-board", "product-page"]
+    },
+    {
+      "id": "diode",
+      "name": "USB diode",
+      "summary": "Carries USB power on to RAW, one way only. {github-v13-board}",
+      "body": ["SparkFun calls it a Schottky diode, and its voltage drop is why RAW sits at about 4.8 V on USB power. {hookup-guide}"],
+      "pins": ["raw"],
+      "shapes": [{ "kind": "diode", "x": -10.058, "z": 0, "w": 1.8, "d": 1.3, "h": 0.9, "rot": 270 }],
+      "src": ["github-v13-board", "hookup-guide"]
+    },
+    {
+      "id": "power-led",
+      "name": "Power LED",
+      "summary": "Red. Lights when the board has power. {hookup-guide} {github-v13-board}",
+      "pins": ["vcc"],
+      "shapes": [{ "kind": "led", "x": -8.595, "z": 3.823, "w": 0.8, "d": 1.6, "h": 0.6 }],
+      "src": ["hookup-guide", "github-v13-board"]
+    },
+    {
+      "id": "rx-led",
+      "name": "RX LED",
+      "summary": "Yellow. Flashes when USB data comes in. {hookup-guide}",
+      "body": [
+        "Your sketch can use it too: it is pin 17 in code, and lights when the pin is LOW. {promicro-pins} {hookup-guide} The `RXLED1` and `RXLED0` macros switch it on and off. {promicro-pins}",
+        "Pin 17 is also SPI's default SS pin, which reaches no header. {promicro-pins} {schematic}"
+      ],
+      "facts": [["Pin in code", "17"], ["Lights when", "LOW"]],
+      "shapes": [{ "kind": "led", "x": 11.684, "z": 4.318, "w": 1.6, "d": 0.8, "h": 0.6 }],
+      "src": ["hookup-guide", "promicro-pins", "schematic", "github-v13-board"]
+    },
+    {
+      "id": "tx-led",
+      "name": "TX LED",
+      "summary": "Green. Flashes when USB data goes out. {hookup-guide}",
+      "body": ["Your sketch can use it too: it is pin 30 in code, or the `TXLED1` and `TXLED0` macros, and lights when the pin is LOW. {promicro-pins} {github-v13-board}"],
+      "facts": [["Pin in code", "30"], ["Lights when", "LOW"]],
+      "shapes": [{ "kind": "led", "x": 11.684, "z": -4.318, "w": 1.6, "d": 0.8, "h": 0.6 }],
+      "src": ["hookup-guide", "promicro-pins", "github-v13-board"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Highest voltage on RAW",
+      "text": "The product page and the hookup guide give 12 V. {product-page} {hookup-guide} The schematic's power note gives 16 V. {schematic} The graphical datasheet gives 6 to 16 V. {graphical-datasheet} The regulator's maker rates it for 2.5 to 12 V in use. {mic5219-datasheet} This page uses 12 V."
+    },
+    {
+      "topic": "Lowest voltage on RAW",
+      "text": "The hookup guide asks for more than 6 V on the 5 V board. {hookup-guide} The graphical datasheet gives 6 V. {graphical-datasheet} The table it was made from, in SparkFun's repository, gives 5 V. {pin-table-csv} This page uses 6 V."
+    },
+    {
+      "topic": "Current from VCC",
+      "text": "The schematic's power note gives 500 mA, and so does the graphical datasheet. {schematic} {graphical-datasheet} Microchip designs the MIC5219 for 200 mA without a break; 500 mA is its short peak rating. {mic5219-datasheet} Microchip works out that a steady 500 mA from the 5.0 V part needs no more than 5.683 V in, below the 6 V SparkFun asks for on RAW. {mic5219-datasheet} {hookup-guide} This page uses Microchip's 200 mA, less as RAW rises."
+    },
+    {
+      "topic": "Chip pads 8 and 11",
+      "text": "The schematic library in SparkFun's Eagle files labels chip pad 11 PB0 (SS) and pad 8 PB3 (MISO). {github-v13-board} Microchip's pinout and SparkFun's schematic PDF put PB0 (SS) on pad 8 and PB3 (MISO) on pad 11. {atmega32u4-datasheet} {schematic} The copper is the same in both: pad 11 goes to JP6 pin 10 and pad 8 to the RX LED. This page follows Microchip and the board package: JP6 pin 10 is MISO, pin 14 in code, and the RX LED is pin 17. {promicro-pins}"
+    },
+    {
+      "topic": "Net name of the RX LED",
+      "text": "The schematic's change list says the SS net was renamed D14 (from D17), and the Eagle files name the RX LED's net D14. {schematic} {github-v13-board} In the board package, D14 is MISO on JP6 pin 10 and the RX LED is pin 17. {promicro-pins} This page follows the board package."
+    },
+    {
+      "topic": "TX LED in code",
+      "text": "The hookup guide says the TX LED has no Arduino pin number, only a pair of macros. {hookup-guide} The current board package gives it pin 30 and keeps the macros. {promicro-pins} The graphical datasheet also gives D30. {graphical-datasheet} This page follows the board package."
+    },
+    {
+      "topic": "How many I/O pins",
+      "text": "The product page lists 12 digital I/O pins and 9 analog pins. {product-page} The hookup guide counts 18 I/O pins, numbered 0 to 21 in code. {hookup-guide} The schematic and the pin table show 18 I/O positions. {schematic} {graphical-datasheet} This page uses 18."
+    },
+    {
+      "topic": "Names in SparkFun's pin table",
+      "text": "The graphical datasheet prints PD0 beside pin 14, OCA4 beside pin 5 and TO beside pin 6. {graphical-datasheet} Microchip's names are PDO, OC4A (overlined) and T0. {atmega32u4-datasheet} This page uses Microchip's spelling."
+    },
+    {
+      "topic": "Revision names",
+      "text": "The product page links schematic v13b, dated 7/7/15 in its title block as revision v13, and Eagle files v13a. {schematic} {eagle-zip} SparkFun's repository holds the same files as Hardware/v13. {github-v13-board} The header nets and parts are the same in all of them. The board carries v13 in copper on its underside. {github-v13-board} This page calls it board v13."
+    },
+    {
+      "topic": "Older documents in the hookup guide",
+      "text": "The hookup guide links an older schematic, Pro-Micro-v11, and older product numbers 10999 and 11098. {hookup-guide} {schematic-v11} SparkFun's board-package README still lists those numbers. {arduino-boards-readme} This page links the v13 files from the product page."
+    },
+    {
+      "topic": "Regulator marking",
+      "text": "The schematic and the board file name the regulator MIC5219. {schematic} {github-v13-board} SparkFun's top photo shows a marking read as IM322. {photo-top} Microchip's marking code for the fixed-voltage parts is LGxx. {mic5219-datasheet} This page names the MIC5219."
+    },
+    {
+      "topic": "Licence of the board files",
+      "text": "SparkFun's repository licence and the v13 schematic PDF give CC BY-SA 4.0, and so does the hookup guide for itself. {repo-licence} {schematic} {hookup-guide} The Eagle files and the dimension drawing carry a CC BY-SA 3.0 notice. {github-v13-board} {board-dimensions} The graphical datasheet shows a BY-SA badge with no version. {graphical-datasheet} This page copies none of these files and links to each."
+    }
+  ],
+  "sources": [
+    { "key": "product-page", "label": "Pro Micro - 5V/16MHz (DEV-12640) product page", "publisher": "SparkFun Electronics", "url": "https://www.sparkfun.com/products/12640", "kind": "product-page" },
+    { "key": "hookup-guide", "label": "Pro Micro & Fio V3 Hookup Guide", "publisher": "SparkFun Electronics", "url": "https://learn.sparkfun.com/tutorials/pro-micro--fio-v3-hookup-guide/all", "kind": "user-guide" },
+    { "key": "graphical-datasheet", "label": "Pro Micro (DEV-12640) graphical datasheet, ProMicro16MHzv2", "publisher": "SparkFun Electronics", "url": "https://cdn.sparkfun.com/assets/f/d/8/0/d/ProMicro16MHzv2.pdf", "kind": "pinout" },
+    { "key": "atmega32u4-datasheet", "label": "ATmega16U4/32U4 datasheet, Atmel-7766J", "publisher": "Microchip Technology", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf", "kind": "datasheet" },
+    { "key": "mic5219-datasheet", "label": "MIC5219 500 mA peak output LDO regulator datasheet, DS20006021A", "publisher": "Microchip Technology", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MIC5219-500mA-Peak-Output-LDO-Regulator-DS20006021A.pdf", "kind": "datasheet" },
+    { "key": "schematic", "label": "Pro Micro schematic v13 (Pro_Micro_v13b.pdf)", "publisher": "SparkFun Electronics", "url": "https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/Pro_Micro_v13b.pdf", "kind": "schematic" },
+    { "key": "github-v13-board", "label": "Pro Micro v13 Eagle board and schematic files (Hardware/v13)", "publisher": "SparkFun Electronics", "url": "https://github.com/sparkfun/Pro_Micro/tree/main/Hardware/v13", "kind": "repository" },
+    { "key": "eagle-zip", "label": "Pro Micro Eagle files v13a", "publisher": "SparkFun Electronics", "url": "https://cdn.sparkfun.com/assets/a/2/1/f/2/SparkFun_Pro_Micro_v13a.zip", "kind": "other" },
+    { "key": "board-dimensions", "label": "SparkFun Pro Micro board dimensions", "publisher": "SparkFun Electronics", "url": "https://cdn.sparkfun.com/assets/learn_tutorials/1/2/1/SparkFun_Pro_Micro_Board_Dimensions.png", "kind": "dimensions" },
+    { "key": "promicro-pins", "label": "SparkFun AVR board package, pins_arduino.h for the Pro Micro", "publisher": "SparkFun Electronics", "url": "https://github.com/sparkfun/Arduino_Boards/blob/main/sparkfun/avr/variants/promicro/pins_arduino.h", "kind": "code" },
+    { "key": "sparkfun-boards-txt", "label": "SparkFun AVR board package, boards.txt", "publisher": "SparkFun Electronics", "url": "https://github.com/sparkfun/Arduino_Boards/blob/main/sparkfun/avr/boards.txt", "kind": "code" },
+    { "key": "photo-top", "label": "DEV-12640 product photo, top view", "publisher": "SparkFun Electronics", "url": "https://www.sparkfun.com/media/catalog/product/1/2/12640-02a.jpg", "kind": "other" },
+    { "key": "pin-table-csv", "label": "ProMicro.csv, the table behind the graphical datasheet", "publisher": "SparkFun Electronics", "url": "https://github.com/sparkfun/Pro_Micro/blob/main/Documentation/ProMicro.csv", "kind": "other" },
+    { "key": "schematic-v11", "label": "Pro Micro schematic v11, an older board", "publisher": "SparkFun Electronics", "url": "https://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/Pro-Micro-v11-5V_B.pdf", "kind": "schematic" },
+    { "key": "arduino-boards-readme", "label": "sparkfun/Arduino_Boards README", "publisher": "SparkFun Electronics", "url": "https://github.com/sparkfun/Arduino_Boards", "kind": "repository" },
+    { "key": "repo-licence", "label": "sparkfun/Pro_Micro LICENSE.md", "publisher": "SparkFun Electronics", "url": "https://github.com/sparkfun/Pro_Micro/blob/main/LICENSE.md", "kind": "repository" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Outline, header holes and part positions are read from SparkFun's Eagle board file for v13 with the site's position tool. The board is sold with bare header holes, so no header pins are drawn. These sizes are estimates: the 1.6 mm board thickness, every part's height, the LED body sizes, the USB socket's body (from its footprint's reference outline) and how far it sticks out (from SparkFun's dimension drawing), and the regulator's width across its legs. Copies of this board sold by other makers may differ. This page models SparkFun DEV-12640, board v13. The newer Qwiic Pro Micro with USB-C (DEV-15795) is a different board."
+}
