@@ -1,0 +1,709 @@
+{
+  "id": "arduino-due",
+  "name": "Arduino Due",
+  "maker": "arduino",
+  "families": ["arduino"],
+  "kind": "mcu",
+  "variant": "A000062 (design DUE_V02g)",
+  "summary": "A board built around the SAM3X8E, a 32-bit ARM Cortex-M3 chip at 84 MHz, with 3.3 V pins. It has 54 digital pins, 12 analog inputs, two true analog outputs and two micro-USB ports.",
+  "aliases": ["Due", "Arduino DUE", "A000062", "A000056", "Arduino Due A000056"],
+  "facts": [
+    {"label": "SAM3X8E at 84 MHz", "src": ["product-page", "sam3x-datasheet"]},
+    {"label": "3.3 V logic", "src": ["product-page", "due-datasheet"]},
+    {"label": "512 KB flash, 96 KB RAM", "src": ["product-page"]},
+    {"label": "54 digital, 12 analog pins", "src": ["product-page"]},
+    {"label": "Two micro-USB ports", "src": ["product-page", "cad-files"]}
+  ],
+  "cardFacts": ["3.3 V logic", "32-bit ARM at 84 MHz", "54 digital, 12 analog pins"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [],
+    "shape": [],
+    "core": "Cortex-M3",
+    "armCortex": true,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#0E7C86",
+    "silk": "#E9EDF5",
+    "pad": "#C3CBD8"
+  },
+  "size": {
+    "x": 101.6,
+    "z": 53.34,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "polygon",
+    "points": [[46.736, -26.67], [48.26, -25.146], [48.26, -13.716], [50.8, -11.176], [50.8, 21.59], [48.26, 24.13], [48.26, 25.67], [48.226, 25.929], [48.126, 26.17], [47.967, 26.377], [47.76, 26.536], [47.519, 26.636], [47.26, 26.67], [-49.8, 26.67], [-50.059, 26.636], [-50.3, 26.536], [-50.507, 26.377], [-50.666, 26.17], [-50.766, 25.929], [-50.8, 25.67], [-50.8, -25.67], [-50.766, -25.929], [-50.666, -26.17], [-50.507, -26.377], [-50.3, -26.536], [-50.059, -26.636], [-49.8, -26.67]]
+  },
+  "headers": [
+    {
+      "id": "power",
+      "label": "POWER",
+      "title": "Power, header POWER",
+      "axis": "x",
+      "origin": {
+        "x": -22.86,
+        "z": 24.13
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {"id": "nc", "name": "NC", "category": "nc", "note": "Not connected to anything. {cad-files}", "src": ["cad-files", "due-pinout", "due-datasheet"]},
+        {"id": "ioref", "name": "IOREF", "type": "P", "category": "control", "functions": ["IOREF"], "note": "Reference for the board's logic voltage. It is wired to the board's 3.3 V. {due-datasheet}", "sharedWith": ["regulator-3v3"], "src": ["cad-files", "due-pinout", "due-datasheet"]},
+        {"id": "reset", "name": "RESET", "type": "I", "category": "control", "functions": ["RESET", "NRSTB"], "warning": {"level": "careful", "text": "Wired to the reset button and, through a 1 kΩ resistor, to the USB chip. {cad-files}"}, "note": "The SAM3X8E's reset line. {cad-files} Same pin as RESET on the SPI and DEBUG headers, and joined to RESET on the JTAG header through a 0 Ω resistor. {cad-files}", "sharedWith": ["reset-button", "usb-chip"], "src": ["cad-files", "due-pinout"]},
+        {"id": "3v3", "name": "+3V3", "printed": "3V3", "type": "P", "category": "power", "functions": ["3.3 V output"], "warning": {"level": "careful", "text": "An output. Feeding power into it is not recommended. {power-pins-guide}"}, "note": "3.3 V from the board's 3.3 V regulator. {cad-files}", "sharedWith": ["regulator-3v3"], "src": ["cad-files", "due-pinout", "power-pins-guide"]},
+        {"id": "5v", "name": "+5V", "printed": "5V", "type": "P", "category": "power", "functions": ["5 V output"], "warning": {"level": "careful", "text": "An output. Feeding power into it is not recommended. {power-pins-guide}"}, "note": "The board's 5 V rail, which the 5 V module makes from VIN. {cad-files} USB power also reaches it, through a fuse and a switch. {due-schematic}", "sharedWith": ["regulator-5v"], "src": ["cad-files", "due-pinout", "due-schematic", "power-pins-guide"]},
+        {"id": "gnd-power-6", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]},
+        {"id": "gnd-power-7", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]},
+        {"id": "vin", "name": "VIN", "type": "P", "category": "power", "functions": ["Voltage input"], "warning": {"level": "careful", "text": "It has no reverse-polarity protection (protection against a supply connected the wrong way round). {power-pins-guide}"}, "note": "Takes 7 to 12 V. {due-datasheet} {power-pins-guide} With a supply in the barrel jack, this pin carries that supply. {power-pins-guide} {cad-files}", "sharedWith": ["power-jack", "regulator-5v", "vin-capacitor"], "src": ["cad-files", "due-pinout", "due-datasheet", "power-pins-guide"]}
+      ]
+    },
+    {
+      "id": "adcl",
+      "label": "ADCL",
+      "title": "Analog in 0 to 7, header ADCL",
+      "axis": "x",
+      "origin": {
+        "x": 0.0,
+        "z": 24.13
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {"id": "a0", "name": "A0", "printed": "0", "code": "A0", "type": "I/O", "category": "analog", "functions": ["PA16"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 54. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a1", "name": "A1", "printed": "1", "code": "A1", "type": "I/O", "category": "analog", "functions": ["PA24"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 55. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a2", "name": "A2", "printed": "2", "code": "A2", "type": "I/O", "category": "analog", "functions": ["PA23"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 56. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a3", "name": "A3", "printed": "3", "code": "A3", "type": "I/O", "category": "analog", "functions": ["PA22"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 57. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a4", "name": "A4", "printed": "4", "code": "A4", "type": "I/O", "category": "analog", "functions": ["PA6"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 58. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a5", "name": "A5", "printed": "5", "code": "A5", "type": "I/O", "category": "analog", "functions": ["PA4"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 59. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a6", "name": "A6", "printed": "6", "code": "A6", "type": "I/O", "category": "analog", "functions": ["PA3"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 60. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a7", "name": "A7", "printed": "7", "code": "A7", "type": "I/O", "category": "analog", "functions": ["PA2"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 61. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]}
+      ]
+    },
+    {
+      "id": "adch",
+      "label": "ADCH",
+      "title": "Analog in 8 to 11, DAC and CAN, header ADCH",
+      "axis": "x",
+      "origin": {
+        "x": 22.86,
+        "z": 24.13
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {"id": "a8", "name": "A8", "printed": "8", "code": "A8", "type": "I/O", "category": "analog", "functions": ["PB17"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 62. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a9", "name": "A9", "printed": "9", "code": "A9", "type": "I/O", "category": "analog", "functions": ["PB18"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 63. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a10", "name": "A10", "printed": "10", "code": "A10", "type": "I/O", "category": "analog", "functions": ["PB19"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 64. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "a11", "name": "A11", "printed": "11", "code": "A11", "type": "I/O", "category": "analog", "functions": ["PB20"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Also works as digital pin 65. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "dac0", "name": "DAC0", "code": "DAC0", "type": "I/O", "category": "digital", "buses": [{"bus": "can", "role": "Receive", "signal": "CANRX1"}], "tags": [{"id": "dac"}], "functions": ["PB15", "DAC0", "CANRX1"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Its output runs from 1/6 to 5/6 of the 3.3 V reference, about 0.55 V to 2.75 V, not 0 to 3.3 V. {sam3x-datasheet} `analogWrite()` gives a true analog output here. {analogwrite-ref-de}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet", "analogwrite-ref-de"]},
+        {"id": "dac1", "name": "DAC1", "code": "DAC1", "type": "I/O", "category": "digital", "tags": [{"id": "dac"}], "functions": ["PB16", "DAC1"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Its output runs from 1/6 to 5/6 of the 3.3 V reference, about 0.55 V to 2.75 V, not 0 to 3.3 V. {sam3x-datasheet} `analogWrite()` gives a true analog output here. {analogwrite-ref-de}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet", "analogwrite-ref-de"]},
+        {"id": "canrx", "name": "CANRX", "code": "CANRX", "type": "I/O", "category": "bus", "buses": [{"bus": "can", "role": "Receive", "signal": "CANRX0"}], "functions": ["PA1", "CANRX0"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Needs an external CAN transceiver, a chip that connects it to a CAN bus. {product-page}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "cantx", "name": "CANTX", "code": "CANTX", "type": "I/O", "category": "bus", "buses": [{"bus": "can", "role": "Transmit", "signal": "CANTX0"}], "functions": ["PA0", "CANTX0"], "note": "Needs an external CAN transceiver, a chip that connects it to a CAN bus. {product-page}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page"]}
+      ]
+    },
+    {
+      "id": "pwml",
+      "label": "PWML",
+      "title": "Digital 0 to 7, header PWML",
+      "axis": "x",
+      "origin": {
+        "x": 12.7,
+        "z": -24.13
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        {"id": "d0", "name": "D0/RX0", "printed": "RX 0", "code": "0", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX0", "default": true}], "functions": ["PA8"], "warning": {"level": "careful", "text": "Driven by the USB chip through a buffer chip. {cad-files} Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Never wire it straight to an RS232 port, which runs at ±12 V. {serial-ref}", "sharedWith": ["usb-chip"], "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet", "serial-ref"]},
+        {"id": "d1", "name": "D1/TX0", "printed": "TX 1", "code": "1", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX0", "default": true}], "functions": ["PA9"], "warning": {"level": "careful", "text": "Wired straight to the USB chip's receive pin. {cad-files}"}, "note": "Never wire it straight to an RS232 port, which runs at ±12 V. {serial-ref}", "sharedWith": ["usb-chip"], "src": ["cad-files", "due-pinout", "variant-cpp", "serial-ref"]},
+        {"id": "d2", "name": "D2", "printed": "2", "code": "2", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PB25"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h", "product-page", "sam3x-datasheet"]},
+        {"id": "d3", "name": "D3", "printed": "3", "code": "3", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PC28"], "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h"]},
+        {"id": "d4", "name": "D4", "printed": "4", "code": "4", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Chip select", "signal": "SS1"}], "tags": [{"id": "pwm"}], "functions": ["PC26", "PA29"], "note": "The board wires it to two chip pins, PC26 and PA29. {cad-files} The core drives it through PC26. {variant-cpp}", "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h", "due-extended-spi"]},
+        {"id": "d5", "name": "D5", "printed": "5", "code": "5", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PC25"], "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h"]},
+        {"id": "d6", "name": "D6", "printed": "6", "code": "6", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PC24"], "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h"]},
+        {"id": "d7", "name": "D7", "printed": "7", "code": "7", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PC23"], "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h"]}
+      ]
+    },
+    {
+      "id": "pwmh",
+      "label": "PWMH",
+      "title": "Digital 8 to 13, GND, AREF, SDA1 and SCL1, header PWMH",
+      "axis": "x",
+      "origin": {
+        "x": -9.144,
+        "z": -24.13
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        {"id": "d8", "name": "D8", "printed": "8", "code": "8", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PC22"], "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h"]},
+        {"id": "d9", "name": "D9", "printed": "9", "code": "9", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PC21"], "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h"]},
+        {"id": "d10", "name": "D10", "printed": "10", "code": "10", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Chip select", "signal": "SS"}], "tags": [{"id": "pwm"}], "functions": ["PC29", "PA28"], "note": "The board wires it to two chip pins, PC29 and PA28. {cad-files} The core drives it through PC29. {variant-cpp}", "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h", "due-extended-spi"]},
+        {"id": "d11", "name": "D11", "printed": "11", "code": "11", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PD7"], "note": "Not an SPI pin on the Due: the SPI pins are on the SPI header. {variant-h}", "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h"]},
+        {"id": "d12", "name": "D12", "printed": "12", "code": "12", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PD8"], "note": "Not an SPI pin on the Due: the SPI pins are on the SPI header. {variant-h}", "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h"]},
+        {"id": "d13", "name": "D13", "printed": "13", "code": "13", "type": "I/O", "category": "digital", "tags": [{"id": "pwm"}], "functions": ["PB27"], "warning": {"level": "careful", "text": "Also drives the L LED, through an op amp, an amplifier chip on the board. {cad-files} Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "`LED_BUILTIN` in code, and not an SPI pin on the Due. {variant-h}", "sharedWith": ["led-l", "op-amp"], "src": ["cad-files", "due-pinout", "variant-cpp", "variant-h", "product-page", "sam3x-datasheet", "due-schematic"]},
+        {"id": "gnd-pwmh", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]},
+        {"id": "aref", "name": "AREF", "type": "I", "category": "control", "functions": ["AREF"], "warning": {"level": "careful", "text": "Not connected to the chip on this board: it reaches only a jumper that is not fitted. {cad-files}"}, "note": "The chip's analog reference is wired to 3.3 V instead. {cad-files} The Due supports only that default reference. {analogreference-ref}", "src": ["cad-files", "due-pinout", "due-schematic", "analogreference-ref"]},
+        {"id": "sda1", "name": "SDA1", "code": "70", "type": "I/O", "category": "bus", "buses": [{"bus": "i2c", "role": "Data", "signal": "SDA1"}], "functions": ["PA17"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "The second I2C bus: `Wire1` in code. {wire-ref} The board has no pull-up resistors on it. {cad-files}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "product-page", "sam3x-datasheet", "wire-ref"]},
+        {"id": "scl1", "name": "SCL1", "code": "71", "type": "I/O", "category": "bus", "buses": [{"bus": "i2c", "role": "Clock", "signal": "SCL1"}], "functions": ["PA18"], "note": "The second I2C bus: `Wire1` in code. {wire-ref} The board has no pull-up resistors on it. {cad-files}", "src": ["cad-files", "due-pinout", "variant-h", "variant-cpp", "wire-ref"]}
+      ]
+    },
+    {
+      "id": "communication",
+      "label": "COMMUNICATION",
+      "title": "Serial ports and I2C, digital 14 to 21, header COMMUNICATION",
+      "axis": "x",
+      "origin": {
+        "x": 17.78,
+        "z": -24.13
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {"id": "d14", "name": "D14/TX3", "printed": "TX0 14", "code": "14", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX3", "default": true}], "functions": ["PD4"], "note": "The board file prints TX0 here. {cad-files} In code it is `Serial3`. {serial-ref}", "src": ["cad-files", "due-pinout", "variant-cpp", "serial-ref"]},
+        {"id": "d15", "name": "D15/RX3", "printed": "RX0 15", "code": "15", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX3", "default": true}], "functions": ["PD5"], "note": "The board file prints RX0 here. {cad-files} In code it is `Serial3`. {serial-ref}", "src": ["cad-files", "due-pinout", "variant-cpp", "serial-ref"]},
+        {"id": "d16", "name": "D16/TX2", "printed": "TX1 16", "code": "16", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX2", "default": true}], "functions": ["PA13"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "The board file prints TX1 here. {cad-files} In code it is `Serial2`. {serial-ref}", "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet", "serial-ref"]},
+        {"id": "d17", "name": "D17/RX2", "printed": "RX1 17", "code": "17", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX2", "default": true}], "functions": ["PA12"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "The board file prints RX1 here. {cad-files} In code it is `Serial2`. {serial-ref}", "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet", "serial-ref"]},
+        {"id": "d18", "name": "D18/TX1", "printed": "TX2 18", "code": "18", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Transmit", "signal": "TX1", "default": true}], "functions": ["PA11"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "The board file prints TX2 here. {cad-files} In code it is `Serial1`. {serial-ref}", "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet", "serial-ref"]},
+        {"id": "d19", "name": "D19/RX1", "printed": "RX3 19", "code": "19", "type": "I/O", "category": "digital", "buses": [{"bus": "serial", "role": "Receive", "signal": "RX1", "default": true}], "functions": ["PA10"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "The board file prints RX3 here. {cad-files} In code it is `Serial1`. {serial-ref}", "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet", "serial-ref"]},
+        {"id": "d20", "name": "D20/SDA", "printed": "SDA 20", "code": "20", "type": "I/O", "category": "digital", "buses": [{"bus": "i2c", "role": "Data", "signal": "SDA", "default": true}], "functions": ["PB12"], "warning": {"level": "careful", "text": "Has a 1.5 kΩ pull-up resistor to 3.3 V on the board. {cad-files} Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "The default I2C bus, `Wire` in code. {variant-h}", "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet", "wire-ref", "variant-h"]},
+        {"id": "d21", "name": "D21/SCL", "printed": "SCL 21", "code": "21", "type": "I/O", "category": "digital", "buses": [{"bus": "i2c", "role": "Clock", "signal": "SCL", "default": true}], "functions": ["PB13"], "warning": {"level": "careful", "text": "Has a 1.5 kΩ pull-up resistor to 3.3 V on the board. {cad-files} Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "The default I2C bus, `Wire` in code. {variant-h}", "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet", "wire-ref", "variant-h"]}
+      ]
+    },
+    {
+      "id": "xio",
+      "label": "XIO",
+      "title": "Digital 22 to 53, with 5 V at one end and GND at the other, header XIO",
+      "axis": "z",
+      "origin": {
+        "x": 43.18,
+        "z": -24.13
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowPitch": 2.54,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "female-up",
+      "pins": [
+        {"id": "xio-5v-1", "name": "+5V", "printed": "5V", "type": "P", "category": "power", "functions": ["5 V"], "warning": {"level": "careful", "text": "Feeding power into it is not recommended. {power-pins-guide}"}, "note": "The board's 5 V, the same as +5V on the power header. {cad-files}", "sharedWith": ["regulator-5v"], "src": ["cad-files", "due-pinout", "due-datasheet", "power-pins-guide"]},
+        {"id": "xio-5v-2", "name": "+5V", "printed": "5V", "type": "P", "category": "power", "functions": ["5 V"], "warning": {"level": "careful", "text": "Feeding power into it is not recommended. {power-pins-guide}"}, "note": "The board's 5 V, the same as +5V on the power header. {cad-files}", "sharedWith": ["regulator-5v"], "src": ["cad-files", "due-pinout", "due-datasheet", "power-pins-guide"]},
+        {"id": "d22", "name": "D22", "printed": "22", "code": "22", "type": "I/O", "category": "digital", "functions": ["PB26"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "d23", "name": "D23", "code": "23", "type": "I/O", "category": "digital", "functions": ["PA14"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d24", "name": "D24", "printed": "24", "code": "24", "type": "I/O", "category": "digital", "functions": ["PA15"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d25", "name": "D25", "code": "25", "type": "I/O", "category": "digital", "functions": ["PD0"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d26", "name": "D26", "printed": "26", "code": "26", "type": "I/O", "category": "digital", "functions": ["PD1"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d27", "name": "D27", "code": "27", "type": "I/O", "category": "digital", "functions": ["PD2"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d28", "name": "D28", "printed": "28", "code": "28", "type": "I/O", "category": "digital", "functions": ["PD3"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d29", "name": "D29", "code": "29", "type": "I/O", "category": "digital", "functions": ["PD6"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d30", "name": "D30", "printed": "30", "code": "30", "type": "I/O", "category": "digital", "functions": ["PD9"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d31", "name": "D31", "printed": "31", "code": "31", "type": "I/O", "category": "digital", "functions": ["PA7"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d32", "name": "D32", "printed": "32", "code": "32", "type": "I/O", "category": "digital", "functions": ["PD10"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d33", "name": "D33", "printed": "33", "code": "33", "type": "I/O", "category": "digital", "functions": ["PC1"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d34", "name": "D34", "printed": "34", "code": "34", "type": "I/O", "category": "digital", "functions": ["PC2"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d35", "name": "D35", "printed": "35", "code": "35", "type": "I/O", "category": "digital", "functions": ["PC3"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d36", "name": "D36", "printed": "36", "code": "36", "type": "I/O", "category": "digital", "functions": ["PC4"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d37", "name": "D37", "printed": "37", "code": "37", "type": "I/O", "category": "digital", "functions": ["PC5"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d38", "name": "D38", "printed": "38", "code": "38", "type": "I/O", "category": "digital", "functions": ["PC6"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d39", "name": "D39", "printed": "39", "code": "39", "type": "I/O", "category": "digital", "functions": ["PC7"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d40", "name": "D40", "printed": "40", "code": "40", "type": "I/O", "category": "digital", "functions": ["PC8"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d41", "name": "D41", "printed": "41", "code": "41", "type": "I/O", "category": "digital", "functions": ["PC9"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d42", "name": "D42", "printed": "42", "code": "42", "type": "I/O", "category": "digital", "functions": ["PA19"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d43", "name": "D43", "printed": "43", "code": "43", "type": "I/O", "category": "digital", "functions": ["PA20"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet"]},
+        {"id": "d44", "name": "D44", "printed": "44", "code": "44", "type": "I/O", "category": "digital", "functions": ["PC19"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d45", "name": "D45", "printed": "45", "code": "45", "type": "I/O", "category": "digital", "functions": ["PC18"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d46", "name": "D46", "printed": "46", "code": "46", "type": "I/O", "category": "digital", "functions": ["PC17"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d47", "name": "D47", "printed": "47", "code": "47", "type": "I/O", "category": "digital", "functions": ["PC16"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d48", "name": "D48", "printed": "48", "code": "48", "type": "I/O", "category": "digital", "functions": ["PC15"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d49", "name": "D49", "printed": "49", "code": "49", "type": "I/O", "category": "digital", "functions": ["PC14"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d50", "name": "D50", "printed": "50", "code": "50", "type": "I/O", "category": "digital", "functions": ["PC13"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d51", "name": "D51", "printed": "51", "code": "51", "type": "I/O", "category": "digital", "functions": ["PC12"], "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "d52", "name": "D52", "printed": "52", "code": "52", "type": "I/O", "category": "digital", "buses": [{"bus": "spi", "role": "Chip select", "signal": "SS2"}], "functions": ["PB21"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "src": ["cad-files", "due-pinout", "variant-cpp", "product-page", "sam3x-datasheet", "variant-h", "due-extended-spi"]},
+        {"id": "d53", "name": "D53", "printed": "53", "code": "53", "type": "I/O", "category": "digital", "buses": [{"bus": "can", "role": "Transmit", "signal": "CANTX1"}], "functions": ["PB14", "CANTX1"], "note": "Also the transmit pin of the second CAN controller. {variant-cpp}", "src": ["cad-files", "due-pinout", "variant-cpp"]},
+        {"id": "xio-gnd-35", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout", "due-datasheet"]},
+        {"id": "xio-gnd-36", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout", "due-datasheet"]}
+      ]
+    },
+    {
+      "id": "spi",
+      "label": "SPI",
+      "title": "SPI header: the board's only SPI pins, with 5 V and RESET",
+      "axis": "z",
+      "origin": {
+        "x": 12.827,
+        "z": -3.81
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowPitch": 2.54,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {"id": "spi-cipo", "name": "CIPO", "code": "74", "type": "I/O", "category": "bus", "buses": [{"bus": "spi", "role": "Data in", "signal": "CIPO", "default": true}], "functions": ["PA25", "SPI0_CIPO"], "note": "The core names it `MISO`. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "spi-ref", "variant-cpp"]},
+        {"id": "spi-5v", "name": "+5V", "type": "P", "category": "power", "functions": ["5 V"], "warning": {"level": "careful", "text": "Feeding power into it is not recommended. {power-pins-guide}"}, "note": "The board's 5 V, the same as +5V on the power header. {cad-files}", "sharedWith": ["regulator-5v"], "src": ["cad-files", "due-pinout", "power-pins-guide"]},
+        {"id": "spi-sck", "name": "SCK", "code": "76", "type": "I/O", "category": "bus", "buses": [{"bus": "spi", "role": "Clock", "signal": "SCK", "default": true}], "functions": ["PA27", "SPI0_SPCK"], "src": ["cad-files", "due-pinout", "variant-h", "spi-ref", "variant-cpp"]},
+        {"id": "spi-copi", "name": "COPI", "code": "75", "type": "I/O", "category": "bus", "buses": [{"bus": "spi", "role": "Data out", "signal": "COPI", "default": true}], "functions": ["PA26", "SPI0_COPI"], "note": "The core names it `MOSI`. {variant-h}", "src": ["cad-files", "due-pinout", "variant-h", "spi-ref", "variant-cpp"]},
+        {"id": "spi-reset", "name": "RESET", "type": "I", "category": "control", "functions": ["RESET", "NRSTB"], "warning": {"level": "careful", "text": "Wired to the reset button and, through a 1 kΩ resistor, to the USB chip. {cad-files}"}, "note": "Same pin as RESET on the power header.", "sharedWith": ["reset-button", "usb-chip"], "src": ["cad-files", "due-pinout"]},
+        {"id": "spi-gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]}
+      ]
+    },
+    {
+      "id": "icsp1",
+      "label": "ICSP1",
+      "title": "ICSP1 header: the USB chip's programming pins",
+      "axis": "z",
+      "origin": {
+        "x": -24.741,
+        "z": 14.478
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "rows": 2,
+      "rowPitch": 2.54,
+      "rowStep": -1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {"id": "icsp1-cipo", "name": "CIPO", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "Data in", "signal": "CIPO"}], "functions": ["PB3"], "note": "Wired to the USB chip, the ATmega16U2, which works at 5 V. {cad-files}", "sharedWith": ["usb-chip"], "src": ["cad-files", "due-pinout"]},
+        {"id": "icsp1-5v", "name": "+5V", "type": "P", "category": "power", "functions": ["5 V"], "warning": {"level": "careful", "text": "Feeding power into it is not recommended. {power-pins-guide}"}, "note": "The board's 5 V, the same as +5V on the power header. {cad-files}", "sharedWith": ["regulator-5v"], "src": ["cad-files", "due-pinout", "power-pins-guide"]},
+        {"id": "icsp1-sck", "name": "SCK", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "Clock", "signal": "SCK"}], "functions": ["PB1"], "note": "Wired to the USB chip, the ATmega16U2, which works at 5 V. {cad-files}", "sharedWith": ["usb-chip"], "src": ["cad-files", "due-pinout"]},
+        {"id": "icsp1-copi", "name": "COPI", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "Data out", "signal": "COPI"}], "functions": ["PB2"], "note": "Wired to the USB chip, the ATmega16U2, which works at 5 V. {cad-files}", "sharedWith": ["usb-chip"], "src": ["cad-files", "due-pinout"]},
+        {"id": "icsp1-reset", "name": "RESET", "type": "I", "category": "control", "functions": ["PC1", "RESET"], "note": "The USB chip's reset pin, not the SAM3X8E's. {cad-files}", "sharedWith": ["usb-chip"], "src": ["cad-files", "due-pinout"]},
+        {"id": "icsp1-gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]}
+      ]
+    },
+    {
+      "id": "jtag",
+      "label": "JTAG",
+      "title": "JTAG header CN2, 1.27 mm pitch: for a hardware debugger",
+      "axis": "z",
+      "origin": {
+        "x": -27.813,
+        "z": -9.296
+      },
+      "pitch": 1.27,
+      "step": -1,
+      "rows": 2,
+      "rowPitch": 1.27,
+      "rowStep": -1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {"id": "jtag-3v3", "name": "+3V3", "type": "P", "category": "power", "functions": ["3.3 V"], "warning": {"level": "careful", "text": "Feeding power into it is not recommended. {power-pins-guide}"}, "note": "The board's 3.3 V, the same as +3V3 on the power header. {cad-files}", "sharedWith": ["regulator-3v3"], "src": ["cad-files", "due-pinout", "power-pins-guide"]},
+        {"id": "jtag-tms", "name": "JTAG_TMS", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "JTAG", "signal": "TMS"}, {"bus": "debug", "role": "SWD", "signal": "SWDIO"}], "functions": ["JTAG_TMS", "SWDIO", "PB31"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Same pin as JTAG_TMS on the DEBUG header.", "src": ["cad-files", "due-pinout", "product-page", "sam3x-datasheet"]},
+        {"id": "jtag-gnd-3", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]},
+        {"id": "jtag-tck", "name": "JTAG_TCK", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "JTAG", "signal": "TCK"}, {"bus": "debug", "role": "SWD", "signal": "SWCLK"}], "functions": ["JTAG_TCK", "SWCLK", "PB28"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Same pin as JTAG_TCK on the DEBUG header.", "src": ["cad-files", "due-pinout", "product-page", "sam3x-datasheet"]},
+        {"id": "jtag-gnd-5", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]},
+        {"id": "jtag-tdo", "name": "JTAG_TDO", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "JTAG", "signal": "TDO"}], "functions": ["JTAG_TDO", "TRACESWO", "PB30"], "warning": {"level": "careful", "text": "Rated for 2 mA: it is in the chip's pin group 2, and the chip's datasheet gives this pin's TDO output only 2 mA. {sam3x-datasheet}"}, "src": ["cad-files", "due-pinout", "sam3x-datasheet"]},
+        {"id": "jtag-nc", "name": "NC", "category": "nc", "note": "Not connected to anything. {cad-files}", "src": ["cad-files", "due-pinout"]},
+        {"id": "jtag-tdi", "name": "JTAG_TDI", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "JTAG", "signal": "TDI"}], "functions": ["JTAG_TDI", "PB29"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "src": ["cad-files", "due-pinout", "product-page", "sam3x-datasheet"]},
+        {"id": "jtag-gnd-9", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]},
+        {"id": "jtag-reset", "name": "RESET", "type": "I", "category": "control", "functions": ["JTAG_RESET", "NRSTB"], "warning": {"level": "careful", "text": "Wired to the reset button and, through a 1 kΩ resistor, to the USB chip. {cad-files}"}, "note": "Joined to RESET on the power header through a 0 Ω resistor. {cad-files}", "sharedWith": ["reset-button", "usb-chip"], "src": ["cad-files", "due-pinout"]}
+      ]
+    },
+    {
+      "id": "debug",
+      "label": "DEBUG",
+      "title": "DEBUG header: JTAG_TCK, JTAG_TMS and RESET",
+      "axis": "x",
+      "origin": {
+        "x": -17.145,
+        "z": -16.815
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "male-up",
+      "pins": [
+        {"id": "debug-gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["cad-files", "due-pinout"]},
+        {"id": "debug-tck", "name": "JTAG_TCK", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "JTAG", "signal": "TCK"}, {"bus": "debug", "role": "SWD", "signal": "SWCLK"}], "functions": ["JTAG_TCK", "SWCLK", "PB28"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Same pin as JTAG_TCK on the JTAG header.", "src": ["cad-files", "due-pinout", "product-page", "sam3x-datasheet"]},
+        {"id": "debug-tms", "name": "JTAG_TMS", "type": "I/O", "category": "bus", "buses": [{"bus": "debug", "role": "JTAG", "signal": "TMS"}, {"bus": "debug", "role": "SWD", "signal": "SWDIO"}], "functions": ["JTAG_TMS", "SWDIO", "PB31"], "warning": {"level": "careful", "text": "Rated for 3 mA: it is in the chip's pin group 2, which gives less current than the other pins. {product-page} {sam3x-datasheet}"}, "note": "Same pin as JTAG_TMS on the JTAG header.", "src": ["cad-files", "due-pinout", "product-page", "sam3x-datasheet"]},
+        {"id": "debug-reset", "name": "RESET", "type": "I", "category": "control", "functions": ["RESET", "NRSTB"], "warning": {"level": "careful", "text": "Wired to the reset button and, through a 1 kΩ resistor, to the USB chip. {cad-files}"}, "note": "Same pin as RESET on the power header.", "sharedWith": ["reset-button", "usb-chip"], "src": ["cad-files", "due-pinout"]}
+      ]
+    }
+  ],
+  "holes": [
+    {"x": 45.72, "z": 24.13, "d": 3.2},
+    {"x": -35.56, "z": -24.13, "d": 3.2},
+    {"x": 39.37, "z": -24.13, "d": 3.2},
+    {"x": -36.83, "z": 24.13, "d": 3.2},
+    {"x": 15.24, "z": -8.89, "d": 3.2},
+    {"x": 15.24, "z": 19.05, "d": 3.2}
+  ],
+  "pinIntro": "Pins are listed header by header, in the order of the board file's pads. {cad-files} The number in code is what a sketch types, such as `13`, `A0` or `DAC0`. {variant-h} Arduino says every digital pin of the Due can trigger an interrupt, so no pin is marked for it. {attachinterrupt-ref} In the core that means pins 0 to 53 and A0 to A11. {variant-h} The default I2C bus, `Wire`, is on pins 20 and 21. {variant-h} `Serial` is on pins 0 and 1. {serial-ref} SPI is only on the 2 × 3 SPI header in the middle of the board. {spi-ref} {cad-files} Arduino's pinout says CIPO and COPI are the new names for MISO and MOSI. {due-pinout} Port names such as PA8 are the chip's own pin names, from Arduino's full pinout. {due-pinout} Pins in the chip's pin group 2 give less current than the others, and are marked Careful. {product-page} {sam3x-datasheet}",
+  "watchOuts": [
+    {"id": "signals-3v3", "title": "Signals are 3.3 V, not 5 V", "text": "The Due's pins work at 3.3 V. {product-page} More than 3.3 V on any I/O pin can damage the board. {due-datasheet} The SAM3X8E's absolute maximum is 4.0 V. {sam3x-datasheet} The one exception is ICSP1: its signal pins belong to the USB chip, which works at 5 V. {cad-files} The +5V pins on the power header, on XIO and on the SPI and ICSP1 headers carry 5 V, so keep them off the signal pins. {cad-files}", "badge": "note", "badgeLabel": "Every signal pin but ICSP1"},
+    {
+      "id": "power-in",
+      "title": "Power it through USB, the jack or VIN",
+      "text": "A USB socket takes 4.8 to 5.5 V. {due-datasheet} The jack and VIN take 7 to 12 V. {due-datasheet} {power-pins-guide} VIN has no reverse-polarity protection (protection against a supply connected the wrong way round). {power-pins-guide} Feeding power into the +5V or +3V3 pins is not recommended. {power-pins-guide}",
+      "badge": "power",
+      "pins": ["vin", "5v", "3v3", "xio-5v-1", "xio-5v-2", "spi-5v", "icsp1-5v", "jtag-3v3"]
+    },
+    {
+      "id": "pin-current",
+      "title": "Most pins give 8 mA, some only 3 mA",
+      "text": "Arduino's datasheet rates each pin at 8 mA. {due-datasheet} Pins in the chip's group 2 are rated for 3 mA. {product-page} All pins together may give at most 130 mA. {sam3x-datasheet} The chip's datasheet puts some of its pins in group 2. {sam3x-datasheet} Through the core's pin table, those are pins 0, 2, 13, 16 to 22, 43 and 52, A0 to A11, DAC0, DAC1, CANRX and SDA1. {variant-cpp} So are the debug lines JTAG_TMS, JTAG_TCK, JTAG_TDI and JTAG_TDO on the JTAG and DEBUG headers, and JTAG_TDO gives only 2 mA. {sam3x-datasheet}",
+      "badge": "careful",
+      "pins": ["d0", "d2", "d13", "d16", "d17", "d18", "d19", "d20", "d21", "d22", "d43", "d52", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "dac0", "dac1", "canrx", "sda1", "jtag-tms", "jtag-tck", "jtag-tdo", "jtag-tdi", "debug-tck", "debug-tms"]
+    },
+    {
+      "id": "spi-header",
+      "title": "SPI is only on the SPI header",
+      "text": "The Due has one SPI bus. {variant-h} It comes out only on the 2 × 3 SPI header in the middle of the board, as pins 74, 75 and 76. {spi-ref} {cad-files} Pins 11, 12 and 13 are not SPI pins on the Due. {variant-h} Chip select is up to your sketch: `SPI.begin()` drives none. {spi-cpp} Arduino's extended SPI library can use pins 4, 10 and 52 as chip selects. {due-extended-spi}",
+      "badge": "bus",
+      "pins": ["spi-cipo", "spi-sck", "spi-copi", "d4", "d10", "d52"]
+    },
+    {
+      "id": "two-usb",
+      "title": "Two USB ports, two board entries",
+      "text": "The programming port is the one nearer the barrel jack. {cad-files} It goes through the USB chip to the SAM3X8E's first serial port. {due-16u2-tutorial} In code that port is `Serial`, on pins 0 and 1. {serial-ref} The native port is the SAM3X8E's own USB. {cad-files} In code it is `SerialUSB`. {variant-h} The IDE has an entry for each: Arduino Due (Programming Port) and Arduino Due (Native USB Port). {boards-txt}",
+      "badge": "note",
+      "pins": ["d0", "d1"]
+    },
+    {"id": "erase", "title": "The ERASE button wipes your sketch", "text": "Pressing ERASE ties the SAM3X8E's ERASE pin to 3.3 V. {cad-files} Held for more than 220 ms, that erases the flash memory where your sketch is stored. {sam3x-datasheet}", "badge": "careful"}
+  ],
+  "limits": {
+    "absoluteMax": [
+      {"parameter": "Voltage on any signal pin but ICSP1's", "min": "−0.3", "max": "4.0", "unit": "V", "src": ["sam3x-datasheet", "due-datasheet", "cad-files"], "note": "The SAM3X8E's absolute maximum. {sam3x-datasheet} Arduino says more than 3.3 V on any I/O pin can damage the board. {due-datasheet} The ICSP1 pins belong to the USB chip, which works at 5 V. {cad-files}"},
+      {"parameter": "Voltage at VIN or the barrel jack", "max": "16", "unit": "V", "src": ["due-datasheet"], "note": "The top of Arduino's permissible range of 6 to 16 V. {due-datasheet}"},
+      {"parameter": "Current through all signal pins together", "max": "130", "unit": "mA", "src": ["sam3x-datasheet", "product-page", "due-pinout"]}
+    ],
+    "recommended": [
+      {"parameter": "Supply at the barrel jack or VIN", "min": "7", "max": "12", "unit": "V", "src": ["due-datasheet", "product-page", "power-pins-guide"]},
+      {"parameter": "Current the jack supply should be able to give", "typ": "1.5", "unit": "A", "src": ["power-pins-guide"]},
+      {"parameter": "Voltage at a USB socket", "min": "4.8", "typ": "5.0", "max": "5.5", "unit": "V", "src": ["due-datasheet"]},
+      {"parameter": "Voltage on a signal pin but ICSP1's", "max": "3.3", "unit": "V", "src": ["due-datasheet", "product-page", "cad-files"], "note": "The ICSP1 pins belong to the USB chip, which works at 5 V. {cad-files}"},
+      {"parameter": "Current the board draws in normal use", "min": "130", "max": "800", "unit": "mA", "src": ["due-datasheet"]},
+      {"parameter": "Operating temperature", "min": "−40", "typ": "25", "max": "85", "unit": "°C", "src": ["due-datasheet"]}
+    ],
+    "drive": [
+      {"parameter": "Current per signal pin in group 1", "max": "8", "unit": "mA", "src": ["due-datasheet", "product-page", "sam3x-datasheet"], "note": "Arduino's datasheet gives 8 mA for every pin. {due-datasheet} Tech Specs give 9 mA for group 1 pins. {product-page} The chip's datasheet allows group 1 pins 15 mA out and 9 mA in. {sam3x-datasheet}"},
+      {"parameter": "Current per signal pin in group 2", "max": "3", "unit": "mA", "src": ["product-page", "sam3x-datasheet"], "note": "The chip's datasheet allows these pins 3 mA out and 6 mA in. {sam3x-datasheet} It gives JTAG_TDO, on the JTAG header, only 2 mA out. {sam3x-datasheet}"},
+      {"parameter": "Current through all signal pins together", "max": "130", "unit": "mA", "src": ["sam3x-datasheet", "product-page", "due-pinout"]},
+      {"parameter": "Current from the +3V3 pin", "unit": "mA", "src": ["due-datasheet", "power-pins-guide"], "note": "Not specified by Arduino."},
+      {"parameter": "Current from the +5V pin", "unit": "mA", "src": ["due-datasheet", "power-pins-guide", "cad-files", "mf-msmf-datasheet"], "note": "Not specified by Arduino. On USB power, the power passes a fuse that holds 500 mA. {cad-files} {mf-msmf-datasheet} A computer's USB port usually gives 500 mA at most. {power-pins-guide}"}
+    ],
+    "driveNote": "Arduino's datasheet rates each pin at 8 mA. {due-datasheet} The Tech Specs on Arduino's hardware page rate pins in the chip's group 2 at 3 mA. {product-page} This page uses the lower figure for each pin.",
+    "note": "A USB socket takes 4.8 to 5.5 V, and the barrel jack and VIN take 7 to 12 V. {due-datasheet} Feeding power into the +5V or +3V3 pins is not recommended. {power-pins-guide}"
+  },
+  "features": ["SAM3X8E, a 32-bit ARM Cortex-M3 chip, at 84 MHz {sam3x-datasheet} {product-page}", "512 KB flash (524288 bytes for sketches) and 96 KB SRAM {product-page} {boards-txt}", "54 digital pins, 12 of them with PWM, 12 analog inputs and 2 DAC outputs {product-page}", "Analog inputs read 10 bits by default and up to 12 bits; the DAC outputs are 12-bit {analogreadresolution-ref} {variant-h}", "PWM at 1000 Hz, 8-bit by default {variant-h}", "4 hardware serial ports, 2 I2C buses, 1 SPI bus on its own header, and CAN with an external transceiver {product-page} {variant-h}", "Programming port (micro-B, through an ATmega16U2 USB chip) and native USB port (micro-AB, USB device or host) {cad-files} {due-datasheet}", "Barrel jack for 7 to 12 V, centre positive {due-datasheet} {power-pins-guide}", "5 V step-down module MPM3610 and 3.3 V regulator NX1117CE33Z {cad-files} {due-schematic}", "Reset and erase buttons, a 2 × 5 JTAG header at 1.27 mm pitch and a 4-pin DEBUG header {product-page} {cad-files}", "Circuit board 101.6 × 53.34 mm with six 3.2 mm mounting holes, 36 g {cad-files} {due-datasheet}"],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "SAM3X8E",
+      "partNumber": "ATSAM3X8EA-AU",
+      "summary": "The main chip, which runs your sketch. It is a 32-bit ARM Cortex-M3 microcontroller. {sam3x-datasheet}",
+      "body": ["The board file names the part fitted, the ATSAM3X8EA-AU. {cad-files} It is the 512 KB flash version, in a 144-lead LQFP package. {sam3x-datasheet} Arduino's Tech Specs call it the AT91SAM3X8E. {product-page}", "It runs at 84 MHz. {product-page} The core gives the board's main oscillator as 12 MHz. {variant-h} It has 512 KB of flash memory for your sketch and 96 KB of RAM. {product-page} The RAM is split into banks of 64 KB and 32 KB. {due-datasheet}", "Its pins work at 3.3 V. {product-page} More than 3.3 V on any I/O pin can damage the board. {due-datasheet}"],
+      "facts": [["Core", "ARM Cortex-M3, 32-bit"], ["Clock", "84 MHz"], ["Flash", "512 KB"], ["RAM", "96 KB, in banks of 64 KB and 32 KB"], ["Package", "LQFP, a thin square package with 144 legs on its four sides, 20 × 20 mm"]],
+      "shapes": [
+        {"kind": "chip-leaded", "x": -1.905, "z": 0.635, "w": 22.0, "d": 22.0, "h": 1.5, "rot": 180, "label": "SAM3X8E"}
+      ],
+      "src": ["product-page", "cad-files", "sam3x-datasheet", "boards-txt", "variant-h", "due-datasheet"]
+    },
+    {
+      "id": "usb-chip",
+      "name": "USB chip",
+      "partNumber": "ATMEGA16U2-MU",
+      "summary": "An ATmega16U2 behind the programming port. {cad-files} It turns USB from your computer into the first serial port of the SAM3X8E. {due-16u2-tutorial} That port is on pins 0 and 1. {serial-ref}",
+      "body": ["It drives pin 0 through a buffer chip and listens on pin 1. {cad-files}", "It also drives the TX1 and RX1 LEDs by the USB sockets. {cad-files} It runs from a 16 MHz crystal of its own. {cad-files}", "It runs from the board's 5 V, so its ICSP1 header works at 5 V levels. {cad-files}", "It is wired to the SAM3X8E's reset line through a 1 kΩ resistor, and to its ERASE pin through a transistor. {cad-files}"],
+      "facts": [["Package", "QFN, a flat package with 32 pads and no legs, 5 × 5 mm"], ["Clock", "16 MHz crystal"], ["Supply", "5 V"]],
+      "pins": ["d0", "d1", "icsp1-cipo", "icsp1-sck", "icsp1-copi", "icsp1-reset", "reset", "spi-reset", "debug-reset", "jtag-reset"],
+      "shapes": [
+        {"kind": "chip", "x": -32.614, "z": 7.163, "w": 5.0, "d": 5.0, "h": 1.0, "rot": 90, "label": "ATmega16U2"}
+      ],
+      "src": ["cad-files", "due-16u2-tutorial", "atmega16u2-datasheet", "due-pinout", "serial-ref"]
+    },
+    {
+      "id": "usb-programming",
+      "name": "Programming USB port",
+      "partNumber": "MCR-B-S-RA-SMT-CS1TR",
+      "summary": "A micro-B socket wired to the USB chip. {cad-files} Arduino calls it the programming USB port. {due-datasheet}",
+      "body": ["Behind it, the USB chip turns USB into the SAM3X8E's first serial port. {due-16u2-tutorial} In code that port is `Serial`, on pins 0 and 1. {serial-ref}", "Arduino's guide to the SAM core tells you to choose Arduino Due (Programming Port) in the IDE. {sam-core-guide}", "Its USB power passes a 500 mA resettable fuse, F2. {cad-files}"],
+      "facts": [["Socket", "Micro-USB B"], ["In code", "`Serial`"], ["Fuse", "500 mA, resettable"]],
+      "shapes": [
+        {"kind": "usb-micro", "x": -49.149, "z": 4.445, "w": 5.08, "d": 7.11, "h": 2.6, "rot": 180, "label": "Programming", "overhang": true}
+      ],
+      "src": ["cad-files", "due-datasheet", "due-16u2-tutorial", "serial-ref", "sam-core-guide"]
+    },
+    {
+      "id": "usb-native",
+      "name": "Native USB port",
+      "partNumber": "MCR-AB1-S-RA-SMT-TR",
+      "summary": "The SAM3X8E's own USB, a micro-AB socket wired straight to the chip. {cad-files} Arduino calls it the native USB port. {due-datasheet}",
+      "body": ["In code it is `SerialUSB`. {variant-h} The IDE has a board entry for it, Arduino Due (Native USB Port). {boards-txt}", "It lets the Due act as a USB device or as a USB host (USB OTG). {due-datasheet} Arduino gives a mouse as an example of what it can host. {product-page}", "Its USB power passes a 500 mA resettable fuse, F1. {cad-files} A transistor that the op amp switches then joins it to the board's 5 V. {due-schematic}"],
+      "facts": [["Socket", "Micro-USB AB"], ["In code", "`SerialUSB`"], ["Fuse", "500 mA, resettable"]],
+      "shapes": [
+        {"kind": "usb-micro", "x": -48.553, "z": -11.43, "w": 6.0, "d": 7.0, "h": 2.6, "rot": 180, "label": "Native", "overhang": true}
+      ],
+      "src": ["cad-files", "due-datasheet", "variant-h", "boards-txt", "product-page", "due-schematic"]
+    },
+    {
+      "id": "power-jack",
+      "name": "Barrel jack",
+      "summary": "Power in from a 7 to 12 V supply. {due-datasheet} The centre pin is positive. {power-pins-guide}",
+      "body": ["It takes a plug with a 5.5 mm sleeve and a 2.1 mm pin. {power-pins-guide} Arduino recommends a 7 to 12 V supply that can give 1.5 A. {power-pins-guide}", "The supply passes a ferrite bead and a diode, then reaches the VIN pin and the 5 V module. {cad-files}", "Arduino's drawing puts its top 11.18 mm above the board. {due-datasheet}"],
+      "facts": [["Plug", "5.5 mm sleeve, 2.1 mm pin"], ["Polarity", "Centre positive"], ["Voltage", "7 to 12 V"]],
+      "pins": ["vin"],
+      "shapes": [
+        {"kind": "barrel-jack", "x": -45.86, "z": 18.872, "w": 13.49, "d": 9.14, "h": 11.18, "rot": 180, "label": "Power", "overhang": true}
+      ],
+      "src": ["due-datasheet", "power-pins-guide", "cad-files"]
+    },
+    {
+      "id": "regulator-5v",
+      "name": "5 V module",
+      "partNumber": "MPM3610GQV-P",
+      "summary": "A step-down module that makes the board's 5 V from VIN. {cad-files} A step-down module is a small power supply that turns a higher voltage into a lower one.",
+      "body": ["The schematic shows it between VIN and the board's 5 V. {due-schematic} The board file gives its part number as MPM3610GQV-P. {cad-files}"],
+      "facts": [["Makes", "5 V from VIN"], ["Package", "QFN, a flat package with 20 pads and no legs"]],
+      "pins": ["vin", "5v", "xio-5v-1", "xio-5v-2", "spi-5v", "icsp1-5v"],
+      "shapes": [
+        {"kind": "chip", "x": 30.734, "z": -0.152, "w": 5.0, "d": 3.0, "h": 1.6, "rot": 270, "label": "5 V"}
+      ],
+      "src": ["cad-files", "due-schematic"]
+    },
+    {
+      "id": "regulator-3v3",
+      "name": "3.3 V regulator",
+      "partNumber": "NX1117CE33Z",
+      "summary": "Makes the board's 3.3 V from its 5 V. {cad-files} {due-schematic}",
+      "body": ["The board file describes it as a low-dropout linear regulator. {cad-files} Low-dropout means it keeps its output steady even when its input is only a little higher than that output."],
+      "facts": [["Makes", "3.3 V from 5 V"], ["Package", "SOT-223"]],
+      "pins": ["3v3", "ioref", "jtag-3v3"],
+      "shapes": [
+        {"kind": "regulator", "x": 30.836, "z": -6.807, "w": 7.0, "d": 6.5, "h": 1.8, "rot": 180, "label": "3.3 V"}
+      ],
+      "src": ["cad-files", "due-schematic"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "IT-1157AHNP-160G-G_GTR",
+      "summary": "Pressing it connects the SAM3X8E's reset line to ground. {cad-files} Arduino's datasheet lists it as the reset button. {due-datasheet}",
+      "body": ["The board prints RESET beside it. {cad-files} The same reset line is on the power header, the SPI header and both debug headers. {cad-files}"],
+      "facts": [["Printed", "RESET"], ["Wired between", "RESET and GND"]],
+      "pins": ["reset", "spi-reset", "debug-reset", "jtag-reset"],
+      "shapes": [
+        {"kind": "button", "x": -44.577, "z": -22.098, "w": 6.0, "d": 6.0, "h": 2.5, "rot": 0, "label": "Reset"}
+      ],
+      "src": ["due-datasheet", "cad-files"]
+    },
+    {
+      "id": "erase-button",
+      "name": "Erase button",
+      "partNumber": "IT-1185AP1C-160G-G_T&R",
+      "summary": "Pressing it ties the SAM3X8E's ERASE pin to 3.3 V. {cad-files} Held high for more than 220 ms, that pin erases the chip's flash memory, where your sketch is stored. {sam3x-datasheet}",
+      "body": ["Arduino's pinout calls it the Flash and NVM Configuration Bits Erase button. {due-pinout} A press shorter than 100 ms is ignored. {sam3x-datasheet}", "The USB chip can also drive the ERASE pin, through a transistor. {cad-files}"],
+      "facts": [["Printed", "ERASE"], ["Erases after", "More than 220 ms"]],
+      "shapes": [
+        {"kind": "button", "x": 21.882, "z": -12.04, "w": 3.99, "d": 2.54, "h": 1.5, "rot": 0, "label": "Erase"}
+      ],
+      "src": ["cad-files", "sam3x-datasheet", "due-pinout"]
+    },
+    {
+      "id": "op-amp",
+      "name": "Op amp",
+      "partNumber": "LMV358IDGKR",
+      "summary": "An LMV358 op amp (operational amplifier), a chip with two amplifiers in it. {cad-files} One half drives the L LED from pin 13. {cad-files} The other half watches VIN and switches the native USB port's power. {due-schematic}",
+      "body": ["Pin 13 goes into one half, used as a buffer, and its output drives the L LED through a 1 kΩ resistor. {cad-files}"],
+      "pins": ["d13"],
+      "shapes": [
+        {"kind": "chip-soic", "x": -31.445, "z": -1.269, "w": 3.0, "d": 4.9, "h": 1.1, "rot": 270}
+      ],
+      "src": ["cad-files", "due-schematic"]
+    },
+    {
+      "id": "usb-fuses",
+      "name": "USB fuses",
+      "partNumber": "MF-MSMF050-2",
+      "summary": "Two 500 mA resettable fuses, one on each USB port's power. {cad-files} Each holds 0.5 A and trips at 1 A. {mf-msmf-datasheet}",
+      "body": ["F1 is on the native port and F2 on the programming port. {cad-files}"],
+      "facts": [["Holds", "500 mA"], ["Trips", "1 A, at 23 °C"], ["Maximum voltage", "15 V"]],
+      "shapes": [
+        {"kind": "fuse", "x": -38.252, "z": -14.122, "w": 4.55, "d": 3.24, "h": 0.85},
+        {"kind": "fuse", "x": -46.533, "z": -3.2, "w": 3.24, "d": 4.55, "h": 0.85}
+      ],
+      "src": ["cad-files", "mf-msmf-datasheet"]
+    },
+    {
+      "id": "crystal-12mhz",
+      "name": "12 MHz crystal",
+      "summary": "Sets the SAM3X8E's main clock. {cad-files} The core gives the main oscillator as 12 MHz and runs the chip at 84 MHz. {variant-h}",
+      "facts": [["Frequency", "12 MHz"], ["Package", "3.2 × 2.5 mm"]],
+      "shapes": [
+        {"kind": "crystal-smd", "x": -13.284, "z": -13.843, "w": 2.5, "d": 3.2, "h": 0.8}
+      ],
+      "src": ["cad-files", "variant-h"]
+    },
+    {
+      "id": "crystal-32khz",
+      "name": "32.768 kHz crystal",
+      "partNumber": "ABS07-32.768KHZ-T",
+      "summary": "The SAM3X8E's slow clock. {cad-files}",
+      "facts": [["Frequency", "32.768 kHz"]],
+      "shapes": [
+        {"kind": "crystal-smd", "x": -19.507, "z": -2.591, "w": 1.5, "d": 3.2, "h": 0.9}
+      ],
+      "src": ["cad-files"]
+    },
+    {
+      "id": "crystal-16mhz",
+      "name": "16 MHz crystal",
+      "summary": "Sets the USB chip's clock. {cad-files}",
+      "facts": [["Frequency", "16 MHz"], ["Package", "3.2 × 2.5 mm"]],
+      "shapes": [
+        {"kind": "crystal-smd", "x": -41.25, "z": 10.719, "w": 3.2, "d": 2.5, "h": 0.8}
+      ],
+      "src": ["cad-files"]
+    },
+    {
+      "id": "vin-capacitor",
+      "name": "VIN capacitor",
+      "summary": "A 47 µF electrolytic capacitor on VIN. {cad-files}",
+      "facts": [["Value", "47 µF"]],
+      "pins": ["vin"],
+      "shapes": [
+        {"kind": "capacitor-can", "x": -27.762, "z": 20.676, "w": 6.3, "d": 6.3, "h": 5.4, "rot": 90, "label": "VIN"}
+      ],
+      "src": ["cad-files"]
+    },
+    {
+      "id": "led-on",
+      "name": "ON LED",
+      "partNumber": "KPT-2012SGC",
+      "summary": "The green power LED, printed ON. {cad-files} It lights from the board's 3.3 V. {cad-files}",
+      "body": ["Arduino's pinout labels it Power. {due-pinout}"],
+      "facts": [["Colour", "Green"], ["Printed", "ON"]],
+      "shapes": [
+        {"kind": "led", "x": -40.259, "z": -1.016, "w": 2.0, "d": 1.25, "h": 0.8}
+      ],
+      "src": ["cad-files", "due-pinout"]
+    },
+    {
+      "id": "led-l",
+      "name": "L LED",
+      "partNumber": "KPT-2012YC",
+      "summary": "Yellow, printed L. {cad-files} Pin 13 drives it, through the op amp. {cad-files}",
+      "body": ["In code, `LED_BUILTIN` is pin 13. {variant-h}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "L"], ["Pin", "13, `LED_BUILTIN`"]],
+      "pins": ["d13"],
+      "shapes": [
+        {"kind": "led", "x": -40.259, "z": -2.896, "w": 2.0, "d": 1.25, "h": 0.8}
+      ],
+      "src": ["cad-files", "variant-h"]
+    },
+    {
+      "id": "led-tx",
+      "name": "TX LED",
+      "partNumber": "KPT-2012YC",
+      "summary": "Yellow, printed TX. {cad-files} The SAM3X8E drives it from its pin PA21. {cad-files}",
+      "body": ["In the core it is pin 73. {variant-h} Arduino's pinout calls it the TXL LED. {due-pinout}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "TX"], ["Pin in code", "73"]],
+      "shapes": [
+        {"kind": "led", "x": -40.259, "z": -4.775, "w": 2.0, "d": 1.25, "h": 0.8}
+      ],
+      "src": ["cad-files", "variant-h", "due-pinout"]
+    },
+    {
+      "id": "led-rx",
+      "name": "RX LED",
+      "partNumber": "KPT-2012YC",
+      "summary": "Yellow, printed RX. {cad-files} The SAM3X8E drives it from its pin PC30. {cad-files}",
+      "body": ["In the core it is pin 72. {variant-h} Arduino's pinout calls it the RXL LED. {due-pinout}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "RX"], ["Pin in code", "72"]],
+      "shapes": [
+        {"kind": "led", "x": -40.259, "z": -6.655, "w": 2.0, "d": 1.25, "h": 0.8}
+      ],
+      "src": ["cad-files", "variant-h", "due-pinout"]
+    },
+    {
+      "id": "led-tx1",
+      "name": "TX1 LED",
+      "partNumber": "KPT-2012YC",
+      "summary": "Yellow, printed TX1. {cad-files} The USB chip drives it. {cad-files}",
+      "body": ["Arduino's pinout calls it the TX LED, on the USB chip's PD5 pin. {due-pinout}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "TX1"]],
+      "shapes": [
+        {"kind": "led", "x": -46.431, "z": 13.259, "w": 2.0, "d": 1.25, "h": 0.8}
+      ],
+      "src": ["cad-files", "due-pinout"]
+    },
+    {
+      "id": "led-rx1",
+      "name": "RX1 LED",
+      "partNumber": "KPT-2012YC",
+      "summary": "Yellow, printed RX1. {cad-files} The USB chip drives it. {cad-files}",
+      "body": ["Arduino's pinout calls it the RX LED, on the USB chip's PD4 pin. {due-pinout}"],
+      "facts": [["Colour", "Yellow"], ["Printed", "RX1"]],
+      "shapes": [
+        {"kind": "led", "x": -46.533, "z": 9.804, "w": 2.0, "d": 1.25, "h": 0.8}
+      ],
+      "src": ["cad-files", "due-pinout"]
+    }
+  ],
+  "conflicts": [
+    {"topic": "Product number", "text": "Tech Specs and the datasheet give the SKU A000062. {product-page} {due-datasheet} The pinout prints A000056. {due-pinout} The pinout, schematic and board files carry it in their file names. {product-page} The hardware page lists both. {product-page} This page uses A000062 and lists A000056 as another name."},
+    {"topic": "PWM pins", "text": "The datasheet marks PWM on pins 2 to 13. {due-datasheet} So does the German `analogWrite()` reference. {analogwrite-ref-de} Tech Specs count 12 PWM pins. {product-page} The core's `digitalPinHasPWM()` answers yes for any pin with a timer channel in its pin table. {variant-h} A4, A6 and A7 have one, so it answers yes for them too. {variant-cpp} But on those three, `analogWrite()` gives no PWM, only a plain digital output, low below 128 and high from 128. {wiring-analog-c} This page marks PWM on pins 2 to 13 only."},
+    {"topic": "Current per pin", "text": "Tech Specs give 9 mA for group 1 pins and 3 mA for group 2. {product-page} The datasheet gives 8 mA for every pin. {due-datasheet} The chip's datasheet gives group 1 pins 15 mA out and 9 mA in, and group 2 pins 3 mA out and 6 mA in. {sam3x-datasheet} Tech Specs, the pinout and the chip's datasheet agree on 130 mA for all pins together. {product-page} {due-pinout} {sam3x-datasheet} This page uses the lower figure for each pin: 8 mA, or 3 mA in group 2."},
+    {"topic": "Input voltage", "text": "The datasheet's power section gives a 7 to 12 V supply and a 6 to 16 V permissible range. {due-datasheet} Its table of recommended conditions gives VIN as 6 V minimum, 7 V typical and 16 V maximum. {due-datasheet} Tech Specs and the power guide say 7 to 12 V. {product-page} {power-pins-guide} The full pinout labels the jack 6 to 20 V. {due-pinout} This page uses 7 to 12 V, with 16 V as the most VIN may take."},
+    {"topic": "Supply regulated to 3.3 V", "text": "One sentence in the datasheet's power section says that, because the Due runs at 3.3 V, any external power source must be regulated to that voltage. {due-datasheet} The same section gives 7 to 12 V for the jack and VIN, and the datasheet's recommended conditions give 6 V as the least VIN takes. {due-datasheet} Tech Specs give 3.3 V as the I/O voltage and 7 to 12 V as the input voltage. {product-page} This page follows 7 to 12 V for the jack and VIN."},
+    {"topic": "Highest voltage on a pin", "text": "The datasheet's safety note says the I/O pins tolerate 3.3 V at most, and more can damage the board. {due-datasheet} The chip's absolute maximum is 4.0 V on its input pins. {sam3x-datasheet} This page treats 3.3 V as the limit for use and 4.0 V as the chip's absolute maximum."},
+    {"topic": "Input protection", "text": "The datasheet's input table says the board has overvoltage protection and anti-polarity protection. {due-datasheet} In the board file the header signal pins are wired to the chip with no protection parts. {cad-files} Of the power inputs, only the barrel jack's path has a diode. {cad-files} Arduino's power guide says VIN has no reverse-polarity protection. {power-pins-guide} This page follows the board file and the guide."},
+    {"topic": "Board size", "text": "The board file's outline is 101.6 × 53.34 mm. {cad-files} The datasheet's feature table and outline drawing give the same. {due-datasheet} The datasheet's text gives 101.52 × 53.3 mm, and its connector drawing 53.21 mm across. {due-datasheet} Tech Specs give 101.5 × 53.3 mm. {product-page} This page uses the board file."},
+    {"topic": "Mounting holes", "text": "The board file has six 3.2 mm holes. {cad-files} The datasheet's outline drawing also gives 3.2 mm. {due-datasheet} Its connector drawing gives 3.18 mm and 3.1 mm. {due-datasheet} Both drawings give 2.25 mm for the step at the far end of the board, where the board file steps 2.54 mm. {due-datasheet} {cad-files} Other distances on the drawings differ from the board file's by up to about 0.3 mm. {due-datasheet} This page uses the board file."},
+    {"topic": "DAC names", "text": "The full pinout labels the DAC pins DAC2/D66 and DAC1/D67. {due-pinout} The datasheet also speaks of DAC1 and DAC2. {due-datasheet} The core names them DAC0 (66) and DAC1 (67). {variant-h} The board prints DAC0 and DAC1. {cad-files} This page follows the core and the board."},
+    {"topic": "The I2C pins by AREF", "text": "The full pinout labels the two pins beside AREF D20/SDA and D21/SCL, and marks them as the default I2C pins. {due-pinout} The datasheet calls them D20/SDA1 and D21/SCL1. {due-datasheet} In the core they are pins 70 and 71, the second I2C bus `Wire1`, and the default bus `Wire` is on pins 20 and 21 of the COMMUNICATION header. {variant-h} The Wire reference agrees with the core. {wire-ref} The board prints SDA1 and SCL1 there. {cad-files} This page follows the core."},
+    {"topic": "Serial labels on COMMUNICATION", "text": "The board file prints TX0, RX0, TX1, RX1, TX2 and RX3 beside pins 14 to 19. {cad-files} The core, the full pinout and the Serial reference make them TX3, RX3, TX2, RX2, TX1 and RX1. {variant-cpp} {due-pinout} {serial-ref} This page names the pins and their serial ports as the core does, and shows the board file's print as the printed label. None of the sources used says whether boards as sold carry the same print."},
+    {"topic": "Pin 0 in the datasheet", "text": "The datasheet's 26-pin table calls pin 0 D0/TX0 but describes it as the Serial 0 receiver. {due-datasheet} The full pinout calls it D0/RX0. {due-pinout} The Serial reference makes pin 0 the receive pin. {serial-ref} This page follows the pinout and the core."},
+    {"topic": "Header numbering", "text": "The datasheet numbers POWER, ADCL and ADCH as one 24-pin connector, PWMH, PWML and COMMUNICATION as one 26-pin connector counted from the AREF end, and the two rows of XIO as two tables. {due-datasheet} The board file has separate headers, each numbered from its own pad 1. {cad-files} This page lists pins by the board file's headers and pad order."},
+    {"topic": "Bus pins on D8 to D13", "text": "The datasheet's 26-pin table names D13, D12, D11 and D10 as SPI pins, and D9 and D8 as a third I2C bus. {due-datasheet} The core has one SPI bus, on the SPI header, and two I2C buses, on pins 20 and 21 and on SDA1 and SCL1. {variant-h} The datasheet's own feature table counts one SPI bus, on the SPI header, and two I2C buses. {due-datasheet} This page follows the core: D8 to D13 have no SPI or I2C role, and D10 is listed only as a chip select."},
+    {"topic": "SPI pin names", "text": "The full pinout, the datasheet and the SPI reference call the SPI data pins CIPO and COPI. {due-pinout} {due-datasheet} {spi-ref} The core and the board file call them MISO and MOSI. {variant-h} {cad-files} They are the same pins under old and new names, as the pinout says. {due-pinout} This page uses CIPO and COPI."},
+    {"topic": "5 V pins on the SPI and ICSP1 headers", "text": "The full pinout labels the +5V pin on the power header an output, and the +5V pins of the SPI and ICSP1 headers inputs. {due-pinout} The board file wires all of them to the same 5 V rail. {cad-files} Arduino's power guide does not recommend feeding power into the +5V pin. {power-pins-guide} This page treats every +5V pin the same way."},
+    {"topic": "JTAG header", "text": "The board file numbers CN2's ten pads from +3V3 at pad 1 to RESET at pad 10. {cad-files} The full pinout does the same. {due-pinout} The datasheet numbers the same ten pins the other way round and calls it a 6-pin JTAG connector. {due-datasheet} This page follows the board file."},
+    {"topic": "Debug headers fitted", "text": "The full pinout draws CN2 and DEBUG with header bodies, as it draws the fitted SPI and ICSP1 headers. {due-pinout} The datasheet's connector drawing shows DEBUG but not CN2. {due-datasheet} Arduino's feature text lists a JTAG header. {product-page} This page draws both."},
+    {"topic": "USB sockets", "text": "Tech Specs say micro-USB. {product-page} The board file has a micro-AB and a micro-B socket. {cad-files} Parts of the datasheet call them USB Type-B and two USB-B connectors. {due-datasheet} This page follows the board file and Tech Specs."},
+    {"topic": "Ports of D4 and D10", "text": "The full pinout gives D4 as PA29 and D10 as PA28. {due-pinout} The board file wires D4 to PA29 and PC26, and D10 to PA28 and PC29. {cad-files} The core drives them through PC26 and PC29. {variant-cpp} This page names both chip pins."},
+    {"topic": "Reset button part number", "text": "The schematic's device for the reset button is named TS42031-160W-TR-7260, but its part-number field reads IT-1157AHNP-160G-G_GTR. {cad-files} This page gives the part-number field."},
+    {"topic": "Header height", "text": "Arduino's datasheet side views give the shield headers as 8.3 mm high. {due-datasheet} The board files' part values give them as 8.5 mm. {cad-files} The model on this page draws the shield headers 8.5 mm tall, the board files' figure, and cannot show the side views' 8.3 mm."},
+    {"topic": "Licence of the board files", "text": "The zip of board files holds no licence text: its licence file contains only the word License. {cad-files} The schematic says the board's hardware is licensed under Creative Commons Attribution-ShareAlike 4.0. {due-schematic} This page takes the schematic's licence as the licence of the board files."}
+  ],
+  "sources": [
+    {"key": "product-page", "label": "Arduino Due hardware page (Features and Tech Specs tabs, Downloads)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/due/", "kind": "product-page"},
+    {"key": "due-datasheet", "label": "Arduino Due User Manual (datasheet), SKU A000062", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/datasheets/A000062-datasheet.pdf", "kind": "datasheet"},
+    {"key": "due-pinout", "label": "Arduino Due full pinout (A000056-full-pinout.pdf)", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/pinouts/A000056-full-pinout.pdf", "kind": "pinout"},
+    {"key": "sam3x-datasheet", "label": "SAM3X / SAM3A Datasheet, Atmel-11057C", "publisher": "Microchip (Atmel)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-11057-32-bit-Cortex-M3-Microcontroller-SAM3X-SAM3A_Datasheet.pdf", "kind": "datasheet"},
+    {"key": "atmega16u2-datasheet", "label": "ATmega8U2/16U2/32U2 datasheet, 7799D-AVR-11/10", "publisher": "Microchip (Atmel)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc7799.pdf", "kind": "datasheet"},
+    {"key": "mf-msmf-datasheet", "label": "MF-MSMF Series PTC resettable fuses datasheet", "publisher": "Bourns", "url": "https://www.bourns.com/docs/Product-Datasheets/mfmsmf.pdf", "kind": "datasheet"},
+    {"key": "due-schematic", "label": "Arduino Due schematic (A000056-schematics.pdf), title block DUE_V02g", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/schematics/A000056-schematics.pdf", "kind": "schematic"},
+    {"key": "cad-files", "label": "A000056-cad-files.zip, Eagle files DUE_V02g.brd and DUE_V02g.sch (hardware page, Downloads)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/due/", "kind": "schematic"},
+    {"key": "variant-h", "label": "ArduinoCore-sam variants/arduino_due_x/variant.h", "publisher": "Arduino (GitHub)", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/variants/arduino_due_x/variant.h", "kind": "code"},
+    {"key": "variant-cpp", "label": "ArduinoCore-sam variants/arduino_due_x/variant.cpp", "publisher": "Arduino (GitHub)", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/variants/arduino_due_x/variant.cpp", "kind": "code"},
+    {"key": "boards-txt", "label": "ArduinoCore-sam boards.txt, arduino_due_x_dbg.* and arduino_due_x.* entries", "publisher": "Arduino (GitHub)", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/boards.txt", "kind": "code"},
+    {"key": "wiring-analog-c", "label": "ArduinoCore-sam cores/arduino/wiring_analog.c", "publisher": "Arduino (GitHub)", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/cores/arduino/wiring_analog.c", "kind": "code"},
+    {"key": "spi-cpp", "label": "ArduinoCore-sam libraries/SPI/src/SPI.cpp", "publisher": "Arduino (GitHub)", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-sam/master/libraries/SPI/src/SPI.cpp", "kind": "code"},
+    {"key": "attachinterrupt-ref", "label": "attachInterrupt() language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/", "kind": "reference"},
+    {"key": "serial-ref", "label": "Serial language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/communication/serial/", "kind": "reference"},
+    {"key": "wire-ref", "label": "Wire language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/communication/wire/", "kind": "reference"},
+    {"key": "spi-ref", "label": "SPI language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/communication/SPI/", "kind": "reference"},
+    {"key": "analogreference-ref", "label": "analogReference() language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/", "kind": "reference"},
+    {"key": "analogreadresolution-ref", "label": "analogReadResolution() language reference", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReadResolution/", "kind": "reference"},
+    {"key": "analogwrite-ref-de", "label": "analogWrite() language reference (German)", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/de/funktionen/analog-io/analogWrite/", "kind": "reference"},
+    {"key": "power-pins-guide", "label": "Powering Alternatives for Arduino Boards (Learn article)", "publisher": "Arduino", "url": "https://docs.arduino.cc/learn/electronics/power-pins/", "kind": "user-guide"},
+    {"key": "due-16u2-tutorial", "label": "Upgrading Firmware of the Arduino Due Programming Port 16U2 (tutorial)", "publisher": "Arduino", "url": "https://docs.arduino.cc/tutorials/due/upgrading-16u2-due/", "kind": "user-guide"},
+    {"key": "due-extended-spi", "label": "Extended SPI Library Usage with the Arduino Due (tutorial)", "publisher": "Arduino", "url": "https://docs.arduino.cc/tutorials/due/due-extended-spi/", "kind": "user-guide"},
+    {"key": "sam-core-guide", "label": "Installing the SAM core for the Arduino Due (guide)", "publisher": "Arduino", "url": "https://docs.arduino.cc/software/ide-v1/tutorials/getting-started/cores/arduino-sam/", "kind": "user-guide"}
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Outline, holes, header pads and part positions are read from Arduino's Eagle board file for this design, DUE_V02g, with the site's position tool. These sizes are estimates: the board's 1.6 mm thickness; the body sizes and heights of the two USB sockets, the reset and erase buttons, the six LEDs, the 32.768 kHz crystal, the VIN capacitor, the 5 V module, the 3.3 V regulator and the op amp; the heights of the 12 MHz and 16 MHz crystals; and the length of the barrel jack. The SAM3X8E, the USB chip and the fuses take their sizes from their makers' datasheets, the 12 MHz and 16 MHz crystals their 3.2 × 2.5 mm size from the board file, and the barrel jack's width and height from Arduino's drawing."
+}
