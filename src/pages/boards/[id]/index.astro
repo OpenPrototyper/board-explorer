@@ -39,8 +39,9 @@ const sourceKeys = board.sources.map((s) => s.key);
 const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `{${k}}`).join(' ')}`;
 ---
 <Base title={`${board.name} on Board Explorer`}>
-  {/* On a phone the stage moves up under the title block, so the model is on the first screen; read in this order
-      everywhere (see the styles). */}
+  {/* On a phone the stage moves up under the title block, so the model is on the first screen (see the styles), and
+      the summary, facts and actions move after the selected part's panel in the page too, so they are read and
+      tabbed to in the order they are seen. */}
   <div class="board">
     <section class="top">
       <nav class="path" aria-label="Breadcrumb">
@@ -64,8 +65,8 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
     <section class="explore">
       <Stage board={board} />
       {/* Beside the stage: Watch out, or the selected part in its place (src/scripts/parts.ts). */}
-      <WatchOut board={board} />
       <PartPanel board={board} />
+      <WatchOut board={board} />
     </section>
 
     <PinList board={board} />
@@ -75,6 +76,26 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
 </Base>
 
 <script>
+  // One column (as in the styles below): the summary, facts and actions follow the stage and the part's panel in the
+  // page, as they do on screen, so a screen reader and Tab meet them in that order; wider, they are back above the
+  // stage. The name stays first either way.
+  const lede = document.querySelector<HTMLElement>('.board > .lede, .explore > .lede');
+  const explore = document.querySelector<HTMLElement>('.board > .explore');
+  const watch = explore?.querySelector(':scope > #watch, :scope > .panel:has(#watch)');
+  const oneColumn = matchMedia('screen and (max-width: 747px)');
+  const place = (): void => {
+    if (!lede || !explore) return;
+    const had = lede.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
+    if (oneColumn.matches) {
+      if (lede.parentElement === explore) return;
+      if (watch) watch.before(lede); else explore.append(lede);
+    } else if (lede.parentElement === explore) explore.before(lede);
+    else return;
+    had?.focus({ preventScroll: true });
+  };
+  place();
+  oneColumn.addEventListener('change', place);
+
   import { initFocus } from '../../../scripts/focus';
   initFocus();
   import { initPopups } from '../../../scripts/popup';
@@ -206,13 +227,15 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
       margin-top: 28px;
     }
 
-    .lede {
-      margin-top: 14px;
-      padding-bottom: 0;
-    }
-
     .explore > :global(:not(.stage, .part-panel)) {
       margin-top: 28px;
+    }
+
+    /* After the stage and the part's panel, in the page as on screen (the script above moves it there). */
+    .lede,
+    .explore > .lede {
+      margin-top: 14px;
+      padding-bottom: 0;
     }
   }
 </style>

@@ -110,6 +110,29 @@ test('on a phone the stage comes right after the name and maker, before the summ
   }
 });
 
+test('the page reads and tabs in the order it is seen: on a phone the stage before the summary, wider after; the name first', async ({ page, isMobile }) => {
+  /** The page's landmarks in document order: what a screen reader reads and Tab walks, in order. */
+  const order = () => page.evaluate(() => {
+    const els = { name: 'h1', stage: '#stage', summary: '.summary', actions: '.actions', panel: '#part-panel', watch: '#watch' };
+    return Object.entries(els).map(([k, sel]) => [k, document.querySelector(sel)!] as const)
+      .sort(([, a], [, b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)).map(([k]) => k);
+  });
+  await page.goto('/boards/esp32-devkitc-v4/');
+  expect(await order()).toEqual(isMobile
+    ? ['name', 'stage', 'panel', 'summary', 'actions', 'watch']
+    : ['name', 'summary', 'actions', 'stage', 'panel', 'watch']);
+  // Tab from the maker's link goes where the eye goes next: the stage on a phone, the summary's links wider.
+  await page.locator('.maker a').focus();
+  await page.keyboard.press('Tab');
+  const next = await page.evaluate(() => (document.activeElement?.closest('#stage') ? 'stage' : document.activeElement?.closest('.lede') ? 'lede' : document.activeElement?.tagName));
+  expect(next).toBe(isMobile ? 'stage' : 'lede');
+  // Turned to the other width, the order follows the layout.
+  await page.setViewportSize(isMobile ? { width: 1280, height: 900 } : { width: 390, height: 844 });
+  await expect.poll(order).toEqual(isMobile
+    ? ['name', 'summary', 'actions', 'stage', 'panel', 'watch']
+    : ['name', 'stage', 'panel', 'summary', 'actions', 'watch']);
+});
+
 test('Show on board lights only the pins a warning is about and brings the stage into view', async ({ page }) => {
   await page.goto(url);
   await page.locator('.kbtn[data-focus="watch:wifi-analog"]').click();
