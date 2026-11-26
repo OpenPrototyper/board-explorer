@@ -1,0 +1,2809 @@
+{
+  "id": "raspberry-pi-5",
+  "name": "Raspberry Pi 5",
+  "maker": "raspberry-pi",
+  "families": [
+    "raspberry-pi"
+  ],
+  "kind": "sbc",
+  "variant": "Board revision 1.7 (PCB revision 7)",
+  "summary": "Raspberry Pi's single-board computer, with a quad-core 64-bit processor at 2.4 GHz, 1 to 16 GB of RAM, Wi-Fi, Bluetooth, Gigabit Ethernet and four USB ports {product-brief}. It loads its operating system from a microSD card, and its 40-pin GPIO header connects your own circuits {docs-sbc-models} {product-brief}.",
+  "aliases": [
+    "Pi 5",
+    "RPi 5",
+    "Raspberry Pi 5B",
+    "Pi 5B",
+    "Raspberry Pi 5 Model B",
+    "Raspberry Pi 5 Model B+"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "docs-gpio-header"
+      ]
+    },
+    {
+      "label": "Quad-core Cortex-A76 at 2.4 GHz",
+      "src": [
+        "product-brief"
+      ]
+    },
+    {
+      "label": "1, 2, 4, 8 or 16 GB RAM",
+      "src": [
+        "product-brief"
+      ]
+    },
+    {
+      "label": "Wi-Fi and Bluetooth 5.0",
+      "src": [
+        "product-brief"
+      ]
+    },
+    {
+      "label": "40-pin GPIO header",
+      "src": [
+        "product-brief",
+        "docs-gpio-header"
+      ]
+    },
+    {
+      "label": "USB-C power, 5 V at 5 A",
+      "src": [
+        "product-brief"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Wi-Fi and Bluetooth",
+    "40-pin GPIO header"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi",
+      "bluetooth"
+    ],
+    "shape": [
+      "hat-40"
+    ],
+    "core": "Arm Cortex-A76",
+    "armCortex": true,
+    "linux": true
+  },
+  "appearance": {
+    "mask": "#1F6B3A",
+    "silk": "#E9EDF5",
+    "pad": "#D4AF37"
+  },
+  "size": {
+    "x": 85.0,
+    "z": 56.0,
+    "t": 1.28
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 3.0
+  },
+  "headers": [
+    {
+      "id": "j8",
+      "label": "J8",
+      "title": "40-pin GPIO header, J8",
+      "axis": "x",
+      "origin": {
+        "x": -34.13,
+        "z": -23.23
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowPitch": 2.54,
+      "rowStep": -1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {
+          "id": "3v3-1",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V power out"
+          ],
+          "note": "3.3 V power out {docs-gpio-header}. With `POWER_OFF_ON_HALT=1` set, it goes off when the board shuts down, while the 5V pins stay on {docs-bootloader} {hat-plus-spec}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "docs-bootloader",
+            "hat-plus-spec"
+          ]
+        },
+        {
+          "id": "5v-2",
+          "name": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "5 V power in or out"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Never connect it to a GPIO pin: 5 V on a GPIO pin can permanently damage the board. {docs-gpio-header}"
+          },
+          "note": "5 V out, or 5 V in to power the board {docs-gpio-header}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp2",
+          "name": "GP2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "I2C1 SDA",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_CSn[3]",
+            "DPI_VSYNC",
+            "UART1_CTS",
+            "I2C1_SDA",
+            "UART0_IR_RX",
+            "SYS_RIO[2]",
+            "PROC_RIO[2]",
+            "PIO[2]",
+            "SPI2_SIO[0]"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "A fixed 1.8 kΩ pull-up resistor on the board connects this pin to 3.3 V, and software cannot change it {docs-gpio-header}."
+          },
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1"
+          ]
+        },
+        {
+          "id": "5v-4",
+          "name": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "5 V power in or out"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Never connect it to a GPIO pin: 5 V on a GPIO pin can permanently damage the board. {docs-gpio-header}"
+          },
+          "note": "5 V out, or 5 V in to power the board {docs-gpio-header}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp3",
+          "name": "GP3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "I2C1 SCL",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_CSn[2]",
+            "DPI_HSYNC",
+            "UART1_RTS",
+            "I2C1_SCL",
+            "UART0_IR_TX",
+            "SYS_RIO[3]",
+            "PROC_RIO[3]",
+            "PIO[3]",
+            "SPI2_SCLK"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "A fixed 1.8 kΩ pull-up resistor on the board connects this pin to 3.3 V, and software cannot change it {docs-gpio-header}."
+          },
+          "note": "The bootloader setting that wakes a halted board when this pin is shorted to ground does not apply to the Pi 5, whose power button wakes it {docs-bootloader}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1",
+            "docs-bootloader"
+          ]
+        },
+        {
+          "id": "gnd-6",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp4",
+          "name": "GP4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPCLK[0]",
+            "DPI_D[0]",
+            "UART2_TX",
+            "I2C2_SDA",
+            "UART0_RI",
+            "SYS_RIO[4]",
+            "PROC_RIO[4]",
+            "PIO[4]",
+            "SPI3_CSn[0]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gp14",
+          "name": "GP14",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "UART0 TX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PWM0[2]",
+            "DPI_D[10]",
+            "UART4_CTS",
+            "I2C3_SDA",
+            "UART0_TX",
+            "SYS_RIO[14]",
+            "PROC_RIO[14]",
+            "PIO[14]",
+            "SPI5_SIO[0]"
+          ],
+          "note": "UART0, the serial port on this pin, is off by default {docs-uarts}. The board's console is on the UART socket instead {docs-uarts}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1",
+            "docs-uarts"
+          ]
+        },
+        {
+          "id": "gnd-9",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp15",
+          "name": "GP15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "UART0 RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PWM0[3]",
+            "DPI_D[11]",
+            "UART4_RTS",
+            "I2C3_SCL",
+            "UART0_RX",
+            "SYS_RIO[15]",
+            "PROC_RIO[15]",
+            "PIO[15]",
+            "SPI5_SCLK"
+          ],
+          "note": "UART0, the serial port on this pin, is off by default {docs-uarts}. The board's console is on the UART socket instead {docs-uarts}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1",
+            "docs-uarts"
+          ]
+        },
+        {
+          "id": "gp17",
+          "name": "GP17",
+          "code": "17",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 1",
+              "signal": "SPI1 CE1"
+            }
+          ],
+          "functions": [
+            "SPI1_CSn[1]",
+            "DPI_D[13]",
+            "MIPI1_DSI_TE",
+            "UART0_RTS",
+            "SYS_RIO[17]",
+            "PROC_RIO[17]",
+            "PIO[17]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp18",
+          "name": "GP18",
+          "code": "18",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 0",
+              "signal": "SPI1 CE0"
+            },
+            {
+              "bus": "i2s",
+              "role": "Clock",
+              "signal": "I2S0 SCLK"
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1_CSn[0]",
+            "DPI_D[14]",
+            "I2S0_SCLK",
+            "PWM0[2]",
+            "I2S1_SCLK",
+            "SYS_RIO[18]",
+            "PROC_RIO[18]",
+            "PIO[18]",
+            "GPCLK[1]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "docs-spi",
+            "dts-rp1"
+          ]
+        },
+        {
+          "id": "gp27",
+          "name": "GP27",
+          "code": "27",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDIO0_DAT[3]",
+            "DPI_D[23]",
+            "I2S0_SDO[3]",
+            "AUDIO_IN_DAT1",
+            "I2S1_SDO[3]",
+            "SYS_RIO[27]",
+            "PROC_RIO[27]",
+            "PIO[27]",
+            "SPI1_CSn[1]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gnd-14",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp22",
+          "name": "GP22",
+          "code": "22",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDIO0_CLK",
+            "DPI_D[18]",
+            "I2S0_SDI[1]",
+            "I2C3_SDA",
+            "I2S1_SDI[1]",
+            "SYS_RIO[22]",
+            "PROC_RIO[22]",
+            "PIO[22]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gp23",
+          "name": "GP23",
+          "code": "23",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDIO0_CMD",
+            "DPI_D[19]",
+            "I2S0_SDO[1]",
+            "I2C3_SCL",
+            "I2S1_SDO[1]",
+            "SYS_RIO[23]",
+            "PROC_RIO[23]",
+            "PIO[23]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "3v3-17",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V power out"
+          ],
+          "note": "3.3 V power out {docs-gpio-header}. With `POWER_OFF_ON_HALT=1` set, it goes off when the board shuts down, while the 5V pins stay on {docs-bootloader} {hat-plus-spec}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "docs-bootloader",
+            "hat-plus-spec"
+          ]
+        },
+        {
+          "id": "gp24",
+          "name": "GP24",
+          "code": "24",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDIO0_DAT[0]",
+            "DPI_D[20]",
+            "I2S0_SDI[2]",
+            "I2S1_SDI[2]",
+            "SYS_RIO[24]",
+            "PROC_RIO[24]",
+            "PIO[24]",
+            "SPI2_CSn[1]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gp10",
+          "name": "GP10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "SPI0 MOSI",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_SIO[0]",
+            "DPI_D[6]",
+            "UART3_CTS",
+            "I2C1_SDA",
+            "SYS_RIO[10]",
+            "PROC_RIO[10]",
+            "PIO[10]",
+            "SPI4_SIO[1]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gnd-20",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp9",
+          "name": "GP9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "SPI0 MISO",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_SIO[1]",
+            "DPI_D[5]",
+            "UART3_RX",
+            "I2C0_SCL",
+            "SYS_RIO[9]",
+            "PROC_RIO[9]",
+            "PIO[9]",
+            "SPI4_SIO[0]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp25",
+          "name": "GP25",
+          "code": "25",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDIO0_DAT[1]",
+            "DPI_D[21]",
+            "I2S0_SDO[2]",
+            "AUDIO_IN_CLK",
+            "I2S1_SDO[2]",
+            "SYS_RIO[25]",
+            "PROC_RIO[25]",
+            "PIO[25]",
+            "SPI3_CSn[1]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gp11",
+          "name": "GP11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SPI0 SCLK",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_SCLK",
+            "DPI_D[7]",
+            "UART3_RTS",
+            "I2C1_SCL",
+            "SYS_RIO[11]",
+            "PROC_RIO[11]",
+            "PIO[11]",
+            "SPI4_SCLK"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp8",
+          "name": "GP8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 0",
+              "signal": "SPI0 CE0",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_CSn[0]",
+            "DPI_D[4]",
+            "UART3_TX",
+            "I2C0_SDA",
+            "SYS_RIO[8]",
+            "PROC_RIO[8]",
+            "PIO[8]",
+            "SPI4_CSn[0]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gnd-25",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp7",
+          "name": "GP7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 1",
+              "signal": "SPI0 CE1",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_CSn[1]",
+            "DPI_D[3]",
+            "UART2_RTS",
+            "I2C3_SCL",
+            "UART0_DSR",
+            "SYS_RIO[7]",
+            "PROC_RIO[7]",
+            "PIO[7]",
+            "SPI3_SCLK"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "dts-bcm2712-rpi",
+            "dts-rp1",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp0",
+          "name": "GP0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SPI0_SIO[3]",
+            "DPI_PCLK",
+            "UART1_TX",
+            "I2C0_SDA",
+            "SYS_RIO[0]",
+            "PROC_RIO[0]",
+            "PIO[0]",
+            "SPI2_CSn[0]"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Reserved for the ID memory chip on a HAT, so connect nothing else to it {hat-plus-spec}."
+          },
+          "note": "Also called ID_SD {docs-gpio-header}. The board reads it at start-up to look for a HAT, an add-on board made for the Pi {docs-gpio-header} {hat-plus-spec}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "hat-plus-spec",
+            "dts-pi5"
+          ]
+        },
+        {
+          "id": "gp1",
+          "name": "GP1",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SPI0_SIO[2]",
+            "DPI_DE",
+            "UART1_RX",
+            "I2C0_SCL",
+            "SYS_RIO[1]",
+            "PROC_RIO[1]",
+            "PIO[1]",
+            "SPI2_SIO[1]"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Reserved for the ID memory chip on a HAT, so connect nothing else to it {hat-plus-spec}."
+          },
+          "note": "Also called ID_SC {docs-gpio-header}. The board reads it at start-up to look for a HAT, an add-on board made for the Pi {docs-gpio-header} {hat-plus-spec}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "hat-plus-spec",
+            "dts-pi5"
+          ]
+        },
+        {
+          "id": "gp5",
+          "name": "GP5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPCLK[1]",
+            "DPI_D[1]",
+            "UART2_RX",
+            "I2C2_SCL",
+            "UART0_DTR",
+            "SYS_RIO[5]",
+            "PROC_RIO[5]",
+            "PIO[5]",
+            "SPI3_SIO[1]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gnd-30",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp6",
+          "name": "GP6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPCLK[2]",
+            "DPI_D[2]",
+            "UART2_CTS",
+            "I2C3_SDA",
+            "UART0_DCD",
+            "SYS_RIO[6]",
+            "PROC_RIO[6]",
+            "PIO[6]",
+            "SPI3_SIO[0]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gp12",
+          "name": "GP12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PWM0[0]",
+            "DPI_D[8]",
+            "UART4_TX",
+            "I2C2_SDA",
+            "AUDIO_OUT_L",
+            "SYS_RIO[12]",
+            "PROC_RIO[12]",
+            "PIO[12]",
+            "SPI5_CSn[0]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gp13",
+          "name": "GP13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PWM0[1]",
+            "DPI_D[9]",
+            "UART4_RX",
+            "I2C2_SCL",
+            "AUDIO_OUT_R",
+            "SYS_RIO[13]",
+            "PROC_RIO[13]",
+            "PIO[13]",
+            "SPI5_SIO[1]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gnd-34",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp19",
+          "name": "GP19",
+          "code": "19",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "SPI1 MISO"
+            },
+            {
+              "bus": "i2s",
+              "role": "Frame sync",
+              "signal": "I2S0 WS"
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1_SIO[1]",
+            "DPI_D[15]",
+            "I2S0_WS",
+            "PWM0[3]",
+            "I2S1_WS",
+            "SYS_RIO[19]",
+            "PROC_RIO[19]",
+            "PIO[19]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "docs-spi",
+            "dts-rp1"
+          ]
+        },
+        {
+          "id": "gp16",
+          "name": "GP16",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 2",
+              "signal": "SPI1 CE2"
+            }
+          ],
+          "functions": [
+            "SPI1_CSn[2]",
+            "DPI_D[12]",
+            "MIPI0_DSI_TE",
+            "UART0_CTS",
+            "SYS_RIO[16]",
+            "PROC_RIO[16]",
+            "PIO[16]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp26",
+          "name": "GP26",
+          "code": "26",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDIO0_DAT[2]",
+            "DPI_D[22]",
+            "I2S0_SDI[3]",
+            "AUDIO_IN_DAT0",
+            "I2S1_SDI[3]",
+            "SYS_RIO[26]",
+            "PROC_RIO[26]",
+            "PIO[26]",
+            "SPI5_CSn[1]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet"
+          ]
+        },
+        {
+          "id": "gp20",
+          "name": "GP20",
+          "code": "20",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "SPI1 MOSI"
+            },
+            {
+              "bus": "i2s",
+              "role": "Data in",
+              "signal": "I2S0 SDI0"
+            }
+          ],
+          "functions": [
+            "SPI1_SIO[0]",
+            "DPI_D[16]",
+            "I2S0_SDI[0]",
+            "GPCLK[0]",
+            "I2S1_SDI[0]",
+            "SYS_RIO[20]",
+            "PROC_RIO[20]",
+            "PIO[20]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "docs-spi",
+            "dts-rp1"
+          ]
+        },
+        {
+          "id": "gnd-39",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib"
+          ]
+        },
+        {
+          "id": "gp21",
+          "name": "GP21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SPI1 SCLK"
+            },
+            {
+              "bus": "i2s",
+              "role": "Data out",
+              "signal": "I2S0 SDO0"
+            }
+          ],
+          "functions": [
+            "SPI1_SCLK",
+            "DPI_D[17]",
+            "I2S0_SDO[0]",
+            "GPCLK[1]",
+            "I2S1_SDO[0]",
+            "SYS_RIO[21]",
+            "PROC_RIO[21]",
+            "PIO[21]"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "rp1-datasheet",
+            "docs-spi",
+            "dts-rp1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j5",
+      "label": "J5",
+      "title": "RTC battery socket, J5",
+      "axis": "x",
+      "origin": {
+        "x": -24.0,
+        "z": 22.375
+      },
+      "pitch": 1.0,
+      "step": 1,
+      "style": "socket",
+      "pins": [
+        {
+          "id": "bat-3v3",
+          "name": "+3.3V",
+          "type": "P",
+          "category": "power",
+          "warning": {
+            "level": "careful",
+            "text": "Never use a lithium-ion cell here, as Raspberry Pi's documentation warns {docs-rtc}."
+          },
+          "note": "Labelled +3.3V on Raspberry Pi's photo of the socket, on the contact nearer the USB-C socket {docs-rtc}.",
+          "src": [
+            "docs-rtc",
+            "docs-sbc-models",
+            "step-model"
+          ]
+        },
+        {
+          "id": "bat-gnd",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "note": "Labelled GND on Raspberry Pi's photo of the socket, on the contact nearer HDMI0 {docs-rtc}.",
+          "src": [
+            "docs-rtc",
+            "step-model"
+          ]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "x": -39.0,
+      "z": 24.5,
+      "d": 2.7
+    },
+    {
+      "x": -39.0,
+      "z": -24.5,
+      "d": 2.7
+    },
+    {
+      "x": 19.0,
+      "z": 24.5,
+      "d": 2.7
+    },
+    {
+      "x": 19.0,
+      "z": -24.5,
+      "d": 2.7
+    },
+    {
+      "x": -39.0,
+      "z": 18.5,
+      "d": 3.1
+    },
+    {
+      "x": 19.0,
+      "z": -18.5,
+      "d": 3.1
+    }
+  ],
+  "pinIntro": "Names follow Raspberry Pi's pin table, where GP17 means GPIO 17 {docs-gpio-header}. In code you use that GPIO number, not the pin's place on the header: GP17 is `17`, and it is pin 11 {docs-gpio-header} {pinctrl-gpiolib}. Pin 1 is the square pad at the microSD end of the inner row {mechanical-drawing} {step-model}. Odd pins run along the inner row and even pins along the board's edge {docs-gpio-header} {step-model}. The board prints no pin names beside the header {pcn-22}. Every GPIO pin on the header belongs to RP1, the chip that handles most of the board's connections {rp1-datasheet} {docs-sbc-models}. Pins marked as I2C, SPI or serial defaults are the ones Raspberry Pi's Linux device tree, the file that tells Linux how the board is wired, gives to I2C1, SPI0 and UART0, and each of those is off until you turn it on {dts-bcm2712-rpi} {dts-rp1}. Turn I2C or SPI on in Control Centre or in `sudo raspi-config` under Interface Options {docs-uarts}. Any GPIO pin can raise an interrupt, a signal that makes the processor respond at once to a change on the pin, so no pin is marked for it {rp1-datasheet} {docs-gpio-header}. GP12, GP13, GP14, GP15, GP18 and GP19 can give PWM (pulse width modulation), a signal that switches on and off fast {rp1-datasheet}. They share the four channels of RP1's PWM0: GP14 and GP18 both carry channel 2, and GP15 and GP19 both carry channel 3 {rp1-datasheet}. GP18 to GP21 can carry I2S, a bus for digital audio, which Raspberry Pi's pin table calls PCM {rp1-datasheet} {docs-gpio-header}. The Pi 5 has no GPIO boot mode, so no pin chooses where it starts from {docs-boot-gpio}. Raspberry Pi does not number the RTC battery socket's two contacts, so they are numbered here in reading order on its photo of the socket, which labels them +3.3V and GND {docs-rtc}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "The GPIO pins work at 3.3 V and are not 5 V tolerant: 5 V on a GPIO pin can permanently damage the board {docs-gpio-header}. Every serial port works at 3.3 V too, and a 5 V device damages it {docs-uarts}. Put a level shifter (a small adapter that changes 5 V signals to 3.3 V) between them {docs-uarts}. Check which way round a cable or add-on board sits before you switch on {docs-gpio-header}.",
+      "badge": "note",
+      "badgeLabel": "Every GPIO pin"
+    },
+    {
+      "id": "hat-id-pins",
+      "title": "Pins 27 and 28 are for a HAT's ID memory chip",
+      "text": "GP0 and GP1 are reserved for the ID memory chip on a HAT, an add-on board made for the Pi {hat-plus-spec}. Raspberry Pi's pin table calls it the ID EEPROM {docs-gpio-header}. At start-up the board reads these pins to look for one {hat-plus-spec}. Connect nothing else to them {hat-plus-spec}.",
+      "badge": "do-not-use",
+      "pins": [
+        "gp0",
+        "gp1"
+      ]
+    },
+    {
+      "id": "five-volt-pins",
+      "title": "The 5V pins take power in as well as give it",
+      "text": "Pins 2 and 4 give 5 V out, or take 5 V in to power the board {docs-gpio-header}. A board that feeds power in here must only supply current, and must cope with a supply plugged into the USB-C socket by mistake as well {hat-plus-spec}. Disconnect the power before you fit a HAT: connecting one can reset the power management chip and restart the board {docs-power-button}. Never connect a 5V pin to a GPIO pin {docs-gpio-header}.",
+      "badge": "power",
+      "pins": [
+        "5v-2",
+        "5v-4"
+      ]
+    },
+    {
+      "id": "power-supply",
+      "title": "A 3 A supply cuts the USB current",
+      "text": "The board gives USB devices 1.6 A in total only when its supply can give 5 A at 5 V {docs-power-supplies}. On any other supply, a 3 A one for example, it limits them to 600 mA {docs-power-supplies} {docs-sbc-models}. The fan socket draws from the same limit {docs-fan}. Raspberry Pi recommends its 27 W USB-C power supply {docs-power-supplies}.",
+      "badge": "power"
+    },
+    {
+      "id": "i2c-pull-ups",
+      "title": "GP2 and GP3 are pulled up to 3.3 V",
+      "text": "Pins 3 and 5 carry the I2C bus and have fixed 1.8 kΩ pull-up resistors to 3.3 V on the board {docs-gpio-header}. Software sets the pulls of the other pins, not these {docs-gpio-header}.",
+      "badge": "careful",
+      "pins": [
+        "gp2",
+        "gp3"
+      ]
+    },
+    {
+      "id": "console-uart",
+      "title": "The console is on the UART socket, not pins 8 and 10",
+      "text": "On the Pi 5 the main serial port, UART10, is on the 3-pin socket printed UART, and Linux names it `/dev/ttyAMA10` {docs-uarts}. The serial port on GP14 and GP15 is UART0, which is off by default {docs-uarts} {dts-bcm2712-rpi} {dts-rp1}. With `enable_uart=1` set and no cable in the UART socket, the board sends the log messages of the kernel, the core of Linux, to GP14 and GP15 instead {docs-uarts}.",
+      "badge": "bus",
+      "pins": [
+        "gp14",
+        "gp15"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Voltage on a GPIO pin",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ],
+        "note": "Not specified by Raspberry Pi. The pins are not 5 V tolerant, and 5 V on a pin can damage the board for good {docs-gpio-header}."
+      },
+      {
+        "parameter": "Supply voltage at the USB-C socket or the 5V pins",
+        "unit": "V",
+        "src": [
+          "product-brief"
+        ],
+        "note": "Not specified by Raspberry Pi."
+      },
+      {
+        "parameter": "Current through all GPIO pins together",
+        "max": "50",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-pads",
+          "docs-gpio-header"
+        ],
+        "note": "From Raspberry Pi's table of safe current limits for GPIO pins, which gives no figure for one pin {docs-gpio-pads}."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply voltage",
+        "typ": "5",
+        "unit": "V",
+        "src": [
+          "product-brief"
+        ],
+        "note": "Raspberry Pi gives no minimum or maximum. Its power page asks for a 5.1 V supply, and the board warns when the supply drops below 4.63 V ±5 % {docs-power-supplies}."
+      },
+      {
+        "parameter": "Current the supply should be able to give",
+        "typ": "5",
+        "unit": "A",
+        "src": [
+          "product-brief",
+          "docs-power-supplies"
+        ],
+        "note": "A 3 A supply also works, but then the board limits USB devices to 600 mA in total. {docs-sbc-models}"
+      },
+      {
+        "parameter": "Current for all USB devices together",
+        "max": "1.6",
+        "unit": "A",
+        "src": [
+          "docs-power-supplies"
+        ],
+        "note": "Only with a supply that can give 5 A at 5 V; with any other the board limits them to 600 mA {docs-power-supplies}. The fan socket shares this limit {docs-fan}."
+      },
+      {
+        "parameter": "Voltage a GPIO pin reads as low",
+        "min": "0",
+        "max": "0.8",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ]
+      },
+      {
+        "parameter": "Voltage a GPIO pin reads as high",
+        "min": "2.0",
+        "max": "3.3",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ]
+      },
+      {
+        "parameter": "Current from the 3V3 pins",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-pads"
+        ],
+        "note": "Not specified by Raspberry Pi. Its only figure is a design note: the 3.3 V supply was planned for about 3 mA per GPIO pin {docs-gpio-pads}."
+      },
+      {
+        "parameter": "Current from the 5V pins",
+        "unit": "A",
+        "src": [
+          "docs-power-supplies"
+        ],
+        "note": "Not specified by Raspberry Pi."
+      },
+      {
+        "parameter": "Operating temperature",
+        "min": "0",
+        "max": "70",
+        "unit": "°C",
+        "src": [
+          "product-brief"
+        ]
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current from one GPIO pin",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-pads"
+        ],
+        "note": "Not specified by Raspberry Pi."
+      },
+      {
+        "parameter": "Drive setting after reset",
+        "typ": "4",
+        "unit": "mA",
+        "src": [
+          "rp1-datasheet",
+          "docs-gpio-pads"
+        ],
+        "note": "Can be set to 2, 4, 8 or 12 mA {docs-gpio-pads}. A setting is not a current limit {docs-gpio-pads}."
+      },
+      {
+        "parameter": "Voltage of an output set high",
+        "min": "2.9",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ]
+      },
+      {
+        "parameter": "Voltage of an output set low",
+        "max": "0.4",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ]
+      },
+      {
+        "parameter": "Current an output gives when high, 4 mA setting",
+        "min": "6.8",
+        "typ": "9.5",
+        "max": "12.6",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-header",
+          "docs-gpio-pads"
+        ],
+        "note": "Not a safe load: Raspberry Pi's safe current table gives no figure for one pin, and 50 mA for all pins together {docs-gpio-pads}."
+      },
+      {
+        "parameter": "Current an output takes in when low, 4 mA setting",
+        "min": "9.2",
+        "typ": "14.3",
+        "max": "20.2",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-header",
+          "docs-gpio-pads"
+        ],
+        "note": "Not a safe load: Raspberry Pi's safe current table gives no figure for one pin, and 50 mA for all pins together {docs-gpio-pads}."
+      },
+      {
+        "parameter": "Current an output gives when high, 12 mA setting",
+        "min": "13.6",
+        "typ": "19",
+        "max": "25.2",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-header",
+          "docs-gpio-pads"
+        ],
+        "note": "Not a safe load: Raspberry Pi's safe current table gives no figure for one pin, and 50 mA for all pins together {docs-gpio-pads}."
+      },
+      {
+        "parameter": "Current an output takes in when low, 12 mA setting",
+        "min": "18.4",
+        "typ": "28.7",
+        "max": "40.5",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-header",
+          "docs-gpio-pads"
+        ],
+        "note": "Not a safe load: Raspberry Pi's safe current table gives no figure for one pin, and 50 mA for all pins together {docs-gpio-pads}."
+      },
+      {
+        "parameter": "Internal pull-up resistor",
+        "min": "37",
+        "typ": "55",
+        "max": "86",
+        "unit": "kΩ",
+        "src": [
+          "docs-gpio-header"
+        ]
+      },
+      {
+        "parameter": "Internal pull-down resistor",
+        "min": "35",
+        "typ": "55",
+        "max": "98",
+        "unit": "kΩ",
+        "src": [
+          "docs-gpio-header"
+        ]
+      },
+      {
+        "parameter": "Pull-up resistor on GP2 and GP3",
+        "typ": "1.8",
+        "unit": "kΩ",
+        "src": [
+          "docs-gpio-header"
+        ],
+        "note": "Fixed resistors on the board {docs-gpio-header}."
+      },
+      {
+        "parameter": "Current from each 5 V pin of the PCIe connector",
+        "max": "500",
+        "unit": "mA",
+        "src": [
+          "pcie-connector"
+        ],
+        "note": "Pins 1 and 2, so 1 A in total {pcie-connector}."
+      }
+    ],
+    "driveNote": "Raspberry Pi's pad control page gives no maximum current for one GPIO pin on the Pi 5 {docs-gpio-pads}, while the GPIO page and the power page say up to 16 mA {docs-gpio-header} {docs-power-supplies}. All GPIO pins together may carry at most 50 mA {docs-gpio-pads}. The drive setting is the current up to which a pin still meets its voltage figures, not a limit, and a pin can carry several times its setting: at 12 mA it can take in up to 40.5 mA {docs-gpio-pads}. Use the lowest setting that works {docs-gpio-pads}.",
+    "note": "Power the board through the USB-C socket from a 5 V supply that can give 5 A, such as Raspberry Pi's 27 W USB-C power supply {product-brief} {docs-power-supplies}. A HAT that powers the board through the 5V pins must only supply current {hat-plus-spec}."
+  },
+  "features": [
+    "Broadcom BCM2712 with four 64-bit Arm Cortex-A76 cores at 2.4 GHz {product-brief}",
+    "VideoCore VII graphics processor at 800 MHz, with OpenGL ES 3.1 and Vulkan 1.2 {product-brief}",
+    "1, 2, 4, 8 or 16 GB of LPDDR4X-4267 RAM, depending on the model {product-brief}",
+    "Dual-band 802.11ac Wi-Fi, Bluetooth 5.0 and Bluetooth Low Energy {product-brief}",
+    "Gigabit Ethernet, with Power over Ethernet through a separate PoE+ HAT {product-brief}",
+    "Two USB 3.0 ports (blue) that can both run at 5 Gb/s at once, and two USB 2.0 ports (black) {product-brief} {docs-sbc-models}",
+    "Two micro-HDMI ports, HDMI0 and HDMI1, for two 4K displays at 60 Hz at once, with HDR {product-brief} {docs-sbc-models}",
+    "Two camera and display connectors, CAM/DISP 0 and CAM/DISP 1: 4-lane MIPI (the usual link to a camera or display), 22 pins at 0.5 mm pitch {product-brief} {docs-sbc-models}",
+    "PCIe 2.0 x1 connector, 16 pins at 0.5 mm pitch, for fast add-on boards through an M.2 HAT (an add-on board for a solid-state drive) or other adapter {product-brief} {docs-sbc-models}",
+    "microSD card slot on the underside, with the fast SDR104 mode {product-brief} {docs-sbc-models}",
+    "40-pin GPIO header: two rows of 20 at 2.54 mm pitch, with 28 GPIO pins at 3.3 V, all on the RP1 chip {docs-gpio-header} {rp1-datasheet}",
+    "Real-time clock, kept running by a battery in the RTC battery socket while the main power is off {product-brief} {docs-sbc-models}",
+    "Power button, and one status LED that shows red or green {product-brief} {docs-leds}",
+    "3-pin UART socket for a debug cable, so the serial console needs no GPIO pins {docs-sbc-models} {docs-uarts}",
+    "4-pin fan socket for Raspberry Pi's Active Cooler or case fan {docs-fan} {active-cooler-brief}",
+    "Power in: 5 V at up to 5 A through the USB-C socket, with USB Power Delivery {product-brief}",
+    "Typical current of the bare board: 800 mA {docs-power-supplies}",
+    "Board 85 × 56 mm, with four 2.7 mm mounting holes 58 mm and 49 mm apart {mechanical-drawing}",
+    "Operating temperature 0 to 70 °C {product-brief}",
+    "In production until at least January 2036 {product-brief}",
+    "Raspberry Pi's product portal lists eleven order codes, SC1110 to SC1642 {pip-category}"
+  ],
+  "parts": [
+    {
+      "id": "soc",
+      "name": "BCM2712 processor",
+      "partNumber": "BCM2712",
+      "summary": "The Broadcom BCM2712, the board's main chip, under a metal lid. {product-brief} {pcn-22}",
+      "body": [
+        "Four 64-bit Arm Cortex-A76 cores run your programs at 2.4 GHz, and an 800 MHz VideoCore VII graphics processor drives the displays {product-brief}.",
+        "Between 80 °C and 85 °C its cores slow down step by step, and at 85 °C the graphics processor slows down too {docs-fan}.",
+        "It reaches RP1, the chip that handles most of the board's connections, over a PCI Express link, a fast data connection between chips {docs-bcm2712}."
+      ],
+      "facts": [
+        [
+          "Cores",
+          "4 × Arm Cortex-A76, 64-bit {product-brief}"
+        ],
+        [
+          "Clock",
+          "2.4 GHz {product-brief}"
+        ],
+        [
+          "Graphics",
+          "VideoCore VII, 800 MHz {product-brief}"
+        ],
+        [
+          "Height",
+          "2.35 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip-lid",
+          "x": -9.35,
+          "z": 5.25,
+          "w": 17.0,
+          "d": 17.0,
+          "h": 2.35,
+          "label": "BCM2712"
+        }
+      ],
+      "src": [
+        "product-brief",
+        "pcn-22",
+        "docs-fan",
+        "docs-bcm2712",
+        "step-model"
+      ]
+    },
+    {
+      "id": "ram",
+      "name": "RAM",
+      "summary": "The RAM chip, the working memory your programs run in: 1, 2, 4, 8 or 16 GB, depending on the model. {product-brief}",
+      "body": [
+        "Raspberry Pi has qualified chips from several makers for it, so the marking on your board may differ from a photo {pcn-46}.",
+        "Revision 1.7 boards may carry a second RAM chip on the underside, depending on the memory size {pcn-65}. This page does not draw it."
+      ],
+      "facts": [
+        [
+          "Type",
+          "LPDDR4X-4267, a low-power type of RAM {product-brief} {docs-sbc-models}"
+        ],
+        [
+          "Size",
+          "1, 2, 4, 8 or 16 GB {product-brief}"
+        ],
+        [
+          "Height",
+          "1.03 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -9.35,
+          "z": -11.2,
+          "w": 14.5,
+          "d": 10.0,
+          "h": 1.03,
+          "label": "RAM"
+        }
+      ],
+      "src": [
+        "product-brief",
+        "docs-sbc-models",
+        "pcn-46",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "ethernet-phy",
+      "name": "Ethernet PHY",
+      "partNumber": "MXL86110",
+      "summary": "The Ethernet PHY, a chip that passes network data between RP1 and the Ethernet socket. {docs-sbc-models}",
+      "body": [
+        "On revision 1.7 boards it is a MaxLinear MXL86110 {pcn-65}. Earlier boards carry a Broadcom BCM54213 in the same place {pcn-65}.",
+        "On the board it sits turned 45 degrees to the edges {step-model} {pcn-65}. This page draws it square.",
+        "No Raspberry Pi document gives the MXL86110's size, so this page draws the revision 1.1 chip from Raspberry Pi's 3D model, 6 mm square and 0.88 mm tall {step-model}."
+      ],
+      "facts": [
+        [
+          "Part",
+          "MaxLinear MXL86110 on revision 1.7, Broadcom BCM54213 before {pcn-65}"
+        ],
+        [
+          "Height",
+          "0.88 mm, the revision 1.1 chip in the 3D model {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 21.5,
+          "z": 4.5,
+          "w": 6.0,
+          "d": 6.0,
+          "h": 0.88,
+          "label": "PHY"
+        }
+      ],
+      "src": [
+        "docs-sbc-models",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "pmic",
+      "name": "Power management chip",
+      "summary": "The power management chip (PMIC), which a Raspberry Pi change notice calls the Dialog PMIC. {pcn-22}",
+      "body": [
+        "Connecting a HAT can reset it and restart the board, so disconnect the power before you fit a HAT {docs-power-button}.",
+        "USB devices and anything on the 5 V line bypass it {docs-power-supplies}. With `POWER_OFF_ON_HALT=1` set in the bootloader, halting the board switches all its outputs off {docs-bootloader}."
+      ],
+      "facts": [
+        [
+          "Height",
+          "0.58 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -31.3,
+          "z": 12.8,
+          "w": 5.0,
+          "d": 5.0,
+          "h": 0.58,
+          "label": "PMIC"
+        }
+      ],
+      "src": [
+        "pcn-22",
+        "docs-power-button",
+        "docs-power-supplies",
+        "docs-bootloader",
+        "step-model"
+      ]
+    },
+    {
+      "id": "shield",
+      "name": "Metal shield",
+      "summary": "A metal shield; the 3D model shows its shape. {step-model}",
+      "body": [
+        "Raspberry Pi's documents do not say what is under it."
+      ],
+      "facts": [
+        [
+          "Height",
+          "1.73 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "can",
+          "x": -30.2,
+          "z": -14.7,
+          "w": 10.8,
+          "d": 13.0,
+          "h": 1.73
+        }
+      ],
+      "src": [
+        "step-model"
+      ]
+    },
+    {
+      "id": "usb-c",
+      "name": "USB-C socket",
+      "summary": "Power in: 5 V at up to 5 A. {product-brief}",
+      "body": [
+        "The power supply plugs in here, and the board supports USB Power Delivery {product-brief}. Raspberry Pi recommends its 27 W USB-C power supply {docs-power-supplies}.",
+        "With a supply that cannot give 5 A at 5 V, the board limits USB devices to 600 mA in total {docs-power-supplies}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J1 {pcn-65}"
+        ],
+        [
+          "Input",
+          "5 V, up to 5 A {product-brief}"
+        ],
+        [
+          "Height",
+          "3.29 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-c",
+          "x": -31.3,
+          "z": 25.54,
+          "w": 7.32,
+          "d": 8.94,
+          "h": 3.29,
+          "rot": 90,
+          "label": "USB-C",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "product-brief",
+        "docs-power-supplies",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "hdmi0",
+      "name": "Micro-HDMI port HDMI0",
+      "summary": "Video out to a display, up to 4K at 60 Hz. {product-brief} {docs-sbc-models}",
+      "body": [
+        "HDMI0 is the micro-HDMI port nearer the USB-C socket {pcn-22}. Both ports can drive a 4K display at 60 Hz at the same time {docs-sbc-models}."
+      ],
+      "facts": [
+        [
+          "Label",
+          "HDMI0 {docs-sbc-models} {pcn-22}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "hdmi-micro",
+          "x": -16.715,
+          "z": 24.995,
+          "w": 7.69,
+          "d": 6.49,
+          "h": 3.4,
+          "rot": 90,
+          "label": "HDMI0",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "product-brief",
+        "docs-sbc-models",
+        "pcn-22",
+        "mechanical-drawing"
+      ]
+    },
+    {
+      "id": "hdmi1",
+      "name": "Micro-HDMI port HDMI1",
+      "summary": "Video out to a second display, up to 4K at 60 Hz. {product-brief} {docs-sbc-models}",
+      "body": [
+        "Both ports can drive a 4K display at 60 Hz at the same time {docs-sbc-models}."
+      ],
+      "facts": [
+        [
+          "Label",
+          "HDMI1 {docs-sbc-models} {pcn-22}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "hdmi-micro",
+          "x": -3.325,
+          "z": 24.995,
+          "w": 7.69,
+          "d": 6.53,
+          "h": 3.4,
+          "rot": 90,
+          "label": "HDMI1",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "product-brief",
+        "docs-sbc-models",
+        "pcn-22",
+        "mechanical-drawing"
+      ]
+    },
+    {
+      "id": "uart-socket",
+      "name": "UART socket",
+      "summary": "A 3-pin socket printed UART for a debug cable, which carries the board's main serial console {docs-uarts} {pcn-22}.",
+      "body": [
+        "It carries UART10, which Linux names `/dev/ttyAMA10`, so a serial cable here needs no GPIO pins {docs-uarts} {docs-sbc-models}. It works at 3.3 V {docs-uarts} {debug-connector}.",
+        "It is a 1 mm pitch JST-SH socket, one of a family of small connectors for thin wires {dts-pi5} {debug-connector}. Raspberry Pi's debug connector specification wires pin 1 RX, pin 2 GND and pin 3 TX, seen from the Pi {debug-connector}. That specification contradicts itself on which end of the socket is pin 1, so this page does not mark the pins."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J16 {pcn-65}"
+        ],
+        [
+          "Signals",
+          "1 RX, 2 GND, 3 TX {debug-connector}"
+        ],
+        [
+          "Type",
+          "3-pin JST-SH, 1 mm pitch {debug-connector} {dts-pi5}"
+        ],
+        [
+          "Height",
+          "4.33 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "jst",
+          "x": -10.0,
+          "z": 24.05,
+          "w": 2.9,
+          "d": 5.0,
+          "h": 4.33,
+          "rot": 270,
+          "label": "UART"
+        }
+      ],
+      "src": [
+        "docs-uarts",
+        "docs-sbc-models",
+        "debug-connector",
+        "dts-pi5",
+        "pcn-22",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "bat-socket",
+      "name": "RTC battery socket",
+      "summary": "A 2-pin socket, printed BAT, for a battery that keeps the real-time clock running while the main power is off. {docs-sbc-models} {docs-rtc}",
+      "body": [
+        "Raspberry Pi's battery for it is a rechargeable lithium manganese coin cell with a 2-pin JST-SH plug, one of a family of small connectors for thin wires {docs-rtc}. Raspberry Pi does not recommend a non-rechargeable lithium cell, and says not to use a lithium-ion cell {docs-rtc}.",
+        "Charging is off by default {docs-rtc}. Once turned on, the charger gives 3 mA {docs-rtc}. The clock works without a battery too {docs-rtc}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J5 {docs-rtc}"
+        ],
+        [
+          "Contacts",
+          "+3.3V and GND, as labelled on Raspberry Pi's photo {docs-rtc}"
+        ],
+        [
+          "Height",
+          "4.33 mm {step-model}"
+        ]
+      ],
+      "pins": [
+        "bat-3v3",
+        "bat-gnd"
+      ],
+      "shapes": [
+        {
+          "kind": "jst",
+          "x": -23.5,
+          "z": 23.25,
+          "w": 2.9,
+          "d": 4.0,
+          "h": 4.33,
+          "rot": 270,
+          "label": "BAT"
+        }
+      ],
+      "src": [
+        "docs-sbc-models",
+        "docs-rtc",
+        "step-model"
+      ]
+    },
+    {
+      "id": "fan-socket",
+      "name": "Fan socket",
+      "summary": "A 4-pin socket, printed FAN, for Raspberry Pi's Active Cooler or case fan. {docs-fan} {active-cooler-brief}",
+      "body": [
+        "It is a 1 mm pitch JST-SH socket, one of a family of small connectors for thin wires {docs-fan}. Raspberry Pi numbers its pins 1 +5V, 2 PWM, 3 GND and 4 Tach (the fan speed signal) {docs-fan}. No Raspberry Pi document shows which end of the socket is pin 1, so this page does not mark the pins.",
+        "The board drives the fan from RP1 lines that do not reach the GPIO header {dts-pi5}. It checks for a spinning fan at start-up and turns on fan control only if it finds one {docs-fan}. The fan draws from the same current limit as the USB ports {docs-fan}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J17 {pcn-65}"
+        ],
+        [
+          "Signals",
+          "1 +5V, 2 PWM, 3 GND, 4 Tach {docs-fan}"
+        ],
+        [
+          "Type",
+          "4-pin JST-SH, 1 mm pitch {docs-fan}"
+        ],
+        [
+          "Height",
+          "4.33 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "jst",
+          "x": 24.25,
+          "z": -24.0,
+          "w": 2.9,
+          "d": 6.0,
+          "h": 4.33,
+          "rot": 0,
+          "label": "FAN"
+        }
+      ],
+      "src": [
+        "docs-fan",
+        "active-cooler-brief",
+        "dts-pi5",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "poe-header",
+      "name": "PoE header",
+      "summary": "Four pins for a PoE+ HAT, an add-on board that powers the Pi from its Ethernet cable. {docs-sbc-models} {docs-power-supplies}",
+      "body": [
+        "J14 is a 2 × 2 block of upright pins, printed PoE, between the Ethernet socket and the camera and display connectors {docs-sbc-models} {docs-power-supplies} {pcn-65}.",
+        "Raspberry Pi publishes no schematic of the Pi 5, and no document says which pin carries which signal, so this page draws the header as one block.",
+        "With a PoE+ HAT fitted, the Ethernet socket supports PoE+ (IEEE 802.3at) {docs-power-supplies}. The PoE+ HAT takes 37 to 57 V DC from the network {poe-plus-hat-brief}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J14 {pcn-65}"
+        ],
+        [
+          "Pins",
+          "4, in a 2 × 2 block {docs-sbc-models} {docs-power-supplies}"
+        ],
+        [
+          "For",
+          "A PoE+ HAT {docs-sbc-models} {docs-power-supplies}"
+        ],
+        [
+          "Height",
+          "8.57 mm to the pin tips {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "x": 19.0,
+          "z": 18.5,
+          "w": 5.08,
+          "d": 5.08,
+          "h": 8.57,
+          "label": "PoE"
+        }
+      ],
+      "src": [
+        "docs-sbc-models",
+        "docs-power-supplies",
+        "poe-plus-hat-brief",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "pcie",
+      "name": "PCIe connector",
+      "summary": "A 16-pin flat-cable connector for PCIe, a fast link for add-on boards such as an M.2 HAT that holds an NVMe SSD, a fast solid-state drive on a small M.2 card. {docs-sbc-models} {product-brief}",
+      "body": [
+        "It is off until the board detects a HAT+ or `dtparam=pciex1` is set {docs-pcie}. A HAT+ is a HAT made to Raspberry Pi's HAT+ specification {hat-plus-spec}.",
+        "Pins 1 and 2 give 5 V, each rated at 500 mA, so 1 A in total {pcie-connector}. Use a flat cable no longer than 50 mm {pcie-connector}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J20 {pcn-65}"
+        ],
+        [
+          "Pins",
+          "16, at 0.5 mm pitch {docs-sbc-models}"
+        ],
+        [
+          "Link",
+          "PCIe 2.0, one lane {product-brief}"
+        ],
+        [
+          "5 V current",
+          "500 mA per pin, 1 A in total {pcie-connector}"
+        ],
+        [
+          "Height",
+          "3.98 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "fpc",
+          "x": -39.895,
+          "z": -1.995,
+          "w": 3.0,
+          "d": 13.7,
+          "h": 3.98,
+          "rot": 180,
+          "label": "PCIe"
+        }
+      ],
+      "src": [
+        "docs-sbc-models",
+        "product-brief",
+        "docs-pcie",
+        "hat-plus-spec",
+        "pcie-connector",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "cam-disp-1",
+      "name": "CAM/DISP 1 connector",
+      "summary": "A 22-pin flat-cable connector for a camera or a display. {docs-sbc-models}",
+      "body": [
+        "The two connectors are the same: each takes a camera or a display {docs-sbc-models}. Each carries 4-lane MIPI, the usual link between a processor and a camera or display {product-brief} {docs-sbc-models}. Each has its own I2C bus, separate from the GPIO header {dts-pi5}.",
+        "Raspberry Pi cameras have the standard 15-pin connector, so on the Pi 5 they need the Standard-Mini camera cable {docs-camera}.",
+        "Shut the Pi down and disconnect the power before you connect the cable {docs-camera}. Cameras are sensitive to static, so earth yourself first, by touching a sink tap for example {docs-camera}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J4 {pcn-22}"
+        ],
+        [
+          "Label",
+          "CAM/DISP 1 {docs-sbc-models} {pcn-22}"
+        ],
+        [
+          "Pins",
+          "22, at 0.5 mm pitch {docs-sbc-models}"
+        ],
+        [
+          "Link",
+          "4-lane MIPI {product-brief} {docs-sbc-models}"
+        ],
+        [
+          "Height",
+          "3.98 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "fpc",
+          "x": 6.105,
+          "z": 19.505,
+          "w": 3.0,
+          "d": 16.7,
+          "h": 3.98,
+          "rot": 0,
+          "label": "CAM/DISP 1"
+        }
+      ],
+      "src": [
+        "docs-sbc-models",
+        "docs-camera",
+        "dts-pi5",
+        "product-brief",
+        "pcn-22",
+        "step-model"
+      ]
+    },
+    {
+      "id": "cam-disp-0",
+      "name": "CAM/DISP 0 connector",
+      "summary": "A 22-pin flat-cable connector for a camera or a display. {docs-sbc-models}",
+      "body": [
+        "The two connectors are the same: each takes a camera or a display {docs-sbc-models}. Each carries 4-lane MIPI, the usual link between a processor and a camera or display {product-brief} {docs-sbc-models}. Each has its own I2C bus, separate from the GPIO header {dts-pi5}.",
+        "Raspberry Pi cameras have the standard 15-pin connector, so on the Pi 5 they need the Standard-Mini camera cable {docs-camera}.",
+        "Shut the Pi down and disconnect the power before you connect the cable {docs-camera}. Cameras are sensitive to static, so earth yourself first, by touching a sink tap for example {docs-camera}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J3 {pcn-22}"
+        ],
+        [
+          "Label",
+          "CAM/DISP 0 {docs-sbc-models} {pcn-22}"
+        ],
+        [
+          "Pins",
+          "22, at 0.5 mm pitch {docs-sbc-models}"
+        ],
+        [
+          "Link",
+          "4-lane MIPI {product-brief} {docs-sbc-models}"
+        ],
+        [
+          "Height",
+          "3.98 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "fpc",
+          "x": 12.305,
+          "z": 19.505,
+          "w": 3.0,
+          "d": 16.7,
+          "h": 3.98,
+          "rot": 0,
+          "label": "CAM/DISP 0"
+        }
+      ],
+      "src": [
+        "docs-sbc-models",
+        "docs-camera",
+        "dts-pi5",
+        "product-brief",
+        "pcn-22",
+        "step-model"
+      ]
+    },
+    {
+      "id": "ethernet",
+      "name": "Ethernet socket",
+      "summary": "Gigabit Ethernet: an RJ45 socket for a network cable. {product-brief} {docs-sbc-models}",
+      "body": [
+        "Two LEDs at the bottom of the socket show connectivity and activity {docs-sbc-models}.",
+        "With a PoE+ HAT on the PoE header, the Pi can take its power from the cable {docs-sbc-models}.",
+        "Its maker, Trxcom, revised it in February 2026 {pcn-44}. It now reaches 0.3 mm further into the board, and the outside is unchanged {pcn-44}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J10 {pcn-22}"
+        ],
+        [
+          "Speed",
+          "Gigabit {product-brief}"
+        ],
+        [
+          "Height",
+          "13.33 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "rj45",
+          "x": 34.75,
+          "z": 17.75,
+          "w": 21.6,
+          "d": 15.93,
+          "h": 13.33,
+          "rot": 0,
+          "label": "Ethernet",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "product-brief",
+        "docs-sbc-models",
+        "pcn-44",
+        "pcn-22",
+        "step-model"
+      ]
+    },
+    {
+      "id": "usb3",
+      "name": "USB 3.0 ports",
+      "summary": "Two USB 3.0 ports (blue), which can both run at 5 Gb/s at once. {product-brief} {docs-sbc-models}",
+      "body": [
+        "The four USB ports together can supply 1.6 A with a 5 A power supply, and 600 mA with any other {docs-power-supplies}. RP1 runs them {docs-sbc-models}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J12 {pcn-65}"
+        ],
+        [
+          "Printed",
+          "USB3 {pcn-65}"
+        ],
+        [
+          "Height",
+          "16.22 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-a-stack",
+          "x": 36.735,
+          "z": -1.0,
+          "w": 17.53,
+          "d": 14.5,
+          "h": 16.22,
+          "rot": 0,
+          "label": "USB 3.0",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "product-brief",
+        "docs-sbc-models",
+        "docs-power-supplies",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "usb2",
+      "name": "USB 2.0 ports",
+      "summary": "Two USB 2.0 ports (black), for keyboards, mice and other slower devices. {docs-sbc-models}",
+      "body": [
+        "The four USB ports together can supply 1.6 A with a 5 A power supply, and 600 mA with any other {docs-power-supplies}. RP1 runs them {docs-sbc-models}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J11 {pcn-65}"
+        ],
+        [
+          "Printed",
+          "USB2 {pcn-65}"
+        ],
+        [
+          "Height",
+          "16.06 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-a-stack",
+          "x": 36.555,
+          "z": -19.0,
+          "w": 17.45,
+          "d": 14.5,
+          "h": 16.055,
+          "rot": 0,
+          "label": "USB 2.0",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "product-brief",
+        "docs-sbc-models",
+        "docs-power-supplies",
+        "pcn-65",
+        "step-model"
+      ]
+    },
+    {
+      "id": "microsd",
+      "name": "microSD card slot",
+      "summary": "The slot for the microSD card that holds the operating system, on the underside of the board. {docs-sbc-models}",
+      "body": [
+        "It supports SDR104, a fast mode for microSD cards {product-brief}."
+      ],
+      "facts": [
+        [
+          "Side",
+          "Underside {docs-sbc-models}"
+        ],
+        [
+          "Fast mode",
+          "SDR104 {product-brief}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "microsd",
+          "face": "bottom",
+          "x": -34.55,
+          "z": -0.085,
+          "w": 11.4,
+          "d": 11.95,
+          "h": 1.42,
+          "rot": 180,
+          "label": "microSD"
+        }
+      ],
+      "src": [
+        "docs-sbc-models",
+        "product-brief",
+        "step-model"
+      ]
+    },
+    {
+      "id": "power-button",
+      "name": "Power button",
+      "summary": "The power button, at the board's edge, printed PSW. {docs-sbc-models} {pcn-22}",
+      "body": [
+        "The board starts by itself when first plugged in {docs-power-button}. A press while it is off restarts it, and pressing and holding forces a hard shutdown {docs-power-button}.",
+        "Turned off but still plugged in, the board uses about 1 W to 1.4 W {docs-power-supplies}. Setting `POWER_OFF_ON_HALT=1` in the bootloader brings that down to about 0.01 W {docs-power-supplies}.",
+        "Linux reads it as the power key, on a line of the BCM2712 that does not reach the GPIO header {dts-pi5}. The J2 pads take a second button that does the same {docs-power-button}."
+      ],
+      "facts": [
+        [
+          "Printed",
+          "PSW {pcn-22}"
+        ],
+        [
+          "Height",
+          "3.33 mm {step-model}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "button-side",
+          "x": -41.25,
+          "z": 9.6,
+          "w": 3.4,
+          "d": 4.1,
+          "h": 3.33,
+          "rot": 180,
+          "label": "Power",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "docs-sbc-models",
+        "pcn-22",
+        "docs-power-button",
+        "docs-power-supplies",
+        "dts-pi5",
+        "step-model"
+      ]
+    },
+    {
+      "id": "status-led",
+      "name": "Status LED",
+      "summary": "One LED that shows red or green: red when power is first applied, green while the system runs. {docs-leds}",
+      "body": [
+        "After the operating system shuts down, it changes to red to show that the board is in a low-power state {docs-leds}.",
+        "Linux drives its two colours as the PWR and ACT LEDs, from lines that do not reach the GPIO header {dts-pi5}."
+      ],
+      "facts": [
+        [
+          "Printed",
+          "STAT {pcn-22}"
+        ],
+        [
+          "Colours",
+          "Red and green, in one LED {docs-leds}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -41.6,
+          "z": 14.7,
+          "w": 1.48,
+          "d": 3.2,
+          "h": 1.03
+        }
+      ],
+      "src": [
+        "docs-leds",
+        "dts-pi5",
+        "pcn-22",
+        "step-model"
+      ]
+    },
+    {
+      "id": "power-button-pads",
+      "name": "Power button pads, J2",
+      "summary": "Two pads for your own power button. {docs-power-button}",
+      "body": [
+        "A normally open push switch, one that connects only while pressed, bridging the two pads does what the on-board power button does {docs-power-button}.",
+        "They are two plated holes with nothing fitted, between the RTC battery socket and the board edge {docs-power-button}. Raspberry Pi does not name the signal on either pad."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J2 {docs-power-button}"
+        ],
+        [
+          "Fitted",
+          "Nothing: two bare plated holes {docs-power-button}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "pad",
+          "x": -24.58,
+          "z": 26.5,
+          "w": 1.7,
+          "d": 1.7,
+          "h": 0
+        },
+        {
+          "kind": "pad",
+          "x": -22.04,
+          "z": 26.51,
+          "w": 1.7,
+          "d": 1.7,
+          "h": 0
+        }
+      ],
+      "src": [
+        "docs-power-button",
+        "pcn-65"
+      ]
+    },
+    {
+      "id": "composite-pads",
+      "name": "Composite video pads, J7",
+      "summary": "Two pads printed VID, beside HDMI1, with the board's composite video output, an analog video signal. {docs-video} {pcn-22}",
+      "body": [
+        "It is off until `enable_tvout=1` is set in `config.txt`, and turning it on turns HDMI off {docs-video}.",
+        "Raspberry Pi does not say which pad carries the signal, so this page does not mark them."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J7 {docs-video} {pcn-22}"
+        ],
+        [
+          "Printed",
+          "VID {pcn-22}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "pad",
+          "x": 2.49,
+          "z": 26.28,
+          "w": 1.7,
+          "d": 1.7,
+          "h": 0
+        },
+        {
+          "kind": "pad",
+          "x": 2.5,
+          "z": 23.74,
+          "w": 1.7,
+          "d": 1.7,
+          "h": 0
+        }
+      ],
+      "src": [
+        "docs-video",
+        "pcn-22",
+        "pcn-65"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Graphics processor clock",
+      "text": "The product brief and the models page give the VideoCore VII 800 MHz {product-brief} {docs-sbc-models}. The BCM2712 processor page gives 960 MHz {docs-bcm2712}. This page follows the brief."
+    },
+    {
+      "topic": "Vulkan version",
+      "text": "The product brief gives Vulkan 1.2 {product-brief}. The BCM2712 processor page gives Vulkan 1.3 {docs-bcm2712}. This page follows the brief."
+    },
+    {
+      "topic": "Supply voltage",
+      "text": "The product brief gives 5 V at 5 A {product-brief}, and the models page 5 V at 5 A, or 5 V at 3 A with less current for USB devices {docs-sbc-models}. The power page says every model needs a 5.1 V supply, and recommends a 5.0 A one for the Pi 5 {docs-power-supplies}. This page follows the brief."
+    },
+    {
+      "topic": "Current per GPIO pin",
+      "text": "The GPIO page and the power page say one pin can supply up to 16 mA {docs-gpio-header} {docs-power-supplies}. The pad control page says the maximum per pin is not specified for the Pi 5 {docs-gpio-pads}. All three give 50 mA for all pins together {docs-gpio-header} {docs-power-supplies} {docs-gpio-pads}. The limits table follows the pad control page."
+    },
+    {
+      "topic": "Pull-ups on GP2 and GP3",
+      "text": "The GPIO page gives 1.8 kΩ {docs-gpio-header}. The HAT+ specification says about 2 kΩ {hat-plus-spec}. This page uses 1.8 kΩ, from the newer document."
+    },
+    {
+      "topic": "UART socket pin 1",
+      "text": "Raspberry Pi's debug connector specification wires pin 1 RX, pin 2 GND and pin 3 TX {debug-connector}. Its text says its footprint figure shows the UART on a side-entry socket, but the figure titles the UART footprint, numbered 3, 2, 1 from left to right, as the top-entry type {debug-connector}. The Pi 5's socket is a top-entry one in the 3D model {step-model}, so which end is pin 1 depends on which of the two is right. This page does not mark the socket's pins."
+    },
+    {
+      "topic": "Fan socket pitch",
+      "text": "The fan page calls the fan socket a 1 mm pitch JST-SH socket {docs-fan}. The models page says JST-SH 1.25 mm {docs-sbc-models}. Raspberry Pi's 3D model spaces its contacts 1 mm apart {step-model}, and its debug connector specification defines JST SH as 1.0 mm pitch {debug-connector}. This page says 1 mm."
+    },
+    {
+      "topic": "Board name",
+      "text": "A revision 1.7 board reports itself as \"Raspberry Pi 5 Model B+ Rev 1.7\" {pcn-65}. The revision code table lists only revisions 1.0 and 1.1 {docs-revision-codes}, and the product brief and the Linux device tree call the board Raspberry Pi 5 {product-brief} {dts-pi5}. This page uses the brief's name."
+    },
+    {
+      "topic": "PoE+ HAT and the Pi 5",
+      "text": "The models page and the power page name the PoE+ HAT for the Pi 5's PoE header {docs-sbc-models} {docs-power-supplies}. The PoE+ HAT's brief, from April 2024, names only the Raspberry Pi 3B+ and Raspberry Pi 4 {poe-plus-hat-brief}. This page follows the documentation pages, which are newer and are about this board."
+    },
+    {
+      "topic": "Pin names",
+      "text": "The GPIO page names the pins GP0 to GP27 {docs-gpio-header}. The Linux device tree names them ID_SDA, ID_SCL and GPIO2 to GPIO27 {dts-pi5}. All agree on which GPIO is at which pin. This page uses the GPIO page's names."
+    },
+    {
+      "topic": "Which ID pin is GPIO 0",
+      "text": "The HAT+ specification writes \"ID_SC and ID_SD (GPIO0 and GPIO1)\", which reads as if ID_SC were GPIO 0 {hat-plus-spec}. The GPIO page and the device tree both put ID_SD on GPIO 0, pin 27 {docs-gpio-header} {dts-pi5}. This page follows them."
+    },
+    {
+      "topic": "Alternate function names",
+      "text": "RP1's datasheet, Raspberry Pi's pinctrl tool and the Compute Module 5 datasheet list the same functions on each GPIO pin under different names, such as UART1_TX against TXD1 and PWM0[0] against PWM0_CHAN0 {rp1-datasheet} {pinctrl-rp1} {cm5-datasheet}. The Compute Module 5 table also leaves out MIPI0_DSI_TE and MIPI1_DSI_TE on GP16 and GP17 {cm5-datasheet}. The GPIO page calls GP12 and GP13 PWM0 and PWM1, and GP18 to GP21 PCM, where RP1's datasheet has PWM0 channels and I2S0 {docs-gpio-header} {rp1-datasheet}. The lists of functions on each pin use RP1's datasheet names. The bus labels use the GPIO page's names for SPI, UART and I2C, and RP1's names for I2S, which the GPIO page calls PCM."
+    },
+    {
+      "topic": "RAM speed",
+      "text": "The product brief gives LPDDR4X-4267 {product-brief}. The models page says LPDDR4X at 4267 MHz {docs-sbc-models}. This page uses the brief's wording."
+    },
+    {
+      "topic": "The two 3 mm holes",
+      "text": "The drawing marks two holes ø3 {mechanical-drawing}. In the 3D model they are 3.1 mm across {step-model}. This page draws them 3.1 mm, from the newer file."
+    },
+    {
+      "topic": "Socket positions and heights",
+      "text": "Where both give a figure, the drawing and the 3D model differ by 0.12 mm or less {mechanical-drawing} {step-model}. The drawing puts the Ethernet socket's centre 10.2 mm from the bottom edge where the model has 10.25 mm {mechanical-drawing} {step-model}. The drawing's side view labels none of its heights: its 4.4 mm, which lines up with the UART socket, is 4.33 mm in the model {mechanical-drawing} {step-model}. This page takes positions and heights from the model."
+    }
+  ],
+  "sources": [
+    {
+      "key": "docs-sbc-models",
+      "label": "Raspberry Pi documentation: Raspberry Pi 5 (single-board computers)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/sbcs.html#rpi5",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-gpio-header",
+      "label": "Raspberry Pi documentation: 40-pin GPIO header",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio",
+      "kind": "pinout"
+    },
+    {
+      "key": "docs-gpio-pads",
+      "label": "Raspberry Pi documentation: GPIO pads control",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-power-supplies",
+      "label": "Raspberry Pi documentation: Power supply",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-uarts",
+      "label": "Raspberry Pi documentation: Configure UARTs, SPI and I2C",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/configuration.html#uarts",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-spi",
+      "label": "Raspberry Pi documentation: Serial peripheral interface (SPI)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#spi-overview",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-fan",
+      "label": "Raspberry Pi documentation: Raspberry Pi 5 fans (frequency management and thermal control)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "pinout"
+    },
+    {
+      "key": "docs-rtc",
+      "label": "Raspberry Pi documentation: Real Time Clock (RTC)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-power-button",
+      "label": "Raspberry Pi documentation: Power button",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-pcie",
+      "label": "Raspberry Pi documentation: Raspberry Pi connector for PCIe",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-bootloader",
+      "label": "Raspberry Pi documentation: bootloader configuration",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-boot-gpio",
+      "label": "Raspberry Pi documentation: GPIO boot mode",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-leds",
+      "label": "Raspberry Pi documentation: LED behaviour",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/configuration.html#power-leds",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-video",
+      "label": "Raspberry Pi documentation: config.txt video options",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-camera",
+      "label": "Raspberry Pi documentation: install a Raspberry Pi camera",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-bcm2712",
+      "label": "Raspberry Pi documentation: BCM2712 processor",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/processors.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-revision-codes",
+      "label": "Raspberry Pi documentation: Raspberry Pi revision codes",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "user-guide"
+    },
+    {
+      "key": "product-brief",
+      "label": "Raspberry Pi 5 product brief (RP-008348-DS), release 10, November 2026",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008348-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "rp1-datasheet",
+      "label": "RP1 peripherals datasheet (RP-008370-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008370-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "cm5-datasheet",
+      "label": "Compute Module 5 datasheet (RP-008180-DS), release 8",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008180-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "hat-plus-spec",
+      "label": "Raspberry Pi HAT+ specification (RP-008281-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008281-DS",
+      "kind": "reference"
+    },
+    {
+      "key": "pcie-connector",
+      "label": "Raspberry Pi connector for PCIe (RP-008298-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008298-DS",
+      "kind": "reference"
+    },
+    {
+      "key": "debug-connector",
+      "label": "Raspberry Pi 3-pin debug connector specification (RP-008189-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008189-DS",
+      "kind": "reference"
+    },
+    {
+      "key": "active-cooler-brief",
+      "label": "Raspberry Pi Active Cooler product brief (RP-008188-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008188-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "poe-plus-hat-brief",
+      "label": "Raspberry Pi PoE+ HAT product brief (RP-008321-DS), April 2024",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008321-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "mechanical-drawing",
+      "label": "Raspberry Pi 5 mechanical drawing (RP-008347-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008347-DS",
+      "kind": "dimensions"
+    },
+    {
+      "key": "step-model",
+      "label": "Raspberry Pi 5 3D model, STEP without graphics (RP-010083-CA)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-010083-CA",
+      "kind": "other"
+    },
+    {
+      "key": "dts-pi5",
+      "label": "Linux device tree bcm2712-rpi-5-b.dts (branch rpi-6.18.y, last changed at c68d8226d082)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts",
+      "kind": "code"
+    },
+    {
+      "key": "dts-bcm2712-rpi",
+      "label": "Linux device tree include bcm2712-rpi.dtsi (branch rpi-6.18.y, last changed at 00365ac08afc)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi",
+      "kind": "code"
+    },
+    {
+      "key": "dts-rp1",
+      "label": "Linux device tree include rp1.dtsi (branch rpi-6.18.y, last changed at cc5570b4da75)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm64/boot/dts/broadcom/rp1.dtsi",
+      "kind": "code"
+    },
+    {
+      "key": "pinctrl-gpiolib",
+      "label": "pinctrl gpiolib.c, header pin map (raspberrypi/utils)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/utils/blob/master/pinctrl/gpiolib.c",
+      "kind": "code"
+    },
+    {
+      "key": "pinctrl-rp1",
+      "label": "pinctrl gpiochip_rp1.c, RP1 function names (raspberrypi/utils)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/utils/blob/master/pinctrl/gpiochip_rp1.c",
+      "kind": "code"
+    },
+    {
+      "key": "pcn-22",
+      "label": "Product change notice 22: Raspberry Pi 5 revision 4 PCB (RP-006041-PC)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-006041-PC",
+      "kind": "other"
+    },
+    {
+      "key": "pcn-44",
+      "label": "Product change notice 44: updated Ethernet jack (RP-009659-PC)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-009659-PC",
+      "kind": "other"
+    },
+    {
+      "key": "pcn-46",
+      "label": "Product change notice 46: Pi 5 alternative sources of RAM (RP-009750-PC)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-009750-PC",
+      "kind": "other"
+    },
+    {
+      "key": "pcn-53",
+      "label": "Product change notice 53: Raspberry Pi 5 alternative sources of SPI flash (RP-010140-PC)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-010140-PC",
+      "kind": "other"
+    },
+    {
+      "key": "pcn-65",
+      "label": "Product change notice 65: Raspberry Pi 5 PCB revision 7 (RP-010685-PC)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-010685-PC",
+      "kind": "other"
+    },
+    {
+      "key": "pip-category",
+      "label": "Raspberry Pi Product Information Portal: Raspberry Pi 5",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/categories/892-raspberry-pi-5",
+      "kind": "other"
+    }
+  ],
+  "checkedOn": "2026-11-25",
+  "modelNote": "Positions come from Raspberry Pi's 3D model of the board, which shows the revision 1.1 (PCB revision 4) layout {step-model} {pcn-22}. The micro-HDMI ports are missing from the model and come from the 1:1 drawing {mechanical-drawing}. The J2 and J7 pads are in neither, and were measured on change notice photos of revisions 1.1 and 1.7 {pcn-65}. This page names revision 1.7 (PCB revision 7), sold from October 2026 {pcn-65}. During the change, revision 1.1 boards are on sale too {pcn-65}. No change notice since 1.1 reports a socket moving. Revision 1.1 itself, from August 2024, brought the D0 stepping of the BCM2712, a revision of the chip itself, and no mechanical change {pcn-22}. In February 2026 the Ethernet socket became 0.3 mm longer, into the board, with the same outside {pcn-44}. From January 2026 RAM chips from other makers are used {pcn-46}, and from July 2026 SPI flash chips from other makers, which look the same {pcn-53}. Revision 1.7 replaced the Broadcom BCM54213 Ethernet PHY with a MaxLinear MXL86110 in the same place, and may carry a second RAM chip on the underside, which is not drawn {pcn-65}. The Ethernet PHY is fitted turned 45 degrees {step-model} {pcn-65}. It is drawn square, at the size of the revision 1.1 chip in the model, and the board is 1.28 mm thick in the model {step-model}. The heights of the micro-HDMI ports are an estimate."
+}
