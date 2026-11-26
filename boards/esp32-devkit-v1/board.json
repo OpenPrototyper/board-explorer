@@ -1,0 +1,1840 @@
+{
+  "id": "esp32-devkit-v1",
+  "name": "ESP32 DevKit V1 (30-pin)",
+  "maker": "community",
+  "provenance": "community",
+  "provenanceNote": "This page follows DOIT's 30-pin ESP32 DEVKIT V1 schematic, published by DOIT {doit-schematic-30pin}. Check the number of pins on the board in your hand, since DOIT also drew a 40-position board called ESP32-Bit {doit-schematic-esp32-bit} and later sold a 36-pin board under the same name {doit-product-page-2017-11} {doit-photo-36pin-bottom}.",
+  "families": [
+    "esp32"
+  ],
+  "kind": "mcu",
+  "variant": "DOIT's 30-pin layout: ESP32-WROOM-32 module, CP2102 USB chip, NCP1117 regulator (schematic of 2017-02-14)",
+  "summary": "A Wi-Fi and Bluetooth board built around Espressif's ESP32-WROOM-32 module, with 30 pins in two rows. {doit-schematic-30pin} {wroom-32-datasheet} One Micro-USB cable powers it and uploads your code through its CP2102 USB chip. {doit-schematic-30pin}",
+  "aliases": [
+    "ESP32 DEVKIT V1",
+    "DOIT ESP32 DEVKIT V1",
+    "ESP32 30-pin board"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "doit-schematic-30pin",
+        "wroom-32-datasheet",
+        "esp-faq-hardware"
+      ]
+    },
+    {
+      "label": "Wi-Fi and Bluetooth",
+      "src": [
+        "wroom-32-datasheet"
+      ]
+    },
+    {
+      "label": "4 MB flash",
+      "src": [
+        "wroom-32-datasheet",
+        "arduino-boards-txt"
+      ]
+    },
+    {
+      "label": "Micro-USB",
+      "src": [
+        "doit-schematic-30pin"
+      ]
+    },
+    {
+      "label": "30 pins",
+      "src": [
+        "doit-schematic-30pin",
+        "doit-photo-top"
+      ]
+    },
+    {
+      "label": "CP2102 USB chip",
+      "src": [
+        "doit-schematic-30pin",
+        "doit-photo-angle"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Wi-Fi and Bluetooth",
+    "30 pins"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi",
+      "bluetooth"
+    ],
+    "shape": [],
+    "core": "Xtensa LX6",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1B2333",
+    "silk": "#E9EDF5",
+    "pad": "#C3CBD8"
+  },
+  "size": {
+    "x": 50.93,
+    "z": 28.23,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 2.0
+  },
+  "headers": [
+    {
+      "id": "j1",
+      "label": "J1",
+      "title": "Right side, header J1",
+      "axis": "x",
+      "origin": {
+        "x": -15.678,
+        "z": -12.816
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "vin",
+          "name": "VIN",
+          "type": "P",
+          "category": "power",
+          "warning": {
+            "level": "careful",
+            "text": "DOIT gives no input range for this pin. 20 V is the absolute maximum of the NCP1117 regulator on DOIT's schematic, not a working supply. {doit-schematic-30pin} {ncp1117-datasheet}"
+          },
+          "note": "Feeds the 3.3 V regulator. With the USB cable in, USB 5 V reaches this pin through a diode. {doit-schematic-30pin}",
+          "sharedWith": [
+            "regulator",
+            "usb"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "ncp1117-datasheet",
+            "doit-photo-36pin"
+          ]
+        },
+        {
+          "id": "gnd-j1",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top"
+          ]
+        },
+        {
+          "id": "gpio13",
+          "name": "GPIO13",
+          "printed": "D13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "ADC2_CH4",
+            "TOUCH4",
+            "RTC_GPIO14",
+            "MTCK",
+            "HSPID",
+            "HS2_DATA3",
+            "SD_DATA3",
+            "EMAC_RX_ER"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio12",
+          "name": "GPIO12",
+          "printed": "D12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "ADC2_CH5",
+            "TOUCH5",
+            "RTC_GPIO15",
+            "MTDI",
+            "HSPIQ",
+            "HS2_DATA2",
+            "SD_DATA2",
+            "EMAC_TXD3"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Read at reset, and Espressif says to keep it low while the module powers up. {wroom-32-datasheet} High at that moment switches the flash supply to 1.8 V, which can stop uploads or booting. {esp32-datasheet} {esptool-boot-mode} {idf-sd-pullup}"
+          },
+          "note": "Inside the chip a weak pull-down holds it low when nothing is connected, and DOIT adds nothing to it. {esptool-boot-mode} {idf-sd-pullup} {doit-schematic-30pin}",
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "idf-gpio",
+            "esp32-datasheet",
+            "esptool-boot-mode",
+            "idf-sd-pullup"
+          ]
+        },
+        {
+          "id": "gpio14",
+          "name": "GPIO14",
+          "printed": "D14",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "ADC2_CH6",
+            "TOUCH6",
+            "RTC_GPIO16",
+            "MTMS",
+            "HSPICLK",
+            "HS2_CLK",
+            "SD_CLK",
+            "EMAC_TXD2"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio27",
+          "name": "GPIO27",
+          "printed": "D27",
+          "code": "27",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit, Serial1",
+              "signal": "TX1",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "ADC2_CH7",
+            "TOUCH7",
+            "RTC_GPIO17",
+            "EMAC_RX_DV"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "arduino-hardwareserial",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio26",
+          "name": "GPIO26",
+          "printed": "D26",
+          "code": "26",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive, Serial1",
+              "signal": "RX1",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "dac"
+            }
+          ],
+          "functions": [
+            "DAC_2",
+            "ADC2_CH9",
+            "RTC_GPIO7",
+            "EMAC_RXD1"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "arduino-hardwareserial",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio25",
+          "name": "GPIO25",
+          "printed": "D25",
+          "code": "25",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit, Serial2",
+              "signal": "TX2",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "dac"
+            }
+          ],
+          "functions": [
+            "DAC_1",
+            "ADC2_CH8",
+            "RTC_GPIO6",
+            "EMAC_RXD0"
+          ],
+          "note": "`Serial2` sends on this pin unless you give it other pins, and `TX2` in code means this pin, not the pin printed TX2. {arduino-hardwareserial}",
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "arduino-hardwareserial",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio33",
+          "name": "GPIO33",
+          "printed": "D33",
+          "code": "33",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "XTAL_32K_N",
+            "ADC1_CH5",
+            "TOUCH8",
+            "RTC_GPIO8"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant"
+          ]
+        },
+        {
+          "id": "gpio32",
+          "name": "GPIO32",
+          "printed": "D32",
+          "code": "32",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "XTAL_32K_P",
+            "ADC1_CH4",
+            "TOUCH9",
+            "RTC_GPIO9"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant"
+          ]
+        },
+        {
+          "id": "gpio35",
+          "name": "GPIO35",
+          "printed": "D35",
+          "code": "35",
+          "type": "I",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "input-only"
+            }
+          ],
+          "functions": [
+            "ADC1_CH7",
+            "RTC_GPIO5"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Input only: it cannot be an output, and it has no internal pull-up or pull-down resistor. {esp32-datasheet}"
+          },
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio34",
+          "name": "GPIO34",
+          "printed": "D34",
+          "code": "34",
+          "type": "I",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "input-only"
+            }
+          ],
+          "functions": [
+            "ADC1_CH6",
+            "RTC_GPIO4"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Input only: it cannot be an output, and it has no internal pull-up or pull-down resistor. {esp32-datasheet}"
+          },
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio39",
+          "name": "GPIO39",
+          "printed": "VN",
+          "code": "39",
+          "type": "I",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "input-only"
+            }
+          ],
+          "functions": [
+            "ADC1_CH3",
+            "RTC_GPIO3"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Input only: it cannot be an output, and it has no internal pull-up or pull-down resistor. {esp32-datasheet}"
+          },
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio36",
+          "name": "GPIO36",
+          "printed": "VP",
+          "code": "36",
+          "type": "I",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "input-only"
+            }
+          ],
+          "functions": [
+            "ADC1_CH0",
+            "RTC_GPIO0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Input only: it cannot be an output, and it has no internal pull-up or pull-down resistor. {esp32-datasheet}"
+          },
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "en",
+          "name": "EN",
+          "type": "I",
+          "category": "control",
+          "note": "Reset: low switches the chip off, and it starts again when EN goes high. The EN button and the USB chip pull it low, and a 10 kΩ resistor pulls it high. {esp32-datasheet} {doit-schematic-30pin}",
+          "sharedWith": [
+            "en-button",
+            "usb-bridge"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "esp32-datasheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "label": "J2",
+      "title": "Left side, header J2",
+      "axis": "x",
+      "origin": {
+        "x": -15.678,
+        "z": 12.816
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "3v3",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "warning": {
+            "level": "careful",
+            "text": "DOIT gives no figure for the current you can take from this pin, the output of the NCP1117 regulator on DOIT's schematic. {doit-schematic-30pin}"
+          },
+          "note": "The 3.3 V regulator's output, which also feeds the module, the USB chip and the red LED. {doit-schematic-30pin}",
+          "sharedWith": [
+            "regulator",
+            "usb-bridge",
+            "power-led"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "doit-photo-36pin"
+          ]
+        },
+        {
+          "id": "gnd-j2",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top"
+          ]
+        },
+        {
+          "id": "gpio15",
+          "name": "GPIO15",
+          "printed": "D15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "ADC2_CH3",
+            "TOUCH3",
+            "MTDO",
+            "HSPICS0",
+            "RTC_GPIO13",
+            "HS2_CMD",
+            "SD_CMD",
+            "EMAC_RXD3"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio2",
+          "name": "GPIO2",
+          "printed": "D2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "ADC2_CH2",
+            "TOUCH2",
+            "RTC_GPIO12",
+            "HSPIWP",
+            "HS2_DATA0",
+            "SD_DATA0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the blue LED, which lights when the pin is high, and held low by a 10 kΩ resistor. {doit-schematic-30pin} Read at reset: it must be low or unconnected for an upload to start. {esptool-boot-mode}"
+          },
+          "note": "`LED_BUILTIN` in the Arduino core is this pin. {arduino-variant}",
+          "sharedWith": [
+            "blue-led"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "idf-gpio",
+            "esptool-boot-mode"
+          ]
+        },
+        {
+          "id": "gpio4",
+          "name": "GPIO4",
+          "printed": "D4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive, Serial2",
+              "signal": "RX2",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "ADC2_CH0",
+            "TOUCH0",
+            "RTC_GPIO10",
+            "HSPIHD",
+            "HS2_DATA1",
+            "SD_DATA1",
+            "EMAC_TX_ER"
+          ],
+          "note": "`Serial2` listens on this pin unless you give it other pins, and `RX2` in code means this pin, not the pin printed RX2. {arduino-hardwareserial}",
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "arduino-hardwareserial",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gpio16",
+          "name": "GPIO16",
+          "printed": "RX2",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive, Serial2",
+              "signal": "U2RXD"
+            }
+          ],
+          "functions": [
+            "HS1_DATA4",
+            "U2RXD",
+            "EMAC_CLK_OUT"
+          ],
+          "note": "Printed RX2, but `Serial2` started without naming pins does not use it. {arduino-hardwareserial}",
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-hardwareserial"
+          ]
+        },
+        {
+          "id": "gpio17",
+          "name": "GPIO17",
+          "printed": "TX2",
+          "code": "17",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit, Serial2",
+              "signal": "U2TXD"
+            }
+          ],
+          "functions": [
+            "HS1_DATA5",
+            "U2TXD",
+            "EMAC_CLK_OUT_180"
+          ],
+          "note": "Printed TX2, but `Serial2` started without naming pins does not use it. {arduino-hardwareserial}",
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-hardwareserial"
+          ]
+        },
+        {
+          "id": "gpio5",
+          "name": "GPIO5",
+          "printed": "D5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select",
+              "signal": "SS",
+              "default": true
+            }
+          ],
+          "functions": [
+            "VSPICS0",
+            "HS1_DATA6",
+            "EMAC_RX_CLK"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "A 10 kΩ resistor on the board pulls it up to 3.3 V, so it reads high when nothing drives it. {doit-schematic-30pin}"
+          },
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant"
+          ]
+        },
+        {
+          "id": "gpio18",
+          "name": "GPIO18",
+          "printed": "D18",
+          "code": "18",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SCK",
+              "default": true
+            }
+          ],
+          "functions": [
+            "VSPICLK",
+            "HS1_DATA7"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant"
+          ]
+        },
+        {
+          "id": "gpio19",
+          "name": "GPIO19",
+          "printed": "D19",
+          "code": "19",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "MISO",
+              "default": true
+            }
+          ],
+          "functions": [
+            "VSPIQ",
+            "U0CTS",
+            "EMAC_TXD0"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant"
+          ]
+        },
+        {
+          "id": "gpio21",
+          "name": "GPIO21",
+          "printed": "D21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "functions": [
+            "VSPIHD",
+            "EMAC_TX_EN"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant"
+          ]
+        },
+        {
+          "id": "gpio3",
+          "name": "GPIO3",
+          "printed": "RX0",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive, Serial",
+              "signal": "RX",
+              "default": true
+            }
+          ],
+          "functions": [
+            "U0RXD",
+            "CLK_OUT2"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the USB chip through 1 kΩ. This serial line carries uploads and log messages. {doit-schematic-30pin} {wroom-32-datasheet}"
+          },
+          "sharedWith": [
+            "usb-bridge"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "arduino-hardwareserial",
+            "esp-faq-hardware"
+          ]
+        },
+        {
+          "id": "gpio1",
+          "name": "GPIO1",
+          "printed": "TX0",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit, Serial",
+              "signal": "TX",
+              "default": true
+            }
+          ],
+          "functions": [
+            "U0TXD",
+            "CLK_OUT3",
+            "EMAC_RXD2"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Wired to the USB chip through 1 kΩ, and pulled up to 3.3 V by 10 kΩ. This serial line carries uploads and log messages. {doit-schematic-30pin} {wroom-32-datasheet}"
+          },
+          "sharedWith": [
+            "usb-bridge"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant",
+            "arduino-hardwareserial",
+            "esp-faq-hardware"
+          ]
+        },
+        {
+          "id": "gpio22",
+          "name": "GPIO22",
+          "printed": "D22",
+          "code": "22",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "functions": [
+            "VSPIWP",
+            "U0RTS",
+            "EMAC_TXD1"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant"
+          ]
+        },
+        {
+          "id": "gpio23",
+          "name": "GPIO23",
+          "printed": "D23",
+          "code": "23",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "MOSI",
+              "default": true
+            }
+          ],
+          "functions": [
+            "VSPID",
+            "HS1_STROBE"
+          ],
+          "src": [
+            "doit-schematic-30pin",
+            "doit-photo-top",
+            "wroom-32-datasheet",
+            "arduino-variant"
+          ]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "x": -23.189,
+      "z": 11.658,
+      "d": 3.0
+    },
+    {
+      "x": -23.189,
+      "z": -11.658,
+      "d": 3.0
+    },
+    {
+      "x": 23.189,
+      "z": 11.658,
+      "d": 3.0
+    },
+    {
+      "x": 23.189,
+      "z": -11.658,
+      "d": 3.0
+    }
+  ],
+  "tagFootnote": "Analog in* cannot be used while Wi-Fi is on. {idf-gpio}",
+  "pinIntro": "DOIT publishes no pin table, so each signal pin is named by its GPIO number from Espressif's module pin table, with the label the board prints beside it (D13, RX2, VP). Both rows are counted from the USB end. {wroom-32-datasheet} {doit-schematic-30pin} {doit-photo-top} In the Arduino core the pin names stand for GPIO numbers: `LED_BUILTIN` is 2, `SDA` is 21, and `A14`, the pin printed D13, is 13. {arduino-variant} The I2C, SPI and serial pins tagged here are the core's defaults. {arduino-variant} {arduino-hardwareserial} Every GPIO can trigger an interrupt in the Arduino core, so no pin is tagged for it. {arduino-core-arduino-h} Any pin that can be an output can make PWM (pulse-width modulation: switching a pin on and off fast, used to dim an LED), because the chip routes its outputs to any such pin, so none is tagged for that either. {idf-gpio} {idf-soc-caps} Espressif's datasheet says that with the ADC (the analog-to-digital converter, which turns a voltage into a number) set to attenuation 3, readings above about 2450 mV are less accurate than its table states. {esp32-datasheet}",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "The module runs from the board's 3.3 V line, so its pins work at 3.3 V {doit-schematic-30pin}. Espressif gives a pin's voltage tolerance as 3.6 V: above that, the pin needs a voltage divider (two resistors that scale the voltage down) to protect it from damage {esp-faq-hardware}. A 5 V signal, from an Uno or a 5 V sensor, is above it, so it needs a divider before it reaches a pin {esp-faq-hardware}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "vin-range",
+      "title": "DOIT gives no voltage range for VIN",
+      "text": "DOIT states no input range for VIN. 20 V is the absolute maximum of the NCP1117 regulator on DOIT's schematic, not a working supply {doit-schematic-30pin} {ncp1117-datasheet}. onsemi specifies the 3.3 V part's output for inputs of 4.75 V to 10 V at loads up to 800 mA {ncp1117-datasheet}. With the USB cable in, USB 5 V reaches VIN through a diode {doit-schematic-30pin}.",
+      "badge": "power",
+      "pins": [
+        "vin"
+      ]
+    },
+    {
+      "id": "read-at-reset",
+      "title": "GPIO2 and GPIO12 matter at reset",
+      "text": "GPIO2 and GPIO12 are among the pins the chip reads as it starts {esp32-datasheet} {wroom-32-datasheet}. Espressif says to keep GPIO12 low while the module powers up {wroom-32-datasheet}: high switches the flash supply to 1.8 V {esp32-datasheet}, which can stop uploads or booting {esptool-boot-mode} {idf-sd-pullup}. GPIO2 must be low or unconnected for an upload to start, and a 10 kΩ resistor on the board holds it low {esptool-boot-mode} {doit-schematic-30pin}. So a sensor, LED or button that pulls GPIO12 high at power-up can stop the board starting or taking new code, and one that pulls GPIO2 high can stop uploads {esptool-boot-mode}. GPIO0, also read at reset, is not on a header: the BOOT button pulls it low {esp32-datasheet} {doit-schematic-30pin}.",
+      "badge": "careful",
+      "pins": [
+        "gpio12",
+        "gpio2"
+      ]
+    },
+    {
+      "id": "serial2-names",
+      "title": "RX2 and TX2 in code are not the pins printed RX2 and TX2",
+      "text": "The pins printed RX2 and TX2 are GPIO16 and GPIO17 {doit-photo-top} {doit-schematic-30pin}. In the Arduino core, `Serial2` started without pins uses GPIO4 to receive and GPIO25 to send, and the names `RX2` and `TX2` in code mean GPIO4 and GPIO25 {arduino-hardwareserial}. So a sketch that starts `Serial2` without naming pins does not use the printed pins {arduino-hardwareserial}.",
+      "badge": "bus",
+      "pins": [
+        "gpio16",
+        "gpio17",
+        "gpio4",
+        "gpio25"
+      ]
+    },
+    {
+      "id": "wifi-analog",
+      "title": "Wi-Fi switches off nine analog inputs",
+      "text": "The pins marked Analog in* read through ADC2, the chip's second analog-to-digital converter {wroom-32-datasheet}. ESP-IDF says ADC2 pins cannot be used while Wi-Fi is on, because Wi-Fi uses ADC2 too {idf-gpio} {idf-adc-oneshot}.",
+      "badge": "analog",
+      "pins": [
+        "gpio13",
+        "gpio12",
+        "gpio14",
+        "gpio27",
+        "gpio26",
+        "gpio25",
+        "gpio15",
+        "gpio2",
+        "gpio4"
+      ]
+    },
+    {
+      "id": "older-parts",
+      "title": "The module and the USB chip are older parts",
+      "text": "Espressif marks the ESP32-WROOM-32 module not recommended for new designs {wroom-32-datasheet}, and Silicon Labs recommends a newer chip than the CP2102 for new designs {cp2102-datasheet}. A board you buy may carry different parts from the ones shown here.",
+      "badge": "note"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Supply at the 3V3 pin, for the module",
+        "min": "−0.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "wroom-32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Voltage on any signal pin",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp-faq-hardware"
+        ],
+        "note": "Espressif's tolerance figure for its chips' pins. Above it, add a voltage divider. {esp-faq-hardware}"
+      },
+      {
+        "parameter": "Current out of all signal pins together",
+        "max": "1100",
+        "unit": "mA",
+        "src": [
+          "wroom-32-datasheet"
+        ],
+        "note": "The chip datasheet gives 1200 mA, and this page uses the module's lower 1100 mA. {esp32-datasheet} {wroom-32-datasheet}"
+      },
+      {
+        "parameter": "Supply on VIN, the regulator's own maximum",
+        "max": "20",
+        "unit": "V",
+        "src": [
+          "ncp1117-datasheet",
+          "doit-schematic-30pin"
+        ],
+        "note": "The absolute maximum of the NCP1117 that DOIT's schematic names, not a working supply. DOIT states no input range for VIN. {ncp1117-datasheet} {doit-schematic-30pin} The capacitor C1 on VIN has no voltage given on the schematic, so the board's own limit may be lower. {doit-schematic-30pin}"
+      },
+      {
+        "parameter": "Storage temperature",
+        "min": "−40",
+        "max": "105",
+        "unit": "°C",
+        "src": [
+          "wroom-32-datasheet"
+        ],
+        "note": "The module's range. The chip alone is rated to 150 °C, and this page uses the narrower range. {esp32-datasheet}"
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply on VIN",
+        "unit": "V",
+        "src": [
+          "doit-schematic-30pin",
+          "ncp1117-datasheet"
+        ],
+        "note": "Not specified by DOIT. onsemi specifies the 3.3 V NCP1117's output for inputs of 4.75 V to 10 V at loads up to 800 mA. {ncp1117-datasheet} With the USB cable in, USB 5 V reaches VIN through a diode. {doit-schematic-30pin}"
+      },
+      {
+        "parameter": "Supply at the 3V3 pin",
+        "min": "3.0",
+        "typ": "3.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "wroom-32-datasheet",
+          "cp2102-datasheet"
+        ],
+        "note": "The module's range. The CP2102 on the same line needs 3.0 V to 3.6 V too. {cp2102-datasheet} On this board the 3V3 pin is the regulator's output. {doit-schematic-30pin}"
+      },
+      {
+        "parameter": "Current your supply must be able to give the module",
+        "min": "0.5",
+        "unit": "A",
+        "src": [
+          "wroom-32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Input voltage read as high",
+        "min": "0.75 × VDD",
+        "max": "VDD + 0.3",
+        "unit": "V",
+        "src": [
+          "esp32-datasheet"
+        ],
+        "note": "VDD is the pins' supply, the 3.3 V line on this board. {doit-schematic-30pin}"
+      },
+      {
+        "parameter": "Input voltage read as low",
+        "min": "−0.3",
+        "max": "0.25 × VDD",
+        "unit": "V",
+        "src": [
+          "esp32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current the chip draws while sending over Wi-Fi",
+        "typ": "240",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ],
+        "note": "802.11b at full power, +19.5 dBm. The chip only: DOIT gives no figure for the whole board."
+      },
+      {
+        "parameter": "Air temperature around the board",
+        "unit": "°C",
+        "src": [
+          "wroom-32-datasheet",
+          "ncp1117-datasheet"
+        ],
+        "note": "Not specified by DOIT. The module is rated −40 to 85 °C and the NCP1117 regulator 0 to 125 °C. {wroom-32-datasheet} {ncp1117-datasheet}"
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current a pin can supply when high",
+        "typ": "40",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ],
+        "note": "Falls toward about 29 mA per pin as more pins in the same group supply current at once. {esp32-datasheet}"
+      },
+      {
+        "parameter": "The same, for GPIO16 and GPIO17",
+        "typ": "20",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ],
+        "note": "These two are in the chip's VDD_SDIO group. Espressif's table gives 20 mA here, and a note under it says each pin's current falls from about 30 mA to about 10 mA as more of the group's pins supply current; this page shows the lower starting figure, 20 mA. {esp32-datasheet}"
+      },
+      {
+        "parameter": "Current a pin can sink when low",
+        "typ": "28",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Most current through one pin",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ],
+        "note": "Not specified by Espressif."
+      },
+      {
+        "parameter": "Output voltage when high",
+        "min": "0.8 × VDD",
+        "unit": "V",
+        "src": [
+          "wroom-32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Output voltage when low",
+        "max": "0.1 × VDD",
+        "unit": "V",
+        "src": [
+          "wroom-32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current left for your circuits on the 3V3 pin",
+        "unit": "mA",
+        "src": [
+          "doit-schematic-30pin",
+          "ncp1117-datasheet"
+        ],
+        "note": "Not specified by DOIT. The NCP1117 limits its output at 1.0 A or more, and the module and the USB chip draw from the same line. {ncp1117-datasheet} {doit-schematic-30pin}"
+      }
+    ],
+    "driveNote": "Typical values at the strongest drive setting. Espressif publishes no maximum current per pin, and a pin's default setting is weaker, about 20 mA. {esp32-datasheet}",
+    "note": "These are the limits of the module, chip and regulator that DOIT's schematic names. Parts on this board's own VIN line may lower the VIN figure too: the schematic gives no voltage for the capacitor C1 there. {doit-schematic-30pin}"
+  },
+  "features": [
+    "Dual-core Xtensa LX6 processor, up to 240 MHz, in Espressif's ESP32-WROOM-32 module {wroom-32-datasheet} {doit-photo-angle}",
+    "520 KB SRAM and 4 MB flash {wroom-32-datasheet}",
+    "Wi-Fi 802.11 b/g/n at 2.4 GHz, Bluetooth 4.2 and Bluetooth LE {wroom-32-datasheet}",
+    "30 header pins in two rows of 15 {doit-schematic-30pin} {doit-photo-top}",
+    "Micro-USB for power and uploads, through a CP2102 USB chip {doit-schematic-30pin} {doit-photo-angle}",
+    "NCP1117 regulator makes 3.3 V from USB or VIN {doit-schematic-30pin}",
+    "BOOT and EN buttons, a red power LED and a blue LED on GPIO2 {doit-schematic-30pin} {doit-photo-angle}",
+    "Automatic reset for uploads: two control lines of the USB chip's serial link, DTR and RTS, pull EN and GPIO0 through two transistors {doit-schematic-30pin} {esptool-boot-mode}",
+    "Circuit board about 50.9 × 28.2 mm with four mounting holes about 3 mm across, measured from DOIT's photos {doit-photo-top} {doit-photo-top-2}"
+  ],
+  "parts": [
+    {
+      "id": "module",
+      "name": "ESP32-WROOM-32 module",
+      "partNumber": "ESP32-WROOM-32",
+      "summary": "Espressif's module, with the ESP32 chip, 4 MB of flash memory, a 40 MHz crystal and an antenna printed on the module's own circuit board. {wroom-32-datasheet} {doit-photo-angle}",
+      "body": [
+        "The ESP32 runs your code and handles Wi-Fi and Bluetooth. It has two processor cores at up to 240 MHz and 520 KB of RAM. {wroom-32-datasheet}",
+        "Its metal can is printed ESP-WROOM-32 on DOIT's photos. {doit-photo-angle}",
+        "Espressif marks the module and the ESP32-D0WDQ6 chip inside it as not recommended for new designs. {wroom-32-datasheet} {esp32-datasheet}",
+        "A board you buy may carry a newer module than the one shown here."
+      ],
+      "facts": [
+        [
+          "Chip",
+          "ESP32-D0WDQ6, dual-core Xtensa LX6, up to 240 MHz {wroom-32-datasheet}"
+        ],
+        [
+          "Memory",
+          "448 KB ROM, 520 KB SRAM, 4 MB flash {wroom-32-datasheet}"
+        ],
+        [
+          "Radio",
+          "Wi-Fi 802.11 b/g/n, Bluetooth 4.2 and Bluetooth LE {wroom-32-datasheet}"
+        ],
+        [
+          "Supply",
+          "3.0 to 3.6 V {wroom-32-datasheet}"
+        ],
+        [
+          "Size",
+          "18.00 × 25.50 × 3.10 mm {wroom-32-datasheet}"
+        ],
+        [
+          "Status",
+          "Not recommended for new designs {wroom-32-datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "module",
+          "x": 12.715,
+          "z": -0.007,
+          "w": 25.5,
+          "d": 18.0,
+          "h": 0.8
+        },
+        {
+          "kind": "can",
+          "x": 10.065,
+          "z": -0.007,
+          "w": 17.6,
+          "d": 15.8,
+          "h": 3.1,
+          "label": "ESP-WROOM-32"
+        }
+      ],
+      "src": [
+        "wroom-32-datasheet",
+        "esp32-datasheet",
+        "doit-photo-angle",
+        "doit-schematic-30pin"
+      ]
+    },
+    {
+      "id": "usb-bridge",
+      "name": "USB chip",
+      "partNumber": "CP2102",
+      "summary": "A Silicon Labs CP2102. It turns USB into the serial link the ESP32 uses for uploads and `Serial` messages. {doit-schematic-30pin} {doit-photo-angle} {wroom-32-datasheet}",
+      "body": [
+        "Its receive input takes TX0 through 1 kΩ, and its transmit output drives RX0 through 1 kΩ. {doit-schematic-30pin}",
+        "Two control lines of its serial link, DTR and RTS, pull EN and GPIO0 through two transistors, so an upload starts without pressing a button. {doit-schematic-30pin} {esptool-boot-mode}",
+        "If an upload does not start, Espressif's flashing tool suggests holding BOOT while it begins. {esptool-boot-mode}",
+        "Silicon Labs recommends a newer chip for new designs. {cp2102-datasheet} Your board may carry a different USB chip."
+      ],
+      "facts": [
+        [
+          "Package",
+          "QFN-28, 5 × 5 mm, 0.90 mm tall {cp2102-datasheet}"
+        ],
+        [
+          "Speed",
+          "300 bps to 1 Mbps {cp2102-datasheet}"
+        ],
+        [
+          "Supply on this board",
+          "The 3.3 V line, with the chip's own regulator off {doit-schematic-30pin} {cp2102-datasheet}"
+        ]
+      ],
+      "pins": [
+        "gpio1",
+        "gpio3",
+        "en",
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -13.365,
+          "z": 5.985,
+          "w": 5.0,
+          "d": 5.0,
+          "h": 0.9,
+          "rot": 180,
+          "label": "CP2102"
+        }
+      ],
+      "src": [
+        "doit-schematic-30pin",
+        "doit-photo-angle",
+        "cp2102-datasheet",
+        "esptool-boot-mode",
+        "wroom-32-datasheet"
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "NCP1117",
+      "summary": "An NCP1117, as DOIT's schematic names it. It makes 3.3 V for the module, the USB chip and the 3V3 pin from VIN. {doit-schematic-30pin} {ncp1117-datasheet}",
+      "body": [
+        "VIN feeds it, and USB 5 V reaches VIN through a diode. {doit-schematic-30pin}",
+        "Its maximum input is 20 V, but that is the part's own limit, not a working supply. onsemi specifies the 3.3 V part's output for inputs of 4.75 V to 10 V at loads up to 800 mA. {ncp1117-datasheet}",
+        "It protects itself from heat: at about 175 °C inside, it switches its output off, and back on as it cools, and onsemi says it needs proper heatsinking to keep that from happening. {ncp1117-datasheet}",
+        "DOIT's schematic does not name its package. {doit-schematic-30pin} It is drawn here as the NCP1117's SOT-223 package, at that package's body size. {ncp1117-datasheet}",
+        "DOIT's later 36-pin board carries an AMS1117 here. {doit-photo-36pin}"
+      ],
+      "facts": [
+        [
+          "Input",
+          "VIN {doit-schematic-30pin}"
+        ],
+        [
+          "Output",
+          "3.3 V, to the 3V3 pin {doit-schematic-30pin} {ncp1117-datasheet}"
+        ],
+        [
+          "Most input",
+          "20 V, absolute maximum {ncp1117-datasheet}"
+        ],
+        [
+          "Current limit",
+          "1.0 A minimum, 1.5 A typical {ncp1117-datasheet}"
+        ],
+        [
+          "Body as drawn",
+          "SOT-223, 6.50 × 3.50 mm, up to 1.80 mm tall {ncp1117-datasheet}"
+        ]
+      ],
+      "pins": [
+        "vin",
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "regulator",
+          "x": -13.135,
+          "z": -4.48,
+          "w": 6.25,
+          "d": 6.5,
+          "h": 1.8,
+          "rot": 90,
+          "label": "Regulator"
+        }
+      ],
+      "src": [
+        "doit-schematic-30pin",
+        "ncp1117-datasheet",
+        "doit-photo-top",
+        "doit-photo-36pin"
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "summary": "Power in, and the data link to your computer through the USB chip. {doit-schematic-30pin}",
+      "body": [
+        "Its 5 V line passes through a diode to VIN, which feeds the 3.3 V regulator, so the USB cable alone can power the board. {doit-schematic-30pin}",
+        "Its D+ and D- lines go to the USB chip, which passes your code to the ESP32. Its ID pin is not connected. {doit-schematic-30pin}"
+      ],
+      "facts": [
+        [
+          "Power",
+          "USB 5 V to VIN through a diode {doit-schematic-30pin}"
+        ],
+        [
+          "Data",
+          "D+ and D- to the USB chip {doit-schematic-30pin}"
+        ]
+      ],
+      "pins": [
+        "vin"
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": -23.085,
+          "z": 0.015,
+          "w": 5.5,
+          "d": 7.2,
+          "h": 2.6,
+          "rot": 180,
+          "label": "USB",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "doit-schematic-30pin",
+        "doit-photo-top"
+      ]
+    },
+    {
+      "id": "boot-button",
+      "name": "BOOT button",
+      "summary": "Hold it while the board resets, and the ESP32 waits for new code over USB instead of running yours. {doit-schematic-30pin} {esp32-datasheet}",
+      "body": [
+        "It connects GPIO0 to ground, and a 10 kΩ resistor holds GPIO0 high when it is not pressed. GPIO0 is not on either header. {doit-schematic-30pin}",
+        "The chip reads GPIO0 at reset: low, with GPIO2 low, it enters download mode, and high, it runs the program in flash. {esp32-datasheet}",
+        "The USB chip also pulls GPIO0 low through a transistor when an upload starts. {doit-schematic-30pin}",
+        "DOIT's schematic calls this button FLASH; the board prints BOOT beside it. {doit-schematic-30pin} {doit-photo-angle}"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": -22.175,
+          "z": 8.025,
+          "w": 4.0,
+          "d": 3.0,
+          "h": 1.7,
+          "label": "BOOT"
+        }
+      ],
+      "src": [
+        "doit-schematic-30pin",
+        "doit-photo-angle",
+        "esp32-datasheet"
+      ]
+    },
+    {
+      "id": "en-button",
+      "name": "EN button",
+      "summary": "Reset. Press it to restart your code from the beginning. {doit-schematic-30pin} {esp32-datasheet}",
+      "body": [
+        "It connects EN to ground, which switches the chip off. A 10 kΩ resistor pulls EN high again when you let go, and the chip starts. {doit-schematic-30pin} {esp32-datasheet}"
+      ],
+      "pins": [
+        "en"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": -22.185,
+          "z": -8.265,
+          "w": 4.0,
+          "d": 3.0,
+          "h": 1.7,
+          "label": "EN"
+        }
+      ],
+      "src": [
+        "doit-schematic-30pin",
+        "doit-photo-angle",
+        "esp32-datasheet"
+      ]
+    },
+    {
+      "id": "power-led",
+      "name": "Red power LED",
+      "summary": "Lights whenever the board has 3.3 V. {doit-schematic-30pin}",
+      "body": [
+        "It runs from the 3.3 V line through a 1 kΩ resistor. {doit-schematic-30pin}",
+        "It is not drawn on the board: DOIT's photos do not show which of the two small LEDs is the red one."
+      ],
+      "facts": [
+        [
+          "Wiring",
+          "3.3 V through R14, 1 kΩ, to ground {doit-schematic-30pin}"
+        ],
+        [
+          "Lights",
+          "Whenever the board has 3.3 V {doit-schematic-30pin}"
+        ]
+      ],
+      "pins": [
+        "3v3"
+      ],
+      "src": [
+        "doit-schematic-30pin"
+      ]
+    },
+    {
+      "id": "blue-led",
+      "name": "Blue LED",
+      "summary": "Lights when GPIO2 is high. It is `LED_BUILTIN` in the Arduino core. {doit-schematic-30pin} {arduino-variant}",
+      "body": [
+        "It runs from GPIO2 through a 1 kΩ resistor to ground. {doit-schematic-30pin}",
+        "It is not drawn on the board: DOIT's photos do not show which of the two small LEDs is the blue one."
+      ],
+      "facts": [
+        [
+          "Pin",
+          "GPIO2, lights when high {doit-schematic-30pin}"
+        ],
+        [
+          "Wiring",
+          "GPIO2 through R15, 1 kΩ, to ground {doit-schematic-30pin}"
+        ],
+        [
+          "In code",
+          "`LED_BUILTIN` is 2 {arduino-variant}"
+        ]
+      ],
+      "pins": [
+        "gpio2"
+      ],
+      "src": [
+        "doit-schematic-30pin",
+        "arduino-variant"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Pin count",
+      "text": "DOIT's schematic of this board has two 15-pin headers {doit-schematic-30pin}, and DOIT's 2016 photos show 30 pins with ESP32 DEVKIT V1 printed underneath {doit-photo-top} {doit-photo-bottom}. DOIT's file store also holds a drawing of a board called ESP32-Bit with two rows of 20 positions, 36 of them wired, which puts the module's six flash pins on its headers {doit-schematic-esp32-bit}. From late 2017 DOIT's product page shows a 36-pin board instead, which also prints ESP32 DEVKIT V1 underneath, adds D0 and the flash pins SD2, SD3, CMD, CLK, SD0 and SD1 to its rows, and has one GND pin where this board has two {doit-product-page-2017-11} {doit-photo-36pin} {doit-photo-36pin-bottom} {doit-schematic-30pin}. Espressif says those six belong to the module's flash and should not be used for anything else {wroom-32-datasheet}. This page models the 30-pin board only."
+    },
+    {
+      "topic": "Regulator",
+      "text": "DOIT's schematic names an NCP1117 {doit-schematic-30pin}. DOIT's photo of its later 36-pin board shows a regulator marked AMS1117 3.3 {doit-photo-36pin}. The marking on the 30-pin board's photos cannot be read. This page follows the schematic."
+    },
+    {
+      "topic": "Name of the BOOT button",
+      "text": "DOIT's schematic calls the button on GPIO0 FLASH {doit-schematic-30pin}; the board prints BOOT beside it {doit-photo-angle}. This page uses BOOT, as printed."
+    },
+    {
+      "topic": "A-numbers on the schematic",
+      "text": "DOIT's schematic names the nets of six J1 pins A9, A8, A5, A4, A7 and A6: GPIO26, GPIO25, GPIO33, GPIO32, GPIO35 and GPIO34 {doit-schematic-30pin}. In the Arduino core A4 to A7 are the same pins, but GPIO25 and GPIO26 are `A18` and `A19`, and there is no `A8` or `A9`, so a sketch that types them does not compile {arduino-variant}. The core defines no `A1` or `A2` either, so its analog names on this board jump straight from `A0` (GPIO36) to `A3` (GPIO39) {arduino-variant}. Code on this page follows the core."
+    },
+    {
+      "topic": "Serial2 pins",
+      "text": "The board prints RX2 and TX2 beside GPIO16 and GPIO17 {doit-photo-top} {doit-schematic-30pin}, which Espressif's module table gives the receive and transmit of UART2, one of the chip's serial ports {wroom-32-datasheet}. The Arduino core's `Serial2` uses GPIO4 and GPIO25 when no pins are given, and its names `RX2` and `TX2` mean those two pins {arduino-hardwareserial}. This page marks GPIO4 and GPIO25 as the default Serial2 pins."
+    },
+    {
+      "topic": "GPIO16 and GPIO17",
+      "text": "Espressif's GPIO reference says GPIO16 and GPIO17 are usually connected to flash and PSRAM (extra memory that some modules carry) inside the module {idf-gpio}, and its hardware FAQ says they are saved for PSRAM if there is any {esp-faq-hardware}. The ESP32-WROOM-32 datasheet lists them as module pins 27 and 28 with UART2 among their functions {wroom-32-datasheet}, and DOIT wires them to J2 {doit-schematic-30pin}. This page follows the module datasheet and shows both as ordinary pins."
+    },
+    {
+      "topic": "PWM on the input-only pins",
+      "text": "The Arduino core's `digitalPinHasPWM()` answers yes for every GPIO number below the chip's GPIO count {arduino-core-arduino-h}, which ESP-IDF gives as 40 for the ESP32 {idf-soc-caps}. GPIO34 to GPIO39 have no output driver {esp32-datasheet}, and ESP-IDF leaves them out of the pins that can drive an output {idf-soc-caps}, so they cannot make PWM."
+    },
+    {
+      "topic": "Current out of all signal pins",
+      "text": "The module datasheet gives 1100 mA {wroom-32-datasheet}; the chip datasheet gives 1200 mA {esp32-datasheet}. This page uses 1100 mA, the lower figure."
+    },
+    {
+      "topic": "Storage temperature",
+      "text": "The module datasheet gives −40 to 105 °C {wroom-32-datasheet}; the chip datasheet gives −40 to 150 °C {esp32-datasheet}. This page uses the module's narrower range."
+    },
+    {
+      "topic": "Name of the board",
+      "text": "DOIT's 30-pin schematic is not titled DEVKIT V1: it reuses an ESP12E title block dated 2014-04-13, version V0, in a file made on 2017-02-14 {doit-schematic-30pin}. DOIT's 40-position drawing comes from a file named ESP32-Bit.SchDoc {doit-schematic-esp32-bit}. The board prints ESP32 DEVKIT V1 underneath {doit-photo-bottom}, DOIT's shop sold it as an \"ESP32 Development Board WiFi+Bluetooth Ultra-Low Power Consumption Dual Cores ESP-32 ESP-32S Board\" {doit-product-page}, and the Arduino core calls it DOIT ESP32 DEVKIT V1 {arduino-boards-txt}. This page uses the printed name, with the pin count added to tell it from DOIT's 36-pin board."
+    },
+    {
+      "topic": "Pin names",
+      "text": "DOIT publishes no pin table. Each signal pin has a net name on the schematic, such as A9, RX2 or TX0 {doit-schematic-30pin}, a module pin name in Espressif's table, such as IO26, SENSOR_VP or TXD0 {wroom-32-datasheet}, and a printed label, such as D26, VP or TX0 {doit-photo-top}. This page names each by its GPIO number and shows the printed label beside it."
+    }
+  ],
+  "sources": [
+    {
+      "key": "doit-product-page",
+      "label": "SmartArduino (DOIT) product page 95103, ESP32 Development Board, archived 2017-02-24",
+      "publisher": "DOIT (SmartArduino shop); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20170224072338/http://www.smartarduino.com:80/esp32-development-board-wifi-bluetooth-ultra-low-power_p95103.html",
+      "kind": "product-page"
+    },
+    {
+      "key": "doit-wiki-esp32",
+      "label": "DOIT wiki, ESP8266 - ESP32 (the ESP32 development board page)",
+      "publisher": "Shenzhen DOIT",
+      "url": "https://github.com/SmartArduino/SZDOITWiKi/wiki/ESP8266---ESP32",
+      "kind": "product-page"
+    },
+    {
+      "key": "doit-product-page-2017-11",
+      "label": "The same DOIT product page, archived 2017-11-11, with the 36-pin board",
+      "publisher": "DOIT (SmartArduino shop); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20171111215222/http://www.smartarduino.com:80/esp32-development-board-wifi-bluetooth-ultra-low-power_p95103.html",
+      "kind": "product-page"
+    },
+    {
+      "key": "wroom-32-datasheet",
+      "label": "ESP32-WROOM-32 Datasheet, version 3.8",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32-wroom-32_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "esp32-datasheet",
+      "label": "ESP32 Series Datasheet, version 5.3",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "cp2102-datasheet",
+      "label": "CP2102/9 single-chip USB-to-UART bridge data sheet, Rev. 1.8",
+      "publisher": "Silicon Labs",
+      "url": "https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "ncp1117-datasheet",
+      "label": "NCP1117 data sheet, Rev. 31",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "doit-schematic-30pin",
+      "label": "DOIT schematic of the 30-pin board, esp32_Schematic Prints.pdf in esp32manual.rar",
+      "publisher": "DOIT",
+      "url": "https://github.com/SmartArduino/ESPboard/blob/77e223f1d342a603493b24dc10bbaca3c7fc395b/esp32manual.rar",
+      "kind": "schematic"
+    },
+    {
+      "key": "doit-schematic-esp32-bit",
+      "label": "DOIT schematic of the ESP32-Bit, ESP32V2.pdf in esp32manual.rar",
+      "publisher": "DOIT",
+      "url": "https://github.com/SmartArduino/ESPboard/blob/77e223f1d342a603493b24dc10bbaca3c7fc395b/esp32manual.rar",
+      "kind": "schematic"
+    },
+    {
+      "key": "doit-photo-top",
+      "label": "DOIT product photo: top of the 30-pin board",
+      "publisher": "DOIT (SmartArduino shop); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20170606232807im_/http://www.smartarduino.com/upfiles/card/1480489927.jpg",
+      "kind": "other"
+    },
+    {
+      "key": "doit-photo-top-2",
+      "label": "DOIT product photo: second top view of the 30-pin board",
+      "publisher": "DOIT (SmartArduino shop); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20170609014821im_/http://www.smartarduino.com/upfiles/card/20161130/14804899091127.jpg",
+      "kind": "other"
+    },
+    {
+      "key": "doit-photo-angle",
+      "label": "DOIT product photo: the 30-pin board at an angle",
+      "publisher": "DOIT (SmartArduino shop); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20170609000646im_/http://www.smartarduino.com/upfiles/card/20161130/14804899081239.jpg",
+      "kind": "other"
+    },
+    {
+      "key": "doit-photo-bottom",
+      "label": "DOIT product photo: underside of the 30-pin board",
+      "publisher": "DOIT (SmartArduino shop); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20170609050903im_/http://www.smartarduino.com/upfiles/card/20161130/1480489910307.jpg",
+      "kind": "other"
+    },
+    {
+      "key": "doit-photo-36pin",
+      "label": "DOIT product photo: top of the 36-pin board",
+      "publisher": "DOIT (SmartArduino shop); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20180108115059im_/http://www.smartarduino.com/upfiles/card/1508986881.jpg",
+      "kind": "other"
+    },
+    {
+      "key": "doit-photo-36pin-bottom",
+      "label": "DOIT product photo: underside of the 36-pin board",
+      "publisher": "DOIT (SmartArduino shop); copy kept by web.archive.org",
+      "url": "https://web.archive.org/web/20190119132033im_/http://www.smartarduino.com/upfiles/card/1508986962.jpg",
+      "kind": "other"
+    },
+    {
+      "key": "arduino-variant",
+      "label": "Arduino core for ESP32, pins_arduino.h of the doitESP32devkitV1 variant",
+      "publisher": "Espressif Systems",
+      "url": "https://github.com/espressif/arduino-esp32/blob/58531a10123010af0b60921e7b537f77bfe032a0/variants/doitESP32devkitV1/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-hardwareserial",
+      "label": "Arduino core for ESP32, HardwareSerial.h",
+      "publisher": "Espressif Systems",
+      "url": "https://github.com/espressif/arduino-esp32/blob/58531a10123010af0b60921e7b537f77bfe032a0/cores/esp32/HardwareSerial.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-core-arduino-h",
+      "label": "Arduino core for ESP32, Arduino.h",
+      "publisher": "Espressif Systems",
+      "url": "https://github.com/espressif/arduino-esp32/blob/58531a10123010af0b60921e7b537f77bfe032a0/cores/esp32/Arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-boards-txt",
+      "label": "Arduino core for ESP32, boards.txt, entry esp32doit-devkit-v1",
+      "publisher": "Espressif Systems",
+      "url": "https://github.com/espressif/arduino-esp32/blob/58531a10123010af0b60921e7b537f77bfe032a0/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "idf-soc-caps",
+      "label": "ESP-IDF soc_caps.h for the ESP32",
+      "publisher": "Espressif Systems",
+      "url": "https://github.com/espressif/esp-idf/blob/ad20ded62a2d67a26e501fdc1905f43ba7ad6c81/components/soc/esp32/include/soc/soc_caps.h",
+      "kind": "code"
+    },
+    {
+      "key": "idf-gpio",
+      "label": "ESP-IDF Programming Guide, GPIO and RTC GPIO",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html",
+      "kind": "reference"
+    },
+    {
+      "key": "idf-adc-oneshot",
+      "label": "ESP-IDF Programming Guide, ADC oneshot mode driver",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_oneshot.html",
+      "kind": "reference"
+    },
+    {
+      "key": "esptool-boot-mode",
+      "label": "esptool documentation, boot mode selection",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html",
+      "kind": "reference"
+    },
+    {
+      "key": "esp-faq-hardware",
+      "label": "ESP-FAQ, hardware design",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html",
+      "kind": "reference"
+    },
+    {
+      "key": "idf-sd-pullup",
+      "label": "ESP-IDF Programming Guide, SD pull-up requirements",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sd_pullup_requirements.html",
+      "kind": "reference"
+    }
+  ],
+  "checkedOn": "2026-11-25",
+  "modelNote": "This page models DOIT's 30-pin ESP32 DEVKIT V1 as DOIT's schematic draws it {doit-schematic-30pin} {doit-wiki-esp32}, with both headers fitted, pins down, on a black board {doit-photo-bottom} {doit-photo-top}. DOIT publishes no drawing or board file, so the outline, the holes, the header rows and the part positions were measured from DOIT's two top photos, which were taken at a slight angle and corrected for perspective, and scaled by a 2.54 mm pin pitch {doit-photo-top} {doit-photo-top-2}. They are good to about 0.3 mm for the board and the header rows and about 0.5 mm for the parts. The sizes of the module, its can, the USB chip and the regulator's body come from their makers' datasheets {wroom-32-datasheet} {cp2102-datasheet} {ncp1117-datasheet}. The 1.6 mm board thickness and the heights of the USB socket and the buttons are estimates. The two small LEDs are not drawn, because the photos do not show which is which. Boards made by other factories may differ."
+}
