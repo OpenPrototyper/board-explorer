@@ -1,0 +1,513 @@
+{
+  "id": "lilygo-t-display",
+  "name": "LILYGO T-Display",
+  "maker": "lilygo",
+  "families": ["esp32"],
+  "kind": "mcu",
+  "variant": "T-Display V1.1 with the ESP32-D0WDQ6 and 4 MB flash, as titled on LILYGO's pin picture",
+  "summary": "A small ESP32 board with a 1.14 inch colour display, a battery socket and USB-C. Wi-Fi and Bluetooth are built in, with 4 MB of flash.",
+  "aliases": ["TTGO T-Display", "T-Display", "LilyGo T-Display", "TTGO T-Display V1.1", "T-Display ESP32"],
+  "facts": [
+    { "label": "3.3 V logic", "src": ["esp32-datasheet", "esp-faq-hardware"] },
+    { "label": "Wi-Fi and Bluetooth 4.2", "src": ["lilygo-wiki"] },
+    { "label": "1.14 inch colour display", "src": ["lilygo-wiki"] },
+    { "label": "4 MB flash", "src": ["lilygo-wiki"] },
+    { "label": "USB-C", "src": ["lilygo-wiki"] },
+    { "label": "Battery socket and charger", "src": ["lilygo-wiki", "t-display-schematic"] }
+  ],
+  "cardFacts": ["3.3 V logic", "1.14 inch colour display", "Wi-Fi and Bluetooth"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": ["wifi", "bluetooth"],
+    "shape": [],
+    "core": "Xtensa LX6",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B2333", "silk": "#E9EDF5", "pad": "#C3CBD8" },
+  "size": { "x": 51.485, "z": 25.192, "t": 1.01 },
+  "outline": { "type": "rounded-rect", "radius": 0 },
+  "headers": [
+    {
+      "id": "p5",
+      "label": "P5",
+      "title": "Left row, header P5",
+      "axis": "x",
+      "origin": { "x": 9.639, "z": 11.575 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "3v3-p5", "name": "3V3", "printed": "3V", "type": "P", "category": "power",
+          "note": "3.3 V out from the board's regulator, U7. LILYGO does not say how much current it can supply. {t-display-schematic}",
+          "sharedWith": ["regulator"],
+          "src": ["t-display-schematic", "t-display-pinmap"]
+        },
+        { "id": "gnd-p5-2", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["t-display-schematic", "t-display-pinmap"] },
+        { "id": "gnd-p5-3", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["t-display-schematic", "t-display-pinmap"] },
+        {
+          "id": "gpio12", "name": "12", "code": "12", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["GPIO12", "ADC15", "TOUCH5"],
+          "warning": { "level": "careful", "text": "The chip reads this pin at reset. If it is held high then, the chip sets its flash supply to 1.8 V, and on this board the flash chip runs from that supply {esp32-datasheet} {t-display-schematic}. Espressif warns this can stop a board flashing or booting {esptool-boot-mode}." },
+          "note": "The Arduino core also calls it A15 and T5. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet", "esptool-boot-mode", "idf-gpio"]
+        },
+        {
+          "id": "gpio13", "name": "13", "code": "13", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["GPIO13", "ADC14", "TOUCH4"],
+          "note": "The Arduino core also calls it A14 and T4. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet", "idf-gpio"]
+        },
+        {
+          "id": "gpio15", "name": "15", "code": "15", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["GPIO15", "ADC13", "TOUCH3"],
+          "note": "The Arduino core also calls it A13 and T3. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet", "idf-gpio"]
+        },
+        {
+          "id": "gpio2", "name": "2", "code": "2", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["GPIO2", "ADC12", "TOUCH2"],
+          "note": "The Arduino core also calls it A12 and T2. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet", "idf-gpio"]
+        },
+        {
+          "id": "gpio17", "name": "17", "code": "17", "type": "I/O", "category": "digital",
+          "note": "It is in the flash's power domain, VDD_SDIO. At the strongest drive setting it typically supplies 20 mA, where the other header pins supply 40 mA. {esp32-datasheet}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet"]
+        },
+        {
+          "id": "gpio22", "name": "22", "code": "22", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "functions": ["Wire_SCL"],
+          "note": "It has a 10 kΩ pull-up to 3.3 V on the board. {t-display-schematic}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant"]
+        },
+        {
+          "id": "gpio21", "name": "21", "code": "21", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "functions": ["Wire_SDA"],
+          "note": "It has a 10 kΩ pull-up to 3.3 V on the board. {t-display-schematic}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant"]
+        },
+        { "id": "gnd-p5-11", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["t-display-schematic", "t-display-pinmap"] },
+        { "id": "gnd-p5-12", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["t-display-schematic", "t-display-pinmap"] }
+      ]
+    },
+    {
+      "id": "p4",
+      "label": "P4",
+      "title": "Right row, header P4",
+      "axis": "x",
+      "origin": { "x": 9.639, "z": -11.335 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "5v", "name": "5V", "type": "P", "category": "power",
+          "warning": { "level": "careful", "text": "A supply you connect to this pin also reaches a plugged-in battery without passing the charger: on the schematic the two are joined through a switch that is on whenever USB-C is unplugged. {t-display-schematic}" },
+          "note": "USB-C's 5 V through a diode when USB-C is plugged in, otherwise the battery, marked 3.7 V to 4.2 V. {t-display-schematic}",
+          "sharedWith": ["usb-c", "battery-socket", "regulator"],
+          "src": ["t-display-schematic", "t-display-pinmap"]
+        },
+        { "id": "gnd-p4-2", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["t-display-schematic", "t-display-pinmap"] },
+        {
+          "id": "gpio27", "name": "27", "code": "27", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "touch" }],
+          "functions": ["GPIO27", "ADC17", "TOUCH7"],
+          "note": "The Arduino core also calls it A17 and T7. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet", "idf-gpio"]
+        },
+        {
+          "id": "gpio26", "name": "26", "code": "26", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "dac" }],
+          "functions": ["GPIO26", "ADC19", "DAC2"],
+          "note": "The Arduino core also calls it A19 and DAC2. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet", "idf-gpio"]
+        },
+        {
+          "id": "gpio25", "name": "25", "code": "25", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in", "limited": true }, { "id": "dac" }],
+          "functions": ["GPIO25", "ADC18", "DAC1"],
+          "note": "The Arduino core also calls it A18 and DAC1. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet", "idf-gpio"]
+        },
+        {
+          "id": "gpio33", "name": "33", "code": "33", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["GPIO33", "ADC5", "TOUCH8"],
+          "note": "The Arduino core also calls it A5 and T8. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet"]
+        },
+        {
+          "id": "gpio32", "name": "32", "code": "32", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "touch" }],
+          "functions": ["GPIO32", "ADC4", "TOUCH9"],
+          "note": "The Arduino core also calls it A4 and T9. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet"]
+        },
+        {
+          "id": "gpio39", "name": "SVN", "printed": "39", "code": "39", "type": "I", "category": "analog",
+          "tags": [{ "id": "input-only" }, { "id": "analog-in" }],
+          "functions": ["GPIO39", "ADC3"],
+          "warning": { "level": "careful", "text": "Joined on the board to GPIO38 by a 270 pF capacitor, C32. {t-display-schematic}" },
+          "note": "The Arduino core also calls it A3. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet"]
+        },
+        {
+          "id": "gpio38", "name": "38", "code": "38", "type": "I", "category": "digital",
+          "tags": [{ "id": "input-only" }, { "id": "analog-in" }],
+          "functions": ["GPIO38"],
+          "warning": { "level": "careful", "text": "Joined on the board to GPIO39 by a 270 pF capacitor, C32. {t-display-schematic}" },
+          "note": "Espressif lists it as an analog input, ADC1_CH2; the Arduino core gives it no A name. {esp32-datasheet} {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet"]
+        },
+        {
+          "id": "gpio37", "name": "37", "code": "37", "type": "I", "category": "digital",
+          "tags": [{ "id": "input-only" }, { "id": "analog-in" }],
+          "functions": ["GPIO37"],
+          "warning": { "level": "careful", "text": "Joined on the board to GPIO36 by a 270 pF capacitor, C49. {t-display-schematic}" },
+          "note": "Espressif lists it as an analog input, ADC1_CH1; the Arduino core gives it no A name. {esp32-datasheet} {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet"]
+        },
+        {
+          "id": "gpio36", "name": "SVP", "printed": "36", "code": "36", "type": "I", "category": "analog",
+          "tags": [{ "id": "input-only" }, { "id": "analog-in" }],
+          "functions": ["GPIO36", "ADC0"],
+          "warning": { "level": "careful", "text": "Joined on the board to GPIO37 by a 270 pF capacitor, C49. {t-display-schematic}" },
+          "note": "The Arduino core also calls it A0. {arduino-variant}",
+          "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "esp32-datasheet"]
+        },
+        {
+          "id": "3v3-p4", "name": "3V3", "printed": "3V", "type": "P", "category": "power",
+          "note": "3.3 V out from the board's regulator, U7. LILYGO does not say how much current it can supply. {t-display-schematic}",
+          "sharedWith": ["regulator"],
+          "src": ["t-display-schematic", "t-display-pinmap"]
+        }
+      ]
+    }
+  ],
+  "tagFootnote": "Analog in* pins use the second converter, ADC2, which Wi-Fi also uses: they cannot be read while Wi-Fi is on. {idf-gpio} {idf-adc-oneshot}",
+  "pinIntro": "Pins are numbered as LILYGO's schematic numbers them, from the USB-C end {t-display-schematic}. LILYGO's pin picture shows the same rows from the display side, with USB-C at the bottom, and its grey Name boxes give the names used here {t-display-pinmap}. The board prints the same numbers, with 36 and 39 for SVP and SVN, G for GND and 3V for 3V3 {t-display-pinmap}. The number is what you type in code {arduino-variant}. The I2C pins are the Arduino core's defaults, and you can move them in code {arduino-variant} {idf-gpio}. GPIO36, 37, 38 and 39 are inputs only, with no internal pull-up or pull-down {esp32-datasheet}. Every GPIO can trigger an interrupt, so no pin is marked for it; Espressif asks you not to use interrupts on GPIO36 and GPIO39 together with the ADC, or with Wi-Fi or Bluetooth in sleep mode {idf-gpio}. PWM is a fast on-off signal, often used to dim an LED. The chip can route a PWM signal to any pin that can output, so no pin is marked for it. {idf-gpio}",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Espressif gives 3.6 V as the most a GPIO tolerates, and asks for a voltage divider above that {esp-faq-hardware}. A 5 V signal from an Uno or a 5 V sensor is above it. This holds for every GPIO on both headers.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin",
+      "pins": ["gpio12", "gpio13", "gpio15", "gpio2", "gpio17", "gpio22", "gpio21", "gpio27", "gpio26", "gpio25", "gpio33", "gpio32", "gpio39", "gpio38", "gpio37", "gpio36"]
+    },
+    {
+      "id": "battery-polarity",
+      "title": "Check the battery socket's polarity",
+      "text": "The socket takes a single-cell LiPo battery {lilygo-wiki}. The schematic puts the battery's plus on pin 1 and GND on pin 2 {t-display-schematic}, but LILYGO's 3D model gives the two contacts no numbers and its pin picture shows no + or − beside the socket {t-display-step} {t-display-pinmap}. Check with a meter before you plug in a battery.",
+      "badge": "power",
+      "badgeLabel": "Battery socket"
+    },
+    {
+      "id": "5v-pin-battery",
+      "title": "The 5V pin is joined to the battery",
+      "text": "On the schematic, the 5V pin reaches the battery socket through a switch that is on whenever USB-C is unplugged, and the charger sits only on the USB side {t-display-schematic}. So a supply you connect to the 5V pin also reaches a plugged-in battery, without passing the charger {t-display-schematic}. On battery, the 5V pin carries the battery's voltage, not 5 V {t-display-schematic}.",
+      "badge": "power",
+      "pins": ["5v"]
+    },
+    {
+      "id": "gpio12-reset",
+      "title": "Keep GPIO12 low while the board starts",
+      "text": "The chip reads GPIO12 at reset: held high, it sets the flash supply to 1.8 V {esp32-datasheet}. On this board the flash chip runs from that supply {t-display-schematic}, and Espressif warns that this can stop a board flashing or booting {esptool-boot-mode}. Do not wire anything to GPIO12 that pulls it high at power-up.",
+      "badge": "careful",
+      "pins": ["gpio12"]
+    },
+    {
+      "id": "spi-is-display",
+      "title": "The default SPI pins drive the display",
+      "text": "The Arduino core's SPI pins, GPIO5, 18, 19 and 23, are wired to the display and reach no header {arduino-variant} {t-display-schematic}. For an SPI device such as an SD card, LILYGO's own example starts a second SPI bus on header pins GPIO33 (CS), GPIO25 (SCLK), GPIO27 (MISO) and GPIO26 (MOSI) {t-display-factory-test}.",
+      "badge": "bus",
+      "pins": ["gpio33", "gpio25", "gpio27", "gpio26"]
+    },
+    {
+      "id": "inputs-and-adc2",
+      "title": "Four pins only read, and seven stop reading with Wi-Fi",
+      "text": "GPIO36, 37, 38 and 39 have no output driver, so they cannot switch anything on {esp32-datasheet}. GPIO2, 12, 13, 15, 25, 26 and 27 read analog through the second converter, ADC2 {esp32-datasheet}, which cannot be used while Wi-Fi is on {idf-gpio}. For analog readings with Wi-Fi, use GPIO32, 33 or 36 to 39 {esp32-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Inputs",
+      "pins": ["gpio36", "gpio37", "gpio38", "gpio39", "gpio2", "gpio12", "gpio13", "gpio15", "gpio25", "gpio26", "gpio27"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Supply at the ESP32's power pins", "min": "−0.3", "max": "3.6", "unit": "V", "src": ["esp32-datasheet", "t-display-schematic"], "note": "The chip's own rating. The board makes this 3.3 V from USB-C or the battery." },
+      { "parameter": "Current out of all signal pins together", "max": "1200", "unit": "mA", "src": ["esp32-datasheet"], "note": "The chip's own rating. LILYGO gives no total for the board." },
+      { "parameter": "Storage temperature of the chip", "min": "−40", "max": "150", "unit": "°C", "src": ["esp32-datasheet"] }
+    ],
+    "recommended": [
+      { "parameter": "Supply at the ESP32's power pins", "min": "2.3", "typ": "3.3", "max": "3.6", "unit": "V", "src": ["esp32-datasheet"], "note": "2.3 V is the minimum for chips with no flash inside, such as the ESP32-D0WDQ6." },
+      { "parameter": "Voltage on a signal pin", "max": "3.6", "unit": "V", "src": ["esp32-datasheet", "esp-faq-hardware"], "note": "Up to the supply plus 0.3 V. A pin reads HIGH from 0.75 times the supply. Espressif gives 3.6 V as the GPIO tolerance." },
+      { "parameter": "USB-C input", "unit": "V", "src": ["lilygo-wiki"], "note": "Not specified by LILYGO. The wiki says only that USB-C is for power and programming." },
+      { "parameter": "Supply at the 5V pin", "unit": "V", "src": ["t-display-schematic"], "note": "Not specified by LILYGO. The schematic shows the pin on the board's 5V line, fed by USB-C through a diode or by the battery." },
+      { "parameter": "Battery voltage", "min": "3.7", "max": "4.2", "unit": "V", "src": ["t-display-schematic", "lilygo-wiki"], "note": "Single-cell LiPo. The schematic marks the battery 3.7 V to 4.2 V; the wiki's working voltage is 2.7 V to 4.2 V (see Where sources disagree)." },
+      { "parameter": "Input to the 3.3 V regulator", "min": "2.5", "max": "5.5", "unit": "V", "src": ["t-display-schematic", "ap2112-datasheet", "rt9013-page"], "note": "The schematic names the AP2112K-3.3 with the RT9013 as an alternative. This is the narrower of the two parts' ranges." },
+      { "parameter": "Analog input range, widest setting", "min": "150", "max": "2450", "unit": "mV", "src": ["esp32-datasheet"], "note": "Within 60 mV after calibration." }
+    ],
+    "drive": [
+      { "parameter": "Load on the 3V3 pins", "unit": "mA", "src": ["t-display-schematic", "ap2112-datasheet", "rt9013-page"], "note": "Not specified by LILYGO. The regulator is rated 600 mA (AP2112) or 500 mA (RT9013), and the board's own parts draw from it too." },
+      { "parameter": "Load on the 5V pin", "unit": "mA", "src": ["t-display-schematic"], "note": "Not specified by LILYGO." },
+      { "parameter": "Current a pin can supply when high", "typ": "40", "unit": "mA", "src": ["esp32-datasheet"], "note": "20 mA for GPIO17, which is in the flash's power domain." },
+      { "parameter": "Current a pin can sink when low", "typ": "28", "unit": "mA", "src": ["esp32-datasheet"] }
+    ],
+    "driveNote": "Typical values at 3.3 V with the drive strength set to the strongest. Every pin starts at a weaker default of about 20 mA, and the current per pin falls as more pins supply current at once. LILYGO publishes no current per pin. {esp32-datasheet}",
+    "note": "The only power values LILYGO publishes for the board are the battery's type and voltage and the wiki's working voltage {lilygo-wiki} {t-display-schematic}. The rows cited to Espressif's datasheet are the ESP32 chip's own ratings {esp32-datasheet}."
+  },
+  "features": [
+    "Dual-core Xtensa LX6 processor, up to 240 MHz {esp32-datasheet}",
+    "520 KB SRAM and 4 MB flash, no PSRAM {esp32-datasheet} {lilygo-wiki}",
+    "Wi-Fi 802.11 b/g/n at 2.4 GHz, Bluetooth 4.2 and Bluetooth LE {lilygo-wiki}",
+    "1.14 inch IPS colour display, 240 × 135 pixels, ST7789V driver on 4-wire SPI {lilygo-wiki}",
+    "Two rows of 12 header holes, 2.54 mm pitch, rows 22.91 mm apart, no pins fitted {t-display-schematic} {t-display-step} {t-display-photo}",
+    "USB-C with a CH9102 USB-to-serial chip, for power and programming {lilygo-wiki} {t-display-spec-image}",
+    "Battery socket with a TP4054 charger {lilygo-wiki} {t-display-schematic}",
+    "GPIO0, GPIO35 and RST buttons, and a red charge LED {t-display-pinmap} {t-display-schematic}",
+    "Circuit board 51.49 × 25.19 mm, 1.01 mm thick {t-display-step}"
+  ],
+  "parts": [
+    {
+      "id": "esp32",
+      "name": "ESP32-D0WDQ6 chip",
+      "partNumber": "ESP32-D0WDQ6",
+      "summary": "Espressif's ESP32 chip, the board's brain. It runs your code and handles Wi-Fi and Bluetooth. {lilygo-wiki} {esp32-datasheet}",
+      "body": [
+        "LILYGO fits the bare chip, not a module, so its flash memory, crystal and antenna circuit sit on this board. {t-display-schematic}",
+        "Espressif marks the ESP32-D0WDQ6 as not recommended for new designs. {esp32-datasheet}",
+        "LILYGO's README says to pick the ESP32 Dev Module board in Arduino. The core also has a LilyGo T-Display entry, with the same pin numbers. {t-display-readme} {arduino-boards} {arduino-generic-variant}"
+      ],
+      "facts": [
+        ["Processor", "Dual-core Xtensa LX6, up to 240 MHz {esp32-datasheet}"],
+        ["Memory", "520 KB SRAM {esp32-datasheet}"],
+        ["Radio", "Wi-Fi 802.11 b/g/n, Bluetooth 4.2 and Bluetooth LE {esp32-datasheet}"]
+      ],
+      "shapes": [{ "kind": "chip", "face": "bottom", "x": -10.148, "z": 0.399, "w": 6.02, "d": 6.02, "h": 0.82, "label": "ESP32" }],
+      "src": ["lilygo-wiki", "esp32-datasheet", "t-display-schematic", "t-display-readme", "arduino-boards", "arduino-generic-variant", "t-display-step"]
+    },
+    {
+      "id": "flash",
+      "name": "Flash memory",
+      "partNumber": "W25Q32",
+      "summary": "4 MB of flash memory, where your program and files are stored. {lilygo-wiki} {t-display-schematic}",
+      "body": [
+        "It sits on the chip's own flash pins, which reach no header, and runs from the chip's flash supply, the one GPIO12 sets at reset. {t-display-schematic} {esp32-datasheet}",
+        "LILYGO also lists a version with 16 MB of flash. {lilygo-wiki}"
+      ],
+      "facts": [["Size", "4 MB {lilygo-wiki}"], ["Part on the schematic", "W25Q32 {t-display-schematic}"]],
+      "shapes": [{ "kind": "chip-soic", "face": "bottom", "x": 1.943, "z": 7.791, "w": 5.38, "d": 8.393, "h": 2.3, "rot": 90, "label": "Flash" }],
+      "src": ["lilygo-wiki", "t-display-schematic", "esp32-datasheet", "t-display-step"]
+    },
+    {
+      "id": "usb-serial",
+      "name": "USB-to-serial chip",
+      "partNumber": "CH9102",
+      "summary": "Turns USB from your computer into the serial port the ESP32 is programmed through. {t-display-spec-image} {t-display-schematic}",
+      "body": [
+        "It reaches the ESP32's serial port, GPIO1 (TX) and GPIO3 (RX), which is on no header. {t-display-schematic} {arduino-variant}",
+        "Its DTR and RTS lines drive the chip's reset and GPIO0 through two transistors, so an upload restarts the board into upload mode without a button. {t-display-schematic} {esptool-boot-mode}",
+        "LILYGO's specification picture names the CH9102. The older V1.0 schematic types a different part here, CP2014 (see Where sources disagree). {t-display-spec-image} {t-display-schematic}"
+      ],
+      "facts": [["Part on the specification picture", "CH9102 {t-display-spec-image}"], ["USB IDs in the Arduino core", "1A86:55D4 {arduino-variant}"]],
+      "shapes": [{ "kind": "chip", "face": "bottom", "x": 21.075, "z": 8.426, "w": 4.0, "d": 4.0, "h": 0.8, "label": "CH9102" }],
+      "src": ["t-display-spec-image", "t-display-schematic", "arduino-variant", "esptool-boot-mode", "t-display-step"]
+    },
+    {
+      "id": "usb-c",
+      "name": "USB-C port",
+      "summary": "Power in, and the link to your computer for uploads and serial messages. {lilygo-wiki}",
+      "body": [
+        "Its 5 V feeds the battery charger and, through a diode, the board's 5V line. {t-display-schematic}"
+      ],
+      "facts": [["On the schematic", "U5, TYPEY-C {t-display-schematic}"]],
+      "shapes": [{ "kind": "usb-c", "x": 23.803, "z": -0.317, "w": 7.26, "d": 8.78, "h": 3.2, "rot": 0, "label": "USB-C", "overhang": true }],
+      "src": ["lilygo-wiki", "t-display-schematic", "t-display-pinmap"]
+    },
+    {
+      "id": "display",
+      "name": "1.14 inch display",
+      "summary": "A 1.14 inch IPS colour display, 240 × 135 pixels, on the side away from the chip. {lilygo-wiki} {t-display-step}",
+      "body": [
+        "An ST7789V driver takes the picture over SPI: data in GPIO19, clock GPIO18, CS GPIO5, DC GPIO16 and reset GPIO23. None of these reaches a header. {lilygo-wiki} {t-display-schematic}",
+        "The Arduino core's SPI pins sit on the same lines in other roles: its MOSI, GPIO23, is the display's reset, and its MISO, GPIO19, is the display's data input. {arduino-variant} {t-display-schematic}",
+        "GPIO4 turns the backlight on through a transistor. The backlight stays off until a sketch sets GPIO4 HIGH. {t-display-schematic}",
+        "LILYGO says the TFT_eSPI library builds only with versions of the Arduino core for ESP32 up to 2.0.14. {t-display-readme}"
+      ],
+      "facts": [
+        ["Driver", "ST7789V {lilygo-wiki}"],
+        ["Pins", "MOSI 19, SCLK 18, CS 5, DC 16, RST 23, BL 4 {t-display-pinmap}"]
+      ],
+      "shapes": [{ "kind": "display", "x": -0.903, "z": -0.074, "w": 32.0, "d": 17.6, "h": 1.57 }],
+      "src": ["lilygo-wiki", "t-display-schematic", "arduino-variant", "t-display-readme", "t-display-pinmap", "t-display-step"]
+    },
+    {
+      "id": "battery-socket",
+      "name": "Battery socket",
+      "summary": "A 2-pin JST-GH 1.25 mm socket for a single-cell LiPo battery. {lilygo-wiki}",
+      "body": [
+        "The schematic puts the battery's plus (VBAT) on pin 1 and GND on pin 2 {t-display-schematic}. LILYGO marks neither contact: its 3D model gives them no numbers and its pin picture shows no + or − beside the socket {t-display-step} {t-display-pinmap}. Check with a meter before you plug in a battery.",
+        "The schematic marks the battery 3.7 V to 4.2 V. While USB-C is unplugged, the battery feeds the board's 5V line, and so the 5V pin. {t-display-schematic}",
+        "GPIO34 reads half the voltage of the board's battery line through two 100 kΩ resistors. With USB-C plugged in, that line is fed from USB instead of the battery. {t-display-schematic}",
+        "On battery the reading works only after GPIO14 is set HIGH, which LILYGO's example does at start-up. {t-display-factory-test} {t-display-schematic}"
+      ],
+      "facts": [
+        ["Battery", "Single-cell LiPo, 3.7 V to 4.2 V {lilygo-wiki} {t-display-schematic}"],
+        ["Charger", "TP4054 {t-display-schematic}"],
+        ["Battery reading", "GPIO34, `VBAT` in the Arduino core {arduino-variant}"]
+      ],
+      "pins": ["5v"],
+      "shapes": [{ "kind": "jst", "face": "bottom", "x": 17.788, "z": -0.773, "w": 5.19, "d": 7.65, "h": 3.4, "rot": 180, "label": "BAT" }],
+      "src": ["lilygo-wiki", "t-display-schematic", "t-display-step", "t-display-pinmap", "t-display-factory-test", "arduino-variant"]
+    },
+    {
+      "id": "charger",
+      "name": "Battery charger",
+      "partNumber": "TP4054",
+      "summary": "Charges a battery in the battery socket from USB-C. {t-display-schematic}",
+      "body": [
+        "It takes its power from USB-C only, so a supply on the 5V pin does not charge the battery through it. {t-display-schematic}",
+        "It drives the red LED. LILYGO does not state the charge current. {t-display-schematic}"
+      ],
+      "facts": [["Part on the schematic", "U6, TP4054 {t-display-schematic}"]],
+      "shapes": [{ "kind": "chip-soic", "face": "bottom", "x": 21.434, "z": -9.107, "w": 2.899, "d": 2.801, "h": 1.09, "rot": 90 }],
+      "src": ["t-display-schematic", "t-display-step"]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "AP2112K-3.3",
+      "summary": "Makes the board's 3.3 V supply, the one on the 3V3 pins, from the board's 5V line. {t-display-schematic}",
+      "body": [
+        "The 5V line comes from USB-C, or from the battery when USB-C is unplugged, so the regulator runs either way. {t-display-schematic}",
+        "The schematic names the RT9013 as an alternative and does not say which is fitted. The AP2112 is rated 600 mA, the RT9013 500 mA. {t-display-schematic} {ap2112-datasheet} {rt9013-page}"
+      ],
+      "facts": [["Part on the schematic", "U7, AP2112K-3.3V, with RT9013 named as an alternative {t-display-schematic}"]],
+      "pins": ["3v3-p5", "3v3-p4", "5v"],
+      "shapes": [{ "kind": "chip-soic", "face": "bottom", "x": 11.105, "z": 0.974, "w": 2.899, "d": 2.8, "h": 1.09 }],
+      "src": ["t-display-schematic", "ap2112-datasheet", "rt9013-page", "t-display-step"]
+    },
+    {
+      "id": "gpio0-button",
+      "name": "GPIO0 button",
+      "summary": "Pulls GPIO0 low when pressed. Held while the board resets, it starts the chip in upload mode. {t-display-schematic} {esp32-datasheet}",
+      "body": [
+        "It sits at the lower left of the display side. The Arduino core calls it `LEFT_BUTTON`. {t-display-pinmap} {arduino-variant}",
+        "Uploads do not need it: the USB-to-serial chip drives GPIO0 and reset itself. GPIO0 is not on a header. {t-display-schematic}"
+      ],
+      "shapes": [{ "kind": "button", "x": 22.453, "z": 8.388, "w": 3.988, "d": 2.769, "h": 2.04, "label": "IO0" }],
+      "src": ["t-display-schematic", "esp32-datasheet", "t-display-pinmap", "arduino-variant", "t-display-step"]
+    },
+    {
+      "id": "gpio35-button",
+      "name": "GPIO35 button",
+      "summary": "A button for your own code. It pulls GPIO35 low when pressed, and has a 100 kΩ pull-up on the board. {t-display-schematic}",
+      "body": [
+        "It sits at the lower right of the display side. The Arduino core calls it `RIGHT_BUTTON`. GPIO35 is not on a header. {t-display-pinmap} {arduino-variant} {t-display-schematic}",
+        "LILYGO's README and wiki number the two buttons in opposite orders, so this page names them by GPIO. {t-display-readme} {lilygo-wiki}"
+      ],
+      "shapes": [{ "kind": "button", "x": 22.301, "z": -8.097, "w": 3.988, "d": 2.769, "h": 2.04, "label": "IO35" }],
+      "src": ["t-display-schematic", "t-display-pinmap", "arduino-variant", "t-display-readme", "lilygo-wiki", "t-display-step"]
+    },
+    {
+      "id": "reset-button",
+      "name": "RST button",
+      "summary": "Restarts your code from the beginning. It pulls the chip's enable line, CHIP_PU, low. {t-display-schematic}",
+      "shapes": [{ "kind": "button-side", "x": 13.868, "z": -10.954, "w": 2.337, "d": 4.597, "h": 2.04, "rot": 270, "label": "RST" }],
+      "src": ["t-display-schematic", "t-display-pinmap", "t-display-step"]
+    },
+    {
+      "id": "red-led",
+      "name": "Red charge LED",
+      "summary": "Driven by the battery charger. {t-display-schematic}",
+      "body": ["The charger's CHRG pin drives it through a 2 kΩ resistor. LILYGO does not say when it lights. {t-display-schematic}"],
+      "facts": [["On the schematic", "LED1, red {t-display-schematic}"]],
+      "shapes": [{ "kind": "led", "face": "bottom", "x": 23.863, "z": -11.412, "w": 1.178, "d": 1.223, "h": 0.41 }],
+      "src": ["t-display-schematic", "t-display-step"]
+    },
+    {
+      "id": "crystal",
+      "name": "40 MHz crystal",
+      "summary": "The chip's clock. {t-display-schematic}",
+      "shapes": [{ "kind": "crystal-smd", "face": "bottom", "x": -9.64, "z": 7.892, "w": 3.2, "d": 2.5, "h": 0.7 }],
+      "src": ["t-display-schematic", "t-display-step"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "USB-to-serial chip",
+      "text": "LILYGO's specification picture names the CH9102 {t-display-spec-image}, and the Arduino core gives the board's USB IDs as 1A86:55D4 {arduino-variant}. The only schematic, which the wiki calls V1.0, types the part CP2014, a 24-pin chip {t-display-schematic}. LILYGO's README links drivers for both kinds {t-display-readme}. This page models V1.1 and names the CH9102."
+    },
+    {
+      "topic": "Board revision",
+      "text": "The pin picture is titled V1.1 and the board in it prints V1.1 {t-display-pinmap}, as does the wiki's photo {t-display-photo}. The wiki calls the only schematic the V1.0 schematic and lists only V1.0 {lilygo-wiki}. All 24 header positions agree between the V1.1 picture and the schematic, so this page takes nets from the schematic."
+    },
+    {
+      "topic": "3D model and schematic",
+      "text": "LILYGO's 3D model, added in 2021, has parts the 2019 schematic lacks and lacks some it has, so it shows a later layout {t-display-step} {t-display-schematic}. This page takes positions from the 3D model and connections from the schematic."
+    },
+    {
+      "topic": "USB-to-serial chip package",
+      "text": "The 3D model draws a 10-leg SOP package for the USB-to-serial chip {t-display-step}. The back of the board in LILYGO's pin picture shows a square chip with pads on all four sides there {t-display-pinmap}. This page draws a square chip of estimated size."
+    },
+    {
+      "topic": "Battery or working voltage",
+      "text": "The wiki gives a working voltage of 2.7 V to 4.2 V {lilygo-wiki}. The schematic marks the battery 3.7 V to 4.2 V {t-display-schematic}. The specification picture's 3.3 V supply is the display's {t-display-spec-image}. This page gives the narrower 3.7 V to 4.2 V."
+    },
+    {
+      "topic": "Button numbering",
+      "text": "LILYGO's README calls GPIO35 BUTTON1 and GPIO0 BUTTON2 {t-display-readme}; the wiki calls GPIO0 Button 1 and GPIO35 Button 2 {lilygo-wiki}. The Arduino core calls them LEFT_BUTTON (GPIO0) and RIGHT_BUTTON (GPIO35) {arduino-variant}, which matches the pin picture {t-display-pinmap}. All agree on the GPIOs; this page names the buttons by GPIO."
+    },
+    {
+      "topic": "Default SPI pins and the display",
+      "text": "The Arduino core sets SPI to SS 5, MOSI 23, MISO 19 and SCK 18 {arduino-variant}. LILYGO wires the display's data input to GPIO19, its clock to 18, CS to 5 and its reset to 23 {t-display-readme} {t-display-schematic}. So the core's MOSI is the display's reset and its MISO the display's data line. None reaches a header."
+    },
+    {
+      "topic": "Battery connector",
+      "text": "The wiki and the specification picture call it JST-GH 1.25 mm {lilygo-wiki} {t-display-spec-image}. LILYGO's 3D model names it MOLEX1.25-WS-2P {t-display-step}, and the schematic gives no part number {t-display-schematic}. This page follows the wiki."
+    },
+    {
+      "topic": "Header pins fitted or not",
+      "text": "The 3D model draws 24 header pins {t-display-step}. LILYGO's product photo and pin picture show bare holes {t-display-photo} {t-display-pinmap}, and its SD card demo photo shows a board with pins soldered {t-display-sd-photo}. This page draws bare holes."
+    },
+    {
+      "topic": "GPIO37 and GPIO38 as analog inputs",
+      "text": "The pin picture gives GPIO37 and GPIO38 no ADC label {t-display-pinmap}, and the Arduino core gives them no A name {arduino-variant}. Espressif's datasheet lists them as ADC1_CH1 and ADC1_CH2 {esp32-datasheet}. This page tags them as analog inputs."
+    },
+    {
+      "topic": "3.3 V regulator",
+      "text": "The schematic names AP2112K-3.3V with RT9013 in brackets {t-display-schematic}. The AP2112 delivers at least 600 mA from 2.5 V to 6.0 V {ap2112-datasheet}; the RT9013 is a 500 mA part for 2.2 V to 5.5 V {rt9013-page}. Which one is fitted is not documented, so the limits use the narrower values."
+    }
+  ],
+  "sources": [
+    { "key": "lilygo-wiki", "label": "LILYGO wiki, T-Display", "publisher": "LILYGO", "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/", "kind": "product-page" },
+    { "key": "t-display-readme", "label": "TTGO-T-Display README", "publisher": "LILYGO", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/README.MD", "kind": "user-guide" },
+    { "key": "t-display-spec-image", "label": "T-Display specification picture", "publisher": "LILYGO", "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/index/image/t-display-info.jpg", "kind": "product-page" },
+    { "key": "t-display-photo", "label": "LILYGO wiki, T-Display front photo", "publisher": "LILYGO", "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/index/image/t-display-1.jpg", "kind": "other" },
+    { "key": "esp32-datasheet", "label": "ESP32 Series Datasheet, version 5.3", "publisher": "Espressif Systems", "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf", "kind": "datasheet" },
+    { "key": "ap2112-datasheet", "label": "AP2112 600 mA LDO regulator datasheet", "publisher": "Diodes Incorporated", "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf", "kind": "datasheet" },
+    { "key": "rt9013-page", "label": "RT9013 product page", "publisher": "Richtek Technology", "url": "https://www.richtek.com/en/product-specifications/rt90/rt9013", "kind": "product-page" },
+    { "key": "t-display-schematic", "label": "T-Display schematic ESP32-TFT(6-26), dated 2019-06-26", "publisher": "LILYGO", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf", "kind": "schematic" },
+    { "key": "t-display-pinmap", "label": "T-Display V1.1 pin picture", "publisher": "LILYGO", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/image/pinmap.jpg", "kind": "pinout" },
+    { "key": "t-display-step", "label": "T-Display 3D model", "publisher": "LILYGO", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/3d_file/T-Display.step", "kind": "dimensions" },
+    { "key": "t-display-factory-test", "label": "T-Display factory test sketch", "publisher": "LILYGO", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/TFT_eSPI/examples/FactoryTest/FactoryTest.ino", "kind": "code" },
+    { "key": "arduino-variant", "label": "Arduino core for ESP32, pins_arduino.h for the LilyGo T-Display", "publisher": "Espressif Systems", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/lilygo_t_display/pins_arduino.h", "kind": "code" },
+    { "key": "arduino-boards", "label": "Arduino core for ESP32, boards.txt", "publisher": "Espressif Systems", "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt", "kind": "code" },
+    { "key": "arduino-generic-variant", "label": "Arduino core for ESP32, pins_arduino.h for the ESP32 Dev Module", "publisher": "Espressif Systems", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h", "kind": "code" },
+    { "key": "idf-gpio", "label": "ESP-IDF Programming Guide, ESP32 GPIO and RTC GPIO", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html", "kind": "reference" },
+    { "key": "idf-adc-oneshot", "label": "ESP-IDF Programming Guide, ESP32 ADC oneshot mode driver", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_oneshot.html", "kind": "reference" },
+    { "key": "esptool-boot-mode", "label": "esptool documentation, ESP32 boot mode selection", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html", "kind": "reference" },
+    { "key": "esp-faq-hardware", "label": "ESP-FAQ, hardware design", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html", "kind": "reference" },
+    { "key": "t-display-sd-photo", "label": "T-Display SD card demo photo", "publisher": "LILYGO", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/image/SD.jpg", "kind": "other" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "The header holes are drawn bare, as in LILYGO's photos; no LILYGO text says whether header strips come in the box {t-display-photo}. The display side is the top face, as in LILYGO's pin picture {t-display-pinmap}. Positions, sizes and heights come from LILYGO's 3D model {t-display-step}, with these exceptions. The 3D model has no USB-C socket, so its place and size are measured from LILYGO's pin picture and its height is an estimate {t-display-pinmap}. The USB-to-serial chip's size and height are estimates. The flash chip's legs and which way the battery socket opens are drawing choices. The board's cut corners at the USB-C end, the antenna and the small transistors are not drawn. Copies of this board sold by other makers may differ. This page models LILYGO T-Display V1.1. LILYGO also lists a version with 16 MB flash {lilygo-wiki}."
+}
