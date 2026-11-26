@@ -1,0 +1,2271 @@
+{
+  "id": "raspberry-pi-pico-2-w",
+  "name": "Raspberry Pi Pico 2 W",
+  "maker": "raspberry-pi",
+  "families": [
+    "raspberry-pi-pico"
+  ],
+  "kind": "mcu",
+  "variant": "RP2350A (A4 chip) and CYW43439, sold without headers",
+  "summary": "A small board built around Raspberry Pi's RP2350 chip, with 2.4 GHz Wi-Fi and Bluetooth from an Infineon CYW43439 {pico2w-datasheet}. It comes without header pins {pico-docs}. One Micro-USB cable powers it and loads your code {pico2w-datasheet}.",
+  "aliases": [
+    "Pico 2 W",
+    "Raspberry Pi Pico 2 W with headers",
+    "Pico 2 W with headers",
+    "Pico 2 WH",
+    "RPi Pico 2 W"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "pico2w-datasheet"
+      ]
+    },
+    {
+      "label": "RP2350, 2 cores, 150 MHz",
+      "src": [
+        "pico2w-datasheet"
+      ]
+    },
+    {
+      "label": "4 MB flash",
+      "src": [
+        "pico2w-datasheet",
+        "pico-sdk-board-header",
+        "pico2w-schematic"
+      ]
+    },
+    {
+      "label": "26 GPIO pins",
+      "src": [
+        "pico2w-datasheet"
+      ]
+    },
+    {
+      "label": "2.4 GHz Wi-Fi and Bluetooth 5.2",
+      "src": [
+        "pico2w-datasheet"
+      ]
+    },
+    {
+      "label": "Micro-USB",
+      "src": [
+        "pico2w-datasheet"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Wi-Fi and Bluetooth",
+    "26 GPIO pins"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi",
+      "bluetooth"
+    ],
+    "shape": [
+      "breadboard"
+    ],
+    "core": "Arm Cortex-M33",
+    "armCortex": true,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1F6B3A",
+    "silk": "#E9EDF5",
+    "pad": "#D4AF37"
+  },
+  "size": {
+    "x": 51,
+    "z": 21,
+    "t": 1
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 0.5
+  },
+  "headers": [
+    {
+      "id": "j0-left",
+      "label": "J0, pins 1 to 20",
+      "title": "Left side, pins 1 to 20",
+      "axis": "x",
+      "origin": {
+        "x": -24.13,
+        "z": 8.89
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "gp0",
+          "name": "GP0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "UART0 TX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM0 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "QMI CS1n",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp1",
+          "name": "GP1",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "UART0 RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM0 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "TRACECLK",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-3",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gp2",
+          "name": "GP2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 SCK",
+            "UART0 CTS",
+            "I2C1 SDA",
+            "PWM1 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "TRACEDATA0",
+            "USB VBUS EN",
+            "UART0 TX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp3",
+          "name": "GP3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 TX",
+            "UART0 RTS",
+            "I2C1 SCL",
+            "PWM1 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "TRACEDATA1",
+            "USB OVCUR DET",
+            "UART0 RX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp4",
+          "name": "GP4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "I2C0 SDA",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM2 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "TRACEDATA2",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp5",
+          "name": "GP5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "I2C0 SCL",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 CSn",
+            "UART1 RX",
+            "I2C0 SCL",
+            "PWM2 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "TRACEDATA3",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-8",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gp6",
+          "name": "GP6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM3 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB OVCUR DET",
+            "UART1 TX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp7",
+          "name": "GP7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM3 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB VBUS DET",
+            "UART1 RX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp8",
+          "name": "GP8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI1 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM4 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "QMI CS1n",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp9",
+          "name": "GP9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI1 CSn",
+            "UART1 RX",
+            "I2C0 SCL",
+            "PWM4 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gnd-13",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gp10",
+          "name": "GP10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI1 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM5 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB VBUS DET",
+            "UART1 TX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp11",
+          "name": "GP11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI1 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM5 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB VBUS EN",
+            "UART1 RX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp12",
+          "name": "GP12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "HSTX",
+            "SPI1 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM6 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "CLOCK GPIN0",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp13",
+          "name": "GP13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "HSTX",
+            "SPI1 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM6 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "CLOCK GPOUT0",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gnd-18",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gp14",
+          "name": "GP14",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "HSTX",
+            "SPI1 SCK",
+            "UART0 CTS",
+            "I2C1 SDA",
+            "PWM7 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "CLOCK GPIN1",
+            "USB VBUS EN",
+            "UART0 TX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp15",
+          "name": "GP15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "HSTX",
+            "SPI1 TX",
+            "UART0 RTS",
+            "I2C1 SCL",
+            "PWM7 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "CLOCK GPOUT1",
+            "USB OVCUR DET",
+            "UART0 RX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j0-right",
+      "label": "J0, pins 21 to 40",
+      "title": "Right side, pins 21 to 40",
+      "axis": "x",
+      "origin": {
+        "x": 24.13,
+        "z": -8.89
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "firstNumber": 21,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "gp16",
+          "name": "GP16",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "SPI0 RX, MISO",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "HSTX",
+            "SPI0 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM0 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB VBUS DET"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp17",
+          "name": "GP17",
+          "code": "17",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select",
+              "signal": "SPI0 CSn",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "HSTX",
+            "SPI0 CSn",
+            "UART0 RX",
+            "I2C0 SCL",
+            "PWM0 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gnd-23",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gp18",
+          "name": "GP18",
+          "code": "18",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SPI0 SCK",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "HSTX",
+            "SPI0 SCK",
+            "UART0 CTS",
+            "I2C1 SDA",
+            "PWM1 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB OVCUR DET",
+            "UART0 TX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp19",
+          "name": "GP19",
+          "code": "19",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "SPI0 TX, MOSI",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "HSTX",
+            "SPI0 TX",
+            "UART0 RTS",
+            "I2C1 SCL",
+            "PWM1 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "QMI CS1n",
+            "USB VBUS DET",
+            "UART0 RX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico-sdk-board-header"
+          ]
+        },
+        {
+          "id": "gp20",
+          "name": "GP20",
+          "code": "20",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 RX",
+            "UART1 TX",
+            "I2C0 SDA",
+            "PWM2 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "CLOCK GPIN0",
+            "USB VBUS EN"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp21",
+          "name": "GP21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 CSn",
+            "UART1 RX",
+            "I2C0 SCL",
+            "PWM2 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "CLOCK GPOUT0",
+            "USB OVCUR DET"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gnd-28",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gp22",
+          "name": "GP22",
+          "code": "22",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            },
+            {
+              "id": "5v-tolerant",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "SPI0 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM3 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "CLOCK GPIN1",
+            "USB VBUS DET",
+            "UART1 TX"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "run",
+          "name": "RUN",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "RP2350 enable",
+            "Reset"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Connecting it to ground resets the RP2350. {pico2w-datasheet}"
+          },
+          "note": "Pulled up inside the RP2350 by about 50 kΩ, so it can be left unconnected. {pico2w-datasheet} {rp2350-datasheet}",
+          "sharedWith": [
+            "rp2350"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gp26",
+          "name": "GP26",
+          "code": "26",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 SCK",
+            "UART1 CTS",
+            "I2C1 SDA",
+            "PWM5 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB VBUS EN",
+            "UART1 TX",
+            "ADC0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Keep it below 3.3 V plus about 300 mV, never 5 V, and put no voltage on it while the board is unpowered: it leaks into the 3.3 V supply. {pico2w-datasheet} {rp2350-datasheet}"
+          },
+          "note": "Analog channel 0. AGND is its ground reference. {pico2w-datasheet}",
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "gp27",
+          "name": "GP27",
+          "code": "27",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 TX",
+            "UART1 RTS",
+            "I2C1 SCL",
+            "PWM5 B",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB OVCUR DET",
+            "UART1 RX",
+            "ADC1"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Keep it below 3.3 V plus about 300 mV, never 5 V, and put no voltage on it while the board is unpowered: it leaks into the 3.3 V supply. {pico2w-datasheet} {rp2350-datasheet}"
+          },
+          "note": "Analog channel 1. AGND is its ground reference. {pico2w-datasheet}",
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "agnd",
+          "name": "AGND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Analog ground"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Analog readings on GP26 to GP28 are measured against this pin, which has its own analog ground plane, so connect an analog sensor's ground here. {pico2w-datasheet}"
+          },
+          "note": "It can be joined to the other grounds when ADC accuracy does not matter {pico2w-datasheet}.",
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gp28",
+          "name": "GP28",
+          "code": "28",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in"
+            },
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "SPI1 RX",
+            "UART0 TX",
+            "I2C0 SDA",
+            "PWM6 A",
+            "SIO",
+            "PIO0",
+            "PIO1",
+            "PIO2",
+            "USB VBUS DET",
+            "ADC2"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Keep it below 3.3 V plus about 300 mV, never 5 V, and put no voltage on it while the board is unpowered: it leaks into the 3.3 V supply. {pico2w-datasheet} {rp2350-datasheet}"
+          },
+          "note": "Analog channel 2. AGND is its ground reference. {pico2w-datasheet}",
+          "src": [
+            "pico2w-datasheet",
+            "rp2350-datasheet"
+          ]
+        },
+        {
+          "id": "adc-vref",
+          "name": "ADC_VREF",
+          "type": "P",
+          "category": "control",
+          "functions": [
+            "ADC supply and reference"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "ADC readings carry an offset of about 30 mV: the ADC draws its supply through the 200 Ω resistor that feeds this pin from 3.3 V {pico2w-datasheet} {pico2w-schematic}. You can connect an external reference here if you need better ADC performance {pico2w-datasheet}."
+          },
+          "note": "The ADC's supply and reference voltage, made by filtering the 3.3 V supply {pico2w-datasheet}.",
+          "sharedWith": [
+            "rp2350"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "3v3",
+          "name": "3V3(OUT)",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V supply"
+          ],
+          "note": "3.3 V out from the board's regulator, for your own circuits. Keep the load under 300 mA. {pico2w-datasheet}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic",
+            "pico2w-pinout"
+          ]
+        },
+        {
+          "id": "3v3-en",
+          "name": "3V3_EN",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "Regulator enable"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "It is pulled up to VSYS through 100 kΩ, so it sits at up to 5.5 V, not 3.3 V, and connecting it to ground switches off the 3.3 V supply and the RP2350 with it. {pico2w-datasheet}"
+          },
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "gnd-38",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "vsys",
+          "name": "VSYS",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "Main system input"
+          ],
+          "note": "Main power input, 1.8 V to 5.5 V. With USB plugged in it carries USB's 5 V minus the diode's drop. {pico2w-datasheet}",
+          "sharedWith": [
+            "power-diode",
+            "regulator",
+            "rp2350"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        },
+        {
+          "id": "vbus",
+          "name": "VBUS",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "Micro-USB input voltage"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "5 V straight from the Micro-USB port while USB is plugged in, not 3.3 V, and 0 V otherwise. {pico2w-datasheet}"
+          },
+          "note": "Feed 5 V in here to use the Pico 2 W as a USB host. {pico2w-datasheet}",
+          "sharedWith": [
+            "usb",
+            "power-diode",
+            "radio"
+          ],
+          "src": [
+            "pico2w-datasheet",
+            "pico2w-schematic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "label": "J2",
+      "title": "Debug pads",
+      "axis": "z",
+      "origin": {
+        "x": 5.7,
+        "z": -0.584
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "swclk",
+          "name": "SWCLK",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "Clock",
+              "signal": "SWCLK",
+              "default": true
+            }
+          ],
+          "functions": [
+            "Serial Wire Debug clock"
+          ],
+          "note": "Has a pull-up of about 60 kΩ inside the RP2350, and reaches the chip through a 100 Ω resistor. {pico2w-datasheet} {pico2w-schematic}",
+          "sharedWith": [
+            "rp2350"
+          ],
+          "src": [
+            "pico2w-schematic",
+            "pico2w-datasheet",
+            "pico-docs"
+          ]
+        },
+        {
+          "id": "swd-gnd",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "note": "The debug pads have no power pin: power the board over USB or VSYS. {pico-docs}",
+          "src": [
+            "pico2w-schematic",
+            "pico2w-datasheet",
+            "pico-docs"
+          ]
+        },
+        {
+          "id": "swdio",
+          "name": "SWDIO",
+          "category": "bus",
+          "buses": [
+            {
+              "bus": "debug",
+              "role": "Data",
+              "signal": "SWDIO",
+              "default": true
+            }
+          ],
+          "functions": [
+            "Serial Wire Debug data"
+          ],
+          "note": "Has a pull-up of about 60 kΩ inside the RP2350, and reaches the chip through a 100 Ω resistor. {pico2w-datasheet} {pico2w-schematic}",
+          "sharedWith": [
+            "rp2350"
+          ],
+          "src": [
+            "pico2w-schematic",
+            "pico2w-datasheet",
+            "pico-docs"
+          ]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "x": -23.5,
+      "z": 5.7,
+      "d": 2.1
+    },
+    {
+      "x": -23.5,
+      "z": -5.7,
+      "d": 2.1
+    },
+    {
+      "x": 23.5,
+      "z": 5.7,
+      "d": 2.1
+    },
+    {
+      "x": 23.5,
+      "z": -5.7,
+      "d": 2.1
+    }
+  ],
+  "tagFootnote": "5 V tolerant* holds only while the board is powered, with its 3.3 V supply on {rp2350-datasheet}. That supply is off while the board is unpowered, and also while 3V3_EN is connected to ground {pico2w-datasheet}. With it off, keep these pins at 3.3 V or below {pico2w-datasheet}.",
+  "pinIntro": "Names follow Raspberry Pi's pinout {pico2w-datasheet} {pico2w-pinout}. Pins 1 to 20 run down the left side from the USB end, and pins 21 to 40 run back up the right side, so pin 21 (GP16) is at the far end and pin 40 (VBUS) is beside the Micro-USB port {pico2w-datasheet}. The top of the board prints only the numbers 1, 2 and 39 beside the pins {pico2w-datasheet}. In code you use the GPIO number, so GP2 is `Pin(2)` in MicroPython {python-sdk-book} {pico-sdk-board-header}. UART, I2C and SPI pins marked as defaults are the C/C++ SDK's {pico-sdk-board-header}. In MicroPython, say which pins to use when you set up an I2C or SPI bus: Raspberry Pi's MicroPython guide shows other pins for `I2C(0)` and `SPI(0)` {python-sdk-book}. When the Pico 2 W runs the SPI bus, SPI TX is the data it sends (MOSI) and SPI RX the data it receives (MISO) {python-sdk-book} {rp2350-datasheet}. Every GPIO can make PWM (pulse-width modulation, a signal switched on and off fast, for example to dim an LED); the 16 PWM channels repeat from GP16, so GP0 and GP16 share one {rp2350-datasheet}. Every GPIO can also raise an interrupt, which makes your code react the moment the pin goes high or low {rp2350-datasheet}. The RP2350's GPIO23, GPIO24, GPIO25 and GPIO29 run the wireless chip inside the board and are not on the edge {pico2w-datasheet} {pico2w-schematic}.",
+  "watchOuts": [
+    {
+      "id": "five-volt",
+      "title": "GP0 to GP22 take 5 V only while the board is on",
+      "text": "The GPIO pins run at 3.3 V, fixed by the board's own supply {pico2w-datasheet}. GP0 to GP22 tolerate up to 5.5 V, but only while the board's 3.3 V supply is on {rp2350-datasheet}; with the board unpowered, keep them at 3.3 V or below {pico2w-datasheet}. GP26, GP27 and GP28 are not 5 V tolerant: keep them below 3.3 V plus about 300 mV, and put no voltage on them while the board is unpowered, because it leaks into the 3.3 V supply {pico2w-datasheet}.",
+      "badge": "careful",
+      "pins": [
+        "gp0",
+        "gp1",
+        "gp2",
+        "gp3",
+        "gp4",
+        "gp5",
+        "gp6",
+        "gp7",
+        "gp8",
+        "gp9",
+        "gp10",
+        "gp11",
+        "gp12",
+        "gp13",
+        "gp14",
+        "gp15",
+        "gp16",
+        "gp17",
+        "gp18",
+        "gp19",
+        "gp20",
+        "gp21",
+        "gp22",
+        "gp26",
+        "gp27",
+        "gp28"
+      ]
+    },
+    {
+      "id": "power-inputs",
+      "title": "Power it from USB or from VSYS",
+      "text": "Plug in USB, or feed 1.8 V to 5.5 V into VSYS {pico2w-datasheet}. VBUS has 5 V only while USB is plugged in; to use the Pico 2 W as a USB host, feed 5 V into VBUS {pico2w-datasheet}. To add a second supply, feed it into VSYS through its own Schottky diode (a part that lets current flow one way only), so neither supply can push current into the other {pico2w-datasheet}. A lithium-ion cell needs protection against over-charge, over-discharge, overcurrent and charging outside its temperature range {pico2w-datasheet}.",
+      "badge": "power",
+      "pins": [
+        "vsys",
+        "vbus"
+      ]
+    },
+    {
+      "id": "stop-pins",
+      "title": "Two pins can stop the RP2350",
+      "text": "3V3_EN is pulled up to VSYS, which can be 5.5 V, not 3.3 V {pico2w-datasheet}. Connecting it to ground switches off the 3.3 V supply and the RP2350 with it {pico2w-datasheet}. Connecting RUN to ground resets the RP2350 {pico2w-datasheet}.",
+      "badge": "careful",
+      "pins": [
+        "3v3-en",
+        "run"
+      ]
+    },
+    {
+      "id": "radio-pins",
+      "title": "The LED is on the wireless chip, not the RP2350",
+      "text": "GPIO23, GPIO24, GPIO25 and GPIO29 of the RP2350 run the wireless chip, and the LED is wired to the wireless chip's WL_GPIO0, not to a pin of the RP2350 {pico2w-datasheet} {picow-connectivity}. GPIO25 is the wireless chip's chip select {pico2w-datasheet}. To reach the LED, use `Pin(\"LED\")` in MicroPython {picow-connectivity} or `CYW43_WL_GPIO_LED_PIN` in the C/C++ SDK {pico-sdk-board-header}. VSYS can be measured on ADC channel 3 only while the RP2350 and the wireless chip are not exchanging data, and only with GPIO25 high {pico2w-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Inside the board"
+    },
+    {
+      "id": "a2-chips",
+      "title": "Some older boards have an A2 chip",
+      "text": "Raspberry Pi moved the Pico 2 W to RP2350 chips marked A4 in July 2025, and some boards made during the change have A3 chips {pcn-32}. On a chip marked A2, a GPIO input whose voltage sits between low and high leaks about 120 µA and holds itself near 2.2 V, so the chip's built-in pull-down (a weak resistor to ground) cannot pull it low; a pull-down resistor of 8.2 kΩ or less fitted outside the chip does {rp2350-datasheet}. Chips marked A3 or A4 are fixed {rp2350-datasheet} {pcn-32}. The marking is printed on top of the chip {pcn-32}, and in the C/C++ SDK `rp2350_chip_version()` reports it {rp2350-datasheet}.",
+      "badge": "careful",
+      "badgeLabel": "Every GPIO pin",
+      "pins": [
+        "gp0",
+        "gp1",
+        "gp2",
+        "gp3",
+        "gp4",
+        "gp5",
+        "gp6",
+        "gp7",
+        "gp8",
+        "gp9",
+        "gp10",
+        "gp11",
+        "gp12",
+        "gp13",
+        "gp14",
+        "gp15",
+        "gp16",
+        "gp17",
+        "gp18",
+        "gp19",
+        "gp20",
+        "gp21",
+        "gp22",
+        "gp26",
+        "gp27",
+        "gp28"
+      ]
+    },
+    {
+      "id": "antenna-clear",
+      "title": "Keep metal away from the antenna end",
+      "text": "The antenna is printed on the board at the end away from USB. Keep a 14 mm by 9 mm area there free of metal, and do not put the board in a metal box: metal under or near the antenna weakens the signal {pico2w-datasheet}. On a carrier board, place the Pico 2 W with its antenna end at the edge {pico2w-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Wireless"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "The 3.3 V supply, the RP2350's IO supply",
+        "min": "−0.5",
+        "max": "3.63",
+        "unit": "V",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "The board's regulator holds it at 3.3 V. {pico2w-datasheet}"
+      },
+      {
+        "parameter": "Voltage on GP0 to GP22, 3.3 V supply on",
+        "min": "−0.5",
+        "max": "5.5",
+        "unit": "V",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "With the IO supply at 3.3 V, as on this board. These are the RP2350's fault-tolerant pins."
+      },
+      {
+        "parameter": "Voltage on GP0 to GP22 and the debug pads, 3.3 V supply off",
+        "min": "−0.5",
+        "max": "3.3",
+        "unit": "V",
+        "src": [
+          "pico2w-datasheet",
+          "rp2350-datasheet"
+        ],
+        "note": "Raspberry Pi's board datasheet allows 3.3 V on these pins while the RP2350 is unpowered {pico2w-datasheet}. The RP2350 datasheet gives 3.63 V {rp2350-datasheet}; this page uses the lower value."
+      },
+      {
+        "parameter": "Voltage on GP26, GP27 and GP28",
+        "min": "−0.5",
+        "max": "3.8",
+        "unit": "V",
+        "src": [
+          "rp2350-datasheet",
+          "pico2w-datasheet"
+        ],
+        "note": "The RP2350 datasheet's absolute maximum is the supply plus 0.5 V, 3.8 V on this board {rp2350-datasheet}. In use, keep it below 3.3 V plus about 300 mV {pico2w-datasheet}. A voltage applied while the board is unpowered leaks into the 3.3 V supply {pico2w-datasheet}."
+      },
+      {
+        "parameter": "Voltage on VBUS, VSYS or 3V3_EN",
+        "unit": "V",
+        "src": [
+          "pico2w-datasheet"
+        ],
+        "note": "Not specified by Raspberry Pi. Keep VBUS and VSYS inside their recommended ranges. 3V3_EN is pulled up to VSYS, and connecting it to ground switches off the 3.3 V supply and the RP2350."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "VBUS, the USB 5 V",
+        "min": "4.5",
+        "typ": "5",
+        "max": "5.5",
+        "unit": "V",
+        "src": [
+          "pico2w-datasheet"
+        ],
+        "note": "Given as 5 V ± 10 %."
+      },
+      {
+        "parameter": "VSYS, the main power input",
+        "min": "1.8",
+        "max": "5.5",
+        "unit": "V",
+        "src": [
+          "pico2w-datasheet"
+        ]
+      },
+      {
+        "parameter": "Load on 3V3(OUT)",
+        "max": "300",
+        "unit": "mA",
+        "src": [
+          "pico2w-datasheet"
+        ],
+        "note": "Raspberry Pi recommends staying under 300 mA."
+      },
+      {
+        "parameter": "Voltage GP0 to GP22 read as high",
+        "min": "2",
+        "max": "5.5",
+        "unit": "V",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "At a 3.3 V supply. Above 3.63 V only while that supply is on."
+      },
+      {
+        "parameter": "Voltage GP26 to GP28 read as high",
+        "min": "2",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "At a 3.3 V supply. The maximum is given as the supply plus 0.3 V."
+      },
+      {
+        "parameter": "Voltage a pin reads as low",
+        "min": "−0.3",
+        "max": "0.8",
+        "unit": "V",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "At a 3.3 V supply."
+      },
+      {
+        "parameter": "Operating temperature",
+        "min": "−20",
+        "max": "70",
+        "unit": "°C",
+        "src": [
+          "pico2w-datasheet"
+        ],
+        "note": "The maximum counts the board's own heat, and 70 °C is also Raspberry Pi's recommended maximum for the air around the board {pico2w-datasheet}. The RP2350 chip on its own is rated to 85 °C {rp2350-datasheet}, but this board only to 70 °C {pico2w-datasheet}."
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current from one GPIO pin",
+        "unit": "mA",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "Not specified by Raspberry Pi."
+      },
+      {
+        "parameter": "Current out of all GPIO pins together",
+        "max": "100",
+        "unit": "mA",
+        "src": [
+          "rp2350-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current into all GPIO pins together",
+        "max": "100",
+        "unit": "mA",
+        "src": [
+          "rp2350-datasheet"
+        ]
+      },
+      {
+        "parameter": "Drive setting after reset",
+        "typ": "4",
+        "unit": "mA",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "Can be set to 2, 4, 8 or 12 mA. These are settings, not hard limits."
+      },
+      {
+        "parameter": "Voltage of an output set high",
+        "min": "2.62",
+        "unit": "V",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "At a 3.3 V supply, while the pin gives the current of its drive setting."
+      },
+      {
+        "parameter": "Voltage of an output set low",
+        "max": "0.5",
+        "unit": "V",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "At a 3.3 V supply, while the pin takes in the current of its drive setting."
+      },
+      {
+        "parameter": "Internal pull-up resistor",
+        "min": "32",
+        "max": "86",
+        "unit": "kΩ",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "At a 3.3 V supply."
+      },
+      {
+        "parameter": "Internal pull-down resistor",
+        "min": "36",
+        "max": "113",
+        "unit": "kΩ",
+        "src": [
+          "rp2350-datasheet"
+        ],
+        "note": "At a 3.3 V supply."
+      }
+    ],
+    "driveNote": "Raspberry Pi gives no maximum current for a single pin. The drive settings set how hard a pin pushes and are not hard limits. All GPIO pins together may supply 100 mA and take in 100 mA. {rp2350-datasheet}",
+    "note": "Power the board from USB or from VSYS. To add a second supply, feed it into VSYS through its own Schottky diode. {pico2w-datasheet}"
+  },
+  "features": [
+    "Dual-core RP2350A at up to 150 MHz, with 520 kB of SRAM, the chip's working memory {pico2w-datasheet}",
+    "You choose its two cores: a pair of Arm Cortex-M33 cores or a pair of Hazard3 RISC-V cores {pico2w-product-brief}",
+    "4 MB of flash memory for your programs {pico2w-datasheet} {pico-sdk-board-header}",
+    "Wi-Fi 4 (802.11n) on 2.4 GHz only, and Bluetooth 5.2 with Bluetooth LE and Bluetooth Classic, from an Infineon CYW43439 {pico2w-datasheet}",
+    "26 GPIO pins at 3.3 V; 3 of them can read analog voltages {pico2w-datasheet}",
+    "2 UART, 2 I2C and 2 SPI buses, 16 PWM channels on the board's pins, a 12-bit ADC (analog-to-digital converter, which measures voltages) that takes up to 500,000 readings a second, and 12 PIO state machines (programmable input and output) {pico2w-datasheet} {rp2350-datasheet}",
+    "Micro-USB B for power, data and loading programs; the chip's USB 1.1 works as a device or a host {pico2w-datasheet}",
+    "3-pin Serial Wire Debug (SWD) pads for a debugger, in the middle of the board {pico2w-datasheet} {pico-docs}",
+    "Buck-boost regulator makes 3.3 V from 1.8 V to 5.5 V on VSYS {pico2w-datasheet}",
+    "BOOTSEL button, and a green LED driven by the wireless chip {pico2w-datasheet} {pico2w-schematic}",
+    "40 pins on a 2.54 mm grid, rows 17.78 mm apart, with 1 mm through-holes and castellated edges (half-holes along the board's edge) {pico2w-datasheet}",
+    "Board 51 × 21 mm and 1 mm thick, with four 2.1 mm mounting holes {pico2w-datasheet}",
+    "Order codes SC1633 and SC1634 {pip-category}",
+    "Raspberry Pi guarantees it will be available until at least January 2028 {pico2w-datasheet}"
+  ],
+  "parts": [
+    {
+      "id": "rp2350",
+      "name": "RP2350 microcontroller",
+      "partNumber": "RP2350A",
+      "summary": "The chip that runs your code. It has two Arm Cortex-M33 cores at up to 150 MHz and 520 kB of SRAM. {pico2w-datasheet}",
+      "body": [
+        "It can run a pair of Hazard3 RISC-V cores instead of the Arm pair: you choose which. {pico2w-product-brief}",
+        "26 of its GPIO pins come out on the board's edges. Four more stay on the board and run the wireless chip: GPIO23 switches it on, GPIO24 carries its data, GPIO25 is its chip select and GPIO29 its clock. GPIO29 also measures VSYS. {pico2w-datasheet} {pico2w-schematic}"
+      ],
+      "facts": [
+        [
+          "Cores",
+          "2 × Arm Cortex-M33 or 2 × Hazard3 RISC-V, up to 150 MHz {pico2w-datasheet}"
+        ],
+        [
+          "Memory",
+          "520 kB SRAM {pico2w-datasheet}"
+        ],
+        [
+          "Package",
+          "7 × 7 mm QFN-60 {rp2350-datasheet}"
+        ],
+        [
+          "Used on the board",
+          "GPIO23, GPIO24, GPIO25, GPIO29 {pico2w-datasheet} {pico-sdk-board-header}"
+        ],
+        [
+          "Chip marking",
+          "Ends in A4 on boards made after the July 2025 change, though some boards made during the change have A3 chips; the datasheet's photo and the schematic show A2 {pcn-32} {pico2w-datasheet} {pico2w-schematic}"
+        ]
+      ],
+      "pins": [
+        "run",
+        "adc-vref",
+        "swclk",
+        "swdio",
+        "vsys"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -2.49,
+          "z": 0,
+          "w": 7,
+          "d": 7,
+          "h": 0.86,
+          "label": "RP2350"
+        }
+      ],
+      "src": [
+        "pico2w-datasheet",
+        "rp2350-datasheet",
+        "pico2w-schematic",
+        "pico-sdk-board-header",
+        "pico2w-product-brief",
+        "pcn-32"
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "Wireless chip",
+      "partNumber": "CYW43439KUBG",
+      "summary": "An Infineon CYW43439 under the metal shield. It gives the board Wi-Fi and Bluetooth, and talks to the RP2350 over SPI. {pico2w-datasheet} {pico2w-schematic}",
+      "body": [
+        "It does Wi-Fi 4 (802.11n) on 2.4 GHz only, with WPA3 and a soft access point for up to 4 devices, and Bluetooth 5.2. {pico2w-datasheet}",
+        "It also does three board jobs on its own pins: WL_GPIO0 drives the LED, WL_GPIO1 sets the regulator's mode and WL_GPIO2 senses whether USB power is present. {pico2w-datasheet} {pico-sdk-board-header}",
+        "The RP2350 pins it uses are fixed by the wiring and cannot be changed in code. {pico-sdk-board-header}"
+      ],
+      "facts": [
+        [
+          "Wi-Fi",
+          "802.11n, 2.4 GHz only, WPA3 {pico2w-datasheet}"
+        ],
+        [
+          "Bluetooth",
+          "5.2, Bluetooth LE and Bluetooth Classic {pico2w-datasheet}"
+        ],
+        [
+          "Link to the RP2350",
+          "SPI, typically 33 MHz, on GPIO24, GPIO25 and GPIO29; GPIO23 switches it on {pico2w-datasheet}"
+        ],
+        [
+          "Shield",
+          "SH1, part SHJJ-031306 {pico2w-schematic}"
+        ]
+      ],
+      "pins": [
+        "vbus"
+      ],
+      "shapes": [
+        {
+          "kind": "can",
+          "x": 12.3,
+          "z": 0,
+          "w": 10,
+          "d": 12,
+          "h": 1.69,
+          "label": "CYW43439"
+        }
+      ],
+      "src": [
+        "pico2w-datasheet",
+        "pico2w-schematic",
+        "pico-sdk-board-header"
+      ]
+    },
+    {
+      "id": "antenna",
+      "name": "Antenna",
+      "summary": "A 2.4 GHz antenna printed on the board at the end away from USB, Abracon's patented Niche design. {pico2w-datasheet} {pico2w-schematic}",
+      "body": [
+        "Keep the 14 mm by 9 mm area at this end free of metal: metal under or close to the antenna weakens it. {pico2w-datasheet}"
+      ],
+      "facts": [
+        [
+          "Keep-out area",
+          "14 mm × 9 mm across the board's far end {pico2w-datasheet}"
+        ],
+        [
+          "Design",
+          "Licensed from Abracon, formerly ProAnt {pico2w-datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "antenna",
+          "x": 21.4,
+          "z": 0,
+          "w": 7.6,
+          "d": 8.8,
+          "h": 0
+        }
+      ],
+      "src": [
+        "pico2w-datasheet",
+        "pico2w-schematic"
+      ]
+    },
+    {
+      "id": "flash",
+      "name": "Flash memory",
+      "partNumber": "W25Q32RVXHJQ",
+      "summary": "A 4 MB flash chip. Your program is stored here. {pico2w-datasheet} {pico2w-schematic}",
+      "facts": [
+        [
+          "Size",
+          "4 MB (32 Mbit) {pico2w-schematic}"
+        ],
+        [
+          "Connection",
+          "Quad SPI (QSPI) {pico2w-datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -9.28,
+          "z": 3.5,
+          "w": 2,
+          "d": 3,
+          "h": 0.36,
+          "label": "Flash"
+        }
+      ],
+      "src": [
+        "pico2w-datasheet",
+        "pico2w-schematic"
+      ]
+    },
+    {
+      "id": "crystal",
+      "name": "12 MHz crystal",
+      "partNumber": "ABM8-272-T3",
+      "summary": "A 12 MHz crystal, a part that vibrates at a precise rate {pico2w-schematic}. The C/C++ SDK runs the RP2350 at 150 MHz from it {pico-sdk-platform-defs}.",
+      "facts": [
+        [
+          "Frequency",
+          "12 MHz {pico2w-schematic}"
+        ],
+        [
+          "Maker",
+          "Abracon {pico2w-schematic}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "crystal-smd",
+          "x": 4.2,
+          "z": 4.45,
+          "w": 2.5,
+          "d": 3.2,
+          "h": 0.81
+        }
+      ],
+      "src": [
+        "pico2w-schematic",
+        "pico-sdk-platform-defs"
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB port",
+      "partNumber": "690-005-298-486",
+      "summary": "Power in, and the data link to your computer for loading programs. {pico2w-datasheet}",
+      "body": [
+        "It is a through-hole part, for strength. {pico2w-datasheet}"
+      ],
+      "facts": [
+        [
+          "Type",
+          "Micro-USB B {pico2w-datasheet}"
+        ]
+      ],
+      "pins": [
+        "vbus"
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": -23.82,
+          "z": 0,
+          "w": 6.06,
+          "d": 7.99,
+          "h": 2.68,
+          "rot": 180,
+          "label": "USB",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "pico2w-datasheet",
+        "pico2w-schematic"
+      ]
+    },
+    {
+      "id": "bootsel",
+      "name": "BOOTSEL button",
+      "partNumber": "TP-1221U-K9K5325",
+      "summary": "Hold it while you plug in USB, and the board shows up on your computer as a USB drive that takes a .uf2 program file. {pico2w-datasheet}",
+      "body": [
+        "It connects the flash chip's select line to ground through a 1 kΩ resistor, which makes the RP2350 start in USB mode. {pico2w-schematic} {rp2350-datasheet}"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": -13.5,
+          "z": 3.5,
+          "w": 4.25,
+          "d": 3.2,
+          "h": 2.49,
+          "label": "BOOTSEL"
+        }
+      ],
+      "src": [
+        "pico2w-datasheet",
+        "pico2w-schematic",
+        "rp2350-datasheet"
+      ]
+    },
+    {
+      "id": "led",
+      "name": "User LED",
+      "summary": "A green LED for your code to switch on and off. The wireless chip drives it, from its WL_GPIO0, through a 470 Ω resistor. {pico2w-schematic} {pico2w-datasheet}",
+      "body": [
+        "In MicroPython, `machine.Pin(\"LED\", machine.Pin.OUT)` reaches it {picow-connectivity}. In the C/C++ SDK it is `CYW43_WL_GPIO_LED_PIN` on the wireless chip {pico-sdk-board-header}.",
+        "It is not on a pin of the RP2350 {picow-connectivity}. On the Pico 2 W, GPIO25 is the wireless chip's chip select. {pico2w-datasheet} {pico-sdk-board-header}"
+      ],
+      "facts": [
+        [
+          "Driven by",
+          "WL_GPIO0 of the CYW43439 {pico2w-datasheet} {pico2w-schematic}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -20.695,
+          "z": 5.705,
+          "w": 0.73,
+          "d": 1.6,
+          "h": 0.67
+        }
+      ],
+      "src": [
+        "pico2w-schematic",
+        "pico2w-datasheet",
+        "picow-connectivity",
+        "pico-sdk-board-header"
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "RT6154AGQW",
+      "summary": "A buck-boost regulator: it holds the board at 3.3 V for any VSYS from 1.8 V to 5.5 V. {pico2w-datasheet} {pico2w-schematic}",
+      "body": [
+        "3V3_EN switches it on and off. The wireless chip's WL_GPIO1 sets its mode: low, the default, saves power; high gives less ripple on the 3.3 V supply. {pico2w-schematic} {pico2w-datasheet}"
+      ],
+      "pins": [
+        "vsys",
+        "3v3-en",
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -14.99,
+          "z": -2.5,
+          "w": 3,
+          "d": 4,
+          "h": 0.79,
+          "label": "Regulator"
+        }
+      ],
+      "src": [
+        "pico2w-datasheet",
+        "pico2w-schematic"
+      ]
+    },
+    {
+      "id": "inductor",
+      "name": "Regulator inductor",
+      "summary": "The 1 µH inductor (a coil that stores energy) the 3.3 V regulator switches through. {pico2w-schematic}",
+      "shapes": [
+        {
+          "kind": "inductor",
+          "x": -14.99,
+          "z": -6.14,
+          "w": 2.49,
+          "d": 2,
+          "h": 1
+        }
+      ],
+      "src": [
+        "pico2w-schematic"
+      ]
+    },
+    {
+      "id": "core-inductor",
+      "name": "Core supply inductor",
+      "summary": "A 3.3 µH inductor for the RP2350's own switched-mode regulator, which makes the chip's 1.1 V core supply. {pico2w-schematic} {rp2350-datasheet}",
+      "shapes": [
+        {
+          "kind": "inductor",
+          "x": -9.49,
+          "z": -2,
+          "w": 1.6,
+          "d": 2,
+          "h": 1
+        }
+      ],
+      "src": [
+        "pico2w-schematic",
+        "rp2350-datasheet"
+      ]
+    },
+    {
+      "id": "power-diode",
+      "name": "Power diode",
+      "partNumber": "PMEG6010ELR",
+      "summary": "A Schottky diode from VBUS to VSYS. It lets USB power the board and stops a supply on VSYS from pushing current back into USB. {pico2w-schematic} {pico2w-datasheet}",
+      "pins": [
+        "vbus",
+        "vsys"
+      ],
+      "shapes": [
+        {
+          "kind": "diode",
+          "x": -19.18,
+          "z": -5.45,
+          "w": 2.6,
+          "d": 1.7,
+          "h": 1,
+          "rot": 0
+        }
+      ],
+      "src": [
+        "pico2w-schematic",
+        "pico2w-datasheet"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Flash part",
+      "text": "The datasheet's list of parts names the flash a Winbond W25Q16JV, a 2 MB part {pico2w-datasheet}. The schematic names it W25Q32RVXHJQ, 4 MB {pico2w-schematic}, and the datasheet elsewhere, the C/C++ SDK and the documentation give 4 MB {pico2w-datasheet} {pico-sdk-board-header} {pico-docs}. This page follows the schematic."
+    },
+    {
+      "topic": "Power diode part",
+      "text": "The datasheet's power drawings name the diode MBR120VLSFT1G {pico2w-datasheet}, as the Pico W datasheet's drawings do {picow-datasheet}. This board's schematic names PMEG6010ELR {pico2w-schematic}. This page follows the schematic."
+    },
+    {
+      "topic": "Operating temperature",
+      "text": "The datasheet gives −20 °C to 70 °C, counting the board's own heat {pico2w-datasheet}. The product brief, which covers the Pico 2 and the Pico 2 W together, gives −20 °C to +85 °C {pico2w-product-brief}. This page follows the datasheet, the lower value."
+    },
+    {
+      "topic": "GPIO voltage while unpowered",
+      "text": "The board datasheet says up to 3.3 V can be put on GP0 to GP22 and the debug pads while the RP2350 is unpowered {pico2w-datasheet}. The RP2350 datasheet gives 3.63 V {rp2350-datasheet}. This page uses 3.3 V, the lower value."
+    },
+    {
+      "topic": "VSYS range",
+      "text": "The documentation page gives VSYS as 2 V to 5 V {pico-docs}. The datasheet and the product brief give 1.8 V to 5.5 V {pico2w-datasheet} {pico2w-product-brief}. This page follows the datasheet."
+    },
+    {
+      "topic": "Wi-Fi standard",
+      "text": "The documentation's list of models gives the wireless boards dual-band 802.11ac Wi-Fi {pico-docs}. The datasheet, the product brief and the documentation's own Pico 2 W features give single-band 2.4 GHz 802.11n {pico2w-datasheet} {pico2w-product-brief} {pico-docs}. This page follows the datasheet."
+    },
+    {
+      "topic": "Part layout in the dimensions drawing",
+      "text": "The datasheet's dimensions drawing is the same drawing as the Pico W's, parts included {pico2w-datasheet} {picow-datasheet}, so it shows the chip, crystal, regulator and diode where the Pico W has them. The datasheet's component drawing and the product brief's drawing put them up to 1 mm away {pico2w-datasheet} {pico2w-product-brief}. This page takes part positions from the component drawing."
+    },
+    {
+      "topic": "Debug connector",
+      "text": "The documentation says boards sold without headers use castellated debug pads {pico-docs}. On the Pico 2 W the datasheet's drawings put three plain through-hole pads in the middle of the board, away from any edge {pico2w-datasheet}, and the documentation's own table agrees {pico-docs}. The datasheet's paste stencil drawing shows the pads at the antenna end instead {pico2w-datasheet}. This page follows the dimensions drawing."
+    },
+    {
+      "topic": "Underside print",
+      "text": "The underside half of the datasheet's photo prints the Pico W's approval codes, not the Pico 2 W's {pico2w-datasheet}, and is the same photo as in the Pico W datasheet {picow-datasheet}. No document shows the Pico 2 W's own underside, so this page does not list the pin names printed there."
+    },
+    {
+      "topic": "Crystal",
+      "text": "The schematic and the datasheet's list of parts name an Abracon ABM8-272-T3 {pico2w-schematic} {pico2w-datasheet}. The crystal in the datasheet's photo is marked AEL12.0 {pico2w-datasheet}. This page follows the schematic."
+    },
+    {
+      "topic": "PWM channels",
+      "text": "The RP2350 has 24 PWM channels {rp2350-datasheet}. The board datasheet gives 16 {pico2w-datasheet}: that is how many reach this chip's GPIO pins, because the other 8 are only on the larger RP2350 package {rp2350-datasheet}."
+    },
+    {
+      "topic": "Timers",
+      "text": "The board datasheet lists one timer with 4 alarms {pico2w-datasheet}. The RP2350 datasheet and the documentation give two timers {rp2350-datasheet} {pico-docs}. This page gives no timer count."
+    },
+    {
+      "topic": "Core regulator",
+      "text": "The board datasheet calls the RP2350's core regulator a linear regulator (LDO) {pico2w-datasheet}. The RP2350 datasheet describes a switched-mode regulator with an outside inductor {rp2350-datasheet}, and the schematic fits that inductor, L2 {pico2w-schematic}. This page follows the RP2350 datasheet and the schematic."
+    },
+    {
+      "topic": "Available until",
+      "text": "The datasheet guarantees the Pico 2 W until at least January 2028 {pico2w-datasheet}. The product brief says the Pico 2 stays in production until at least January 2040, without naming the Pico 2 W {pico2w-product-brief}. This page follows the datasheet, the newer document."
+    },
+    {
+      "topic": "Default I2C and SPI pins",
+      "text": "The C/C++ SDK puts I2C0 on GP4 and GP5 and SPI0 on GP16 to GP19, and the datasheet's pinout marks the same pins as defaults {pico-sdk-board-header} {pico2w-datasheet}. Raspberry Pi's MicroPython guide shows `I2C(0)` on GP8 and GP9 and `SPI(0)` on GP4, GP6 and GP7 {python-sdk-book}. Both use GP0 and GP1 for UART0. This page marks the SDK's pins. In MicroPython, say which pins to use when you set up a bus."
+    }
+  ],
+  "sources": [
+    {
+      "key": "pico2w-product-brief",
+      "label": "Raspberry Pi Pico 2 series product brief",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008302-DS",
+      "kind": "product-page"
+    },
+    {
+      "key": "pico-docs",
+      "label": "Pico-series documentation, about_pico.adoc",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc",
+      "kind": "user-guide"
+    },
+    {
+      "key": "pico2w-datasheet",
+      "label": "Raspberry Pi Pico 2 W Datasheet, release 3",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008304-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "rp2350-datasheet",
+      "label": "RP2350 Datasheet, release 9",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008373-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "pico2-datasheet",
+      "label": "Raspberry Pi Pico 2 Datasheet, release 5",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008299-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "picow-datasheet",
+      "label": "Raspberry Pi Pico W Datasheet, release 8",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008312-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "pico2w-schematic",
+      "label": "Raspberry Pi Pico 2 W schematic, Rev 2",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008306-DS",
+      "kind": "schematic"
+    },
+    {
+      "key": "pico2w-pinout",
+      "label": "Raspberry Pi Pico 2 W pinout",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008305-DS",
+      "kind": "pinout"
+    },
+    {
+      "key": "picow-step",
+      "label": "Raspberry Pi Pico W STEP model",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008318-DS",
+      "kind": "other"
+    },
+    {
+      "key": "pico2-step",
+      "label": "Raspberry Pi Pico 2 3D STEP model",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-009061-CA",
+      "kind": "other"
+    },
+    {
+      "key": "pico-sdk-board-header",
+      "label": "pico-sdk board header pico2_w.h",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico2_w.h",
+      "kind": "code"
+    },
+    {
+      "key": "pico-sdk-platform-defs",
+      "label": "pico-sdk RP2350 platform defaults, platform_defs.h",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/rp2350/hardware_regs/include/hardware/platform_defs.h",
+      "kind": "code"
+    },
+    {
+      "key": "picow-connectivity",
+      "label": "Wi-Fi and Bluetooth connectivity on Pico W-series devices",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008257-DS",
+      "kind": "user-guide"
+    },
+    {
+      "key": "python-sdk-book",
+      "label": "Raspberry Pi Pico-series Python SDK",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008355-DS",
+      "kind": "user-guide"
+    },
+    {
+      "key": "pcn-32",
+      "label": "PCN 32: Pico 2 products moving to RP2350 A4 silicon",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008978-PC",
+      "kind": "other"
+    },
+    {
+      "key": "pip-category",
+      "label": "Product Information Portal, Raspberry Pi Pico 2 W",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/categories/1088-raspberry-pi-pico-2-w",
+      "kind": "repository"
+    }
+  ],
+  "checkedOn": "2026-11-25",
+  "modelNote": "Raspberry Pi publishes no board file or 3D model of the Pico 2 W {pip-category}. The outline, pin rows, debug pads and holes come from the dimensions drawing in its datasheet {pico2w-datasheet}. The USB port, BOOTSEL button, LED and shield take their positions, sizes and heights from Raspberry Pi's 3D model of the Pico W, which puts them where the Pico 2 W's component drawing does {picow-step} {pico2w-datasheet}. Every other part is placed from that component drawing {pico2w-datasheet}. The regulator's size and height also come from the Pico W model and are estimates: that model does not name its part {picow-step}. The sizes of the crystal and diode, and the heights of the RP2350, flash, crystal and diode, come from the Pico 2's 3D model, which uses the same part numbers {pico2-step} {pico2-datasheet}. The two inductors' heights and the size of the antenna are estimates: no document gives them. The Pico 2 W with headers is the same board with header pins soldered on and a keyed debug connector; this page shows the bare board {pico-docs}."
+}
