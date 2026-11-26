@@ -101,7 +101,6 @@
           "id": "a4", "name": "A4", "code": "A4", "type": "I/O", "category": "analog",
           "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
           "functions": ["PC4", "ADC[4]", "SDA", "PCINT[12]"],
-          "warning": { "level": "careful", "text": "Wired to the SDA pin by AREF, so anything on either one is on both. {cad-files}" },
           "note": "Same pin as SDA. Also works as digital pin 18. {pins-arduino-h}",
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
         },
@@ -109,7 +108,6 @@
           "id": "a5", "name": "A5", "code": "A5", "type": "I/O", "category": "analog",
           "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
           "functions": ["PC5", "ADC[5]", "SCL", "PCINT[13]"],
-          "warning": { "level": "careful", "text": "Wired to the SCL pin by AREF, so anything on either one is on both. {cad-files}" },
           "note": "Same pin as SCL. Also works as digital pin 19. {pins-arduino-h}",
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
         }
@@ -176,7 +174,6 @@
           "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
           "tags": [{ "id": "pwm", "limited": true }],
           "functions": ["PB3", "COPI", "OC2A", "PCINT[3]"],
-          "warning": { "level": "careful", "text": "Wired to MOSI on the ICSP header, so anything on either one is on both. {cad-files}" },
           "note": "Same pin as MOSI on the ICSP header.",
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "tone-ref"]
         },
@@ -184,7 +181,6 @@
           "id": "d12", "name": "D12", "printed": "12", "code": "12", "type": "I/O", "category": "digital",
           "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
           "functions": ["PB4", "CIPO", "PCINT[4]"],
-          "warning": { "level": "careful", "text": "Wired to MISO on the ICSP header, so anything on either one is on both. {cad-files}" },
           "note": "Same pin as MISO on the ICSP header.",
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
         },
@@ -192,7 +188,7 @@
           "id": "d13", "name": "D13", "printed": "13", "code": "13", "type": "I/O", "category": "digital",
           "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
           "functions": ["PB5", "SCK", "PCINT[5]"],
-          "warning": { "level": "careful", "text": "Also drives the L LED on the board, through the op amp. {uno-r3-schematic} It is wired to SCK on the ICSP header, so anything on either one is on both. {cad-files}" },
+          "warning": { "level": "careful", "text": "Also drives the L LED on the board, through the op amp. {uno-r3-schematic}" },
           "note": "`LED_BUILTIN` in code. {pins-arduino-h} Same pin as SCK on the ICSP header.",
           "sharedWith": ["led-l", "op-amp"],
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "uno-r3-schematic"]
@@ -209,7 +205,6 @@
           "id": "sda", "name": "SDA", "code": "A4", "type": "I/O", "category": "bus",
           "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
           "functions": ["PC4", "SDA", "ADC[4]", "PCINT[12]"],
-          "warning": { "level": "careful", "text": "Wired to A4, so anything on either one is on both. {cad-files}" },
           "note": "Same pin as A4.",
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
         },
@@ -217,7 +212,6 @@
           "id": "scl", "name": "SCL", "code": "A5", "type": "I/O", "category": "bus",
           "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
           "functions": ["PC5", "SCL", "ADC[5]", "PCINT[13]"],
-          "warning": { "level": "careful", "text": "Wired to A5, so anything on either one is on both. {cad-files}" },
           "note": "Same pin as A5.",
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
         }
@@ -240,7 +234,6 @@
           "id": "icsp-miso", "name": "MISO", "code": "12", "type": "I/O", "category": "bus",
           "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
           "functions": ["CIPO", "PB4", "PCINT[4]"],
-          "warning": { "level": "careful", "text": "Wired to D12, so anything on either one is on both. {cad-files}" },
           "note": "Same pin as D12.",
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h"]
         },
@@ -249,7 +242,7 @@
           "id": "icsp-sck", "name": "SCK", "code": "13", "type": "I/O", "category": "bus",
           "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
           "functions": ["SCK", "PB5", "PCINT[5]"],
-          "warning": { "level": "careful", "text": "Also drives the L LED on the board, through the op amp. {uno-r3-schematic} It is wired to D13, so anything on either one is on both. {cad-files}" },
+          "warning": { "level": "careful", "text": "Also drives the L LED on the board, through the op amp. {uno-r3-schematic}" },
           "note": "Same pin as D13.",
           "sharedWith": ["led-l", "op-amp"],
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "uno-r3-schematic"]
@@ -259,7 +252,6 @@
           "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
           "tags": [{ "id": "pwm", "limited": true }],
           "functions": ["COPI", "PB3", "PCINT[3]", "OC2A"],
-          "warning": { "level": "careful", "text": "Wired to D11, so anything on either one is on both. {cad-files}" },
           "note": "Same pin as D11.",
           "src": ["cad-files", "uno-r3-pinout", "pins-arduino-h", "tone-ref"]
         },
