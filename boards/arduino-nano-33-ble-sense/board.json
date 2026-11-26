@@ -1,0 +1,2152 @@
+{
+  "id": "arduino-nano-33-ble-sense",
+  "name": "Arduino Nano 33 BLE Sense Rev2",
+  "maker": "arduino",
+  "families": [
+    "arduino"
+  ],
+  "kind": "mcu",
+  "variant": "ABX00069, the board without headers (schematic and board files V6.2, datasheet revision 6)",
+  "summary": "A board in the Nano form factor, built around a u-blox NINA-B306 module with an Arm Cortex-M4F and Bluetooth LE. It carries a 9-axis motion sensor, a microphone, a gesture and light sensor, a pressure sensor and a temperature and humidity sensor. Its pins work at 3.3 V only. {datasheet} {tech-specs}",
+  "aliases": [
+    "Nano 33 BLE Sense Rev2",
+    "Arduino Nano 33 BLE Sense",
+    "Nano 33 BLE Sense",
+    "ABX00069",
+    "ABX00070",
+    "ABX00031",
+    "ABX00035"
+  ],
+  "facts": [
+    {
+      "label": "Nordic nRF52840, 64 MHz",
+      "src": [
+        "tech-specs",
+        "datasheet"
+      ]
+    },
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "datasheet",
+        "tech-specs"
+      ]
+    },
+    {
+      "label": "Bluetooth LE",
+      "src": [
+        "datasheet",
+        "tech-specs"
+      ]
+    },
+    {
+      "label": "1 MB flash, 256 kB RAM",
+      "src": [
+        "datasheet",
+        "tech-specs"
+      ]
+    },
+    {
+      "label": "Micro-USB",
+      "src": [
+        "tech-specs"
+      ]
+    },
+    {
+      "label": "30 pins",
+      "src": [
+        "datasheet",
+        "pcb-layout"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Bluetooth LE",
+    "Six on-board sensor chips"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "bluetooth",
+      "802154"
+    ],
+    "shape": [
+      "nano"
+    ],
+    "core": "Arm Cortex-M4F",
+    "armCortex": true,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#0E7C86",
+    "silk": "#E9EDF5",
+    "pad": "#C3CBD8"
+  },
+  "size": {
+    "x": 43.18,
+    "z": 17.78,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 0
+  },
+  "holes": [
+    {
+      "x": -20.32,
+      "z": 7.62,
+      "d": 1.651
+    },
+    {
+      "x": -20.32,
+      "z": -7.62,
+      "d": 1.651
+    },
+    {
+      "x": 20.32,
+      "z": -7.62,
+      "d": 1.651
+    },
+    {
+      "x": 20.32,
+      "z": 7.62,
+      "d": 1.651
+    }
+  ],
+  "headers": [
+    {
+      "id": "jp2",
+      "label": "JP2",
+      "title": "Left row, JP2",
+      "axis": "x",
+      "origin": {
+        "x": -17.78,
+        "z": 7.62
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "d13",
+          "name": "D13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SCK",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.13",
+            "SCK",
+            "LED_BUILTIN"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Also switches the yellow LED L, through transistor Q1, and is the SPI clock. {pinout} {schematic} {pins-arduino-h}"
+          },
+          "note": "`LED_BUILTIN` is pin 13. {pins-arduino-h}",
+          "sharedWith": [
+            "led-builtin"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "schematic",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "3v3",
+          "name": "+3V3",
+          "type": "P",
+          "category": "power",
+          "note": "3.3 V out, made on the board by its step-down converter {datasheet} {schematic}. With solder jumper SJ4 underneath cut {schematic} {pcb-layout}, it can take a battery or a 3.3 V supply instead {pinout}, which must stay within the module's 1.7 to 3.6 V {ninab3-datasheet}. The sensors powered from this line have no supply range in the sources used here, so keep it at 3.3 V.",
+          "sharedWith": [
+            "buck-converter",
+            "gesture-sensor",
+            "led-builtin",
+            "led-rgb"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "schematic",
+            "pcb-layout",
+            "ninab3-datasheet"
+          ]
+        },
+        {
+          "id": "aref",
+          "name": "AREF",
+          "category": "nc",
+          "note": "Not connected on this board: nothing else is wired to it {pcb-layout} {schematic}. Analog readings use the 3.3 V supply or an internal reference instead {pins-arduino-h} {ref-analogreference}.",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pcb-layout",
+            "schematic",
+            "pins-arduino-h",
+            "ref-analogreference"
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "code": "A0",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.04",
+            "AIN2"
+          ],
+          "note": "Also pin 14 in code. {pins-arduino-h}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "code": "A1",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.05",
+            "AIN3"
+          ],
+          "note": "Also pin 15 in code. {pins-arduino-h}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "code": "A2",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.30",
+            "AIN6"
+          ],
+          "note": "Also pin 16 in code. {pins-arduino-h}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "code": "A3",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.29",
+            "AIN5"
+          ],
+          "note": "Also pin 17 in code. {pins-arduino-h}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "a4",
+          "name": "A4/SDA",
+          "printed": "A4",
+          "code": "A4",
+          "type": "I/O",
+          "category": "analog",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "SDA",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.31",
+            "AIN7",
+            "SDA"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Arduino keeps A4 for I2C and does not recommend it as an analog input. {datasheet} {user-manual}"
+          },
+          "note": "Also pin 18 in code {pins-arduino-h}. The on-board sensors are not on this bus: they use `Wire1` {pins-arduino-h} {pcb-layout}.",
+          "src": [
+            "datasheet",
+            "user-manual",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "a5",
+          "name": "A5/SCL",
+          "printed": "A5",
+          "code": "A5",
+          "type": "I/O",
+          "category": "analog",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "SCL",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.02",
+            "AIN0",
+            "SCL"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Arduino keeps A5 for I2C and does not recommend it as an analog input. {datasheet} {user-manual}"
+          },
+          "note": "Also pin 19 in code {pins-arduino-h}. The on-board sensors are not on this bus: they use `Wire1` {pins-arduino-h} {pcb-layout}.",
+          "src": [
+            "datasheet",
+            "user-manual",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "a6",
+          "name": "A6",
+          "code": "A6",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.28",
+            "AIN4"
+          ],
+          "note": "Also pin 20 in code. {pins-arduino-h}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "a7",
+          "name": "A7",
+          "code": "A7",
+          "type": "I/O",
+          "category": "analog",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.03",
+            "AIN1"
+          ],
+          "note": "Also pin 21 in code. {pins-arduino-h}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "vusb",
+          "name": "VUSB",
+          "printed": "+5V",
+          "type": "P",
+          "category": "power",
+          "warning": {
+            "level": "careful",
+            "text": "Not connected as shipped: it gives 5 V only after one of the two pairs of VUSB pads is bridged with solder, and only while the board is powered through USB. {tech-specs-note} {user-manual}"
+          },
+          "note": "The pads are solder jumper SJ5 on top and SJ1 underneath {schematic} {pcb-layout}. If the board is powered through this pin, the USB socket's power pin becomes an output {datasheet}.",
+          "src": [
+            "datasheet",
+            "pinout",
+            "tech-specs-note",
+            "user-manual",
+            "schematic",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "rst-jp2",
+          "name": "RST",
+          "printed": "RESET",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "P0.18"
+          ],
+          "note": "Active low: taking it to GND resets the board {datasheet}. Same pin as RST on JP3.",
+          "sharedWith": [
+            "reset-button"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "schematic",
+            "ninab3-datasheet",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "gnd-jp2",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "vin",
+          "name": "VIN",
+          "type": "P",
+          "category": "power",
+          "note": "Power in, 5 to 18 V nominal. {tech-specs}",
+          "sharedWith": [
+            "buck-converter",
+            "diode-usb"
+          ],
+          "src": [
+            "datasheet",
+            "tech-specs",
+            "pinout",
+            "schematic",
+            "pcb-layout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jp3",
+      "label": "JP3",
+      "title": "Right row, JP3",
+      "axis": "x",
+      "origin": {
+        "x": 17.78,
+        "z": -7.62
+      },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "tx",
+          "name": "TX",
+          "printed": "D0/TX",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "TX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.03",
+            "TX"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Pin 0 transmits on this board, though Arduino's user manual lists it as RX. {pins-arduino-h} {pinout} {user-manual}"
+          },
+          "note": "`Serial1` in code. `Serial` is the USB port, not this pin. {core-arduino-h} {pins-arduino-h}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-arduino-h",
+            "core-wiring-analog",
+            "user-manual",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "rx",
+          "name": "RX",
+          "printed": "D1/RX",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.10",
+            "RX"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Pin 1 receives on this board, though Arduino's user manual lists it as TX. {pins-arduino-h} {pinout} {user-manual}"
+          },
+          "note": "`Serial1` in code. `Serial` is the USB port, not this pin. {core-arduino-h} {pins-arduino-h}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-arduino-h",
+            "core-wiring-analog",
+            "user-manual",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "rst-jp3",
+          "name": "RST",
+          "printed": "RESET",
+          "type": "I",
+          "category": "control",
+          "functions": [
+            "P0.18"
+          ],
+          "note": "Active low: taking it to GND resets the board {datasheet}. Same pin as RST on JP2.",
+          "sharedWith": [
+            "reset-button"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "schematic",
+            "ninab3-datasheet",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "gnd-jp3",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d2",
+          "name": "D2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.11"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d3",
+          "name": "D3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.12"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d4",
+          "name": "D4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.15"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d5",
+          "name": "D5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.13"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d6",
+          "name": "D6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.14"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d7",
+          "name": "D7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.23"
+          ],
+          "note": "Bridging solder jumper SJ2 underneath also joins the chip's NFC1 pin, P0.09, to this pin. SJ2 is open as shipped. {schematic} {pcb-layout}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "schematic",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d8",
+          "name": "D8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.21"
+          ],
+          "note": "Bridging solder jumper SJ3 underneath also joins the chip's NFC2 pin, P0.10, to this pin. SJ3 is open as shipped. {schematic} {pcb-layout}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "schematic",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d9",
+          "name": "D9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P0.27"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d10",
+          "name": "D10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.02"
+          ],
+          "note": "The core names this pin `SS` for reference only. Any pin can be the SPI chip select. {pins-arduino-h} {tech-specs}",
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "tech-specs",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d11",
+          "name": "D11/MOSI",
+          "printed": "D11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "COPI",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.01",
+            "COPI"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        },
+        {
+          "id": "d12",
+          "name": "D12/MISO",
+          "printed": "D12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "CIPO",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm",
+              "limited": true
+            }
+          ],
+          "functions": [
+            "P1.08",
+            "CIPO"
+          ],
+          "src": [
+            "datasheet",
+            "pinout",
+            "pins-arduino-h",
+            "variant-cpp",
+            "core-wiring-analog",
+            "pcb-layout"
+          ]
+        }
+      ]
+    }
+  ],
+  "tagFootnote": "PWM*: the core runs PWM on any of these pins {core-wiring-analog}. Only four can run it at the same time: turning it on for a fifth pin stops the sketch, and the board needs a reset before it takes a new upload {ref-analogwrite}.",
+  "pinIntro": "Pins are listed row by row and numbered as Arduino's board file numbers its pads: JP2 from D13 at the USB end, JP3 from TX at the far end {pcb-layout}. Arduino's datasheet counts the same 30 pins from 1 to 30 instead {datasheet}. The number in code is what a sketch types, such as `13` or `A0` {pins-arduino-h}. Serial1, I2C and SPI pins are the core's defaults {pins-arduino-h}. Every pin can trigger an interrupt, so no pin carries an interrupt tag {ref-attachinterrupt} {core-interrupts}. Arduino's documents say CIPO and COPI for the SPI lines once called MISO and MOSI {pinout}. The sensors, the power LED and the RGB LED use module pins that reach no header {pins-arduino-h} {variant-cpp}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "The board works only with 3.3 V signals: more than 3.3 V on any digital or analog pin damages it, and that includes the 5 V signals other Arduino boards use {datasheet} {tech-specs-note}. u-blox, the module's maker, allows at most 0.3 V above the module's supply on a signal pin {ninab3-datasheet}. Check that every sensor and module you connect keeps to 3.3 V {tech-specs-note}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "pin-5v-off",
+      "title": "The +5V pin gives nothing as shipped",
+      "text": "The pin printed +5V, between RESET and A7, is not connected when the board leaves the factory {tech-specs-note}. It gives 5 V only after you bridge one of the two pairs of VUSB pads with solder, one pair on top and one underneath, and only while the board is powered through USB {tech-specs-note} {user-manual}. Powered from VIN, it gives nothing even then {tech-specs-note}.",
+      "badge": "power",
+      "pins": [
+        "vusb"
+      ]
+    },
+    {
+      "id": "power-in",
+      "title": "Power it through USB or VIN",
+      "text": "VIN takes 5 to 18 V, Arduino's nominal range {tech-specs}, and the board's step-down converter turns it into 3.3 V {schematic}. USB power reaches VIN through a Schottky diode (a part that lets current flow one way only and loses a little voltage), and the converter needs at least 4.5 V, so the USB supply must give at least 4.8 to 4.96 V, depending on the current drawn {datasheet}. The board has no battery charger {datasheet}.",
+      "badge": "power",
+      "pins": [
+        "vin"
+      ]
+    },
+    {
+      "id": "serial-usb",
+      "title": "Serial goes to USB, and pin 0 is TX",
+      "text": "`Serial` talks to your computer over USB {core-arduino-h} {pins-arduino-h}. The UART on the pins is `Serial1`: pin 0 transmits and pin 1 receives {pins-arduino-h} {pinout}. Arduino's user manual lists them the other way round {user-manual}.",
+      "badge": "bus",
+      "pins": [
+        "tx",
+        "rx"
+      ]
+    },
+    {
+      "id": "sensor-power",
+      "title": "One module pin powers four sensors",
+      "text": "The motion sensor, the magnetometer, the pressure sensor and the temperature and humidity sensor all run from the module's pin P0.22, pin 33 in code (`PIN_ENABLE_SENSORS_3V3`) {pinout} {pins-arduino-h} {pcb-layout}. The core switches it on at start-up {variant-cpp}, and writing it LOW turns all four off {pinout}. It is a signal pin set to high drive, rated 6 to 14 mA by u-blox {variant-cpp} {ninab3-datasheet}, and it reaches no header pin {pcb-layout}. The microphone has its own supply on pin 27, which the PDM library switches {pinout} {pins-arduino-h} {lib-pdm}, and the gesture sensor is always powered {pinout} {schematic}.",
+      "badge": "careful",
+      "badgeLabel": "On-board sensors"
+    },
+    {
+      "id": "pin-current-pwm",
+      "title": "A few milliamps per pin, four PWM pins at once",
+      "text": "Arduino gives 10 mA per pin {tech-specs}, and its pinout gives 5 mA into a pin and 25 mA for all pins and supplies together {pinout}. Only four pins can run PWM at the same time: starting a fifth stops the sketch, and the board needs a reset before it takes a new upload {ref-analogwrite}.",
+      "badge": "careful",
+      "badgeLabel": "Every D and A pin"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Voltage on a signal pin",
+        "min": "−0.3",
+        "max": "VCC + 0.3",
+        "unit": "V",
+        "src": [
+          "ninab3-datasheet"
+        ],
+        "note": "VCC is the module's supply, 3.3 V on this board {tech-specs-note} {schematic}. u-blox warns that going past these limits can damage the module for good, and that it is not protected against overvoltage or reversed voltages {ninab3-datasheet}."
+      },
+      {
+        "parameter": "Module supply voltage, VCC",
+        "min": "−0.3",
+        "max": "3.9",
+        "unit": "V",
+        "src": [
+          "ninab3-datasheet"
+        ],
+        "note": "The module's own rating, not a rating for the board. {ninab3-datasheet}"
+      },
+      {
+        "parameter": "Voltage at VIN",
+        "unit": "V",
+        "src": [
+          "datasheet",
+          "tech-specs"
+        ],
+        "note": "Not specified by Arduino. Its nominal range is 5 to 18 V. {tech-specs}"
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply at VIN",
+        "min": "5",
+        "max": "18",
+        "unit": "V",
+        "src": [
+          "tech-specs"
+        ],
+        "note": "Arduino's Tech Specs call this the nominal range {tech-specs}. The datasheet's operating conditions give only a temperature range {datasheet}."
+      },
+      {
+        "parameter": "Supply at the USB socket",
+        "min": "4.96",
+        "unit": "V",
+        "src": [
+          "datasheet"
+        ],
+        "note": "The datasheet gives the lowest USB voltage as 4.8 to 4.96 V, depending on the current the board draws, because USB power passes a Schottky diode on its way to a converter that needs 4.5 V {datasheet}. This page uses the higher figure."
+      },
+      {
+        "parameter": "3V3 pin as an input, with SJ4 cut",
+        "min": "1.7",
+        "typ": "3.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "ninab3-datasheet",
+          "pinout",
+          "pcb-layout"
+        ],
+        "note": "The module's own supply range {ninab3-datasheet}: the 3V3 pin is the module's supply line {pcb-layout}. The sources used here give no supply range for the sensors and LEDs on the same line, so keep it at 3.3 V. Arduino's pinout names a battery or a 3.3 V supply here but no voltage {pinout}."
+      },
+      {
+        "parameter": "Signal level",
+        "typ": "3.3",
+        "unit": "V",
+        "src": [
+          "tech-specs",
+          "datasheet"
+        ]
+      },
+      {
+        "parameter": "Board temperature",
+        "min": "−40",
+        "max": "85",
+        "unit": "°C",
+        "src": [
+          "datasheet"
+        ],
+        "note": "The datasheet calls these conservative thermal limits for the whole board. {datasheet}"
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current out of a pin",
+        "max": "10",
+        "unit": "mA",
+        "src": [
+          "tech-specs",
+          "pinout"
+        ],
+        "note": "The Tech Specs give 10 mA per pin {tech-specs}. The pinout gives 15 mA out of a pin {pinout}. This page uses the lower figure."
+      },
+      {
+        "parameter": "Current into a pin",
+        "max": "5",
+        "unit": "mA",
+        "src": [
+          "pinout",
+          "tech-specs"
+        ],
+        "note": "From the pinout {pinout}. The Tech Specs give 10 mA per pin {tech-specs}, and this page uses the lower figure."
+      },
+      {
+        "parameter": "Current overall, all GPIOs and VDDs",
+        "max": "25",
+        "unit": "mA",
+        "src": [
+          "pinout"
+        ],
+        "note": "In the pinout's own words, 25 mA is the maximum current overall \"for the sum of all GPIOs and VDDs\". GPIOs are the signal pins. {pinout}"
+      },
+      {
+        "parameter": "Sink or source current of a pin, standard drive",
+        "min": "1",
+        "typ": "2",
+        "max": "4",
+        "unit": "mA",
+        "src": [
+          "ninab3-datasheet"
+        ]
+      },
+      {
+        "parameter": "Sink or source current of a pin, high drive",
+        "min": "6",
+        "typ": "9",
+        "max": "14",
+        "unit": "mA",
+        "src": [
+          "ninab3-datasheet"
+        ],
+        "note": "With the module's supply at 2.7 V or more. {ninab3-datasheet}"
+      },
+      {
+        "parameter": "Internal pull-up resistor",
+        "typ": "13",
+        "unit": "kΩ",
+        "src": [
+          "ninab3-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current from the 3V3 pin",
+        "unit": "mA",
+        "src": [
+          "tech-specs-note",
+          "power-tree",
+          "datasheet-md"
+        ],
+        "note": "Not specified by Arduino for this board. It says only that the pin supports enough current to drive your sensors {tech-specs-note}. The datasheet's power tree shows 950 mA for the user, but it is drawn with the first version's parts {power-tree} {datasheet-md}."
+      },
+      {
+        "parameter": "Current from the +5V pin",
+        "unit": "mA",
+        "src": [
+          "tech-specs-note"
+        ],
+        "note": "Not specified by Arduino."
+      }
+    ],
+    "driveNote": "The first three rows are Arduino's figures for the board {tech-specs} {pinout}. The two drive rows are the module maker's figures for each drive setting of a pin {ninab3-datasheet}: at standard drive a pin gives only 1 to 4 mA, well under Arduino's 10 mA, so plan for a few milliamps per pin. The core sets the sensor supply pin, pin 33, to high drive {variant-cpp}.",
+    "note": "Power the board through the USB socket or the VIN pin {datasheet}. The datasheet also names the +5V pin as a way in, but that pin is not connected as shipped: it joins the USB socket's power line only after solder jumper SJ5 or SJ1 is bridged {datasheet} {tech-specs-note} {schematic}."
+  },
+  "features": [
+    "u-blox NINA-B306 module with a Nordic nRF52840: a 64 MHz Arm Cortex-M4F with a floating point unit {datasheet} {tech-specs}",
+    "1 MB flash and 256 kB RAM {datasheet}",
+    "Bluetooth 5 Low Energy, and IEEE 802.15.4 radio support for Thread and Zigbee {datasheet}",
+    "9-axis motion sensing: a BMI270 accelerometer and gyroscope with a BMM150 magnetometer {tech-specs}",
+    "MP34DT06JTR digital microphone, APDS-9960 gesture, light and proximity sensor, LPS22HB pressure sensor and HS3003 temperature and humidity sensor {tech-specs} {schematic}",
+    "14 digital pins and 8 analog inputs {tech-specs}. The ADC is 12-bit {datasheet}, and `analogRead()` returns 10-bit values unless the sketch changes that {core-wiring-analog}",
+    "One UART on pins 0 and 1, one I2C bus on A4 and A5, and one SPI bus on D11 to D13 {tech-specs} {pins-arduino-h}. The sensors have their own I2C bus, `Wire1` {pins-arduino-h}",
+    "Micro-USB for power, uploads and serial messages {datasheet} {core-arduino-h}",
+    "MP2322 step-down converter makes 3.3 V from VIN or USB {datasheet} {schematic}",
+    "Reset button, a power LED, a yellow LED on pin 13 and an RGB LED {datasheet} {schematic}",
+    "Circuit board 43.18 × 17.78 mm with four 1.65 mm mounting holes and two rows of 15 castellated pads at 2.54 mm {pcb-layout} {mechanical-drawing}: half-holes on the edge that let you solder the board straight onto another board {datasheet}"
+  ],
+  "parts": [
+    {
+      "id": "module",
+      "name": "NINA-B306 radio module",
+      "partNumber": "NINA-B306",
+      "summary": "The u-blox module that runs your sketch, with Bluetooth LE. It is built on a Nordic nRF52840 chip {datasheet} {tech-specs}, and its antenna is printed on the module's own board {ninab3-datasheet}.",
+      "body": [
+        "Its processor is a 64 MHz Arm Cortex-M4F with a floating point unit, with 1 MB of flash for your sketch and 256 kB of RAM {datasheet}. The radio does Bluetooth 5 Low Energy, with IEEE 802.15.4 radio support {datasheet}.",
+        "u-blox warns that the module is not protected against overvoltage or reversed voltages {ninab3-datasheet}. In the Arduino IDE the board is listed as Arduino Nano 33 BLE, with no separate Sense entry, and a sketch may use up to 983040 bytes {boards-txt}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "U1 {datasheet}"
+        ],
+        [
+          "Part number",
+          "u-blox NINA-B306 {schematic}"
+        ],
+        [
+          "Chip",
+          "Nordic nRF52840, 64 MHz {tech-specs}"
+        ],
+        [
+          "Size",
+          "15.0 × 10.0 × 2.23 mm {ninab3-datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "module",
+          "x": 13.962,
+          "z": 0,
+          "w": 15.0,
+          "d": 10.0,
+          "h": 0.8
+        },
+        {
+          "kind": "can",
+          "x": 12.262,
+          "z": 0,
+          "w": 11.0,
+          "d": 9.4,
+          "h": 2.27,
+          "label": "NINA-B306"
+        }
+      ],
+      "src": [
+        "datasheet",
+        "tech-specs",
+        "schematic",
+        "ninab3-datasheet",
+        "boards-txt",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "partNumber": "ZX62-AB-5PA(31)",
+      "summary": "Power, uploads and `Serial` to your computer, over a Micro-B USB cable. {datasheet} {core-arduino-h}",
+      "body": [
+        "USB power reaches VIN through a Schottky diode, D2, and then the step-down converter {schematic} {datasheet}. The data lines go to the module's own USB pins through a protection chip, and the socket's ID pin is not connected {schematic}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J1 {schematic}"
+        ],
+        [
+          "Part number",
+          "ZX62-AB-5PA(31) {schematic}"
+        ],
+        [
+          "Cable",
+          "Micro-B USB {datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": -20.26,
+          "z": 0,
+          "w": 5.6,
+          "d": 8.8,
+          "h": 2.75,
+          "rot": 180,
+          "label": "USB",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "datasheet",
+        "schematic",
+        "core-arduino-h",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "buck-converter",
+      "name": "3.3 V step-down converter",
+      "partNumber": "MP2322GQH",
+      "summary": "Turns the supply on VIN, or USB power through its diode, into the board's 3.3 V. {schematic} {datasheet}",
+      "body": [
+        "A step-down (buck) converter makes a lower voltage from a higher one. This one needs at least 4.5 V in {datasheet}, and Arduino's nominal range for VIN is 5 to 18 V {tech-specs}.",
+        "The small block beside it is its inductor, L2 {schematic}. Its output reaches the 3.3 V line through solder jumper SJ4 on the underside, closed as shipped {schematic} {pcb-layout}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "U6 {datasheet}"
+        ],
+        [
+          "Chip",
+          "MP2322GQH {schematic}"
+        ],
+        [
+          "Inductor",
+          "L2, MAKK2016T3R3M {schematic}"
+        ]
+      ],
+      "pins": [
+        "vin",
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -7.6,
+          "z": 3.995,
+          "w": 1.6,
+          "d": 2.1,
+          "h": 0.9
+        },
+        {
+          "kind": "inductor",
+          "x": -4.47,
+          "z": 3.12,
+          "w": 1.6,
+          "d": 2.0,
+          "h": 1.0
+        }
+      ],
+      "src": [
+        "datasheet",
+        "tech-specs",
+        "schematic",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "diode-usb",
+      "name": "USB power diode",
+      "partNumber": "PMEG6020AELRX",
+      "summary": "A Schottky diode that passes USB power on to VIN {schematic}. Because of it, and the converter's 4.5 V minimum, the USB supply must give at least 4.8 to 4.96 V {datasheet}.",
+      "facts": [
+        [
+          "Designator",
+          "D2 {schematic}"
+        ],
+        [
+          "Part number",
+          "PMEG6020AELRX {schematic}"
+        ]
+      ],
+      "pins": [
+        "vin"
+      ],
+      "shapes": [
+        {
+          "kind": "diode",
+          "x": -13.875,
+          "z": 5.09,
+          "w": 3.0,
+          "d": 2.0,
+          "h": 1.27
+        }
+      ],
+      "src": [
+        "schematic",
+        "datasheet",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "imu",
+      "name": "Motion sensor",
+      "partNumber": "BMI270",
+      "summary": "A BMI270: a 3-axis accelerometer and a 3-axis gyroscope. With the magnetometer beside it, it makes the board's 9-axis motion sensor. {tech-specs} {datasheet}",
+      "body": [
+        "It sits on the sensors' own I2C bus, `Wire1`, not on A4 and A5, at address 0x68 {lib-bmi270-bmm150} {lib-bmi2-defs} {pins-arduino-h}. It is powered from the module's pin P0.22, pin 33 in code, with three other sensors {pinout} {pcb-layout} {pins-arduino-h}.",
+        "Read it with Arduino's BMI270_BMM150 library {user-manual}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "U2 {datasheet}"
+        ],
+        [
+          "Part number",
+          "BMI270 {schematic}"
+        ],
+        [
+          "Bus",
+          "`Wire1`, address 0x68 {lib-bmi270-bmm150} {lib-bmi2-defs}"
+        ],
+        [
+          "Interrupts",
+          "INT1 on P0.11, INT2 on P0.20, no pin number in code {pinout} {variant-cpp}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -3.413,
+          "z": 0,
+          "w": 3.1,
+          "d": 2.6,
+          "h": 0.86
+        }
+      ],
+      "src": [
+        "tech-specs",
+        "datasheet",
+        "schematic",
+        "pins-arduino-h",
+        "variant-cpp",
+        "pinout",
+        "user-manual",
+        "lib-bmi270-bmm150",
+        "lib-bmi2-defs",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "magnetometer",
+      "name": "Magnetometer",
+      "partNumber": "BMM150",
+      "summary": "A BMM150 3-axis magnetometer: it measures the magnetic field around the board. It shares the BMI270's bus, supply and library. {tech-specs} {pinout} {lib-bmi270-bmm150}",
+      "facts": [
+        [
+          "Designator",
+          "U7 {datasheet}"
+        ],
+        [
+          "Part number",
+          "BMM150 {schematic}"
+        ],
+        [
+          "Bus",
+          "`Wire1`, address 0x10 {lib-bmi270-bmm150} {lib-bmm150-defs}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 0.664,
+          "z": -2.61,
+          "w": 1.56,
+          "d": 1.56,
+          "h": 0.595
+        }
+      ],
+      "src": [
+        "tech-specs",
+        "datasheet",
+        "schematic",
+        "pinout",
+        "lib-bmi270-bmm150",
+        "lib-bmm150-defs",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "microphone",
+      "name": "Microphone",
+      "partNumber": "MP34DT06JTR",
+      "summary": "A digital MEMS microphone that hears sound from every direction. Use it through the PDM library. {datasheet-md} {features-md}",
+      "body": [
+        "It sends sound as PDM, a stream of single bits, on clock pin 28 and data pin 29, and takes power from pin 27, all module pins that reach no header {pins-arduino-h} {schematic}.",
+        "The PDM library switches its supply on when it starts and off when it ends, and the core leaves it off until then {lib-pdm} {variant-cpp}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "U3 {datasheet}"
+        ],
+        [
+          "Part number",
+          "MP34DT06JTR {schematic}"
+        ],
+        [
+          "Pins in code",
+          "power 27 (P0.17), clock 28 (P0.26), data 29 (P0.25) {pins-arduino-h} {variant-cpp}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "microphone",
+          "x": 4.44,
+          "z": -0.491,
+          "w": 4.0,
+          "d": 3.0,
+          "h": 1.0,
+          "rot": 90
+        }
+      ],
+      "src": [
+        "datasheet",
+        "datasheet-md",
+        "features-md",
+        "schematic",
+        "pins-arduino-h",
+        "variant-cpp",
+        "lib-pdm",
+        "pcb-layout"
+      ]
+    },
+    {
+      "id": "gesture-sensor",
+      "name": "Gesture, light and proximity sensor",
+      "partNumber": "APDS-9960",
+      "summary": "An APDS-9960. It senses hand gestures, how close something is, and the light's brightness and colour. {datasheet-md} {tech-specs}",
+      "body": [
+        "It is on the sensors' bus, `Wire1`, at address 0x39, and its interrupt is pin 26 in code, `PIN_INT_APDS` {lib-apds9960} {apds9960-datasheet} {pins-arduino-h}. Unlike the other sensors it is always on the 3.3 V line, so it is always powered {pinout} {schematic}.",
+        "Read it with Arduino's APDS9960 library {user-manual}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "U5 {datasheet}"
+        ],
+        [
+          "Part number",
+          "APDS-9960 {schematic}"
+        ],
+        [
+          "Bus",
+          "`Wire1`, address 0x39 {lib-apds9960} {apds9960-datasheet}"
+        ],
+        [
+          "Interrupt",
+          "Pin 26, `PIN_INT_APDS` (P0.19) {pins-arduino-h} {variant-cpp}"
+        ],
+        [
+          "Size",
+          "3.94 × 2.36 mm {apds9960-datasheet}"
+        ]
+      ],
+      "pins": [
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": 0.699,
+          "z": 0,
+          "w": 3.94,
+          "d": 2.36,
+          "h": 1.3
+        }
+      ],
+      "src": [
+        "datasheet",
+        "datasheet-md",
+        "tech-specs",
+        "schematic",
+        "pinout",
+        "pins-arduino-h",
+        "variant-cpp",
+        "lib-apds9960",
+        "apds9960-datasheet",
+        "user-manual",
+        "pcb-layout"
+      ]
+    },
+    {
+      "id": "pressure-sensor",
+      "name": "Pressure sensor",
+      "partNumber": "LPS22HB",
+      "summary": "An LPS22HB barometric pressure sensor. It measures air pressure from 260 to 1260 hPa. {tech-specs} {datasheet}",
+      "body": [
+        "It is on the sensors' bus, `Wire1`, at address 0x5C, and is powered from pin 33 with three other sensors {lib-lps22hb} {pinout} {pins-arduino-h}. Read it with Arduino's LPS22HB library {user-manual}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "U9 {datasheet}"
+        ],
+        [
+          "Part number",
+          "LPS22HBTR {schematic}"
+        ],
+        [
+          "Bus",
+          "`Wire1`, address 0x5C {lib-lps22hb}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -2.163,
+          "z": 3.79,
+          "w": 2.0,
+          "d": 2.0,
+          "h": 0.8
+        }
+      ],
+      "src": [
+        "tech-specs",
+        "datasheet",
+        "schematic",
+        "pinout",
+        "lib-lps22hb",
+        "user-manual",
+        "pcb-layout",
+        "pins-arduino-h"
+      ]
+    },
+    {
+      "id": "humidity-sensor",
+      "name": "Temperature and humidity sensor",
+      "partNumber": "HS3003",
+      "summary": "An HS3003. It measures air temperature and relative humidity. {tech-specs} {datasheet}",
+      "body": [
+        "It is on the sensors' bus, `Wire1`, at address 0x44, and is powered from pin 33 with three other sensors {lib-hs300x} {pinout} {pins-arduino-h}. Read it with Arduino's HS300x library {user-manual}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "U8 {datasheet}"
+        ],
+        [
+          "Part number",
+          "HS3003 {schematic}"
+        ],
+        [
+          "Bus",
+          "`Wire1`, address 0x44 {lib-hs300x}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -3.213,
+          "z": -3.41,
+          "w": 3.0,
+          "d": 2.41,
+          "h": 0.905,
+          "rot": 90
+        }
+      ],
+      "src": [
+        "tech-specs",
+        "datasheet",
+        "schematic",
+        "pinout",
+        "lib-hs300x",
+        "user-manual",
+        "pcb-layout",
+        "pins-arduino-h"
+      ]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "IT-1185AP1C-160G-GTR",
+      "summary": "Resets the board. If a sketch locks it up so USB no longer reaches it, double-tap the button right after power-up to enter the bootloader, the program that waits for a new sketch. {datasheet}",
+      "body": [
+        "It sits on the reset line, the same line as the two RST pins {schematic}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "PB1 {datasheet}"
+        ],
+        [
+          "Part number",
+          "IT-1185AP1C-160G-GTR {schematic}"
+        ]
+      ],
+      "pins": [
+        "rst-jp2",
+        "rst-jp3"
+      ],
+      "shapes": [
+        {
+          "kind": "button",
+          "x": -10.49,
+          "z": 0,
+          "w": 4.5,
+          "d": 2.9,
+          "h": 2.005,
+          "rot": 90,
+          "label": "Reset"
+        }
+      ],
+      "src": [
+        "datasheet",
+        "schematic",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "led-builtin",
+      "name": "LED L (built-in LED)",
+      "partNumber": "KPT-1608YC",
+      "summary": "Yellow. Pin 13, `LED_BUILTIN`, switches it through transistor Q1. {pins-arduino-h} {pinout} {schematic}",
+      "body": [
+        "It is lit from the 3.3 V line through a 330 Ω resistor, and Q1, a 2N7002T, switches it on and off {schematic}. Pin 13 is wired to the transistor's gate, not to the LED itself {schematic}. Pin 13 is also the SPI clock {pins-arduino-h}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "DL1 {datasheet}"
+        ],
+        [
+          "Colour",
+          "Yellow {schematic}"
+        ],
+        [
+          "Transistor",
+          "Q1, 2N7002T-7-F {schematic}"
+        ]
+      ],
+      "pins": [
+        "d13"
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -19.515,
+          "z": 5.515,
+          "w": 1.6,
+          "d": 0.8,
+          "h": 0.795,
+          "label": "L"
+        },
+        {
+          "kind": "chip-soic",
+          "x": -14.825,
+          "z": 3.165,
+          "w": 1.6,
+          "d": 1.4,
+          "h": 0.8,
+          "rot": 270
+        }
+      ],
+      "src": [
+        "pins-arduino-h",
+        "pinout",
+        "schematic",
+        "datasheet",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "led-power",
+      "name": "Power LED",
+      "partNumber": "HSMG-C190",
+      "summary": "The module drives it from its pin P1.09, and the core switches it on at start-up. {schematic} {variant-cpp}",
+      "body": [
+        "In code it is `LED_PWR`, pin 25 {pins-arduino-h}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "DL2 {datasheet}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": -19.515,
+          "z": -5.55,
+          "w": 1.6,
+          "d": 0.8,
+          "h": 0.795,
+          "label": "Power"
+        }
+      ],
+      "src": [
+        "schematic",
+        "variant-cpp",
+        "pins-arduino-h",
+        "datasheet",
+        "pcb-layout",
+        "ble-rev2-step"
+      ]
+    },
+    {
+      "id": "led-rgb",
+      "name": "RGB LED",
+      "partNumber": "SMLP34RGB2W3",
+      "summary": "Red, green and blue in one package, on the module's pins P0.24, P0.16 and P0.06: `LEDR`, `LEDG` and `LEDB` in code. {schematic} {pins-arduino-h}",
+      "body": [
+        "Each colour is lit from the 3.3 V line through a 1 kΩ resistor, so a colour lights when its pin is low {schematic} {tutorial-microphone}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "DL3 {schematic}"
+        ],
+        [
+          "Part number",
+          "SMLP34RGB2W3 {schematic}"
+        ],
+        [
+          "Pins in code",
+          "`LEDR` 22, `LEDG` 23, `LEDB` 24 {pins-arduino-h}"
+        ]
+      ],
+      "tryIt": "`digitalWrite(LEDR, LOW);` lights the red part, and `digitalWrite(LEDR, HIGH);` turns it off. {schematic} {tutorial-microphone}",
+      "shapes": [
+        {
+          "kind": "led-rgb",
+          "x": 5.06,
+          "z": -3.61,
+          "w": 1.0,
+          "d": 1.0,
+          "h": 0.2
+        }
+      ],
+      "src": [
+        "schematic",
+        "pins-arduino-h",
+        "tutorial-microphone",
+        "pcb-layout"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Pin numbering",
+      "text": "The datasheet numbers the 30 pins from 1 to 30, D13 to VIN and then TX to D12 {datasheet}. The schematic and the board file number each row from 1 to 15, as JP2 and JP3 {schematic} {pcb-layout}. This page follows the board file."
+    },
+    {
+      "topic": "AREF",
+      "text": "The datasheet calls AREF an analog reference that can be used as a GPIO {datasheet}. The board file and the schematic wire it to nothing else {pcb-layout} {schematic}, the pinout gives it no chip pin {pinout}, and the core offers no external reference {pins-arduino-h} {ref-analogreference}. This page follows the board file and the core."
+    },
+    {
+      "topic": "A0 as a DAC",
+      "text": "The datasheet names A0 \"A0/DAC0\", with a DAC output {datasheet}. The core gives this board no analog outputs {pins-arduino-h}, and the pinout shows no DAC {pinout}. This page follows the core."
+    },
+    {
+      "topic": "PWM pins",
+      "text": "The Tech Specs say 5 PWM pins {tech-specs}. The datasheet marks D3, D5, D6, D9 and D10 {datasheet}, and the schematic marks those and D12 {schematic}. The pinout marks D2 to D13 {pinout}, the user manual D2 to D12 and A0 to A7 {user-manual}, and the analogWrite() reference 1 to 13 and A0 to A7, four at once {ref-analogwrite}. The core accepts any pin {core-wiring-analog}. This page follows the core and tags every D and A pin."
+    },
+    {
+      "topic": "Serial pins",
+      "text": "The core transmits on pin 0 and receives on pin 1 {pins-arduino-h}, and the pinout prints D0/TX and D1/RX {pinout}. Arduino's user manual lists RX as D0 and TX as D1 {user-manual}. This page follows the core and the pinout."
+    },
+    {
+      "topic": "D13",
+      "text": "The datasheet lists D13 only as a GPIO {datasheet}. The core makes it the SPI clock and `LED_BUILTIN` {pins-arduino-h}, and the pinout agrees {pinout}. This page follows the core."
+    },
+    {
+      "topic": "Current per pin",
+      "text": "The Tech Specs give 10 mA per pin {tech-specs}. The pinout gives 15 mA out of a pin, 5 mA into a pin and 25 mA in total {pinout}. This page uses the lower figure each way, 10 mA out and 5 mA in. u-blox's own drive figures for the module's pins are in the drive table {ninab3-datasheet}."
+    },
+    {
+      "topic": "VIN range",
+      "text": "The Tech Specs give 5 to 18 V as nominal {tech-specs}. The datasheet says the converter takes up to 21 V {datasheet-md}, and the pinout gives 5 to 21 V {pinout}. This page uses 5 to 18 V, the narrower range."
+    },
+    {
+      "topic": "Current from the 3V3 pin",
+      "text": "The datasheet's power tree gives 950 mA for the user application {power-tree}, but it lists the first version's parts, such as the LSM9DS1 and HTS221, which this board does not have {power-tree} {datasheet-md}. The Tech Specs give no figure {tech-specs-note}. This page gives none."
+    },
+    {
+      "topic": "Solder jumpers SJ3 and SJ4",
+      "text": "The datasheet's part list calls SJ3 the 3.3 V jumper and SJ4 the D8 jumper {datasheet}. The schematic and the board file make SJ3 the D8 jumper and SJ4 the 3.3 V jumper, closed as shipped {schematic} {pcb-layout}. This page follows the schematic."
+    },
+    {
+      "topic": "Gesture sensor part number",
+      "text": "The datasheet's part list says APDS-9660 {datasheet}. The schematic, the pinout, the Tech Specs and Arduino's library say APDS-9960 {schematic} {pinout} {tech-specs} {lib-apds9960}. This page follows the schematic."
+    },
+    {
+      "topic": "Reset button part",
+      "text": "The board file places a C&K PTS820 footprint and 3D model for the reset button, PB1 {pcb-layout}. The schematic and the datasheet name an IT-1185AP1C-160G-GTR {schematic} {datasheet}. This page draws a PTS820-style body, measured from the Nano 33 BLE Rev2 3D model {ble-rev2-step}, and gives the schematic's part number."
+    },
+    {
+      "topic": "RGB LED",
+      "text": "The user manual says writing HIGH turns a colour on {user-manual}. The schematic wires each colour from the 3.3 V line to its pin, so a low pin lights it {schematic}, and Arduino's Rev2 microphone tutorial writes LOW to turn a colour on {tutorial-microphone}. This page follows the schematic."
+    },
+    {
+      "topic": "A4 and A5 pull-ups",
+      "text": "The datasheet says A4 and A5 have an internal pull-up {datasheet}. In the board file no resistor is on either pin, and the board's 4.7 kΩ pull-ups are on the sensors' own I2C bus {pcb-layout} {schematic}. This page does not say the board pulls A4 or A5 up."
+    },
+    {
+      "topic": "D7 and D8 solder jumpers",
+      "text": "The pinout says bridging the D7 or D8 jumper \"changes the Pad connection\" of the pin to P0.09 or P0.10 {pinout}. The schematic and the board file keep D7 on P0.23 and D8 on P0.21 and add the NFC pin beside it {schematic} {pcb-layout}. This page follows the schematic."
+    },
+    {
+      "topic": "Reset pin's chip port",
+      "text": "The pinout's debug-pad table gives RESET as P0.08 {pinout}. The schematic and u-blox's pin table give P0.18 {schematic} {ninab3-datasheet}. This page uses P0.18."
+    },
+    {
+      "topic": "Crypto chip",
+      "text": "The datasheet mentions an on-board I2C crypto chip {datasheet-md}. The schematic crosses the crypto chip, U4, out, and the datasheet's part list does not name it {schematic} {datasheet}. This page follows the schematic."
+    },
+    {
+      "topic": "Board size",
+      "text": "The Tech Specs give 18 × 45 mm {tech-specs}. The board file gives 43.18 × 17.78 mm {pcb-layout}, and the outline drawing 43.16 × 17.76 mm {mechanical-drawing}. This page uses the board file."
+    },
+    {
+      "topic": "Pull-up resistor",
+      "text": "Arduino's user manual says `INPUT_PULLUP` uses a 10 kΩ resistor {user-manual}. u-blox gives 13 kΩ {ninab3-datasheet}. This page uses the module maker's figure."
+    },
+    {
+      "topic": "Name of the +5V pin",
+      "text": "The datasheet calls the pin VUSB {datasheet}, and the pinout prints +5V {pinout}. They are one pin. This page keeps the datasheet's name and the printed label."
+    },
+    {
+      "topic": "USB ID pin",
+      "text": "The datasheet says the USB socket's ID pin selects host or device {datasheet}. The schematic and the board file leave it unconnected {schematic} {pcb-layout}. This page follows the schematic."
+    },
+    {
+      "topic": "Processor name",
+      "text": "The datasheet's description says nRF52480 {datasheet-md}. The Tech Specs say nRF52840 {tech-specs}, as does this page."
+    },
+    {
+      "topic": "First version",
+      "text": "The first Nano 33 BLE Sense, ABX00031 and ABX00035, is end-of-life {rev1-page-data}. It had an LSM9DS1 motion sensor and an HTS221 humidity sensor {rev1-page-data} {rev1-datasheet-md}, and an MPM3610 regulator on its board file {rev1-cad-files}. Arduino's revision history lists the change to the BMI270 and BMM150, the HS3003 and the MP2322 {datasheet-md}, so sketches and libraries written for the first version name chips this board does not have. The first version's Tech Specs name an MP34DT05 microphone, while its datasheet and board file name the MP34DT06JTR {rev1-page-data} {rev1-datasheet-md} {rev1-cad-files}."
+    }
+  ],
+  "sources": [
+    {
+      "key": "hardware-page",
+      "label": "Nano 33 BLE Sense Rev2 hardware page",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/nano-33-ble-sense-rev2/",
+      "kind": "product-page"
+    },
+    {
+      "key": "tech-specs",
+      "label": "Nano 33 BLE Sense Rev2 Tech Specs (tech-specs.yml, the Tech Specs tab of the hardware page)",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/tech-specs.yml",
+      "kind": "product-page"
+    },
+    {
+      "key": "tech-specs-note",
+      "label": "Nano 33 BLE Sense Rev2 Tech Specs note, Please read: operating voltage",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/tech-specs.md",
+      "kind": "product-page"
+    },
+    {
+      "key": "features-md",
+      "label": "Nano 33 BLE Sense Rev2 product features (features.md)",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/features.md",
+      "kind": "product-page"
+    },
+    {
+      "key": "user-manual",
+      "label": "Nano 33 BLE Sense Rev2 user manual (cheat sheet)",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/tutorials/cheat-sheet/ble-cheat-sheet.md",
+      "kind": "user-guide"
+    },
+    {
+      "key": "tutorial-microphone",
+      "label": "Tutorial: Controlling the on-board RGB LED with the microphone (Rev2)",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/tutorials/microphone-sensor/microphone_sensor.md",
+      "kind": "user-guide"
+    },
+    {
+      "key": "datasheet",
+      "label": "Nano 33 BLE Sense Rev2 datasheet, ABX00069, revision 6",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00069-datasheet.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "datasheet-md",
+      "label": "Nano 33 BLE Sense Rev2 datasheet source (datasheet.md)",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/datasheet/datasheet.md",
+      "kind": "datasheet"
+    },
+    {
+      "key": "power-tree",
+      "label": "Nano 33 BLE Sense Rev2 power tree (datasheet section 2.7)",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/datasheet/assets/powerTree.svg",
+      "kind": "datasheet"
+    },
+    {
+      "key": "ninab3-datasheet",
+      "label": "u-blox NINA-B3 series data sheet, UBX-17052099 R15",
+      "publisher": "u-blox",
+      "url": "https://content.u-blox.com/sites/default/files/NINA-B3_DataSheet_UBX-17052099.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "apds9960-datasheet",
+      "label": "APDS-9960 proximity, ambient light, RGB and gesture sensor data sheet, AV02-4191EN",
+      "publisher": "Broadcom",
+      "url": "https://docs.broadcom.com/doc/AV02-4191EN",
+      "kind": "datasheet"
+    },
+    {
+      "key": "pinout",
+      "label": "Nano 33 BLE Sense Rev2 full pinout, ABX00069, last update 22 Dec 2022",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/pinouts/ABX00069-full-pinout.pdf",
+      "kind": "pinout"
+    },
+    {
+      "key": "schematic",
+      "label": "Nano 33 BLE Sense Rev2 schematic, ABX00069/70 V6.2",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/schematics/ABX00069-schematics.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "mechanical-drawing",
+      "label": "Nano 33 BLE Sense Rev2 board outline and mounting holes (datasheet section 5.1)",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense-rev2/datasheet/assets/outline.png",
+      "kind": "dimensions"
+    },
+    {
+      "key": "pcb-layout",
+      "label": "Nano 33 BLE Sense Rev2 CAD files: Altium board file NANO33BLE_SENSE.PcbDoc (ABX00069-cad-files.zip, under Downloads on the hardware page)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/hardware/nano-33-ble-sense-rev2/",
+      "kind": "dimensions"
+    },
+    {
+      "key": "ble-rev2-step",
+      "label": "Nano 33 BLE Rev2 3D model NANO33BLE.step (ABX00071-cad-files.zip), the same layout without the extra sensors",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-rev2/downloads/ABX00071-cad-files.zip",
+      "kind": "dimensions"
+    },
+    {
+      "key": "pins-arduino-h",
+      "label": "ArduinoCore-mbed, variants/ARDUINO_NANO33BLE/pins_arduino.h",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "variant-cpp",
+      "label": "ArduinoCore-mbed, variants/ARDUINO_NANO33BLE/variant.cpp",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/variants/ARDUINO_NANO33BLE/variant.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "boards-txt",
+      "label": "ArduinoCore-mbed, boards.txt",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "core-arduino-h",
+      "label": "ArduinoCore-mbed, cores/arduino/Arduino.h",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/cores/arduino/Arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "core-wiring-analog",
+      "label": "ArduinoCore-mbed, cores/arduino/wiring_analog.cpp",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/cores/arduino/wiring_analog.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "core-interrupts",
+      "label": "ArduinoCore-mbed, cores/arduino/Interrupts.cpp",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/cores/arduino/Interrupts.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "lib-pdm",
+      "label": "ArduinoCore-mbed, PDM library for nRF52 (PDM.cpp)",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-mbed/main/libraries/PDM/src/nrf52/PDM.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "lib-bmi270-bmm150",
+      "label": "Arduino_BMI270_BMM150 library, BMI270.cpp",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Arduino_BMI270_BMM150/master/src/BMI270.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "lib-bmi2-defs",
+      "label": "Arduino_BMI270_BMM150 library, BMI270 sensor API definitions (bmi2_defs.h)",
+      "publisher": "Arduino (bundles Bosch Sensortec code)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Arduino_BMI270_BMM150/master/src/utilities/BMI270-Sensor-API/bmi2_defs.h",
+      "kind": "code"
+    },
+    {
+      "key": "lib-bmm150-defs",
+      "label": "Arduino_BMI270_BMM150 library, BMM150 sensor API definitions (bmm150_defs.h)",
+      "publisher": "Arduino (bundles Bosch Sensortec code)",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Arduino_BMI270_BMM150/master/src/utilities/BMM150-Sensor-API/bmm150_defs.h",
+      "kind": "code"
+    },
+    {
+      "key": "lib-lps22hb",
+      "label": "Arduino_LPS22HB library, BARO.cpp",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Arduino_LPS22HB/master/src/BARO.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "lib-hs300x",
+      "label": "Arduino_HS300x library, HS300x.cpp",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Arduino_HS300x/master/src/HS300x.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "lib-apds9960",
+      "label": "Arduino_APDS9960 library, Arduino_APDS9960.cpp",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino-libraries/Arduino_APDS9960/master/src/Arduino_APDS9960.cpp",
+      "kind": "code"
+    },
+    {
+      "key": "ref-analogwrite",
+      "label": "Arduino language reference, analogWrite()",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/reference-en/master/Language/Functions/Analog%20IO/analogWrite.adoc",
+      "kind": "reference"
+    },
+    {
+      "key": "ref-attachinterrupt",
+      "label": "Arduino language reference, attachInterrupt()",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/reference-en/master/Language/Functions/External%20Interrupts/attachInterrupt.adoc",
+      "kind": "reference"
+    },
+    {
+      "key": "ref-analogreference",
+      "label": "Arduino language reference, analogReference()",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/reference-en/master/Language/Functions/Analog%20IO/analogReference.adoc",
+      "kind": "reference"
+    },
+    {
+      "key": "rev1-page-data",
+      "label": "Nano 33 BLE Sense (first version) page data, end-of-life",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/page-data/hardware/nano-33-ble-sense/page-data.json",
+      "kind": "product-page"
+    },
+    {
+      "key": "rev1-datasheet-md",
+      "label": "Nano 33 BLE Sense (first version) datasheet source",
+      "publisher": "Arduino",
+      "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-33-ble-sense/datasheet/datasheet.md",
+      "kind": "datasheet"
+    },
+    {
+      "key": "rev1-cad-files",
+      "label": "Nano 33 BLE Sense (first version) CAD files, ABX00031 (Eagle V4.0)",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/static/722e62484d39226aa5502d1beff58779/ABX00031-cad-files.zip",
+      "kind": "other"
+    }
+  ],
+  "checkedOn": "2026-11-25",
+  "modelNote": "Outline, pads and part positions are read from Arduino's Altium board file for this board, and part bodies and heights from the same board file and from the 3D model of the Nano 33 BLE Rev2, which shares the layout, with the site's position tools {pcb-layout} {ble-rev2-step}. The files are under Downloads on the hardware page {hardware-page}. This is the board without headers, ABX00069. ABX00070 is the same circuit board with pin headers fitted, so it can be mounted like a DIP chip {schematic} {datasheet}. The board colour is matched to Arduino's pinout picture. The board thickness of 1.6 mm is an estimate, as are the pad colour, the module's cover, the module's own board thickness and the depth of transistor Q1."
+}
