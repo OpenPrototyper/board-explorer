@@ -232,11 +232,18 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
     await expect(page.locator('#stage .part-status')).toHaveText('Micro-USB port selected');
     // The home page has no panel to show the part in, and its address does not change.
     expect(await page.evaluate(() => location.hash)).toBe('');
+    // With the labels off, the picked part's label still names it on the model, and it alone.
+    const shown = page.locator('#stage .bx-label.on');
+    await expect(shown).toHaveCount(1);
+    await expect(shown).toHaveAttribute('data-part', 'usb');
+    await expect(shown).toBeVisible();
+    await expect(labels).toHaveAttribute('aria-pressed', 'false');
 
     const corner = await page.locator('#stage canvas').boundingBox();
     await page.mouse.click(corner!.x + 24, corner!.y + 24);
     await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.selected())).toBeNull();
     await expect(page.locator('#stage .part-status')).toHaveText('');
+    await expect(shown).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 });

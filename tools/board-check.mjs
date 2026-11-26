@@ -1,6 +1,9 @@
 // npm run board:check -- <id>
 // Validates, builds, previews and saves screenshots into .board-check/<id>/. Exits non-zero on any failure,
-// console error or page that does not answer 200. One run at a time: every run builds into the same dist/.
+// console error, page that does not answer 200, or board page whose 3D model is not drawn. One run at a time: every
+// run builds into the same dist/.
+// Besides each page whole and its stage, it saves the stage in each view the 3D model offers (3D, Pinout and, where
+// the board has one, Underside) in the light theme at 1280 px and the dark theme at 390 px: model-<view>-<width>-<theme>.png.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -74,12 +77,18 @@ try {
     if (i > 100) throw new Error('preview server did not start');
     await new Promise((r) => setTimeout(r, 200));
   }
-  const browser = await chromium.launch();
+  // Software WebGL (SwiftShader), as the end-to-end tests draw the model, so it draws on a machine without a GPU.
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  // The stage's views, as its buttons name them (src/components/board/Stage.astro).
+  const VIEWS = [['3d', '3d'], ['top', 'pinout'], ['underside', 'underside']];
+  const modelShots = new Set(['light-1280', 'dark-390']);
   try {
     const pages = [['board', `/boards/${id}/`], ['datasheet', `/boards/${id}/datasheet/`]];
     for (const theme of ['light', 'dark']) {
       for (const width of [1280, 390]) {
-        const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme });
+        // Reduced motion for the views of the model: no idle turn, every camera move instant, so each is the view itself.
+        const shots = modelShots.has(`${theme}-${width}`);
+        const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, ...(shots ? { reducedMotion: 'reduce' } : {}) });
         await ctx.addInitScript((t) => {
           try { localStorage.setItem('bx-theme', t); } catch {}
         }, theme);
@@ -99,6 +108,23 @@ try {
           if (name === 'board') {
             const stage = page.locator('#stage');
             if (await stage.count()) await stage.screenshot({ path: resolve(out, `stage-${width}-${theme}.png`) });
+            if (shots && (await stage.count())) {
+              await stage.scrollIntoViewIfNeeded();
+              const drawn = await page.waitForSelector('#stage.has-3d', { timeout: 30_000 }).then(() => true, () => false);
+              if (!drawn) {
+                console.error(`${path} (${width}px, ${theme}): the 3D model was not drawn`);
+                failed = true;
+              }
+              for (const [view, file] of drawn ? VIEWS : []) {
+                const button = stage.locator(`.views [data-view="${view}"]`);
+                if (!(await button.count())) continue;
+                await button.click();
+                await page.mouse.move(0, 0); // off the stage, so no pin's pop-up opens over it
+                await page.waitForFunction((v) => document.getElementById('stage')?.dataset.view === v, view);
+                await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+                await stage.screenshot({ path: resolve(out, `model-${file}-${width}-${theme}.png`) });
+              }
+            }
           }
           for (const e of errors) {
             console.error(`console error on ${path} (${width}px, ${theme}): ${e}`);

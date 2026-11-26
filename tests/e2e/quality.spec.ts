@@ -47,7 +47,14 @@ for (const path of pages) {
       await page.emulateMedia({ colorScheme: scheme });
       const response = await page.goto(path);
       expect.soft(response?.status(), `${path} status`).toBe(200);
-      await page.waitForLoadState('networkidle');
+      // Loaded (the page's scripts have run), then the web fonts and two frames, so axe and the measures see the page
+      // as laid out. Not 'networkidle', which waits for half a second of quiet and times out on a busy machine.
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        const frame = () => new Promise((done) => requestAnimationFrame(done));
+        await frame();
+        await frame();
+      });
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect.soft(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`), `axe in ${scheme}`).toEqual([]);
       if (scheme === 'dark') continue;

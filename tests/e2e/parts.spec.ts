@@ -54,6 +54,9 @@ const tagAt = (page: Page, p: { x: number; y: number }) =>
   page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.tagName, [p.x, p.y]);
 
 const selected = (page: Page) => page.evaluate(() => window.__bxViewer!.test!.selected());
+/** Waits for two frames, so whatever the last change asked for has been drawn. */
+const frames = (page: Page): Promise<void> => page.evaluate(() => new Promise<void>((done) =>
+  requestAnimationFrame(() => requestAnimationFrame(() => done()))));
 const panel = (page: Page) => page.locator('#part-panel');
 const heading = (page: Page) => panel(page).getByRole('heading', { level: 2 });
 const hash = (page: Page) => page.evaluate(() => location.hash);
@@ -264,7 +267,17 @@ test.describe('with the model still', () => {
     });
     const q = await onModel(page, { part: 'usb' });
     expect(q.visible).toBe(true);
+    // A tap on the model, which is on screen, scrolls nothing: the stage is not asked to come into view.
+    await page.evaluate(() => {
+      const w = window as unknown as { reveals: number };
+      w.reveals = 0;
+      const stage = document.getElementById('stage')!;
+      const own = stage.scrollIntoView.bind(stage);
+      stage.scrollIntoView = (o?: boolean | ScrollIntoViewOptions) => { w.reveals++; own(o); };
+    });
     await page.mouse.click(q.x, q.y);
+    await frames(page);
+    expect(await page.evaluate(() => (window as unknown as { reveals: number }).reveals)).toBe(0);
     await page.locator('#parts button[data-part="usb"]').click();
     await expect(heading(page)).toBeFocused();
     expect(await page.evaluate(() => (window as unknown as { picks: number }).picks)).toBe(0);

@@ -70,12 +70,15 @@ export function initStage3d(root: Document = document): void {
   });
   window.addEventListener('pageshow', (e) => {
     // Not after a fall back to the drawing (no `bx-3d`), which holds for the rest of the page view.
-    if (e.persisted && seen && !leave && html.classList.contains('bx-3d')) leave = mount(root, stage, host, model, kept);
+    if (e.persisted && seen && !leave && html.classList.contains('bx-3d')) leave = mount(root, stage, host, model, kept, true);
   });
 }
 
-/** Draws the model in the stage (once the viewer has loaded); returns what takes it down again. */
-function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: ViewerModel, kept: Kept): () => void {
+/**
+ * Draws the model in the stage (once the viewer has loaded); returns what takes it down again. `again`: the page is
+ * back from the back/forward cache, and the model comes back as it was left, a picked part already in view.
+ */
+function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: ViewerModel, kept: Kept, again = false): () => void {
   const views = [...stage.querySelectorAll<HTMLButtonElement>('.views [data-view]')];
   const labels = stage.querySelector<HTMLButtonElement>('[data-labels]');
   const hint = stage.querySelector<HTMLElement>('.hint');
@@ -208,7 +211,8 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
       stage.classList.add('has-3d');
       stage.dataset.view = '3d';
       stage.style.setProperty('--bx-move', `${MOVE_MS}ms`);
-      viewer = mountViewer(host, model, themeOf(root), events, { testHooks: testing });
+      // With no panel, the picked part's label is what names it on screen, Labels on or off.
+      viewer = mountViewer(host, model, themeOf(root), events, { testHooks: testing, keepSelectedLabel: panelless });
     } catch (e) {
       console.warn('The 3D model could not be drawn; the stage shows the flat pinout drawing instead.', e);
       fallBack();
@@ -276,12 +280,26 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
     // Keyboard: the drawing's pills stay the tab stop in 3D and Underside; a pill's pop-up points at its pin on the model.
     anchorPillsTo((id) => (stage.dataset.view === 'top' ? null : onModel(id, true)), placing);
 
-    // A part selected (src/scripts/parts.ts), before the model was drawn too, such as by the page's address.
+    // In full screen the part's panel is a card over the canvas's foot (src/scripts/fullscreen.ts): the viewer frames
+    // a picked part in the view above it.
+    const card = root.getElementById('part-panel');
+    const cover = (): number => {
+      const scene = host.parentElement;
+      if (!card || card.hidden || !scene?.contains(card)) return 0;
+      const h = host.getBoundingClientRect();
+      const c = card.getBoundingClientRect();
+      if (c.width === 0 || c.right <= h.left || c.left >= h.right) return 0;
+      return Math.max(0, h.bottom - Math.max(c.top, h.top));
+    };
+    // A part selected (src/scripts/parts.ts), before the model was drawn too, such as by the page's address. The
+    // panel is shown by then.
     root.addEventListener('bx:part', (e) => {
+      viewer?.setCover(cover());
       viewer?.selectPart((e as CustomEvent<{ part: string | null }>).detail.part);
     }, { signal: off.signal });
     const chosen = panelless ? kept.part : stage.dataset.selectedPart;
-    if (chosen) viewer?.selectPart(chosen);
+    viewer?.setCover(cover());
+    if (chosen) viewer?.selectPart(chosen, { instant: again });
     followPop(); // a pop-up already open on a pill now points at the model
     // Ctrl or Cmd + wheel zooms the model, moving the pins out from under an open pop-up.
     host.addEventListener('wheel', (e) => {
@@ -292,13 +310,16 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
     // while the visitor has not picked a theme.
     const theme = new MutationObserver(() => viewer?.setTheme(themeOf(root)));
     theme.observe(root.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    // The canvas's box changes with the stage, whatever moved it (the page's layout, full screen, a phone's toolbar).
-    // The camera refits to it, so an open pop-up is placed again.
+    // The canvas's box changes with the stage, whatever moved it (the page's layout, full screen, a phone's toolbar),
+    // and so may the card over it. The camera refits to them, so an open pop-up is placed again.
     const size = new ResizeObserver(() => {
+      viewer?.setCover(cover());
       viewer?.resize();
       followPop();
     });
     size.observe(host);
+    // The card's own size, as it comes and goes or its text changes.
+    if (card) size.observe(card);
     watchers = [theme, size];
   }
 }

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /** Specs that draw the 3D model: they run only in the `webgl` project. */
-const WEBGL_NAMES = ['viewer', 'stage3d', 'parts'];
+const WEBGL_NAMES = ['viewer', 'stage3d', 'parts', 'every-board'];
 const WEBGL_SPECS = WEBGL_NAMES.map((n) => `**/${n}.spec.ts`);
 /**
  * Specs of the page without WebGL that also hold tests of the model, tagged `@webgl`: the tagged tests run in `webgl`
@@ -18,6 +18,10 @@ const NO_WEBGL = { args: ['--disable-3d-apis'] };
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  // Every test on its own, spread over the workers: a file's tests need not wait for each other (every-board.spec
+  // holds one test per board). Six of this machine's eight cores; the software renderer of the 3D tests is the load.
+  fullyParallel: true,
+  workers: 6,
   use: { baseURL: 'http://127.0.0.1:4321' },
   webServer: {
     // The fixture boards (tests/fixtures/boards) and the dev viewer page are built only here, never in a normal build.

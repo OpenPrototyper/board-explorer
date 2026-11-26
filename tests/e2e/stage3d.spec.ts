@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type CDPSession, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Browser, type BrowserType, type CDPSession, type Locator, type Page } from '@playwright/test';
 import type { ViewerHandle } from '../../src/viewer/index';
 
 /*
@@ -207,7 +207,9 @@ test('Labels turns the part labels off and on; clicking a label counts as the fi
   await expect(button).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => labels.count()).toBeGreaterThan(0);
   await expect(page.locator('#stage .hint')).toBeVisible();
-  await labels.first().click();
+  // The idle turn carries the label along, so it never holds still for Playwright's click on a busy machine: the
+  // click is sent to it directly.
+  await labels.first().dispatchEvent('click');
   await expect(page.locator('#stage .hint')).toBeHidden();
 });
 
@@ -304,14 +306,27 @@ test.describe('leaving the page', () => {
     expect(errors).toEqual([]);
   });
 
-  test('with the back/forward cache on, leaving frees the model, and coming back mounts a fresh one in the view it was left in', async ({ playwright, baseURL }) => {
-    // Playwright switches the browser's back/forward cache off, for every test, and its headless shell has none; this
-    // test starts full Chromium (new headless) with the cache on, so Back restores the page as it was left.
+  /**
+   * Playwright switches the browser's back/forward cache off, for every test, and its headless shell has none; these
+   * tests start full Chromium (new headless) with the cache on, so Back restores the page as it was left. A machine
+   * that installed only the headless shell has no full Chromium: the test is skipped there, saying why.
+   */
+  async function cachingBrowser(playwright: { chromium: BrowserType }): Promise<Browser | null> {
     const browser = await playwright.chromium.launch({
       channel: 'chromium',
       args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
       ignoreDefaultArgs: ['--disable-back-forward-cache'],
+    }).catch((e: Error) => {
+      if (!/executable doesn't exist|playwright install/i.test(e.message)) throw e;
+      return null;
     });
+    test.skip(!browser, 'Needs full Chromium, which has a back/forward cache (the headless shell has none): run `npx playwright install chromium`.');
+    return browser;
+  }
+
+  test('with the back/forward cache on, leaving frees the model, and coming back mounts a fresh one in the view it was left in', async ({ playwright, baseURL }) => {
+    const browser = await cachingBrowser(playwright);
+    if (!browser) return;
     try {
       const page = await (await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 } })).newPage();
       // Full Chromium asks for /favicon.ico, which the site has not got; the headless shell never asks.
@@ -339,6 +354,34 @@ test.describe('leaving the page', () => {
       await view(page, '3D');
       await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.render().triangles)).toBeGreaterThan(0);
       expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  });
+
+  test('with the back/forward cache on, a part picked before leaving is in view at once when the page comes back', async ({ playwright, baseURL }) => {
+    const browser = await cachingBrowser(playwright);
+    if (!browser) return;
+    try {
+      const page = await (await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 } })).newPage();
+      await page.goto(`${url}?bxtest=1`);
+      await opened(page);
+      const overview = await page.evaluate(() => window.__bxViewer!.test!.distance());
+      await page.locator('#parts button[data-part="usb"]').click();
+      await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.selected())).toBe('usb');
+      await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping())).toBe(false);
+      await page.evaluate(() => { (window as unknown as { left: unknown }).left = window.__bxViewer; });
+      await page.getByRole('link', { name: 'View generated datasheet' }).click();
+      await expect(page).toHaveURL(/\/datasheet\/$/);
+      await page.goBack({ waitUntil: 'commit' });
+      // Read in the first frame the fresh viewer is there: it is at the part already, close in. A flight would
+      // start at the overview's distance and ease away from it.
+      const now = await (await page.waitForFunction(() => {
+        const v = window.__bxViewer;
+        return v && v !== (window as unknown as { left: unknown }).left ? { part: v.test!.selected(), distance: v.test!.distance() } : null;
+      }, null, { polling: 'raf' })).jsonValue();
+      expect(now?.part).toBe('usb');
+      expect(now!.distance).toBeLessThan(overview * 0.8);
     } finally {
       await browser.close();
     }

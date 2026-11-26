@@ -23,11 +23,19 @@ export interface ViewerHandle {
   setFocus(pinIds: string[] | null): void;
   /** A highlight ring on that pin. */
   setHoverPin(pinId: string | null): void;
-  /** Glow, fly to it, ring its pins; null clears and returns to the overview. */
-  selectPart(partId: string | null): void;
+  /** Glow, fly to it, ring its pins; null clears and returns to the overview. `instant`: be there at once, no flight. */
+  selectPart(partId: string | null, opts?: { instant?: boolean }): void;
   setLabels(on: boolean): void;
   setTheme(theme: Theme): void;
-  /** Where a pin or part is drawn, in CSS pixels inside the canvas; `visible` when it faces the camera, unhidden, on screen. */
+  /**
+   * How many CSS px at the foot of the canvas something on the page covers (the part's card in full screen, 0 when
+   * nothing does). A selected part is framed in the view above it.
+   */
+  setCover(px: number): void;
+  /**
+   * Where a pin or part is drawn, in CSS pixels inside the canvas; `visible` when it faces the camera, unhidden, on
+   * screen. A part's point is one where a tap lands on it (it is `visible` only if there is such a point).
+   */
   project(id: { pin: string } | { part: string }): { x: number; y: number; visible: boolean } | null;
   resize(): void;
   /**
@@ -75,6 +83,13 @@ export interface ViewerTest {
   viewers(): number;
   /** How many of them have a frame asked for: their render loop is running. */
   loops(): number;
+  /**
+   * Draws a frame now and reads it back: the share of the canvas's pixels that differ from the stage colour. A blank
+   * canvas (nothing drawn, or the camera lost, as a fit gone NaN leaves it) gives 0.
+   */
+  drawn(): number;
+  /** What a tap at this canvas point (CSS px) would land on. */
+  hit(x: number, y: number): Hit;
 }
 
 export interface ViewerEvents {
@@ -104,11 +119,12 @@ const LIT_SCALE = 1.6;
 /** The viewers of this page that are mounted and not yet disposed, each with whether its loop runs (test hooks). */
 const live = new Set<() => boolean>();
 
-type Opts = { reducedMotion?: boolean; testHooks?: boolean };
+type Opts = { reducedMotion?: boolean; testHooks?: boolean; keepSelectedLabel?: boolean };
 
 /**
  * `reducedMotion`: no idle turn, no glide after a drag, every camera move instant. Given, it stays as given; left out,
- * it follows the page's `prefers-reduced-motion` and changes when that does.
+ * it follows the page's `prefers-reduced-motion` and changes when that does. `keepSelectedLabel`: the selected part's
+ * label shows while the labels are off (a page with no panel to name the part).
  *
  * A throw while mounting leaves nothing behind: whatever was already made (the canvas, the renderer and its WebGL
  * context, the labels, the listeners and observers, a frame asked for) is undone before the throw is passed on.
@@ -213,6 +229,10 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
   let atGoal = true;
   /** The distance the current goal needs for a direction. */
   let fit: (phi: number, theta: number) => number = () => sphere.radius * 3;
+  /** While a part is selected: the pose that shows it, from the camera's angle `from`. */
+  let framing: ((from: Pose) => Pose) | null = null;
+  /** How many CSS px at the canvas's foot the page covers (setCover). */
+  let cover = 0;
   let interacted = false;
   let selected: string | null = null;
   let hoverPin: string | null = null;
@@ -285,8 +305,11 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
     return { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height, front: v.z > -1 && v.z < 1 };
   }
 
+  /** The one label that shows with the labels off: the selected part's, where the page asked for that. */
+  const kept = () => (opts.keepSelectedLabel ? selected : null);
+
   function placeLabels() {
-    if (!labelsOn) return;
+    if (!labelsOn && kept() === null) return;
     const up = above();
     labels.place((id) => {
       const part = a.parts.get(id)!;
@@ -422,36 +445,52 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
     return side(p.top) === above() ? p.top : side(far) === above() ? far : p.top;
   }
 
-  /** Whether something other than `own` (the board, a part) stands between the camera and a point. */
-  function hidden(point: THREE.Vector3, own: THREE.Object3D | null): boolean {
+  /** Whether something (the board, a part) stands between the camera and a point. */
+  function hidden(point: THREE.Vector3): boolean {
     const dir = point.clone().sub(camera.position);
     const dist = dir.length();
     raycaster.set(camera.position, dir.normalize());
     raycaster.near = 0;
     raycaster.far = dist - 0.2;
-    const blockers = a.pickables.filter((o) => o.visible && !(own && isUnder(o, own)));
+    const blockers = a.pickables.filter((o) => o.visible);
     const hit = raycaster.intersectObjects(blockers, false).length > 0;
     raycaster.far = Infinity;
     return hit;
   }
 
+  /**
+   * Whether a tap at this canvas point lands on the part: the first thing along its ray is the part, there and a
+   * pixel and a half to each side (a pointer's position is rounded, and a point on a part's very edge is no target).
+   */
+  function lands(s: { x: number; y: number }, partId: string): boolean {
+    return [[0, 0], [1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5]].every(([dx, dy]) => {
+      const hit = hitAt(s.x + dx!, s.y + dy!);
+      return !!hit && 'part' in hit && hit.part === partId;
+    });
+  }
+
   function project(id: { pin: string } | { part: string }) {
     camera.updateMatrixWorld();
     fitClipping(camera, sphere);
-    let anchor: THREE.Vector3 | null;
-    let own: THREE.Object3D | null = null;
-    if ('pin' in id) anchor = pinAnchor(id.pin);
-    else {
-      const part = a.parts.get(id.part);
-      if (!part) return null;
-      anchor = (above() ? part.top ?? part.bottom : part.bottom ?? part.top)!;
-      own = part.group;
+    const inside = (s: { x: number; y: number; front: boolean }) => s.front && s.x >= 0 && s.x <= width && s.y >= 0 && s.y <= height;
+    if ('pin' in id) {
+      const anchor = pinAnchor(id.pin);
+      if (!anchor) return null;
+      const s = toCanvas(anchor);
+      const facing = (anchor.y > -t / 2) === above();
+      return { x: s.x, y: s.y, visible: facing && inside(s) && !hidden(anchor) };
     }
-    if (!anchor) return null;
-    const s = toCanvas(anchor);
-    const facing = (anchor.y > -t / 2) === above();
-    const inside = s.front && s.x >= 0 && s.x <= width && s.y >= 0 && s.y <= height;
-    return { x: s.x, y: s.y, visible: facing && inside && !hidden(anchor, own) };
+    // A part: the first of its spots on the camera's side where a tap would land on it, else the first spot.
+    const part = a.parts.get(id.part);
+    if (!part) return null;
+    const up = above() ? part.top !== null : part.bottom === null;
+    const spots = up ? part.spots.top : part.spots.bottom;
+    for (const p of up === above() ? spots : []) {
+      const s = toCanvas(p);
+      if (inside(s) && lands(s, part.id)) return { x: s.x, y: s.y, visible: true };
+    }
+    const s = toCanvas(spots[0] ?? (up ? part.top : part.bottom)!);
+    return { x: s.x, y: s.y, visible: false };
   }
 
   const pinPoint = (id: string) => {
@@ -569,12 +608,26 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
   };
   undo.push(() => density?.removeEventListener('change', onDensity));
 
+  /** The camera to its goal's distance for the canvas now (and, for a part, its framing): a resize or a cover changed. */
+  function refit() {
+    if (!atGoal) return;
+    if (framing) {
+      if (flight) flight.to = framing(flight.to);
+      else place(framing(poseOf(camera, controls.target)));
+    } else if (flight) flight.to.radius = fit(flight.to.phi, flight.to.theta);
+    else {
+      const p = poseOf(camera, controls.target);
+      place({ ...p, radius: fit(p.phi, p.theta) });
+    }
+  }
+
   /* ---------- the handle ---------- */
 
   const handle: ViewerHandle = {
     setView(v, o) {
       view = v;
       atGoal = true;
+      framing = null;
       fit = fitView(v);
       moveTo(viewPose(v), o?.instant ?? false);
     },
@@ -600,30 +653,32 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
       refreshRings();
       invalidate();
     },
-    selectPart(partId) {
+    selectPart(partId, o) {
       const part = partId ? a.parts.get(partId) : undefined;
       setGlow(selected, false);
       selected = part ? part.id : null;
       setGlow(selected, true);
       labels.setSelected(selected);
+      labels.setVisible(labelsOn, kept());
+      if (kept()) labels.measure();
       refreshRings();
       atGoal = true;
       if (part) {
         const below = part.top ? (part.bottom ? !above() : false) : true;
         const box = (below ? part.faces.bottom : part.faces.top)!;
-        const max = viewPose('3d').radius;
-        fit = (phi, theta) => partPose(box, { target: centre, radius: 0, phi, theta }, below, camera.aspect, controls.minDistance, max).radius;
-        moveTo(partPose(box, poseOf(camera, controls.target), below, camera.aspect, controls.minDistance, max), false);
+        framing = (from) => partPose(box, from, below, camera.aspect, controls.minDistance, viewPose('3d').radius, cover / height);
+        moveTo(framing(poseOf(camera, controls.target)), o?.instant ?? false);
       } else {
+        framing = null;
         view = '3d';
         fit = fitView('3d');
-        moveTo(viewPose('3d'), false);
+        moveTo(viewPose('3d'), o?.instant ?? false);
       }
     },
     setLabels(on) {
       labelsOn = on;
-      labels.setVisible(on);
-      if (on) labels.measure();
+      labels.setVisible(on, kept());
+      if (on || kept()) labels.measure();
       invalidate();
     },
     setTheme(th) {
@@ -642,14 +697,14 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       controls.maxDistance = Math.max(sphere.radius * 8, 1.5 * viewPose('3d').radius, 1.5 * viewPose('top').radius);
-      if (atGoal) {
-        if (flight) flight.to.radius = fit(flight.to.phi, flight.to.theta);
-        else {
-          const p = poseOf(camera, controls.target);
-          place({ ...p, radius: fit(p.phi, p.theta) });
-        }
-      }
+      refit();
       labels.measure();
+      invalidate();
+    },
+    setCover(px) {
+      if (Math.abs(px - cover) < 0.5) return;
+      cover = Math.max(0, px);
+      refit();
       invalidate();
     },
     interact,
@@ -687,6 +742,21 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
         selected: () => selected,
         viewers: () => live.size,
         loops: () => [...live].filter((running) => running()).length,
+        hit: (x, y) => hitAt(x, y),
+        drawn: () => {
+          draw();
+          // Read in the same task as the draw: the drawing buffer is not kept after the frame is shown.
+          const gl = renderer.getContext();
+          const w = gl.drawingBufferWidth;
+          const h = gl.drawingBufferHeight;
+          const px = new Uint8Array(w * h * 4);
+          gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          const bg = new THREE.Color().copy(scene.background as THREE.Color).getRGB(new THREE.Color(), THREE.SRGBColorSpace);
+          const [r, g, b] = [bg.r * 255, bg.g * 255, bg.b * 255];
+          let n = 0;
+          for (let i = 0; i < px.length; i += 4) if (Math.abs(px[i]! - r) + Math.abs(px[i + 1]! - g) + Math.abs(px[i + 2]! - b) > 24) n++;
+          return n / (w * h);
+        },
       } satisfies ViewerTest,
     });
   }
@@ -696,10 +766,4 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
   place(viewPose('3d'));
   draw();
   return handle;
-}
-
-/** Whether `o` is `root` or inside it. */
-function isUnder(o: THREE.Object3D, root: THREE.Object3D): boolean {
-  for (let x: THREE.Object3D | null = o; x; x = x.parent) if (x === root) return true;
-  return false;
 }

@@ -97,7 +97,8 @@ export interface PartLabels {
    */
   place(at: (partId: string) => { x: number; y: number; show: boolean } | null, width: number, height: number, pins?: Rect[]): void;
   setSelected(partId: string | null): void;
-  setVisible(on: boolean): void;
+  /** All labels on or off; off, `keep` names one that still shows (the selected part's, on a page with no panel). */
+  setVisible(on: boolean, keep?: string | null): void;
   setTheme(theme: Theme): void;
   dispose(): void;
 }
@@ -171,16 +172,20 @@ export function makeLabels(host: HTMLElement, parts: { id: string; name: string 
   }
   host.append(root);
   let selected: string | null = null;
+  let on = true;
+  let keep: string | null = null;
 
   const labels: PartLabels = {
     measure() {
+      if (root.hidden) return; // a hidden label measures 0: keep what was measured while shown
       for (const it of items) {
         it.w = it.el.offsetWidth;
         it.h = it.el.offsetHeight;
       }
     },
     place(at, width, height, pins = []) {
-      const ranked = [...items].sort((a, b) => (a.id === selected ? -1 : 0) - (b.id === selected ? -1 : 0) || a.order - b.order);
+      const ranked = [...items].sort((a, b) => (a.id === selected ? -1 : 0) - (b.id === selected ? -1 : 0) || a.order - b.order)
+        .filter((it) => on || it.id === keep);
       const spots = ranked.map((it) => {
         const p = at(it.id);
         return { x: p?.x ?? 0, y: p?.y ?? 0, w: it.w, h: it.h, show: !!p?.show };
@@ -200,8 +205,11 @@ export function makeLabels(host: HTMLElement, parts: { id: string; name: string 
       selected = partId;
       for (const it of items) it.el.classList.toggle('sel', it.id === partId);
     },
-    setVisible(on) {
-      root.hidden = !on;
+    setVisible(all, one = null) {
+      on = all;
+      keep = one;
+      root.hidden = !on && keep === null;
+      if (!on) for (const it of items) if (it.id !== keep) it.el.classList.remove('on');
     },
     setTheme(t) {
       root.style.setProperty('--bx-label-bg', t.stage);

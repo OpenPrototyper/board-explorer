@@ -214,6 +214,20 @@ describe('picking', () => {
     expect(pick(ray(new THREE.Vector3(p.x, 50, p.z), down), a.pickables)).toEqual({ pin: 'io23' });
   });
 
+  it('on fine-pitch pads, whose targets overlap, a ray through a pad\'s middle hits that pad', () => {
+    // The Teensy 4.0's memory-card pads underneath, 1 mm apart: each target is 2 mm long, so neighbours overlap and a
+    // ray meets two at the same distance. Slightly off the middle, either way, still names the pad under it.
+    const model = viewerModel(loadBoardFrom('boards/teensy-4-0'));
+    const t = assemble(model, materials(model));
+    t.root.updateMatrixWorld(true);
+    for (const p of model.headers.find((h) => h.id === 'sd-pads')!.pins) {
+      for (const dz of [-0.2, -0.05, 0, 0.05, 0.2]) {
+        expect(pick(ray(new THREE.Vector3(p.x, -50, p.z + dz), up), t.pickables), `${p.id} ${dz}`).toEqual({ pin: p.id });
+      }
+    }
+    disposeTree(t.root);
+  });
+
   it('hits a part from its side of the board, and the board blocks it from the other side', () => {
     const chip = a.parts.get('usb-bridge')!;
     const c = chip.box.getCenter(new THREE.Vector3());
@@ -333,6 +347,49 @@ describe('assemble', () => {
     expect(under.top).toBeNull();
     expect(under.bottom!.y).toBeCloseTo(under.box.min.y);
     expect(under.bottom!.y).toBeLessThan(-t);
+  });
+
+  it('puts a socket header\'s markers on top of the connector over them, where a tap from above lands on the pin', () => {
+    // The Raspberry Pi 5's battery socket (j5) under its JST shape, and the Feather ESP32-S3's STEMMA QT pins at the face
+    // of their box: a marker on the board there was under the connector, out of sight and out of reach.
+    for (const [id, header, part] of [['raspberry-pi-5', 'j5', 'bat-socket'], ['feather-esp32-s3', 'conn1', 'stemma-qt']] as const) {
+      const model = viewerModel(loadBoardFrom(`boards/${id}`));
+      const a = assemble(model, materials(model));
+      const top = a.parts.get(part)!.box.max.y;
+      const ray = new THREE.Raycaster();
+      const pins = model.headers.find((h) => h.id === header)!.pins;
+      const ids = pins.map((p) => p.id);
+      for (const p of pins) {
+        const view = a.pins.get(p.id)!;
+        expect(view.marker.getWorldPosition(new THREE.Vector3()).y, `${id} ${p.id}: marker`).toBeGreaterThan(top);
+        expect(view.top.y, `${id} ${p.id}: pop-up point`).toBeGreaterThan(top);
+        // A tap from above lands on a pin of the socket, not on the connector over it. (Fine-pitch targets are wider
+        // than the pitch and overlap, so straight down on a pin can land on its neighbour.)
+        ray.set(new THREE.Vector3(p.x, 50, p.z), new THREE.Vector3(0, -1, 0));
+        const hit = pick(ray, a.pickables);
+        expect(hit && 'pin' in hit && ids.includes(hit.pin), `${id} ${p.id}: tap lands on ${JSON.stringify(hit)}`).toBe(true);
+      }
+      disposeTree(a.root);
+    }
+  });
+
+  it('gives each part spots on itself to tap, the middle of its shapes first: a row of LEDs is tapped on an LED', () => {
+    for (const board of loadBoards()) {
+      const model = viewerModel(board);
+      const a = assemble(model, materials(model));
+      for (const part of a.parts.values()) {
+        for (const face of ['top', 'bottom'] as const) {
+          const spots = part.spots[face];
+          expect(spots.length > 0, `${board.id} ${part.id} ${face}`).toBe(part.faces[face] !== null);
+          // The first spot is the middle of a shape, inside that shape's footprint.
+          const first = spots[0];
+          if (!first) continue;
+          const boxes = part.group.children.filter((h) => h.userData.face === face).map((h) => new THREE.Box3().setFromObject(h));
+          expect(boxes.some((b) => first.x >= b.min.x && first.x <= b.max.x && first.z >= b.min.z && first.z <= b.max.z), `${board.id} ${part.id}`).toBe(true);
+        }
+      }
+      disposeTree(a.root);
+    }
   });
 
   it('measures the whole model', () => {

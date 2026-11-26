@@ -93,10 +93,13 @@ export function initParts(root: Document = document): void {
   const select = (id: string | null, opts: { reveal?: boolean; focus?: boolean; from?: HTMLElement | null } = {}): void => {
     const next = id !== null && templates.has(id) ? id : null;
     // The part already shown, or nothing to clear (a tap on the board): the camera, the panel, the address and the
-    // status line stay as they are. A button that asked for the part still gets it on screen and focused.
+    // status line stay as they are. A button that asked for the part still gets it on screen and focused; a tap on
+    // the model, which is on screen already, moves nothing.
     if (next === current) {
-      if (next && opts.reveal !== false) reveal();
-      if (next && opts.focus) body.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+      if (next && opts.focus) {
+        if (opts.reveal !== false) reveal();
+        body.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+      }
       return;
     }
     const hadFocus = panel.contains(root.activeElement);

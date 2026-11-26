@@ -2,10 +2,12 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { ViewerModel } from '../lib/viewer-model';
 import { buildBoard } from './board-mesh';
-import { buildHeaders, type PinView } from './headers';
+import { corners } from './camera';
+import { buildHeaders, markerRadius, type PinView } from './headers';
 import type { Materials, Theme } from './materials';
 import { placeShape } from './place';
 import { BUILDERS } from './shapes';
+import { PROUD } from './shapes/common';
 
 /*
  * The assembled model (board, headers, parts) and the stage it is drawn on (renderer, environment, lights).
@@ -24,6 +26,12 @@ export interface PartView {
   /** Where its label points: the middle of the top of its top-face shapes, and of the bottom of its underside ones. */
   top: THREE.Vector3 | null;
   bottom: THREE.Vector3 | null;
+  /**
+   * Points on the part, on each face, where a tap would land on it: the middle of each shape's top (bottom
+   * underneath), nearest the label's point first, then a grid over each shape's top. The label's own point can be
+   * bare board, as between the LEDs of a row, or behind a taller part.
+   */
+  spots: { top: THREE.Vector3[]; bottom: THREE.Vector3[] };
 }
 
 export interface Assembly {
@@ -46,9 +54,6 @@ export interface Assembly {
 
 const isMesh = (o: THREE.Object3D): o is THREE.Mesh => (o as THREE.Mesh).isMesh === true;
 
-function corners(b: THREE.Box3): THREE.Vector3[] {
-  return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
-}
 const listOf = (m: THREE.Material | THREE.Material[]) => (Array.isArray(m) ? m : [m]);
 
 /**
@@ -108,25 +113,38 @@ export function assemble(model: ViewerModel, m: Materials): Assembly {
     groups.push({ id: part.id, group, glow });
   }
   root.updateMatrixWorld(true);
+  liftSockets(model, pins, groups.flatMap((g) => g.group.children));
 
   const parts = new Map<string, PartView>();
+  const mid = (b: THREE.Box3, y: number) => {
+    const c = b.getCenter(new THREE.Vector3());
+    return new THREE.Vector3(c.x, y, c.z);
+  };
   for (const { id, group, glow } of groups) {
     const faces: PartView['faces'] = { top: null, bottom: null };
+    const shapes: Record<'top' | 'bottom', THREE.Box3[]> = { top: [], bottom: [] };
     for (const holder of group.children) {
       const face = holder.userData.face as 'top' | 'bottom';
-      faces[face] = (faces[face] ?? new THREE.Box3()).union(new THREE.Box3().setFromObject(holder));
+      const b = new THREE.Box3().setFromObject(holder);
+      if (!b.isEmpty()) shapes[face].push(b);
+      faces[face] = (faces[face] ?? new THREE.Box3()).union(b);
     }
     const box = new THREE.Box3();
     if (faces.top) box.union(faces.top);
     if (faces.bottom) box.union(faces.bottom);
-    const mid = (b: THREE.Box3, y: number) => {
-      const c = b.getCenter(new THREE.Vector3());
-      return new THREE.Vector3(c.x, y, c.z);
+    const top = faces.top ? mid(faces.top, faces.top.max.y) : null;
+    const bottom = faces.bottom ? mid(faces.bottom, faces.bottom.min.y) : null;
+    const spotsOn = (list: THREE.Box3[], label: THREE.Vector3 | null, up: boolean): THREE.Vector3[] => {
+      if (!label) return [];
+      const y = (b: THREE.Box3) => (up ? b.max.y : b.min.y);
+      const middles = list.map((b) => mid(b, y(b))).sort((p, q) => p.distanceTo(label) - q.distanceTo(label));
+      const grid = list.flatMap((b) => [0.2, 0.5, 0.8].flatMap((u) => [0.2, 0.5, 0.8].map((v) =>
+        new THREE.Vector3(b.min.x + u * (b.max.x - b.min.x), y(b), b.min.z + v * (b.max.z - b.min.z)))));
+      return [...middles, ...grid];
     };
     parts.set(id, {
-      id, group, glow, box, faces,
-      top: faces.top ? mid(faces.top, faces.top.max.y) : null,
-      bottom: faces.bottom ? mid(faces.bottom, faces.bottom.min.y) : null,
+      id, group, glow, box, faces, top, bottom,
+      spots: { top: spotsOn(shapes.top, top, true), bottom: spotsOn(shapes.bottom, bottom, false) },
     });
   }
   const partMeshes: THREE.Mesh[] = [];
@@ -137,6 +155,44 @@ export function assemble(model: ViewerModel, m: Materials): Assembly {
   const hull = [boardGroup, ...headers.children.filter((h) => h.name.startsWith('header:')), ...[...pins.values()].map((p) => p.marker),
     ...groups.flatMap((g) => g.group.children)].map((o) => new THREE.Box3().setFromObject(o)).filter((b) => !b.isEmpty()).flatMap(corners);
   return { root, board, parts, pins, pickables, box: new THREE.Box3().setFromObject(root), hull };
+}
+
+/**
+ * A socket header draws nothing: its part's shape is the connector, standing over the pins (headers.ts puts their
+ * markers on the board face, under it). Each pin's marker, ring, pick target and pop-up point go up to the top of the
+ * shape over it (its bottom, underneath), the highest surface a person sees for that pin, so it can be seen and
+ * pointed at. A shape whose footprint the marker reaches into counts as over it. A pin no shape covers stays on the
+ * board face.
+ */
+function liftSockets(model: ViewerModel, pins: Map<string, PinView>, holders: THREE.Object3D[]): void {
+  const boxes = holders.map((h) => ({ face: h.userData.face as 'top' | 'bottom', box: new THREE.Box3().setFromObject(h) }));
+  for (const h of model.headers) {
+    if (h.style !== 'socket') continue;
+    const down = h.face === 'bottom';
+    const r = markerRadius(h);
+    for (const p of h.pins) {
+      const view = pins.get(p.id);
+      const over = boxes.filter((b) => b.face === h.face && !b.box.isEmpty() &&
+        p.x > b.box.min.x - r && p.x < b.box.max.x + r && p.z > b.box.min.z - r && p.z < b.box.max.z + r);
+      if (!view || over.length === 0) continue;
+      // How far the shapes stand off the face, outward.
+      const rise = down ? -Math.min(...over.map((b) => b.box.min.y)) - model.size.t : Math.max(...over.map((b) => b.box.max.y));
+      const at = (height: number) => (down ? -model.size.t - height : height);
+      view.marker.position.y = at(rise + PROUD);
+      view.ring.position.y = at(rise + 2 * PROUD);
+      view.top.y = at(rise + PROUD);
+      // The target reaches from the face to just past the marker.
+      const t = view.target as THREE.Mesh;
+      t.geometry.computeBoundingBox();
+      const tall = t.geometry.boundingBox!.max.y - t.geometry.boundingBox!.min.y;
+      const want = rise + PROUD + 0.6;
+      t.scale.y = want / tall;
+      t.position.y = at(want / 2);
+      view.marker.updateMatrixWorld(true);
+      view.ring.updateMatrixWorld(true);
+      t.updateMatrixWorld(true);
+    }
+  }
 }
 
 /**

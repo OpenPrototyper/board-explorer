@@ -304,6 +304,39 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
         expect(await page.locator('[inert]').count()).toBe(0);
         expect(errors).toEqual([]);
       });
+
+      /** The part is in the middle of the canvas above the card: across, and between the canvas's top and the card's. */
+      async function framedAboveCard(page: Page, part: string): Promise<void> {
+        const panel = page.locator('#part-panel');
+        await expect(panel).toBeVisible();
+        await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping())).toBe(false);
+        await frames(page);
+        const card = await box(panel);
+        const canvas = await box(page.locator('#stage canvas'));
+        const p = await partAt(page, part);
+        const open = card.y - canvas.y;
+        expect(open, 'room above the card').toBeGreaterThan(100);
+        expect(Math.abs(p.y - (canvas.y + open / 2)), `${part} in the middle of the room above the card, up and down`).toBeLessThan(0.12 * open);
+        expect(Math.abs(p.x - (canvas.x + canvas.width / 2)), `${part} in the middle, across`).toBeLessThan(0.1 * canvas.width);
+      }
+
+      test('in full screen a part picked on the model is framed in the middle of the room above the card', async ({ page, isMobile }) => {
+        await page.goto(`${url}?bxtest=1`);
+        await opened(page);
+        await labelsOff(page);
+        await goFull(page);
+        const p = await partAt(page, 'usb');
+        if (isMobile) await page.touchscreen.tap(p.x, p.y); else await page.mouse.click(p.x, p.y);
+        await framedAboveCard(page, 'usb');
+      });
+
+      test('in full screen a part opened from the page\'s address is framed above the card too, with reduced motion', async ({ page }) => {
+        await page.goto(`${url}?bxtest=1#part-usb`);
+        await opened(page);
+        await expect.poll(() => selected(page)).toBe('usb');
+        await goFull(page);
+        await framedAboveCard(page, 'usb');
+      });
     });
   }
 
@@ -333,6 +366,7 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
   });
 
   test('five theme changes and five trips in and out of full screen leave one canvas, one viewer and one render loop', async ({ page }) => {
+    test.slow(); // ten trips with the model turning, each redrawn full screen in software rendering
     const errors = errorsOf(page);
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
