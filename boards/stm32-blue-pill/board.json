@@ -1,0 +1,656 @@
+{
+  "id": "stm32-blue-pill",
+  "name": "STM32 Blue Pill",
+  "maker": "community",
+  "provenance": "community",
+  "provenanceNote": "This page follows the STM32F103C8T6 core board schematic published by VCC-GND {vccgnd-schematic}. Check these on the board in your hand: how BOOT0 is set, with a 2 × 3 jumper block as here or with a BOOT0 button as on VCC-GND's V1.1 {vccgnd-docs} {vccgnd-photo-v11}; the 3.3 V regulator, an RT9193-33 on the schematic but a TX6211B on STM32-base's sample board {stm32base-board}; and the USB D+ resistor R10, 4.7 kΩ on the schematic but 10 kΩ on some boards, says the STM32duino wiki {stm32duino-wiki}.",
+  "families": ["stm32"],
+  "kind": "mcu",
+  "variant": "VCC-GND STM32F103C8T6 core board, V1.0 layout of the 2016-01-26 schematic (BOOT jumpers, RT9193-33 regulator)",
+  "summary": "A small board built around ST's STM32F103C8T6, an Arm Cortex-M3 microcontroller that runs at up to 72 MHz. {vccgnd-schematic} {stm32f103-datasheet} Its micro-USB socket powers it, and its data lines go to the chip's own USB pins, with no USB-to-serial chip between. {vccgnd-schematic} New code goes in through the SWD header, the chip's debug port, using a debug probe (a tool that loads code through that port), or through PA9 and PA10 using the chip's built-in serial bootloader, a program inside the chip that takes new code over those pins. {core-boards-txt} {st-rm0008} {st-an2606} {stm32f103-datasheet}",
+  "aliases": ["Blue Pill", "BluePill F103C8", "STM32F103C8T6 core board", "STM32F103C8T6核心板", "STM32F103C8 board"],
+  "facts": [
+    { "label": "3.3 V logic", "src": ["stm32f103-datasheet", "vccgnd-schematic"] },
+    { "label": "Arm Cortex-M3, 72 MHz", "src": ["stm32f103-datasheet"] },
+    { "label": "64 KB flash, 20 KB RAM", "src": ["stm32f103-datasheet"] },
+    { "label": "Micro-USB", "src": ["vccgnd-schematic"] },
+    { "label": "40 pins and a 4-pin SWD header", "src": ["vccgnd-schematic"] }
+  ],
+  "cardFacts": ["3.3 V logic", "Arm Cortex-M3, 72 MHz", "Fits a breadboard"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [],
+    "shape": ["breadboard"],
+    "core": "Arm Cortex-M3",
+    "armCortex": true,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B4F8F", "silk": "#E9EDF5", "pad": "#C3CBD8" },
+  "size": { "x": 53.282, "z": 22.386, "t": 1.6 },
+  "outline": { "type": "rounded-rect", "radius": 0 },
+  "headers": [
+    {
+      "id": "p4",
+      "label": "P4",
+      "title": "Left side, header P4",
+      "axis": "x",
+      "origin": { "x": 24.098, "z": 7.746 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "male-down",
+      "pins": [
+        { "id": "vcc3v3-p4-1", "name": "VCC3V3", "printed": "3.3", "type": "P", "category": "power", "note": "3.3 V from the board's regulator. {vccgnd-schematic}", "sharedWith": ["regulator", "power-led", "user-led"], "src": ["vccgnd-schematic", "vccgnd-photo-v10"] },
+        { "id": "gnd-p4-2", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["vccgnd-schematic", "vccgnd-photo-v10"] },
+        {
+          "id": "5v", "name": "5V", "type": "P", "category": "power",
+          "warning": { "level": "careful", "text": "Joined straight to the USB socket's 5 V with no diode, so a supply here must never be connected while USB is plugged in. {vccgnd-schematic} {stm32base-board} {stm32duino-wiki}" },
+          "note": "It feeds the 3.3 V regulator, so keep it at or below 5.5 V, the top of the regulator's recommended range. Its absolute maximum, 6 V, is not a working value. {vccgnd-schematic} {rt9193-datasheet}",
+          "sharedWith": ["usb", "regulator", "r10"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "rt9193-datasheet", "stm32base-board", "stm32duino-wiki"]
+        },
+        {
+          "id": "pb9", "name": "PB9", "printed": "B9", "code": "PB9", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "I2C1 SDA" }, { "bus": "can", "role": "Transmit", "signal": "CAN TX" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["TIM4_CH4", "I2C1_SDA", "CANTX"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb8", "name": "PB8", "printed": "B8", "code": "PB8", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "I2C1 SCL" }, { "bus": "can", "role": "Receive", "signal": "CAN RX" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["TIM4_CH3", "I2C1_SCL", "CANRX"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb7", "name": "PB7", "printed": "B7", "code": "PB7", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }, { "bus": "serial", "role": "Receive", "signal": "USART1 RX" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["I2C1_SDA", "TIM4_CH2", "USART1_RX"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb6", "name": "PB6", "printed": "B6", "code": "PB6", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }, { "bus": "serial", "role": "Transmit", "signal": "USART1 TX" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["I2C1_SCL", "TIM4_CH1", "USART1_TX"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb5", "name": "PB5", "printed": "B5", "code": "PB5", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "SPI1 MOSI" }],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["I2C1_SMBAl", "TIM3_CH2", "SPI1_MOSI"],
+          "warning": { "level": "careful", "text": "Unlike the pins around it, not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb4", "name": "PB4", "printed": "B4", "code": "PB4", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "SPI1 MISO" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["JNTRST", "TIM3_CH1", "SPI1_MISO"],
+          "note": "After each reset it starts as a pin of the chip's JTAG debug port, held high by a resistor inside the chip. The core frees it the first time your sketch uses it. {stm32f103-datasheet} {st-rm0008} {core-pinaf-f1} {core-pinmap}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins", "st-rm0008", "core-pinaf-f1", "core-pinmap"]
+        },
+        {
+          "id": "pb3", "name": "PB3", "printed": "B3", "code": "PB3", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SPI1 SCK" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["JTDO", "TIM2_CH2", "TRACESWO", "SPI1_SCK"],
+          "note": "After each reset it starts as a pin of the chip's JTAG debug port. The core frees it the first time your sketch uses it. {stm32f103-datasheet} {st-rm0008} {core-pinaf-f1} {core-pinmap}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins", "st-rm0008", "core-pinaf-f1", "core-pinmap"]
+        },
+        {
+          "id": "pa15", "name": "PA15", "printed": "A15", "code": "PA15", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Chip select", "signal": "SPI1 SS" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["JTDI", "TIM2_CH1_ETR", "SPI1_NSS"],
+          "note": "After each reset it starts as a pin of the chip's JTAG debug port, held high by a resistor inside the chip. The core frees it the first time your sketch uses it. {stm32f103-datasheet} {st-rm0008} {core-pinaf-f1} {core-pinmap}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins", "st-rm0008", "core-pinaf-f1", "core-pinmap"]
+        },
+        {
+          "id": "pa12", "name": "PA12", "printed": "A12", "code": "PA12", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "usb", "role": "D+", "signal": "USB D+", "default": true }, { "bus": "can", "role": "Transmit", "signal": "CAN TX" }],
+          "tags": [{ "id": "5v-tolerant" }],
+          "functions": ["USART1_RTS", "CANTX", "USBDP", "TIM1_ETR"],
+          "warning": { "level": "careful", "text": "Wired to the USB socket's D+ line through 20 Ω and pulled up to 5V by R10 (4.7 kΩ), so with 5 V power and nothing attached it reads high. {vccgnd-schematic}" },
+          "sharedWith": ["usb", "r10"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa11", "name": "PA11", "printed": "A11", "code": "PA11", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "usb", "role": "D-", "signal": "USB D-", "default": true }, { "bus": "can", "role": "Receive", "signal": "CAN RX" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["USART1_CTS", "CANRX", "USBDM", "TIM1_CH4"],
+          "warning": { "level": "careful", "text": "Wired to the USB socket's D- line through 20 Ω. {vccgnd-schematic}" },
+          "sharedWith": ["usb"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa10", "name": "PA10", "printed": "A10", "code": "PA10", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "RX", "default": true }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["USART1_RX", "TIM1_CH3"],
+          "note": "Also the receive pin of ST's built-in serial bootloader. {st-an2606}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins", "st-an2606"]
+        },
+        {
+          "id": "pa9", "name": "PA9", "printed": "A9", "code": "PA9", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["USART1_TX", "TIM1_CH2"],
+          "note": "Also the send pin of ST's built-in serial bootloader. {st-an2606}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins", "st-an2606"]
+        },
+        {
+          "id": "pa8", "name": "PA8", "printed": "A8", "code": "PA8", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["USART1_CK", "TIM1_CH1", "MCO"],
+          "note": "Printed A8, but `A8` in code is PB0. Type `PA8` for this pin. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb15", "name": "PB15", "printed": "B15", "code": "PB15", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "SPI2 MOSI" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["SPI2_MOSI", "TIM1_CH3N"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb14", "name": "PB14", "printed": "B14", "code": "PB14", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "SPI2 MISO" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["SPI2_MISO", "USART3_RTS", "TIM1_CH2N"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb13", "name": "PB13", "printed": "B13", "code": "PB13", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SPI2 SCK" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["SPI2_SCK", "USART3_CTS", "TIM1_CH1N"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb12", "name": "PB12", "printed": "B12", "code": "PB12", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Chip select", "signal": "SPI2 SS" }],
+          "tags": [{ "id": "5v-tolerant" }],
+          "functions": ["SPI2_NSS", "I2C2_SMBAl", "USART3_CK", "TIM1_BKIN"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "label": "P3",
+      "title": "Right side, header P3",
+      "axis": "x",
+      "origin": { "x": 24.098, "z": -7.534 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "vbat", "name": "VBAT", "printed": "VB", "type": "P", "category": "power",
+          "functions": ["VBAT"],
+          "note": "The chip's backup supply input, 1.8 V to 3.6 V, joined to nothing else on the board. {stm32f103-datasheet} {vccgnd-schematic} With no backup battery, wire it to a 3.3 pin and fit a 100 nF ceramic capacitor from VB to G, as ST recommends. {st-rm0008} {stm32f103-datasheet}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "stm32f103-datasheet", "st-rm0008"]
+        },
+        {
+          "id": "pc13", "name": "PC13", "printed": "C13", "code": "PC13", "type": "I/O", "category": "digital",
+          "functions": ["TAMPER-RTC"],
+          "warning": { "level": "careful", "text": "Wired to the user LED, which lights when the pin is low, and the pin can only sink about 3 mA, never drive current out. {vccgnd-schematic} {stm32f103-datasheet}" },
+          "note": "This is `LED_BUILTIN`. Not 5 V tolerant. {core-variant-h} {stm32f103-datasheet}",
+          "sharedWith": ["user-led"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet"]
+        },
+        {
+          "id": "pc14", "name": "PC14", "printed": "C14", "code": "PC14", "type": "I/O", "category": "digital",
+          "functions": ["OSC32_IN"],
+          "warning": { "level": "careful", "text": "Wired to the 32.768 kHz crystal, and like PC13 it can only sink about 3 mA, never drive current out. {vccgnd-schematic} {stm32f103-datasheet}" },
+          "note": "Works as a pin only while the 32.768 kHz oscillator is off. Not 5 V tolerant. {st-rm0008} {stm32f103-datasheet}",
+          "sharedWith": ["rtc-crystal"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "st-rm0008"]
+        },
+        {
+          "id": "pc15", "name": "PC15", "printed": "C15", "code": "PC15", "type": "I/O", "category": "digital",
+          "functions": ["OSC32_OUT"],
+          "warning": { "level": "careful", "text": "Wired to the 32.768 kHz crystal, and like PC13 it can only sink about 3 mA, never drive current out. {vccgnd-schematic} {stm32f103-datasheet}" },
+          "note": "Works as a pin only while the 32.768 kHz oscillator is off. Not 5 V tolerant. {st-rm0008} {stm32f103-datasheet}",
+          "sharedWith": ["rtc-crystal"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "st-rm0008"]
+        },
+        {
+          "id": "pa0", "name": "PA0", "printed": "A0", "code": "PA0", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["WKUP", "USART2_CTS", "ADC12_IN0", "TIM2_CH1_ETR"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A0` in code too. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa1", "name": "PA1", "printed": "A1", "code": "PA1", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["USART2_RTS", "ADC12_IN1", "TIM2_CH2"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A1` in code too. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa2", "name": "PA2", "printed": "A2", "code": "PA2", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "USART2 TX" }],
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["USART2_TX", "ADC12_IN2", "TIM2_CH3"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A2` in code too. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa3", "name": "PA3", "printed": "A3", "code": "PA3", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "USART2 RX" }],
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["USART2_RX", "ADC12_IN3", "TIM2_CH4"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A3` in code too. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa4", "name": "PA4", "printed": "A4", "code": "PA4", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Chip select", "signal": "SS", "default": true }],
+          "tags": [{ "id": "analog-in" }],
+          "functions": ["SPI1_NSS", "USART2_CK", "ADC12_IN4"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A4` in code too. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa5", "name": "PA5", "printed": "A5", "code": "PA5", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "tags": [{ "id": "analog-in" }],
+          "functions": ["SPI1_SCK", "ADC12_IN5"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A5` in code too. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa6", "name": "PA6", "printed": "A6", "code": "PA6", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["SPI1_MISO", "ADC12_IN6", "TIM3_CH1", "TIM1_BKIN"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A6` in code too. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pa7", "name": "PA7", "printed": "A7", "code": "PA7", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["SPI1_MOSI", "ADC12_IN7", "TIM3_CH2", "TIM1_CH1N"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A7` in code too. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb0", "name": "PB0", "printed": "B0", "code": "PB0", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["ADC12_IN8", "TIM3_CH3", "TIM1_CH2N"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A8` in code, which is not the pin printed A8. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v11", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb1", "name": "PB1", "printed": "B1", "code": "PB1", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["ADC12_IN9", "TIM3_CH4", "TIM1_CH3N"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "`A9` in code, which is not the pin printed A9. {core-variant-h}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v11", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb10", "name": "PB10", "printed": "B10", "code": "PB10", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "I2C2 SCL" }, { "bus": "serial", "role": "Transmit", "signal": "USART3 TX" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["I2C2_SCL", "USART3_TX", "TIM2_CH3"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v11", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "pb11", "name": "PB11", "printed": "B11", "code": "PB11", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "I2C2 SDA" }, { "bus": "serial", "role": "Receive", "signal": "USART3 RX" }],
+          "tags": [{ "id": "pwm" }, { "id": "5v-tolerant" }],
+          "functions": ["I2C2_SDA", "USART3_RX", "TIM2_CH4"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v11", "core-variant-h", "stm32f103-datasheet", "core-peripheral-pins"]
+        },
+        {
+          "id": "nrst", "name": "NRST", "printed": "R", "type": "I/O", "category": "control",
+          "functions": ["NRST"],
+          "warning": { "level": "careful", "text": "Not 5 V tolerant: keep it at or below 3.6 V, because more than 4.0 V can damage the chip for good. {stm32f103-datasheet}" },
+          "note": "Pull low to reset. The RESET button, a 10 kΩ resistor that holds it at 3.3 V, and a 1 µF capacitor are on this pin. {vccgnd-schematic}",
+          "sharedWith": ["reset-button"],
+          "src": ["vccgnd-schematic", "vccgnd-photo-v10", "stm32f103-datasheet"]
+        },
+        { "id": "vcc3v3-p3-18", "name": "VCC3V3", "printed": "3.3", "type": "P", "category": "power", "note": "3.3 V from the board's regulator. {vccgnd-schematic}", "sharedWith": ["regulator", "power-led", "user-led"], "src": ["vccgnd-schematic", "vccgnd-photo-v10"] },
+        { "id": "gnd-p3-19", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["vccgnd-schematic", "vccgnd-photo-v10"] },
+        { "id": "gnd-p3-20", "name": "GND", "printed": "G", "type": "G", "category": "ground", "src": ["vccgnd-schematic", "vccgnd-photo-v10"] }
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "SWD",
+      "title": "SWD header P2, for a debug probe",
+      "axis": "z",
+      "origin": { "x": 20.412, "z": 3.896 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "male-side",
+      "pins": [
+        { "id": "vcc3v3-p2-1", "name": "VCC3V3", "type": "P", "category": "power", "note": "The board's 3.3 V supply, the same as the 3.3 pins. {vccgnd-schematic}", "sharedWith": ["regulator", "power-led", "user-led"], "src": ["vccgnd-schematic", "stm32duino-wiki-bottom-photo"] },
+        {
+          "id": "swdio", "name": "SWDIO", "printed": "DIO", "code": "PA13", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "debug", "role": "Data", "signal": "SWDIO", "default": true }],
+          "tags": [{ "id": "5v-tolerant" }],
+          "functions": ["JTMS", "SWDIO"],
+          "warning": { "level": "careful", "text": "Using `PA13` in a sketch turns SWD off, and the debug probe then has to connect while the board is held in reset. {core-pinaf-f1} {core-pinmap}" },
+          "note": "The chip's PA13, held high by a resistor inside the chip after reset. {stm32f103-datasheet} {st-rm0008}",
+          "src": ["vccgnd-schematic", "vccgnd-photo-v11", "stm32f103-datasheet", "core-variant-h", "core-pinaf-f1", "core-pinmap", "st-rm0008"]
+        },
+        {
+          "id": "swdclk", "name": "SWDCLK", "code": "PA14", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "debug", "role": "Clock", "signal": "SWCLK", "default": true }],
+          "tags": [{ "id": "5v-tolerant" }],
+          "functions": ["JTCK", "SWCLK"],
+          "warning": { "level": "careful", "text": "Using `PA14` in a sketch turns SWD off, and the debug probe then has to connect while the board is held in reset. {core-pinaf-f1} {core-pinmap}" },
+          "note": "The chip's PA14, held low by a resistor inside the chip after reset. {stm32f103-datasheet} {st-rm0008}",
+          "src": ["vccgnd-schematic", "stm32f103-datasheet", "core-variant-h", "core-pinaf-f1", "core-pinmap", "st-rm0008"]
+        },
+        { "id": "gnd-p2-4", "name": "GND", "type": "G", "category": "ground", "src": ["vccgnd-schematic", "vccgnd-photo-v11"] }
+      ]
+    }
+  ],
+  "pinIntro": "Names follow VCC-GND's schematic. Both long rows count from pin 1 at the SWD end, and the SWD header counts from pin 1 on the P4 side. {vccgnd-schematic} {vccgnd-photo-v11} The board prints names without the P, so PA0 is printed A0 and PC13 is printed C13. {vccgnd-photo-v10} {vccgnd-photo-v11} In code, type the full name, such as `PC13` or `PA0`: the STM32duino core defines one for every pin. {core-variant-h} {core-pins-digital} I2C, SPI and Serial pins are the core's defaults; the other pins listed for a bus are ones the core can also use. {core-variant-h} {core-peripheral-pins} Every PA, PB and PC pin can trigger an interrupt, but only one pin per number at a time: PA0 or PB0, not both. {stm32f103-datasheet} {st-rm0008} A pin tagged 5 V tolerant takes 5 V only while its internal pull-up and pull-down are off: resistors inside the chip that can hold a pin high or low. {stm32f103-datasheet}",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, and 15 pins cannot take 5 V",
+      "text": "The chip runs at 3.3 V. Pins tagged 5 V tolerant take up to 5.5 V, but only while their internal pull-up and pull-down, resistors inside the chip that can hold a pin high or low, are off {stm32f103-datasheet}. PA0 to PA7, PB0, PB1, PB5, PC13 to PC15 and R (NRST) are not 5 V tolerant: keep them at or below 3.6 V, the 3.3 V supply plus 0.3 V, because more than 4.0 V can damage the chip for good {stm32f103-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Signal pins",
+      "pins": ["pa0", "pa1", "pa2", "pa3", "pa4", "pa5", "pa6", "pa7", "pb0", "pb1", "pb5", "pc13", "pc14", "pc15", "nrst"]
+    },
+    {
+      "id": "one-supply",
+      "title": "Never feed the 5V pin while USB is plugged in",
+      "text": "The 5V pin is joined straight to the USB socket's 5 V, with no diode between them {vccgnd-schematic}, so power the board from USB or from the 5V pin, never both at once {stm32base-board} {stm32duino-wiki}. The 5V pin feeds the 3.3 V regulator: keep it at or below 5.5 V, the top of the regulator's recommended range, and never above 6 V, its absolute maximum {rt9193-datasheet}. Some boards carry another regulator {stm32base-board}, and its limits may be lower.",
+      "badge": "power",
+      "pins": ["5v"]
+    },
+    {
+      "id": "boot-jumpers",
+      "title": "BOOT0 on 0 runs your sketch",
+      "text": "The chip reads BOOT0 at every reset. On 0 it runs your sketch; on 1, with BOOT1 on 0, it starts ST's built-in serial bootloader instead, which takes new code on PA9 and PA10 {st-rm0008} {st-an2606}. Each BOOT jumper joins its pin to the 0 side (ground, toward the USB socket) or the 1 side (3.3 V) {vccgnd-schematic} {stm32duino-wiki-top-photo} {stm32duino-wiki-bottom-photo}. The board does not mark which row is BOOT0, so keep both on 0 to run your sketch {stm32duino-wiki-top-photo}.",
+      "badge": "control",
+      "pins": ["pa9", "pa10"]
+    },
+    {
+      "id": "pc13-led",
+      "title": "The user LED is on PC13 and lights when the pin is low",
+      "text": "The user LED runs from 3.3 V into PC13, so `digitalWrite(PC13, LOW)` turns it on {vccgnd-schematic}. PC13, PC14 and PC15 can sink only about 3 mA, must switch no faster than 2 MHz, and must never drive current out, for example into an LED {stm32f103-datasheet}. PC14 and PC15 also carry the 32.768 kHz crystal {vccgnd-schematic}.",
+      "badge": "careful",
+      "pins": ["pc13", "pc14", "pc15"]
+    },
+    {
+      "id": "native-usb",
+      "title": "The chip's own USB has the wrong D+ resistor",
+      "text": "The micro-USB data lines go to PA11 and PA12 through 20 Ω resistors {vccgnd-schematic}. USB 2.0 asks for 1.5 kΩ from D+ (PA12) to 3.0 to 3.6 V {stm32f103-datasheet}, but the schematic fits R10, 4.7 kΩ to 5V {vccgnd-schematic}, and the STM32duino wiki says some computers accept the wrong value {stm32duino-wiki}. USB serial is off until you set the core's USB support menu to CDC, the choice that runs `Serial` over USB, and the chip's built-in bootloader cannot take code over USB {core-boards-txt} {stm32f103-datasheet}.",
+      "badge": "careful",
+      "pins": ["pa11", "pa12"]
+    },
+    {
+      "id": "printed-names",
+      "title": "Printed A8 is not A8 in code",
+      "text": "The board prints port pins without the P: A8 is PA8 and B0 is PB0 {vccgnd-photo-v10} {vccgnd-photo-v11}. In code `A0` to `A7` are PA0 to PA7, but `A8` and `A9` are PB0 and PB1 {core-variant-h}. Type the full name, such as `PA8` or `PB0`, and there is no mix-up {core-pins-digital}.",
+      "badge": "note",
+      "pins": ["pa8", "pa9", "pa10", "pa11", "pa12", "pa15", "pb0", "pb1"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Supply on the 3.3 pins (STM32F103C8T6)", "min": "−0.3", "max": "4.0", "unit": "V", "src": ["stm32f103-datasheet"] },
+      { "parameter": "Voltage on a 5 V tolerant pin (STM32F103C8T6)", "min": "−0.3", "max": "VDD + 4.0", "unit": "V", "src": ["stm32f103-datasheet"], "note": "VDD is the chip's supply, the board's 3.3 V." },
+      { "parameter": "Voltage on any other pin (STM32F103C8T6)", "min": "−0.3", "max": "4.0", "unit": "V", "src": ["stm32f103-datasheet"] },
+      { "parameter": "Current into or out of one pin (STM32F103C8T6)", "max": "25", "unit": "mA", "src": ["stm32f103-datasheet"] },
+      { "parameter": "Total current into the supply pins, or out of the ground pins (STM32F103C8T6)", "max": "150", "unit": "mA", "src": ["stm32f103-datasheet"] },
+      { "parameter": "Supply on the 5V pin, the regulator's own maximum", "max": "6", "unit": "V", "src": ["rt9193-datasheet", "vccgnd-schematic"], "note": "The maximum of the RT9193 that the schematic names, not a working value {vccgnd-schematic} {rt9193-datasheet}. Some boards carry another regulator {stm32base-board}, and its maximum may be lower." }
+    ],
+    "recommended": [
+      { "parameter": "Supply on the 3.3 pins (STM32F103C8T6)", "min": "2.0", "max": "3.6", "unit": "V", "src": ["stm32f103-datasheet"], "note": "The chip's own range. Its USB needs at least 3.0 V. The board's regulator makes 3.3 V. {stm32f103-datasheet} {vccgnd-schematic}" },
+      { "parameter": "Supply on the 5V pin", "max": "5.5", "unit": "V", "src": ["rt9193-datasheet", "stm32base-board"], "note": "The RT9193's recommended input ends at 5.5 V. To give a full 3.3 V it needs more than 3.3 V in: at 300 mA its output sits up to 0.3 V below its input, its dropout voltage. {rt9193-datasheet} STM32-base's sample board, with a TX6211B, gives 3.6 V to 5.5 V. {stm32base-board}" },
+      { "parameter": "Voltage on a pin that is not 5 V tolerant (STM32F103C8T6)", "min": "−0.3", "max": "VDD + 0.3", "unit": "V", "src": ["stm32f103-datasheet"], "note": "VDD is the chip's supply, the board's 3.3 V." },
+      { "parameter": "Voltage on a 5 V tolerant pin (STM32F103C8T6)", "min": "−0.3", "max": "5.5", "unit": "V", "src": ["stm32f103-datasheet"], "note": "Only with the pin's internal pull-up and pull-down off. {stm32f103-datasheet}" },
+      { "parameter": "Backup supply on VB (STM32F103C8T6)", "min": "1.8", "max": "3.6", "unit": "V", "src": ["stm32f103-datasheet"] },
+      { "parameter": "Air temperature around the chip (STM32F103C8T6)", "min": "−40", "max": "85", "unit": "°C", "src": ["stm32f103-datasheet", "rt9193-datasheet"], "note": "For chips with the suffix 6, as on this board. The RT9193 regulator is rated −40 to 85 °C too. VCC-GND gives no figure for the board. {stm32f103-datasheet} {rt9193-datasheet}" }
+    ],
+    "drive": [
+      { "parameter": "Current a pin can sink or source", "max": "8", "unit": "mA", "src": ["stm32f103-datasheet"], "note": "Up to 20 mA if the pin's output voltage may sag further from 0 V or 3.3 V. Not on PC13 to PC15. {stm32f103-datasheet}" },
+      { "parameter": "The same, for PC13, PC14 and PC15", "max": "3", "unit": "mA", "src": ["stm32f103-datasheet"], "note": "Sink only: ST says these pins must not drive current out, for example into an LED. {stm32f103-datasheet}" },
+      { "parameter": "All pins together, plus the chip itself", "max": "150", "unit": "mA", "src": ["stm32f103-datasheet"] },
+      { "parameter": "Internal pull-up or pull-down resistor", "min": "30", "typ": "40", "max": "50", "unit": "kΩ", "src": ["stm32f103-datasheet"] },
+      { "parameter": "Current your circuit can draw from the 3.3 pins", "unit": "mA", "src": ["rt9193-datasheet", "vccgnd-schematic"], "note": "Not specified by VCC-GND. The RT9193 regulator gives up to 300 mA, and the chip and the LEDs use part of that. {rt9193-datasheet} {vccgnd-schematic} In SOT-23-5 the RT9193 is rated for 400 mW, the most power it may turn into heat at 25 °C. {rt9193-datasheet}" }
+    ],
+    "driveNote": "Ratings for the STM32F103C8T6 chip. {stm32f103-datasheet}",
+    "note": "These are the limits of the STM32F103C8T6 and of the RT9193 regulator that VCC-GND's schematic names. {vccgnd-schematic} Some boards carry another regulator {stm32base-board}, so the parts on your board may lower these limits. Power the board from USB or the 5V pin, never both at once. {stm32base-board} {stm32duino-wiki}"
+  },
+  "features": [
+    "Arm Cortex-M3 at up to 72 MHz; the Arduino core runs it at 72 MHz from the 8 MHz crystal {stm32f103-datasheet} {core-variant-cpp}",
+    "64 KB flash and 20 KB RAM {stm32f103-datasheet}",
+    "12-bit analog input on 10 pins: PA0 to PA7, PB0 and PB1 {stm32f103-datasheet} {core-peripheral-pins}",
+    "Two I2C, three serial ports, two SPI, CAN and full-speed USB on the chip {stm32f103-datasheet} {core-peripheral-pins}",
+    "40 header pins in two rows of 20 at 2.54 mm, rows about 15.3 mm apart, plus a 4-pin SWD header for a debug probe {vccgnd-schematic} {stm32base-board} {stm32duino-wiki-top-photo}",
+    "Micro-USB for power, and an RT9193-33 regulator that makes 3.3 V {vccgnd-schematic}",
+    "RESET button, BOOT jumpers, a power LED and a user LED on PC13 {vccgnd-schematic}",
+    "8 MHz and 32.768 kHz crystals {vccgnd-schematic}",
+    "Circuit board about 53.3 × 22.4 mm, measured from a photo {stm32duino-wiki-top-photo}"
+  ],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "STM32F103C8T6 microcontroller",
+      "partNumber": "STM32F103C8T6",
+      "summary": "ST's STM32F103C8T6, the chip that runs your sketch: an Arm Cortex-M3 at up to 72 MHz with 64 KB of flash and 20 KB of RAM. {vccgnd-schematic} {stm32f103-datasheet}",
+      "body": [
+        "Its name says what it is: C for 48 pins, 8 for 64 KB of flash, T for an LQFP package (a flat square chip with legs on all four sides) and 6 for −40 to 85 °C. {stm32f103-datasheet}",
+        "ST lists it as active and in volume production. {st-product-page}",
+        "On the board it sits turned 45 degrees to the edges. The drawing shows it square. {vccgnd-photo-v10} {vccgnd-photo-v11}"
+      ],
+      "facts": [
+        ["Core", "Arm Cortex-M3, up to 72 MHz {stm32f103-datasheet}"],
+        ["Clock on this board", "72 MHz from the 8 MHz crystal, as the Arduino core sets it {core-variant-cpp}"],
+        ["Memory", "64 KB flash, 20 KB RAM {stm32f103-datasheet}"],
+        ["Analog input", "12-bit, on 10 pins {stm32f103-datasheet} {core-peripheral-pins}"],
+        ["Package", "LQFP48, 7 × 7 mm body, 9 × 9 mm across the legs, 1.60 mm tall at most {stm32f103-datasheet}"]
+      ],
+      "shapes": [{ "kind": "chip-leaded", "x": 0.34, "z": 0.052, "w": 9.0, "d": 9.0, "h": 1.6, "rot": 180, "label": "STM32F103C8T6" }],
+      "src": ["vccgnd-schematic", "stm32f103-datasheet", "st-product-page", "core-variant-cpp", "core-peripheral-pins", "vccgnd-photo-v10", "vccgnd-photo-v11", "stm32duino-wiki-top-photo"]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "summary": "Power in, and the chip's own USB. Its 5 V goes straight to the 5V pin and the regulator, and its data lines go to PA11 and PA12. {vccgnd-schematic}",
+      "body": [
+        "There is no USB-to-serial chip on this board. {vccgnd-schematic} The Arduino core turns USB serial on only when its USB support menu is set to CDC, the choice that runs `Serial` over USB, and the chip's built-in bootloader cannot take code over USB. {core-boards-txt} {stm32f103-datasheet}",
+        "D+ is tied to 5V through R10, a 4.7 kΩ resistor, where USB 2.0 asks for 1.5 kΩ to 3.0 to 3.6 V. {vccgnd-schematic} {stm32f103-datasheet}"
+      ],
+      "facts": [["On the schematic", "U3, micro-USB with pins Vbus, D-, D+, ID and G, and no part number {vccgnd-schematic}"]],
+      "pins": ["5v", "pa11", "pa12"],
+      "shapes": [{ "kind": "usb-micro", "x": -23.936, "z": 0.166, "w": 6.316, "d": 7.469, "h": 2.6, "rot": 180, "label": "USB", "overhang": true }],
+      "src": ["vccgnd-schematic", "core-boards-txt", "stm32f103-datasheet", "stm32duino-wiki-top-photo"]
+    },
+    {
+      "id": "reset-button",
+      "name": "RESET button",
+      "summary": "Restarts your sketch. It pulls NRST to ground. {vccgnd-schematic}",
+      "facts": [["Printed", "RESET {vccgnd-photo-v10}"]],
+      "pins": ["nrst"],
+      "shapes": [{ "kind": "button", "x": -11.637, "z": 2.852, "w": 6.46, "d": 4.875, "h": 1.5, "label": "RESET" }],
+      "src": ["vccgnd-schematic", "vccgnd-photo-v10", "stm32duino-wiki-top-photo"]
+    },
+    {
+      "id": "boot-jumpers",
+      "name": "BOOT jumpers",
+      "summary": "Two jumpers that choose how the chip starts. With BOOT0 on 0 it runs your sketch. {vccgnd-schematic} {st-rm0008}",
+      "body": [
+        "Each row joins one BOOT pin, through 100 kΩ, to its 0 side (ground, toward the USB socket) or its 1 side (3.3 V, toward the chip). {vccgnd-schematic} {stm32duino-wiki-top-photo} {stm32duino-wiki-bottom-photo}",
+        "BOOT0 on 0 runs your sketch, whatever BOOT1 is. BOOT0 on 1 with BOOT1 on 0 starts ST's built-in serial bootloader, which takes new code on PA9 and PA10. {st-rm0008} {st-an2606}",
+        "The board does not mark which row is BOOT0. Moving one jumper to 1 is safe: if its row is BOOT0 the bootloader starts at the next reset, and if it is BOOT1 your sketch runs as before. {stm32duino-wiki-top-photo} {st-rm0008}",
+        "BOOT1 is the chip's PB2, which reaches no other pin on the board. {vccgnd-schematic} {stm32f103-datasheet}"
+      ],
+      "facts": [
+        ["On the schematic", "P1, a 3 × 2 header {vccgnd-schematic}"],
+        ["Printed", "0 on the USB side, 1 on the chip side {stm32duino-wiki-top-photo} {vccgnd-photo-v10}"]
+      ],
+      "shapes": [{ "kind": "box", "x": -11.762, "z": -2.541, "w": 7.62, "d": 5.08, "h": 8.5, "label": "BOOT" }],
+      "src": ["vccgnd-schematic", "st-rm0008", "st-an2606", "stm32f103-datasheet", "stm32duino-wiki-top-photo", "stm32duino-wiki-bottom-photo", "vccgnd-photo-v10"]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "RT9193-33",
+      "summary": "An RT9193-33 on the underside that makes the board's 3.3 V from USB or the 5V pin. {vccgnd-schematic} {stm32duino-wiki-bottom-photo} It is rated for 300 mA, and in SOT-23-5 for 400 mW of heat at 25 °C. {rt9193-datasheet}",
+      "body": [
+        "Keep its input at or below 5.5 V, the top of its recommended range. Its absolute maximum, 6 V, is not a working value. {rt9193-datasheet}",
+        "To give a full 3.3 V it needs more than 3.3 V in: at 300 mA its output sits up to 0.3 V below its input, its dropout voltage. {rt9193-datasheet}",
+        "In SOT-23-5 Richtek rates it for 400 mW, the most power it may turn into heat at 25 °C. {rt9193-datasheet}",
+        "Factories fit other regulators: STM32-base's sample board has a TX6211B. {stm32base-board}"
+      ],
+      "facts": [
+        ["On the schematic", "U1, RT9193-33 {vccgnd-schematic}"],
+        ["Output current", "300 mA {rt9193-datasheet}"],
+        ["Power rating", "400 mW at 25 °C in SOT-23-5 or TSOT-23-5 {rt9193-datasheet}"],
+        ["Package", "Five leads; the schematic names no package {vccgnd-schematic} {stm32duino-wiki-bottom-photo}"]
+      ],
+      "pins": ["5v", "vcc3v3-p4-1", "vcc3v3-p3-18", "vcc3v3-p2-1"],
+      "shapes": [{ "kind": "chip-soic", "face": "bottom", "x": -9.668, "z": 2.714, "w": 2.96, "d": 2.7, "h": 1.1, "rot": 270, "label": "Regulator" }],
+      "src": ["vccgnd-schematic", "rt9193-datasheet", "stm32base-board", "stm32duino-wiki-bottom-photo", "stm32base-photos"]
+    },
+    {
+      "id": "crystal",
+      "name": "8 MHz crystal",
+      "summary": "Sets the chip's main clock. The Arduino core multiplies its 8 MHz by 9 to run the chip at 72 MHz. {vccgnd-schematic} {core-variant-cpp}",
+      "facts": [["On the schematic", "Y2, 8 MHz {vccgnd-schematic}"]],
+      "shapes": [{ "kind": "crystal", "x": 9.234, "z": -0.025, "w": 4.806, "d": 10.685, "h": 3.5, "label": "8 MHz" }],
+      "src": ["vccgnd-schematic", "core-variant-cpp", "stm32duino-wiki-top-photo", "stm32duino-wiki-bottom-photo"]
+    },
+    {
+      "id": "rtc-crystal",
+      "name": "32.768 kHz crystal",
+      "summary": "A 32.768 kHz crystal on PC14 and PC15, the chip's low-speed oscillator pins. {vccgnd-schematic} {stm32f103-datasheet}",
+      "body": ["While that oscillator runs, PC14 and PC15 cannot be used as pins. {st-rm0008}"],
+      "facts": [["On the schematic", "Y3, 32.768K {vccgnd-schematic}"]],
+      "pins": ["pc14", "pc15"],
+      "shapes": [{ "kind": "crystal-smd", "x": 14.535, "z": 0.053, "w": 3.308, "d": 7.975, "h": 2.0 }],
+      "src": ["vccgnd-schematic", "stm32f103-datasheet", "st-rm0008", "stm32duino-wiki-top-photo"]
+    },
+    {
+      "id": "power-led",
+      "name": "Power LED",
+      "summary": "Lights whenever the board's 3.3 V supply is on. {vccgnd-schematic}",
+      "body": ["It runs from 3.3 V through 510 Ω. The board prints PWR beside it. {vccgnd-schematic} {stm32duino-wiki-top-photo}"],
+      "facts": [["On the schematic", "D1 {vccgnd-schematic}"]],
+      "shapes": [{ "kind": "led", "x": 18.464, "z": -3.553, "w": 1.34, "d": 1.91, "h": 0.8 }],
+      "src": ["vccgnd-schematic", "stm32duino-wiki-top-photo"]
+    },
+    {
+      "id": "user-led",
+      "name": "User LED",
+      "summary": "The LED your sketch can blink. It is on PC13 and lights when PC13 is low. {vccgnd-schematic}",
+      "body": [
+        "It runs from 3.3 V through 510 Ω into PC13. {vccgnd-schematic}",
+        "`LED_BUILTIN` is PC13 when the board menu is set to BluePill F103C8. {core-variant-h} {core-boards-txt}"
+      ],
+      "facts": [["On the schematic", "D2 {vccgnd-schematic}"], ["Printed", "PC13 {vccgnd-photo-v10}"]],
+      "pins": ["pc13"],
+      "tryIt": "`pinMode(PC13, OUTPUT); digitalWrite(PC13, LOW);` lights it.",
+      "shapes": [{ "kind": "led", "x": 18.43, "z": 3.816, "w": 1.34, "d": 1.91, "h": 0.8 }],
+      "src": ["vccgnd-schematic", "vccgnd-photo-v10", "core-variant-h", "core-boards-txt", "stm32duino-wiki-top-photo"]
+    },
+    {
+      "id": "r10",
+      "name": "USB D+ resistor R10",
+      "summary": "A 4.7 kΩ resistor on the underside that pulls PA12, the USB D+ line, up to 5V. {vccgnd-schematic} {stm32duino-wiki-bottom-photo}",
+      "body": [
+        "USB 2.0 asks for 1.5 kΩ from D+ to 3.0 to 3.6 V. {stm32f103-datasheet} The STM32duino wiki says some computers accept the wrong value. {stm32duino-wiki}",
+        "Boards ship with 4.7 kΩ or 10 kΩ here, says the STM32duino wiki. {stm32duino-wiki}"
+      ],
+      "facts": [["On the schematic", "R10, 4.7k, 0603 {vccgnd-schematic}"]],
+      "pins": ["pa12", "5v"],
+      "shapes": [{ "kind": "box", "face": "bottom", "x": 1.966, "z": 2.821, "w": 0.823, "d": 1.581, "h": 0.45 }],
+      "src": ["vccgnd-schematic", "stm32f103-datasheet", "stm32duino-wiki", "stm32duino-wiki-bottom-photo"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Board size",
+      "text": "The STM32duino wiki gives 53.0 × 22.5 mm {stm32duino-wiki} and STM32-base 23 × 53 mm {stm32base-board}. VCC-GND's forum thread listed a dimension drawing, but it was not archived {vccgnd-thread}. Measured on the wiki's top photo the board is 53.28 × 22.39 mm, and on its underside photo 53.34 × 22.48 mm {stm32duino-wiki-top-photo} {stm32duino-wiki-bottom-photo}. This page uses the top photo."
+    },
+    {
+      "topic": "Row spacing",
+      "text": "No document states how far apart the two long rows are. Measured with the 2.54 mm pin spacing as the ruler, they are 15.28 mm apart on the wiki's top photo and 15.25 mm on its underside photo {stm32duino-wiki-top-photo} {stm32duino-wiki-bottom-photo}, and 15.06 mm on VCC-GND's own top view of the V1.1 board, a smaller picture whose pin spacing changes across it, so it was not taken quite square on {vccgnd-photo-v11}. This page uses 15.28 mm, good to about 0.3 mm."
+    },
+    {
+      "topic": "Board versions",
+      "text": "VCC-GND offers separate files for a V1.0 and a V1.1 board {vccgnd-docs}. Its V1.0 photo shows the 2 × 3 BOOT jumper block and one RESET button, as the schematic draws them {vccgnd-photo-v10} {vccgnd-schematic}. Its V1.1 photo shows BOOT0 and RST buttons instead, no metal-can crystal, a five-lead part on the top side and a user LED printed LED, not PC13 {vccgnd-photo-v11}. No V1.1 schematic can be opened, so this page models V1.0 and does not say which pin drives the V1.1 user LED."
+    },
+    {
+      "topic": "USB D+ resistor",
+      "text": "VCC-GND's schematic fits R10, 4.7 kΩ from PA12 to 5V {vccgnd-schematic}. ST says D+ needs 1.5 kΩ to 3.0 to 3.6 V for USB 2.0 {stm32f103-datasheet}. The STM32duino wiki and STM32-base say boards ship with 10 kΩ or 4.7 kΩ {stm32duino-wiki} {stm32base-board}, and on the board in the wiki's underside photo R10 is marked 103 {stm32duino-wiki-bottom-photo}. That code means 10 followed by three zeros, 10 kΩ: R3 on the same board is marked 104 where the schematic has 100 kΩ {stm32duino-wiki-bottom-photo} {vccgnd-schematic}. This page shows the schematic's value."
+    },
+    {
+      "topic": "Regulator",
+      "text": "The schematic names an RT9193-33 {vccgnd-schematic}, and so does the STM32duino wiki {stm32duino-wiki}. STM32-base's sample board carries a TX6211B, for 3.6 V to 5.5 V in {stm32base-board}. This page gives the RT9193's limits and the chip's own, and a board with another regulator may have lower ones."
+    },
+    {
+      "topic": "LED_BUILTIN and the Black Pill",
+      "text": "The core's variant file is shared with the Black Pill. Its BluePill F103C8 and F103CB entries set `LED_BUILTIN` to PC13, and any other board using the file gets PB12 {core-variant-h}. Pick BluePill F103C8 in the board menu {core-boards-txt}."
+    },
+    {
+      "topic": "Current from PC13 to PC15",
+      "text": "ST's pin table says these pins sink about 3 mA and must not drive current out {stm32f103-datasheet}. Its section on output current says they can sink or source up to 3 mA {stm32f103-datasheet}. This page follows the pin table, the safer of the two: sink only."
+    },
+    {
+      "topic": "Flash size",
+      "text": "ST gives the STM32F103C8 64 KB of flash {stm32f103-datasheet} {st-product-page}. The Arduino core also offers a BluePill F103CB (or C8 with 128k) entry {core-boards-txt}, and the STM32duino wiki says virtually all the C8 chips it tested had 128 KB, though that is not guaranteed {stm32duino-wiki}. This page uses ST's 64 KB."
+    },
+    {
+      "topic": "USB ID pin",
+      "text": "The schematic ties the USB socket's ID pin to ground {vccgnd-schematic}. STM32-base lists it as not connected {stm32base-board}. This page follows the schematic."
+    },
+    {
+      "topic": "Names on the schematic",
+      "text": "On the schematic the chip's reset net is named RESET where P3 pin 17 says NRST, and the chip's SWD nets are SWIO and SWCLK where the SWD header says SWDIO and SWDCLK {vccgnd-schematic}. Each header name is the name of one chip pin in ST's pin table: NRST, PA13 (JTMS/SWDIO) and PA14 (JTCK/SWCLK) {stm32f103-datasheet}. STM32-base's tables agree {stm32base-board}. This page uses the header names."
+    }
+  ],
+  "sources": [
+    { "key": "vccgnd-thread", "label": "STM32F103C8T6核心板资料 (STM32F103C8T6 core board materials), VCC-GND forum thread 369, archived 2016-06-08", "publisher": "VCC-GND (源地工作室); copy kept by web.archive.org", "url": "https://web.archive.org/web/20160608083647/http://www.vcc-gnd.com/read.php?tid=369&fid=6", "kind": "product-page" },
+    { "key": "vccgnd-docs", "label": "STM32核心板资料 (STM32 core board materials), VCC-GND documentation page, archived 2022-05-11", "publisher": "VCC-GND (源地工作室 / 源地仪器); copy kept by web.archive.org", "url": "https://web.archive.org/web/20220511121629/http://www.vcc-gnd.com/rtd/html/STM32/quickref.html", "kind": "product-page" },
+    { "key": "st-product-page", "label": "STM32F103C8 product page", "publisher": "STMicroelectronics", "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html", "kind": "product-page" },
+    { "key": "stm32f103-datasheet", "label": "DS5319 Rev 20 (July 2025), STM32F103x8 STM32F103xB datasheet", "publisher": "STMicroelectronics", "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf", "kind": "datasheet" },
+    { "key": "rt9193-datasheet", "label": "RT9193 datasheet DS9193-18 (June 2022), 300mA, Ultra-Low Noise, Ultra-Fast CMOS LDO Regulator", "publisher": "Richtek Technology", "url": "https://www.richtek.com/assets/product_file/RT9193/DS9193-18.pdf", "kind": "datasheet" },
+    { "key": "st-rm0008", "label": "RM0008 Rev 21 (February 2021), STM32F101xx/102xx/103xx/105xx/107xx reference manual", "publisher": "STMicroelectronics", "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf", "kind": "reference" },
+    { "key": "st-an2606", "label": "AN2606 Rev 71 (November 2026), Introduction to system memory boot mode on STM32 MCUs", "publisher": "STMicroelectronics", "url": "https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf", "kind": "reference" },
+    { "key": "vccgnd-schematic", "label": "STM32F103C8T6核心板原理图 (STM32F103C8T6 core board schematic), 2016/1/26", "publisher": "VCC-GND, copy kept by STM32-base", "url": "https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F103C8T6-Blue_Pill.pdf", "kind": "schematic" },
+    { "key": "vccgnd-photo-v10", "label": "103C8V10.jpg, VCC-GND photo of the STM32F103C8T6 board V1.0 (angled view)", "publisher": "VCC-GND (源地工作室); copy kept by web.archive.org", "url": "https://web.archive.org/web/20220511121702im_/http://www.vcc-gnd.com/rtd/html/_images/103C8V10.jpg", "kind": "other" },
+    { "key": "vccgnd-photo-v11", "label": "103C8V1.1.jpg, VCC-GND photo of the STM32F103C8T6 board V1.1 (top view)", "publisher": "VCC-GND (源地工作室); copy kept by web.archive.org", "url": "https://web.archive.org/web/20220511121655im_/http://www.vcc-gnd.com/rtd/html/_images/103C8V1.1.jpg", "kind": "other" },
+    { "key": "core-variant-h", "label": "variant_PILL_F103Cx.h, STM32duino Arduino_Core_STM32", "publisher": "STMicroelectronics (stm32duino)", "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/0bac153da08281138042177087090a120abcc971/variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.h", "kind": "code" },
+    { "key": "core-variant-cpp", "label": "variant_PILL_F103Cx.cpp, STM32duino Arduino_Core_STM32", "publisher": "STMicroelectronics (stm32duino)", "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/0bac153da08281138042177087090a120abcc971/variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.cpp", "kind": "code" },
+    { "key": "core-peripheral-pins", "label": "PeripheralPins.c for F103C8T_F103CB(T-U), STM32duino Arduino_Core_STM32", "publisher": "STMicroelectronics (stm32duino)", "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/0bac153da08281138042177087090a120abcc971/variants/STM32F1xx/F103C8T_F103CB(T-U)/PeripheralPins.c", "kind": "code" },
+    { "key": "core-boards-txt", "label": "boards.txt, STM32duino Arduino_Core_STM32", "publisher": "STMicroelectronics (stm32duino)", "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/0bac153da08281138042177087090a120abcc971/boards.txt", "kind": "code" },
+    { "key": "core-pins-digital", "label": "cores/arduino/pins_arduino_digital.h, STM32duino Arduino_Core_STM32", "publisher": "STMicroelectronics (stm32duino)", "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/0bac153da08281138042177087090a120abcc971/cores/arduino/pins_arduino_digital.h", "kind": "code" },
+    { "key": "core-pinaf-f1", "label": "libraries/SrcWrapper/inc/PinAF_STM32F1.h, STM32duino Arduino_Core_STM32", "publisher": "STMicroelectronics (stm32duino)", "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/0bac153da08281138042177087090a120abcc971/libraries/SrcWrapper/inc/PinAF_STM32F1.h", "kind": "code" },
+    { "key": "core-pinmap", "label": "libraries/SrcWrapper/src/stm32/pinmap.c, STM32duino Arduino_Core_STM32", "publisher": "STMicroelectronics (stm32duino)", "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/0bac153da08281138042177087090a120abcc971/libraries/SrcWrapper/src/stm32/pinmap.c", "kind": "code" },
+    { "key": "stm32duino-wiki", "label": "Blue Pill, STM32duino wiki (archived 2019-05-27)", "publisher": "STM32duino community; copy kept by web.archive.org", "url": "https://web.archive.org/web/20190527040051/http://wiki.stm32duino.com:80/index.php?title=Blue_Pill", "kind": "reference" },
+    { "key": "stm32duino-wiki-top-photo", "label": "STM32_Blue_Pill_top.jpg, straight-on top photo on the STM32duino wiki Blue Pill page (archived 2019-03-17)", "publisher": "STM32duino community; copy kept by web.archive.org", "url": "https://web.archive.org/web/20190317142852im_/http://wiki.stm32duino.com/images/1/19/STM32_Blue_Pill_top.jpg", "kind": "reference" },
+    { "key": "stm32duino-wiki-bottom-photo", "label": "STM32_Blue_Pill_bottom.jpg (1400 px thumbnail), bottom photo on the STM32duino wiki Blue Pill page (archived 2019-03-16)", "publisher": "STM32duino community; copy kept by web.archive.org", "url": "https://web.archive.org/web/20190316201946im_/https://wiki.stm32duino.com/images/thumb/4/4b/STM32_Blue_Pill_bottom.jpg/1400px-STM32_Blue_Pill_bottom.jpg", "kind": "reference" },
+    { "key": "stm32base-board", "label": "STM32F103C8T6 - Blue Pill, STM32-base board page", "publisher": "STM32-base project", "url": "https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html", "kind": "reference" },
+    { "key": "stm32base-photos", "label": "STM32-base Blue Pill photos: top view (STM32F103C8T6_Blue_Pill-2.jpg) and bottom view (-3.jpg)", "publisher": "STM32-base project", "url": "https://stm32-base.org/assets/img/boards/STM32F103C8T6_Blue_Pill-2.jpg", "kind": "reference" }
+  ],
+  "checkedOn": "2026-11-25",
+  "modelNote": "This page models VCC-GND's STM32F103C8T6 core board as its schematic of 2016-01-26 draws it: the V1.0 layout, with BOOT jumpers and one RESET button. {vccgnd-schematic} {vccgnd-docs} VCC-GND's forum thread listed a board file and a dimension drawing, but neither was archived. {vccgnd-thread} So the outline, the header rows and every part position were measured from a straight-on photo of a board with this layout on the STM32duino wiki, with the 2.54 mm pin spacing as the ruler, and the regulator and R10 from the same board's underside photo. {stm32duino-wiki-top-photo} {stm32duino-wiki-bottom-photo} Positions are good to about 0.1 mm along the rows and 0.3 mm across them. The chip, turned 45 degrees on the board, is drawn square. The chip's height is ST's stated maximum. Every other part height, the regulator's included, and the 1.6 mm board thickness are estimates. VCC-GND's V1.1 and boards from other factories differ."
+}
