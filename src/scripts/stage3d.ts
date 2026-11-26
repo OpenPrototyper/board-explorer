@@ -226,10 +226,18 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
   function wire(was: View): void {
     // "Pinout" turns the camera to the top view and brings the drawing back over the canvas (base.css fades it in
     // once the camera is there); "3D" and "Underside" hide the drawing and turn the camera.
-    const show = (v: View, instant = false): void => {
+    const mark = (v: View): void => {
       stage.dataset.view = v;
       for (const b of views) b.setAttribute('aria-pressed', String(b.dataset.view === v));
+    };
+    const show = (v: View, instant = false): void => {
+      mark(v);
       viewer?.setView(v, { instant });
+    };
+    // A picked part may swing the camera to the other face: the buttons then name the view the camera is in.
+    const keepViewTrue = (): void => {
+      const now = viewer?.currentView();
+      if (now && stage.dataset.view !== now && stage.dataset.view !== 'top') mark(now);
     };
     for (const b of views) {
       const v = b.dataset.view;
@@ -294,12 +302,20 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
     // A part selected (src/scripts/parts.ts), before the model was drawn too, such as by the page's address. The
     // panel is shown by then.
     root.addEventListener('bx:part', (e) => {
+      const part = (e as CustomEvent<{ part: string | null }>).detail.part;
+      // The flat drawing hides the model: a part picked from Pinout turns the stage to 3D first.
+      if (part && stage.dataset.view === 'top') show('3d');
       viewer?.setCover(cover());
-      viewer?.selectPart((e as CustomEvent<{ part: string | null }>).detail.part);
+      viewer?.selectPart(part);
+      keepViewTrue();
     }, { signal: off.signal });
     const chosen = panelless ? kept.part : stage.dataset.selectedPart;
     viewer?.setCover(cover());
-    if (chosen) viewer?.selectPart(chosen, { instant: again });
+    if (chosen) {
+      if (stage.dataset.view === 'top') show('3d', true);
+      viewer?.selectPart(chosen, { instant: again });
+      keepViewTrue();
+    }
     followPop(); // a pop-up already open on a pill now points at the model
     // Ctrl or Cmd + wheel zooms the model, moving the pins out from under an open pop-up.
     host.addEventListener('wheel', (e) => {

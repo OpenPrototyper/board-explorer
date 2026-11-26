@@ -193,6 +193,19 @@ test('the ESP32 has no Underside button; a board with parts underneath has one',
   expect(await seen(page.locator('#stage svg .pill.pn').first())).toBe(false);
 });
 
+test('the render loop pauses while the stage is off screen and runs again when it is back', async ({ page }) => {
+  await page.goto(`${url}?bxtest=1`);
+  await opened(page);
+  const loops = () => page.evaluate(() => window.__bxViewer!.test!.loops());
+  await page.locator('#stage canvas').evaluate((c) => c.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(loops, { timeout: 15_000 }).toBe(1);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect(page.locator('#stage canvas')).not.toBeInViewport();
+  await expect.poll(loops, { timeout: 15_000 }).toBe(0);
+  await page.locator('#stage canvas').evaluate((c) => c.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(loops, { timeout: 15_000 }).toBe(1);
+});
+
 // With the model still: the idle turn would carry the label along, and Playwright clicks only what holds still.
 test.describe('with the model still, Labels', () => {
   test.use({ reducedMotion: 'reduce' });

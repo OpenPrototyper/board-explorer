@@ -25,6 +25,8 @@ export interface ViewerHandle {
   setHoverPin(pinId: string | null): void;
   /** Glow, fly to it, ring its pins; null clears and returns to the overview. `instant`: be there at once, no flight. */
   selectPart(partId: string | null, opts?: { instant?: boolean }): void;
+  /** The view the camera is in: a picked part on the top face, from Underside, turns it to '3d'. */
+  currentView(): View;
   setLabels(on: boolean): void;
   setTheme(theme: Theme): void;
   /**
@@ -666,6 +668,7 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
       if (part) {
         const below = part.top ? (part.bottom ? !above() : false) : true;
         const box = (below ? part.faces.bottom : part.faces.top)!;
+        if (view === 'underside' && !below) view = '3d';
         framing = (from) => partPose(box, from, below, camera.aspect, controls.minDistance, viewPose('3d').radius, cover / height);
         moveTo(framing(poseOf(camera, controls.target)), o?.instant ?? false);
       } else {
@@ -675,6 +678,7 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
         moveTo(viewPose('3d'), o?.instant ?? false);
       }
     },
+    currentView: () => view,
     setLabels(on) {
       labelsOn = on;
       labels.setVisible(on, kept());

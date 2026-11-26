@@ -159,6 +159,30 @@ test.describe('with the model still', () => {
     expect(await selected(page)).toBeNull();
   });
 
+  test('"Show on board" from Pinout turns the stage to 3D first, and the part is selected', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await pressed(page, 'Pinout').click();
+    await expect(page.locator('#stage')).toHaveAttribute('data-view', 'top');
+    await page.locator('#parts button[data-part="usb"]').click();
+    await expect(page.locator('#stage')).toHaveAttribute('data-view', '3d');
+    await expect(pressed(page, '3D')).toHaveAttribute('aria-pressed', 'true');
+    await expect(pressed(page, 'Pinout')).toHaveAttribute('aria-pressed', 'false');
+    expect(await selected(page)).toBe('usb');
+  });
+
+  test('a part picked from Underside that lies on the top face leaves the Underside button not pressed', async ({ page }) => {
+    await page.goto('/boards/zz-test-everything/?bxtest=1');
+    await opened(page);
+    await pressed(page, 'Underside').click();
+    await expect(pressed(page, 'Underside')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#parts button[data-part="fpga"]').click();
+    expect(await selected(page)).toBe('fpga');
+    await expect(pressed(page, 'Underside')).toHaveAttribute('aria-pressed', 'false');
+    await expect(pressed(page, '3D')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#stage')).toHaveAttribute('data-view', '3d');
+  });
+
   test('Back takes focus back to what picked the part: its "Show on board" button, or its label on the model', async ({ page }) => {
     await page.goto(`${url}?bxtest=1`);
     await opened(page);

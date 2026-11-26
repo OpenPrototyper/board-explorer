@@ -34,6 +34,9 @@ function nearEdge([x, z]: Pt, poly: Pt[]): boolean {
   });
 }
 
+/** The shape kinds that may be flat (h 0): a pad, and an antenna drawn as a printed trace. */
+const FLAT_SHAPES: ReadonlySet<string> = new Set(['pad', 'antenna']);
+
 export function validateBoard(board: Board, ctx: { families: string[]; makers: string[]; folder?: string }): Issue[] {
   const issues: Issue[] = [];
   const add = (path: string, message: string) => issues.push({ board: board.id, path, message });
@@ -223,6 +226,8 @@ export function validateBoard(board: Board, ctx: { families: string[]; makers: s
         return [s.x + lx * cos - lz * sin, s.z + lx * sin + lz * cos];
       });
       const path = `parts[${pi}].shapes[${si}]`;
+      // Only a flat shape may have no height: the socket and body builders give NaN or throw at h = 0.
+      if (s.h === 0 && !FLAT_SHAPES.has(s.kind)) add(`${path}.h`, `only a pad or an antenna may have h 0, not "${s.kind}" (part "${p.id}")`);
       if (s.digits !== undefined && s.kind !== 'seven-segment') add(`${path}.digits`, `only a seven-segment shape has digits (part "${p.id}")`);
       if (s.overhang) {
         const xs = corners.map((c) => c[0]);

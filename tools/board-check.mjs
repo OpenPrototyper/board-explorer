@@ -3,7 +3,9 @@
 // console error, page that does not answer 200, or board page whose 3D model is not drawn. One run at a time: every
 // run builds into the same dist/.
 // Besides each page whole and its stage, it saves the stage in each view the 3D model offers (3D, Pinout and, where
-// the board has one, Underside) in the light theme at 1280 px and the dark theme at 390 px: model-<view>-<width>-<theme>.png.
+// the board has one, Underside) in the light theme at 1280 px and the dark theme at 390 px: model-<view>-<width>-<theme>.png,
+// and with the first part that has a shape selected: model-part-<width>-<theme>.png.
+// A model counts as drawn when pixels are on the canvas, not when the stage says so.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -81,6 +83,8 @@ try {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   // The stage's views, as its buttons name them (src/components/board/Stage.astro).
   const VIEWS = [['3d', '3d'], ['top', 'pinout'], ['underside', 'underside']];
+  // The share of the canvas that must be drawn: the same as DRAWN in tests/e2e/every-board.spec.ts.
+  const DRAWN = 0.03;
   const modelShots = new Set(['light-1280', 'dark-390']);
   try {
     const pages = [['board', `/boards/${id}/`], ['datasheet', `/boards/${id}/datasheet/`]];
@@ -97,7 +101,8 @@ try {
           const errors = [];
           page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
           page.on('pageerror', (e) => errors.push(String(e)));
-          const res = await page.goto(base + path, { waitUntil: 'networkidle' });
+          // ?bxtest=1 puts the viewer's test hooks on window, so the canvas's pixels can be counted.
+          const res = await page.goto(base + path + (name === 'board' ? '?bxtest=1' : ''), { waitUntil: 'networkidle' });
           const status = res?.status();
           if (status !== 200) {
             console.error(`${path} (${width}px, ${theme}) answered ${status ?? 'nothing'}, not 200`);
@@ -110,9 +115,15 @@ try {
             if (await stage.count()) await stage.screenshot({ path: resolve(out, `stage-${width}-${theme}.png`) });
             if (shots && (await stage.count())) {
               await stage.scrollIntoViewIfNeeded();
-              const drawn = await page.waitForSelector('#stage.has-3d', { timeout: 30_000 }).then(() => true, () => false);
+              const classed = await page.waitForSelector('#stage.has-3d', { timeout: 30_000 }).then(() => true, () => false);
+              // Drawn means pixels: the class says only that the viewer mounted, and a model whose geometry went NaN
+              // leaves it set over a blank canvas (the same test as tests/e2e/every-board.spec.ts).
+              const share = classed
+                ? await page.evaluate(() => window.__bxViewer?.test?.drawn() ?? 0).catch(() => 0)
+                : 0;
+              const drawn = share >= DRAWN;
               if (!drawn) {
-                console.error(`${path} (${width}px, ${theme}): the 3D model was not drawn`);
+                console.error(`${path} (${width}px, ${theme}): the 3D model was not drawn (${(share * 100).toFixed(1)}% of the canvas)`);
                 failed = true;
               }
               for (const [view, file] of drawn ? VIEWS : []) {
@@ -123,6 +134,16 @@ try {
                 await page.waitForFunction((v) => document.getElementById('stage')?.dataset.view === v, view);
                 await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
                 await stage.screenshot({ path: resolve(out, `model-${file}-${width}-${theme}.png`) });
+              }
+              // One part selected: the first with a shape (its "Show on board" button), as in the 3D view.
+              const show = page.locator('#parts button[data-part]').first();
+              if (drawn && (await show.count())) {
+                await stage.locator('.views [data-view="3d"]').click();
+                await show.click();
+                await page.mouse.move(0, 0);
+                await page.waitForFunction(() => window.__bxViewer?.test?.selected() != null);
+                await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+                await stage.screenshot({ path: resolve(out, `model-part-${width}-${theme}.png`) });
               }
             }
           }

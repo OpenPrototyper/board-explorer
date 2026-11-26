@@ -55,6 +55,15 @@ describe('validateBoard', () => {
 
 describe('validateBoard, wider checks', () => {
   const only = (b: Board, c: object = ctx) => validateBoard(b, c as typeof ctx).map((i) => ({ path: i.path, message: i.message }));
+  it('allows h 0 only on a pad or an antenna', () => {
+    const b = clone();
+    b.parts[0].shapes![0].h = 0;
+    expect(only(b)).toEqual([{ path: 'parts[0].shapes[0].h', message: 'only a pad or an antenna may have h 0, not "' + b.parts[0].shapes![0].kind + '" (part "chip")' }]);
+    b.parts[0].shapes![0].kind = 'pad';
+    expect(only(b)).toEqual([]);
+    b.parts[0].shapes![0].kind = 'antenna';
+    expect(only(b)).toEqual([]);
+  });
   it('reports a sharedWith part that does not exist', () => {
     const b = clone();
     b.headers[0].pins[0].sharedWith = ['ghost'];
