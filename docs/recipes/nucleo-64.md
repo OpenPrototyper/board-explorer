@@ -265,3 +265,18 @@ table, its variant files and its limits. Blocked by the Parked notice and by the
 3. A morpho position that carries the same chip pin as an Arduino-row pin takes the Arduino name
    as `code` (`D13`), with the port in `functions`.
 4. One outline that includes the ST-LINK section. The README mentions the snap-off line.
+
+## Coordinator rulings, 2026-11-25 (after the first research pass on the owner's copies)
+
+These answer the first pass's recipe gaps and override the text above where they differ.
+
+1. **Revisions.** Newest UM1724 is Rev 17 (30 Sep 2025); newest F401RE/F446RE board is MB1136-<MCU>-C04 (Tables 34 and 35). Rev 23 belongs to data brief DB2196. Part numbers come from the C-04 BOM, not the schematic or the pick-and-place comments.
+2. **Geometry.** Outline 70.00 x 82.50 mm and mounting holes from UM1724 Section 7.2, Figure 5. Part and header positions from `Pick_Place_for_MB1136.csv` through `table.py --unit mil --board 2754 3247 --origin -427 -198 --top up` (the table counts from a point off the corner; `--origin` added for this). Its Ref X/Y is pad 1, so headers are placed from pad 1 with the pitch. Do not use gerber.py on these files or altium.py on the PcbDoc.
+3. **CN10 pin 18** is wired to the MCU's VCAP1 pin (U5 pin 30) on F401RE/F446RE with no bridge: `do-not-use`, note "Wired to the chip's VCAP1 pin, which holds its core regulator's capacitor. Connect nothing here."
+4. **Solder bridges with no bold default in UM1724 Table 10** take their shipped state from the C-04 BOM (fitted or not fitted); cite the BOM.
+5. **PH1 / CN7-31** is connected (SB54 fitted); only PH0 / CN7-29 is cut off (SB55).
+6. **Extra headers.** CN3 (ST-LINK VCP TX/RX), CN11 and CN12 (GND jumper storage) and JP1 are parts, not pin headers. Their side follows the pick-and-place (top); UM1724's "bottom side" goes under "Where sources disagree". CN4 is female, per the BOM. JP4 and X3 (empty footprints) are left out. X1 is drawn.
+7. **Shapes.** U4 LD39050PU33R (DFN6) is a `chip`; U3 LD1117 (SOT-223) and U1 LD3985 (SOT-23-5) are `regulator`. Heights from the BOM where it gives them (morpho pins 18.5 mm long, female headers 8.5 mm, jumpers 11.6 mm).
+8. **5 V tolerance.** Tag `5v-tolerant` from the datasheet's FT column. The logic level and limits stay 3.3 V, and UM1724's "3.3 V compatible" caution goes in a conflict entry and the 3.3 V watch-out.
+9. **Licence.** ST's design files: Open Platform License Agreement (www.st.com/opla); UM1724: www.st.com/epla. Cite and link them; never copy ST's files or drawings into the repository.
+10. **The DS10086 copy is marked preliminary data**: cite it anyway and say so in its linkNote.
