@@ -753,6 +753,42 @@ describe('facePrint on every board', () => {
     }
   });
 
+  it('leaves out, for ending by another pad on both sides, only these names (a new one must be looked at)', () => {
+    // Every board in boards/. A board added with no such name changes nothing here; one that adds a name fails this
+    // test until someone has looked at its print and accepted the drop (`npx vitest run -u` writes the new list).
+    // NUCLEO-64 boards (F401RE, F446RE): AVDD, PB10, PA10 on the outer Morpho row would end by the Arduino header's pads.
+    const dropped: string[] = [];
+    for (const board of loadBoards()) {
+      const m = viewerModel(board);
+      for (const side of ['top', 'bottom'] as const) for (const id of facePrint(m, side).endsByPad) dropped.push(`${board.id} ${side} ${id}`);
+    }
+    expect(dropped).toMatchInlineSnapshot(`
+      [
+        "nucleo-f401re top cn10-7",
+        "nucleo-f401re top cn10-25",
+        "nucleo-f401re top cn10-33",
+        "nucleo-f401re bottom cn10-7",
+        "nucleo-f401re bottom cn10-25",
+        "nucleo-f401re bottom cn10-33",
+        "nucleo-f446re top cn10-7",
+        "nucleo-f446re top cn10-25",
+        "nucleo-f446re top cn10-33",
+        "nucleo-f446re bottom cn10-7",
+        "nucleo-f446re bottom cn10-25",
+        "nucleo-f446re bottom cn10-33",
+        "xiao-esp32c3 bottom d2",
+        "xiao-esp32c3 bottom d3",
+        "xiao-esp32s3 bottom d2",
+        "xiao-esp32s3 bottom d3",
+      ]
+    `);
+  });
+
+  it('prints the Blue Pill\'s 5V on both faces, on the far side of its pad from the 3.3 V pad', () => {
+    const m = viewerModel(loadBoardFrom('boards/stm32-blue-pill'));
+    for (const side of ['top', 'bottom'] as const) expect(facePrint(m, side).labels.some((l) => l.pinId === '5v'), side).toBe(true);
+  });
+
   it('names the Teensy 4.0\'s pad 28 underneath, not the GND pin beyond it', () => {
     const { labels } = facePrint(viewerModel(loadBoardFrom('boards/teensy-4-0')), 'bottom');
     expect(labels.find((l) => l.pinId === 'p28')?.text).toBe('28');

@@ -193,24 +193,27 @@ test('the ESP32 has no Underside button; a board with parts underneath has one',
   expect(await seen(page.locator('#stage svg .pill.pn').first())).toBe(false);
 });
 
-test('Labels turns the part labels off and on; clicking a label counts as the first touch', async ({ page }) => {
-  await page.goto(url);
-  await opened(page);
-  const labels = page.locator('#stage .bx-label:visible');
-  await expect.poll(() => labels.count()).toBeGreaterThan(0);
-  const button = pressed(page, 'Labels');
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
-  await button.click();
-  await expect(button).toHaveAttribute('aria-pressed', 'false');
-  await expect(labels).toHaveCount(0);
-  await button.click();
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(() => labels.count()).toBeGreaterThan(0);
-  await expect(page.locator('#stage .hint')).toBeVisible();
-  // The idle turn carries the label along, so it never holds still for Playwright's click on a busy machine: the
-  // click is sent to it directly.
-  await labels.first().dispatchEvent('click');
-  await expect(page.locator('#stage .hint')).toBeHidden();
+// With the model still: the idle turn would carry the label along, and Playwright clicks only what holds still.
+test.describe('with the model still, Labels', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('Labels turns the part labels off and on; clicking a label counts as the first touch', async ({ page }) => {
+    await page.goto(url);
+    await opened(page);
+    const labels = page.locator('#stage .bx-label:visible');
+    await expect.poll(() => labels.count()).toBeGreaterThan(0);
+    const button = pressed(page, 'Labels');
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await expect(labels).toHaveCount(0);
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => labels.count()).toBeGreaterThan(0);
+    await expect(page.locator('#stage .hint')).toBeVisible();
+    await labels.first().click();
+    await expect(page.locator('#stage .hint')).toBeHidden();
+  });
 });
 
 test('in 3D the drawing\'s pins are still the next Tab stop after the stage\'s buttons', async ({ page }) => {

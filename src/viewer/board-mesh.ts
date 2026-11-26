@@ -84,9 +84,10 @@ const around = (x: number, z: number, hx: number, hz: number): Box => ({ x0: x -
  * What a face carries, in board millimetres: a pad for every pin on that face, and each pin's printed name (`printed`,
  * else `name`) beside its pad, on the side away from the nearer board edge (`labelSide`). A name that would run into a
  * pad, a mounting hole, a part standing on that face, another name or off the board, or end nearer another pad than
- * it starts from its own, is left out. Pure, so it can be checked without a canvas.
+ * it starts from its own, is left out; one that would only end by another pad is tried on the pad's other side first,
+ * and `endsByPad` lists those still left out. Pure, so it can be checked without a canvas.
  */
-export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; labels: FaceLabel[] } {
+export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; labels: FaceLabel[]; endsByPad: string[] } {
   const pads: FacePad[] = [];
   for (const h of model.headers) {
     if (!padsOn(h, side)) continue;
@@ -108,6 +109,8 @@ export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; la
   ];
   const board = around(0, 0, model.size.x / 2 - MARGIN, model.size.z / 2 - MARGIN);
   const labels: FaceLabel[] = [];
+  /** Names left out only because, on either side, they would end by another pad. */
+  const endsByPad: string[] = [];
   // The pads only this face has (its own surface-mount pads) are named first: a through-hole pin is named on the other
   // face too, so it gives way where both cannot fit.
   const only = (h: VHeader) => Number(!padsOn(h, side === 'top' ? 'bottom' : 'top'));
@@ -118,23 +121,31 @@ export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; la
     for (const p of h.pins) {
       const text = p.printed ?? p.name;
       if (!text) continue;
-      const away = labelSide(h, p);
-      const from = across(h, p) + away * (labelClearance(model, h, p) + GAP);
-      const to = from + away * text.length * ADVANCE * em;
       const a = along(h, p);
-      const [c0, c1] = from < to ? [from, to] : [to, from];
-      const box: Box = h.axis === 'x' ? { x0: a - em / 2, x1: a + em / 2, z0: c0, z1: c1 } : { x0: c0, x1: c1, z0: a - em / 2, z1: a + em / 2 };
-      const inside = box.x0 >= board.x0 && box.x1 <= board.x1 && box.z0 >= board.z0 && box.z1 <= board.z1;
-      if (!inside || blocked.some((b) => meets(box, b)) || labels.some((l) => meets(box, l, SPACE))) continue;
-      // Nor may it end nearer another pad than it starts from its own (GAP): it would read as that pad's name.
-      const [e0, e1] = to > from ? [to, to + GAP] : [to - GAP, to];
-      const end: Box = h.axis === 'x' ? { ...box, z0: e0, z1: e1 } : { ...box, x0: e0, x1: e1 };
-      if (padBoxes.some((b) => b.pinId !== p.id && meets(end, b))) continue;
-      const anchor = h.axis === 'x' ? { ax: a, az: from } : { ax: from, az: a };
-      labels.push({ pinId: p.id, text, ...box, ...anchor, run: h.axis === 'x' ? 'z' : 'x', away, em });
+      /** The name on one side of its pad, or why it cannot go there. */
+      const tryAt = (away: 1 | -1): FaceLabel | 'clash' | 'ends-by-pad' => {
+        const from = across(h, p) + away * (labelClearance(model, h, p) + GAP);
+        const to = from + away * text.length * ADVANCE * em;
+        const [c0, c1] = from < to ? [from, to] : [to, from];
+        const box: Box = h.axis === 'x' ? { x0: a - em / 2, x1: a + em / 2, z0: c0, z1: c1 } : { x0: c0, x1: c1, z0: a - em / 2, z1: a + em / 2 };
+        const inside = box.x0 >= board.x0 && box.x1 <= board.x1 && box.z0 >= board.z0 && box.z1 <= board.z1;
+        if (!inside || blocked.some((b) => meets(box, b)) || labels.some((l) => meets(box, l, SPACE))) return 'clash';
+        // Nor may it end nearer another pad than it starts from its own (GAP): it would read as that pad's name.
+        const [e0, e1] = to > from ? [to, to + GAP] : [to - GAP, to];
+        const end: Box = h.axis === 'x' ? { ...box, z0: e0, z1: e1 } : { ...box, x0: e0, x1: e1 };
+        if (padBoxes.some((b) => b.pinId !== p.id && meets(end, b))) return 'ends-by-pad';
+        const anchor = h.axis === 'x' ? { ax: a, az: from } : { ax: from, az: a };
+        return { pinId: p.id, text, ...box, ...anchor, run: h.axis === 'x' ? 'z' : 'x', away, em };
+      };
+      // Its own side first (labelSide); where the name would end by another pad there, the other side.
+      const side1 = labelSide(h, p);
+      const first = tryAt(side1);
+      const placed = first === 'ends-by-pad' ? tryAt(-side1 as 1 | -1) : first;
+      if (typeof placed === 'object') labels.push(placed);
+      else if (first === 'ends-by-pad') endsByPad.push(p.id);
     }
   }
-  return { pads, labels };
+  return { pads, labels, endsByPad };
 }
 
 /**

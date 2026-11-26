@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
@@ -6,11 +6,12 @@ import type { ViewerModel } from '../../src/lib/viewer-model';
 import type { ViewerHandle } from '../../src/viewer/index';
 
 /*
- * Every board in the build, the test fixtures too, drawn in 3D (the `webgl` project, software WebGL). Each board's page
+ * Every board in the build, the test fixtures too, drawn in 3D (the `boards` project, software WebGL). Each board's page
  * reaches the model with no console error; the canvas is not blank in any view the board offers; a pad of every
  * header shows its pin's pop-up where the model draws it; every part with a shape answers a click where the model
- * draws it; axe passes with the canvas there; and no width scrolls sideways. With reduced motion, so the camera holds
- * still and every move is instant. `?bxtest=1` puts the viewer's handle on window.__bxViewer.
+ * draws it; axe passes on the whole page with the canvas there, a pop-up open and in full screen; and no width
+ * scrolls sideways. With reduced motion, so the camera holds still and every move is instant. `?bxtest=1` puts the
+ * viewer's handle on window.__bxViewer.
  */
 
 declare global {
@@ -23,6 +24,39 @@ const boards = ['boards', 'tests/fixtures/boards'].flatMap((dir) =>
     .filter((d) => d.isDirectory() && existsSync(join(dir, d.name, 'board.json')))
     .map((d) => d.name))
   .sort();
+
+/**
+ * The time a board's test may take: a page with the model, axe twice and the widths (about 15 s alone), then a few
+ * seconds for each header and each part pointed at, which may need turning the model, on a machine busy with other
+ * workers (measured at 40 to 55 s a board beside five others, the 48-part shapes fixture the most). With margin.
+ */
+function budget(id: string): number {
+  const dir = existsSync(join('boards', id)) ? join('boards', id) : join('tests/fixtures/boards', id);
+  const b = JSON.parse(readFileSync(join(dir, 'board.json'), 'utf8')) as { headers: unknown[]; parts: { shapes?: unknown[] }[] };
+  const things = b.headers.length + b.parts.filter((p) => (p.shapes ?? []).length > 0).length;
+  return 60_000 + 2_500 * things;
+}
+
+type Shape = ViewerModel['parts'][number]['shapes'][number];
+/** A shape's footprint on the board, turned by its rot. */
+const footprint = (s: Shape) => {
+  const [hx, hz] = s.rot % 180 === 0 ? [s.w / 2, s.d / 2] : [s.d / 2, s.w / 2];
+  return { x0: s.x - hx, x1: s.x + hx, z0: s.z - hz, z1: s.z + hz };
+};
+/**
+ * Whether a part lies wholly under others, as the Heltec V3's LoRa chip under its OLED: each of its shapes inside the
+ * footprint of a taller shape of another part on the same face. No angle shows it; its label is how it is picked.
+ */
+function buried(model: ViewerModel, part: ViewerModel['parts'][number]): boolean {
+  const others = model.parts.filter((p) => p.id !== part.id).flatMap((p) => p.shapes);
+  return part.shapes.every((s) => {
+    const f = footprint(s);
+    return others.some((o) => {
+      const g = footprint(o);
+      return o.face === s.face && o.h > s.h && g.x0 <= f.x0 && g.x1 >= f.x1 && g.z0 <= f.z0 && g.z1 >= f.z1;
+    });
+  });
+}
 
 type View = '3d' | 'top' | 'underside';
 const LABEL: Record<View, string> = { '3d': '3D', top: 'Pinout', underside: 'Underside' };
@@ -116,9 +150,7 @@ const centre = (page: Page) => page.locator('#stage canvas').evaluate((c) => c.s
 
 for (const id of boards) {
   test(`${id}: draws in every view, shows a pin of every header, picks every part, passes axe, never scrolls sideways`, async ({ page }) => {
-    // One page with the model, a pin of every header and every part pointed at (the shapes fixture has 48 parts), and
-    // axe: slow in software rendering, slower beside other tests.
-    test.setTimeout(300_000);
+    test.setTimeout(budget(id));
     const errors: string[] = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push(String(e)));
@@ -180,14 +212,27 @@ for (const id of boards) {
       for (const part of shaped) {
         const v = faceOf(part);
         await look(v);
-        const at = await sight([{ part: part.id }]);
-        expect.soft(at, `${id}: part ${part.id} can be seen in ${v}`).not.toBeNull();
-        if (!at) continue;
-        await page.mouse.click(at.x, at.y);
+        if (buried(model, part)) {
+          // Out of sight from every angle: a click on its label picks it, or, where the labels laid out leave its
+          // label out (it would cover another or a pin), its "Show on board" button in the parts list.
+          await labels.click();
+          const label = page.locator(`#stage .bx-label.on[data-part="${part.id}"]`);
+          if (await label.count()) await label.click();
+          else {
+            test.info().annotations.push({ type: 'buried', description: `${part.id}: label left out, picked from the parts list` });
+            await page.locator(`#parts button[data-part="${part.id}"]`).click();
+          }
+        } else {
+          const at = await sight([{ part: part.id }]);
+          expect.soft(at, `${id}: part ${part.id} can be seen in ${v}`).not.toBeNull();
+          if (!at) continue;
+          await page.mouse.click(at.x, at.y);
+        }
         // The pick is synchronous with the click; polled on a timer, not on frames, which a busy machine draws few of.
         const picked = await page.waitForFunction((want) => window.__bxViewer!.test!.selected() === want, part.id, { polling: 100, timeout: 10_000 })
           .then(() => true, () => false);
         expect.soft(picked, `${id}: a click on ${part.id} picks it`).toBe(true);
+        if ((await labels.getAttribute('aria-pressed')) === 'true') await labels.click();
         // A tap on empty stage would let go; the event it sends does the same without finding a bare spot. The camera
         // goes back to the 3D overview (from a turned camera too).
         await page.evaluate(() => document.dispatchEvent(new CustomEvent('bx:part-tap', { detail: { part: null } })));
@@ -200,14 +245,29 @@ for (const id of boards) {
       }
     });
 
-    // What the model adds to the page: the stage with its canvas and labels, the panel beside it, and the parts list's
-    // "Show on board" buttons. (quality.spec.ts checks every page whole, without WebGL.)
-    await test.step('axe passes with the canvas in the page', async () => {
+    // The whole page with the model drawn, twice: with a pin's pop-up open over the model, and in full screen.
+    // (quality.spec.ts checks every page whole without WebGL.)
+    const axe = async (state: string) => {
+      const found = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect.soft(found.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`), `${id}: axe ${state}`).toEqual([]);
+    };
+    await test.step('axe passes on the whole page with a pop-up open on the model, and in full screen', async () => {
       await look('3d');
-      const builder = new AxeBuilder({ page }).include('.explore').withTags(['wcag2a', 'wcag2aa']);
-      if (await page.locator('#parts').count()) builder.include('#parts');
-      const axe = await builder.analyze();
-      expect.soft(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`), `${id}: axe`).toEqual([]);
+      const at = await sight(model.headers.flatMap((h) => h.pins.map((p) => ({ pin: p.id }))));
+      expect.soft(at, `${id}: a pin to point at for axe`).not.toBeNull();
+      if (at) {
+        await page.mouse.move(at.x, at.y);
+        await expect(pop).toBeVisible();
+        await axe('with a pop-up open');
+        await page.mouse.move(0, 0);
+        await expect(pop).toBeHidden();
+      }
+      await page.getByRole('button', { name: 'Full screen', exact: true }).click();
+      await expect(page.locator('#stage')).toHaveClass(/\bis-full\b/);
+      await frames(page);
+      await axe('in full screen');
+      await page.getByRole('button', { name: 'Exit full screen', exact: true }).click();
+      await expect(page.locator('#stage')).not.toHaveClass(/\bis-full\b/);
     });
 
     await test.step('no width scrolls sideways', async () => {
