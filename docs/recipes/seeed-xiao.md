@@ -136,8 +136,8 @@ from the outline centre, with the site values the tool must print; if it differs
   holes behind them: split its edge pads into two headers and ignore the holes (Pitfall 7). J3,
   the B2B connector, is in the file and not marked DNP: drop it. The STEP is from 2023 and
   labelled Sense: use only solids that match a V1.5 footprint. Quote the file names (spaces, `&`).
-- **Anchors:** outline 17.780 x 21.135 mm in the file (site x 21.135, z 17.780). Pad rows 15.20 mm
-  apart (Table 7-3). U1 ESP32-S3R8 anchor at KiCad (+1.52, +1.62): site x +1.62, z -1.52.
+- **Anchors:** outline 17.780 x 21.135 mm in the file (site x 21.135, z 17.780). Edge pins sit on the header-hole rows, 15.24 mm
+  apart (Table 7-3 header-hole spacing; coordinator ruling 2026-11-25: the 15.20 mm pad-row figure is the pad centre, the pin is drawn at the hole). U1 ESP32-S3R8 anchor at KiCad (+1.52, +1.62): site x +1.62, z -1.52.
 
 ## Shapes these boards need
 
