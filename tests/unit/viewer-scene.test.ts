@@ -6,7 +6,7 @@ import { FOV, MARGIN, TURN_MARGIN, TURN_S, VIEWS, ease, fitPoints, fitRadius, le
 import { LIFT, layoutLabels } from '../../src/viewer/labels';
 import { TAP_SLOP, isTap, listenPointer, pick } from '../../src/viewer/picking';
 import { assemble, disposeTree } from '../../src/viewer/scene';
-import { loadBoardFrom } from './helpers';
+import { loadBoardFrom, loadBoards } from './helpers';
 
 const esp = () => viewerModel(loadBoardFrom('boards/esp32-devkitc-v4'));
 const everything = () => viewerModel(loadBoardFrom('tests/fixtures/boards/zz-test-everything'));
@@ -279,6 +279,25 @@ describe('assemble', () => {
       const reach = new THREE.Box3().setFromPoints(a.hull);
       expect(reach.min.distanceTo(drawn.min), model.id).toBeLessThan(1e-6);
       expect(reach.max.distanceTo(drawn.max), model.id).toBeLessThan(1e-6);
+    }
+  });
+
+  it('outlines every board with finite points, so the 3D overview and the flat views fit it at a finite distance', () => {
+    // A socket header draws nothing (its part is the connector): its empty box's corners are infinite, and fitted to
+    // they made every camera distance NaN, a blank stage.
+    const fin = (v: THREE.Vector3) => Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z);
+    for (const board of loadBoards()) {
+      const model = viewerModel(board);
+      const a = assemble(model, materials(model));
+      const centre = a.box.getCenter(new THREE.Vector3());
+      expect(fin(a.box.min) && fin(a.box.max), `${board.id}: box`).toBe(true);
+      expect(a.hull.filter((p) => !fin(p)).length, `${board.id}: hull`).toBe(0);
+      const table = turnTable((th) => fitPoints(a.hull, centre, VIEWS['3d'].phi, th, 4 / 3, FOV, TURN_MARGIN));
+      expect(table.every((r) => Number.isFinite(r) && r > 0), `${board.id}: overview`).toBe(true);
+      for (const v of ['top', 'underside'] as const) {
+        expect(Number.isFinite(fitPoints(a.hull, centre, VIEWS[v].phi, VIEWS[v].theta, 4 / 3)), `${board.id}: ${v}`).toBe(true);
+      }
+      disposeTree(a.root);
     }
   });
 

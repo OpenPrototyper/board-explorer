@@ -37,7 +37,7 @@ export interface Assembly {
   /** The world box of the whole model. */
   box: THREE.Box3;
   /**
-   * Points round what is drawn, for fitting the camera: the corners of the board, of each header's body, of each
+   * Points round what is drawn, for fitting the camera: the corners of the board, of each header's body (a socket has none), of each
    * pin's marker and of each shape. Much closer to the model's outline than the corners of its box, which stand in
    * the air above a flat board wherever its tallest part is not.
    */
@@ -132,8 +132,10 @@ export function assemble(model: ViewerModel, m: Materials): Assembly {
   const partMeshes: THREE.Mesh[] = [];
   for (const p of parts.values()) p.group.traverse((o) => { if (isMesh(o)) partMeshes.push(o); });
   const pickables = [...[...pins.values()].map((p) => p.target), ...partMeshes, board];
+  // An object that draws nothing (a socket header: its part is the connector) has an empty box, whose corners are
+  // infinite and would make every fitted camera distance NaN; it has nothing to outline, so it is left out.
   const hull = [boardGroup, ...headers.children.filter((h) => h.name.startsWith('header:')), ...[...pins.values()].map((p) => p.marker),
-    ...groups.flatMap((g) => g.group.children)].flatMap((o) => corners(new THREE.Box3().setFromObject(o)));
+    ...groups.flatMap((g) => g.group.children)].map((o) => new THREE.Box3().setFromObject(o)).filter((b) => !b.isEmpty()).flatMap(corners);
   return { root, board, parts, pins, pickables, box: new THREE.Box3().setFromObject(root), hull };
 }
 
