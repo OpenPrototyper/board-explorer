@@ -1,0 +1,504 @@
+{
+  "id": "feather-m0-basic",
+  "name": "Adafruit Feather M0 Basic Proto",
+  "maker": "adafruit",
+  "families": ["feather"],
+  "kind": "mcu",
+  "variant": "PID 2772 as sold now: revision D in Adafruit's photo, with the July 11, 2023 silkscreen",
+  "summary": "A Feather board built around the Microchip ATSAMD21 chip, with a small prototyping area of 40 holes at the far end. One micro-USB cable powers it and loads your code, and a LiPo battery in its socket runs it away from USB and charges while USB is plugged in. {shop-page} {learn-overview} {learn-power} {board-file}",
+  "aliases": ["Feather M0 Basic", "Feather M0 Basic Proto", "Feather M0", "Adafruit 2772", "PID 2772", "ATSAMD21 Feather"],
+  "facts": [
+    { "label": "3.3 V logic", "src": ["learn-pinouts", "shop-page"] },
+    { "label": "ATSAMD21, Cortex-M0+ at 48 MHz", "src": ["samd21-datasheet", "shop-page"] },
+    { "label": "256 KB flash", "src": ["samd21-datasheet", "shop-page"] },
+    { "label": "Micro-USB", "src": ["schematic-file", "learn-pinouts"] },
+    { "label": "LiPo charger", "src": ["shop-page", "learn-power"] },
+    { "label": "Prototyping area", "src": ["shop-page", "board-file"] },
+    { "label": "20 GPIO", "src": ["shop-page", "board-file"] }
+  ],
+  "cardFacts": ["3.3 V logic", "LiPo charger built in", "Prototyping area"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [],
+    "shape": ["feather", "breadboard"],
+    "core": "Cortex-M0+",
+    "armCortex": true,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B2333", "silk": "#E9EDF5", "pad": "#D4AF37" },
+  "size": { "x": 50.8, "z": 22.86, "t": 1.6 },
+  "outline": {
+    "type": "polygon",
+    "points": [
+      [-22.86, 11.43], [22.86, 11.43], [23.517, 11.343], [24.13, 11.09], [24.656, 10.686], [25.06, 10.16], [25.313, 9.547], [25.4, 8.89],
+      [25.4, -8.89], [25.313, -9.547], [25.06, -10.16], [24.656, -10.686], [24.13, -11.09], [23.517, -11.343], [22.86, -11.43],
+      [-22.86, -11.43], [-23.517, -11.343], [-24.13, -11.09], [-24.656, -10.686], [-25.06, -10.16], [-25.313, -9.547], [-25.4, -8.89],
+      [-25.4, -2.54], [-24.892, -2.032], [-24.892, 2.032], [-25.4, 2.54],
+      [-25.4, 8.89], [-25.313, 9.547], [-25.06, 10.16], [-24.656, 10.686], [-24.13, 11.09], [-23.517, 11.343]
+    ]
+  },
+  "headers": [
+    {
+      "id": "jp1",
+      "label": "JP1",
+      "title": "Left side, header JP1",
+      "axis": "x",
+      "origin": { "x": 19.05, "z": 10.16 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "holes",
+      "pins": [
+        { "id": "gnd-1", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["schematic-file", "board-file", "prettypins", "learn-pinouts"] },
+        {
+          "id": "d1", "name": "D1", "printed": "TX", "code": "1", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["PA10", "EXTINT[10]", "AIN[18]", "SERCOM0/PAD[2]", "SERCOM2/PAD[2]", "TCC1/WO[0]", "TCC0/WO[2]", "I2S/SCK[0]"],
+          "note": "`Serial1` sends on this pin, and `Serial` goes to USB {variant-h}. `analogRead()` does not work on it in Adafruit's Arduino core {variant-cpp}.",
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"]
+        },
+        {
+          "id": "d0", "name": "D0", "printed": "RX", "code": "0", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "RX", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["PA11", "EXTINT[11]", "AIN[19]", "SERCOM0/PAD[3]", "SERCOM2/PAD[3]", "TCC1/WO[1]", "TCC0/WO[3]", "I2S/FS[0]"],
+          "note": "`Serial1` receives on this pin, and `Serial` goes to USB {variant-h}. `analogRead()` does not work on it in Adafruit's Arduino core {variant-cpp}.",
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"]
+        },
+        {
+          "id": "miso", "name": "MISO", "code": "22", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
+          "functions": ["PA12", "EXTINT[12]", "SERCOM2/PAD[0]", "SERCOM4/PAD[0]", "TCC2/WO[0]", "TCC0/WO[6]"],
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "circuitpython-config", "learn-pinouts"]
+        },
+        {
+          "id": "mosi", "name": "MOSI", "code": "23", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }],
+          "functions": ["PB10", "EXTINT[10]", "SERCOM4/PAD[2]", "TC5/WO[0]", "TCC0/WO[4]", "I2S/MCK[1]"],
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "circuitpython-config", "learn-pinouts"]
+        },
+        {
+          "id": "sck", "name": "SCK", "code": "24", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "functions": ["PB11", "EXTINT[11]", "SERCOM4/PAD[3]", "TC5/WO[1]", "TCC0/WO[5]", "I2S/SCK[1]"],
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "circuitpython-config", "learn-pinouts"]
+        },
+        { "id": "a5", "name": "A5", "code": "19", "type": "I/O", "category": "analog", "functions": ["PB02", "EXTINT[2]", "AIN[10]", "SERCOM5/PAD[0]"], "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        { "id": "a4", "name": "A4", "code": "18", "type": "I/O", "category": "analog", "tags": [{ "id": "pwm" }], "functions": ["PA05", "EXTINT[5]", "AIN[5]", "SERCOM0/PAD[1]", "TCC0/WO[1]"], "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        { "id": "a3", "name": "A3", "code": "17", "type": "I/O", "category": "analog", "tags": [{ "id": "pwm" }], "functions": ["PA04", "EXTINT[4]", "AIN[4]", "ADC/VREFB", "SERCOM0/PAD[0]", "TCC0/WO[0]"], "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        { "id": "a2", "name": "A2", "code": "16", "type": "I/O", "category": "analog", "tags": [{ "id": "pwm", "limited": true }], "functions": ["PB09", "EXTINT[9]", "AIN[3]", "SERCOM4/PAD[1]", "TC4/WO[1]"], "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        { "id": "a1", "name": "A1", "code": "15", "type": "I/O", "category": "analog", "tags": [{ "id": "pwm", "limited": true }], "functions": ["PB08", "EXTINT[8]", "AIN[2]", "SERCOM4/PAD[0]", "TC4/WO[0]"], "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        {
+          "id": "a0", "name": "A0", "code": "14", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "dac" }],
+          "functions": ["PA02", "EXTINT[2]", "AIN[0]", "VOUT"],
+          "note": "Also a 10-bit DAC output, a true analog voltage rather than PWM {learn-pinouts}. To use the DAC with `analogWrite()`, do not set A0 as an output with `pinMode()` {learn-adapting}.",
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"]
+        },
+        { "id": "gnd-13", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["schematic-file", "board-file", "prettypins", "learn-pinouts"] },
+        {
+          "id": "aref", "name": "AREF", "printed": "ARf", "type": "I", "category": "control",
+          "functions": ["PA03", "ADC/VREFA", "DAC/VREFA"],
+          "warning": { "level": "careful", "text": "Microchip allows 1.0 V to 2.7 V as the analog reference on this board, not the full 3.3 V. {samd21-datasheet} {schematic-file}" },
+          "note": "Select it as the analog reference with `analogReference(AR_EXTERNAL)` {learn-adapting}. A 1 µF capacitor connects it to GND on the board {schematic-file}.",
+          "src": ["schematic-file", "board-file", "variant-cpp", "prettypins", "samd21-datasheet", "learn-pinouts", "learn-adapting"]
+        },
+        {
+          "id": "3v3", "name": "3.3V", "printed": "3V", "type": "P", "category": "power",
+          "functions": ["3.3 V regulator output"],
+          "note": "Output of the 3.3 V regulator, 500 mA at peak. {learn-pinouts}",
+          "sharedWith": ["regulator"],
+          "src": ["schematic-file", "board-file", "prettypins", "learn-pinouts"]
+        },
+        {
+          "id": "reset", "name": "RESET", "printed": "RST", "type": "I", "category": "control",
+          "functions": ["RESET"],
+          "note": "Connect it to GND to restart the board {samd21-datasheet} {schematic-file}. It is wired to the reset button {schematic-file}.",
+          "sharedWith": ["reset-button"],
+          "src": ["schematic-file", "board-file", "prettypins", "samd21-datasheet"]
+        }
+      ]
+    },
+    {
+      "id": "jp3",
+      "label": "JP3",
+      "title": "Right side, header JP3",
+      "axis": "x",
+      "origin": { "x": -8.89, "z": -10.16 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {
+          "id": "vbat", "name": "VBAT", "printed": "BAT", "type": "P", "category": "power",
+          "functions": ["Battery +"],
+          "note": "The battery's + side, the same as the battery socket. 4.2 V when full, and around 3.7 V for much of the battery's life. {learn-pinouts} {learn-power}",
+          "sharedWith": ["battery-socket", "charger"],
+          "src": ["schematic-file", "board-file", "prettypins", "learn-pinouts", "learn-power"]
+        },
+        {
+          "id": "en", "name": "EN", "printed": "En", "type": "I", "category": "control",
+          "functions": ["Regulator enable"],
+          "note": "Connect it to GND to turn off the 3.3 V regulator, and VBAT and VBUS stay powered {learn-power}. A 100 kΩ resistor pulls it up to VBUS, not to 3.3 V {schematic-file}.",
+          "sharedWith": ["regulator"],
+          "src": ["schematic-file", "board-file", "prettypins", "learn-pinouts", "learn-power"]
+        },
+        {
+          "id": "vbus", "name": "VBUS", "printed": "USB", "type": "P", "category": "power",
+          "functions": ["USB 5 V"],
+          "note": "5 V from the micro-USB socket when a cable is plugged in {learn-power}. Without USB, the battery feeds this pin through a diode {schematic-file}.",
+          "sharedWith": ["usb", "regulator", "charger", "charge-led"],
+          "src": ["schematic-file", "board-file", "prettypins", "learn-pinouts", "learn-power"]
+        },
+        {
+          "id": "d13", "name": "D13", "printed": "13", "code": "13", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PA17", "EXTINT[1]", "SERCOM1/PAD[1]", "SERCOM3/PAD[1]", "TCC2/WO[1]", "TCC0/WO[7]"],
+          "warning": { "level": "careful", "text": "Wired to the red LED through a 2.2 kΩ resistor. {schematic-file}" },
+          "note": "In Arduino it is also `LED_BUILTIN`, and in CircuitPython `board.LED`. {variant-h} {circuitpython-pins}",
+          "sharedWith": ["red-led"],
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"]
+        },
+        { "id": "d12", "name": "D12", "printed": "12", "code": "12", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm" }], "functions": ["PA19", "EXTINT[3]", "SERCOM1/PAD[3]", "SERCOM3/PAD[3]", "TC3/WO[1]", "TCC0/WO[3]", "I2S/SD[0]"], "src": ["schematic-file", "board-file", "variant-cpp", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        { "id": "d11", "name": "D11", "printed": "11~", "code": "11", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm" }], "functions": ["PA16", "EXTINT[0]", "SERCOM1/PAD[0]", "SERCOM3/PAD[0]", "TCC2/WO[0]", "TCC0/WO[6]"], "src": ["schematic-file", "board-file", "variant-cpp", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        { "id": "d10", "name": "D10", "printed": "10~", "code": "10", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm" }], "functions": ["PA18", "EXTINT[2]", "SERCOM1/PAD[2]", "SERCOM3/PAD[2]", "TC3/WO[0]", "TCC0/WO[2]"], "src": ["schematic-file", "board-file", "variant-cpp", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        {
+          "id": "d9", "name": "D9", "printed": "9~", "code": "9", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }, { "id": "pwm" }],
+          "functions": ["PA07", "EXTINT[7]", "AIN[7]", "SERCOM0/PAD[3]", "TCC1/WO[1]", "I2S/SD[0]"],
+          "warning": { "level": "careful", "text": "Wired to a divider of two 100 kΩ resistors on the battery, so it sits at around 2 V {learn-pinouts} {schematic-file}." },
+          "note": "Also analog input A7, which reads half the battery voltage {learn-power} {variant-h}. In CircuitPython it is also `board.VOLTAGE_MONITOR` {circuitpython-pins}.",
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-power", "learn-help", "learn-adapting"]
+        },
+        { "id": "d6", "name": "D6", "printed": "6", "code": "6", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm" }], "functions": ["PA20", "EXTINT[4]", "SERCOM5/PAD[2]", "SERCOM3/PAD[2]", "TCC0/WO[6]", "I2S/SCK[0]"], "src": ["schematic-file", "board-file", "variant-cpp", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        { "id": "d5", "name": "D5", "printed": "~5", "code": "5", "type": "I/O", "category": "digital", "tags": [{ "id": "pwm" }], "functions": ["PA15", "EXTINT[15]", "SERCOM2/PAD[3]", "SERCOM4/PAD[3]", "TC3/WO[1]", "TCC0/WO[5]"], "src": ["schematic-file", "board-file", "variant-cpp", "prettypins", "samd21-datasheet", "circuitpython-pins", "learn-pinouts", "learn-adapting"] },
+        {
+          "id": "scl", "name": "SCL", "code": "21", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "functions": ["PA23", "EXTINT[7]", "SERCOM3/PAD[1]", "SERCOM5/PAD[1]", "TC4/WO[1]", "TCC0/WO[5]"],
+          "note": "The board has no pull-up resistors on SDA or SCL {schematic-file} {learn-pinouts}. I2C needs a 2.2 kΩ to 10 kΩ pull-up on each line, so it must be on the part you connect or added by you {learn-pinouts}.",
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "circuitpython-config", "learn-pinouts"]
+        },
+        {
+          "id": "sda", "name": "SDA", "code": "20", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "functions": ["PA22", "EXTINT[6]", "SERCOM3/PAD[0]", "SERCOM5/PAD[0]", "TC4/WO[0]", "TCC0/WO[4]"],
+          "note": "The board has no pull-up resistors on SDA or SCL {schematic-file} {learn-pinouts}. I2C needs a 2.2 kΩ to 10 kΩ pull-up on each line, so it must be on the part you connect or added by you {learn-pinouts}.",
+          "src": ["schematic-file", "board-file", "variant-cpp", "variant-h", "prettypins", "samd21-datasheet", "circuitpython-pins", "circuitpython-config", "learn-pinouts"]
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "label": "X1",
+      "title": "Battery socket (JST PH)",
+      "axis": "x",
+      "origin": { "x": -15.605, "z": -4.174 },
+      "pitch": 2.0,
+      "step": 1,
+      "style": "socket",
+      "pins": [
+        { "id": "bat-gnd", "name": "GND", "type": "G", "category": "ground", "functions": ["Battery −"], "src": ["schematic-file", "board-file"] },
+        {
+          "id": "bat-vbat", "name": "VBAT", "type": "P", "category": "power",
+          "functions": ["Battery +"],
+          "note": "Same as VBAT on header JP3. {schematic-file}",
+          "sharedWith": ["charger"],
+          "src": ["schematic-file", "board-file"]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    { "x": -22.86, "z": 8.89, "d": 2.5 },
+    { "x": -22.86, "z": -8.89, "d": 2.5 },
+    { "x": 22.86, "z": 8.89, "d": 2.54 },
+    { "x": 22.86, "z": -8.89, "d": 2.54 }
+  ],
+  "tagFootnote": "PWM*: Adafruit's Arduino core gives these pins PWM, but Adafruit's list of pins that do PWM without conflicts leaves them out {variant-cpp} {learn-adapting}. TX joins that list only when the serial and I2C pins give up those jobs {learn-adapting}, and RX shares its PWM output with pin 9 {variant-cpp}.",
+  "pinIntro": "Names follow Adafruit's pin diagram {prettypins}. Pin 1 of the 16-pin row is GND, at the end away from USB, and pin 1 of the 12-pin row is VBAT, at the USB end {board-file}. The board prints short labels for some pins, such as ARf for AREF, BAT for VBAT and TX for D1, and a ~ beside pins 5, 9, 10 and 11 {board-file} {shop-photo-top}. The number used in code is the Arduino pin number in Adafruit's Arduino core {variant-cpp}. A0 to A5 are pins 14 to 19, and in code you can write A0 to A5 instead {variant-h}. The bottom of the board prints 20 to 24 beside SDA, SCL, MISO, MOSI and SCK {board-file} {shop-photo-back}. Serial, I2C and SPI pins are the defaults of Adafruit's Arduino core, and CircuitPython uses the same ones {variant-h} {circuitpython-config}. In CircuitPython, a GPIO pin's name is `board.` followed by the name shown here, such as `board.D5`, and RX and TX also work as `board.RX` and `board.TX` {circuitpython-pins}. Adafruit says the M0 chip does not have enough room to run CircuitPython programs and recommends boards with bigger chips {learn-adapting}. PWM switches a pin on and off very fast, which can dim an LED, and the pins tagged PWM can do it in Adafruit's Arduino core {variant-cpp}. An interrupt makes your code react as soon as a pin changes, and every GPIO pin can raise one {learn-pinouts} {variant-cpp}. Some pins share one of the chip's 16 interrupt lines: 10, A0 and A5; 6 and A3; 9 and SCL; TX and MOSI; RX and SCK {variant-cpp} {samd21-datasheet}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "The SAMD21 runs its pins from the board's 3.3 V supply {schematic-file}, and a pin takes at most 0.6 V more than that, 3.9 V {samd21-datasheet}. Going past it can damage the chip for good {samd21-datasheet}. VBUS carries 5 V from USB {learn-power}, VBAT reaches 4.2 V with a full battery {learn-power}, and EN is pulled up to VBUS, not to 3.3 V {schematic-file}. Each of these can be over 3.9 V, so wire none of them straight to a signal pin {samd21-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "battery",
+      "title": "Only a 3.7 V lithium battery, the right way round",
+      "text": "The battery socket takes a 3.7 V LiPo or Li-ion battery, which reads 4.2 V when full {learn-power}. Its polarity matches Adafruit's batteries, and a battery wired the other way round can destroy the board {learn-power}. Alkaline or NiMH batteries destroy the charger, and 7.4 V packs destroy the board {learn-power}.",
+      "badge": "power",
+      "pins": ["bat-vbat", "bat-gnd", "vbat"]
+    },
+    {
+      "id": "no-back-power",
+      "title": "Avoid feeding power into VBUS or the 3.3V pin",
+      "text": "Adafruit does not recommend either {learn-power}. 5 V on VBUS back-powers the USB port, which can confuse or damage your computer {learn-power}. 3.3 V on the 3.3V pin stops the EN pin working, leaves VBAT and VBUS unpowered, and can damage the board {learn-power}. Power it from micro-USB or the battery socket {learn-power}.",
+      "badge": "power",
+      "pins": ["vbus", "3v3"]
+    },
+    {
+      "id": "regulator-500ma",
+      "title": "The 3.3V pin gives 500 mA at peak",
+      "text": "The regulator is rated 500 mA peak, and from 5 V it cannot give that continuously, because it overheats {learn-power}. The same supply also feeds the SAMD21 {schematic-file}.",
+      "badge": "power",
+      "pins": ["3v3"]
+    },
+    {
+      "id": "pin-9-battery",
+      "title": "Pin 9 measures the battery",
+      "text": "Pin 9, also called A7, is wired to a divider of two 100 kΩ resistors on the battery, so it sits at around 2 V {learn-pinouts} {schematic-file}. Read it and double the result to get the battery voltage {learn-power}. A Wing, Adafruit's name for an add-on board, can stop the battery reading if it uses pin 9 {learn-help}.",
+      "badge": "careful",
+      "pins": ["d9"]
+    },
+    {
+      "id": "waits-for-usb",
+      "title": "Example sketches wait for USB",
+      "text": "Many of Adafruit's example sketches wait at `while (!Serial);` until a computer opens the USB serial port, so on a battery the board seems to do nothing {learn-help}. Delete that line to run it without USB {learn-help}.",
+      "badge": "note"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "Supply on the 3.3 V net (VDD)", "min": "0", "max": "3.8", "unit": "V", "src": ["samd21-datasheet", "schematic-file"], "note": "The 3.3V pin is on this net." },
+      { "parameter": "Voltage on any signal pin", "min": "−0.6", "max": "3.9", "unit": "V", "src": ["samd21-datasheet", "schematic-file"], "note": "VDD + 0.6 V, and VDD is 3.3 V on this board. RESET counts as a signal pin. Microchip's 105 °C chips and Atmel's 2015 datasheet give VDD + 0.3 V instead, 3.6 V. {samd21-datasheet} {atmel-42181}" },
+      { "parameter": "Voltage on VBUS and VBAT", "unit": "V", "src": ["learn-power"], "note": "Not specified by Adafruit. Adafruit names USB's 5 V and a 3.7 V LiPo or Li-ion battery as the supplies." }
+    ],
+    "recommended": [
+      { "parameter": "USB supply (VBUS)", "typ": "5", "unit": "V", "src": ["learn-power"] },
+      { "parameter": "Battery (3.7 V LiPo or Li-ion)", "typ": "3.7", "max": "4.2", "unit": "V", "src": ["learn-power"], "note": "4.2 V when full. It sinks to about 3.2 V before the battery's own protection cuts it off." },
+      { "parameter": "Supply on the 3.3 V net (VDD)", "min": "1.62", "typ": "3.3", "max": "3.63", "unit": "V", "src": ["samd21-datasheet", "schematic-file"], "note": "The regulator holds it at 3.3 V on this board." },
+      { "parameter": "Input reads high", "min": "1.82", "unit": "V", "src": ["samd21-datasheet"], "note": "0.55 × VDD, which is 1.815 V with VDD at 3.3 V." },
+      { "parameter": "Input reads low", "max": "0.99", "unit": "V", "src": ["samd21-datasheet"], "note": "0.3 × VDD, with VDD at 3.3 V." },
+      { "parameter": "Analog reference on AREF", "min": "1.0", "max": "2.7", "unit": "V", "src": ["samd21-datasheet", "schematic-file"], "note": "VDDANA − 0.6 V. VDDANA is the chip's analog supply, 3.3 V on this board." },
+      { "parameter": "DAC output on A0", "min": "0.05", "max": "3.25", "unit": "V", "src": ["samd21-datasheet", "schematic-file"], "note": "The range where the output is linear, up to VDDANA − 0.05 V, into a load of at least 5 kΩ." },
+      { "parameter": "Air temperature around the chip", "min": "−40", "max": "85", "unit": "°C", "src": ["samd21-datasheet", "shop-photo-top"], "note": "For the SAMD21's −40 to 85 °C grade, the one in Adafruit's photo. Not specified by Adafruit for the whole board." },
+      { "parameter": "Battery charge current", "typ": "100", "unit": "mA", "src": ["shop-page", "schematic-file"] }
+    ],
+    "drive": [
+      { "parameter": "Current a pin can supply when high", "max": "7", "unit": "mA", "src": ["samd21-datasheet", "wiring-digital"], "note": "Strong drive is a pin setting that raises the current a pin can give, and Adafruit's Arduino core turns it on for every pin set as an output {samd21-datasheet} {wiring-digital}. With normal drive, 2 mA {samd21-datasheet}." },
+      { "parameter": "Current a pin can sink when low", "max": "10", "unit": "mA", "src": ["samd21-datasheet", "wiring-digital"], "note": "With strong drive. With normal drive, 2.5 mA." },
+      { "parameter": "Current out of one cluster of pins together", "max": "46", "unit": "mA", "src": ["samd21-datasheet"], "note": "The clusters are listed under this table." },
+      { "parameter": "Current into one cluster of pins together", "max": "65", "unit": "mA", "src": ["samd21-datasheet"] },
+      { "parameter": "Internal pull-up or pull-down resistor", "min": "20", "typ": "40", "max": "60", "unit": "kΩ", "src": ["samd21-datasheet", "learn-adapting"], "note": "Turn the pull-up on with `pinMode(pin, INPUT_PULLUP)`. {learn-adapting}" },
+      { "parameter": "Current from the 3.3V pin", "max": "500", "unit": "mA", "src": ["learn-power", "learn-pinouts", "shop-page"], "note": "Peak. Not continuously from 5 V, because the regulator overheats. Shared with the SAMD21. {schematic-file}" }
+    ],
+    "driveNote": "Microchip gives no absolute maximum current for one pin, only these output currents and the totals for each cluster {samd21-datasheet}. The header pins fall in four clusters: SCK, MOSI, MISO, SDA, SCL, 5, 6 and 10 to 13; RX and TX; A1 to A4 and 9; A0, A5 and AREF {samd21-datasheet}.",
+    "note": "Power the board from micro-USB or from a 3.7 V LiPo or Li-ion battery in the battery socket. {learn-power}"
+  },
+  "features": [
+    "Microchip ATSAMD21G18: an Arm Cortex-M0+ core at 48 MHz {samd21-datasheet} {shop-page}",
+    "256 KB flash and 32 KB SRAM, no EEPROM {samd21-datasheet} {shop-page}",
+    "Two rows of 16 and 12 pins, 2.54 mm pitch, with 20 GPIO {shop-page} {board-file}",
+    "12-bit analog inputs on A0 to A5 and pin 9 {variant-cpp} {samd21-datasheet}",
+    "A 10-bit DAC output on A0 {learn-pinouts} {samd21-datasheet}",
+    "Native USB on a micro-USB socket, for power, uploads and serial messages, with no separate USB chip {learn-overview} {shop-page}",
+    "LiPo battery socket (JST PH) with a 100 mA charger and a CHG LED {shop-page} {schematic-file}",
+    "Red LED on pin 13 and a reset button {learn-pinouts} {schematic-file}",
+    "3.3 V regulator, 500 mA peak {learn-power}",
+    "32.768 kHz crystal for the clock and the real-time clock {shop-page}",
+    "Prototyping area: 40 plated holes 2.54 mm apart, not connected to anything, plus a 3.3 V rail and a GND rail of four holes each {board-file} {shop-page}",
+    "Circuit board 50.80 × 22.86 mm with four mounting holes, 4.6 g {board-file} {shop-page}"
+  ],
+  "parts": [
+    {
+      "id": "samd21",
+      "name": "SAMD21 microcontroller",
+      "partNumber": "ATSAMD21G18",
+      "summary": "The board's brain: a Microchip ATSAMD21G18 chip that runs your code. {schematic-file} {samd21-datasheet}",
+      "body": [
+        "It has an Arm Cortex-M0+ core at 48 MHz, 256 KB of flash that stores your program, and 32 KB of SRAM, the fast working memory your program uses while it runs {samd21-datasheet} {shop-page}. It has USB built in, so the board needs no separate USB chip {learn-overview}.",
+        "Its analog inputs are 12-bit and its DAC is 10-bit {samd21-datasheet}. Its SERCOM modules can each be a serial port, SPI or I2C, which is why each pin's functions list SERCOM pads {samd21-datasheet}."
+      ],
+      "facts": [
+        ["Core", "Arm Cortex-M0+, 48 MHz {samd21-datasheet} {shop-page}"],
+        ["Memory", "256 KB flash, 32 KB SRAM, no EEPROM {samd21-datasheet} {shop-page}"],
+        ["Marking", "ATSAMD21 G18A-U in Adafruit's photo, the −40 to 85 °C grade {shop-photo-top} {samd21-datasheet}"],
+        ["Package", "QFN-48, 7 × 7 mm: a square package with 48 flat contacts under its edges instead of legs {schematic-file} {board-file}"]
+      ],
+      "shapes": [{ "kind": "chip", "x": -1.27, "z": 1.778, "w": 7.0, "d": 7.0, "h": 1.0, "rot": 0, "label": "SAMD21" }],
+      "src": ["schematic-file", "samd21-datasheet", "shop-page", "learn-overview", "shop-photo-top", "board-file", "m0-express-step"]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "summary": "Power in, and the link to your computer for new code and serial messages. {learn-overview} {shop-page}",
+      "body": [
+        "Its data lines go straight to the SAMD21, which handles USB itself {schematic-file} {learn-overview}. Its 5 V reaches the VBUS pin, the regulator and the battery charger {schematic-file}.",
+        "Many boards that seem dead are on a charge-only cable, so use a cable you know carries data {learn-help}."
+      ],
+      "facts": [["Footprint", "4UCONN 20329 {board-file} {schematic-file}"]],
+      "pins": ["vbus"],
+      "shapes": [{ "kind": "usb-micro", "x": -23.155, "z": 0, "w": 5.6, "d": 8.8, "h": 2.77, "rot": 180, "label": "USB", "overhang": true }],
+      "src": ["learn-overview", "shop-page", "schematic-file", "board-file", "learn-help", "m0-express-step"]
+    },
+    {
+      "id": "battery-socket",
+      "name": "Battery socket",
+      "summary": "Plug a 3.7 V LiPo or Li-ion battery in here. USB charges it, and the board runs from it when USB is unplugged. {learn-power}",
+      "body": [
+        "It is a 2-pin JST PH socket {schematic-file}, and its opening faces the long edge with the 12-pin row {shop-photo-side}. Its polarity matches Adafruit's batteries, and a battery wired the other way round can destroy the board {learn-power}.",
+        "Two 100 kΩ resistors halve the battery voltage onto pin 9, so your code can measure it: read pin 9 as A7 and double the result {schematic-file} {learn-power}."
+      ],
+      "facts": [["Connector", "JST PH, 2 pins {schematic-file}"]],
+      "pins": ["bat-gnd", "bat-vbat", "vbat", "d9"],
+      "shapes": [{ "kind": "jst", "x": -14.605, "z": -7.274, "w": 7.6, "d": 7.9, "h": 4.8, "rot": 270, "label": "Battery" }],
+      "src": ["learn-power", "schematic-file", "shop-photo-side", "board-file", "m0-express-step"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "KMR2",
+      "summary": "Restarts the board. Press it twice quickly to start the bootloader, which loads new code. {learn-arduino} {learn-adapting}",
+      "body": [
+        "It connects the RESET pin to GND {schematic-file}, and pulling that pin low resets the chip {samd21-datasheet}.",
+        "If an upload leaves the board stuck, a double-click brings back the bootloader. The red LED pulses, and the bootloader waits until new code arrives {learn-arduino} {learn-adapting}."
+      ],
+      "tryIt": "Double-click Reset. The red LED pulses, and the board waits for new code. {learn-adapting}",
+      "pins": ["reset"],
+      "shapes": [{ "kind": "button", "x": -16.002, "z": 4.953, "w": 4.6, "d": 2.8, "h": 1.94, "label": "Reset" }],
+      "src": ["learn-arduino", "learn-adapting", "schematic-file", "samd21-datasheet", "board-file", "m0-express-step"]
+    },
+    {
+      "id": "red-led",
+      "name": "Red LED (13)",
+      "summary": "A small red LED on pin 13 that your code can switch on and off. {learn-pinouts} {variant-h}",
+      "body": [
+        "It is wired to pin 13 through a 2.2 kΩ resistor {schematic-file}. In Arduino it is `LED_BUILTIN` {variant-h}, and in CircuitPython `board.LED` {circuitpython-pins}. It pulses while the board waits in its bootloader {learn-adapting}."
+      ],
+      "pins": ["d13"],
+      "shapes": [{ "kind": "led", "x": -22.755, "z": -5.929, "w": 2.02, "d": 1.25, "h": 1.1 }],
+      "src": ["learn-pinouts", "variant-h", "schematic-file", "circuitpython-pins", "learn-adapting", "board-file", "m0-express-step"]
+    },
+    {
+      "id": "charge-led",
+      "name": "Charge LED (CHG)",
+      "summary": "An orange LED that lights while the battery charges. It can flicker when no battery is plugged in, which is normal. {schematic-file} {learn-power}",
+      "pins": ["vbus"],
+      "shapes": [{ "kind": "led", "x": -22.987, "z": 5.842, "w": 2.02, "d": 1.25, "h": 1.1 }],
+      "src": ["schematic-file", "learn-power", "board-file", "m0-express-step"]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "summary": "Turns the 5 V from USB, or the battery's voltage, into the 3.3 V the board runs on. It gives 500 mA at peak. {schematic-file} {learn-power}",
+      "body": [
+        "Its input is VBUS, which the battery also feeds through a diode when USB is unplugged {schematic-file}. Tie the EN pin to GND and it switches off, while VBAT and VBUS stay powered {learn-power}.",
+        "The revision C schematic names an SPX3819-3.3 {schematic-file}. In Adafruit's photo of the board sold now, the regulator is marked G3P {shop-photo-top-full}, which is Diodes Incorporated's marking for its AP2112K-3.3 {ap2112-datasheet}. Adafruit's Feather M0 Express has an AP2112-3.3 in the same place {m0-express-board-file}."
+      ],
+      "facts": [
+        ["Package", "SOT-23-5 {schematic-file} {board-file}"],
+        ["Marking", "G3P in Adafruit's photo, the AP2112K-3.3 {shop-photo-top-full} {ap2112-datasheet}"],
+        ["Revision C schematic", "SPX3819-3.3 {schematic-file}"]
+      ],
+      "pins": ["en", "3v3", "vbus"],
+      "shapes": [{ "kind": "chip-soic", "x": -7.239, "z": -4.064, "w": 3.0, "d": 3.0, "h": 1.4, "rot": 180, "label": "Regulator" }],
+      "src": ["schematic-file", "learn-power", "board-file", "shop-photo-top-full", "ap2112-datasheet", "m0-express-board-file", "m0-express-step"]
+    },
+    {
+      "id": "charger",
+      "name": "Battery charger",
+      "partNumber": "MCP73831T-2ACI/OT",
+      "summary": "Charges the LiPo battery from USB at 100 mA. {schematic-file} {shop-page}",
+      "body": [
+        "With USB plugged in, the board runs from USB and charges the battery {learn-power}. Unplug it and the battery takes over {learn-power}. The orange CHG LED lights while it charges {schematic-file} {learn-power}.",
+        "A 10 kΩ resistor on its PROG pin sets the 100 mA {schematic-file}."
+      ],
+      "pins": ["vbat", "vbus", "bat-vbat"],
+      "shapes": [{ "kind": "chip-soic", "x": -11.557, "z": 3.683, "w": 3.0, "d": 3.0, "h": 1.4, "rot": 180, "label": "Charger" }],
+      "src": ["schematic-file", "shop-page", "learn-power", "board-file", "m0-express-step"]
+    },
+    {
+      "id": "crystal",
+      "name": "32.768 kHz crystal",
+      "summary": "A 32.768 kHz crystal that gives the SAMD21 its clock and keeps its real-time clock on time. {shop-page} {schematic-file}",
+      "shapes": [{ "kind": "crystal-smd", "x": -7.62, "z": 6.604, "w": 3.5, "d": 1.5, "h": 0.8 }],
+      "src": ["shop-page", "schematic-file", "variant-h", "board-file", "m0-express-step"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Pin voltage limit",
+      "text": "Microchip's current datasheet gives VDD + 0.6 V, 3.9 V on this board, for its −40 to 85 °C chips {samd21-datasheet}, and the chip in Adafruit's photo is marked G18A-U, one of those {shop-photo-top} {samd21-datasheet}. The same datasheet gives VDD + 0.3 V, 3.6 V, for its 105 °C chips {samd21-datasheet}, and so does the 2015 Atmel datasheet that Adafruit links {atmel-42181}. This page uses 3.9 V. 5 V is over both."
+    },
+    {
+      "topic": "Analog on RX and TX",
+      "text": "Adafruit's pinouts page says RX and TX can also be analog inputs {learn-pinouts}, and the chip has analog channels AIN19 and AIN18 there {samd21-datasheet} {prettypins}. Adafruit's Arduino core gives both pins no analog channel, so `analogRead()` does not work on them {variant-cpp}. This page follows the code."
+    },
+    {
+      "topic": "Which pins do PWM",
+      "text": "The shop page says every pin can do PWM {shop-page}, and the pinouts page says nearly all {learn-pinouts}. Adafruit's PWM notes say A5 cannot, list 5, 6, 9, 10, 11, 12, 13, A3 and A4 as free of conflicts, and add TX and SDA when only the SPI pins keep their jobs {learn-adapting}. Adafruit's Arduino core gives PWM to RX, TX, 5, 6, 9 to 13 and A1 to A4, and none to SDA {variant-cpp}. This page follows the code."
+    },
+    {
+      "topic": "Number of analog inputs",
+      "text": "The shop page and the guide say 6 analog inputs {shop-page} {learn-overview}. Adafruit's Arduino core also reads analog on pin 9, as A7, so seven header pins read analog {variant-cpp} {variant-h}."
+    },
+    {
+      "topic": "Timers in the pin diagram",
+      "text": "Adafruit's pin diagram lists timer TC6 on A5 and TC7 on 6 {prettypins}. Microchip says TC6 and TC7 are not on this chip {samd21-datasheet}, and Adafruit's PWM notes list only TC3 to TC5 and TCC0 to TCC2 {learn-adapting}. This page leaves TC6 and TC7 out."
+    },
+    {
+      "topic": "Analog reference limit",
+      "text": "Adafruit's pinouts page says AREF can go up to 3.3 V {learn-pinouts}. Microchip gives 1.0 V to 2.7 V for an external reference on this board {samd21-datasheet}. This page uses the narrower range."
+    },
+    {
+      "topic": "DAC range",
+      "text": "Adafruit says A0's DAC can be set anywhere from 0 to 3.3 V {learn-pinouts}. Microchip gives a linear output from 0.05 V to 3.25 V, into a load of at least 5 kΩ {samd21-datasheet}. This page uses Microchip's range."
+    },
+    {
+      "topic": "Board size",
+      "text": "The shop page gives 51 × 23 × 8 mm and, in the same line, 2.0 × 0.9 × 0.28 inches, which is 7.1 mm thick {shop-page}. The board file's outline is 50.80 × 22.86 mm {board-file}, and the fab print gives 2 × 0.9 inches {fab-print}. This page uses the board file."
+    },
+    {
+      "topic": "Board revision",
+      "text": "The only published board file is revision C, from 2015 {board-file} {pcb-repo}. Adafruit's photo of the board sold now shows revision D {shop-photo-back}, and the shop's only dated change is the silkscreen of July 11, 2023 {shop-page}. The header labels are the same in the file and on the board sold {board-file} {shop-photo-top}. This page takes positions from the revision C file."
+    },
+    {
+      "topic": "Regulator part number",
+      "text": "The revision C schematic and board file name the regulator SPX3819-3.3 {schematic-file} {board-file}. In Adafruit's photo of the board sold now, the regulator in that place is marked G3P {shop-photo-top-full}, which Diodes Incorporated gives as the marking of its AP2112K-3.3 {ap2112-datasheet}, and the Feather M0 Express has an AP2112-3.3 there {m0-express-board-file}. No Adafruit text names the regulator of the board sold now, so this page gives no single part number. Its size comes from the Express model {m0-express-step}, and its 500 mA peak rating from Adafruit {learn-power}."
+    },
+    {
+      "topic": "Charge LED colour",
+      "text": "The schematic names the CHG LED orange {schematic-file}. Adafruit's FAQ calls it yellow {learn-help}. This page follows the schematic."
+    },
+    {
+      "topic": "CircuitPython on this board",
+      "text": "Adafruit's guide says the M0 does not have enough room to run CircuitPython programs and suggests bigger boards {learn-adapting}. Adafruit still builds a reduced CircuitPython for this board {circuitpython-pins} {circuitpython-mk}. This page gives its pin names."
+    }
+  ],
+  "sources": [
+    { "key": "learn-overview", "label": "Adafruit Feather M0 Basic Proto: Overview", "publisher": "Adafruit Industries", "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/overview", "kind": "user-guide" },
+    { "key": "learn-pinouts", "label": "Adafruit Feather M0 Basic Proto: Pinouts", "publisher": "Adafruit Industries", "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/pinouts", "kind": "user-guide" },
+    { "key": "learn-power", "label": "Adafruit Feather M0 Basic Proto: Power Management", "publisher": "Adafruit Industries", "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/power-management", "kind": "user-guide" },
+    { "key": "learn-adapting", "label": "Adafruit Feather M0 Basic Proto: Adapting Sketches to M0 & M4", "publisher": "Adafruit Industries", "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/adapting-sketches-to-m0", "kind": "user-guide" },
+    { "key": "learn-arduino", "label": "Adafruit Feather M0 Basic Proto: Using with Arduino IDE", "publisher": "Adafruit Industries", "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/using-with-arduino-ide", "kind": "user-guide" },
+    { "key": "learn-assembly", "label": "Adafruit Feather M0 Basic Proto: Assembly", "publisher": "Adafruit Industries", "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/assembly", "kind": "user-guide" },
+    { "key": "learn-help", "label": "Adafruit Feather M0 Basic Proto: Feather HELP", "publisher": "Adafruit Industries", "url": "https://learn.adafruit.com/adafruit-feather-m0-basic-proto/feather-help", "kind": "user-guide" },
+    { "key": "shop-page", "label": "Adafruit Feather M0 Basic Proto (product 2772)", "publisher": "Adafruit Industries", "url": "https://www.adafruit.com/product/2772", "kind": "product-page" },
+    { "key": "samd21-datasheet", "label": "SAM D21/DA1 Family Data Sheet (DS40001882L)", "publisher": "Microchip Technology Inc.", "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf", "kind": "datasheet" },
+    { "key": "atmel-42181", "label": "Atmel SMART SAM D21 Datasheet (Atmel-42181G, 09/2015), the copy Adafruit links", "publisher": "Atmel Corporation (now Microchip Technology Inc.)", "url": "https://www.adafruit.com/images/product-files/2772/atmel-42181-sam-d21_datasheet.pdf", "kind": "datasheet" },
+    { "key": "ap2112-datasheet", "label": "AP2112 CMOS LDO regulator with enable, datasheet DS39724 Rev. 2-2", "publisher": "Diodes Incorporated", "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf", "kind": "datasheet" },
+    { "key": "schematic-file", "label": "Adafruit Feather M0 Basic rev C.sch (Eagle schematic)", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/blob/master/Adafruit%20Feather%20M0%20Basic%20rev%20C.sch", "kind": "schematic" },
+    { "key": "prettypins", "label": "Adafruit Feather M0 Basic Proto pin diagram (PrettyPins PDF)", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/blob/master/Adafruit%20Feather%20M0%20Basic%20Proto%20Pinout.pdf", "kind": "pinout" },
+    { "key": "fab-print", "label": "Feather M0 Basic fabrication print (dimensions in inches)", "publisher": "Adafruit Industries", "url": "https://learn.adafruit.com/assets/28802", "kind": "dimensions" },
+    { "key": "board-file", "label": "Adafruit Feather M0 Basic rev C.brd (Eagle board, revision C)", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/blob/master/Adafruit%20Feather%20M0%20Basic%20rev%20C.brd", "kind": "other" },
+    { "key": "pcb-repo", "label": "Adafruit-Feather-M0-Basic-Proto-PCB repository", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB", "kind": "repository" },
+    { "key": "m0-express-step", "label": "Feather M0 Express 3D model (STEP), used for part sizes and heights", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/3403%20Feather%20M0%20Express/3403%20Feather%20M0%20Express.step", "kind": "other" },
+    { "key": "m0-express-board-file", "label": "Adafruit Feather M0 Express.brd (Eagle board of product 3403)", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/Adafruit-Feather-M0-Express-PCB/blob/master/Adafruit%20Feather%20M0%20Express.brd", "kind": "other" },
+    { "key": "cad-parts-repo", "label": "Adafruit_CAD_Parts repository", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/Adafruit_CAD_Parts", "kind": "repository" },
+    { "key": "variant-cpp", "label": "ArduinoCore-samd variants/feather_m0/variant.cpp", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/ArduinoCore-samd/blob/master/variants/feather_m0/variant.cpp", "kind": "code" },
+    { "key": "variant-h", "label": "ArduinoCore-samd variants/feather_m0/variant.h", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/ArduinoCore-samd/blob/master/variants/feather_m0/variant.h", "kind": "code" },
+    { "key": "wiring-digital", "label": "ArduinoCore-samd cores/arduino/wiring_digital.c", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/ArduinoCore-samd/blob/master/cores/arduino/wiring_digital.c", "kind": "code" },
+    { "key": "circuitpython-pins", "label": "CircuitPython pins.c for feather_m0_basic", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/circuitpython/blob/main/ports/atmel-samd/boards/feather_m0_basic/pins.c", "kind": "code" },
+    { "key": "circuitpython-config", "label": "CircuitPython mpconfigboard.h for feather_m0_basic", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/circuitpython/blob/main/ports/atmel-samd/boards/feather_m0_basic/mpconfigboard.h", "kind": "code" },
+    { "key": "circuitpython-mk", "label": "CircuitPython mpconfigboard.mk for feather_m0_basic", "publisher": "Adafruit Industries", "url": "https://github.com/adafruit/circuitpython/blob/main/ports/atmel-samd/boards/feather_m0_basic/mpconfigboard.mk", "kind": "code" },
+    { "key": "shop-photo-top", "label": "Shop photo 2772-13: top of the board as sold now", "publisher": "Adafruit Industries", "url": "https://cdn-shop.adafruit.com/970x728/2772-13.jpg", "kind": "other" },
+    { "key": "shop-photo-top-full", "label": "Shop photo 2772-13 at full size: top of the board as sold now", "publisher": "Adafruit Industries", "url": "https://cdn-shop.adafruit.com/original/2772-13.jpg", "kind": "other" },
+    { "key": "shop-photo-back", "label": "Shop photo 2772-14: back of the board as sold now", "publisher": "Adafruit Industries", "url": "https://cdn-shop.adafruit.com/970x728/2772-14.jpg", "kind": "other" },
+    { "key": "shop-photo-side", "label": "Shop photo 2772-12: side view of the battery socket", "publisher": "Adafruit Industries", "url": "https://cdn-shop.adafruit.com/970x728/2772-12.jpg", "kind": "other" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "The model is the board sold now, product 2772, with the silkscreen of July 11, 2023 {shop-page} and the revision letter D {shop-photo-back}. Adafruit publishes only the revision C board file, from 2015 {board-file} {pcb-repo}, and the shop's only dated change since is that silkscreen {shop-page}. Pin positions, and the centres of the chips, LEDs, reset button and crystal, come from that file, and its header labels match the board sold {board-file} {shop-photo-top}. Adafruit has no 3D model of this board {cad-parts-repo}, so part sizes and heights come from its model of the Feather M0 Express, which uses the same parts in the same places {m0-express-step} {m0-express-board-file}. That includes the regulator: the revision C schematic names an SPX3819-3.3 {schematic-file}, but the regulator in Adafruit's photo of the board sold now carries the marking of the AP2112K-3.3 {shop-photo-top-full} {ap2112-datasheet}, and the Express has an AP2112-3.3 in that place {m0-express-board-file}. The micro-USB and battery sockets are placed from their bodies in the Express model, not from their solder pads in the board file {m0-express-step}. The headers come loose in the bag, so the rows are drawn as bare holes {shop-page} {learn-assembly}. Solder them pointing down to plug the board into a solderless breadboard {shop-page} {learn-assembly}. The prototyping area of 40 holes at the far end is not drawn {board-file}."
+}

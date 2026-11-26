@@ -111,6 +111,15 @@
    "resolved": true,
    "linkNote": "HTTP 200, 1,217,248 bytes, 13 pages, 'December 2019 Rev. 2.0.5'. The SOT-23 dimension table is an image on page 12, read from a render."
   },
+  "ap2112-datasheet": {
+   "label": "AP2112 600mA CMOS LDO Regulator with Enable, DS39724 Rev. 2-2",
+   "publisher": "Diodes Incorporated",
+   "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+   "kind": "datasheet",
+   "covers": "Marking ID of the AP2112K-3.3 in SOT25 (SOT-23-5), to identify the regulator in Adafruit's full-size photo of the board sold now. Not a source for board limits (recipe decisions).",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-25, 755,270 bytes, 18 pages, 'June 2017', sha256 ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f. Text of pages 1, 12 and 13 read with pypdf; page 13 also read from a render. Added in build fix round 2."
+  },
   "schematic-file": {
    "label": "Adafruit Feather M0 Basic rev C.sch (Eagle schematic)",
    "publisher": "Adafruit Industries",
@@ -245,6 +254,15 @@
    "covers": "Top silkscreen of the board in the shop today (labels of both header rows, 'Chg'), chip marking, black mask and gold pads, proto grid.",
    "resolved": true,
    "linkNote": "HTTP 200, 701,969 bytes JPEG 970 x 728 (linked from the product page gallery, alt text 'Top down view of a Adafruit Feather M0 Basic Proto - ATSAMD21 Cortex M0.'). Read by eye, labels zoomed 2x, chip zoomed 6x."
+  },
+  "shop-photo-top-full": {
+   "label": "Shop photo 2772-13 at full size (4092 x 3147): top of the board as sold now",
+   "publisher": "Adafruit Industries",
+   "url": "https://cdn-shop.adafruit.com/original/2772-13.jpg",
+   "kind": "other",
+   "covers": "The same photo as shop-photo-top at full resolution; used for the marking on the regulator U2, which the 970 x 728 copy does not show legibly.",
+   "resolved": true,
+   "linkNote": "HTTP 200 on 2026-11-25, 12,309,987 bytes JPEG 4092 x 3147, sha256 0e3cfb1b95a0726f34e6adc2be3a01d8b6b3a4ee5bbd06ce99d398f658a253f9. Read by eye from a 2x crop of the regulator, also turned 180 degrees. Added in build fix round 2."
   },
   "shop-photo-back": {
    "label": "Shop photo 2772-14: back view of the board as sold now",
@@ -2761,6 +2779,38 @@
    "source": "samd21-datasheet",
    "locator": "Section 28.4 Signal Description (SERCOM I2C), PDF p.498; Table 7-1 rows PB09, PA09, PA12, PA13 (PDF p.28) and PA16, PA17, PA22, PA23 (PDF p.29), SERCOM (C) and SERCOM-ALT (D) columns",
    "quote": "PAD[0] Digital I/O SDA PAD[1] Digital I/O SCL … Not all the pins are I2C pins. Refer to Table 7-5. SERCOM Pins Supporting I2C … PB09 … SERCOM4/PAD[1] … PA09 … SERCOM0/PAD[1] SERCOM2/PAD[1] … PA12 … SERCOM2/PAD[0] SERCOM4/PAD[0] … PA13 … SERCOM2/PAD[1] SERCOM4/PAD[1] … PA16 … SERCOM1/PAD[0] SERCOM3/PAD[0] … PA17 … SERCOM1/PAD[1] SERCOM3/PAD[1] … PA22 … SERCOM3/PAD[0] SERCOM5/PAD[0] … PA23 … SERCOM3/PAD[1] SERCOM5/PAD[1]"
+  },
+  {
+   "id": "F313",
+   "claim": "In Adafruit's full-size photo of the board sold now, the five-lead SOT-23-5 part at the board file's U2 place (right of the battery socket, next to diode D1 on the board's middle side, three leads toward the 12-pin edge) is marked with a logo and 'G3P'.",
+   "value": "U2 marked 'G3P' with a logo",
+   "source": "shop-photo-top-full",
+   "locator": "Photo 2772-13 at 4092 x 3147 px, USB at left and the 12-pin row at top; the part is at about px (1635, 1320), right of the battery socket and directly below the SOD-123 diode (board-file D1); the marking reads upright with the photo turned 180 degrees. Same place as board-file U2 (F253) and Learn's caption 'the 3.3V regulator ... just to the right of the JST jack' (F256).",
+   "quote": "(photo) [logo] G3P"
+  },
+  {
+   "id": "F314",
+   "claim": "Diodes Incorporated marks the 3.3 V AP2112 in its SOT25 package (the SOT-23-5), part AP2112K-3.3TRG1, with its logo and the marking ID 'G3P'.",
+   "value": "AP2112K-3.3TRG1 (SOT25): marking ID G3P, after the logo",
+   "source": "ap2112-datasheet",
+   "locator": "page 12, Ordering Information table, SOT25 rows; page 13, Marking Information (1) SOT25; page 1, Description (SOT25 is the former SOT23-5)",
+   "quote": "SOT25 -40 to +85°C … 3.3V AP2112K-3.3TRG1 G3P … (1) SOT25 … XXX … : Logo XXX : Marking ID (See Ordering Information) … Previously SOT-23-5, SOT-89-5 and SOIC-8 packages were respectively identified as SOT23-5, SOT89-5 and SO-8 but have been renamed"
+  },
+  {
+   "id": "F315",
+   "claim": "In the Feather M0 Express 3D model, the regulator U2 (SOT23-5) measures 3.00 x 3.00 mm with leads, 1.40 mm tall, centred on the board file's U2 place.",
+   "value": "3.00 x 3.00 mm with leads, 1.40 mm tall; site centre (-7.239, -4.064)",
+   "source": "m0-express-step",
+   "locator": "component SOT23-5:U2; Open CASCADE box x 16.661..19.661 y 13.994..16.994 z 1.570..2.970 (board top face z = 1.570; centre = Eagle (18.161, 15.494), F253, F284); tools/positions/step.py --top left: x -7.239, z -4.064, w 3.0, d 3.0, height 1.4",
+   "quote": "SOT23-5:U2"
+  },
+  {
+   "id": "F316",
+   "claim": "In the Feather M0 Express 3D model the battery socket X1 is five solids: the housing JSTPH2:X1#3 is 7.90 x 7.60 mm and 4.80 mm tall, its outer face 0.356 mm inside the board edge on the 12-pin side; the two contacts (#2, #4) reach 1.00 mm past the housing toward the board's middle, which is why the whole component (F287) is 8.60 mm deep; #1 and #5 are the two mounting tabs.",
+   "value": "housing 7.90 x 7.60 x 4.80 mm; site centre (-14.605, -7.274)",
+   "source": "m0-express-step",
+   "locator": "components JSTPH2:X1#1..#5; Open CASCADE boxes: #3 x 6.845..14.745 y 14.904..22.504 z 1.570..6.370; #2 x 9.545..10.045 and #4 x 11.545..12.045, y 13.904..22.104 z 1.570..4.920; #1 x 13.845..14.345 and #5 x 7.245..7.745, y 19.204..22.504 z 1.570..3.570 (board y 0..22.860, top face z = 1.570); tools/positions/step.py --top left: #3 at x -14.605, z -7.274, w 7.9, d 7.6, height 4.8",
+   "quote": "JSTPH2:X1"
   }
  ],
  "conflictsBetweenSources": [
@@ -2775,7 +2825,8 @@
   "Board revision: board-file REV attribute is C (line 4315) and the files date from 2015-12-08 (pcb-repo); shop-page's only dated revision is the July 11, 2023 Pinguin silkscreen; shop-photo-back shows a circled 'D' on the board sold now, and shop-photo-top prints 'Chg' where the file prints 'CHG'. No Adafruit text says what changed in rev D beyond the silkscreen. The page models rev C copper with the file's positions (recipe decision: positions from the older file for everything the product page or guide does not say changed) and says so in modelNote; header labels are identical in the file and the photos.",
   "Charge LED colour: schematic-file part CHG has value 'ORANGE' (line 4174), and the recipe calls it orange; learn-help calls it 'The yellow LED'. The page follows the schematic (README rule 3: part values from the schematic beat prose).",
   "CircuitPython: learn-adapting says 'The M0 chip does not have enough room to run CircuitPython programs. It is recommended you look at other boards with bigger microcontrollers.'; circuitpython-pins and circuitpython-config show Adafruit still builds CircuitPython for this exact board ('Adafruit Feather M0 Basic', a reduced build per circuitpython-mk 'CIRCUITPY_FULL_BUILD = 0'). The page follows the recipe decision (the pin intro says CircuitPython writes board.D5); the guide's caution may be quoted next to it.",
-  "Regulator part for heights: m0-express-board-file has U2 'AP2112-3.3' (line 4606), this board's schematic-file has 'SPX3819-3.3' (line 4162). Per Answer 2 the regulator's size comes from spx3819-datasheet (A max 1.45 mm), not from the Express model's 1.40 mm SOT23-5 box."
+  "Regulator part for heights: m0-express-board-file has U2 'AP2112-3.3' (line 4606), this board's schematic-file has 'SPX3819-3.3' (line 4162). Per Answer 2 the regulator's size comes from spx3819-datasheet (A max 1.45 mm), not from the Express model's 1.40 mm SOT23-5 box. [Build fix round 2, 2026-11-25: superseded by the next entry. Adafruit's full-size photo shows the board sold now with the AP2112K-3.3's marking (F313, F314), so the regulator's size comes from the Express model (F315).]",
+  "Regulator part number: schematic-file names U2 'SPX3819-3.3' (line 4162, F252) and board-file gives the same value (line 4547, F253), both revision C (2015). shop-photo-top-full, the board sold now (revision D, F6), shows the part at U2's place marked with a logo and 'G3P' (F313); ap2112-datasheet gives 'G3P' as the marking ID of the AP2112K-3.3TRG1 in SOT25 (F314), and the Feather M0 Express has an AP2112-3.3 at the same place (m0-express-board-file line 4606, F284). The SPX3819 datasheet (Rev. 2.0.5) lists no marking code (ordering table, p.4). No Adafruit text names the revision D regulator. The page gives no single part number: the regulator's text and a conflict entry name both, and its size comes from the Express model's U2 (F315; Answer 2, second step), not from spx3819-datasheet. The 500 mA peak rating stays: it is Adafruit's (F182, F237, F238). Added in build fix round 2; replaces the previous entry."
  ],
  "alsoWorthKnowing": [
   "Several header pins share an external-interrupt line in Adafruit's variant (variant-cpp): line 2 is used by 10 (PA18), A0 (PA02) and A5 (PB02); line 4 by 6 (PA20) and A3 (PA04); line 7 by 9 (PA07) and SCL (PA23); line 10 by TX (PA10) and MOSI (PB10); line 11 by RX (PA11) and SCK (PB11). The SAMD21 has 16 external interrupt lines in all (samd21-datasheet Features, p.1: '16 external interrupts'). learn-pinouts still says 'All pins can be interrupt inputs'.",
@@ -2797,7 +2848,7 @@
   "Current per pin as an absolute maximum: Microchip gives output current characteristics (2/2.5 mA normal drive, 7/10 mA strong drive, Table 37-15) and per-cluster totals, but no absolute maximum for one pin. The limits row for current per pin uses the Table 37-15 values; there is no separate 'absolute maximum current per pin' row from Microchip.",
   "Maximum voltage on the USB and BAT pins and the regulator's maximum input: Not specified by Adafruit (Learn gives only '5V USB' and '4.2/3.7V' batteries). The SPX3819 and MCP73831 datasheets are not allowed for board limits (recipe decisions).",
   "Board thickness of this board: no source states it. The Feather M0 Express 3D model's board is 1.57 mm; README says to use 1.6 mm labelled as an estimate when no source states it (see notesForBuilder).",
-  "Which regulator the current (rev D) board carries: only the 2015 rev C schematic names it (SPX3819-3.3); the shop and Learn pages give no part number, and the photo marking is unreadable.",
+  "Which regulator the current (rev D) board carries: only the 2015 rev C schematic names it (SPX3819-3.3); the shop and Learn pages give no part number, and the photo marking is unreadable. [Build fix round 2, 2026-11-25: the full-size photo (shop-photo-top-full) is legible: the marking is 'G3P' (F313), the AP2112K-3.3's marking ID (F314). No Adafruit text names the revision D regulator, so the page names both parts and gives no single part number (conflictsBetweenSources, last entry).]",
   "What changed in revision D besides the silkscreen: no Adafruit document says; the only published files are rev C.",
   "Header pin height and length: the headers come loose and no Adafruit source for this product dimensions them.",
   "Which header pins the chip reads at reset: none. No source names any header pin as a boot or strapping pin; the SAMD21's only reset-time debug detection uses SWCLK, which is a bottom test pad, not a header pin. Give no header pin a reset warning.",
@@ -2817,7 +2868,7 @@
   "Tags: analog-in on A0-A5 and on 9 (A7); not on RX/TX (code: No_ADC_Channel). dac on A0 only. pwm per variant-cpp: 0, 1, 5, 6, 9, 10, 11, 12, 13, A1, A2, A3, A4 (not A0, A5, SDA, SCL, SCK, MOSI, MISO). Consider limited: true on 0, 1, A1, A2 (not in learn-adapting's conflict-free list) with a footnote quoting learn-adapting. interrupt: every header GPIO has an external interrupt line and learn-pinouts says 'All pins can be interrupt inputs', so tag none and say so in pinIntro, adding that some pins share a line (alsoWorthKnowing). touch: datasheet Y lines exist (alsoWorthKnowing) but no Adafruit code or guide offers touch on this board; recipe is silent. No input-only and no 5 V tolerant pins.",
   "Categories: A0-A5 are `analog` (their pin-table names are analog names); 9 is `digital` with analog-in; SDA, SCL, RX, TX are `bus` only if the builder takes the pin-table names SDA/SCL and D0/D1 (PrettyPins calls RX/TX 'D0'/'D1', so they are `digital` with buses); MISO/MOSI/SCK are bus-role names; RST, EN and AREF are `control`; BAT, USB, 3V are `power`; two GND.",
   "Limits table: absolute maximum VDD 3.8 V, VPIN VDD+0.6 V (= 3.9 V; conflict with 3.6 V recorded), 92 mA per VDD pin, 130 mA per GND pin, 46 mA source / 65 mA sink per cluster; recommended VDD 1.62-3.63 V, 3.3 V typical, -40 to 85 °C; per pin 7 mA source / 10 mA sink with strong drive, which Adafruit's core sets on OUTPUT (2 / 2.5 mA otherwise); ADC reference 1.0 V to 2.7 V; DAC 0.05 V to 3.25 V. Board: regulator 500 mA peak, not continuous from 5 V; charge 100 mA. USB/BAT maximum voltage: 'Not specified by Adafruit'.",
-  "Parts and heights (Answer 2: Feather M0 Express 3D model, same part numbers, same positions): X3 micro-USB 5.60 x 8.80 x 2.77 mm above the top face, bottom 0.23 mm below it, overhangs the edge by 0.555 mm (overhang: true; opening toward Eagle -x = site -x, rot 180); X1 JST PH 7.90 x 8.60 x 4.80 mm, opening toward the JP3 edge per shop-photo-side (Eagle +y = site -z, rot 270; check against the photo); SW1 KMR2 4.61 x 2.81 x 1.94 mm; U$4 7.00 x 7.00 x 1.00 mm; U3 SOT23-5 3.00 x 3.00 x 1.40 mm; X2 3.50 x 1.50 x 0.80 mm; L and CHG 2.02 x 1.25 x 1.10 mm. U2 is a different part on the Express, so use spx3819-datasheet: 2.90 x 1.60 mm body, 1.45 mm maximum height. Say in the README which source each height came from. Body boxes from the 3D model are centres of the body, not placement origins (X3's body centre is Eagle x 2.245, not the element's 4.445).",
+  "Parts and heights (Answer 2: Feather M0 Express 3D model, same part numbers, same positions): X3 micro-USB 5.60 x 8.80 x 2.77 mm above the top face, bottom 0.23 mm below it, overhangs the edge by 0.555 mm (overhang: true; opening toward Eagle -x = site -x, rot 180); X1 JST PH 7.90 x 8.60 x 4.80 mm, opening toward the JP3 edge per shop-photo-side (Eagle +y = site -z, rot 270; check against the photo); SW1 KMR2 4.61 x 2.81 x 1.94 mm; U$4 7.00 x 7.00 x 1.00 mm; U3 SOT23-5 3.00 x 3.00 x 1.40 mm; X2 3.50 x 1.50 x 0.80 mm; L and CHG 2.02 x 1.25 x 1.10 mm. U2 is a different part on the Express, so use spx3819-datasheet: 2.90 x 1.60 mm body, 1.45 mm maximum height. Say in the README which source each height came from. Body boxes from the 3D model are centres of the body, not placement origins (X3's body centre is Eagle x 2.245, not the element's 4.445). [Build fix round 2, 2026-11-25: U2 is sized from the Express model's U2 (F315), because the board sold now carries the Express's AP2112K-3.3 marking (F313, F314). X1 is drawn from the housing solid JSTPH2:X1#3 (F316), not the whole component of F287.]",
   "Prototyping grid: no shape (Answer 6). Describe it: 8 x 5 plated holes at 2.54 mm pitch, 1.2 mm drill, each unconnected, between the rows at the far end, plus a four-hole 3.3 V rail along the 12-pin side and a four-hole GND rail along the 16-pin side, each joined by an exposed copper strip and printed '3.3V' / 'GND'.",
   "modelNote: copper and positions from the rev C board file (2015); the board sold now carries the July 11, 2023 Pinguin silkscreen and a circled 'D' revision mark in Adafruit's photo; headers are included loose and usually soldered pointing down (decision). The file's silk layer is the old one; the header label text is the same in the file and in the current photo.",
   "Appearance from shop-photo-top: black mask (#1B2333), gold pads (#D4AF37), white silk (#E9EDF5).",
