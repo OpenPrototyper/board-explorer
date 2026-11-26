@@ -1,0 +1,363 @@
+{
+  "id": "esp32-c3-supermini",
+  "name": "ESP32-C3 SuperMini",
+  "maker": "community",
+  "provenance": "community",
+  "provenanceNote": "This page follows the ESP32C3 SuperMini published by Nologo (WMNologo) {nologo-getting-started}. Check these on the board in your hand: the default I2C pins, GPIO8 and GPIO9 in the Arduino core and on Nologo's pin map, which is captioned as the core's ESP32C3 Dev Module mapping, but GPIO4 and GPIO5 on Nologo's schematic {arduino-variant} {nologo-pin-map} {nologo-schematic}; which level lights the blue LED, low by the schematic and one of Nologo's example sketches but high by two others {nologo-schematic} {nologo-getting-started} {nologo-pin-usage}; and the chip, turned 45 degrees with the LED labelled IO8 in Nologo's drawing but square with the LED labelled 8 in its photo {nologo-dimension} {nologo-product-photo}.",
+  "families": ["esp32"],
+  "kind": "mcu",
+  "variant": "Nologo ESP32C3 SuperMini (ESP32-C3FN4 chip)",
+  "summary": "A thumb-sized board built around Espressif's ESP32-C3 chip, with Wi-Fi and Bluetooth LE. {nologo-getting-started} {esp32-c3-datasheet} Its USB-C socket powers it and connects your computer straight to the chip for uploads. {nologo-schematic}",
+  "aliases": ["ESP32C3 SuperMini", "ESP32C3SuperMini", "ESP32-C3 Super Mini", "Nologo ESP32C3 Super Mini", "C3 SuperMini"],
+  "facts": [
+    { "label": "3.3 V logic", "src": ["esp-faq-hardware", "esp32-c3-datasheet"] },
+    { "label": "Wi-Fi and Bluetooth LE", "src": ["esp32-c3-datasheet"] },
+    { "label": "4 MB flash", "src": ["nologo-getting-started", "esp32-c3-datasheet"] },
+    { "label": "USB-C", "src": ["nologo-schematic"] },
+    { "label": "16 pins", "src": ["nologo-schematic"] }
+  ],
+  "cardFacts": ["3.3 V logic", "Wi-Fi and Bluetooth LE", "Thumb-sized, 22.5 × 18 mm"],
+  "filters": {
+    "logic": "3.3",
+    "wireless": ["wifi", "bluetooth"],
+    "shape": ["breadboard"],
+    "core": "RISC-V",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B2333", "silk": "#E9EDF5", "pad": "#D4AF37" },
+  "size": { "x": 22.52, "z": 18.0, "t": 1.6 },
+  "outline": { "type": "rounded-rect", "radius": 0 },
+  "headers": [
+    {
+      "id": "h1",
+      "label": "H1",
+      "title": "Left side, header H1",
+      "axis": "x",
+      "origin": { "x": -9.73, "z": 7.62 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "gpio5", "name": "GPIO5", "printed": "5", "code": "5", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "MISO", "default": true }],
+          "functions": ["GPIO5", "A5", "ADC2_CH0", "FSPIWP", "MTDI"],
+          "warning": { "level": "careful", "text": "It is A5 in code {arduino-variant}, but it reads through the chip's second converter, ADC2, which is not factory-calibrated {esp32-c3-datasheet}. Espressif's ADC driver no longer supports one-shot reads on ADC2, because the results are not stable {idf-adc-oneshot}. Use GPIO0 to GPIO4 for analog readings." },
+          "note": "The schematic labels this pad SCL, but the Arduino core's I2C clock is GPIO9 {nologo-schematic} {arduino-variant}. By default it drives at the chip's 10 mA setting, lower than the 20 mA of most pins {esp32-c3-datasheet}.",
+          "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet", "idf-adc-oneshot"]
+        },
+        { "id": "gpio6", "name": "GPIO6", "printed": "6", "code": "6", "type": "I/O", "category": "digital", "buses": [{ "bus": "spi", "role": "Data out", "signal": "MOSI", "default": true }], "functions": ["GPIO6", "FSPICLK", "MTCK"], "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet"] },
+        { "id": "gpio7", "name": "GPIO7", "printed": "7", "code": "7", "type": "I/O", "category": "digital", "buses": [{ "bus": "spi", "role": "Chip select", "signal": "SS", "default": true }], "functions": ["GPIO7", "FSPID", "MTDO"], "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet"] },
+        {
+          "id": "gpio8", "name": "GPIO8", "printed": "8", "code": "8", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "functions": ["GPIO8"],
+          "warning": { "level": "careful", "text": "Read at reset. It must be high for the chip to wait for new code, so a part that holds it low then can stop uploads {esptool-boot-mode} {esp32-c3-datasheet}. It also drives the blue LED, which lights when the pin is low {nologo-schematic}." },
+          "note": "A 10 kΩ resistor on the board pulls it up to 3.3 V {nologo-schematic}. Arduino's default I2C data line and `LED_BUILTIN` {arduino-variant}.",
+          "sharedWith": ["blue-led"],
+          "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet", "esptool-boot-mode"]
+        },
+        {
+          "id": "gpio9", "name": "GPIO9", "printed": "9", "code": "9", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "functions": ["GPIO9"],
+          "warning": { "level": "careful", "text": "Wired to the BOOT button and read at reset: if it is low at that moment, the chip waits for new code instead of running yours {nologo-schematic} {esptool-boot-mode}." },
+          "note": "A 10 kΩ resistor on the board pulls it up to 3.3 V {nologo-schematic}. Arduino's default I2C clock {arduino-variant}.",
+          "sharedWith": ["boot"],
+          "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet", "esptool-boot-mode"]
+        },
+        { "id": "gpio10", "name": "GPIO10", "printed": "10", "code": "10", "type": "I/O", "category": "digital", "functions": ["GPIO10", "FSPICS0"], "src": ["nologo-schematic", "nologo-pin-map", "esp32-c3-datasheet"] },
+        { "id": "gpio20", "name": "GPIO20", "printed": "20", "code": "20", "type": "I/O", "category": "digital", "buses": [{ "bus": "serial", "role": "Receive", "signal": "RX", "default": true }], "functions": ["GPIO20", "U0RXD"], "note": "This serial port is `Serial0` in code. With this board's Arduino entry, `Serial` is the USB-C socket {arduino-hardwareserial} {arduino-boards-txt}.", "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "arduino-hardwareserial", "arduino-boards-txt", "esp32-c3-datasheet"] },
+        { "id": "gpio21", "name": "GPIO21", "printed": "21", "code": "21", "type": "I/O", "category": "digital", "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }], "functions": ["GPIO21", "U0TXD"], "note": "`Serial0` in code {arduino-hardwareserial}. The chip sends its start-up messages out of this pin at every reset {esp32-c3-datasheet}.", "src": ["nologo-schematic", "nologo-pin-map", "nologo-dimension", "arduino-variant", "arduino-hardwareserial", "esp32-c3-datasheet"] }
+      ]
+    },
+    {
+      "id": "h2",
+      "label": "H2",
+      "title": "Right side, header H2",
+      "axis": "x",
+      "origin": { "x": 8.05, "z": -7.62 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "castellated",
+      "pins": [
+        { "id": "gpio0", "name": "GPIO0", "printed": "0", "code": "0", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in" }], "functions": ["GPIO0", "A0", "ADC1_CH0", "XTAL_32K_P"], "note": "A0 in code. {arduino-variant}", "src": ["nologo-schematic", "nologo-pin-map", "nologo-dimension", "arduino-variant", "esp32-c3-datasheet"] },
+        { "id": "gpio1", "name": "GPIO1", "printed": "1", "code": "1", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in" }], "functions": ["GPIO1", "A1", "ADC1_CH1", "XTAL_32K_N"], "note": "A1 in code. {arduino-variant}", "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet"] },
+        {
+          "id": "gpio2", "name": "GPIO2", "printed": "2", "code": "2", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "analog-in" }],
+          "functions": ["GPIO2", "A2", "ADC1_CH2", "FSPIQ"],
+          "warning": { "level": "careful", "text": "Read at reset: do not hold it low then. Espressif recommends keeping it high because of glitches {esp32-c3-datasheet}; a 10 kΩ resistor on the board pulls it up to 3.3 V {nologo-schematic}." },
+          "note": "A2 in code {arduino-variant}. By default it drives at the chip's 10 mA setting, lower than the 20 mA of most pins {esp32-c3-datasheet}.",
+          "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet"]
+        },
+        { "id": "gpio3", "name": "GPIO3", "printed": "3", "code": "3", "type": "I/O", "category": "digital", "tags": [{ "id": "analog-in" }], "functions": ["GPIO3", "A3", "ADC1_CH3"], "note": "A3 in code {arduino-variant}. By default it drives at the chip's 10 mA setting, lower than the 20 mA of most pins {esp32-c3-datasheet}.", "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet"] },
+        { "id": "gpio4", "name": "GPIO4", "printed": "4", "code": "4", "type": "I/O", "category": "digital", "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }], "tags": [{ "id": "analog-in" }], "functions": ["GPIO4", "A4", "ADC1_CH4", "FSPIHD", "MTMS"], "note": "A4 in code; the schematic labels this pad SDA, but the Arduino core's I2C data line is GPIO8 {nologo-schematic} {arduino-variant}. By default it drives at the chip's 10 mA setting, lower than the 20 mA of most pins {esp32-c3-datasheet}.", "src": ["nologo-schematic", "nologo-pin-map", "arduino-variant", "esp32-c3-datasheet"] },
+        { "id": "3v3", "name": "3V3", "printed": "3.3", "type": "P", "category": "power", "functions": ["3.3 V supply"], "note": "The output of the board's 3.3 V regulator. {nologo-schematic}", "sharedWith": ["regulator"], "src": ["nologo-schematic", "nologo-pin-map", "nologo-dimension"] },
+        { "id": "gnd", "name": "GND", "printed": "G", "type": "G", "category": "ground", "functions": ["Ground"], "src": ["nologo-schematic", "nologo-pin-map", "nologo-dimension"] },
+        {
+          "id": "5v", "name": "5V", "type": "P", "category": "power",
+          "functions": ["VBUS", "5 V supply"],
+          "warning": { "level": "careful", "text": "Joined straight to the USB-C socket's 5 V line {nologo-schematic}. Never connect a supply here while USB is plugged in {nologo-getting-started}." },
+          "note": "The schematic calls it VBUS. Nologo gives 3.3 V to 6 V for a supply here {nologo-schematic} {nologo-getting-started}.",
+          "sharedWith": ["usb", "usb-diode"],
+          "src": ["nologo-schematic", "nologo-pin-map", "nologo-dimension", "nologo-getting-started"]
+        }
+      ]
+    }
+  ],
+  "pinIntro": "Names follow Nologo's pin map, and pins are numbered as on Nologo's schematic: H1 from the USB end, H2 from the antenna end {nologo-pin-map} {nologo-schematic}. The underside prints the GPIO number beside each signal pad and 5V, G and 3.3 beside the power pads; the top prints only 5V, G, 3.3, 0 and 21 {nologo-pin-map} {nologo-dimension}. That number is what you type in code with the Arduino board entry \"Nologo ESP32C3 Super Mini\", and A0 to A5 are GPIO0 to GPIO5 {arduino-variant} {arduino-boards-txt}. I2C, SPI and serial pins are the Arduino core's defaults, and you can move them in code {arduino-variant} {idf-gpio}. PWM is a fast on-off signal, often used to dim an LED. An interrupt runs a piece of your code the moment a pin changes. Any GPIO can do both, so no pin is marked for either {idf-gpio} {esp32-c3-datasheet}. The chip has six PWM channels, so at most six pins can give separate PWM signals at once {esp32-c3-datasheet}. Only GPIO0 to GPIO5 can wake the chip from deep sleep {idf-gpio}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Pins take 3.6 V at most, and more can damage them. A 5 V signal from an Uno or a 5 V sensor needs a voltage divider or a level shifter (a small adapter that drops 5 V signals to 3.3 V) first. {esp-faq-hardware}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "one-supply",
+      "title": "USB or the 5V pad, never both",
+      "text": "The 5V pad is joined straight to the USB-C socket's 5 V line. The board's diode sits after both, so it does not keep them apart {nologo-schematic}. Nologo says to power the board from USB or from a supply on the 5V pad, never both at once, and gives 3.3 V to 6 V for that supply {nologo-getting-started}. On a battery that runs flat and is then recharged, an ESP32-C3 may fail to start {esp-faq-hardware}.",
+      "badge": "power",
+      "pins": ["5v"]
+    },
+    {
+      "id": "read-at-reset",
+      "title": "Three pins are read at reset, two of them the I2C pins",
+      "text": "The chip reads GPIO2, GPIO8 and GPIO9 at reset, and after that they work as normal pins {esp32-c3-datasheet}. GPIO9 is the BOOT button: if it is low at reset, the chip waits for new code instead of running yours {nologo-schematic} {esptool-boot-mode}. GPIO8 must be high for that waiting mode, and it also drives the blue LED {esptool-boot-mode} {nologo-schematic}. The Arduino core's I2C pins are GPIO8 and GPIO9, so an I2C device that holds GPIO9 low at power-up has the same effect as the BOOT button {arduino-variant} {esptool-boot-mode}.",
+      "badge": "careful",
+      "pins": ["gpio2", "gpio8", "gpio9"]
+    },
+    {
+      "id": "board-entry",
+      "title": "Pick the Nologo ESP32C3 Super Mini board in Arduino",
+      "text": "Nologo's pin usage page says to pick \"ESP32C3 Dev Module\" {nologo-pin-usage}. That entry sends `Serial` to the TX and RX pins instead of the USB-C socket, and its `LED_BUILTIN` points at GPIO8 as an alias for an RGB LED, not the plain number 8 {arduino-boards-txt} {arduino-variant-esp32c3}. The \"Nologo ESP32C3 Super Mini\" entry prints `Serial` over USB and sets `LED_BUILTIN` to 8 {arduino-boards-txt} {arduino-variant}.",
+      "badge": "note",
+      "badgeLabel": "Arduino setup"
+    },
+    {
+      "id": "uploading",
+      "title": "Uploads may need BOOT and RST",
+      "text": "If your computer does not see the board, hold BOOT, press and release RST, then release BOOT. Nologo says each connection needs download mode again, that after one press the port is sometimes unstable and drops, and that after an upload you press RST once to start the sketch {nologo-getting-started}. USB goes to the chip itself, with no USB-to-serial chip between {nologo-schematic}, so while a sketch keeps the chip in deep sleep the board disappears from your computer {idf-usb-serial-jtag}.",
+      "badge": "note",
+      "badgeLabel": "Uploading",
+      "pins": ["gpio9"]
+    },
+    {
+      "id": "analog-pins",
+      "title": "Five pins read analog voltages",
+      "text": "GPIO0 to GPIO4 are the analog inputs, on the chip's first converter, ADC1 {esp32-c3-datasheet} {idf-gpio}. Even at the widest setting they measure up to 2.5 V, not 3.3 V {esp32-c3-datasheet}. A5 is GPIO5, on ADC2 {arduino-variant}, where Espressif's ADC driver no longer supports one-shot reads {idf-adc-oneshot}. Use A0 to A4 instead.",
+      "badge": "analog",
+      "pins": ["gpio0", "gpio1", "gpio2", "gpio3", "gpio4"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      { "parameter": "The chip's 3.3 V supply", "min": "−0.3", "max": "3.6", "unit": "V", "src": ["esp32-c3-datasheet"], "note": "The chip's own rating." },
+      { "parameter": "Voltage on any signal pin", "max": "3.6", "unit": "V", "src": ["esp-faq-hardware"] },
+      { "parameter": "Supply at the 5V pad", "max": "6", "unit": "V", "src": ["nologo-getting-started"], "note": "The top of Nologo's 3.3 V to 6 V range for this pad. Nologo gives no separate maximum." },
+      { "parameter": "Current out of all signal pins together", "max": "1000", "unit": "mA", "src": ["esp32-c3-datasheet"], "note": "The chip's own rating." }
+    ],
+    "recommended": [
+      { "parameter": "The chip's 3.3 V supply", "min": "3.0", "typ": "3.3", "max": "3.6", "unit": "V", "src": ["esp32-c3-datasheet"], "note": "The chip's own rating." },
+      { "parameter": "Supply at the 5V pad", "min": "3.3", "max": "6", "unit": "V", "src": ["nologo-getting-started"], "note": "Nologo's range. Only with USB unplugged. The supply passes the board's diode and regulator before the chip, so they may narrow this range." },
+      { "parameter": "Input voltage on a signal pin", "max": "VDD + 0.3", "unit": "V", "src": ["esp32-c3-datasheet", "nologo-schematic"], "note": "VDD is the voltage at the 3V3 pin, 3.3 V when the board's regulator makes it." },
+      { "parameter": "Current your supply must be able to give", "min": "0.5", "unit": "A", "src": ["esp32-c3-datasheet"], "note": "For the chip's 3.3 V supply." },
+      { "parameter": "Air temperature around the chip", "min": "−40", "max": "85", "unit": "°C", "src": ["esp32-c3-datasheet"], "note": "For the ESP32-C3FN4 chip. Nologo gives no rating for the board." }
+    ],
+    "drive": [
+      { "parameter": "Current a pin can supply when high, at the strongest setting", "typ": "40", "unit": "mA", "src": ["esp32-c3-datasheet"] },
+      { "parameter": "Current a pin can sink when low, at the strongest setting", "typ": "28", "unit": "mA", "src": ["esp32-c3-datasheet"] },
+      { "parameter": "Maximum current per pin", "unit": "mA", "src": ["esp32-c3-datasheet"], "note": "Not specified by Espressif." },
+      { "parameter": "Current the 3V3 pin can give your parts", "unit": "mA", "src": ["nologo-getting-started", "nologo-schematic", "esp32-c3-datasheet"], "note": "Not specified by Nologo. The chip runs from the same 3.3 V supply and draws peaks of up to 335 mA while Wi-Fi transmits." },
+      { "parameter": "Internal pull-up resistor", "typ": "45", "unit": "kΩ", "src": ["esp32-c3-datasheet"] }
+    ],
+    "driveNote": "The 40 mA and 28 mA figures are typical values at the strongest drive setting {esp32-c3-datasheet}. Pins start at a lower setting: 10 mA on GPIO2 to GPIO5 and 20 mA on the others {esp32-c3-datasheet}. Espressif publishes no maximum current per pin {esp32-c3-datasheet}.",
+    "note": "Power the board one way: the USB-C socket or the 5V pad, never both. {nologo-getting-started} These are the chip's limits where no board figure exists, and the board's parts may lower them."
+  },
+  "features": [
+    "Single-core 32-bit RISC-V processor, up to 160 MHz {esp32-c3-datasheet} {nologo-getting-started}",
+    "400 KB SRAM, and 4 MB flash inside the chip's package {esp32-c3-datasheet} {nologo-getting-started}",
+    "Wi-Fi 802.11 b/g/n at 2.4 GHz and Bluetooth 5 (LE) {esp32-c3-datasheet}",
+    "16 edge pads: two rows of 8, rows 15.24 mm apart {nologo-schematic} {nologo-dimension}",
+    "USB-C socket wired to the chip's own USB port, for power, uploads and serial messages {nologo-schematic} {arduino-boards-txt}",
+    "ME6211 regulator makes 3.3 V from USB or the 5V pad {nologo-schematic}",
+    "BOOT and RST buttons, a red power LED and a blue LED on GPIO8 {nologo-schematic} {nologo-dimension}",
+    "On-board Wi-Fi antenna, with a way to solder on an external one {nologo-schematic} {nologo-antenna-picture}",
+    "Deep sleep at about 43 µA, by Nologo's figure {nologo-getting-started}, though the red power LED stays lit whenever the board has power {nologo-schematic}",
+    "Circuit board 22.52 × 18.00 mm {nologo-dimension}"
+  ],
+  "parts": [
+    {
+      "id": "chip",
+      "name": "ESP32-C3 chip",
+      "partNumber": "ESP32-C3FN4",
+      "summary": "The ESP32-C3 chip runs your code and the radio. The 4 MB flash memory that holds your code is inside the same package. {nologo-getting-started} {esp32-c3-datasheet}",
+      "body": [
+        "Espressif lists the ESP32-C3FN4 as end of life, so boards made later may carry another version of the chip. {esp32-c3-datasheet}",
+        "Its flash pins are not wired to anything on the board, so no edge pad is lost to the flash. {nologo-schematic}"
+      ],
+      "facts": [
+        ["Package", "QFN32, 5 × 5 mm"],
+        ["Processor", "RISC-V, one core, up to 160 MHz"],
+        ["Memory", "400 KB SRAM, 4 MB flash"]
+      ],
+      "shapes": [{ "kind": "chip", "x": 3.221, "z": -0.737, "w": 5.0, "d": 5.0, "h": 0.9, "label": "ESP32-C3" }],
+      "src": ["nologo-getting-started", "esp32-c3-datasheet", "nologo-schematic", "nologo-dimension"]
+    },
+    {
+      "id": "usb",
+      "name": "USB-C socket",
+      "summary": "Power in, and the link to your computer for uploads and serial messages. {nologo-schematic} {nologo-pin-usage}",
+      "body": [
+        "Its data lines run through two 22 Ω resistors to the chip's own USB pins, GPIO18 and GPIO19, which reach no edge pad. {nologo-schematic}",
+        "Its 5 V line is the 5V pad. {nologo-schematic}"
+      ],
+      "pins": ["5v"],
+      "shapes": [{ "kind": "usb-c", "x": -9.333, "z": 0.203, "w": 7.71, "d": 9.356, "h": 3.2, "rot": 180, "label": "USB-C", "overhang": true }],
+      "src": ["nologo-schematic", "nologo-pin-usage", "nologo-dimension"]
+    },
+    {
+      "id": "boot",
+      "name": "BOOT button",
+      "summary": "Hold it while you plug in USB, or while you press and release RST, and the board waits for new code. {nologo-getting-started}",
+      "body": ["It connects GPIO9 to ground. The board prints BOOT beside it. {nologo-schematic} {nologo-dimension}"],
+      "facts": [["Size", "3 × 4 × 2 mm"]],
+      "pins": ["gpio9"],
+      "shapes": [{ "kind": "button", "x": -2.523, "z": 2.847, "w": 3.0, "d": 4.0, "h": 2.0, "label": "BOOT" }],
+      "src": ["nologo-getting-started", "nologo-schematic", "nologo-dimension"]
+    },
+    {
+      "id": "reset",
+      "name": "RST button",
+      "summary": "The reset button. After an upload, press it once to start the new sketch. {nologo-getting-started}",
+      "body": ["It pulls the chip's enable line, CHIP_EN, to ground. CHIP_EN reaches no edge pad. The board prints RST beside it. {nologo-schematic} {nologo-dimension}"],
+      "shapes": [{ "kind": "button", "x": -2.523, "z": -2.733, "w": 3.0, "d": 4.0, "h": 2.0, "label": "RST" }],
+      "src": ["nologo-getting-started", "nologo-schematic", "nologo-dimension"]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "ME6211",
+      "summary": "An ME6211 that makes the board's 3.3 V from USB or the 5V pad. {nologo-schematic}",
+      "body": ["It takes its input from USB or the 5V pad through the diode, and its output is the 3V3 pad {nologo-schematic}. Nologo does not say how much current it can give your parts {nologo-getting-started}."],
+      "pins": ["3v3"],
+      "shapes": [{ "kind": "chip-soic", "x": 1.585, "z": 5.225, "w": 3.076, "d": 2.815, "h": 1.1, "rot": 90, "label": "3.3 V" }],
+      "src": ["nologo-schematic", "nologo-dimension", "nologo-getting-started"]
+    },
+    {
+      "id": "usb-diode",
+      "name": "USB diode",
+      "partNumber": "BAT60J",
+      "summary": "A diode between the USB-C socket's 5 V line and the regulator. {nologo-schematic}",
+      "body": ["The 5V pad joins the USB line before this diode, so the diode does not keep a supply on the pad apart from USB. {nologo-schematic}"],
+      "pins": ["5v"],
+      "shapes": [{ "kind": "diode", "x": -9.447, "z": 6.051, "w": 1.75, "d": 1.373, "h": 0.9 }],
+      "src": ["nologo-schematic", "nologo-dimension"]
+    },
+    {
+      "id": "power-led",
+      "name": "Red power LED",
+      "summary": "Lights whenever the board has power. {nologo-schematic}",
+      "body": ["The board prints PWR beside it. {nologo-dimension}"],
+      "shapes": [{ "kind": "led", "x": -6.074, "z": 5.975, "w": 0.938, "d": 0.508, "h": 0.4 }],
+      "src": ["nologo-schematic", "nologo-dimension"]
+    },
+    {
+      "id": "blue-led",
+      "name": "Blue LED",
+      "summary": "Your code can blink it on GPIO8, which is `LED_BUILTIN` in the Arduino core. {nologo-getting-started} {arduino-variant}",
+      "body": [
+        "It runs from 3.3 V through a resistor into GPIO8, so it lights when GPIO8 is low {nologo-schematic}. Two of Nologo's example sketches say the opposite {nologo-pin-usage} {nologo-getting-started}.",
+        "Nologo's drawing prints IO8 beside it, and its photo shows 8. {nologo-dimension} {nologo-product-photo}"
+      ],
+      "pins": ["gpio8"],
+      "shapes": [{ "kind": "led", "x": -0.152, "z": -4.589, "w": 0.507, "d": 0.941, "h": 0.4 }],
+      "src": ["nologo-getting-started", "nologo-pin-usage", "arduino-variant", "nologo-schematic", "nologo-dimension", "nologo-product-photo"]
+    },
+    {
+      "id": "crystal",
+      "name": "40 MHz crystal",
+      "summary": "Sets the pace of the chip's clock. {nologo-schematic} {nologo-product-photo}",
+      "shapes": [{ "kind": "crystal-smd", "x": 6.302, "z": 4.373, "w": 2.105, "d": 3.254, "h": 0.8 }],
+      "src": ["nologo-schematic", "nologo-product-photo", "nologo-dimension"]
+    },
+    {
+      "id": "antenna",
+      "name": "Wi-Fi antenna",
+      "summary": "The chip's radio sends and receives through this part at the end of the board. {nologo-schematic}",
+      "body": ["Nologo shows how to fit an external antenna instead: solder a coaxial cable's shield to a pad beside the chip and its core to the antenna's pad. {nologo-antenna-picture}"],
+      "shapes": [{ "kind": "box", "x": 9.916, "z": -0.025, "w": 2.232, "d": 7.119, "h": 1.0, "label": "Antenna" }],
+      "src": ["nologo-schematic", "nologo-antenna-picture", "nologo-dimension"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Default I2C pins",
+      "text": "Nologo's schematic labels GPIO4 SDA and GPIO5 SCL {nologo-schematic}. The Arduino core sets SDA to GPIO8 and SCL to GPIO9 {arduino-variant} {arduino-variant-esp32c3}, and so does Nologo's pin map, which is captioned as the core's ESP32C3 Dev Module mapping, so it repeats the core rather than adding separate evidence {nologo-pin-map} {nologo-getting-started}. This page follows the core, which is the code that runs your sketch."
+    },
+    {
+      "topic": "Which level lights the blue LED",
+      "text": "The schematic wires the blue LED from 3.3 V into GPIO8, so it lights when GPIO8 is low {nologo-schematic}, and the Blink sketch on Nologo's getting-started page agrees {nologo-getting-started}. The Blink sketch on Nologo's pin usage page and the Wi-Fi LED example on the getting-started page say HIGH turns it on {nologo-pin-usage} {nologo-getting-started}. This page follows the schematic."
+    },
+    {
+      "topic": "Which Arduino board to pick",
+      "text": "Nologo says to pick \"ESP32C3 Dev Module\" {nologo-pin-usage} and that USB serial is on by default {nologo-pin-usage}. That entry has USB CDC On Boot off by default, so `Serial` goes to the TX and RX pins, and its `LED_BUILTIN` is an alias for an RGB LED {arduino-boards-txt} {arduino-variant-esp32c3}. Nologo's own fix when Serial prints nothing is to turn USB CDC On Boot on {nologo-getting-started}. This page uses the \"Nologo ESP32C3 Super Mini\" entry, which has it on and sets `LED_BUILTIN` to 8 {arduino-boards-txt} {arduino-variant}."
+    },
+    {
+      "topic": "A second serial port on GPIO0 and GPIO1",
+      "text": "The schematic labels GPIO0 U1TXD and GPIO1 U1RXD {nologo-schematic}. The Arduino core's default pins for the second serial port, `Serial1`, are GPIO18 and GPIO19, {arduino-hardwareserial}, the USB data lines {esp32-c3-datasheet}, which reach no edge pad {nologo-schematic}. This page gives GPIO0 and GPIO1 no serial role; set the pins in code to use `Serial1` there."
+    },
+    {
+      "topic": "Number of analog inputs",
+      "text": "Nologo's spec list gives 4 analog inputs {nologo-getting-started}. The Arduino core maps A0 to A5 to GPIO0 to GPIO5 {arduino-variant}. Espressif puts GPIO0 to GPIO4 on ADC1 and GPIO5 on ADC2 {esp32-c3-datasheet}, and its ADC driver no longer supports one-shot reads on ADC2 {idf-adc-oneshot}. This page marks GPIO0 to GPIO4 as analog inputs."
+    },
+    {
+      "topic": "Number of GPIO and PWM pins",
+      "text": "Nologo's spec list gives 11 GPIO pins with PWM {nologo-getting-started}. Nologo's pin usage page lists GPIO0 to GPIO10, GPIO20 and GPIO21, which is 13 {nologo-pin-usage}, and the schematic brings all 13 to the edge pads {nologo-schematic}. Espressif says any output, PWM included, can be routed to any GPIO {idf-gpio}. The chip has six PWM channels, so at most six pins give separate PWM signals at once {esp32-c3-datasheet}. This page shows 13 GPIO pins, all able to do PWM."
+    },
+    {
+      "topic": "External or on-board antenna",
+      "text": "Nologo's introduction says the board comes with an external antenna {nologo-getting-started}. The schematic shows an antenna on the board {nologo-schematic}, and Nologo's antenna section describes fitting an external one as an option {nologo-antenna-picture}. This page follows the schematic."
+    },
+    {
+      "topic": "The chip's angle and the LED label",
+      "text": "Nologo's dimension drawing shows the chip turned 45 degrees and the blue LED labelled IO8 {nologo-dimension}. Nologo's product photo shows the chip square to the edges and the LED labelled 8 {nologo-product-photo}. Nologo names no board revision. This page draws the chip square and takes positions from the drawing."
+    },
+    {
+      "topic": "Chip version",
+      "text": "Nologo names the chip as the ESP32C3FN4 {nologo-getting-started}, which Espressif lists as end of life {esp32-c3-datasheet}. Boards made later may carry another version of the ESP32-C3."
+    },
+    {
+      "topic": "Bluetooth version",
+      "text": "Nologo lists Bluetooth 5.0 {nologo-getting-started}. Espressif gives the chip Bluetooth 5 (LE) {esp32-c3-datasheet}. This page follows Espressif."
+    },
+    {
+      "topic": "Floating-point unit",
+      "text": "Nologo's introduction says the chip has a floating-point unit {nologo-getting-started}. Espressif's datasheet lists the processor's features and names none {esp32-c3-datasheet}. This page follows Espressif."
+    }
+  ],
+  "sources": [
+    { "key": "nologo-getting-started", "label": "Nologo ESP32C3SuperMini Getting Started (archived copy of 2026-06-23)", "publisher": "WMNologo (Nologo); copy kept by the Internet Archive", "url": "https://web.archive.org/web/20260623152026/https://www.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html", "kind": "product-page" },
+    { "key": "nologo-pin-usage", "label": "Nologo ESP32C3SuperMini Pin Usage (archived copy of 2026-08-13)", "publisher": "WMNologo (Nologo); copy kept by the Internet Archive", "url": "https://web.archive.org/web/20260813062906/https://www.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMiniFoot.html", "kind": "user-guide" },
+    { "key": "esp32-c3-datasheet", "label": "ESP32-C3 Series Datasheet, version 2.5", "publisher": "Espressif Systems", "url": "https://documentation.espressif.com/esp32-c3_datasheet_en.pdf", "kind": "datasheet" },
+    { "key": "nologo-schematic", "label": "Nologo ESP32C3 SuperMini schematic (archived image)", "publisher": "WMNologo (Nologo); copy kept by the Internet Archive", "url": "https://web.archive.org/web/20260623152026im_/https://www.nologo.tech/assets/img/esp32/esp32c3supermini/esp32c3schematicdiagram.png", "kind": "schematic" },
+    { "key": "nologo-dimension", "label": "Nologo ESP32C3 SuperMini dimension drawing (archived image)", "publisher": "WMNologo (Nologo); copy kept by the Internet Archive", "url": "https://web.archive.org/web/20260623152026im_/https://www.nologo.tech/assets/img/esp32/esp32c3supermini/dimension.png", "kind": "dimensions" },
+    { "key": "nologo-pin-map", "label": "Nologo pin map 'Arduino ESP32C3 Dev Module Pin Mapping', seen from the underside (archived image)", "publisher": "WMNologo (Nologo); copy kept by the Internet Archive", "url": "https://web.archive.org/web/20260623152026im_/https://www.nologo.tech/assets/img/esp32/esp32c3supermini/esp32c3foot1.png", "kind": "pinout" },
+    { "key": "arduino-variant", "label": "Arduino core for ESP32, pins_arduino.h for the Nologo ESP32C3 Super Mini (commit 58531a1)", "publisher": "Espressif Systems (arduino-esp32)", "url": "https://github.com/espressif/arduino-esp32/blob/58531a10123010af0b60921e7b537f77bfe032a0/variants/nologo_esp32c3_super_mini/pins_arduino.h", "kind": "code" },
+    { "key": "arduino-variant-esp32c3", "label": "Arduino core for ESP32, pins_arduino.h for the ESP32C3 Dev Module (commit 58531a1)", "publisher": "Espressif Systems (arduino-esp32)", "url": "https://github.com/espressif/arduino-esp32/blob/58531a10123010af0b60921e7b537f77bfe032a0/variants/esp32c3/pins_arduino.h", "kind": "code" },
+    { "key": "arduino-boards-txt", "label": "Arduino core for ESP32, boards.txt (commit 58531a1)", "publisher": "Espressif Systems (arduino-esp32)", "url": "https://github.com/espressif/arduino-esp32/blob/58531a10123010af0b60921e7b537f77bfe032a0/boards.txt", "kind": "code" },
+    { "key": "arduino-hardwareserial", "label": "Arduino core for ESP32, HardwareSerial.h (commit 58531a1)", "publisher": "Espressif Systems (arduino-esp32)", "url": "https://github.com/espressif/arduino-esp32/blob/58531a10123010af0b60921e7b537f77bfe032a0/cores/esp32/HardwareSerial.h", "kind": "code" },
+    { "key": "idf-gpio", "label": "ESP-IDF Programming Guide (ESP32-C3), GPIO and RTC GPIO", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/gpio.html", "kind": "reference" },
+    { "key": "idf-adc-oneshot", "label": "ESP-IDF Programming Guide (ESP32-C3), ADC oneshot mode driver", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/adc/adc_oneshot.html#hardware-limitations", "kind": "reference" },
+    { "key": "idf-usb-serial-jtag", "label": "ESP-IDF Programming Guide (ESP32-C3), USB Serial/JTAG controller console", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-guides/usb-serial-jtag-console.html", "kind": "reference" },
+    { "key": "esptool-boot-mode", "label": "esptool documentation (ESP32-C3), boot mode selection", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html", "kind": "reference" },
+    { "key": "esp-faq-hardware", "label": "ESP-FAQ, hardware design", "publisher": "Espressif Systems", "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html#what-is-the-voltage-tolerance-of-gpios-of-esp-chips", "kind": "reference" },
+    { "key": "nologo-product-photo", "label": "Nologo product photo of the ESP32C3 SuperMini (archived image)", "publisher": "WMNologo (Nologo); copy kept by the Internet Archive", "url": "https://web.archive.org/web/20260623152026im_/https://www.nologo.tech/assets/img/esp32/esp32c3supermini/esp32c3.png", "kind": "other" },
+    { "key": "nologo-antenna-picture", "label": "Nologo external antenna picture (archived image)", "publisher": "WMNologo (Nologo); copy kept by the Internet Archive", "url": "https://web.archive.org/web/20260623152026im_/https://www.nologo.tech/assets/img/esp32/esp32c3supermini/esp32c31.png", "kind": "other" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "This page models Nologo's ESP32C3 SuperMini with the ESP32-C3FN4 chip, on a black board, with its edge pads bare. Nologo's photo shows two loose 8-pin strips beside the boards. {nologo-product-photo} No board file from Nologo could be found. The outline, the pads and every part position were measured from Nologo's dimension drawing, scaled by its printed 18.00 mm and 22.52 mm, to about 0.2 mm. {nologo-dimension} The chip is drawn square to the board's edges, as in Nologo's photo, though the drawing shows it turned 45 degrees. {nologo-product-photo} {nologo-dimension} The BOOT button's size comes from the schematic. {nologo-schematic} Every other part height and the 1.6 mm board thickness are estimates. Boards made by other factories may differ."
+}
