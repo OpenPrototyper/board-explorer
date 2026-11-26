@@ -1,0 +1,1762 @@
+{
+  "id": "raspberry-pi-zero-2-w",
+  "name": "Raspberry Pi Zero 2 W",
+  "maker": "raspberry-pi",
+  "families": [
+    "raspberry-pi"
+  ],
+  "kind": "sbc",
+  "variant": "Board revision 1.0, without headers (the 40 header holes are empty)",
+  "summary": "A tiny single-board computer, 65 × 30 mm, with a quad-core 64-bit processor, 512 MB of RAM, Wi-Fi and Bluetooth {product-brief}. It loads its operating system from a microSD card, and its 40 GPIO header holes, which come without pins, connect your own circuits. {product-brief} {docs-zero-models}",
+  "aliases": [
+    "Pi Zero 2 W",
+    "Zero 2 W",
+    "Raspberry Pi Zero 2",
+    "Pi Zero 2",
+    "RPi Zero 2 W",
+    "Zero 2 WH",
+    "Raspberry Pi Zero 2 WH",
+    "Raspberry Pi Zero 2 W with headers"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "docs-gpio-header"
+      ]
+    },
+    {
+      "label": "Quad-core Cortex-A53 at 1 GHz",
+      "src": [
+        "product-brief"
+      ]
+    },
+    {
+      "label": "512 MB RAM",
+      "src": [
+        "product-brief"
+      ]
+    },
+    {
+      "label": "Wi-Fi and Bluetooth 4.2",
+      "src": [
+        "product-brief"
+      ]
+    },
+    {
+      "label": "40-pin header holes, no pins fitted",
+      "src": [
+        "product-brief",
+        "docs-zero-models"
+      ]
+    },
+    {
+      "label": "Micro USB power, 5 V at 2.5 A",
+      "src": [
+        "product-brief"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Wi-Fi and Bluetooth",
+    "40-pin header holes"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi",
+      "bluetooth"
+    ],
+    "shape": [
+      "hat-40"
+    ],
+    "core": "Arm Cortex-A53",
+    "armCortex": true,
+    "linux": true
+  },
+  "appearance": {
+    "mask": "#1F6B3A",
+    "silk": "#E9EDF5",
+    "pad": "#D4AF37"
+  },
+  "size": {
+    "x": 65.0,
+    "z": 30.0,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 3.0
+  },
+  "headers": [
+    {
+      "id": "j8",
+      "label": "J8",
+      "title": "40-pin GPIO header holes, J8",
+      "axis": "x",
+      "origin": {
+        "x": -24.14,
+        "z": -10.26
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowPitch": 2.54,
+      "rowStep": -1,
+      "order": "zigzag",
+      "style": "holes",
+      "pins": [
+        {
+          "id": "3v3-1",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V power out"
+          ],
+          "note": "3.3 V out, for low-current parts {docs-gpio-header}. Raspberry Pi publishes no current limit for it {docs-gpio-pads}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "docs-gpio-pads"
+          ]
+        },
+        {
+          "id": "5v-2",
+          "name": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "5 V power in or out"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Never connect it to a GPIO pin: 5 V on a GPIO pin can permanently damage the processor. {docs-gpio-header}"
+          },
+          "note": "5 V out, or 5 V in to power the board {docs-gpio-header}. Wired to the PWR IN socket {reduced-schematic}.",
+          "sharedWith": [
+            "pwr-in"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp2",
+          "name": "GP2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Data",
+              "signal": "I2C1 SDA",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SDA1",
+            "SA3"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Fixed 1.8 kΩ pull-up resistor to 3.3 V on the board {docs-gpio-header} {reduced-schematic}. Software sets the pulls of the other pins, not this one {docs-gpio-header}."
+          },
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "dts-zero2w"
+          ]
+        },
+        {
+          "id": "5v-4",
+          "name": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "5 V power in or out"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Never connect it to a GPIO pin: 5 V on a GPIO pin can permanently damage the processor. {docs-gpio-header}"
+          },
+          "note": "5 V out, or 5 V in to power the board {docs-gpio-header}. Wired to the PWR IN socket {reduced-schematic}.",
+          "sharedWith": [
+            "pwr-in"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp3",
+          "name": "GP3",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "i2c",
+              "role": "Clock",
+              "signal": "I2C1 SCL",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SCL1",
+            "SA2"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Fixed 1.8 kΩ pull-up resistor to 3.3 V on the board {docs-gpio-header} {reduced-schematic}. Software sets the pulls of the other pins, not this one {docs-gpio-header}."
+          },
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "dts-zero2w"
+          ]
+        },
+        {
+          "id": "gnd-6",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp4",
+          "name": "GP4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPCLK0",
+            "SA1",
+            "ARM_TDI"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gp14",
+          "name": "GP14",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "UART1 TXD",
+              "default": true
+            }
+          ],
+          "functions": [
+            "TXD0",
+            "SD6",
+            "TXD1"
+          ],
+          "note": "The serial port on this pin is off until `enable_uart=1` is set {docs-uarts}. Once on, it carries the Linux console until you turn the console off {docs-uarts}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "docs-uarts",
+            "dts-zero2w",
+            "dts-bcm283x"
+          ]
+        },
+        {
+          "id": "gnd-9",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp15",
+          "name": "GP15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "UART1 RXD",
+              "default": true
+            }
+          ],
+          "functions": [
+            "RXD0",
+            "SD7",
+            "RXD1"
+          ],
+          "note": "The serial port on this pin is off until `enable_uart=1` is set {docs-uarts}. Once on, it carries the Linux console until you turn the console off {docs-uarts}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "docs-uarts",
+            "dts-zero2w",
+            "dts-bcm283x"
+          ]
+        },
+        {
+          "id": "gp17",
+          "name": "GP17",
+          "code": "17",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 1",
+              "signal": "SPI1 CE1"
+            }
+          ],
+          "functions": [
+            "SD9",
+            "RTS0",
+            "SPI1_CE1_N",
+            "RTS1"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp18",
+          "name": "GP18",
+          "code": "18",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 0",
+              "signal": "SPI1 CE0"
+            },
+            {
+              "bus": "i2s",
+              "role": "Clock",
+              "signal": "PCM_CLK"
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PCM_CLK",
+            "SD10",
+            "BSCSL SDA / MOSI",
+            "SPI1_CE0_N",
+            "PWM0"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "docs-spi",
+            "dts-zero2w"
+          ]
+        },
+        {
+          "id": "gp27",
+          "name": "GP27",
+          "code": "27",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SD1_DAT3",
+            "ARM_TMS"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gnd-14",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp22",
+          "name": "GP22",
+          "code": "22",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SD14",
+            "SD1_CLK",
+            "ARM_TRST"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gp23",
+          "name": "GP23",
+          "code": "23",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SD15",
+            "SD1_CMD",
+            "ARM_RTCK"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "3v3-17",
+          "name": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V power out"
+          ],
+          "note": "3.3 V out, for low-current parts {docs-gpio-header}. Raspberry Pi publishes no current limit for it {docs-gpio-pads}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "docs-gpio-pads"
+          ]
+        },
+        {
+          "id": "gp24",
+          "name": "GP24",
+          "code": "24",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SD16",
+            "SD1_DAT0",
+            "ARM_TDO"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gp10",
+          "name": "GP10",
+          "code": "10",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "SPI0 MOSI",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_MOSI",
+            "SD2"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "dts-zero2w",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gnd-20",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp9",
+          "name": "GP9",
+          "code": "9",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "SPI0 MISO",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_MISO",
+            "SD1"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "dts-zero2w",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp25",
+          "name": "GP25",
+          "code": "25",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SD17",
+            "SD1_DAT1",
+            "ARM_TCK"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gp11",
+          "name": "GP11",
+          "code": "11",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SPI0 SCLK",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_SCLK",
+            "SD3"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "dts-zero2w",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp8",
+          "name": "GP8",
+          "code": "8",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 0",
+              "signal": "SPI0 CE0",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_CE0_N",
+            "SD0"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "dts-zero2w",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gnd-25",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp7",
+          "name": "GP7",
+          "code": "7",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 1",
+              "signal": "SPI0 CE1",
+              "default": true
+            }
+          ],
+          "functions": [
+            "SPI0_CE1_N",
+            "SWE_N / SRW_N"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "dts-zero2w",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp0",
+          "name": "GP0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SDA0",
+            "SA5"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Reserved for the ID memory chip on a HAT. Connect nothing else to it. {reduced-schematic} {hat-plus-spec}"
+          },
+          "note": "Also called ID_SD {docs-gpio-header}. The board reads it at start-up to look for a HAT, an add-on board made for the Pi {hat-plus-spec}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "hat-plus-spec",
+            "dts-zero2w"
+          ]
+        },
+        {
+          "id": "gp1",
+          "name": "GP1",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SCL0",
+            "SA4"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "Reserved for the ID memory chip on a HAT. Connect nothing else to it. {reduced-schematic} {hat-plus-spec}"
+          },
+          "note": "Also called ID_SC {docs-gpio-header}. The board reads it at start-up to look for a HAT, an add-on board made for the Pi {hat-plus-spec}.",
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "hat-plus-spec",
+            "dts-zero2w"
+          ]
+        },
+        {
+          "id": "gp5",
+          "name": "GP5",
+          "code": "5",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPCLK1",
+            "SA0",
+            "ARM_TDO"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gnd-30",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp6",
+          "name": "GP6",
+          "code": "6",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPCLK2",
+            "SOE_N / SE",
+            "ARM_RTCK"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gp12",
+          "name": "GP12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PWM0",
+            "SD4",
+            "ARM_TMS"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gp13",
+          "name": "GP13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PWM1",
+            "SD5",
+            "ARM_TCK"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gnd-34",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp19",
+          "name": "GP19",
+          "code": "19",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data in",
+              "signal": "SPI1 MISO"
+            },
+            {
+              "bus": "i2s",
+              "role": "Frame sync",
+              "signal": "PCM_FS"
+            }
+          ],
+          "tags": [
+            {
+              "id": "pwm"
+            }
+          ],
+          "functions": [
+            "PCM_FS",
+            "SD11",
+            "BSCSL SCL / SCLK",
+            "SPI1_MISO",
+            "PWM1"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "docs-spi",
+            "dts-zero2w"
+          ]
+        },
+        {
+          "id": "gp16",
+          "name": "GP16",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Chip select 2",
+              "signal": "SPI1 CE2"
+            }
+          ],
+          "functions": [
+            "SD8",
+            "CTS0",
+            "SPI1_CE2_N",
+            "CTS1"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "docs-spi"
+          ]
+        },
+        {
+          "id": "gp26",
+          "name": "GP26",
+          "code": "26",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "SD1_DAT2",
+            "ARM_TDI"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals"
+          ]
+        },
+        {
+          "id": "gp20",
+          "name": "GP20",
+          "code": "20",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Data out",
+              "signal": "SPI1 MOSI"
+            },
+            {
+              "bus": "i2s",
+              "role": "Data in",
+              "signal": "PCM_DIN"
+            }
+          ],
+          "functions": [
+            "PCM_DIN",
+            "SD12",
+            "BSCSL / MISO",
+            "SPI1_MOSI",
+            "GPCLK0"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "docs-spi",
+            "dts-zero2w"
+          ]
+        },
+        {
+          "id": "gnd-39",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic"
+          ]
+        },
+        {
+          "id": "gp21",
+          "name": "GP21",
+          "code": "21",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "spi",
+              "role": "Clock",
+              "signal": "SPI1 SCLK"
+            },
+            {
+              "bus": "i2s",
+              "role": "Data out",
+              "signal": "PCM_DOUT"
+            }
+          ],
+          "functions": [
+            "PCM_DOUT",
+            "SD13",
+            "BSCSL / CE_N",
+            "SPI1_SCLK",
+            "GPCLK1"
+          ],
+          "src": [
+            "docs-gpio-header",
+            "pinctrl-gpiolib",
+            "reduced-schematic",
+            "bcm2835-peripherals",
+            "docs-spi",
+            "dts-zero2w"
+          ]
+        }
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "x": -29.0,
+      "z": -11.5,
+      "d": 2.7
+    },
+    {
+      "x": -29.0,
+      "z": 11.5,
+      "d": 2.7
+    },
+    {
+      "x": 29.0,
+      "z": -11.5,
+      "d": 2.7
+    },
+    {
+      "x": 29.0,
+      "z": 11.5,
+      "d": 2.7
+    }
+  ],
+  "pinIntro": "Names follow Raspberry Pi's pin table, where GP17 means GPIO 17. In code you use that GPIO number, not the pin's place on the header: GP17 is `17`, and it is pin 11 {docs-gpio-header} {pinctrl-gpiolib}. Pin 1 is the square pad at the microSD end of the inner row {mechanical-drawing} {docs-zero-models}. Odd pins run along the inner row and even pins along the board's edge {docs-gpio-header} {mechanical-drawing}. The board prints GPIO beside the header but no pin names {docs-zero-models}. The holes come empty: solder on a 2 × 20 pin header before you connect anything {docs-zero-models}. I2C and SPI pins marked as defaults are the ones that Raspberry Pi's Linux device tree, the file that tells Linux how the board is wired, gives to I2C1 and SPI0 {dts-zero2w}. Both are off until you turn them on, in the desktop's Control Centre or in `raspi-config` under Interface Options {dts-bcm270x-rpi} {dts-bcm283x} {docs-enable-i2c-spi}. SPI1, on pins 11, 12, 35, 36, 38 and 40, is turned on with a line such as `dtoverlay=spi1-1cs` in `/boot/firmware/config.txt` {docs-spi}. The serial port's default pins, GP14 and GP15, come from Raspberry Pi's UART page {docs-uarts}. Any GPIO pin set as an input can raise an interrupt, a signal that makes the processor respond at once to a change on the pin, so no pin is marked for it {docs-gpio-header}. GP12, GP13, GP18 and GP19 can give PWM (pulse width modulation), a signal that switches on and off fast: GP12 and GP18 both carry PWM0, and GP13 and GP19 both carry PWM1 {bcm2835-peripherals}. Each pin's other functions come from the BCM2835 peripherals datasheet, which Raspberry Pi names for Zero models {docs-gpio-header} {bcm2835-peripherals}. The TV pad on the underside carries composite video {test-pads}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "The GPIO pins work at 3.3 V and are not 5 V tolerant: 5 V on a GPIO pin can permanently damage the processor {docs-gpio-header}. The serial port is 3.3 V like the rest, so a 5 V device needs a level shifter (a small adapter that changes 5 V signals to 3.3 V) or a USB to 3.3 V serial adapter between it and the Pi {docs-uarts}. Check which way round a cable or add-on board sits before you switch on: wrong wiring can damage the processor for good {docs-gpio-header}.",
+      "badge": "note",
+      "badgeLabel": "Every GPIO pin"
+    },
+    {
+      "id": "five-volt-pins",
+      "title": "The 5V pins are wired to the power input",
+      "text": "Pins 2 and 4 give 5 V out, or take 5 V in to power the board {docs-gpio-header}. The schematic wires them straight to the PWR IN socket, with no fuse or diode drawn between them, so a supply on these pins and one in the PWR IN socket are joined together {reduced-schematic}. An add-on board that powers the Pi through these pins must only give current to the Pi, never draw it back, and must cope if the Pi is also plugged into a USB power supply by mistake {hat-plus-spec}. Never connect a 5V pin to a GPIO pin {docs-gpio-header}.",
+      "badge": "power",
+      "pins": [
+        "5v-2",
+        "5v-4"
+      ]
+    },
+    {
+      "id": "empty-header",
+      "title": "The header holes come empty",
+      "text": "The plain Zero 2 W has no pins in its 40 header holes {docs-zero-models}. Solder on a 2 × 20 pin header with 2.54 mm pitch before you connect anything to them {docs-zero-models}. The Zero 2 W with headers comes with one already soldered on {docs-zero-models}.",
+      "badge": "note",
+      "badgeLabel": "Header J8"
+    },
+    {
+      "id": "two-usb-sockets",
+      "title": "Two micro USB sockets, two jobs",
+      "text": "One micro USB socket, the PWR IN socket, is for power in, and the other, the USB OTG socket, is a USB On-The-Go (OTG) port for keyboards, mice and hubs through an OTG adapter {docs-zero-models}. The PWR IN socket is the one nearer the corner, printed PWR IN, and the USB OTG socket the one nearer the middle, printed USB {docs-zero-models}. Only the power pins of the PWR IN socket are connected, so it carries no data {reduced-schematic}.",
+      "badge": "power",
+      "badgeLabel": "Micro USB sockets"
+    },
+    {
+      "id": "no-undervoltage-warning",
+      "title": "No warning when the supply is too weak",
+      "text": "Raspberry Pi models since the B+ have a circuit that notices when the supply drops below 4.63 V and logs a warning, but the Zero range has none {docs-power-supplies}. Use a supply that gives 5 V at 2.5 A {product-brief}.",
+      "badge": "power",
+      "badgeLabel": "Power supply"
+    },
+    {
+      "id": "mini-uart",
+      "title": "The serial pins use the mini UART",
+      "text": "The serial port on pins 8 and 10 (GP14 and GP15) is UART1, the mini UART, because UART0 serves Bluetooth {docs-uarts} {dts-zero2w}. The mini UART is off until `enable_uart=1` is set, and that setting holds the core clock, an internal clock of the processor, at 250 MHz {docs-uarts} {docs-config-reference}. Once on, it carries the Linux console: to wire another serial device here, turn the console off and leave the port on, in `raspi-config` under Interface Options, Serial Port {docs-uarts}.",
+      "badge": "bus",
+      "pins": [
+        "gp14",
+        "gp15"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Voltage on a GPIO pin",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ],
+        "note": "Not specified by Raspberry Pi. The pins are not 5 V tolerant, and 5 V on one can damage the processor for good."
+      },
+      {
+        "parameter": "Current through one GPIO pin",
+        "max": "16",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-pads",
+          "docs-gpio-header",
+          "docs-power-supplies"
+        ],
+        "note": "Current the pin gives out or takes in, whatever its drive setting. More can damage the Pi. {docs-gpio-pads}"
+      },
+      {
+        "parameter": "Current through all GPIO pins together",
+        "max": "50",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-pads",
+          "docs-gpio-header",
+          "docs-power-supplies"
+        ]
+      },
+      {
+        "parameter": "5 V input, at the PWR IN socket or the 5V pins",
+        "unit": "V",
+        "src": [
+          "product-brief"
+        ],
+        "note": "Not specified by Raspberry Pi."
+      },
+      {
+        "parameter": "Current through the PWR IN socket",
+        "unit": "A",
+        "src": [
+          "product-brief",
+          "docs-power-supplies"
+        ],
+        "note": "Not specified by Raspberry Pi."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply voltage",
+        "typ": "5",
+        "unit": "V",
+        "src": [
+          "product-brief"
+        ],
+        "note": "Raspberry Pi gives no minimum or maximum. Its power page asks for 5.1 V. {docs-power-supplies}"
+      },
+      {
+        "parameter": "Current the supply must be able to give",
+        "min": "2.5",
+        "unit": "A",
+        "src": [
+          "product-brief"
+        ],
+        "note": "The power page recommends 2 A. {docs-power-supplies}"
+      },
+      {
+        "parameter": "Voltage a GPIO pin reads as low",
+        "max": "0.9",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ]
+      },
+      {
+        "parameter": "Voltage a GPIO pin reads as high",
+        "min": "1.6",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ],
+        "note": "This figure holds with hysteresis on, a small margin that keeps a slowly changing signal from flickering between low and high {docs-gpio-header}. Inputs take up to 3.3 V, never 5 V {docs-gpio-header}."
+      },
+      {
+        "parameter": "Current from the 3V3 pins",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-pads"
+        ],
+        "note": "Not specified by Raspberry Pi. Its only figure is a design note: the 3.3 V supply was planned for about 3 mA per GPIO pin."
+      },
+      {
+        "parameter": "Current from the 5V pins",
+        "unit": "A",
+        "src": [
+          "docs-power-supplies"
+        ],
+        "note": "Not specified by Raspberry Pi."
+      },
+      {
+        "parameter": "Current for devices on the USB OTG socket",
+        "unit": "A",
+        "src": [
+          "docs-power-supplies"
+        ],
+        "note": "Not specified by Raspberry Pi. Its power page says only the supply, the board and the connectors limit it."
+      },
+      {
+        "parameter": "Operating temperature",
+        "min": "−20",
+        "max": "70",
+        "unit": "°C",
+        "src": [
+          "product-brief"
+        ]
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Drive setting after reset",
+        "typ": "8",
+        "unit": "mA",
+        "src": [
+          "docs-gpio-pads"
+        ],
+        "note": "Can be set from 2 to 16 mA in 2 mA steps. A setting is not a current limit."
+      },
+      {
+        "parameter": "Voltage of an output set high",
+        "min": "3.0",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ],
+        "note": "At the default 8 mA drive setting, while the pin gives 2 mA."
+      },
+      {
+        "parameter": "Voltage of an output set low",
+        "max": "0.14",
+        "unit": "V",
+        "src": [
+          "docs-gpio-header"
+        ],
+        "note": "At the default 8 mA drive setting, while the pin takes in 2 mA."
+      },
+      {
+        "parameter": "Internal pull-up or pull-down resistor",
+        "min": "50",
+        "max": "65",
+        "unit": "kΩ",
+        "src": [
+          "docs-gpio-header"
+        ]
+      },
+      {
+        "parameter": "Pull-up resistor on GP2 and GP3",
+        "typ": "1.8",
+        "unit": "kΩ",
+        "src": [
+          "docs-gpio-header",
+          "reduced-schematic"
+        ],
+        "note": "Fixed resistors on the board, R23 and R24. {reduced-schematic}"
+      }
+    ],
+    "driveNote": "Raspberry Pi's pad control page, GPIO page and power page all give 16 mA as the most one GPIO pin may carry and 50 mA for all GPIO pins together {docs-gpio-pads} {docs-gpio-header} {docs-power-supplies}. Stay within both {docs-gpio-pads}. The drive setting is the current up to which a pin still meets its voltage figures, not a limit {docs-gpio-pads}. At the strongest setting an output gives at least 17 mA and takes in at least 18 mA {docs-gpio-header}, more than the 16 mA a pin may safely carry.",
+    "note": "Power the board with 5 V at 2.5 A through the PWR IN socket {product-brief} {docs-zero-models}, or with 5 V on the 5V pins {docs-gpio-header}."
+  },
+  "features": [
+    "RP3A0 system-in-package: a Broadcom BCM2710A1 with four 64-bit Arm Cortex-A53 cores at 1 GHz, and 512 MB of LPDDR2 RAM, in one part {product-brief}",
+    "VideoCore IV graphics processor {docs-zero-models}",
+    "2.4 GHz Wi-Fi (802.11 b/g/n), Bluetooth 4.2 and Bluetooth Low Energy, with an antenna on the board {product-brief}",
+    "One radio chip, the SYN43436, gives both the Wi-Fi and the Bluetooth {docs-zero-models} {pcn-38}",
+    "USB OTG socket: a micro USB On-The-Go (OTG) port, USB 2.0, for keyboards, mice and hubs through an OTG adapter {product-brief} {docs-zero-models}",
+    "Mini HDMI port for one display, video and sound, up to 1080p at 60 Hz {docs-zero-models}",
+    "Composite video on the TV pad on the underside {product-brief} {test-pads}",
+    "CSI-2 camera connector, 22 pins at 0.5 mm pitch {product-brief} {docs-zero-models}",
+    "microSD card slot, for the operating system and your files {docs-zero-models}",
+    "40 GPIO header holes in two rows of 20 at 2.54 mm pitch, with no pins fitted: 26 GPIO pins at 3.3 V, plus two pins kept for a HAT's ID memory chip {docs-gpio-header} {docs-zero-models}",
+    "Power in: 5 V DC at 2.5 A, through the PWR IN socket (micro USB) {product-brief} {docs-zero-models}",
+    "Typical current of the bare board: 350 mA {docs-power-supplies}",
+    "Green ACT status light, driven from GPIO 29, which does not reach the header {reduced-schematic} {dts-zero2w}",
+    "Board 65 × 30 mm, with four mounting holes 3.5 mm in from the edges {mechanical-drawing} {product-brief}",
+    "Operating temperature −20 to 70 °C {product-brief}",
+    "In production until at least January 2030 {product-brief}",
+    "Raspberry Pi's product portal lists the order codes SC0510, SC0721, SC1146 and SC1176 {pip-category}"
+  ],
+  "parts": [
+    {
+      "id": "rp3a0",
+      "name": "RP3A0 processor",
+      "partNumber": "RP3A0",
+      "summary": "The RP3A0, the board's main chip: a system-in-package, one part that holds the processor and the 512 MB of RAM together. {product-brief} {docs-zero-models}",
+      "body": [
+        "Inside is a Broadcom BCM2710A1, the same silicon as the BCM2837 chip on the Raspberry Pi 3 {docs-rp3a0}. Its four 64-bit Arm Cortex-A53 cores run your programs at 1 GHz {product-brief}.",
+        "It also holds a VideoCore IV graphics processor and 512 MB of LPDDR2 RAM, a low-power type of memory {docs-zero-models}. With a heatsink or other cooling, it can be overclocked, run faster than its normal clock, to 1.2 GHz {docs-rp3a0}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "U1 {reduced-schematic}"
+        ],
+        [
+          "Cores",
+          "4 × Arm Cortex-A53, 64-bit {product-brief}"
+        ],
+        [
+          "Clock",
+          "1 GHz {product-brief}"
+        ],
+        [
+          "RAM",
+          "512 MB LPDDR2, inside the same package {product-brief}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "chip",
+          "x": -5.146,
+          "z": 0.944,
+          "w": 15.005,
+          "d": 15.005,
+          "h": 1.2,
+          "label": "RP3A0"
+        }
+      ],
+      "src": [
+        "product-brief",
+        "docs-zero-models",
+        "docs-rp3a0",
+        "reduced-schematic",
+        "mechanical-drawing"
+      ]
+    },
+    {
+      "id": "shield",
+      "name": "Metal shield",
+      "summary": "A plain metal shield with no marking. {docs-zero-models}",
+      "body": [
+        "Raspberry Pi's documents do not say what is under it."
+      ],
+      "shapes": [
+        {
+          "kind": "can",
+          "x": 11.277,
+          "z": 1.371,
+          "w": 12.225,
+          "d": 12.225,
+          "h": 1.5
+        }
+      ],
+      "src": [
+        "docs-zero-models",
+        "mechanical-drawing"
+      ]
+    },
+    {
+      "id": "microsd",
+      "name": "microSD card slot",
+      "summary": "Holds the microSD card the board loads its operating system from and stores data on. {docs-zero-models}",
+      "body": [
+        "It sits on the top of the board, at the end beside the mini HDMI port {docs-zero-models}."
+      ],
+      "facts": [
+        [
+          "Side",
+          "Top {docs-zero-models} {mechanical-drawing}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "microsd",
+          "x": -25.121,
+          "z": -1.905,
+          "w": 11.454,
+          "d": 12.004,
+          "h": 1.5,
+          "rot": 180
+        }
+      ],
+      "src": [
+        "docs-zero-models",
+        "mechanical-drawing"
+      ]
+    },
+    {
+      "id": "mini-hdmi",
+      "name": "Mini HDMI port",
+      "partNumber": "JTHDC-19F02A",
+      "summary": "Video and sound out to one display, at up to 1080p and 60 Hz. {docs-zero-models}",
+      "body": [
+        "It is the board's only video socket {product-brief}. Composite video comes out on the TV pad underneath instead {product-brief} {test-pads}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J6 {reduced-schematic}"
+        ],
+        [
+          "Displays",
+          "One, up to 1080p at 60 Hz {docs-zero-models}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "hdmi-mini",
+          "x": -20.096,
+          "z": 11.806,
+          "w": 7.489,
+          "d": 10.876,
+          "h": 3.2,
+          "rot": 90,
+          "label": "HDMI",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "docs-zero-models",
+        "product-brief",
+        "reduced-schematic",
+        "test-pads",
+        "mechanical-drawing"
+      ]
+    },
+    {
+      "id": "usb-otg",
+      "name": "USB OTG socket",
+      "summary": "A micro USB On-The-Go (OTG) port, for keyboards, mice, USB hubs and other devices through an OTG adapter. {docs-zero-models}",
+      "body": [
+        "The board prints USB beside it, and it is the micro USB socket nearer the middle of the board {docs-zero-models}. It is USB 2.0 {product-brief}.",
+        "Raspberry Pi gives no limit for the current devices may draw from it, only that the supply, the board and the connectors limit it {docs-power-supplies}."
+      ],
+      "facts": [
+        [
+          "Type",
+          "Micro USB, USB 2.0 with OTG {product-brief} {docs-zero-models}"
+        ],
+        [
+          "Printed",
+          "USB {docs-zero-models}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": 8.923,
+          "z": 13.265,
+          "w": 5.947,
+          "d": 8.067,
+          "h": 2.45,
+          "rot": 90,
+          "label": "USB",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "docs-zero-models",
+        "product-brief",
+        "docs-power-supplies",
+        "mechanical-drawing"
+      ]
+    },
+    {
+      "id": "pwr-in",
+      "name": "PWR IN socket",
+      "partNumber": "690-005-298-486",
+      "summary": "Power in: the micro USB socket for the 5 V supply. {docs-zero-models} {product-brief}",
+      "body": [
+        "The board prints PWR IN beside it, and it is the micro USB socket nearer the corner {docs-zero-models}. Only its power and ground pins are connected {reduced-schematic}.",
+        "It is on the same 5 V line as the 5V pins of the GPIO header {reduced-schematic}. EDAC, the maker of the socket, rates it at 1 A at most {edac-micro-usb}. The bare board typically draws 350 mA {docs-power-supplies}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J1 {reduced-schematic}"
+        ],
+        [
+          "Input",
+          "5 V DC, from a 2.5 A supply {product-brief}"
+        ],
+        [
+          "Socket rating",
+          "1 A at most {edac-micro-usb}"
+        ],
+        [
+          "Shell height",
+          "2.45 mm {edac-micro-usb}"
+        ]
+      ],
+      "pins": [
+        "5v-2",
+        "5v-4"
+      ],
+      "shapes": [
+        {
+          "kind": "usb-micro",
+          "x": 21.534,
+          "z": 13.265,
+          "w": 5.947,
+          "d": 8.067,
+          "h": 2.45,
+          "rot": 90,
+          "label": "PWR IN",
+          "overhang": true
+        }
+      ],
+      "src": [
+        "docs-zero-models",
+        "product-brief",
+        "reduced-schematic",
+        "edac-micro-usb",
+        "mechanical-drawing"
+      ]
+    },
+    {
+      "id": "camera",
+      "name": "Camera connector",
+      "partNumber": "M00-718-001-022",
+      "summary": "A flat-cable socket for a camera module. {docs-zero-models}",
+      "body": [
+        "It is a 2-lane MIPI Camera Serial Interface (CSI) port, a standard camera link that carries the picture on two pairs of data wires {docs-zero-models} {reduced-schematic}. It is a mini 22-pin socket at 0.5 mm pitch {docs-zero-models}. A Camera Module draws about 250 mA {docs-power-supplies}."
+      ],
+      "facts": [
+        [
+          "Designator",
+          "J12 {reduced-schematic}"
+        ],
+        [
+          "Contacts",
+          "22, at 0.5 mm pitch {docs-zero-models}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "fpc",
+          "x": 30.823,
+          "z": -0.005,
+          "w": 3.354,
+          "d": 16.134,
+          "h": 1.5,
+          "rot": 0,
+          "label": "CAMERA"
+        }
+      ],
+      "src": [
+        "docs-zero-models",
+        "reduced-schematic",
+        "docs-power-supplies",
+        "mechanical-drawing"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Supply current",
+      "text": "The brief asks for 5 V DC at 2.5 A {product-brief}. The power page recommends a 2 A supply for this board, and says every model needs 5.1 V {docs-power-supplies}. This page follows the brief, the larger supply."
+    },
+    {
+      "topic": "Current through the PWR IN socket",
+      "text": "EDAC, the maker of the PWR IN socket, rates it at 1 A at most {edac-micro-usb}. The brief gives the input power as 5 V DC at 2.5 A {product-brief}, and the power page says USB devices are limited only by the supply, board and connector ratings {docs-power-supplies}. The supply figures say what the supply should be able to give, and the 1 A what the socket is rated to carry. Raspberry Pi publishes no limit for the current through the socket, so the limits table gives that row no number, and this page follows the brief for the supply."
+    },
+    {
+      "topic": "Composite video",
+      "text": "The brief lists composite video among the video outputs, and says it can be made available through test points {product-brief}. The models page's list of ports has no composite output {docs-zero-models}. The test-pad sheet and the models page both list a TV pad, \"Composite TV out\" {test-pads} {docs-zero-models}. The test-pad sheet, a view of the underside, places it on that face {test-pads}. This page shows composite video on that pad only."
+    },
+    {
+      "topic": "Pull-ups on GP2 and GP3",
+      "text": "The GPIO page gives 1.8 kΩ {docs-gpio-header}, and the schematic draws R23 and R24 as 1.8 kΩ {reduced-schematic}. The HAT+ specification says about 2 kΩ {hat-plus-spec}. This page uses 1.8 kΩ, the schematic's value."
+    },
+    {
+      "topic": "Current per GPIO pin",
+      "text": "The pad control page, the GPIO page and the power page all give 16 mA for one pin and 50 mA for all pins together on boards with this processor {docs-gpio-pads} {docs-gpio-header} {docs-power-supplies}. The GPIO page's voltage table says that at the strongest drive setting an output gives at least 17 mA and takes in at least 18 mA {docs-gpio-header}, more than 16 mA. That is what a pin can do, not what it may safely carry, so the limits table keeps 16 mA."
+    },
+    {
+      "topic": "Pin names",
+      "text": "The GPIO page names the pins GP0 to GP27 {docs-gpio-header}. The Linux device tree names them ID_SDA, ID_SCL and GPIO2 to GPIO27 {dts-zero2w}, and the schematic ID_SD, ID_SC and GPIO2 to GPIO27 {reduced-schematic}. All three, and Raspberry Pi's pinctrl tool, agree on which GPIO is at which pin {pinctrl-gpiolib}. This page uses the GPIO page's names."
+    },
+    {
+      "topic": "Which ID pin is GPIO 0",
+      "text": "The HAT+ specification writes \"ID_SC and ID_SD (GPIO0 and GPIO1)\", which reads as if ID_SC were GPIO 0 {hat-plus-spec}. The GPIO page, the schematic and the device tree all put ID_SD on GPIO 0, pin 27 {docs-gpio-header} {reduced-schematic} {dts-zero2w}. This page follows them."
+    },
+    {
+      "topic": "Serial pins",
+      "text": "The schematic labels pins 8 and 10 TXD0 and RXD0, the names of UART0 {reduced-schematic}. The UART page and the device tree put UART1, the mini UART, on GPIO 14 and 15, because UART0 serves Bluetooth {docs-uarts} {dts-zero2w}. The Zero 2 W device tree gives UART1 an empty pin group {dts-zero2w}, and the shared include file bcm283x.dtsi defines a UART1 pin group on GPIO 14 and 15 {dts-bcm283x}. This page follows the UART page."
+    },
+    {
+      "topic": "Alternate function names",
+      "text": "The BCM2835 peripherals datasheet and Raspberry Pi's pinctrl tool name some functions differently, such as SOE_N / SE against SOE_N_SE, and pinctrl lists functions the datasheet marks reserved or leaves blank, such as DPI_D0 to DPI_D23 {bcm2835-peripherals} {pinctrl-bcm2835}. Both put PWM on GP12, GP13, GP18 and GP19, and they agree on every SPI, I2C, UART and PCM function {bcm2835-peripherals} {pinctrl-bcm2835}. This page uses the datasheet's names."
+    },
+    {
+      "topic": "Revision codes",
+      "text": "The revision code table lists one Zero 2 W, code 902120, made by Sony UK {docs-revision-codes}. PCN 21 says boards made by Sony in Japan from September 2023 report 932120 {pcn-21}. The table defines the digit for Sony Japan, 3, but lists only 902120, so it leaves 932120 out rather than contradicting PCN 21 {docs-revision-codes}. This page follows PCN 21 and names both codes."
+    },
+    {
+      "topic": "Name of the main chip",
+      "text": "The brief's specification table names the processor a Broadcom BCM2710A1 {product-brief}. The brief's overview, the models page and the RP3A0 page name the part on the board the RP3A0, a system-in-package that holds the BCM2710A1 and the RAM {product-brief} {docs-zero-models} {docs-rp3a0}. The device tree and the revision code page say bcm2837, the Raspberry Pi 3 chip built on the same silicon {dts-zero2w} {docs-revision-codes} {docs-rp3a0}. This page names the RP3A0, the marking on the chip {docs-zero-models}."
+    }
+  ],
+  "sources": [
+    {
+      "key": "docs-zero-models",
+      "label": "Raspberry Pi documentation: Raspberry Pi Zero 2 W (Zero models)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/zero.html#zero2w",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-gpio-header",
+      "label": "Raspberry Pi documentation: 40-pin GPIO header",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio",
+      "kind": "pinout"
+    },
+    {
+      "key": "docs-gpio-pads",
+      "label": "Raspberry Pi documentation: GPIO pads control",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "reference"
+    },
+    {
+      "key": "docs-power-supplies",
+      "label": "Raspberry Pi documentation: Power supply",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "reference"
+    },
+    {
+      "key": "docs-uarts",
+      "label": "Raspberry Pi documentation: Configure UARTs",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/configuration.html#uarts",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-enable-i2c-spi",
+      "label": "Raspberry Pi documentation: Enable or disable I2C and SPI",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/configuration.html#i2c",
+      "kind": "user-guide"
+    },
+    {
+      "key": "docs-config-reference",
+      "label": "Raspberry Pi documentation: configuration reference (enable_uart)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/configuration.html",
+      "kind": "reference"
+    },
+    {
+      "key": "docs-spi",
+      "label": "Raspberry Pi documentation: Serial peripheral interface (SPI)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#spi-overview",
+      "kind": "reference"
+    },
+    {
+      "key": "docs-rp3a0",
+      "label": "Raspberry Pi documentation: RP3A0 processor",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/processors.html",
+      "kind": "reference"
+    },
+    {
+      "key": "docs-revision-codes",
+      "label": "Raspberry Pi documentation: Raspberry Pi revision codes",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "kind": "reference"
+    },
+    {
+      "key": "product-brief",
+      "label": "Raspberry Pi Zero 2 W product brief (RP-008359-DS), April 2024",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008359-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "bcm2835-peripherals",
+      "label": "BCM2835 ARM peripherals datasheet (RP-008249-DS), Table 6-31",
+      "publisher": "Broadcom, published by Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008249-DS",
+      "kind": "datasheet"
+    },
+    {
+      "key": "hat-plus-spec",
+      "label": "Raspberry Pi HAT+ specification (RP-008281-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008281-DS",
+      "kind": "reference"
+    },
+    {
+      "key": "edac-micro-usb",
+      "label": "EDAC 690-005-298-486 micro USB 5-pin B socket drawing, issue 2",
+      "publisher": "EDAC Inc.",
+      "url": "https://files.edac.net/edac/content/1/690-005-298-486.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "reduced-schematic",
+      "label": "Raspberry Pi Zero 2 W reduced schematics (RP-008360-DS), RPI-ZERO2W_R1, 15 October 2021",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008360-DS",
+      "kind": "schematic"
+    },
+    {
+      "key": "mechanical-drawing",
+      "label": "Raspberry Pi Zero 2 W mechanical drawing (RP-008358-DS)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008358-DS",
+      "kind": "dimensions"
+    },
+    {
+      "key": "test-pads",
+      "label": "Raspberry Pi Zero 2 W test pad locations (RP-008361-DS)",
+      "publisher": "Raspberry Pi (Trading) Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-008361-DS",
+      "kind": "dimensions"
+    },
+    {
+      "key": "dts-zero2w",
+      "label": "Linux device tree bcm2710-rpi-zero-2-w.dts (branch rpi-6.18.y, file last changed at 915e7c78b7f7, read at 490c210a4ff0 on 2026-11-24)",
+      "publisher": "Raspberry Pi Ltd (raspberrypi/linux)",
+      "url": "https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm2710-rpi-zero-2-w.dts",
+      "kind": "code"
+    },
+    {
+      "key": "dts-bcm283x",
+      "label": "Linux device tree include bcm283x.dtsi (branch rpi-6.18.y, file last changed at 915e7c78b7f7)",
+      "publisher": "Raspberry Pi Ltd (raspberrypi/linux)",
+      "url": "https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm283x.dtsi",
+      "kind": "code"
+    },
+    {
+      "key": "dts-bcm270x-rpi",
+      "label": "Linux device tree include bcm270x-rpi.dtsi (branch rpi-6.18.y, file last changed at 915e7c78b7f7)",
+      "publisher": "Raspberry Pi Ltd (raspberrypi/linux)",
+      "url": "https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm270x-rpi.dtsi",
+      "kind": "code"
+    },
+    {
+      "key": "pinctrl-gpiolib",
+      "label": "pinctrl gpiolib.c, header pin map (raspberrypi/utils)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/utils/blob/master/pinctrl/gpiolib.c",
+      "kind": "code"
+    },
+    {
+      "key": "pinctrl-bcm2835",
+      "label": "pinctrl gpiochip_bcm2835.c, function names (raspberrypi/utils)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://github.com/raspberrypi/utils/blob/master/pinctrl/gpiochip_bcm2835.c",
+      "kind": "code"
+    },
+    {
+      "key": "pcn-21",
+      "label": "Product change notice 21: Zero 2 W change of country of origin (RP-004862-PC)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-004862-PC",
+      "kind": "other"
+    },
+    {
+      "key": "pcn-38",
+      "label": "Product change notice 38: move to the 43436P wireless device (RP-009258-PC)",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/documents/RP-009258-PC",
+      "kind": "other"
+    },
+    {
+      "key": "pip-category",
+      "label": "Raspberry Pi Product Information Portal: Raspberry Pi Zero 2 W",
+      "publisher": "Raspberry Pi Ltd",
+      "url": "https://pip.raspberrypi.com/categories/584-raspberry-pi-zero-2-w",
+      "kind": "other"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Positions come from Raspberry Pi's full-scale mechanical drawing, whose outlines carry no names {mechanical-drawing}. The processor, metal shield, microSD card slot, camera connector and the PWR IN and USB OTG sockets are named from the maker's photo on the models page {docs-zero-models}. This page shows the plain Raspberry Pi Zero 2 W, whose header holes come empty {docs-zero-models}. The Zero 2 W with headers has a 2 × 20 header soldered on {docs-zero-models}. Raspberry Pi lists one board revision, 1.0 {docs-revision-codes}. Production moved from Sony in the UK to Sony in Japan in September 2023 with no change to the board, and boards made in Japan report the revision code 932120 instead of 902120 {pcn-21} {docs-revision-codes}. From 1 November 2025 the Wi-Fi and Bluetooth chip changed from the SYN43436SXKUBG to the SYN43436PXKUBG, with no visible difference {pcn-38}. No document places the radio chip, its antenna or the green ACT light, so they are not drawn. The board thickness and the heights of every part except the PWR IN socket are estimates."
+}
