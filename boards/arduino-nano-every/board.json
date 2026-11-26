@@ -1,0 +1,611 @@
+{
+  "id": "arduino-nano-every",
+  "name": "Arduino Nano Every",
+  "maker": "arduino",
+  "families": ["arduino"],
+  "kind": "mcu",
+  "variant": "ABX00028, without headers (design V4.0, 14 November 2019)",
+  "summary": "A small 5 V board with the classic Nano's pinout and a Microchip ATmega4809 chip {hardware-page} {tech-specs}. Its edges are castellated (half-holes you can solder straight onto your own board), or you can fit pin headers and plug it into a breadboard {datasheet}.",
+  "aliases": ["Nano Every", "ABX00028", "ABX00033", "ABX00028-3P", "ABX00028-6P"],
+  "facts": [
+    { "label": "ATmega4809, 20 MHz", "src": ["tech-specs"] },
+    { "label": "5 V logic", "src": ["tech-specs"] },
+    { "label": "48 KB flash, 6 KB RAM", "src": ["tech-specs"] },
+    { "label": "Micro-USB", "src": ["tech-specs"] },
+    { "label": "30 pins", "src": ["datasheet", "cad-files"] },
+    { "label": "No wireless", "src": ["cad-files"] }
+  ],
+  "cardFacts": ["5 V logic", "Classic Nano pinout", "22 I/O pins, 8 analog"],
+  "filters": {
+    "logic": "5",
+    "wireless": [],
+    "shape": ["nano", "breadboard"],
+    "core": "AVR",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": { "mask": "#1B4F8F", "silk": "#E9EDF5", "pad": "#D4AF37" },
+  "size": { "x": 43.18, "z": 17.78, "t": 1.6 },
+  "outline": { "type": "rounded-rect", "radius": 0 },
+  "holes": [
+    { "x": -20.32, "z": 7.62, "d": 1.651 },
+    { "x": -20.32, "z": -7.62, "d": 1.651 },
+    { "x": 20.32, "z": 7.62, "d": 1.651 },
+    { "x": 20.32, "z": -7.62, "d": 1.651 }
+  ],
+  "headers": [
+    {
+      "id": "jp2",
+      "label": "JP2",
+      "title": "Left side, JP2: D13, power, AREF and A0 to A7",
+      "axis": "x",
+      "origin": { "x": -17.78, "z": 7.62 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "d13", "name": "D13", "code": "13", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "functions": ["PE2", "SCK", "AIN[10]", "TCA0-WO2", "INT[34]"],
+          "warning": { "level": "careful", "text": "Drives the built-in LED, the yellow one marked L, through a 330 Ω resistor, so the LED lights whenever the pin is high. {cad-files}" },
+          "note": "`LED_BUILTIN` in code. {core-pins}",
+          "sharedWith": ["led-builtin"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files", "schematic"]
+        },
+        {
+          "id": "3v3", "name": "+3V3", "printed": "3.3V", "type": "P", "category": "power",
+          "note": "3.3 V out, made from the 5 V rail by the AP2112K regulator {cad-files}. Arduino recommends at most 200 mA from it {datasheet}.",
+          "sharedWith": ["regulator-3v3"],
+          "src": ["datasheet", "full-pinout", "cad-files"]
+        },
+        {
+          "id": "aref", "name": "AREF", "printed": "REF", "type": "I", "category": "control",
+          "functions": ["PD7", "VREFA", "AIN[7]", "INT[31]"],
+          "warning": { "level": "careful", "text": "Keep it between 0 and 5 V, and call `analogReference(EXTERNAL)` before `analogRead()` whenever something drives this pin, because Arduino's warning for all its boards is that otherwise the chip's own reference is shorted to the pin, which can damage the chip. {analogreference-ref}" },
+          "note": "Takes an outside reference voltage for analog readings {analogreference-ref}. A 4.7 µF and a 100 nF capacitor sit on it {cad-files}.",
+          "src": ["datasheet", "full-pinout", "core-pins", "core-arduino-h", "analogreference-ref", "cad-files"]
+        },
+        {
+          "id": "a0", "name": "A0", "code": "A0", "type": "I/O", "category": "analog",
+          "functions": ["PD3", "AIN[3]", "TCA0-WO3", "INT[27]"],
+          "note": "Also digital pin 14. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "a1", "name": "A1", "code": "A1", "type": "I/O", "category": "analog",
+          "functions": ["PD2", "AIN[2]", "TCA0-WO2", "INT[26]"],
+          "note": "Also digital pin 15. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "a2", "name": "A2", "code": "A2", "type": "I/O", "category": "analog",
+          "functions": ["PD1", "AIN[1]", "TCA0-WO1", "INT[25]"],
+          "note": "Also digital pin 16. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "a3", "name": "A3", "code": "A3", "type": "I/O", "category": "analog",
+          "functions": ["PD0", "AIN[0]", "TCA0-WO0", "INT[24]"],
+          "note": "Also digital pin 17. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "a4", "name": "A4", "code": "A4", "type": "I/O", "category": "analog",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "functions": ["PA2", "PF2", "SDA", "TCA0-WO2", "TCB0-WO", "INT[2]"],
+          "warning": { "level": "careful", "text": "Wired to two chip pins: `Wire` uses PA2, while `analogRead(A4)`, `pinMode(A4)` and `digitalWrite(A4)` use PF2. {cad-files} {core-pins}" },
+          "note": "Also digital pin 18. For I2C the core uses pin 22, the PA2 side of this pad. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files", "schematic"]
+        },
+        {
+          "id": "a5", "name": "A5", "code": "A5", "type": "I/O", "category": "analog",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "functions": ["PA3", "PF3", "SCL", "TCA0-WO3", "TCB1-WO", "INT[3]"],
+          "warning": { "level": "careful", "text": "Wired to two chip pins: `Wire` uses PA3, while `analogRead(A5)`, `pinMode(A5)` and `digitalWrite(A5)` use PF3. {cad-files} {core-pins}" },
+          "note": "Also digital pin 19. For I2C the core uses pin 23, the PA3 side of this pad. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files", "schematic"]
+        },
+        {
+          "id": "a6", "name": "A6", "code": "A6", "type": "I/O", "category": "analog",
+          "functions": ["PD4", "AIN[4]", "TCA0-WO4", "INT[28]"],
+          "note": "Also digital pin 20. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "a7", "name": "A7", "code": "A7", "type": "I/O", "category": "analog",
+          "functions": ["PD5", "AIN[5]", "TCA0-WO5", "INT[29]"],
+          "note": "Also digital pin 21. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "5v", "name": "+5V", "printed": "5V", "type": "P", "category": "power",
+          "note": "The board's 5 V rail: from the step-down regulator on VIN power, or from USB through the diode D2. {cad-files}",
+          "sharedWith": ["regulator-5v", "usb-diode", "regulator-3v3"],
+          "src": ["datasheet", "full-pinout", "cad-files"]
+        },
+        {
+          "id": "reset-jp2", "name": "RESET", "printed": "RST", "type": "I", "category": "control",
+          "note": "Active low: pulling it to GND resets the chip, as the reset button does {datasheet} {schematic}. Same pin as RESET on JP3 {cad-files}.",
+          "sharedWith": ["reset-button"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files"]
+        },
+        { "id": "gnd-jp2", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "full-pinout", "cad-files"] },
+        {
+          "id": "vin", "name": "VIN", "type": "P", "category": "power",
+          "note": "Takes 7 to 21 V {full-pinout}, which the step-down regulator turns into the board's 5 V {cad-files}.",
+          "sharedWith": ["regulator-5v"],
+          "src": ["datasheet", "full-pinout", "tech-specs", "cad-files"]
+        }
+      ]
+    },
+    {
+      "id": "jp3",
+      "label": "JP3",
+      "title": "Right side, JP3: TX, RX and D2 to D12",
+      "axis": "x",
+      "origin": { "x": 17.78, "z": -7.62 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "castellated",
+      "pins": [
+        {
+          "id": "tx", "name": "TX", "printed": "TX1", "code": "1", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }],
+          "functions": ["PC4", "TX1", "TCA0-WO4", "INT[20]"],
+          "note": "`Serial1` in code. `Serial` is the USB link, not this pin. {core-pins} {core-uart1}",
+          "src": ["datasheet", "full-pinout", "core-pins", "core-uart1", "cad-files"]
+        },
+        {
+          "id": "rx", "name": "RX", "printed": "RX0", "code": "0", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "RX", "default": true }],
+          "functions": ["PC5", "RX1", "TCA0-WO5", "INT[21]"],
+          "note": "`Serial1` in code. `Serial` is the USB link, not this pin. {core-pins} {core-uart1}",
+          "src": ["datasheet", "full-pinout", "core-pins", "core-uart1", "cad-files"]
+        },
+        {
+          "id": "reset-jp3", "name": "RESET", "printed": "RST", "type": "I", "category": "control",
+          "note": "Same pin as RESET on JP2. {cad-files}",
+          "sharedWith": ["reset-button"],
+          "src": ["datasheet", "full-pinout", "schematic", "cad-files"]
+        },
+        { "id": "gnd-jp3", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "full-pinout", "cad-files"] },
+        {
+          "id": "d2", "name": "D2", "code": "2", "type": "I/O", "category": "digital",
+          "functions": ["PA0", "TCA0-WO0", "INT[0]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d3", "name": "D3", "code": "3", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PF5", "AIN[15]", "TCA0-WO5", "TCB1-WO", "INT[45]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d4", "name": "D4", "code": "4", "type": "I/O", "category": "digital",
+          "functions": ["PC6", "INT[22]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d5", "name": "D5", "code": "5", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PB2", "TCA0-WO2", "INT[11]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d6", "name": "D6", "code": "6", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PF4", "AIN[14]", "TCA0-WO4", "TCB0-WO", "INT[44]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d7", "name": "D7", "code": "7", "type": "I/O", "category": "digital",
+          "functions": ["PA1", "TCA0-WO1", "INT[1]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d8", "name": "D8", "code": "8", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Chip select", "signal": "SS", "default": true }],
+          "functions": ["PE3", "AIN[11]", "SS", "TCA0-WO3", "INT[35]"],
+          "note": "The core's default SPI chip-select pin {core-pins}. Any pin can select an SPI device {tech-specs}.",
+          "src": ["datasheet", "full-pinout", "core-pins", "tech-specs", "cad-files"]
+        },
+        {
+          "id": "d9", "name": "D9", "code": "9", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PB0", "TCA0-WO0", "INT[9]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d10", "name": "D10", "code": "10", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["PB1", "TCA0-WO1", "INT[10]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d11", "name": "D11", "code": "11", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "COPI", "default": true }],
+          "functions": ["PE0", "COPI", "AIN[8]", "TCA0-WO0", "INT[32]"],
+          "note": "No PWM on this pin. {core-pins}",
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        },
+        {
+          "id": "d12", "name": "D12", "code": "12", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "CIPO", "default": true }],
+          "functions": ["PE1", "CIPO", "AIN[9]", "TCA0-WO1", "INT[33]"],
+          "src": ["datasheet", "full-pinout", "core-pins", "cad-files"]
+        }
+      ]
+    }
+  ],
+  "pinIntro": "Pins are numbered as Arduino's board file numbers each row's pads: JP2 counts from D13 at the USB end, JP3 from TX at the far end {cad-files}. The number in code is what a sketch types, such as `13` or `A0`, and A0 to A7 are also digital pins 14 to 21 {core-pins}. Serial1, I2C and SPI pins are the core's defaults, and SPI's default chip-select pin is D8 {core-pins}. PWM works on pins 3, 5, 6, 9 and 10 only {core-pins}. Every digital pin can trigger an interrupt, so no pin carries an interrupt tag {attachinterrupt-ref}. Arduino's newer documents say CIPO and COPI for the SPI lines once called MISO and MOSI {full-pinout}.",
+  "watchOuts": [
+    {
+      "id": "signals-5v",
+      "title": "Signals are 5 V",
+      "text": "Every signal pin works at 5 V {tech-specs}. The ATmega4809 runs from the board's 5 V rail {cad-files}, and Microchip's absolute maximum for a pin is 0.5 V above that supply, as the limits table shows {atmega4809-datasheet}. Microchip asks for a resistor in series on any signal more than 0.6 V above the supply, to keep the current into the pin within its limit {atmega4809-datasheet}. The chip reads an input as high above 0.7 times its supply, which is 3.5 V on a 5 V supply {atmega4809-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "pin-current",
+      "title": "Keep each pin to 20 mA",
+      "text": "Tech Specs give 20 mA per pin {tech-specs}, and Arduino's pinout recommends at most 20 mA and gives 40 mA as the maximum {full-pinout}. Each group of pins should stay under 100 mA together, and the whole chip under 200 mA {full-pinout}. The limits list which pins share a group.",
+      "badge": "careful",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-in",
+      "title": "Power it through USB or VIN",
+      "text": "VIN takes 7 to 21 V {full-pinout}, which the MPM3610 step-down regulator turns into the board's 5 V {cad-files}. On USB power the 5 V rail comes straight from the USB socket through the diode D2 instead {cad-files}. Arduino's power tree gives 950 mA for your circuit from the 1 A step-down regulator {datasheet}, which only VIN feeds on this board {cad-files}. Arduino recommends at most 200 mA from the +3V3 pin {datasheet}.",
+      "badge": "power",
+      "pins": ["vin", "5v", "3v3"]
+    },
+    {
+      "id": "i2c-a4-a5",
+      "title": "A4 and A5 each reach two chip pins",
+      "text": "The A4 pad is wired to the chip's PA2 and PF2, and A5 to PA3 and PF3 {cad-files} {schematic}. I2C, through `Wire`, uses PA2 and PA3, while `analogRead()`, `pinMode()` and `digitalWrite()` on A4 and A5 use PF2 and PF3 {core-pins}. The board has no I2C pull-up resistors, so `Wire` turns on the chip's own {schematic} {core-boards} {core-wire-twi}.",
+      "badge": "careful",
+      "pins": ["a4", "a5"]
+    },
+    {
+      "id": "serial-usb",
+      "title": "Serial goes to USB, the TX and RX pins are Serial1",
+      "text": "`Serial` talks to your computer through the USB bridge chip, on chip pins that are not on the edge rows {core-pins} {datasheet}. To use the TX and RX pins, write `Serial1` {core-pins} {core-uart1}. The board prints them TX1 and RX0, but both belong to `Serial1` {cad-files} {core-pins}.",
+      "badge": "bus",
+      "pins": ["tx", "rx"]
+    },
+    {
+      "id": "analog-reference",
+      "title": "The DEFAULT analog reference is 0.55 V here",
+      "text": "On this board `analogReference(DEFAULT)` selects the chip's 0.55 V internal reference, while on the Uno and other 5 V classic AVR boards DEFAULT means 5 V {analogreference-ref} {core-arduino-h}. The board starts with a 5 V reference {core-wiring}, but a sketch that calls `analogReference(DEFAULT)` switches it to 0.55 V and measures 0 to 0.55 V instead of 0 to 5 V {core-arduino-h} {core-wiring-analog}. Use `analogReference(VDD)` for 5 V {analogreference-ref}.",
+      "badge": "analog",
+      "pins": ["a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "aref"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Voltage on a signal pin",
+        "min": "−0.5",
+        "max": "VDD + 0.5",
+        "unit": "V",
+        "src": ["atmega4809-datasheet", "cad-files"],
+        "note": "VDD is the chip's supply, the board's 5 V rail {cad-files}. A pin taken below GND − 0.6 V or above VDD + 0.6 V needs a resistor to limit the current {atmega4809-datasheet}."
+      },
+      { "parameter": "Chip supply voltage, VDD", "min": "−0.5", "max": "6", "unit": "V", "src": ["atmega4809-datasheet"], "note": "The chip's own rating, not a rating for the board. {atmega4809-datasheet}" },
+      { "parameter": "Current into or out of a signal pin", "max": "40", "unit": "mA", "src": ["atmega4809-datasheet", "full-pinout"] },
+      {
+        "parameter": "Current injected into a signal pin",
+        "max": "1",
+        "unit": "mA",
+        "src": ["atmega4809-datasheet"],
+        "note": "Microchip allows 1 mA either way while the chip's supply is above 4.9 V and up to 5.5 V, for a pin below GND − 0.6 V, or above 5.5 V and up to 6.1 V {atmega4809-datasheet}. With the supply at 4.9 V or less it allows 15 mA, for a pin below GND − 0.6 V or at 5.5 V or less {atmega4809-datasheet}. This page shows the lower figure."
+      },
+      { "parameter": "Current into a VDD pin or out of a GND pin of the chip", "max": "200", "unit": "mA", "src": ["atmega4809-datasheet"], "note": "At −40 to 85 °C. {atmega4809-datasheet}" },
+      { "parameter": "Voltage at VIN", "unit": "V", "src": ["datasheet", "full-pinout"], "note": "Not specified by Arduino. VIN takes 7 to 21 V {full-pinout}." }
+    ],
+    "recommended": [
+      { "parameter": "Supply at VIN", "min": "7", "max": "21", "unit": "V", "src": ["full-pinout", "tech-specs"], "note": "Tech Specs call this range nominal. {tech-specs}" },
+      { "parameter": "Supply at the micro-USB socket", "unit": "V", "src": ["datasheet", "cad-files"], "note": "Not specified by Arduino. The datasheet's note on a USB minimum describes a power path this board does not have {datasheet} {cad-files}; see Where sources disagree, USB power path." },
+      { "parameter": "Signal level", "typ": "5", "unit": "V", "src": ["tech-specs"] },
+      { "parameter": "Board temperature", "min": "−40", "max": "85", "unit": "°C", "src": ["datasheet"] }
+    ],
+    "drive": [
+      { "parameter": "Current per signal pin", "max": "20", "unit": "mA", "src": ["tech-specs", "full-pinout"], "note": "Arduino's recommended figure. The maximum is 40 mA {full-pinout} {atmega4809-datasheet}." },
+      {
+        "parameter": "Current through one group of pins",
+        "max": "100",
+        "unit": "mA",
+        "src": ["full-pinout", "atmega4809-datasheet", "core-pins"],
+        "note": "Microchip's three groups, by header pin: D2, D3, D6, D7, A4 and A5; TX, RX, D4, D5, D9 and D10; A0 to A3, A6, A7, D8 and D11 to D13 {atmega4809-datasheet} {core-pins}. Microchip allows 200 mA per group at 25 °C and 100 mA at 125 °C, and this page uses 100 mA, as the pinout does {atmega4809-datasheet} {full-pinout}."
+      },
+      { "parameter": "Current through the whole chip", "max": "200", "unit": "mA", "src": ["full-pinout"] },
+      { "parameter": "Current from the +3V3 pin", "max": "200", "unit": "mA", "src": ["datasheet", "cad-files"], "note": "Arduino's recommended maximum. Arduino's datasheet allows up to 550 mA for your circuit {datasheet}, and the 3.3 V regulator takes that current from the 5 V rail {cad-files}." },
+      { "parameter": "Current from the +5V pin, on VIN power", "max": "950", "unit": "mA", "src": ["datasheet", "cad-files"], "note": "Arduino's figure for your circuit, from a 1 A step-down regulator {datasheet}. On this board only VIN feeds that regulator {cad-files}." },
+      { "parameter": "Current from the +5V pin, on USB power", "unit": "mA", "src": ["datasheet", "cad-files"], "note": "Not specified by Arduino. On USB power the 5 V rail comes from the USB supply through the diode D2, not from the step-down regulator {cad-files}." }
+    ],
+    "driveNote": "Arduino recommends at most 20 mA per pin and gives 40 mA as the maximum. {full-pinout}",
+    "note": "The board takes power through the micro-USB socket or the VIN pin. {cad-files} {full-pinout}"
+  },
+  "features": [
+    "Microchip ATmega4809, rated for 20 MHz {atmega4809-datasheet}; Arduino's core runs it at 16 MHz {core-boards}",
+    "48 KB flash, 6 KB SRAM and 256 bytes of EEPROM; sketches can use 49152 bytes of flash and 6144 bytes of RAM {tech-specs} {core-boards}",
+    "22 digital pins, 8 of them analog inputs, and PWM on 5 pins {tech-specs} {core-pins}",
+    "A serial port on TX and RX, an I2C bus and an SPI bus {core-pins}",
+    "A second chip, the ATSAMD11D14A, links USB to the ATmega4809 and uploads your sketches {datasheet}",
+    "Micro-USB for power, uploads and serial messages {tech-specs} {datasheet}",
+    "VIN takes 7 to 21 V, turned into 5 V by an MPM3610 step-down regulator; an AP2112K makes 3.3 V {full-pinout} {cad-files}",
+    "Reset button, a green power LED, a yellow built-in LED on pin 13, and yellow TX and RX LEDs on the USB serial link {cad-files} {full-pinout}",
+    "Castellated edges: solder it onto another board, or fit pin headers for a breadboard {datasheet}",
+    "Circuit board 43.18 × 17.78 mm with four 1.65 mm mounting holes {outline-drawing} {cad-files}"
+  ],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "Microcontroller",
+      "partNumber": "ATMEGA4809-AFR",
+      "summary": "The Microchip ATmega4809 that runs your sketch. {tech-specs} {cad-files}",
+      "body": [
+        "It keeps your sketch in 48 KB of flash and works in 6 KB of RAM, with 256 bytes of EEPROM {tech-specs}. Sketches can use 49152 bytes of that flash {core-boards}.",
+        "Microchip rates it for 20 MHz {atmega4809-datasheet}. Arduino's core runs it at 16 MHz from the chip's own oscillator, and the board has no crystal {core-boards} {atmega4809-datasheet} {cad-files}. It sits turned 45 degrees on the board {cad-files}."
+      ],
+      "facts": [
+        ["Designator", "U1 {cad-files}"],
+        ["Part number", "Microchip ATMEGA4809-AFR {cad-files}"],
+        ["Package", "48-pin TQFP, 7 × 7 mm, 0.5 mm pitch {atmega4809-datasheet}"],
+        ["Clock", "16 MHz in Arduino's core, 20 MHz rated {core-boards} {atmega4809-datasheet}"]
+      ],
+      "shapes": [{ "kind": "chip-leaded", "x": 10.13, "z": 0, "w": 9.0, "d": 9.0, "h": 1.2, "rot": 270, "label": "ATmega4809" }],
+      "src": ["tech-specs", "cad-files", "core-boards", "atmega4809-datasheet"]
+    },
+    {
+      "id": "usb-bridge",
+      "name": "USB bridge chip",
+      "partNumber": "ATSAMD11D14A-MUT",
+      "summary": "A second microcontroller, an Arm Cortex-M0+, that links USB to the ATmega4809. {datasheet}",
+      "body": [
+        "Arduino ships it with firmware that turns USB into a serial link and loads new code into the ATmega4809 through UPDI, that chip's programming pin {datasheet}. `Serial` in your sketch travels over that link {core-pins} {core-uart0}.",
+        "Its pins work at 3.3 V only and reach the ATmega4809 through level shifters, transistors that turn 3.3 V signals into 5 V ones and back {datasheet} {cad-files}."
+      ],
+      "facts": [
+        ["Designator", "U3 {cad-files}"],
+        ["Part number", "Microchip ATSAMD11D14A-MUT {cad-files}"],
+        ["Package", "24-pin QFN, 4 × 4 mm {cad-files} {samd11-datasheet}"]
+      ],
+      "shapes": [{ "kind": "chip", "x": -1.04, "z": -0.31, "w": 4.0, "d": 4.0, "h": 0.85, "label": "SAMD11" }],
+      "src": ["datasheet", "cad-files", "core-pins", "core-uart0", "samd11-datasheet"]
+    },
+    {
+      "id": "regulator-5v",
+      "name": "5 V step-down regulator",
+      "partNumber": "MPM3610AGQV-P",
+      "summary": "Turns 7 to 21 V from the VIN pin into the board's 5 V. {full-pinout} {cad-files}",
+      "body": [
+        "A step-down regulator makes a lower voltage from a higher one. Arduino's power tree gives this one 1 A, 950 mA of it for your circuit {datasheet}. USB power does not pass through it {cad-files}."
+      ],
+      "facts": [
+        ["Designator", "IC1 {cad-files}"],
+        ["Part number", "MPS MPM3610AGQV-P {cad-files}"],
+        ["Input", "Up to 21 V {datasheet}"]
+      ],
+      "pins": ["vin", "5v"],
+      "shapes": [{ "kind": "chip", "x": -5.94, "z": 3.69, "w": 5.0, "d": 3.0, "h": 1.6, "rot": 90, "label": "5 V" }],
+      "src": ["datasheet", "full-pinout", "cad-files"]
+    },
+    {
+      "id": "regulator-3v3",
+      "name": "3.3 V regulator",
+      "partNumber": "AP2112K-3.3TRG1",
+      "summary": "Makes the board's 3.3 V from the 5 V rail. {cad-files}",
+      "body": [
+        "It feeds the +3V3 pin, the USB bridge chip and the power LED {cad-files} {datasheet}. Arduino recommends drawing at most 200 mA from the +3V3 pin {datasheet}."
+      ],
+      "facts": [
+        ["Designator", "U2 {cad-files}"],
+        ["Part number", "Diodes AP2112K-3.3TRG1 {cad-files}"],
+        ["Rated output", "600 mA at least {ap2112-datasheet}"],
+        ["Package", "SOT25, 3.0 × 1.6 mm, 1.1 mm high {cad-files} {ap2112-datasheet}"]
+      ],
+      "pins": ["5v", "3v3"],
+      "shapes": [{ "kind": "chip-soic", "x": -1.83, "z": 4.04, "w": 3.0, "d": 2.8, "h": 1.1, "rot": 90, "label": "3.3 V" }],
+      "src": ["cad-files", "datasheet", "ap2112-datasheet"]
+    },
+    {
+      "id": "usb",
+      "name": "Micro-USB socket",
+      "partNumber": "ZX62-AB-5PA(31)",
+      "summary": "Powers the board, uploads your code and carries `Serial` to your computer. {tech-specs} {datasheet} {core-pins}",
+      "body": [
+        "USB power reaches the board's 5 V rail through the diode D2, without passing the step-down regulator {cad-files}."
+      ],
+      "facts": [
+        ["Designator", "J1 {cad-files}"],
+        ["Part number", "Hirose ZX62-AB-5PA(31), micro-AB {cad-files}"]
+      ],
+      "shapes": [{ "kind": "usb-micro", "x": -19.91, "z": 0, "w": 5.6, "d": 7.5, "h": 2.75, "rot": 180, "label": "USB", "overhang": true }],
+      "src": ["tech-specs", "datasheet", "core-pins", "cad-files"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "PTS820 J25K SMTR LFS",
+      "summary": "Pressing it pulls the ATmega4809's reset line low, which resets the chip. {schematic} {datasheet}",
+      "body": ["The two RESET pins on the edge rows are the same line {cad-files}."],
+      "facts": [
+        ["Designator", "PB1 {cad-files}"],
+        ["Part number", "C&K PTS820 J25K SMTR LFS {cad-files}"],
+        ["Printed beside it", "RST {cad-files}"]
+      ],
+      "pins": ["reset-jp2", "reset-jp3"],
+      "shapes": [{ "kind": "button", "x": -10.5, "z": 0, "w": 4.2, "d": 5.4, "h": 2.5, "label": "Reset" }],
+      "src": ["schematic", "datasheet", "cad-files"]
+    },
+    {
+      "id": "led-builtin",
+      "name": "Built-in LED",
+      "partNumber": "HSMY-C190",
+      "summary": "Yellow, marked L. Pin 13, `LED_BUILTIN`, lights it through a 330 Ω resistor. {cad-files} {core-pins}",
+      "body": ["Pin 13 is also SPI's clock pin {core-pins}."],
+      "facts": [
+        ["Designator", "DL1 {cad-files}"],
+        ["Colour", "Yellow {cad-files}"]
+      ],
+      "pins": ["d13"],
+      "tryIt": "`pinMode(LED_BUILTIN, OUTPUT);` then `digitalWrite(LED_BUILTIN, HIGH);` lights it. {core-pins} {cad-files}",
+      "shapes": [{ "kind": "led", "x": -19.69, "z": 5.79, "w": 1.6, "d": 0.8, "h": 0.8, "label": "L" }],
+      "src": ["cad-files", "core-pins", "full-pinout"]
+    },
+    {
+      "id": "led-power",
+      "name": "Power LED",
+      "partNumber": "HSMG-C190",
+      "summary": "Green, marked ON. It lights from the 3.3 V rail through a 330 Ω resistor. {cad-files}",
+      "facts": [
+        ["Designator", "DL2 {cad-files}"],
+        ["Colour", "Green {cad-files}"]
+      ],
+      "shapes": [{ "kind": "led", "x": -19.69, "z": -5.81, "w": 1.6, "d": 0.8, "h": 0.8, "label": "ON" }],
+      "src": ["cad-files", "full-pinout"]
+    },
+    {
+      "id": "led-tx",
+      "name": "TX LED",
+      "partNumber": "HSMY-C190",
+      "summary": "Yellow. It lights while the line carrying `Serial` from the ATmega4809 to the USB bridge chip is low. {cad-files} {core-pins}",
+      "body": [
+        "It shows `Serial`, the USB link, not the TX pin on the edge row {cad-files} {core-pins}. Arduino's pinout calls it the TX LED {full-pinout}.",
+        "Arduino's V4.0 render of the board prints TX beside it {cad-files}. Not every picture of the board agrees: see Where sources disagree, TX and RX labels."
+      ],
+      "facts": [
+        ["Designator", "DL3 {cad-files}"],
+        ["Colour", "Yellow {cad-files}"]
+      ],
+      "shapes": [{ "kind": "led", "x": 4.01, "z": 0.44, "w": 1.6, "d": 0.8, "h": 0.8, "rot": 90, "label": "TX" }],
+      "src": ["cad-files", "core-pins", "full-pinout"]
+    },
+    {
+      "id": "led-rx",
+      "name": "RX LED",
+      "partNumber": "HSMY-C190",
+      "summary": "Yellow. It lights while the line carrying `Serial` from the USB bridge chip to the ATmega4809 is low. {cad-files} {core-pins}",
+      "body": [
+        "It shows `Serial`, the USB link, not the RX pin on the edge row {cad-files} {core-pins}. Arduino's pinout calls it the RX LED {full-pinout}.",
+        "Arduino's V4.0 render of the board prints RX beside it {cad-files}. Not every picture of the board agrees: see Where sources disagree, TX and RX labels."
+      ],
+      "facts": [
+        ["Designator", "DL4 {cad-files}"],
+        ["Colour", "Yellow {cad-files}"]
+      ],
+      "shapes": [{ "kind": "led", "x": 2.46, "z": 0.44, "w": 1.6, "d": 0.8, "h": 0.8, "rot": 90, "label": "RX" }],
+      "src": ["cad-files", "core-pins", "full-pinout"]
+    },
+    {
+      "id": "usb-diode",
+      "name": "USB power diode",
+      "partNumber": "PMEG6020AELRX",
+      "summary": "Carries USB power from the micro-USB socket to the board's 5 V rail. {cad-files}",
+      "body": ["A Schottky diode lets current through in one direction only, here from the USB socket to the 5 V rail {cad-files}."],
+      "facts": [
+        ["Designator", "D2 {cad-files}"],
+        ["Part number", "NXP PMEG6020AELRX, 60 V, 2 A {cad-files}"]
+      ],
+      "pins": ["5v"],
+      "shapes": [{ "kind": "diode", "x": -13.69, "z": -4.06, "w": 3.5, "d": 1.7, "h": 1.1 }],
+      "src": ["cad-files"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Clock speed",
+      "text": "Tech Specs, the datasheet and the hardware page give 20 MHz {tech-specs} {datasheet} {hardware-page}, the chip's rating {atmega4809-datasheet}. Arduino's core runs the chip at 16 MHz, setting its internal oscillator to 16 MHz {core-boards} {atmega4809-datasheet}. This page gives 20 MHz as the rating and 16 MHz as the speed your sketch runs at."
+    },
+    {
+      "topic": "Current per pin",
+      "text": "Tech Specs give 20 mA per pin {tech-specs}. The pinout gives 40 mA as the maximum and 20 mA as recommended {full-pinout}, and Microchip's absolute maximum is 40 mA {atmega4809-datasheet}. This page uses 20 mA for what a pin should drive and 40 mA as the absolute maximum."
+    },
+    {
+      "topic": "Current per group of pins",
+      "text": "The pinout says each port group should not exceed 100 mA {full-pinout}. Microchip gives 100 mA at 125 °C and 200 mA at 25 °C {atmega4809-datasheet}. This page uses 100 mA."
+    },
+    {
+      "topic": "Board size",
+      "text": "Tech Specs and the hardware page give 45 × 18 mm {tech-specs} {hardware-page}. Arduino's outline drawing and board file give 43.18 × 17.78 mm {outline-drawing} {cad-files}. This page uses 43.18 × 17.78 mm."
+    },
+    {
+      "topic": "USB power path",
+      "text": "The datasheet says USB feeds VIN through a Schottky diode and the step-down regulator, so USB must give at least 4.8 to 4.96 V, and its power tree draws the same path {datasheet}. It also names VUSB pins on the headers {datasheet}. The board file wires USB through the diode D2 straight to the 5 V rail, feeds the regulator from VIN alone, and has no VUSB pin {cad-files} {schematic}. This page follows the board file, so it gives no USB minimum, and it gives the power tree's 950 mA to the 5 V rail on VIN power only."
+    },
+    {
+      "topic": "A0 and a DAC",
+      "text": "The datasheet's pin table names A0 \"A0/DAC0\" with \"DAC out\" {datasheet}. The ATmega4809 has no DAC {atmega4809-datasheet}, and the pinout shows none on A0 {full-pinout}. This page gives A0 no DAC."
+    },
+    {
+      "topic": "AREF as a GPIO pin",
+      "text": "The datasheet says AREF can be used as GPIO {datasheet}. Its chip pin, PD7, is an I/O pin {full-pinout}, but Arduino's core gives it no pin number {core-pins}, and the board puts a 4.7 µF and a 100 nF capacitor on it {cad-files}. This page gives AREF no number in code."
+    },
+    {
+      "topic": "SPI chip select",
+      "text": "Tech Specs say any pin can be chip select {tech-specs}, and the pinout shows SS on D8 but not in its Default column {full-pinout}. Arduino's core makes D8 the default SS pin {core-pins}. This page marks D8 as the default."
+    },
+    {
+      "topic": "Header numbering",
+      "text": "The datasheet numbers both rows as one list, 1 to 15 from D13 to VIN and 16 to 30 from TX to D12 {datasheet}. The board file and the schematic number each row 1 to 15, in the same directions {cad-files} {schematic}. This page follows the board file."
+    },
+    {
+      "topic": "3.3 V current",
+      "text": "The datasheet allows up to 550 mA from the 3.3 V regulator for your circuit and recommends at most 200 mA {datasheet}. The regulator's maker rates it for at least 600 mA {ap2112-datasheet}. This page uses Arduino's 200 mA."
+    },
+    {
+      "topic": "Reset button part number",
+      "text": "The datasheet's part list names a T-1185AP1C-160G-GTR {datasheet}. The bill of materials and the placement file name a C&K PTS820 {cad-files}. This page follows the bill of materials."
+    },
+    {
+      "topic": "Part names in the datasheet",
+      "text": "The datasheet's part list writes ATMEGA4809-A.6, ATSAM-D11 and PRTR5VOU2X {datasheet}, where the bill of materials has ATMEGA4809-AFR, ATSAMD11D14A-MUT and PRTR5V0U2X,215 {cad-files}. This page follows the bill of materials."
+    },
+    {
+      "topic": "Wireless",
+      "text": "The datasheet carries a radio-transmitter compliance statement and lists radio, crypto and sensor chips among its reference documents {datasheet}. The bill of materials has none of those chips and no radio {cad-files}. This page follows the bill of materials: no wireless."
+    },
+    {
+      "topic": "Part J2",
+      "text": "The datasheet's list of parts puts J2 on the underside as \"Bridge?\" {datasheet}. In the bill of materials J2 is a 2 × 3 set of test pads that is not fitted {cad-files}. This page follows the bill of materials and does not draw J2."
+    },
+    {
+      "topic": "Board file versions",
+      "text": "Arduino's download named \"Altium\" holds the older V3.0 layout as Eagle files {altium-zip}, while the CAD files are V4.0 {cad-files}. The two put the USB socket's pads in the same place but differ elsewhere: for example, V4.0 adds four capacitors, C12 to C15, and changes the resistor R9 from 39 kΩ to 53.6 kΩ {altium-zip} {cad-files}. This page models V4.0."
+    },
+    {
+      "topic": "TX and RX labels",
+      "text": "Arduino's V4.0 render of the board prints TX beside DL3, the LED on the line from the ATmega4809's TX to the USB bridge chip, and RX beside DL4 {cad-files}. Arduino's store photo of the board prints them the other way round, with TX beside the LED nearer the USB socket {store-page}, and the pinout's drawing also puts the TX LED nearer the socket {full-pinout}. This page follows the V4.0 board file {cad-files}."
+    }
+  ],
+  "sources": [
+    { "key": "hardware-page", "label": "Arduino Nano Every hardware page", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/nano-every/", "kind": "product-page" },
+    { "key": "tech-specs", "label": "Nano Every Tech Specs (the Tech Specs tab of the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/nano-every/", "kind": "product-page" },
+    { "key": "page-data", "label": "Nano Every page data: part numbers and downloads", "publisher": "Arduino", "url": "https://docs.arduino.cc/page-data/hardware/nano-every/page-data.json", "kind": "product-page" },
+    { "key": "datasheet", "label": "Arduino Nano Every user manual (datasheet), ABX00028, revision 4", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00028-datasheet.pdf", "kind": "datasheet" },
+    { "key": "full-pinout", "label": "Arduino Nano Every full pinout, last update 15/12/2021", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/pinouts/ABX00028-full-pinout.pdf", "kind": "pinout" },
+    { "key": "atmega4809-datasheet", "label": "ATmega4808/4809 data sheet, DS40002173C", "publisher": "Microchip Technology", "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega4808-09-DataSheet-DS40002173C.pdf", "kind": "datasheet" },
+    { "key": "samd11-datasheet", "label": "SAM D11 datasheet, Atmel-42363H", "publisher": "Microchip Technology (Atmel)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-42363-SAM-D11_Datasheet.pdf", "kind": "datasheet" },
+    { "key": "ap2112-datasheet", "label": "AP2112 600 mA CMOS LDO regulator datasheet", "publisher": "Diodes Incorporated", "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf", "kind": "datasheet" },
+    { "key": "schematic", "label": "Arduino Nano Every schematic, V4.0", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/schematics/ABX00028-schematics.pdf", "kind": "schematic" },
+    { "key": "outline-drawing", "label": "Nano Every board outline and mounting holes drawing", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/docs-content/main/content/hardware/nano/boards/nano-every/datasheet/assets/outline.png", "kind": "dimensions" },
+    { "key": "cad-files", "label": "Nano Every CAD files, design V4.0: board drawing, netlist, placement file, bill of materials and renders (ABX00028-cad-files.zip, under Downloads on the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/nano-every/", "kind": "other" },
+    { "key": "altium-zip", "label": "Nano Every download named Altium, holding the V3.0 Eagle files (ABX00028-altium.zip)", "publisher": "Arduino", "url": "https://docs.arduino.cc/static/1b9b90b2c37938e5c124a96b65ab1dd5/ABX00028-altium.zip", "kind": "other" },
+    { "key": "core-pins", "label": "ArduinoCore-megaavr, variants/nona4809/pins_arduino.h", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/variants/nona4809/pins_arduino.h", "kind": "code" },
+    { "key": "core-boards", "label": "ArduinoCore-megaavr, boards.txt", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/boards.txt", "kind": "code" },
+    { "key": "core-arduino-h", "label": "ArduinoCore-megaavr, cores/arduino/Arduino.h", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/cores/arduino/Arduino.h", "kind": "code" },
+    { "key": "core-wiring", "label": "ArduinoCore-megaavr, cores/arduino/wiring.c", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/cores/arduino/wiring.c", "kind": "code" },
+    { "key": "core-wiring-analog", "label": "ArduinoCore-megaavr, cores/arduino/wiring_analog.c", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/cores/arduino/wiring_analog.c", "kind": "code" },
+    { "key": "core-uart0", "label": "ArduinoCore-megaavr, cores/arduino/UART0.cpp", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/cores/arduino/UART0.cpp", "kind": "code" },
+    { "key": "core-uart1", "label": "ArduinoCore-megaavr, cores/arduino/UART1.cpp", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/cores/arduino/UART1.cpp", "kind": "code" },
+    { "key": "core-wire-twi", "label": "ArduinoCore-megaavr, libraries/Wire/src/utility/twi.c", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-megaavr/master/libraries/Wire/src/utility/twi.c", "kind": "code" },
+    { "key": "attachinterrupt-ref", "label": "Arduino language reference, attachInterrupt()", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/", "kind": "reference" },
+    { "key": "analogreference-ref", "label": "Arduino language reference, analogReference()", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/", "kind": "reference" },
+    { "key": "store-page", "label": "Arduino Store product page, Arduino Nano Every, front photo (as opened on 25 November 2026; used only under Where sources disagree)", "publisher": "Arduino", "url": "https://store.arduino.cc/products/arduino-nano-every", "kind": "product-page" }
+  ],
+  "checkedOn": "2026-11-25",
+  "modelNote": "This page models ABX00028, the board without headers. ABX00033 is the same board with pin headers fitted so it mounts like a DIP chip {page-data} {datasheet}. Outline, holes and pins are read from Arduino's V4.0 board drawing and netlist, and part positions from its placement file, with the site's position tools {cad-files}. The ATmega4809 is fitted at 45 degrees and drawn square to the board. Chip sizes come from their makers' datasheets. The USB socket's width comes from Arduino's board drawing, and its length and height from Arduino's 3D model of another board with the same socket. The board's thickness and the sizes of the button and the 5 V regulator are estimates."
+}

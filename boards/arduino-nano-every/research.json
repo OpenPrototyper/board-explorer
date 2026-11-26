@@ -245,6 +245,15 @@
    "covers": "U3 24-pin QFN package size.",
    "resolved": true,
    "linkNote": "HTTP 200, application/pdf, 14104697 bytes, 981 pages, Last-Modified Thu, 05 Jan 2017. Linked from the BOM line for U3 (http form, which redirects to https)."
+  },
+  "store-page": {
+   "label": "Arduino Store product page, Arduino Nano Every (front product photo)",
+   "publisher": "Arduino",
+   "url": "https://store.arduino.cc/products/arduino-nano-every",
+   "kind": "product-page",
+   "covers": "A photo of the board: solder-mask and pad colour, and the labels printed beside the LEDs (F217). Added by the builder in fix round 1. Under the classic recipe's answer 1 it backs no page fact and is cited only under Where sources disagree, but the page's mask colour (#1B4F8F) and gold pad colour are read from its photo (F217).",
+   "resolved": true,
+   "linkNote": "Opened 2026-11-25: HTTP 200, text/html, 917084 bytes, title 'Arduino Nano Every – Compact, Affordable Microcontroller Board — Arduino Official Store'. Its og:image is the front photo https://store.arduino.cc/cdn/shop/files/ABX00028_03.front_1200x900.jpg; the 1000 x 750 px size of the same photo, https://store.arduino.cc/cdn/shop/files/ABX00028_03.front_1000x750.jpg, was read (HTTP 200, image/jpeg, 159857 bytes, md5 958d66faa1d9d775f52119847ba7a459)."
   }
  },
  "facts": [
@@ -1967,6 +1976,30 @@
    "source": "datasheet",
    "locator": "Section 3.4 Power Tree, figure 'Power tree', page 6, rendered at 150 dpi (datasheet.md line 130, assets/powerTree.svg; the labels are drawn, not text). In the legend red is 'Max Current' and yellow 'Conversion Type'. Board wiring: cad-files NANOEveryV4.0.ipc lines 207, 198 and 211 (F130) and lines 178-179 (F131).",
    "quote": "V USB -> VIN [Diode] -> +5V [DCDC | 1A] -> User application [950mA] / Legend: Max Current, Conversion Type"
+  },
+  {
+   "id": "F216",
+   "claim": "On Arduino's V4.0 render of the top side, ON is printed beside DL2 (the green LED), L beside DL1 (the LED on D13), RX above DL4 and TX above DL3. Added by the builder in fix round 1, from the reading recorded in the README (choice 10) and checked by the reviewer.",
+   "value": "ON = DL2; L = DL1; RX = DL4; TX = DL3",
+   "source": "cad-files",
+   "locator": "NANOEveryV4.0_Documentation/NANOEveryV4.0-Top.png (1417 x 584 px, USB end on the left). Scale from the four mounting holes, centres at px (38.9, 38.9), (1375.1, 39.0), (38.9, 540.0), (1375.1, 540.1) = CAD (1.27, 16.51), (41.91, 16.51), (1.27, 1.27), (41.91, 1.27): 32.88 px per mm both ways. Label centres: ON px (122.6, 122.9) = CAD (3.82, 13.96), right of DL2 at (1.90, 14.70) (F187); L px (119.5, 458.8) = CAD (3.72, 3.74), right of DL1 at (1.90, 3.10) (F186); RX px (783.4, 242.3) = CAD (23.91, 10.32), above DL4 at (24.05, 8.45) (F189); TX px (839.2, 241.4) = CAD (25.61, 10.35), above DL3 at (25.60, 8.45) (F188).",
+   "quote": "ON / L / RX TX"
+  },
+  {
+   "id": "F217",
+   "claim": "Arduino's store photo of the board (top side, USB socket on the left) shows a blue solder mask and gold edge pads. ON is printed beside the LED at the top left by the USB socket and L beside the one at the bottom left, as on the V4.0 render (F216). TX is printed above the LED nearer the USB socket (at DL4's place) and RX above the next one (at DL3's place), the other way round from the V4.0 render. The photo's silk also differs elsewhere: it prints ARDUINO.CC at the top left, where the V4.0 render prints NANO EVERY. Added by the builder in fix round 1.",
+   "value": "mask blue (most common bluish pixels #204868, #184868, #004068); pads gold; ON top left, L bottom left; TX at DL4's place, RX at DL3's place",
+   "source": "store-page",
+   "locator": "Front photo ABX00028_03.front_1000x750.jpg (1000 x 750 px). Scale from the mounting holes at px x 99.0 and 922.1 = CAD x 1.27 and 41.91 (20.25 px per mm). TX label centre px x 560.3 = CAD x 24.05, over the LED at px x 560.0 = CAD x 24.04 (DL4 is at 24.05, F189); RX label px x 590.4 = CAD x 25.54, over the LED at px x 590.6 = CAD x 25.55 (DL3 is at 25.60, F188). ON label px (150.2, 270.3) and L label px (148.7, 479.0), beside the LEDs at px (110.7, 255.7) and (110.9, 490.9). Mask colour: the most common bluish pixels (blue at least 30 above red) over the board area px (80, 200) to (940, 545), in steps of 8 per channel.",
+   "quote": "TX RX (left to right, USB socket on the left) / ON / L / RST / ARDUINO.CC; image alt text: 'Front view of the Arduino Nano Every board, showing the component side with the Atmel SAMD chip, micro-USB port, and gold header pins on a white background.'"
+  },
+  {
+   "id": "F218",
+   "claim": "The pinout's page 3 top-view drawing (USB socket at the top) draws the TX LED callout to the LED nearer the USB socket and the RX LED callout to the one nearer the ATmega4809. Added by the builder in fix round 1.",
+   "value": "TX LED drawn nearer the USB socket",
+   "source": "full-pinout",
+   "locator": "Page 3, left drawing, rendered at 110 and 400 dpi: the two LEDs at about (597, 399) and (597, 408) pt, the upper one (nearer the socket) joined to the label 'TX LED' (text at y 392.6 to 402.6 pt) and the lower one to 'RX LED' (y 406.4 to 416.4 pt).",
+   "quote": "TX LED / RX LED"
   }
  ],
  "conflictsBetweenSources": [
@@ -1987,7 +2020,8 @@
   "3.3 V output current. datasheet-md lines 63-65 (datasheet page 2) 'Up to 550mA output current for user application (recommended max 200mA)' against ap2112-datasheet page 1 'Output Current: 600mA (Min.)' and the BOM 'IC REG LINEAR 3.3V 600mA'. Limits use Arduino's 200 mA recommended and 550 mA maximum (safer values, README rule 3); the regulator's 600 mA rating stays here.",
   "Wireless. datasheet section 9 (page 11) contains an FCC transmitter statement and a table row '863-870Mhz -3.22dBm', and its Reference Documentation (page 12) lists SAMD21G18, NINA W102, ECC608 and LSM6DSL; none of these parts is on the board (cad-files BOM lines 2-32 list no radio, crypto chip or sensor). The page follows the BOM: no wireless. The datasheet text is copied from other boards.",
   "Code comment errors. core-pins lines 98-99 comment '#define PIN_A6   (20) // AIN5' and '#define PIN_A7   (21) // AIN4', while the arrays (lines 166-167 'PD4/AI4', 'PD5/AI5'; analog_pin_to_channel 4 and 5) and full-pinout page 2 (A6 = PD4 AIN[4], A7 = PD5 AIN[5]) agree with the schematic (U1 pin 24 PD04 = A6, pin 25 PD05 = A7). The chip diagram comment in core-pins lines 118-141 says '48pin QFN' and labels PD0 to PD4 as A0 to A4 (line 141) and PD5 as A5 (line 136), against the BOM 'TQFP48' and the arrays (A0 = PD3, A1 = PD2, A2 = PD1, A3 = PD0, A4 = PF2, A5 = PF3, lines 160-165). The page follows the arrays, the pinout and the BOM.",
-  "Analog input count. tech-specs line 9 'Analog input pins: 8' against core-pins line 30 '#define NUM_ANALOG_INPUTS           14'. The header has 8 analog pins (A0-A7); the core constant counts chip channels. The page says 8."
+  "Analog input count. tech-specs line 9 'Analog input pins: 8' against core-pins line 30 '#define NUM_ANALOG_INPUTS           14'. The header has 8 analog pins (A0-A7); the core constant counts chip channels. The page says 8.",
+  "TX and RX LED labels (added by the builder in fix round 1). cad-files NANOEveryV4.0-Top.png prints RX above DL4 (CAD x 24.05) and TX above DL3 (CAD x 25.60) (F216), and the netlist puts DL3 on RX_D11, the line from the ATmega's TX, and DL4 on TX_D11, the line to its RX (F170), so on V4.0 each label matches the wiring. store-page's photo prints TX above the LED at DL4's place, nearer the USB socket, and RX above the one at DL3's place (F217), and full-pinout page 3 draws the TX LED callout to the LED nearer the socket (F218). No opened source gives the wiring of the board in the photo (the V3.0 board in altium-zip has the four LEDs at the same places as V4.0 and no TX or RX text outside its parts, so it does not settle which revision the photo shows). The page follows the V4.0 board file (recipe Boards table): led-tx is DL3 and led-rx is DL4, their summaries do not say which label is printed beside them, and the disagreement is shown on the page."
  ],
  "alsoWorthKnowing": [
   "Unlike the classic Nano, A6 and A7 are full digital pins here (ports PD4 and PD5; core-pins lines 166-167; datasheet section 6.2 'A6 ... can be used as GPIO').",
@@ -2007,7 +2041,8 @@
   "The power LED DL2 runs from the 3.3 V rail (cad-files .ipc lines 184-185, 279-280), so it shows that both the 5 V and 3.3 V regulators are working.",
   "The core package read today is Arduino megaAVR Boards 1.8.8 (core-platform lines 8-9). Its README describes it as the core for the ATMEGA4809 'used on the Arduino Uno WiFi Rev2 boards'; the Nano Every shares it (core-boards line 48).",
   "Microchip groups the I/O pins into three power groups (atmega4809-datasheet Table 32-17 note 1): A = PA[7:0], PF[6:2] (header D2, D7, A4, A5, D3, D6); B = PB, PC (D5, D9, D10, D0, D1, D4); C = PD, PE, PF[1:0] (A0-A3, A6, A7, AREF, D8, D11, D12, D13). The pinout's 100 mA per group applies to each.",
-  "Arduino's renders of the V4.0 board (cad-files NANOEveryV4.0-Top.png and -Bottom.png) show a blue board (sampled #05538D); the full-pinout drawing is teal (sampled #007481). Neither is a photo of the board as sold."
+  "Arduino's renders of the V4.0 board (cad-files NANOEveryV4.0-Top.png and -Bottom.png) show a blue board (sampled #05538D); the full-pinout drawing is teal (sampled #007481). Neither is a photo of the board as sold.",
+  "Added by the builder in fix round 1: Arduino's store photo of the board (F217) shows a blue mask and gold pads, like the renders; the hardware page's own product drawing (https://docs.arduino.cc/static/fbb328c2773056060a035421632bf445/image.svg, HTTP 200, 23465 bytes) fills the board teal (#017481), like the pinout. The drawings are teal and the photo blue, so the page takes blue from the photo."
  ],
  "leftOut": [
   "Absolute maximum VIN. Arduino states none (datasheet has no absolute-maximum table; recipe Pitfall 5). The MPM3610 maker's datasheet (https://www.monolithicpower.com/pub/media/document/MPM3610_r1.01.pdf, linked from the BOM and datasheet section 11) returned an HTML JavaScript 'Client Challenge' page instead of the PDF on two tries today, and the recipe names no MPS source. Limits row: 'Not specified by Arduino'.",
