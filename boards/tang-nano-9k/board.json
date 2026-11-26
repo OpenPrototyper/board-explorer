@@ -1,0 +1,520 @@
+{
+  "id": "tang-nano-9k",
+  "name": "Tang Nano 9K",
+  "maker": "sipeed",
+  "families": ["fpga"],
+  "kind": "fpga",
+  "variant": "PCB revision 3674",
+  "summary": "A small FPGA board with a Gowin GW1NR-9 chip, whose logic you design yourself. One USB-C cable powers it, programs it and gives you a serial port, and HDMI, two LCD connectors and a microSD slot are on board.",
+  "aliases": ["Sipeed Tang Nano 9K", "TangNano 9K", "Tang Nano 9K FPGA", "Nano 9K", "GW1NR-9 board", "GW1NR-LV9QN88PC6/I5 board"],
+  "facts": [{"label": "GW1NR-9 FPGA", "src": ["wiki-main", "gowin-ds117"]}, {"label": "8,640 LUT4 logic cells", "src": ["wiki-main", "gowin-ds117"]}, {"label": "3.3 V and 1.8 V I/O", "src": ["pin-diagram", "schematic-3674"]}, {"label": "64 Mbit PSRAM", "src": ["wiki-main", "gowin-ds117"]}, {"label": "USB-C", "src": ["datasheet-v10", "schematic-3674"]}, {"label": "48 header holes", "src": ["datasheet-v10", "schematic-3674"]}],
+  "cardFacts": ["GW1NR-9 FPGA", "3.3 V and 1.8 V I/O", "HDMI, LCD and microSD"],
+  "filters": {"logic": "3.3", "wireless": [], "shape": [], "core": "Gowin GW1NR-9", "armCortex": false, "linux": false},
+  "appearance": {"mask": "#1B2333", "silk": "#E9EDF5", "pad": "#D4AF37"},
+  "size": {"x": 70.0, "z": 26.0, "t": 1.6},
+  "outline": {"type": "rounded-rect", "radius": 2.54},
+  "headers": [
+    {
+      "id": "j5",
+      "label": "J5",
+      "title": "Left row, header J5",
+      "axis": "x",
+      "origin": {"x": -32.492, "z": 11.412},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {"id": "j5-1", "name": "IOB31B", "printed": "38", "code": "38", "type": "I/O", "category": "digital", "functions": ["TF_CS"], "warning": {"level": "careful", "text": "Also wired to the microSD slot's CS line. {schematic-3674}"}, "sharedWith": ["microsd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-2", "name": "IOB31A", "printed": "37", "code": "37", "type": "I/O", "category": "digital", "functions": ["TF_MOSI"], "warning": {"level": "careful", "text": "Also wired to the microSD slot's MOSI line, with a 10 kΩ pull-up to 3.3 V. {schematic-3674}"}, "sharedWith": ["microsd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-3", "name": "IOB29B", "printed": "36", "code": "36", "type": "I/O", "category": "digital", "functions": ["TF_SCLK", "GCLKC_4"], "warning": {"level": "careful", "text": "Also wired to the microSD slot's clock line. {schematic-3674}"}, "note": "GCLKC_4 is a global clock input only as the second line of a differential pair, not for a single signal. {gowin-ug803-xlsx}", "sharedWith": ["microsd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-4", "name": "IOB33A", "printed": "39", "code": "39", "type": "I/O", "category": "digital", "functions": ["TF_MISO"], "warning": {"level": "careful", "text": "Also wired to the microSD slot's MISO line, with a 10 kΩ pull-up to 3.3 V. {schematic-3674}"}, "sharedWith": ["microsd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-5", "name": "IOB8A", "printed": "25", "code": "25", "type": "I/O", "category": "digital", "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-6", "name": "IOB8B", "printed": "26", "code": "26", "type": "I/O", "category": "digital", "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-7", "name": "IOB11A", "printed": "27", "code": "27", "type": "I/O", "category": "digital", "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-8", "name": "IOB11B", "printed": "28", "code": "28", "type": "I/O", "category": "digital", "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-9", "name": "IOB13A", "printed": "29", "code": "29", "type": "I/O", "category": "digital", "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-10", "name": "IOB13B", "printed": "30", "code": "30", "type": "I/O", "category": "digital", "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j5-11", "name": "IOB23A", "printed": "33", "code": "33", "type": "I/O", "category": "digital", "functions": ["RGB_DE"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's DE line. {schematic-3674}"}, "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-12", "name": "IOB23B", "printed": "34", "code": "34", "type": "I/O", "category": "digital", "functions": ["RGB_VS"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's VSYNC line. {schematic-3674}"}, "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-13", "name": "IOB33B", "printed": "40", "code": "40", "type": "I/O", "category": "digital", "functions": ["RGB_HS"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's HSYNC line. {schematic-3674}"}, "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-14", "name": "IOB29A", "printed": "35", "code": "35", "type": "I/O", "category": "digital", "functions": ["RGB_CK", "GCLKT_4"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's clock line. {schematic-3674}"}, "note": "GCLKT_4 makes it one of the FPGA's global clock inputs. {gowin-ug803-xlsx}", "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-15", "name": "IOB41A", "printed": "41", "code": "41", "type": "I/O", "category": "digital", "functions": ["RGB_B7"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's B7 line. {schematic-3674}"}, "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-16", "name": "IOB41B", "printed": "42", "code": "42", "type": "I/O", "category": "digital", "functions": ["RGB_B6"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's B6 line. {schematic-3674}"}, "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-17", "name": "IOR17B", "printed": "51", "code": "51", "type": "I/O", "category": "digital", "functions": ["RGB_B5", "GCLKC_3"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's B5 line. {schematic-3674}"}, "note": "GCLKC_3 is a global clock input only as the second line of a differential pair, not for a single signal. {gowin-ug803-xlsx}", "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-18", "name": "IOR15B", "printed": "53", "code": "53", "type": "I/O", "category": "digital", "functions": ["RGB_B4", "DOUT/WE_N"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's B4 line. {schematic-3674}"}, "note": "Also the FPGA's DOUT and WE_N configuration pin, and ordinary I/O while that function is unused. {gowin-ug803-xlsx}", "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-19", "name": "IOR15A", "printed": "54", "code": "54", "type": "I/O", "category": "digital", "functions": ["RGB_B3", "DIN/CLKHOLD_N"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's B3 line. {schematic-3674}"}, "note": "Also the FPGA's DIN and CLKHOLD_N configuration pin, and ordinary I/O while that function is unused. {gowin-ug803-xlsx}", "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-20", "name": "IOR14B", "printed": "55", "code": "55", "type": "I/O", "category": "digital", "functions": ["RGB_G7", "SSPI_CS_N/D0"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's G7 line. {schematic-3674}"}, "note": "Also the FPGA's SSPI_CS_N and D0 configuration pin, and ordinary I/O while that function is unused. {gowin-ug803-xlsx}", "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-21", "name": "IOR14A", "printed": "56", "code": "56", "type": "I/O", "category": "digital", "functions": ["RGB_G6", "SO/D1"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's G6 line. {schematic-3674}"}, "note": "Also the FPGA's SO and D1 configuration pin, and ordinary I/O while that function is unused. {gowin-ug803-xlsx}", "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-22", "name": "IOR13A", "printed": "57", "code": "57", "type": "I/O", "category": "digital", "functions": ["RGB_G5", "FASTRD_N/D3"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's G5 line. {schematic-3674}"}, "note": "Also the FPGA's FASTRD_N and D3 configuration pin, and ordinary I/O while that function is unused. {gowin-ug803-xlsx}", "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j5-23", "name": "IOT42B", "printed": "68", "code": "68", "type": "I/O", "category": "digital", "functions": ["RGB_G4", "HDMI_CKN"], "warning": {"level": "careful", "text": "Also wired to the HDMI socket's clock minus (CK-) line, through a 100 nF capacitor with a 49.9 Ω pull-up to 3.3 V on the socket side, and to the RGB LCD connector's G4 line. {schematic-3674}"}, "note": "Sipeed warns that header pins shared with HDMI may not behave as you expect. {wiki-main}", "sharedWith": ["hdmi", "rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main", "example-repo"]},
+        {"id": "j5-24", "name": "IOT42A", "printed": "69", "code": "69", "type": "I/O", "category": "digital", "functions": ["RGB_G3", "HDMI_CKP"], "warning": {"level": "careful", "text": "Also wired to the HDMI socket's clock plus (CK+) line, through a 100 nF capacitor with a 49.9 Ω pull-up to 3.3 V on the socket side, and to the RGB LCD connector's G3 line. {schematic-3674}"}, "note": "Sipeed warns that header pins shared with HDMI may not behave as you expect. {wiki-main}", "sharedWith": ["hdmi", "rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main", "example-repo"]}
+      ]
+    },
+    {
+      "id": "j6",
+      "label": "J6",
+      "title": "Right row, header J6",
+      "axis": "x",
+      "origin": {"x": -32.492, "z": -11.448},
+      "pitch": 2.54,
+      "step": 1,
+      "style": "holes",
+      "pins": [
+        {"id": "j6-1", "name": "IOR5A", "printed": "63", "code": "63", "type": "I/O", "category": "digital", "functions": ["RGB_INIT", "RPLL_T_in"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's XL line. {schematic-3674}"}, "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j6-2", "name": "IOT8A", "printed": "86", "code": "86", "type": "I/O", "category": "digital", "functions": ["RGB_BL"], "warning": {"level": "careful", "text": "On the FPGA's 1.8 V bank: a 3.3 V or 5 V signal here is above the 1.8 V Sipeed marks for it, and Sipeed warns that a pin driven above its marked voltage is damaged for good. {schematic-3674} {wiki-main}"}, "note": "Sipeed's pin map labels it RGB_BL, for an LCD backlight, but that link (R24) is not fitted, so it reaches nothing else on the board. {pin-diagram} {schematic-3674} {ibom-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main"]},
+        {"id": "j6-3", "name": "IOT8B", "printed": "85", "code": "85", "type": "I/O", "category": "digital", "warning": {"level": "careful", "text": "On the FPGA's 1.8 V bank: a 3.3 V or 5 V signal here is above the 1.8 V Sipeed marks for it, and Sipeed warns that a pin driven above its marked voltage is damaged for good. {schematic-3674} {wiki-main}"}, "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main"]},
+        {"id": "j6-4", "name": "IOT10A", "printed": "84", "code": "84", "type": "I/O", "category": "digital", "warning": {"level": "careful", "text": "On the FPGA's 1.8 V bank: a 3.3 V or 5 V signal here is above the 1.8 V Sipeed marks for it, and Sipeed warns that a pin driven above its marked voltage is damaged for good. {schematic-3674} {wiki-main}"}, "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main"]},
+        {"id": "j6-5", "name": "IOT10B", "printed": "83", "code": "83", "type": "I/O", "category": "digital", "warning": {"level": "careful", "text": "On the FPGA's 1.8 V bank: a 3.3 V or 5 V signal here is above the 1.8 V Sipeed marks for it, and Sipeed warns that a pin driven above its marked voltage is damaged for good. {schematic-3674} {wiki-main}"}, "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main"]},
+        {"id": "j6-6", "name": "IOT11A", "printed": "82", "code": "82", "type": "I/O", "category": "digital", "warning": {"level": "careful", "text": "On the FPGA's 1.8 V bank: a 3.3 V or 5 V signal here is above the 1.8 V Sipeed marks for it, and Sipeed warns that a pin driven above its marked voltage is damaged for good. {schematic-3674} {wiki-main}"}, "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main"]},
+        {"id": "j6-7", "name": "IOT11B", "printed": "81", "code": "81", "type": "I/O", "category": "digital", "warning": {"level": "careful", "text": "On the FPGA's 1.8 V bank: a 3.3 V or 5 V signal here is above the 1.8 V Sipeed marks for it, and Sipeed warns that a pin driven above its marked voltage is damaged for good. {schematic-3674} {wiki-main}"}, "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main"]},
+        {"id": "j6-8", "name": "IOT12A", "printed": "80", "code": "80", "type": "I/O", "category": "digital", "warning": {"level": "careful", "text": "On the FPGA's 1.8 V bank: a 3.3 V or 5 V signal here is above the 1.8 V Sipeed marks for it, and Sipeed warns that a pin driven above its marked voltage is damaged for good. {schematic-3674} {wiki-main}"}, "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main"]},
+        {"id": "j6-9", "name": "IOT12B", "printed": "79", "code": "79", "type": "I/O", "category": "digital", "warning": {"level": "careful", "text": "On the FPGA's 1.8 V bank: a 3.3 V or 5 V signal here is above the 1.8 V Sipeed marks for it, and Sipeed warns that a pin driven above its marked voltage is damaged for good. {schematic-3674} {wiki-main}"}, "note": "Free: nothing else on the board is wired to it. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main"]},
+        {"id": "j6-10", "name": "IOT37A", "printed": "77", "code": "77", "type": "I/O", "category": "digital", "functions": ["SPILCD_MO"], "warning": {"level": "careful", "text": "Also wired to the SPI LCD connector's SDA line. {schematic-3674}"}, "sharedWith": ["spi-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j6-11", "name": "IOT37B", "printed": "76", "code": "76", "type": "I/O", "category": "digital", "functions": ["SPILCD_CK"], "warning": {"level": "careful", "text": "Also wired to the SPI LCD connector's SCL line. {schematic-3674}"}, "sharedWith": ["spi-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j6-12", "name": "IOT38A", "printed": "75", "code": "75", "type": "I/O", "category": "digital", "functions": ["RGB_R3", "HDMI_D2P"], "warning": {"level": "careful", "text": "Also wired to the HDMI socket's D2+ line, through a 100 nF capacitor with a 49.9 Ω pull-up to 3.3 V on the socket side, and to the RGB LCD connector's R3 line. {schematic-3674}"}, "note": "Sipeed warns that header pins shared with HDMI may not behave as you expect. {wiki-main}", "sharedWith": ["hdmi", "rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main", "example-repo"]},
+        {"id": "j6-13", "name": "IOT38B", "printed": "74", "code": "74", "type": "I/O", "category": "digital", "functions": ["RGB_R4", "HDMI_D2N"], "warning": {"level": "careful", "text": "Also wired to the HDMI socket's D2- line, through a 100 nF capacitor with a 49.9 Ω pull-up to 3.3 V on the socket side, and to the RGB LCD connector's R4 line. {schematic-3674}"}, "note": "Sipeed warns that header pins shared with HDMI may not behave as you expect. {wiki-main}", "sharedWith": ["hdmi", "rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main", "example-repo"]},
+        {"id": "j6-14", "name": "IOT39A", "printed": "73", "code": "73", "type": "I/O", "category": "digital", "functions": ["RGB_R5", "HDMI_D1P"], "warning": {"level": "careful", "text": "Also wired to the HDMI socket's D1+ line, through a 100 nF capacitor with a 49.9 Ω pull-up to 3.3 V on the socket side, and to the RGB LCD connector's R5 line. {schematic-3674}"}, "note": "Sipeed warns that header pins shared with HDMI may not behave as you expect. {wiki-main}", "sharedWith": ["hdmi", "rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main", "example-repo"]},
+        {"id": "j6-15", "name": "IOT39B", "printed": "72", "code": "72", "type": "I/O", "category": "digital", "functions": ["RGB_R6", "HDMI_D1N"], "warning": {"level": "careful", "text": "Also wired to the HDMI socket's D1- line, through a 100 nF capacitor with a 49.9 Ω pull-up to 3.3 V on the socket side, and to the RGB LCD connector's R6 line. {schematic-3674}"}, "note": "Sipeed warns that header pins shared with HDMI may not behave as you expect. {wiki-main}", "sharedWith": ["hdmi", "rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main", "example-repo"]},
+        {"id": "j6-16", "name": "IOT41A", "printed": "71", "code": "71", "type": "I/O", "category": "digital", "functions": ["RGB_R7", "HDMI_D0P"], "warning": {"level": "careful", "text": "Also wired to the HDMI socket's D0+ line, through a 100 nF capacitor with a 49.9 Ω pull-up to 3.3 V on the socket side, and to the RGB LCD connector's R7 line. {schematic-3674}"}, "note": "Sipeed warns that header pins shared with HDMI may not behave as you expect. {wiki-main}", "sharedWith": ["hdmi", "rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main", "example-repo"]},
+        {"id": "j6-17", "name": "IOT41B", "printed": "70", "code": "70", "type": "I/O", "category": "digital", "functions": ["RGB_G2", "HDMI_D0N"], "warning": {"level": "careful", "text": "Also wired to the HDMI socket's D0- line, through a 100 nF capacitor with a 49.9 Ω pull-up to 3.3 V on the socket side, and to the RGB LCD connector's G2 line. {schematic-3674}"}, "note": "Sipeed warns that header pins shared with HDMI may not behave as you expect. {wiki-main}", "sharedWith": ["hdmi", "rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "wiki-main", "example-repo"]},
+        {"id": "j6-18", "name": "5V", "type": "P", "category": "power", "functions": ["5 V supply"], "note": "The 5 V from USB-C, through a 0 Ω link with no fuse {schematic-3674}. Sipeed does not say whether the board may be powered through this pin.", "sharedWith": ["usb-c"], "src": ["schematic-3674", "pin-diagram", "ibom-3674", "datasheet-v10"]},
+        {"id": "j6-19", "name": "IOR24B", "printed": "48", "code": "48", "type": "I/O", "category": "digital", "functions": ["SPILCD_CS"], "warning": {"level": "careful", "text": "Also wired to the SPI LCD connector's CS line. {schematic-3674}"}, "sharedWith": ["spi-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j6-20", "name": "IOR24A", "printed": "49", "code": "49", "type": "I/O", "category": "digital", "functions": ["SPILCD_RS"], "warning": {"level": "careful", "text": "Also wired to the SPI LCD connector's RS line. {schematic-3674}"}, "sharedWith": ["spi-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674", "example-repo"]},
+        {"id": "j6-21", "name": "IOB15A", "printed": "31", "code": "31", "type": "I/O", "category": "digital", "functions": ["RGB_INIT"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's YD line. {schematic-3674}"}, "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j6-22", "name": "IOB15B", "printed": "32", "code": "32", "type": "I/O", "category": "digital", "functions": ["RGB_INIT"], "warning": {"level": "careful", "text": "Also wired to the RGB LCD connector's XR line. {schematic-3674}"}, "sharedWith": ["rgb-lcd"], "src": ["schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "ibom-3674"]},
+        {"id": "j6-23", "name": "GND", "type": "G", "category": "ground", "functions": ["Ground"], "note": "The only GND position on the header. {schematic-3674}", "src": ["schematic-3674", "pin-diagram", "ibom-3674"]},
+        {"id": "j6-24", "name": "3V3", "type": "P", "category": "power", "functions": ["3.3 V supply"], "note": "3.3 V out, from the board's DC-DC converter. {schematic-3674}", "sharedWith": ["dc-dc"], "src": ["schematic-3674", "pin-diagram", "ibom-3674"]}
+      ]
+    }
+  ],
+  "holes": [{"x": 32.392, "z": 10.448, "d": 2.2}, {"x": 32.392, "z": -10.392, "d": 2.2}],
+  "pinIntro": "Positions are counted from the USB end. Each I/O pin is named by its FPGA IO name, as in Sipeed's pin map and Gowin's pin list {pin-diagram} {gowin-ug803-xlsx}. The board prints each I/O pin's FPGA pin number beside its hole on the underside, and that number is what goes in a Gowin constraint file: `IO_LOC \"LCD_DEN\" 33;` puts the signal LCD_DEN on pin 33 {ibom-3674} {example-repo}. Every I/O pin is 3.3 V except J6 positions 2 to 9, which are 1.8 V {pin-diagram} {schematic-3674}. A name after a slash in Gowin's list, such as GCLKT_4 or DOUT, is an extra function, and the pin is ordinary I/O while that function is unused {gowin-ug803-xlsx}. Labels such as TF_CS or RGB_B7 are Sipeed's names for the part on the board that each pin also reaches {pin-diagram}. Sipeed asks you to avoid the FPGA's JTAG and MODE pins, and none of them is on the header {wiki-main} {schematic-3674}. Gowin's I/O pins are, by default, inputs with a weak pull-up {gowin-ds117}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Header I/O pins run at 3.3 V, apart from eight pins at 1.8 V (next item) {pin-diagram} {schematic-3674}. Gowin's highest input voltage for a 3.3 V pin is 3.6 V {gowin-ds117}, and Sipeed warns that a pin driven above the voltage marked in its schematic is damaged for good {wiki-main} {datasheet-v10}. A 5 V sensor or an Uno needs a level shifter (a small adapter that changes 5 V signals to 3.3 V) between it and this board.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "bank-3-1v8",
+      "title": "Eight pins work at 1.8 V",
+      "text": "J6 positions 2 to 9, FPGA pins 86 to 79, are on bank 3, which runs at 1.8 V because it also powers the FPGA's PSRAM {pin-diagram} {schematic-3674} {gowin-ug803-xlsx}. Sipeed marks them 1.8 V, so a 3.3 V signal is above their rated voltage {schematic-3674} {wiki-main}. Use a level shifter, and give these pins a 1.8 V standard such as LVCMOS18 in your constraint file: Sipeed's examples set none {gowin-ds117} {example-repo}.",
+      "badge": "careful",
+      "pins": ["j6-2", "j6-3", "j6-4", "j6-5", "j6-6", "j6-7", "j6-8", "j6-9"]
+    },
+    {
+      "id": "five-volt-pin",
+      "title": "The 5V pin sits between two signal pins",
+      "text": "J6 position 18 carries the 5 V from USB-C, with no fuse on the way, between I/O pins 70 and 48 {schematic-3674}. Keep 5 V wires away from the I/O pins. Power the board through USB-C, since Sipeed does not say whether it may be powered through the 5V pin {datasheet-v10}. The header has one GND pin, J6 position 23 {schematic-3674}.",
+      "badge": "power",
+      "pins": ["j6-18", "j6-17", "j6-19", "j6-23"]
+    },
+    {
+      "id": "shared-pins",
+      "title": "Most header pins are wired to parts on the board",
+      "text": "Only pins 25 to 30 at 3.3 V and 79 to 86 at 1.8 V reach nothing else on the board {schematic-3674} {ibom-3674}. The other 31 I/O pins are also wired to the microSD slot, the RGB LCD connector, the SPI LCD connector or the HDMI socket {schematic-3674}. The eight HDMI pins meet 100 nF capacitors with 49.9 Ω pull-ups on the socket side, and Sipeed warns that header pins shared with HDMI may not behave as you expect {schematic-3674} {wiki-main}. Read a pin's pop-up before you wire to it.",
+      "badge": "careful",
+      "pins": [
+        "j5-1",
+        "j5-2",
+        "j5-3",
+        "j5-4",
+        "j5-11",
+        "j5-12",
+        "j5-13",
+        "j5-14",
+        "j5-15",
+        "j5-16",
+        "j5-17",
+        "j5-18",
+        "j5-19",
+        "j5-20",
+        "j5-21",
+        "j5-22",
+        "j5-23",
+        "j5-24",
+        "j6-1",
+        "j6-10",
+        "j6-11",
+        "j6-12",
+        "j6-13",
+        "j6-14",
+        "j6-15",
+        "j6-16",
+        "j6-17",
+        "j6-19",
+        "j6-20",
+        "j6-21",
+        "j6-22"
+      ]
+    },
+    {
+      "id": "ide-settings",
+      "title": "Two settings before your first build",
+      "text": "In Gowin's IDE pick device GW1NR-9C {example-repo} {wiki-led-device-image}. Then tick Use DONE as regular IO under Project, Configuration, Place&Route, Dual-Purpose Pin, or place and route stops with error PR2017 {wiki-led} {example-repo}.",
+      "badge": "note",
+      "badgeLabel": "Gowin IDE"
+    },
+    {
+      "id": "programming",
+      "title": "Close the serial port before programming",
+      "text": "The FPGA cannot be programmed while the USB serial port is open {example-repo}. A design loaded into SRAM, memory inside the FPGA, is lost at power-off; choose a flash mode when you program to keep it {wiki-led}.",
+      "badge": "note",
+      "badgeLabel": "Programming"
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {"parameter": "FPGA bank supply (VCCO) and auxiliary supply (VCCX)", "min": "−0.5", "max": "3.75", "unit": "V", "src": ["gowin-ds117", "schematic-3674"], "note": "On this board banks 1 and 2 run from 3.3 V and bank 3 from 1.8 V. {schematic-3674}"},
+      {"parameter": "Voltage on an I/O pin", "unit": "V", "src": ["gowin-ds117", "datasheet-v10"], "note": "Not specified by Sipeed or Gowin as an absolute maximum. Keep to the recommended values below and to the voltage Sipeed marks for each pin. {wiki-main}"},
+      {"parameter": "FPGA storage temperature", "min": "−65", "max": "150", "unit": "°C", "src": ["gowin-ds117"]},
+      {"parameter": "FPGA junction temperature", "min": "−40", "max": "125", "unit": "°C", "src": ["gowin-ds117"]}
+    ],
+    "recommended": [
+      {"parameter": "USB-C supply", "min": "4.5", "typ": "5", "max": "5.5", "unit": "V", "src": ["datasheet-v10"], "note": "Given as 5 V ±10 %."},
+      {"parameter": "Current the USB supply must be able to give", "min": "0.5", "unit": "A", "src": ["datasheet-v10"]},
+      {"parameter": "FPGA bank supply for 3.3 V I/O (LVCMOS33)", "min": "3.135", "typ": "3.3", "max": "3.465", "unit": "V", "src": ["gowin-ds117", "schematic-3674"], "note": "Banks 1 and 2 on this board. {schematic-3674}"},
+      {"parameter": "FPGA bank 3 supply (LVCMOS18)", "min": "1.71", "typ": "1.8", "max": "1.89", "unit": "V", "src": ["gowin-ug803-xlsx", "gowin-ds117"], "note": "Bank 3 also powers the PSRAM, so Gowin requires this range on this package. {gowin-ug803-xlsx}"},
+      {"parameter": "Voltage a 3.3 V pin reads as high", "min": "2.0", "max": "3.6", "unit": "V", "src": ["gowin-ds117", "example-repo"], "note": "For LVCMOS33, the I/O standard Sipeed's examples use. {example-repo}"},
+      {"parameter": "Voltage a 3.3 V pin reads as low", "min": "−0.3", "max": "0.8", "unit": "V", "src": ["gowin-ds117"], "note": "For LVCMOS33."},
+      {"parameter": "Voltage a 1.8 V pin reads as high", "min": "0.65 × VCCO", "max": "1.8", "unit": "V", "src": ["gowin-ds117", "schematic-3674", "wiki-main"], "note": "For LVCMOS18 on bank 3, where VCCO is 1.8 V. Sipeed marks these pins 1.8 V and warns not to go above it; Gowin's table allows 3.6 V (see Where sources disagree). {schematic-3674} {wiki-main}"},
+      {"parameter": "Voltage a 1.8 V pin reads as low", "min": "−0.3", "max": "0.35 × VCCO", "unit": "V", "src": ["gowin-ds117"], "note": "For LVCMOS18."},
+      {"parameter": "Current you can draw from the 3V3 and 5V pins", "unit": "mA", "src": ["datasheet-v10", "schematic-3674"], "note": "Not specified by Sipeed."},
+      {"parameter": "Air temperature around the board", "min": "−10", "max": "65", "unit": "°C", "src": ["datasheet-v10"], "note": "Sipeed gives the board's own temperature rise as under 30 K."}
+    ],
+    "drive": [
+      {"parameter": "Current from one I/O pin", "unit": "mA", "src": ["datasheet-v10", "gowin-ds117"], "note": "Not specified by Sipeed or Gowin. The drive settings below are settings, not limits."},
+      {"parameter": "Drive setting of a 3.3 V output (LVCMOS33)", "min": "4", "max": "24", "unit": "mA", "src": ["gowin-ds117", "wiki-main"], "note": "Settings of 4, 8, 12, 16 or 24 mA. Sipeed's wiki lists 4, 8, 16 and 24. {wiki-main}"},
+      {"parameter": "Drive setting of a 1.8 V output (LVCMOS18)", "min": "4", "max": "12", "unit": "mA", "src": ["gowin-ds117"], "note": "Settings of 4, 8 or 12 mA, for the bank 3 pins."},
+      {"parameter": "Total current of the I/O pins in one bank", "unit": "mA", "src": ["gowin-ds117", "datasheet-v10"], "note": "Not specified by Sipeed or Gowin."},
+      {"parameter": "Weak pull-up or pull-down current", "min": "30", "max": "150", "unit": "µA", "src": ["gowin-ds117"]}
+    ],
+    "driveNote": "Gowin gives drive settings, not a maximum current for one pin. A pin's setting goes in its constraint line, as `DRIVE=8` in Sipeed's examples. {gowin-ds117} {example-repo}",
+    "note": "Power the board through USB-C {datasheet-v10}. Sipeed does not say whether it may be powered through the 5V pin."
+  },
+  "features": [
+    "Gowin GW1NR-9 FPGA with 8,640 LUT4 logic cells (small lookup tables that your logic is built from) and 6,480 flip-flops (each stores one bit) {wiki-main} {gowin-ds117}",
+    "64 Mbit of PSRAM inside the FPGA package and 468 Kbit of block SRAM, both memory your design can use, plus 20 multipliers and 2 PLLs (circuits that make new clock frequencies from an incoming clock) {wiki-main} {gowin-ds117}",
+    "32 Mbit SPI flash chip {wiki-main} {schematic-3674}",
+    "27 MHz oscillator on FPGA pin 52 {wiki-main} {schematic-3674}",
+    "BL702 debugger chip on USB-C: programming over JTAG (the standard port for programming and testing chips) and a USB serial port {wiki-main}",
+    "HDMI socket, 40-pin RGB LCD connector, 8-pin SPI LCD connector and microSD slot {wiki-main} {schematic-3674}",
+    "6 orange LEDs and 2 user buttons {wiki-main} {schematic-3674}",
+    "48 header positions: two rows of 24 bare holes, 2.54 mm pitch, rows 22.86 mm apart {datasheet-v10} {board-photo} {ibom-3674}",
+    "Circuit board 70.0 × 26.0 × 1.6 mm, with two 2.2 mm mounting holes at the HDMI end {datasheet-v10} {step-3672} {ibom-3674}"
+  ],
+  "parts": [
+    {
+      "id": "fpga",
+      "name": "GW1NR-9 FPGA",
+      "partNumber": "GW1NR-LV9QN88PC6/I5",
+      "summary": "The chip you design for: a Gowin GW1NR-9 with 8,640 LUT4 logic cells (small lookup tables that your logic is built from), 6,480 flip-flops (each stores one bit) and 64 Mbit of PSRAM memory inside the same package. {wiki-main} {gowin-ds117}",
+      "body": [
+        "An FPGA (field-programmable gate array) is a chip whose logic you design yourself. The debugger chip loads your design into it over USB. {wiki-main} {wiki-led}",
+        "In Gowin's IDE pick device GW1NR-9C, part number GW1NR-LV9QN88PC6/I5 {example-repo} {wiki-led-device-image}. Sipeed asks for Gowin's IDE newer than version 1.9.7 {datasheet-v10}.",
+        "Loading into SRAM, memory inside the FPGA, is for trying a design: it is lost at power-off. To keep a design, choose a flash mode when you program. {wiki-led}"
+      ],
+      "facts": [["Logic", "8,640 LUT4, 6,480 flip-flops {wiki-main} {gowin-ds117}"], ["Memory", "468 Kbit block SRAM, 64 Mbit PSRAM in the package {gowin-ds117}"], ["Clocks", "2 PLLs, which make new clock frequencies; 27 MHz in on pin 52 {wiki-main} {schematic-3674}"], ["Core voltage", "1.2 V {gowin-ds117} {schematic-3674}"], ["Package", "QN88P, 10 × 10 mm {ibom-3674}"], ["Device in Gowin IDE", "GW1NR-9C {example-repo} {wiki-led-device-image}"]],
+      "shapes": [{"kind": "chip", "x": -8.357, "z": 0.363, "w": 10.0, "d": 10.0, "h": 0.9, "rot": 90, "label": "GW1NR-9"}],
+      "src": [
+        "wiki-main",
+        "gowin-ds117",
+        "wiki-led",
+        "example-repo",
+        "wiki-led-device-image",
+        "datasheet-v10",
+        "schematic-3674",
+        "ibom-3674"
+      ]
+    },
+    {
+      "id": "debugger",
+      "name": "BL702 debugger chip",
+      "partNumber": "BL702C_A0-Q2I",
+      "summary": "The debugger chip, a BL702, sits between USB-C and the FPGA. It programs the FPGA over JTAG, the standard port for programming and testing chips, and gives you a USB serial port. {wiki-main}",
+      "body": [
+        "Your design reaches the serial port on FPGA pins 17 (FPGA sends) and 18 (FPGA receives), which are not on the header {example-repo} {schematic-3674}. The FPGA cannot be programmed while that port is open {example-repo}.",
+        "The FPGA's JTAG pins go to this chip and do not reach the header. {schematic-3674}"
+      ],
+      "facts": [["Serial port", "FPGA pins 17 (TX) and 18 (RX) {example-repo} {schematic-3674}"], ["Speed in Sipeed's example", "115200 baud {example-repo}"], ["Package", "QFN-32, 4 × 4 mm {ibom-3674}"]],
+      "shapes": [{"kind": "chip", "x": -22.332, "z": 5.189, "w": 4.0, "d": 4.0, "h": 0.92, "rot": 90, "label": "BL702"}],
+      "src": ["wiki-main", "example-repo", "schematic-3674", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "usb-c",
+      "name": "USB-C socket",
+      "summary": "Power in, and the link to your computer through the debugger chip. {datasheet-v10} {wiki-main}",
+      "body": [
+        "It needs 5 V ±10 % and 0.5 A {datasheet-v10}. Its 5 V reaches the 5V pin through a 0 Ω link, with no fuse on the way {schematic-3674}."
+      ],
+      "facts": [["Power in", "5 V ±10 %, 0.5 A {datasheet-v10}"]],
+      "pins": ["j6-18"],
+      "shapes": [
+        {"kind": "usb-c", "x": -32.097, "z": -0.018, "w": 7.58, "d": 8.94, "h": 3.25, "rot": 180, "label": "USB-C", "overhang": true}
+      ],
+      "src": ["datasheet-v10", "wiki-main", "schematic-3674", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "hdmi",
+      "name": "HDMI socket",
+      "summary": "A full-size HDMI socket {ibom-3674}. Your design makes the video signal itself, on FPGA pins 68 to 75 {schematic-3674} {example-repo}.",
+      "body": [
+        "Each of those eight lines passes a 100 nF capacitor, and on the socket side each has a 49.9 Ω pull-up to 3.3 V {schematic-3674} {hdmi-io-image}. Sipeed warns that header pins shared with HDMI may not behave as you expect {wiki-main}.",
+        "The same eight pins are also red and green lines of the RGB LCD connector. {schematic-3674}",
+        "The socket's display-data and CEC lines reach only pull-up resistors, not the FPGA, and its 5 V pin is not powered: the link R1 is not fitted. {schematic-3674} {ibom-3674}"
+      ],
+      "facts": [["Video pins", "68 to 75, as four differential pairs, each pair carrying one signal on two lines at opposite voltages {example-repo}"], ["Protection", "Two RCLAMP0524P chips, which protect the lines from ESD (discharges of static electricity) {schematic-3674}"]],
+      "pins": ["j5-23", "j5-24", "j6-12", "j6-13", "j6-14", "j6-15", "j6-16", "j6-17"],
+      "shapes": [
+        {"kind": "hdmi", "x": 29.642, "z": -0.032, "w": 11.55, "d": 15.0, "h": 6.23, "rot": 0, "label": "HDMI", "overhang": true}
+      ],
+      "src": ["schematic-3674", "example-repo", "hdmi-io-image", "wiki-main", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "rgb-lcd",
+      "name": "RGB LCD connector",
+      "summary": "A 40-pin flat-cable connector for an RGB LCD screen. {wiki-main} {schematic-3674}",
+      "body": [
+        "It uses 23 header pins: DE (33), VSYNC (34), HSYNC (40) and the clock (35); blue B3 to B7 (54, 53, 51, 42, 41); green G2 to G7 (70, 69, 68, 57, 56, 55); red R3 to R7 (75 to 71); and the lines the schematic names XL, YD and XR (63, 31, 32), which Sipeed's pin map labels RGB_INIT. {schematic-3674} {pin-diagram}",
+        "Red R3 to R7 and green G2 to G4 are also the HDMI pins. Pins 53 to 57 are also configuration pins of the FPGA, and Sipeed's examples for this connector turn on the SSPI and MSPI dual-purpose options in Gowin's project settings. {schematic-3674} {gowin-ug803-xlsx} {example-repo}",
+        "Push the cable in fully and straight, with its pin 1 at the 1 printed beside the connector. {wiki-main} {ibom-3674}",
+        "A separate LP3320 driver chip powers the screen's backlight from 5 V. {schematic-3674}"
+      ],
+      "facts": [["Contacts", "40, 0.5 mm pitch {ibom-3674}"], ["Sipeed's example", "`LCD_CLK` 35, `LCD_HYNC` 40, `LCD_SYNC` 34, `LCD_DEN` 33 {example-repo}"]],
+      "pins": [
+        "j5-11",
+        "j5-12",
+        "j5-13",
+        "j5-14",
+        "j5-15",
+        "j5-16",
+        "j5-17",
+        "j5-18",
+        "j5-19",
+        "j5-20",
+        "j5-21",
+        "j5-22",
+        "j5-23",
+        "j5-24",
+        "j6-1",
+        "j6-12",
+        "j6-13",
+        "j6-14",
+        "j6-15",
+        "j6-16",
+        "j6-17",
+        "j6-21",
+        "j6-22"
+      ],
+      "shapes": [{"kind": "fpc", "x": 9.928, "z": 7.435, "w": 5.9, "d": 23.5, "h": 2.06, "rot": 90, "label": "RGB LCD"}],
+      "src": ["wiki-main", "schematic-3674", "pin-diagram", "gowin-ug803-xlsx", "example-repo", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "spi-lcd",
+      "name": "SPI LCD connector",
+      "summary": "An 8-pin flat-cable connector for Sipeed's 1.14 inch screen, which takes SPI, a serial link with its own clock line. {schematic-3674} {wiki-main}",
+      "body": [
+        "It uses header pins 77 (data), 76 (clock), 48 (chip select) and 49 (register select), and FPGA pin 47, which is not on the header, for the screen's reset. {schematic-3674} {example-repo}",
+        "It powers the screen and its backlight from 3.3 V. {schematic-3674}",
+        "Push the cable in fully and straight, with its pin 1 at the 1 printed beside the connector. {wiki-main} {ibom-3674}"
+      ],
+      "facts": [["Contacts", "8, 0.5 mm pitch {ibom-3674}"], ["Sipeed's example", "`lcd_data` 77, `lcd_clk` 76, `lcd_cs` 48, `lcd_rs` 49, `lcd_resetn` 47 {example-repo}"]],
+      "pins": ["j6-10", "j6-11", "j6-19", "j6-20"],
+      "shapes": [{"kind": "fpc", "x": 14.156, "z": -0.018, "w": 3.8, "d": 6.0, "h": 1.11, "rot": 0, "label": "SPI LCD"}],
+      "src": ["schematic-3674", "wiki-main", "example-repo", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "microsd",
+      "name": "microSD slot",
+      "summary": "A slot for a microSD card on the underside, at the USB end. {ibom-3674} {datasheet-v10}",
+      "body": [
+        "It is wired for SPI mode: CS on 38, MOSI on 37, the clock on 36 and MISO on 39, all on header J5. MOSI and MISO have 10 kΩ pull-ups to 3.3 V, and the card's DAT1 and DAT2 contacts are not connected. {schematic-3674}",
+        "None of Sipeed's example projects uses it. {example-repo}"
+      ],
+      "facts": [["Card pins", "38 CS, 37 MOSI, 36 clock, 39 MISO {schematic-3674}"], ["Side", "Underside {ibom-3674}"]],
+      "pins": ["j5-1", "j5-2", "j5-3", "j5-4"],
+      "shapes": [
+        {"kind": "microsd", "face": "bottom", "x": -27.041, "z": -0.043, "w": 14.65, "d": 16.1, "h": 1.85, "rot": 180, "label": "microSD"}
+      ],
+      "src": ["ibom-3674", "datasheet-v10", "schematic-3674", "example-repo", "step-3672"]
+    },
+    {
+      "id": "flash",
+      "name": "Flash chip",
+      "partNumber": "P25Q32U",
+      "summary": "A 32 Mbit SPI flash chip, a PUYA P25Q32U. {wiki-main} {schematic-3674}",
+      "body": [
+        "It sits on FPGA pins 59 to 62, which do not reach the header {schematic-3674}. Sipeed's PicoRV32 example uses it {example-repo}."
+      ],
+      "facts": [["Size", "32 Mbit {wiki-main}"], ["FPGA pins", "60 chip select, 59 clock, 61 MOSI, 62 MISO {schematic-3674} {example-repo}"], ["Package", "WSON-8, 6 × 5 mm {ibom-3674}"]],
+      "shapes": [{"kind": "chip", "x": 6.47, "z": -7.184, "w": 5.0, "d": 6.0, "h": 0.7, "rot": 270, "label": "Flash"}],
+      "src": ["wiki-main", "schematic-3674", "example-repo", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "leds",
+      "name": "Six LEDs",
+      "summary": "Six orange LEDs on FPGA pins 10, 11, 13, 14, 15 and 16. Each lights when its pin is driven low. {schematic-3674}",
+      "body": [
+        "Their other ends are on the 1.8 V supply of bank 3, and their pins do not reach the header {schematic-3674}. In Sipeed's example, `led[0]` to `led[5]` are pins 10 to 16 {example-repo}."
+      ],
+      "facts": [["Pins", "LED1 10, LED2 11, LED3 13, LED4 14, LED5 15, LED6 16 {schematic-3674} {example-repo}"], ["Lights when", "Its pin is low {schematic-3674}"]],
+      "shapes": [
+        {"kind": "led", "x": -16.201, "z": -3.387, "w": 1.6, "d": 0.8, "h": 0.6, "label": "LED1"},
+        {"kind": "led", "x": -16.201, "z": -1.863, "w": 1.6, "d": 0.8, "h": 0.6, "label": "LED2"},
+        {"kind": "led", "x": -16.201, "z": -0.339, "w": 1.6, "d": 0.8, "h": 0.6, "label": "LED3"},
+        {"kind": "led", "x": -16.201, "z": 1.21, "w": 1.6, "d": 0.8, "h": 0.6, "label": "LED4"},
+        {"kind": "led", "x": -16.21, "z": 2.753, "w": 1.6, "d": 0.8, "h": 0.6, "label": "LED5"},
+        {"kind": "led", "x": -16.21, "z": 4.23, "w": 1.6, "d": 0.8, "h": 0.6, "label": "LED6"}
+      ],
+      "src": ["schematic-3674", "example-repo", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "debugger-led",
+      "name": "Debugger LED",
+      "summary": "A seventh orange LED, D25, that belongs to the debugger chip, not to your design. The debugger chip lights it. {schematic-3674}",
+      "shapes": [{"kind": "led", "x": -15.89, "z": 8.944, "w": 1.6, "d": 0.8, "h": 0.6, "label": "D25"}],
+      "src": ["schematic-3674", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "button-s1",
+      "name": "Button S1",
+      "summary": "A user button, printed S1, at the USB end on the J6 side. It reads low while pressed. {ibom-3674} {schematic-3674}",
+      "body": [
+        "The two buttons are wired to FPGA pins 3 and 4, on the 1.8 V bank 3: a 10 kΩ pull-up holds the pin high, and a press pulls it low {schematic-3674}. Sipeed's documents disagree on which button is which pin. Sipeed's LED example reads pin 4 as its reset input {example-repo}.",
+        "Pin 4 is also the FPGA's JTAGSEL_N input. Holding it low matters only if your design has turned the JTAG pins into ordinary I/O. {gowin-ug803-xlsx} {gowin-ug284}"
+      ],
+      "facts": [["FPGA pin", "3 or 4: Sipeed's documents disagree {schematic-3674} {example-repo}"], ["When pressed", "Low {schematic-3674}"]],
+      "shapes": [{"kind": "button", "x": -31.411, "z": -8.189, "w": 4.6, "d": 3.2, "h": 2.5, "label": "S1"}],
+      "src": ["ibom-3674", "schematic-3674", "example-repo", "gowin-ug803-xlsx", "gowin-ug284", "step-3672"]
+    },
+    {
+      "id": "button-s2",
+      "name": "Button S2",
+      "summary": "A user button, printed S2, at the USB end on the J5 side. It reads low while pressed. {ibom-3674} {schematic-3674}",
+      "body": [
+        "The two buttons are wired to FPGA pins 3 and 4, on the 1.8 V bank 3: a 10 kΩ pull-up holds the pin high, and a press pulls it low {schematic-3674}. Sipeed's documents disagree on which button is which pin. Sipeed's LED example reads pin 4 as its reset input {example-repo}.",
+        "Pin 4 is also the FPGA's JTAGSEL_N input. Holding it low matters only if your design has turned the JTAG pins into ordinary I/O. {gowin-ug803-xlsx} {gowin-ug284}"
+      ],
+      "facts": [["FPGA pin", "3 or 4: Sipeed's documents disagree {schematic-3674} {example-repo}"], ["When pressed", "Low {schematic-3674}"]],
+      "shapes": [{"kind": "button", "x": -31.411, "z": 8.016, "w": 4.6, "d": 3.2, "h": 2.5, "label": "S2"}],
+      "src": ["ibom-3674", "schematic-3674", "example-repo", "gowin-ug803-xlsx", "gowin-ug284", "step-3672"]
+    },
+    {
+      "id": "oscillator",
+      "name": "27 MHz oscillator",
+      "summary": "The FPGA's main clock, on pin 52, which Sipeed's LED example calls `sys_clk`. {schematic-3674} {example-repo}",
+      "body": [
+        "A PLL in the FPGA makes other frequencies from it: Sipeed's RGB screen tutorial makes 33.3 MHz. {wiki-rgb-screen}"
+      ],
+      "facts": [["Frequency", "27 MHz {schematic-3674} {wiki-main}"], ["FPGA pin", "52 {schematic-3674} {example-repo}"]],
+      "shapes": [{"kind": "crystal-smd", "x": 2.542, "z": 0.718, "w": 3.2, "d": 2.5, "h": 0.64}],
+      "src": ["schematic-3674", "example-repo", "wiki-rgb-screen", "wiki-main", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "dc-dc",
+      "name": "DC-DC converter",
+      "partNumber": "TMI7003C",
+      "summary": "A TMI7003C, a three-channel converter that makes the board's 3.3 V and 1.8 V supplies from 5 V. {schematic-3674} {function-block-image}",
+      "body": [
+        "One 3.3 V channel feeds the 3V3 pin, a second powers FPGA banks 1 and 2, and the 1.8 V channel powers bank 3 {schematic-3674}. Sipeed does not say how much current you can draw from the 3V3 pin."
+      ],
+      "facts": [["Outputs", "3.3 V, 3.3 V and 1.8 V {schematic-3674}"], ["Package", "QFN-20, 3 × 3 mm {ibom-3674}"]],
+      "pins": ["j6-24"],
+      "shapes": [{"kind": "chip", "x": -19.741, "z": -5.275, "w": 3.02, "d": 3.02, "h": 0.75, "rot": 180, "label": "DC-DC"}],
+      "src": ["schematic-3674", "function-block-image", "ibom-3674", "step-3672"]
+    },
+    {
+      "id": "core-regulator",
+      "name": "1.2 V regulator",
+      "partNumber": "ME6211C12",
+      "summary": "An ME6211C12 that makes the FPGA's 1.2 V core supply from 3.3 V. {schematic-3674}",
+      "shapes": [{"kind": "chip-soic", "x": 7.784, "z": -2.761, "w": 2.9, "d": 2.8, "h": 1.55, "rot": 0, "label": "1.2 V"}],
+      "src": ["schematic-3674", "ibom-3674", "step-3672"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Which button is pin 3 and which is pin 4",
+      "text": "Sipeed's schematic draws switch S1 on the pin 4 net and S2 on the pin 3 net, the board prints S1 and S2 beside those two switches, and Sipeed's PicoRV32 example calls S1 its reset button while putting its reset input on pin 4 {schematic-3674} {ibom-3674} {example-repo}. Read that way, S1 is pin 4. The same schematic names the pin 3 net BUTTON_S1 and the pin 4 net JTAG_SEL_S2, which says the opposite {schematic-3674}. A 2022 revision fixed the S1 and S2 printing without saying which way {schematic-3674}. This page ties neither button to a pin."
+    },
+    {
+      "topic": "Which button is the reset button",
+      "text": "Sipeed's LED and PicoRV32 examples use pin 4 as their reset input, its UART example uses pin 3, and its RGB LCD example calls pin 4 Reset_Button and pin 3 User_Button {example-repo}. Both pins are wired to a button, so this page calls neither one the reset button."
+    },
+    {
+      "topic": "Highest voltage on the 1.8 V pins",
+      "text": "Gowin's table lets an LVCMOS18 input go up to 3.6 V, with up to 210 µA flowing into an input held above its bank voltage {gowin-ds117}. Sipeed marks pins 79 to 86 for 1.8 V and warns that a pin above its marked voltage is damaged for good {schematic-3674} {wiki-main}. This page follows Sipeed, the safer value."
+    },
+    {
+      "topic": "Drive strengths",
+      "text": "Sipeed lists 4, 8, 16 and 24 mA {wiki-main} {datasheet-v10}. Gowin gives 4, 8, 12, 16 and 24 mA for 3.3 V outputs and only 4, 8 and 12 mA for 1.8 V outputs, the standard of bank 3 {gowin-ds117}. This page follows Gowin."
+    },
+    {
+      "topic": "FPGA pin 86 and the backlight",
+      "text": "Sipeed's pin map labels pin 86 RGB_BL and the schematic's net name says BL_PWM {pin-diagram} {schematic-3674}. The schematic and Sipeed's parts list mark its link to the backlight driver, R24, as NC, not fitted, and a resistor to 3.3 V holds the driver switched on {schematic-3674} {ibom-3674}. This page follows the schematic: pin 86 reaches nothing else on the board."
+    },
+    {
+      "topic": "Pins 31, 32 and 63",
+      "text": "Sipeed's pin map labels all three RGB_INIT {pin-diagram}. The schematic wires them to the RGB LCD connector pins it names YD, XR and XL {schematic-3674}. This page names the connector pins from the schematic."
+    },
+    {
+      "topic": "HDMI pull-ups",
+      "text": "Sipeed's wiki says the HDMI pins are pulled up {wiki-main}. The schematic puts the 49.9 Ω pull-ups on the socket side of 100 nF capacitors, so the header pins meet the capacitors first {schematic-3674} {hdmi-io-image}. This page describes the circuit as drawn and keeps Sipeed's warning."
+    },
+    {
+      "topic": "Header pins fitted or loose",
+      "text": "Sipeed's photos show bare holes, and its wiki calls them header pads {board-photo} {datasheet-v10} {wiki-main}. Sipeed's 3674 parts list includes the two header strips, and its 3D model shows pins fitted under the board {ibom-3674} {step-3672}. This page draws bare holes."
+    },
+    {
+      "topic": "Header row spacing",
+      "text": "The 3672 dimension drawing gives 22.8169 mm between the rows {dimension-drawing} {dimension-dxf}. The 3674 board file puts them 22.86 mm apart, nine pin steps {ibom-3674}. This page follows the board file."
+    },
+    {
+      "topic": "Board size",
+      "text": "Sipeed's datasheet and drawing give 70.0 × 26.0 mm {datasheet-v10} {dimension-drawing}. The 3674 board file's outline measures 70.044 × 26.024 mm, and the drawing's own CAD file measures 69.962 × 25.975 mm {ibom-3674} {dimension-dxf}. This page uses 70.0 × 26.0 mm."
+    },
+    {
+      "topic": "Mounting hole spacing",
+      "text": "The drawing gives 20.8 mm between the hole centres {dimension-drawing}, and the 3674 board file 20.84 mm {ibom-3674}. Both give 2.2 mm holes. This page follows the board file."
+    },
+    {
+      "topic": "Debugger chip part number",
+      "text": "Sipeed's wiki and datasheet say BL702 {wiki-main} {datasheet-v10}. The 3674 schematic and parts list say BL702C_A0-Q2I {schematic-3674} {ibom-3674}, and the 3672 parts list says BL702S_A0-Q2I {ibom-3672}. This page uses the 3674 parts list."
+    },
+    {
+      "topic": "FPGA part number",
+      "text": "Sipeed's wiki and constraint files name GW1NR-LV9QN88PC6/I5 {wiki-main} {example-repo}, the schematic and parts list GW1NR-9 QN88P {schematic-3674} {ibom-3674}, and the device to pick in Gowin's IDE is GW1NR-9C {example-repo} {wiki-led-device-image}. Gowin's pin list records a correction from GW1NR-9C to GW1NR-9 in its own history {gowin-ug803-xlsx}. This page shows the full part number and tells you to pick GW1NR-9C."
+    },
+    {
+      "topic": "Error code for the DONE setting",
+      "text": "Sipeed's LED page says error2017, and its example repository says PR2017 and, in a heading, RP2017 {wiki-led} {example-repo}. All three give the same fix. This page says PR2017."
+    }
+  ],
+  "sources": [
+    {"key": "wiki-main", "label": "Tang Nano 9K, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html", "kind": "product-page"},
+    {"key": "wiki-led", "label": "Tang Nano 9K light LED example, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/examples/led.html", "kind": "user-guide"},
+    {"key": "wiki-led-device-image", "label": "Device choice screenshot on the light LED example page", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/nano_9k/Tang_nano_9k_Device_choose.png", "kind": "other"},
+    {"key": "wiki-rgb-screen", "label": "Tang Nano 9K RGB screen example, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/examples/rgb_screen.html", "kind": "user-guide"},
+    {"key": "pin-diagram", "label": "Tang Nano 9K pin map", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/assets/clip_image010.webp", "kind": "pinout"},
+    {"key": "hdmi-io-image", "label": "Tang Nano 9K HDMI pull-up circuit, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/assets/nano_9k_hdmi_io.png", "kind": "schematic"},
+    {"key": "board-photo", "label": "Tang Nano 9K board photo, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/assets/Tang/Nano-9K/9K.png", "kind": "other"},
+    {"key": "function-block-image", "label": "Tang Nano 9K on-board function picture, Sipeed Wiki", "publisher": "Sipeed", "url": "https://wiki.sipeed.com/hardware/zh/tang/Tang-Nano-9K/assets/clip_image008.jpg", "kind": "other"},
+    {"key": "datasheet-v10", "label": "Tang Nano 9K datasheet, version 1.0", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/1_Specification/Sipeed_Tang_nano_9K_Datasheet_ENV1.0.pdf", "kind": "datasheet"},
+    {"key": "gowin-ds117", "label": "GW1NR series FPGA data sheet, DS117-2.9.3E", "publisher": "Gowin Semiconductor", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/DS117-2.9.3E_GW1NR%20series%20of%20%20FPGA%20Products%20DataSheet.pdf", "kind": "datasheet"},
+    {"key": "gowin-ug803-xlsx", "label": "GW1NR-9 pinout, UG803-1.6E (spreadsheet)", "publisher": "Gowin Semiconductor", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/UG803-1.6E_GW1NR-9%20Pinout.xlsx", "kind": "pinout"},
+    {"key": "gowin-ug284", "label": "GW1N and GW1NR schematic manual, UG284-1.8E", "publisher": "Gowin Semiconductor", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/6_Chip_Manual/EN/UG284-1.8E_GW1NR%20Series%20of%20FPGA%20Products%20Schematic%20Manual.pdf", "kind": "user-guide"},
+    {"key": "schematic-3674", "label": "Tang Nano 9K schematic for PCB 3674", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_nano_9K_3674_schematics.pdf", "kind": "schematic"},
+    {"key": "schematic-3672", "label": "Tang Nano 9K schematic for PCB 3672", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_Nano_9k_3672_Schematic.pdf", "kind": "schematic"},
+    {"key": "ibom-3674", "label": "Tang Nano 9K PCB 3674 interactive BOM", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/3_Bit_number_map/Tang_nano_9K_3674-ibom.html", "kind": "other"},
+    {"key": "ibom-3672", "label": "Tang Nano 9K PCB 3672 interactive BOM", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/3_Bit_number_map/Tang_Nano_9K_3672_ibom.html", "kind": "other"},
+    {"key": "dimension-drawing", "label": "Tang Nano 9K PCB 3672 dimension drawing", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/4_Dimensional_drawing/Tang_Nano_9K_3672_size.pdf", "kind": "dimensions"},
+    {"key": "dimension-dxf", "label": "Tang Nano 9K PCB 3672 dimension drawing (DXF)", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/4_Dimensional_drawing/Tang_Nano_9K_3672_size.dxf", "kind": "dimensions"},
+    {"key": "step-3672", "label": "Tang Nano 9K PCB 3672 3D model (STEP in a RAR archive)", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/5_3D_file/Tang_Nano_9K_3672_step.rar", "kind": "other"},
+    {"key": "example-repo", "label": "TangNano-9K-example, Sipeed's example projects", "publisher": "Sipeed", "url": "https://github.com/sipeed/TangNano-9K-example", "kind": "repository"},
+    {"key": "dl-listing", "label": "Sipeed download station, Tang Nano 9K folders", "publisher": "Sipeed", "url": "https://dl.sipeed.com/fileList/TANG/Nano%209K/", "kind": "other"}
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "This page models PCB revision 3674, the newest Sipeed publishes, whose number is printed on the underside {schematic-3674} {ibom-3674}. Positions come from Sipeed's 3674 interactive BOM {ibom-3674}. Heights and part sizes come from Sipeed's 3D model of revision 3672, the only one it publishes {dl-listing} {step-3672}. Sipeed does not say what 3674 changed. Its files show the debugger chip's JTAG lines rewired to run at 1.8 V and new button footprints, with the header and every other part in the same place {schematic-3672} {schematic-3674} {ibom-3672} {ibom-3674}."
+}
