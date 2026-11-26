@@ -1,4 +1,4 @@
-import type * as THREE from 'three';
+import * as THREE from 'three';
 
 /*
  * What a pointer is over, and when a pointer-up is a tap.
@@ -16,14 +16,33 @@ export type Hit = { pin: string } | { part: string } | null;
  * The first thing along the ray: a pin (its target), a part, or null for the board or empty stage, so the board blocks
  * whatever is behind it. The objects are tested as listed, not their children. Three's raycaster does not look at
  * `visible`, so the hidden pin targets are still hit.
+ *
+ * Fine-pitch pins have targets wider than their spacing, so neighbours overlap and a ray can meet two at the same
+ * distance (their faces are level): of the pin targets met within TIE mm of the first, the one whose middle is
+ * nearest the point met is the pin, as a person pointing at a pad means that pad.
  */
 export function pick(ray: THREE.Raycaster, objects: THREE.Object3D[]): Hit {
-  for (let o: THREE.Object3D | null = ray.intersectObjects(objects, false)[0]?.object ?? null; o; o = o.parent) {
+  const hits = ray.intersectObjects(objects, false);
+  let first = hits[0];
+  if (first && typeof first.object.userData.pinId === 'string') {
+    const off = (h: THREE.Intersection) => {
+      const c = h.object.getWorldPosition(centre);
+      return Math.hypot(h.point.x - c.x, h.point.z - c.z);
+    };
+    for (const h of hits) {
+      if (h.distance - hits[0]!.distance > TIE) break;
+      if (typeof h.object.userData.pinId === 'string' && off(h) < off(first)) first = h;
+    }
+  }
+  for (let o: THREE.Object3D | null = first?.object ?? null; o; o = o.parent) {
     if (typeof o.userData.pinId === 'string') return { pin: o.userData.pinId };
     if (typeof o.userData.partId === 'string') return { part: o.userData.partId };
   }
   return null;
 }
+/** Pin targets met this close together along a ray (mm) are met together. */
+const TIE = 0.05;
+const centre = new THREE.Vector3();
 
 export interface PointerHandlers {
   /** A mouse or pen moved over the canvas with no button down (touch never hovers). Canvas CSS px. */

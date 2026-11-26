@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { ViewerModel } from '../lib/viewer-model';
+import type { VHeader, ViewerModel } from '../lib/viewer-model';
 import { roundedRect } from './geometry';
 import { across, along, drillRadius, edgeContact, labelClearance, labelSide, padRadius, padsOn } from './headers';
 import type { Materials } from './materials';
@@ -83,8 +83,8 @@ const around = (x: number, z: number, hx: number, hz: number): Box => ({ x0: x -
 /**
  * What a face carries, in board millimetres: a pad for every pin on that face, and each pin's printed name (`printed`,
  * else `name`) beside its pad, on the side away from the nearer board edge (`labelSide`). A name that would run into a
- * pad, a mounting hole, a part standing on that face, another name or off the board is left out. Pure, so it can be
- * checked without a canvas.
+ * pad, a mounting hole, a part standing on that face, another name or off the board, or end nearer another pad than
+ * it starts from its own, is left out. Pure, so it can be checked without a canvas.
  */
 export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; labels: FaceLabel[] } {
   const pads: FacePad[] = [];
@@ -98,8 +98,9 @@ export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; la
       else pads.push({ pinId: p.id, x: p.x, z: p.z, r: padRadius(h), drill: drillRadius(h) });
     }
   }
+  const padBoxes = pads.map((p) => ({ pinId: p.pinId, ...(p.r !== undefined ? around(p.x, p.z, p.r, p.r) : around(p.x, p.z, p.sx! / 2, p.sz! / 2)) }));
   const blocked: Box[] = [
-    ...pads.map((p) => (p.r !== undefined ? around(p.x, p.z, p.r, p.r) : around(p.x, p.z, p.sx! / 2, p.sz! / 2))),
+    ...padBoxes,
     ...model.holes.map((h) => around(h.x, h.z, h.d / 2, h.d / 2)),
     // A part covers the print under its footprint (w along x and d along z, swapped by a quarter turn).
     ...model.parts.flatMap((p) => p.shapes).filter((s) => s.face === side)
@@ -107,7 +108,11 @@ export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; la
   ];
   const board = around(0, 0, model.size.x / 2 - MARGIN, model.size.z / 2 - MARGIN);
   const labels: FaceLabel[] = [];
-  for (const h of model.headers) {
+  // The pads only this face has (its own surface-mount pads) are named first: a through-hole pin is named on the other
+  // face too, so it gives way where both cannot fit.
+  const only = (h: VHeader) => Number(!padsOn(h, side === 'top' ? 'bottom' : 'top'));
+  const order = [...model.headers].sort((a, b) => only(b) - only(a));
+  for (const h of order) {
     if (!padsOn(h, side)) continue;
     const em = clamp(0.42 * h.pitch, 0.5, 1.4);
     for (const p of h.pins) {
@@ -121,6 +126,10 @@ export function facePrint(model: ViewerModel, side: Side): { pads: FacePad[]; la
       const box: Box = h.axis === 'x' ? { x0: a - em / 2, x1: a + em / 2, z0: c0, z1: c1 } : { x0: c0, x1: c1, z0: a - em / 2, z1: a + em / 2 };
       const inside = box.x0 >= board.x0 && box.x1 <= board.x1 && box.z0 >= board.z0 && box.z1 <= board.z1;
       if (!inside || blocked.some((b) => meets(box, b)) || labels.some((l) => meets(box, l, SPACE))) continue;
+      // Nor may it end nearer another pad than it starts from its own (GAP): it would read as that pad's name.
+      const [e0, e1] = to > from ? [to, to + GAP] : [to - GAP, to];
+      const end: Box = h.axis === 'x' ? { ...box, z0: e0, z1: e1 } : { ...box, x0: e0, x1: e1 };
+      if (padBoxes.some((b) => b.pinId !== p.id && meets(end, b))) continue;
       const anchor = h.axis === 'x' ? { ax: a, az: from } : { ax: from, az: a };
       labels.push({ pinId: p.id, text, ...box, ...anchor, run: h.axis === 'x' ? 'z' : 'x', away, em });
     }

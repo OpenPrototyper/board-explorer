@@ -183,6 +183,19 @@ describe('shape builders', () => {
     expect(digitsOf({ ...basys, digits: 1 })).toBe(1);
   });
 
+  it('antenna takes a tap anywhere in its outline, between its traces too', () => {
+    const s = { w: 6, d: 4, h: 0.03 };
+    const g = BUILDERS.antenna(s, mats);
+    g.updateMatrixWorld(true);
+    const ray = new THREE.Raycaster();
+    for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) {
+      const x = (i / 10 - 0.5) * s.w;
+      const z = (j / 10 - 0.5) * s.d;
+      ray.set(new THREE.Vector3(x, 10, z), new THREE.Vector3(0, -1, 0));
+      expect(ray.intersectObject(g, true).length, `at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(0);
+    }
+  });
+
   it('switch has a slot along x for its slider', () => {
     const g = BUILDERS.switch(SIZES, mats);
     const top = meshesOf(g).map((mesh) => new THREE.Box3().setFromObject(mesh)).sort((a, b) => b.max.y - a.max.y)[0]!;

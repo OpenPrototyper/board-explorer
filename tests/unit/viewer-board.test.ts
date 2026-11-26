@@ -6,7 +6,7 @@ import { viewerModel, type VHeader, type ViewerModel } from '../../src/lib/viewe
 import { makeMaterials } from '../../src/viewer/materials';
 import { buildBoard, facePrint, outlineShape } from '../../src/viewer/board-mesh';
 import { buildHeaders } from '../../src/viewer/headers';
-import { ctx, loadBoardFrom } from './helpers';
+import { ctx, loadBoardFrom, loadBoards } from './helpers';
 
 const everything = () => viewerModel(loadBoardFrom('tests/fixtures/boards/zz-test-everything'));
 const esp = () => viewerModel(loadBoardFrom('boards/esp32-devkitc-v4'));
@@ -421,6 +421,26 @@ describe('header styles', () => {
     expect(plated.max.y).toBeLessThan(0.1);
   });
 
+  it('castellated: a pin inside the edge, as the Pico\'s, has a drilled hole under its marker, no gold dot', () => {
+    // 1.6 mm in from the +z edge; the half-hole still sits on the edge.
+    const { own } = built('castellated', { z0: 13.4 });
+    const ray = new THREE.Raycaster();
+    for (const x of [-2 * 2.54, 0]) {
+      ray.set(new THREE.Vector3(x, 30, 13.4), new THREE.Vector3(0, -1, 0));
+      expect((ray.intersectObject(own, true)[0]!.object as THREE.Mesh).material).toBe(mats.plasticBlack);
+    }
+  });
+
+  it.each([['x', 9], ['x', -9], ['z', 20], ['z', -20]] as const)('female-side along %s at %d reaches past its nearer edge, however far in its pins are', (axis, c0) => {
+    const { own } = built('female-side', { axis, z0: c0, n: 6, rows: 2 });
+    const body = boxOf(own, mats.plasticBlack);
+    const k = axis === 'x' ? 'z' : 'x';
+    const edge = axis === 'x' ? 15 : 30;
+    const far = c0 > 0 ? body.max[k] : -body.min[k];
+    expect(far).toBeGreaterThan(edge);
+    expect(far).toBeLessThan(edge + 2);
+  });
+
   /** Each side of the 60 by 30 board: the header's axis and its pins' distance across, 2.3 mm in from that edge. */
   const SIDES = [['x', 12.7], ['x', -12.7], ['z', 27.7], ['z', -27.7]] as const;
 
@@ -705,6 +725,38 @@ describe('facePrint', () => {
     expect(on(top.pads, 'e1')).toBe(true);
     expect(on(bottom.pads, 'e1')).toBe(false);
     expect(on(top.pads, 'j1-1') && on(bottom.pads, 'j1-1')).toBe(true);
+  });
+});
+
+describe('facePrint on every board', () => {
+  it('never ends a name nearer another pad than it starts from its own, where it would read as that pad\'s name', () => {
+    for (const board of loadBoards()) {
+      const m = viewerModel(board);
+      for (const side of ['top', 'bottom'] as const) {
+        const { pads, labels } = facePrint(m, side);
+        for (const l of labels) {
+          // The strip just past the name's far end, as wide as the name and as long as the gap the name keeps from
+          // its own pad (0.3 mm, GAP in board-mesh.ts): another pad in it is nearer the name than its own.
+          const g = 0.3 - 1e-6;
+          const far = l.run === 'z'
+            ? { x0: l.x0, x1: l.x1, z0: l.away > 0 ? l.z1 : l.z0 - g, z1: l.away > 0 ? l.z1 + g : l.z0 }
+            : { x0: l.away > 0 ? l.x1 : l.x0 - g, x1: l.away > 0 ? l.x1 + g : l.x0, z0: l.z0, z1: l.z1 };
+          for (const p of pads) {
+            if (p.pinId === l.pinId) continue;
+            const hx = p.r ?? p.sx! / 2;
+            const hz = p.r ?? p.sz! / 2;
+            const meets = far.x0 < p.x + hx && p.x - hx < far.x1 && far.z0 < p.z + hz && p.z - hz < far.z1;
+            expect(meets, `${board.id} ${side}: "${l.text}" (${l.pinId}) ends beside pad ${p.pinId}`).toBe(false);
+          }
+        }
+      }
+    }
+  });
+
+  it('names the Teensy 4.0\'s pad 28 underneath, not the GND pin beyond it', () => {
+    const { labels } = facePrint(viewerModel(loadBoardFrom('boards/teensy-4-0')), 'bottom');
+    expect(labels.find((l) => l.pinId === 'p28')?.text).toBe('28');
+    expect(labels.find((l) => l.pinId === 'gnd-end-row')).toBeUndefined();
   });
 });
 

@@ -20,6 +20,8 @@ const STRIP_H = 2.5;
 const PIN_OUT = 6;
 /** A female socket's height, and a side socket's length toward the edge. */
 const SOCKET_H = 8.5;
+/** How far a side socket's front stands past the board's edge. */
+const SIDE_OVERHANG = 0.8;
 /** How deep a socket's holes go before their contact. */
 const HOLE_DEPTH = 3;
 /** How far a soldered pin's end pokes out of the far face. */
@@ -52,7 +54,7 @@ export const drillRadius = (h: VHeader) => 0.2 * spacing(h);
  * a gold pad must not peep out as a thin yellow ring that reads as Careful. Careful's yellow ring and Do not use's
  * dashes lie outside the pad, from 0.8 R or more to R, on the solder mask.
  */
-const markerRadius = (h: VHeader) => 0.45 * spacing(h);
+export const markerRadius = (h: VHeader) => 0.45 * spacing(h);
 const RING = { r: 0.615, w: 0.37 };
 const CAREFUL = { r: 0.92, w: 0.16 };
 const DASHED = { r: 0.9, w: 0.2 };
@@ -241,13 +243,18 @@ function sideFrame(h: VHeader) {
   return { turn, local, u0, u1, level, tall };
 }
 
-/** A socket lying on the board, its holes facing the nearer edge, drawn in its `sideFrame`. */
+/**
+ * A socket lying on the board, its holes facing the nearer edge, drawn in its `sideFrame`. It runs from just behind
+ * its pins at least SOCKET_H toward the edge, and on past the edge by SIDE_OVERHANG, as the real part does, so a plug
+ * goes in from beside the board.
+ */
 function femaleSide(c: Ctx): Body {
   const { h, m } = c;
   const { turn, local, u0, u1, level, tall } = sideFrame(h);
   const half = halfRow(h);
   const vBack = Math.min(...local.map((v) => v.z)) - half;
-  const vFront = vBack + SOCKET_H;
+  // The frame's +z runs toward the nearer edge, which lies at half the board's size across the header.
+  const vFront = Math.max(vBack + SOCKET_H, Math.abs(edgeAcross(c.model, h)) + SIDE_OVERHANG);
   const [y0, y1] = span(c, 0, tall);
   const hs = holeSide(h);
   // The row nearer the edge sits lower in the socket.
@@ -323,6 +330,11 @@ function castellated(c: Ctx): Body {
     plated.push(block(w.sx, w.sz, all0, all1, wall.x, wall.z));
     const at = point(h, a, edge);
     holes.push(new THREE.CylinderGeometry(dr, dr, mark1 - mark0, 12, 1, false, start, Math.PI).translate(at.x, (mark0 + mark1) / 2, at.z));
+    // A pin inside the edge, as the Pico's, is also a drilled hole for a header: dark under its marker's middle, as
+    // a through-hole pin's, never a gold dot there.
+    if (Math.abs(edge - across(h, p)) > dr) {
+      holes.push(new THREE.CylinderGeometry(dr * 0.98, dr * 0.98, mark1 - mark0, 12).translate(p.x, (mark0 + mark1) / 2, p.z));
+    }
   }
   return {
     meshes: [new THREE.Mesh(merged(plated), m.pad), new THREE.Mesh(merged(holes), m.plasticBlack)],

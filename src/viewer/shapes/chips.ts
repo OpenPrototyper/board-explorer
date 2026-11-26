@@ -231,11 +231,16 @@ const can: Builder = ({ w, d, h, label }, m) => {
 /**
  * Antenna printed on the main board: a meander of flat copper lying on the board face in the board's pad
  * finish. It has no height to speak of, whatever h it is given. (A radio module's own antenna is part of
- * `module`, since a shape has no height to stand on another.)
+ * `module`, since a shape has no height to stand on another.) An invisible sheet over its whole outline takes a tap
+ * between the traces too, so the antenna is picked anywhere a person points at it.
  */
 const antenna: Builder = ({ w, d, h }, m) => {
   const g = new THREE.Group();
-  g.add(new THREE.Mesh(meander(w, d, clamp(h, 0.02, 0.035)), m.pad));
+  const top = clamp(h, 0.02, 0.035);
+  g.add(new THREE.Mesh(meander(w, d, top), m.pad));
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(0, top, 0), m.pick);
+  sheet.visible = false; // the raycaster still hits it; drawn, it would cost a draw call for nothing
+  g.add(sheet);
   return g;
 };
 
