@@ -49,20 +49,67 @@ function corners(b: THREE.Box3): THREE.Vector3[] {
 
 /**
  * The least distance from `target` at which a camera looking along (phi, theta) sees every corner of `box`, `margin` of
- * the half-size clear of the edges of a view `aspect` wide. Exact for a perspective camera: each corner needs
- * d >= depth + |offset| / tan(half angle), across and up.
+ * the half-size clear of the edges of a view `aspect` wide.
  */
 export function fitRadius(box: THREE.Box3, target: THREE.Vector3, phi: number, theta: number, aspect: number, fov = FOV, margin = MARGIN): number {
+  return fitPoints(corners(box), target, phi, theta, aspect, fov, margin);
+}
+
+/**
+ * The least distance from `target` at which a camera looking along (phi, theta) sees every one of `points`, `margin`
+ * of the half-size clear of the edges of a view `aspect` wide. Exact for a perspective camera: each point needs
+ * d >= depth + |offset| / tan(half angle), across and up.
+ */
+export function fitPoints(points: readonly THREE.Vector3[], target: THREE.Vector3, phi: number, theta: number, aspect: number, fov = FOV, margin = MARGIN): number {
   const { right, up, back } = basis(phi, theta);
   const tanV = Math.tan(THREE.MathUtils.degToRad(fov) / 2) * (1 - margin);
   const tanH = tanV * aspect;
+  const rel = new THREE.Vector3();
   let d = 0;
-  for (const c of corners(box)) {
-    const rel = c.sub(target);
+  for (const p of points) {
+    rel.subVectors(p, target);
     const z = rel.dot(back);
     d = Math.max(d, z + Math.abs(rel.dot(right)) / tanH, z + Math.abs(rel.dot(up)) / tanV);
   }
   return d;
+}
+
+/** The share of the view's half-size kept clear round the model in the 3D overview, which is fitted as it turns. */
+export const TURN_MARGIN = 0.06;
+/** The overview's distance through the idle turn is kept in a table, one entry per degree. */
+const TURN_STEPS = 360;
+/** How many degrees either side of an angle the overview's distance looks to (see turnTable). */
+const TURN_SPAN = 20;
+
+/**
+ * The 3D overview's distance at each degree of the idle turn (theta 0 to 2π), for `fitAt(theta)`, the least distance
+ * that fits the model seen from that angle. Each entry is the most `fitAt` asks for within TURN_SPAN degrees either
+ * side, averaged over the same span. Every value in that average fits the angle itself, so the model never comes
+ * closer than TURN_MARGIN to an edge; and the average changes its pace gradually, so the camera eases in and out as
+ * the model turns instead of bouncing at the angles where the binding corner changes. Fitting every angle at once, as
+ * before, left the board filling about two thirds of the canvas's width.
+ */
+export function turnTable(fitAt: (theta: number) => number): Float64Array {
+  const at = Float64Array.from({ length: TURN_STEPS }, (_, i) => fitAt((i / TURN_STEPS) * 2 * Math.PI));
+  const wrap = (i: number) => (i + TURN_STEPS) % TURN_STEPS;
+  const most = at.map((_, i) => {
+    let m = 0;
+    for (let j = -TURN_SPAN; j <= TURN_SPAN; j++) m = Math.max(m, at[wrap(i + j)]!);
+    return m;
+  });
+  return most.map((_, i) => {
+    let sum = 0;
+    for (let j = -TURN_SPAN; j <= TURN_SPAN; j++) sum += most[wrap(i + j)]!;
+    return sum / (2 * TURN_SPAN + 1);
+  });
+}
+
+/** The overview's distance at `theta`, read from a turnTable between its entries. */
+export function turnRadius(table: Float64Array, theta: number): number {
+  const u = ((((theta / (2 * Math.PI)) % 1) + 1) % 1) * table.length;
+  const i = Math.floor(u) % table.length;
+  const k = u - Math.floor(u);
+  return table[i]! * (1 - k) + table[(i + 1) % table.length]! * k;
 }
 
 /** Puts the camera at a pose, looking at its target. */

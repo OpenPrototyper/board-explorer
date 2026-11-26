@@ -290,6 +290,61 @@ test('losing the WebGL context puts the drawing back', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test.describe('leaving the page', () => {
+  test('going to the datasheet and back leaves one canvas and no console error', async ({ page }) => {
+    const errors = errorsOf(page);
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await page.getByRole('link', { name: 'View generated datasheet' }).click();
+    await expect(page).toHaveURL(/\/datasheet\/$/);
+    await page.goBack();
+    await opened(page);
+    expect(await page.evaluate(() => document.querySelectorAll('canvas').length)).toBe(1);
+    expect(await page.evaluate(() => window.__bxViewer!.test!.viewers())).toBe(1);
+    expect(errors).toEqual([]);
+  });
+
+  test('with the back/forward cache on, leaving frees the model, and coming back mounts a fresh one in the view it was left in', async ({ playwright, baseURL }) => {
+    // Playwright switches the browser's back/forward cache off, for every test, and its headless shell has none; this
+    // test starts full Chromium (new headless) with the cache on, so Back restores the page as it was left.
+    const browser = await playwright.chromium.launch({
+      channel: 'chromium',
+      args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+      ignoreDefaultArgs: ['--disable-back-forward-cache'],
+    });
+    try {
+      const page = await (await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 } })).newPage();
+      // Full Chromium asks for /favicon.ico, which the site has not got; the headless shell never asks.
+      const errors: string[] = [];
+      page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/favicon.ico')) errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await page.goto(`${url}?bxtest=1`);
+      await opened(page);
+      await view(page, 'Pinout');
+      await page.evaluate(() => { (window as unknown as { left: unknown }).left = window.__bxViewer; });
+      await page.getByRole('link', { name: 'View generated datasheet' }).click();
+      await expect(page).toHaveURL(/\/datasheet\/$/);
+      // A page restored from the cache fires pageshow, not load.
+      await page.goBack({ waitUntil: 'commit' });
+      // The same page, from the cache: a fresh load would not know `left`.
+      expect(await page.evaluate(() => !!(window as unknown as { left?: unknown }).left)).toBe(true);
+      await expect.poll(() => page.evaluate(() => !!window.__bxViewer && window.__bxViewer !== (window as unknown as { left: unknown }).left)).toBe(true);
+      // The viewer it had was disposed as the page was left: it freed its geometries and textures then.
+      expect(await page.evaluate(() => (window as unknown as { left: ViewerHandle }).left.test!.leftAtDispose())).not.toBeNull();
+      await expect(page.locator('#stage')).toHaveClass(/\bhas-3d\b/);
+      expect(await page.evaluate(() => document.querySelectorAll('canvas').length)).toBe(1);
+      expect(await page.evaluate(() => window.__bxViewer!.test!.viewers())).toBe(1);
+      await expect(page.locator('#stage')).toHaveAttribute('data-view', 'top');
+      await expect(pressed(page, 'Pinout')).toHaveAttribute('aria-pressed', 'true');
+      await view(page, '3D');
+      await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.render().triangles)).toBeGreaterThan(0);
+      expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  });
+});
+
 test('printing shows the drawing, never the canvas', async ({ page }) => {
   await page.goto(url);
   await opened(page);
@@ -302,17 +357,18 @@ test('printing shows the drawing, never the canvas', async ({ page }) => {
 
 test('three.js loads only once a stage is on screen, and never on a page without one', async ({ page }) => {
   const scripts = threeScripts(page);
-  // The home page's stage stays the flat drawing until it gets the model too (plan 2, task 10).
-  for (const path of ['/boards/esp32-devkitc-v4/datasheet/', '/families/esp32/', '/']) {
+  // The home page has a stage, with the model (tests/e2e/home.spec.ts).
+  for (const path of ['/boards/esp32-devkitc-v4/datasheet/', '/families/esp32/', '/makers/espressif/', '/add-a-board/']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
   }
   expect(scripts).toEqual([]);
 
-  await page.setViewportSize({ width: 390, height: 400 });
+  // A short window, two columns wide (on a phone the stage comes right after the board's name).
+  await page.setViewportSize({ width: 1280, height: 300 });
   await page.goto(url);
   const stage = page.locator('#stage');
-  expect((await stage.boundingBox())!.y, 'the stage starts below the fold').toBeGreaterThan(400);
+  expect((await stage.boundingBox())!.y, 'the stage starts below the fold').toBeGreaterThan(300);
   await page.waitForLoadState('networkidle');
   expect(scripts).toEqual([]);
   await expect(stage).not.toHaveClass(/\bhas-3d\b/);
@@ -453,6 +509,31 @@ test.describe('on a phone', () => {
     await expect(button).toHaveAttribute('aria-pressed', 'true');
     await expect.poll(() => page.locator('#stage .bx-label:visible').count()).toBeGreaterThan(0);
   });
+
+  test('the model is on the first screen: the stage comes right after the board\'s name, maker and banner', async ({ page }) => {
+    // The ESP32 with a short name, the Pi 4 with a long one, and a community design, whose banner comes first.
+    for (const board of ['esp32-devkitc-v4', 'raspberry-pi-4-model-b', 'nodemcu-esp8266']) {
+      await page.goto(`/boards/${board}/?bxtest=1`);
+      // Read in the page's order, the name still comes first, and the summary still follows it.
+      expect(await page.evaluate(() => {
+        const after = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const [h1, stage, summary] = ['h1', '#stage', '.summary'].map((s) => document.querySelector(s)!);
+        return after(h1!, stage!) && after(h1!, summary!);
+      })).toBe(true);
+      const banner = page.locator('.community');
+      if (await banner.count()) {
+        // The banner's wording is fixed and runs long on a phone (about 530 px at 390): the stage follows it directly.
+        const b = (await banner.boundingBox())!;
+        expect((await page.locator('#stage').boundingBox())!.y - (b.y + b.height), board).toBeLessThan(40);
+        continue;
+      }
+      // Nothing scrolled: the model is drawn because the stage is on screen as the page opens.
+      await opened(page);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      const canvas = (await page.locator('#stage canvas').boundingBox())!;
+      expect(canvas.y + canvas.height, `${board}: the whole canvas on the first screen`).toBeLessThanOrEqual(844);
+    }
+  });
 });
 
 test('picking a colour hides the part labels until it is cleared; labels the visitor turned off stay off', async ({ page }) => {
@@ -544,7 +625,8 @@ test('the colour key lights the model: Power lights its two pins, fades the rest
 });
 
 test('a colour picked before the model is drawn lights it once it is', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 400 });
+  // So short a phone that the stage, right under the board's name, starts below the fold.
+  await page.setViewportSize({ width: 390, height: 250 });
   await page.goto(`${url}?bxtest=1`);
   // "Show on board" in the watch-outs, far below the stage: it picks its pins and brings the stage on screen.
   const reveal = page.locator('.kbtn[data-reveal][data-focus="watch:one-supply"]');

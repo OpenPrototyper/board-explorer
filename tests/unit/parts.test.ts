@@ -4,6 +4,7 @@ import type { Board, Part } from '../../src/schema/board';
 import { stepPart } from '../../src/scripts/parts';
 import PartsList from '../../src/components/board/PartsList.astro';
 import PartPanel from '../../src/components/board/PartPanel.astro';
+import Stage from '../../src/components/board/Stage.astro';
 import { loadBoards } from './helpers';
 
 describe('stepPart', () => {
@@ -93,10 +94,17 @@ describe('the parts list and the part panel', () => {
     expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
 
-  it('has a panel that is announced politely, hidden until a part is picked, with Back, Previous and Next', async () => {
+  it('has a panel hidden until a part is picked, with Back, Previous and Next; the stage\'s status line announces the pick', async () => {
     const c = await AstroContainer.create();
     const html = await c.renderToString(PartPanel, { props: { board } });
-    expect(html).toMatch(/<section[^>]*id="part-panel"[^>]*aria-live="polite"[^>]*hidden/);
+    expect(html).toMatch(/<section[^>]*id="part-panel"[^>]*hidden/);
+    // Not a live region itself: it would read the whole part out at each step. The stage's status line, always in the
+    // layout (a live region that appears with its text is often not read), says "<part> selected" instead.
+    expect(html).not.toMatch(/<section[^>]*id="part-panel"[^>]*aria-live/);
+    const stage = await c.renderToString(Stage, { props: { board } });
+    const status = stage.match(/<p[^>]*class="part-status[^"]*"[^>]*>/)?.[0] ?? '';
+    expect(status).toMatch(/aria-live="polite"/);
+    expect(status).not.toMatch(/\bhidden\b/);
     expect(html).toMatch(/<button[^>]*data-part-back[^>]*>Back<\/button>/);
     expect(html).toMatch(/<button[^>]*data-part-step="-1"[^>]*>Previous<\/button>/);
     expect(html).toMatch(/<button[^>]*data-part-step="1"[^>]*>Next<\/button>/);

@@ -44,6 +44,9 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
     <p class="zoom-hint" aria-hidden="true" hidden>Ctrl + scroll to zoom</p>
   </div>
   <KeyButtons board={board} />
+  {/* Says "<part> selected" when a part is picked (src/scripts/parts.ts, or stage3d.ts on the home page). Always in
+      the layout, inside the stage so full screen keeps it: a live region that appears with its text is often not read. */}
+  <p class="part-status" role="status" aria-live="polite"></p>
   <div id="bx-pop" class="pop js-only" role="dialog" aria-label="Pin details" hidden></div>
   <script type="application/json" id="bx-focus" is:inline set:html={json(focusMap(board))}></script>
   <script type="application/json" id="bx-pins" is:inline set:html={json(pinPops(board))}></script>
@@ -182,6 +185,18 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
   .drawing {
     padding: 10px 6px 14px;
+  }
+
+  /* Read out, not shown. */
+  .part-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .hint,

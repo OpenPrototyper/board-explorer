@@ -138,7 +138,7 @@ test.describe('with the model still', () => {
     await expect(page.locator('#stage canvas')).toBeInViewport();
   });
 
-  test('"Show on board" selects its part and takes focus to it; Escape there goes back to Watch out', async ({ page }) => {
+  test('"Show on board" selects its part and takes focus to it; Escape there goes back to Watch out, and focus to the button', async ({ page }) => {
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
     const show = page.locator('#parts button[data-part="en"]');
@@ -152,8 +152,140 @@ test.describe('with the model still', () => {
     await page.keyboard.press('Escape');
     await expect(panel(page)).toBeHidden();
     await expect(page.locator('#watch')).toBeVisible();
-    await expect(page.locator('#watch')).toBeFocused();
+    await expect(show).toBeFocused();
     expect(await selected(page)).toBeNull();
+  });
+
+  test('Back takes focus back to what picked the part: its "Show on board" button, or its label on the model', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    const back = panel(page).getByRole('button', { name: 'Back' });
+    const show = page.locator('#parts button[data-part="boot"]');
+    await show.focus();
+    await page.keyboard.press('Enter');
+    await expect(heading(page)).toHaveText('Boot button');
+    // Next does not change what picked it.
+    await panel(page).getByRole('button', { name: 'Next' }).click();
+    await back.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel(page)).toBeHidden();
+    await expect(show).toBeFocused();
+
+    await page.locator('#stage').scrollIntoViewIfNeeded();
+    const label = page.locator('#stage .bx-label.on').first();
+    const name = (await label.textContent())!.trim();
+    await label.focus();
+    await page.keyboard.press('Enter');
+    await expect(heading(page)).toHaveText(name);
+    await back.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel(page)).toBeHidden();
+    await expect(page.locator('#stage .bx-label', { hasText: name })).toBeFocused();
+  });
+
+  test('the address picks the part: an in-page link or an edited address selects it or lets it go; a malformed one is ignored', async ({ page }) => {
+    const errors = errorsOf(page);
+    /** Sets the address's #part, and waits for the page to have heard of it. */
+    const goHash = (hash: string) => page.evaluate((h) => new Promise<void>((done) => {
+      window.addEventListener('hashchange', () => requestAnimationFrame(() => done()), { once: true });
+      location.hash = h;
+    }), hash);
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    // A link to a part from elsewhere on the page.
+    await page.evaluate(() => {
+      const a = Object.assign(document.createElement('a'), { href: '#part-en', id: 'to-en', textContent: 'The EN button' });
+      document.getElementById('pins')!.prepend(a);
+    });
+    await page.locator('#to-en').click();
+    await expect(heading(page)).toHaveText('EN button');
+    expect(await selected(page)).toBe('en');
+    // The stage, not the part's entry in the list the browser jumped to.
+    await expect(page.locator('#stage canvas')).toBeInViewport();
+
+    await goHash('#part-boot');
+    await expect(heading(page)).toHaveText('Boot button');
+    expect(await selected(page)).toBe('boot');
+    // A jump to something else on the page leaves the part as it is.
+    await goHash('#pin-io12');
+    expect(await selected(page)).toBe('boot');
+    await expect(heading(page)).toHaveText('Boot button');
+    // A part the board does not have, or no part at all, lets it go.
+    await goHash('#part-nope');
+    await expect(panel(page)).toBeHidden();
+    expect(await selected(page)).toBeNull();
+    await goHash('#part-boot');
+    await expect(heading(page)).toHaveText('Boot button');
+    await goHash('');
+    await expect(panel(page)).toBeHidden();
+    await expect(page.locator('#watch')).toBeVisible();
+    // A malformed address throws nothing and picks nothing, after load and at load.
+    await goHash('#part-%E0%A4%A');
+    await expect(panel(page)).toBeHidden();
+    await page.goto(`${url}?bxtest=1#part-%E0%A4%A`);
+    await opened(page);
+    await expect(panel(page)).toBeHidden();
+    await expect(page.locator('#watch')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('the stage\'s status line, always in the layout, says which part was picked', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await labelsOff(page);
+    await page.mouse.move(0, 0);
+    const status = page.locator('#stage .part-status');
+    await expect(status).toHaveAttribute('aria-live', 'polite');
+    // In the layout before anything is said: a live region that appears with its text is often not read out.
+    expect(await status.evaluate((e) => e.getClientRects().length > 0 && !e.closest('[hidden]'))).toBe(true);
+    await expect(status).toHaveText('');
+    const p = await onModel(page, { part: 'usb' });
+    await page.mouse.click(p.x, p.y);
+    await expect(status).toHaveText('Micro-USB port selected');
+    await panel(page).getByRole('button', { name: 'Next' }).click();
+    await expect(status).toHaveText('Boot button selected');
+    await panel(page).getByRole('button', { name: 'Back' }).click();
+    await expect(status).toHaveText('');
+  });
+
+  test('picking the part already shown changes nothing', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await labelsOff(page);
+    await page.mouse.move(0, 0);
+    const p = await onModel(page, { part: 'usb' });
+    await page.mouse.click(p.x, p.y);
+    await expect(heading(page)).toHaveText('Micro-USB port');
+    await page.evaluate(() => {
+      const w = window as unknown as { picks: number };
+      w.picks = 0;
+      document.addEventListener('bx:part', () => { w.picks++; });
+      document.querySelector<HTMLElement>('#part-panel h2')!.dataset.mark = 'first';
+    });
+    const q = await onModel(page, { part: 'usb' });
+    expect(q.visible).toBe(true);
+    await page.mouse.click(q.x, q.y);
+    await page.locator('#parts button[data-part="usb"]').click();
+    await expect(heading(page)).toBeFocused();
+    expect(await page.evaluate(() => (window as unknown as { picks: number }).picks)).toBe(0);
+    await expect(heading(page)).toHaveAttribute('data-mark', 'first');
+  });
+
+  test('losing the WebGL context lets go of the part: Watch out comes back and the address forgets it', async ({ page }) => {
+    const errors = errorsOf(page);
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await page.locator('#parts button[data-part="boot"]').click();
+    await expect(heading(page)).toHaveText('Boot button');
+    await page.evaluate(() => document.querySelector<HTMLCanvasElement>('#stage canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+    await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
+    await expect(panel(page)).toBeHidden();
+    await expect(page.locator('#watch')).toBeVisible();
+    expect(await hash(page)).toBe('');
+    await expect(page.locator('#stage')).not.toHaveAttribute('data-selected-part');
+    await expect(page.locator('#stage .part-status')).toHaveText('');
+    await expect(page.locator('#parts button[data-part="boot"]')).toBeHidden();
+    expect(errors).toEqual([]);
   });
 
   test('a tap on empty stage clears the part', async ({ page }) => {

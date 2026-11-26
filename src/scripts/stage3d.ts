@@ -25,6 +25,14 @@ function themeOf(root: Document): Theme {
   return { stage: token('--stage'), text: token('--ink'), highlight: token('--link') };
 }
 
+/** What the stage keeps from one drawing of the model to the next (the page back from the back/forward cache). */
+interface Kept {
+  /** Whether the visitor wants the part labels; null until the first drawing decides by the window's width. */
+  labels: boolean | null;
+  /** The part picked on a page with no part panel (the home page). */
+  part: string | null;
+}
+
 /**
  * The stage opens on the 3D model (spec 11.1). The flat drawing stays in the page all along: it is the first paint,
  * the Pinout view, what prints, and the whole stage wherever WebGL is missing or fails.
@@ -33,40 +41,66 @@ function themeOf(root: Document): Theme {
  * on board" button, shows), and once the stage first comes on screen, it loads the viewer (three.js is a chunk of its
  * own, never in the page's first script), mounts it in `.stage-3d`, and marks the stage `has-3d`, which shows the view
  * switch, Labels and the hint.
+ *
+ * Leaving the page (`pagehide`) disposes the viewer: its WebGL context, its memory and its frame loop go at once. A
+ * page the browser kept for its Back button (the back/forward cache) comes back (`pageshow`) with a fresh viewer, in
+ * the view it was left in. The site has no client-side router (no view transitions), so these are every way out.
  */
 export function initStage3d(root: Document = document): void {
   const stage = root.getElementById('stage');
   const host = stage?.querySelector<HTMLElement>('.stage-3d');
   const data = root.getElementById('bx-model');
   if (!stage || !host || !data?.textContent || !webglAvailable()) return;
-  root.documentElement.classList.add('bx-3d');
+  const html = root.documentElement;
+  html.classList.add('bx-3d');
   const model = JSON.parse(data.textContent) as ViewerModel;
-  const seen = new IntersectionObserver((entries) => {
+  const kept: Kept = { labels: null, part: null };
+  let leave: (() => void) | null = null;
+  let seen = false;
+  const io = new IntersectionObserver((entries) => {
     if (!entries.some((e) => e.isIntersecting)) return;
-    seen.disconnect();
-    void mount(root, stage, host, model);
+    io.disconnect();
+    seen = true;
+    leave = mount(root, stage, host, model, kept);
   });
-  seen.observe(stage);
+  io.observe(stage);
+  window.addEventListener('pagehide', () => {
+    leave?.();
+    leave = null;
+  });
+  window.addEventListener('pageshow', (e) => {
+    // Not after a fall back to the drawing (no `bx-3d`), which holds for the rest of the page view.
+    if (e.persisted && seen && !leave && html.classList.contains('bx-3d')) leave = mount(root, stage, host, model, kept);
+  });
 }
 
-async function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: ViewerModel): Promise<void> {
+/** Draws the model in the stage (once the viewer has loaded); returns what takes it down again. */
+function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: ViewerModel, kept: Kept): () => void {
   const views = [...stage.querySelectorAll<HTMLButtonElement>('.views [data-view]')];
   const labels = stage.querySelector<HTMLButtonElement>('[data-labels]');
   const hint = stage.querySelector<HTMLElement>('.hint');
   const zoomHint = stage.querySelector<HTMLElement>('.zoom-hint');
+  const status = stage.querySelector<HTMLElement>('.part-status');
   // The page's tests read the viewer through its handle; nobody else gets it.
   const testing = new URLSearchParams(location.search).get('bxtest') === '1';
   const off = new AbortController();
   let viewer: ViewerHandle | null = null;
   let watchers: { disconnect(): void }[] = [];
   let zoomTimer = 0;
+  let stopped = false;
+  // A page with no part panel (the home page) has no more to say about a part than the model shows: a tap on one
+  // makes it glow and brings the camera to it, and the status line names it, until a tap elsewhere.
+  const panelless = !root.getElementById('part-panel');
 
-  /** Back to the drawing for the rest of this page view: the viewer would not load or mount, or WebGL was lost. */
-  const fallBack = (): void => {
+  /** Takes the model down: listeners, observers, a pop-up pointing at it, and the viewer with its WebGL context. */
+  const stop = (): void => {
+    if (stopped) return;
+    stopped = true;
     off.abort();
     for (const w of watchers) w.disconnect();
     watchers = [];
     clearTimeout(zoomTimer);
+    if (zoomHint) zoomHint.hidden = true;
     anchorPillsTo(null);
     const gone = viewer;
     viewer = null;
@@ -74,14 +108,32 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     try {
       gone?.dispose();
     } catch {
-      /* the drawing is what matters now */
+      /* it is going anyway */
     }
+    if (testing && window.__bxViewer === gone) delete window.__bxViewer;
+  };
+
+  /** Back to the drawing for the rest of this page view: the viewer would not load or mount, or WebGL was lost. */
+  const fallBack = (): void => {
+    stop();
     stage.classList.remove('has-3d');
     root.documentElement.classList.remove('bx-3d');
     delete stage.dataset.view;
     host.replaceChildren();
     host.hidden = true;
-    if (testing) delete window.__bxViewer;
+    // What needs the model lets go of it: a picked part goes back to Watch out (src/scripts/parts.ts).
+    if (panelless && kept.part !== null) {
+      kept.part = null;
+      if (status) status.textContent = '';
+    }
+    root.dispatchEvent(new CustomEvent('bx:3d-off'));
+  };
+
+  const pickHere = (part: string | null): void => {
+    if (part === kept.part) return;
+    kept.part = part;
+    viewer?.selectPart(part);
+    if (status) status.textContent = part ? `${model.parts.find((p) => p.id === part)?.name ?? part} selected` : '';
   };
 
   /**
@@ -126,7 +178,8 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     // are a tap elsewhere for an open pop-up.
     onPartTap(part) {
       hidePop();
-      root.dispatchEvent(new CustomEvent('bx:part-tap', { detail: { part } }));
+      if (panelless) pickHere(part);
+      else root.dispatchEvent(new CustomEvent('bx:part-tap', { detail: { part } }));
     },
     onInteract() {
       hint?.remove();
@@ -141,97 +194,111 @@ async function mount(root: Document, stage: HTMLElement, host: HTMLElement, mode
     },
   };
 
-  try {
-    const { mountViewer, MOVE_MS } = await import('../viewer/index');
-    // Shown before mounting, so the viewer measures the canvas at its real size.
-    host.hidden = false;
-    stage.classList.add('has-3d');
-    stage.dataset.view = '3d';
-    stage.style.setProperty('--bx-move', `${MOVE_MS}ms`);
-    viewer = mountViewer(host, model, themeOf(root), events, { testHooks: testing });
-  } catch (e) {
-    console.warn('The 3D model could not be drawn; the stage shows the flat pinout drawing instead.', e);
-    fallBack();
-    return;
+  void draw();
+  return stop;
+
+  async function draw(): Promise<void> {
+    // The view it was left in, when the page comes back from the back/forward cache; else the model's own, 3D.
+    const was: View = isView(stage.dataset.view) ? stage.dataset.view : '3d';
+    try {
+      const { mountViewer, MOVE_MS } = await import('../viewer/index');
+      if (stopped) return; // the page was left while the viewer loaded
+      // Shown before mounting, so the viewer measures the canvas at its real size.
+      host.hidden = false;
+      stage.classList.add('has-3d');
+      stage.dataset.view = '3d';
+      stage.style.setProperty('--bx-move', `${MOVE_MS}ms`);
+      viewer = mountViewer(host, model, themeOf(root), events, { testHooks: testing });
+    } catch (e) {
+      console.warn('The 3D model could not be drawn; the stage shows the flat pinout drawing instead.', e);
+      fallBack();
+      return;
+    }
+    if (testing) window.__bxViewer = viewer;
+    wire(was);
   }
-  if (testing) window.__bxViewer = viewer;
 
-  // "Pinout" turns the camera to the top view and brings the drawing back over the canvas (base.css fades it in once
-  // the camera is there); "3D" and "Underside" hide the drawing and turn the camera.
-  const show = (v: View): void => {
-    stage.dataset.view = v;
-    for (const b of views) b.setAttribute('aria-pressed', String(b.dataset.view === v));
-    viewer?.setView(v);
-  };
-  for (const b of views) {
-    const v = b.dataset.view;
-    if (isView(v)) b.addEventListener('click', () => show(v), { signal: off.signal });
+  /** Connects the drawn model to the stage's buttons, the colour key, the pop-ups, the theme and the canvas's size. */
+  function wire(was: View): void {
+    // "Pinout" turns the camera to the top view and brings the drawing back over the canvas (base.css fades it in
+    // once the camera is there); "3D" and "Underside" hide the drawing and turn the camera.
+    const show = (v: View, instant = false): void => {
+      stage.dataset.view = v;
+      for (const b of views) b.setAttribute('aria-pressed', String(b.dataset.view === v));
+      viewer?.setView(v, { instant });
+    };
+    for (const b of views) {
+      const v = b.dataset.view;
+      if (isView(v)) b.addEventListener('click', () => show(v), { signal: off.signal });
+    }
+    if (was !== '3d') show(was, true);
+    // Part labels sit over the pins, and a finger near one lands on it, so pins come first: the labels start off in a
+    // phone-sized window, and hide while a colour is picked (its pins are what to look at then). The Labels button
+    // shows whether they are on screen; pressed, it always does what it says, a picked colour or not.
+    let labelsWanted = kept.labels ?? root.documentElement.clientWidth >= PHONE_WIDTH;
+    let colourHides = false;
+    const showLabels = (): void => {
+      const on = labelsWanted && !colourHides;
+      labels?.setAttribute('aria-pressed', String(on));
+      viewer?.setLabels(on);
+    };
+    labels?.addEventListener('click', () => {
+      kept.labels = labelsWanted = labels.getAttribute('aria-pressed') !== 'true';
+      colourHides = false;
+      showLabels();
+    }, { signal: off.signal });
+
+    // The colour key (src/scripts/focus.ts) lights its pins on the model too. Picking a colour is a touch: the idle
+    // turn stops, so the lit pins hold still to be looked at.
+    const light = (pins: string[] | null): void => {
+      viewer?.setFocus(pins);
+      viewer?.interact();
+      colourHides = pins !== null;
+      showLabels();
+    };
+    root.addEventListener('bx:focus', (e) => {
+      const { focus, pins } = (e as CustomEvent<{ focus: string | null; pins: string[] }>).detail;
+      light(focus ? pins : null);
+    }, { signal: off.signal });
+    // A colour picked before the model was drawn, such as by a "Show on board" button that brought the stage on screen.
+    const picked = root.documentElement.dataset.focus;
+    if (picked) light((JSON.parse(root.getElementById('bx-focus')?.textContent || '{}') as Record<string, string[]>)[picked] ?? []);
+    else showLabels();
+
+    // The ring is on the pin whose pop-up is open (src/scripts/popup.ts says which), whatever opened it.
+    root.addEventListener('bx:pop', (e) => {
+      const { pin } = (e as CustomEvent<{ pin: string | null }>).detail;
+      viewer?.setHoverPin(pin);
+      if (pin === null) tapped = false;
+      // A pop-up opened on the model, by pointer or keyboard, is a touch: the turn stops, so the pin stays by it.
+      else if (stage.dataset.view !== 'top') viewer?.interact();
+    }, { signal: off.signal });
+    // Keyboard: the drawing's pills stay the tab stop in 3D and Underside; a pill's pop-up points at its pin on the model.
+    anchorPillsTo((id) => (stage.dataset.view === 'top' ? null : onModel(id, true)), placing);
+
+    // A part selected (src/scripts/parts.ts), before the model was drawn too, such as by the page's address.
+    root.addEventListener('bx:part', (e) => {
+      viewer?.selectPart((e as CustomEvent<{ part: string | null }>).detail.part);
+    }, { signal: off.signal });
+    const chosen = panelless ? kept.part : stage.dataset.selectedPart;
+    if (chosen) viewer?.selectPart(chosen);
+    followPop(); // a pop-up already open on a pill now points at the model
+    // Ctrl or Cmd + wheel zooms the model, moving the pins out from under an open pop-up.
+    host.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) hidePop();
+    }, { signal: off.signal, passive: true });
+
+    // The theme switch (src/scripts/theme.ts) sets data-theme on <html>, as does a light/dark change of the device
+    // while the visitor has not picked a theme.
+    const theme = new MutationObserver(() => viewer?.setTheme(themeOf(root)));
+    theme.observe(root.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    // The canvas's box changes with the stage, whatever moved it (the page's layout, full screen, a phone's toolbar).
+    // The camera refits to it, so an open pop-up is placed again.
+    const size = new ResizeObserver(() => {
+      viewer?.resize();
+      followPop();
+    });
+    size.observe(host);
+    watchers = [theme, size];
   }
-  // Part labels sit over the pins, and a finger near one lands on it, so pins come first: the labels start off in a
-  // phone-sized window, and hide while a colour is picked (its pins are what to look at then). The Labels button
-  // shows whether they are on screen; pressed, it always does what it says, a picked colour or not.
-  let labelsWanted = root.documentElement.clientWidth >= PHONE_WIDTH;
-  let colourHides = false;
-  const showLabels = (): void => {
-    const on = labelsWanted && !colourHides;
-    labels?.setAttribute('aria-pressed', String(on));
-    viewer?.setLabels(on);
-  };
-  labels?.addEventListener('click', () => {
-    labelsWanted = labels.getAttribute('aria-pressed') !== 'true';
-    colourHides = false;
-    showLabels();
-  }, { signal: off.signal });
-
-  // The colour key (src/scripts/focus.ts) lights its pins on the model too. Picking a colour is a touch: the idle turn
-  // stops, so the lit pins hold still to be looked at.
-  const light = (pins: string[] | null): void => {
-    viewer?.setFocus(pins);
-    viewer?.interact();
-    colourHides = pins !== null;
-    showLabels();
-  };
-  root.addEventListener('bx:focus', (e) => {
-    const { focus, pins } = (e as CustomEvent<{ focus: string | null; pins: string[] }>).detail;
-    light(focus ? pins : null);
-  }, { signal: off.signal });
-  // A colour picked before the model was drawn, such as by a "Show on board" button that brought the stage on screen.
-  const picked = root.documentElement.dataset.focus;
-  if (picked) light((JSON.parse(root.getElementById('bx-focus')?.textContent || '{}') as Record<string, string[]>)[picked] ?? []);
-  else showLabels();
-
-  // The ring is on the pin whose pop-up is open (src/scripts/popup.ts says which), whatever opened it.
-  root.addEventListener('bx:pop', (e) => {
-    const { pin } = (e as CustomEvent<{ pin: string | null }>).detail;
-    viewer?.setHoverPin(pin);
-    if (pin === null) tapped = false;
-    // A pop-up opened on the model, by pointer or keyboard, is a touch: the turn stops, so the pin stays by its pop-up.
-    else if (stage.dataset.view !== 'top') viewer?.interact();
-  }, { signal: off.signal });
-  // Keyboard: the drawing's pills stay the tab stop in 3D and Underside; a pill's pop-up points at its pin on the model.
-  anchorPillsTo((id) => (stage.dataset.view === 'top' ? null : onModel(id, true)), placing);
-
-  // A part selected (src/scripts/parts.ts), before the model was drawn too, such as by the page's address.
-  root.addEventListener('bx:part', (e) => {
-    viewer?.selectPart((e as CustomEvent<{ part: string | null }>).detail.part);
-  }, { signal: off.signal });
-  if (stage.dataset.selectedPart) viewer?.selectPart(stage.dataset.selectedPart);
-  followPop(); // a pop-up already open on a pill now points at the model
-  // Ctrl or Cmd + wheel zooms the model, moving the pins out from under an open pop-up.
-  host.addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.metaKey) hidePop();
-  }, { signal: off.signal, passive: true });
-
-  // The theme switch (src/scripts/theme.ts) sets data-theme on <html>, as does a light/dark change of the device
-  // while the visitor has not picked a theme.
-  const theme = new MutationObserver(() => viewer?.setTheme(themeOf(root)));
-  theme.observe(root.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  // The canvas's box changes with the stage, whatever moved it (the page's layout, full screen, a phone's toolbar).
-  // The camera refits to it, so an open pop-up is placed again.
-  const size = new ResizeObserver(() => {
-    viewer?.resize();
-    followPop();
-  });
-  size.observe(host);
-  watchers = [theme, size];
 }

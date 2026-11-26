@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { viewerModel, type ViewerModel } from '../../src/lib/viewer-model';
 import { LIT_GLOW, makeMaterials, type Materials } from '../../src/viewer/materials';
-import { FOV, MARGIN, VIEWS, ease, fitRadius, lerpPose, poseCamera, type Pose } from '../../src/viewer/camera';
+import { FOV, MARGIN, TURN_MARGIN, TURN_S, VIEWS, ease, fitPoints, fitRadius, lerpPose, poseCamera, turnRadius, turnTable, type Pose } from '../../src/viewer/camera';
 import { LIFT, layoutLabels } from '../../src/viewer/labels';
 import { TAP_SLOP, isTap, listenPointer, pick } from '../../src/viewer/picking';
 import { assemble, disposeTree } from '../../src/viewer/scene';
@@ -95,6 +95,55 @@ describe('camera', () => {
     // 3 to -3 the short way passes through pi, not through 0.
     expect(Math.abs(Math.cos(lerpPose(a, b, 0.5).theta) + 1)).toBeLessThan(1e-3);
   });
+
+  it('fits a set of points as it fits the corners of a box', () => {
+    for (const [phi, theta] of [[0.92, -0.5], [0.3, 2], [2.5, 0.7]] as const) {
+      expect(fitPoints(corners(box), centre, phi, theta, 1.3)).toBeCloseTo(fitRadius(box, centre, phi, theta, 1.3), 9);
+    }
+  });
+});
+
+/*
+ * The 3D overview fits the model as seen from the angle it is turned to, not from every angle of the idle turn at
+ * once (which left the board filling about two thirds of the canvas's width), and is refitted as the model turns.
+ */
+describe('the 3D overview, refitted as the model turns', () => {
+  const { phi, theta: start } = VIEWS['3d'];
+  /** Where the model's outline points land, NDC, seen from `theta` at `radius`. */
+  const landing = (hull: THREE.Vector3[], target: THREE.Vector3, radius: number, theta: number, aspect: number) => {
+    const cam = camera({ target, radius, phi, theta }, aspect);
+    return hull.map((p) => p.clone().project(cam));
+  };
+
+  for (const id of ['arduino-uno-r3', 'teensy-4-0', 'raspberry-pi-4-model-b']) {
+    const model = viewerModel(loadBoardFrom(`boards/${id}`));
+    const a = assemble(model, materials(model));
+    const centre = a.box.getCenter(new THREE.Vector3());
+    const tableFor = (aspect: number) => turnTable((theta) => fitPoints(a.hull, centre, phi, theta, aspect, FOV, TURN_MARGIN));
+
+    it(`${id}: the opening view fills most of the stage's 4:3 canvas`, () => {
+      const r = turnRadius(tableFor(4 / 3), start);
+      const xs = landing(a.hull, centre, r, start, 4 / 3).map((p) => p.x);
+      expect((Math.max(...xs) - Math.min(...xs)) / 2).toBeGreaterThan(0.78);
+    });
+
+    it(`${id}: through a whole idle turn the model stays TURN_MARGIN clear of every edge, and the camera eases in and out`, () => {
+      // The stage's canvas, a wide full-screen window and a phone held upright in full screen.
+      for (const aspect of [4 / 3, 16 / 9, 0.6]) {
+        const table = tableFor(aspect);
+        const dt = 1 / 60;
+        let r = turnRadius(table, start);
+        for (let k = 1; k <= TURN_S / dt; k++) {
+          const theta = start - (k * dt * 2 * Math.PI) / TURN_S; // the idle turn goes toward smaller theta
+          const next = turnRadius(table, theta);
+          expect(Math.abs(next - r) / dt / r, `${aspect} at ${theta.toFixed(3)}: change of distance per second`).toBeLessThan(0.07);
+          r = next;
+          const reach = Math.max(...landing(a.hull, centre, r, theta, aspect).map((p) => Math.max(Math.abs(p.x), Math.abs(p.y))));
+          expect(reach, `${aspect} at ${theta.toFixed(3)}`).toBeLessThanOrEqual(1 - TURN_MARGIN + 0.002);
+        }
+      }
+    });
+  }
 });
 
 describe('layoutLabels', () => {
@@ -215,6 +264,21 @@ describe('assemble', () => {
       }
       expect(part.glow.length).toBeGreaterThan(0);
       for (const g of part.glow) expect(owner.get(g)).toBe(id);
+    }
+  });
+
+  it('outlines the drawn model with the corners of its board, each header, each pin marker and each shape', () => {
+    for (const model of [esp(), everything(), shapes()]) {
+      const a = assemble(model, materials(model));
+      const shaped = model.parts.flatMap((p) => p.shapes);
+      const headers = a.root.getObjectByName('headers')!.children.filter((c) => c.name.startsWith('header:'));
+      expect(a.hull.length).toBe(8 * (1 + headers.length + a.pins.size + shaped.length));
+      // What is drawn: every visible mesh (the pick targets and the rings are hidden).
+      const drawn = new THREE.Box3();
+      a.root.traverseVisible((o) => { if ((o as THREE.Mesh).isMesh) drawn.union(new THREE.Box3().setFromObject(o)); });
+      const reach = new THREE.Box3().setFromPoints(a.hull);
+      expect(reach.min.distanceTo(drawn.min), model.id).toBeLessThan(1e-6);
+      expect(reach.max.distanceTo(drawn.max), model.id).toBeLessThan(1e-6);
     }
   });
 

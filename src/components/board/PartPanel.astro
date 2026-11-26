@@ -5,7 +5,9 @@ import PartDetail from './PartDetail.astro';
 /*
  * The panel beside the stage while a part is selected, in place of Watch out (src/scripts/parts.ts). Each part on
  * the model is rendered once, in a template, from the same component as its entry in "Parts on the board"; the
- * selected part's template is cloned into the panel.
+ * selected part's template is cloned into the panel. In full screen it travels into the stage and is a card over the
+ * model's lower part (src/scripts/fullscreen.ts, base.css). It is not a live region (it would read the whole part out
+ * at every step): the stage's status line says which part was picked.
  */
 interface Props {
   board: Board;
@@ -15,7 +17,7 @@ const shown = board.parts.filter((p) => p.shapes && p.shapes.length > 0);
 ---
 {shown.length > 0 && (
   <Fragment>
-    <section class="panel part-panel" id="part-panel" aria-live="polite" aria-label="Selected part" hidden>
+    <section class="panel part-panel" id="part-panel" aria-label="Selected part" hidden>
       <div class="part-nav">
         <button type="button" class="kbtn plain" data-part-back>Back</button>
         <span class="step">

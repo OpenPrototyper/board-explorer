@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { ViewerModel } from '../lib/viewer-model';
-import { FOV, MOVE_MS, TURN_S, VIEWS, ease, fitClipping, fitRadius, lerpPose, makeControls, partPose, poseCamera, poseOf, type Pose, type View } from './camera';
+import { FOV, MOVE_MS, TURN_MARGIN, TURN_S, VIEWS, ease, fitClipping, fitPoints, lerpPose, makeControls, partPose, poseCamera, poseOf, turnRadius, turnTable, type Pose, type View } from './camera';
 import { makeLabels, type Rect } from './labels';
 import { makeMaterials, type Theme } from './materials';
 import { listenPointer, pick, type Hit } from './picking';
@@ -71,6 +71,10 @@ export interface ViewerTest {
   background(): string;
   /** The selected part, or null. */
   selected(): string | null;
+  /** How many viewers this page has mounted and not yet disposed. */
+  viewers(): number;
+  /** How many of them have a frame asked for: their render loop is running. */
+  loops(): number;
 }
 
 export interface ViewerEvents {
@@ -94,10 +98,11 @@ export interface ViewerEvents {
 /** A selected part glows with this much of the highlight colour in its brightest channel, dark highlights too. */
 const GLOW = 0.42;
 const MAX_GLOW = 8;
-/** The overview fits the model at every angle of the idle turn, sampled this many times round. */
-const TURN_SAMPLES = 24;
 /** How much a pin's marker grows while its colour is picked. */
 const LIT_SCALE = 1.6;
+
+/** The viewers of this page that are mounted and not yet disposed, each with whether its loop runs (test hooks). */
+const live = new Set<() => boolean>();
 
 type Opts = { reducedMotion?: boolean; testHooks?: boolean };
 
@@ -158,6 +163,9 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
     disposed = true;
     cancelAnimationFrame(raf);
   });
+  const looping = () => raf !== 0;
+  live.add(looping);
+  undo.push(() => live.delete(looping));
 
   const restorePosition = getComputedStyle(canvasHost).position === 'static';
   if (restorePosition) canvasHost.style.position = 'relative';
@@ -224,11 +232,25 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
 
   /* ---------- camera ---------- */
 
+  /**
+   * The distance a view needs. The 3D overview's follows the idle turn (camera.turnTable): it fits the model as seen
+   * from the angle it is turned to, so the board fills the canvas, and moves smoothly as it turns. Pinout and Underside
+   * fit the model as seen from where they look.
+   */
   function fitView(v: View) {
-    const { phi } = VIEWS[v];
     return v === '3d'
-      ? () => Math.max(...Array.from({ length: TURN_SAMPLES }, (_, i) => fitRadius(a.box, centre, phi, (i / TURN_SAMPLES) * 2 * Math.PI, camera.aspect)))
-      : (p: number, th: number) => fitRadius(a.box, centre, p, th, camera.aspect);
+      ? (_phi: number, th: number) => turnRadius(overview(), th)
+      : (p: number, th: number) => fitPoints(a.hull, centre, p, th, camera.aspect);
+  }
+  let turns: Float64Array | null = null;
+  let turnsAspect = 0;
+  /** The overview's distances through the turn, for the canvas's shape now (worked out again when it changes). */
+  function overview(): Float64Array {
+    if (!turns || turnsAspect !== camera.aspect) {
+      turns = turnTable((th) => fitPoints(a.hull, centre, VIEWS['3d'].phi, th, camera.aspect, FOV, TURN_MARGIN));
+      turnsAspect = camera.aspect;
+    }
+    return turns;
   }
   const viewPose = (v: View): Pose => ({ target: centre.clone(), radius: fitView(v)(VIEWS[v].phi, VIEWS[v].theta), ...VIEWS[v] });
 
@@ -333,7 +355,9 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
       const turning = idle();
       if (turning) {
         const p = poseOf(camera, controls.target);
-        poseCamera(camera, { ...p, theta: p.theta - (dt * 2 * Math.PI) / TURN_S });
+        const theta = p.theta - (dt * 2 * Math.PI) / TURN_S;
+        // Refitted as it turns: in close where the model is narrow to the eye, back where it is wide.
+        poseCamera(camera, { ...p, theta, radius: fit(p.phi, theta) });
       }
       moving = controls.update() || turning;
     }
@@ -661,6 +685,8 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
         ringed: () => [...a.pins].filter(([, p]) => p.ring.visible).map(([id]) => id).sort(),
         background: () => `#${(scene.background as THREE.Color).getHexString()}`,
         selected: () => selected,
+        viewers: () => live.size,
+        loops: () => [...live].filter((running) => running()).length,
       } satisfies ViewerTest,
     });
   }

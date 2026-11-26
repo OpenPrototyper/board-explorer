@@ -1,6 +1,11 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import type { ViewerHandle } from '../../src/viewer/index';
+
+declare global {
+  interface Window { __bxViewer?: ViewerHandle }
+}
 
 // The catalogue is whatever boards/*/board.json holds, so these tests need no edit when a board is added. The home
 // page lists these boards only: fixture boards (tests/fixtures) have pages but are never listed.
@@ -159,4 +164,79 @@ test('family and maker pages list their boards', async ({ page }) => {
   }
   await page.goto('/add-a-board/');
   await expect(page.getByRole('heading', { level: 1, name: 'Add a board' })).toBeVisible();
+});
+
+/*
+ * The home page's stage with the model drawn: these run in the `webgl` project (tag @webgl), with software WebGL. It
+ * mounts the same viewer as a board page, for the featured board.
+ */
+test.describe('with the 3D model', { tag: '@webgl' }, () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  function errorsOf(page: Page): string[] {
+    const errors: string[] = [];
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('pageerror', (e) => errors.push(String(e)));
+    return errors;
+  }
+
+  async function opened(page: Page): Promise<void> {
+    await expect(page.locator('#stage')).toHaveClass(/\bhas-3d\b/, { timeout: 30_000 });
+    await expect(page.locator('#stage .stage-3d canvas')).toHaveCount(1);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const frame = () => new Promise((done) => requestAnimationFrame(done));
+      await frame();
+      await frame();
+    });
+  }
+
+  test('the stage draws the featured board in 3D, goes full screen, and still links to its page', async ({ page }) => {
+    const errors = errorsOf(page);
+    await page.goto('/?bxtest=1');
+    await opened(page);
+    const stage = page.locator('#stage');
+    await expect(stage).toHaveAttribute('data-board', 'esp32-devkitc-v4');
+    await expect(stage).toHaveAttribute('data-view', '3d');
+    await expect(page.getByRole('group', { name: 'View' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open this board' })).toHaveAttribute('href', '/boards/esp32-devkitc-v4/');
+
+    await page.getByRole('button', { name: 'Full screen', exact: true }).click();
+    await expect(stage).toHaveClass(/\bis-full\b/);
+    await expect.poll(async () => (await stage.locator('canvas').boundingBox())!.width).toBeGreaterThanOrEqual(1280 - 24 - 2);
+    await page.getByRole('button', { name: 'Exit full screen', exact: true }).click();
+    await expect(stage).not.toHaveClass(/\bis-full\b/);
+    expect(await page.evaluate(() => document.querySelectorAll('canvas').length)).toBe(1);
+
+    await page.getByRole('link', { name: 'Open this board' }).click();
+    await expect(page).toHaveURL(/\/boards\/esp32-devkitc-v4\/$/);
+    expect(errors).toEqual([]);
+  });
+
+  test('a tap on a part shows it on the model and the status line names it; a tap on empty stage lets it go', async ({ page }) => {
+    const errors = errorsOf(page);
+    await page.goto('/?bxtest=1');
+    await opened(page);
+    const labels = page.getByRole('button', { name: 'Labels', exact: true });
+    if ((await labels.getAttribute('aria-pressed')) === 'true') await labels.click();
+    await page.mouse.move(0, 0);
+    const at = (what: { part: string }) => page.evaluate((id) => {
+      const p = window.__bxViewer!.project(id)!;
+      const r = document.querySelector('#stage .stage-3d')!.getBoundingClientRect();
+      return { x: r.left + p.x, y: r.top + p.y, visible: p.visible };
+    }, what);
+    const usb = await at({ part: 'usb' });
+    expect(usb.visible).toBe(true);
+    await page.mouse.click(usb.x, usb.y);
+    await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.selected())).toBe('usb');
+    await expect(page.locator('#stage .part-status')).toHaveText('Micro-USB port selected');
+    // The home page has no panel to show the part in, and its address does not change.
+    expect(await page.evaluate(() => location.hash)).toBe('');
+
+    const corner = await page.locator('#stage canvas').boundingBox();
+    await page.mouse.click(corner!.x + 24, corner!.y + 24);
+    await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.selected())).toBeNull();
+    await expect(page.locator('#stage .part-status')).toHaveText('');
+    expect(errors).toEqual([]);
+  });
 });

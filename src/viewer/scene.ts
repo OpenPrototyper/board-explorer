@@ -36,9 +36,19 @@ export interface Assembly {
   pickables: THREE.Object3D[];
   /** The world box of the whole model. */
   box: THREE.Box3;
+  /**
+   * Points round what is drawn, for fitting the camera: the corners of the board, of each header's body, of each
+   * pin's marker and of each shape. Much closer to the model's outline than the corners of its box, which stand in
+   * the air above a flat board wherever its tallest part is not.
+   */
+  hull: THREE.Vector3[];
 }
 
 const isMesh = (o: THREE.Object3D): o is THREE.Mesh => (o as THREE.Mesh).isMesh === true;
+
+function corners(b: THREE.Box3): THREE.Vector3[] {
+  return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+}
 const listOf = (m: THREE.Material | THREE.Material[]) => (Array.isArray(m) ? m : [m]);
 
 /**
@@ -122,7 +132,9 @@ export function assemble(model: ViewerModel, m: Materials): Assembly {
   const partMeshes: THREE.Mesh[] = [];
   for (const p of parts.values()) p.group.traverse((o) => { if (isMesh(o)) partMeshes.push(o); });
   const pickables = [...[...pins.values()].map((p) => p.target), ...partMeshes, board];
-  return { root, board, parts, pins, pickables, box: new THREE.Box3().setFromObject(root) };
+  const hull = [boardGroup, ...headers.children.filter((h) => h.name.startsWith('header:')), ...[...pins.values()].map((p) => p.marker),
+    ...groups.flatMap((g) => g.group.children)].flatMap((o) => corners(new THREE.Box3().setFromObject(o)));
+  return { root, board, parts, pins, pickables, box: new THREE.Box3().setFromObject(root), hull };
 }
 
 /**

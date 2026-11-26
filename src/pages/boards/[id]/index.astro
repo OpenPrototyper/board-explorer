@@ -39,33 +39,39 @@ const sourceKeys = board.sources.map((s) => s.key);
 const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `{${k}}`).join(' ')}`;
 ---
 <Base title={`${board.name} on Board Explorer`}>
-  <section class="top">
-    <nav class="path" aria-label="Breadcrumb">
-      <a href="/#boards">Boards</a> / <a href={`/families/${family.id}/`}>{family.name}</a> / {board.name}
-    </nav>
-    <h1>{board.name}</h1>
-    <p class="maker">made by <a href={`/makers/${maker.id}/`}>{maker.name}</a></p>
-    {board.provenance === 'community' && <CommunityBanner note={board.provenanceNote ?? ''} sources={board.sources} />}
-    <p class="summary"><Rich text={board.summary} sourceKeys={sourceKeys} /></p>
-    <ul class="facts" aria-label="Key facts">
-      {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} /></li>)}
-    </ul>
-    <div class="actions no-print">
-      <a class="btn" href={`/boards/${board.id}/datasheet/`}>View generated datasheet</a>
-      <button type="button" class="btn js-only" onclick="window.print()">Print this pinout</button>
+  {/* On a phone the stage moves up under the title block, so the model is on the first screen; read in this order
+      everywhere (see the styles). */}
+  <div class="board">
+    <section class="top">
+      <nav class="path" aria-label="Breadcrumb">
+        <a href="/#boards">Boards</a> / <a href={`/families/${family.id}/`}>{family.name}</a> / {board.name}
+      </nav>
+      <h1>{board.name}</h1>
+      <p class="maker">made by <a href={`/makers/${maker.id}/`}>{maker.name}</a></p>
+      {board.provenance === 'community' && <CommunityBanner note={board.provenanceNote ?? ''} sources={board.sources} />}
+    </section>
+    <div class="lede">
+      <p class="summary"><Rich text={board.summary} sourceKeys={sourceKeys} /></p>
+      <ul class="facts" aria-label="Key facts">
+        {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} /></li>)}
+      </ul>
+      <div class="actions no-print">
+        <a class="btn" href={`/boards/${board.id}/datasheet/`}>View generated datasheet</a>
+        <button type="button" class="btn js-only" onclick="window.print()">Print this pinout</button>
+      </div>
     </div>
-  </section>
 
-  <section class="explore">
-    <Stage board={board} />
-    {/* Beside the stage: Watch out, or the selected part in its place (src/scripts/parts.ts). */}
-    <WatchOut board={board} />
-    <PartPanel board={board} />
-  </section>
+    <section class="explore">
+      <Stage board={board} />
+      {/* Beside the stage: Watch out, or the selected part in its place (src/scripts/parts.ts). */}
+      <WatchOut board={board} />
+      <PartPanel board={board} />
+    </section>
 
-  <PinList board={board} />
-  <PartsList board={board} />
-  <Sources board={board} />
+    <PinList board={board} />
+    <PartsList board={board} />
+    <Sources board={board} />
+  </div>
 </Base>
 
 <script>
@@ -84,7 +90,11 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
 
 <style>
   .top {
-    padding: 22px 0 28px;
+    padding: 22px 0 0;
+  }
+
+  .lede {
+    padding-bottom: 28px;
   }
 
   .path {
@@ -162,5 +172,47 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
 
   .explore > :global(.stage) {
     flex: 1.15 1 340px;
+  }
+
+  /* One column (the two columns need 748 px, as in base.css): the stage comes right after the title block, before
+     the summary and the key facts, so the model is on the first screen, and a selected part's panel right under it
+     (base.css keeps the two on screen together). The page's reading order stays as written: the name, the summary,
+     the facts, then the stage. */
+  @media screen and (max-width: 747px) {
+    .board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .explore {
+      display: contents;
+    }
+
+    .top {
+      order: -3;
+    }
+
+    .explore > :global(.stage) {
+      order: -2;
+    }
+
+    /* Not in full screen, where the stage covers the window from its very top. */
+    .explore > :global(.stage:not(.is-full)) {
+      margin-top: 20px;
+    }
+
+    .explore > :global(.part-panel) {
+      order: -1;
+      margin-top: 28px;
+    }
+
+    .lede {
+      margin-top: 14px;
+      padding-bottom: 0;
+    }
+
+    .explore > :global(:not(.stage, .part-panel)) {
+      margin-top: 28px;
+    }
   }
 </style>

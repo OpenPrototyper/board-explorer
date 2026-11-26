@@ -616,6 +616,54 @@ html.bx-full {
   }
 }
 
+/* ---- Full screen with the model drawn (spec 11.6): the canvas takes the whole width, and all the height the bar
+   and the colour key leave. ---- */
+@media screen {
+  .stage.is-full.has-3d {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage.is-full.has-3d > * {
+    flex: none;
+  }
+
+  /* The one row is the scene's height, whatever its content: the canvas's own size must not stretch it. */
+  .stage.is-full.has-3d .scene {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .stage.is-full.has-3d .stage-3d {
+    align-self: stretch;
+    min-height: 0;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  /* The selected part's panel, carried into the scene in full screen (src/scripts/fullscreen.ts): a card over the
+     model's lower part, under the pin pop-up. The camera flies a picked part to the middle, above the card. */
+  .stage.is-full .scene > .part-panel {
+    align-self: end;
+    justify-self: center;
+    z-index: 3;
+    width: min(100% - 16px, 640px);
+    max-height: calc(46% - 8px);
+    margin-bottom: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 14px 8px;
+    border: 1px solid var(--muted);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
 /* ---- A selected part (src/scripts/parts.ts) ---- */
 
 /* "Show on board" needs the model: src/scripts/stage3d.ts marks <html> `bx-3d` where it can be drawn. */

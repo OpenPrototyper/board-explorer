@@ -5,9 +5,13 @@
  * cleared), which the stage passes to the viewer's selectPart. Until the model is drawn the stage carries the choice
  * as `data-selected-part`, and the viewer takes it from there once mounted.
  *
- * The address names the part (`#part-<id>`), and a page loaded with that address opens on it. All of this needs the
- * model: without WebGL (no `bx-3d` on <html>, set by the stage) the buttons stay hidden and the address is just a
- * link to the part's entry in the list.
+ * The address names the part (`#part-<id>`), and a page loaded with that address opens on it; a link to `#part-<id>`
+ * on the page, or the address edited, picks that part, and a `#part-` the board has not got, or an empty `#`, lets go.
+ * All of this needs the model: without WebGL (no `bx-3d` on <html>, set by the stage) the buttons stay hidden and the
+ * address is just a link to the part's entry in the list. If the model is lost (`bx:3d-off`), the part goes too.
+ *
+ * The stage's status line (always in the layout, a polite live region) says "<part> selected", so a tap on the model
+ * is announced. Back, or Escape in the panel, returns focus to what picked the part when it is still there to take it.
  */
 
 /** The part after `current` in `order` (`dir` 1) or before it (-1), wrapping at both ends; from none, the first or the last. */
@@ -18,6 +22,17 @@ export function stepPart(order: string[], current: string | null, dir: 1 | -1): 
 }
 
 const PREFIX = 'part-';
+
+/** The part an address's hash names: its id, '' for a hash that names none (or no hash), null for any other hash. */
+function partOf(hash: string): string | null {
+  if (hash === '' || hash === '#') return '';
+  if (!hash.startsWith(`#${PREFIX}`)) return null;
+  try {
+    return decodeURIComponent(hash.slice(PREFIX.length + 1));
+  } catch {
+    return ''; // a malformed address names no part
+  }
+}
 
 export function initParts(root: Document = document): void {
   const stage = root.getElementById('stage');
@@ -31,7 +46,10 @@ export function initParts(root: Document = document): void {
   // Watch out, the panel's default: the panel holding its heading. A board may have none.
   const watchHead = root.getElementById('watch');
   const watch = watchHead?.closest<HTMLElement>('.panel') ?? null;
+  const status = stage.querySelector<HTMLElement>('.part-status');
   let current: string | null = null;
+  /** What picked the part shown (its "Show on board" button, its label), for focus to go back to. */
+  let opener: HTMLElement | null = null;
 
   const reduce = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -64,12 +82,25 @@ export function initParts(root: Document = document): void {
     } else stage.scrollIntoView({ block: 'nearest', behavior });
   };
 
-  /** Shows `id`'s part (null: back to Watch out). `focus`: the panel's heading takes focus (a button picked it). */
-  const select = (id: string | null, opts: { reveal?: boolean; focus?: boolean } = {}): void => {
+  /** Whether focus can go to `el` now: in the page, shown, and not shut out (as the page is in full screen). */
+  const focusable = (el: HTMLElement | null): el is HTMLElement =>
+    !!el && el.isConnected && !el.closest('[inert]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+
+  /**
+   * Shows `id`'s part (null: back to Watch out). `focus`: the panel's heading takes focus (a button picked it).
+   * `from`: what picked it, for focus to go back to when the part is put away.
+   */
+  const select = (id: string | null, opts: { reveal?: boolean; focus?: boolean; from?: HTMLElement | null } = {}): void => {
     const next = id !== null && templates.has(id) ? id : null;
-    // Nothing to clear: a tap on the board leaves the camera, and the address, as they are.
-    if (next === null && current === null) return;
+    // The part already shown, or nothing to clear (a tap on the board): the camera, the panel, the address and the
+    // status line stay as they are. A button that asked for the part still gets it on screen and focused.
+    if (next === current) {
+      if (next && opts.reveal !== false) reveal();
+      if (next && opts.focus) body.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+      return;
+    }
     const hadFocus = panel.contains(root.activeElement);
+    if (current === null) opener = opts.from ?? null;
     current = next;
     if (next) {
       body.replaceChildren(templates.get(next)!.content.cloneNode(true));
@@ -83,21 +114,27 @@ export function initParts(root: Document = document): void {
       if (watch) watch.hidden = false;
       delete stage.dataset.selectedPart;
     }
+    if (status) status.textContent = next ? `${body.querySelector('h2')?.textContent?.trim() ?? next} selected` : '';
     // The address names the part, without the jump to its entry that setting location.hash would make.
     history.replaceState(history.state, '', next ? `#${PREFIX}${next}` : location.pathname + location.search);
     root.dispatchEvent(new CustomEvent('bx:part', { detail: { part: next } }));
     if (next && opts.reveal !== false) reveal();
     if (next && opts.focus) body.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
-    // Focus in the panel would be lost as it hides: Watch out takes it, or the stage.
+    // Focus in the panel would be lost as it hides: what picked the part takes it back, else Watch out, else the
+    // stage (in full screen, where Watch out is out of reach).
     if (!next && hadFocus) {
-      const home = watchHead ?? stage.querySelector<HTMLElement>('button');
-      if (home === watchHead) watchHead?.setAttribute('tabindex', '-1');
-      home?.focus({ preventScroll: true });
+      if (focusable(opener)) opener.focus();
+      else {
+        watchHead?.setAttribute('tabindex', '-1');
+        const home = focusable(watchHead) ? watchHead : [...stage.querySelectorAll<HTMLElement>('button')].find(focusable);
+        home?.focus({ preventScroll: true });
+      }
     }
+    if (!next) opener = null;
   };
 
   for (const b of root.querySelectorAll<HTMLButtonElement>('#parts button[data-part]')) {
-    b.addEventListener('click', () => select(b.dataset.part!, { focus: true }));
+    b.addEventListener('click', () => select(b.dataset.part!, { focus: true, from: b }));
   }
   panel.querySelector('[data-part-back]')?.addEventListener('click', () => select(null));
   for (const b of panel.querySelectorAll<HTMLButtonElement>('[data-part-step]')) {
@@ -108,13 +145,29 @@ export function initParts(root: Document = document): void {
     e.preventDefault();
     select(null);
   });
-  // A tap on a part of the model or its label; null for a tap on the board or empty stage.
-  root.addEventListener('bx:part-tap', (e) => select((e as CustomEvent<{ part: string | null }>).detail.part));
+  // A tap on a part of the model or its label; null for a tap on the board or empty stage. A label picked from the
+  // keyboard (or clicked, where that focuses it) is what focus goes back to.
+  root.addEventListener('bx:part-tap', (e) => {
+    const at = root.activeElement;
+    const label = at instanceof HTMLElement && at.matches('.bx-label') && stage.contains(at) ? at : null;
+    select((e as CustomEvent<{ part: string | null }>).detail.part, { from: label });
+  });
+  // The model was lost (src/scripts/stage3d.ts falls back to the drawing): nothing shows the part any more.
+  root.addEventListener('bx:3d-off', () => select(null));
+
+  // A link to a part on the page, or the address edited, picks that part, as a page opened there does (the browser
+  // has jumped to the part's entry in the list: the stage is brought back on screen). A `#part-` the board has not
+  // got, or an empty `#`, lets go; a jump to anything else (a pin's row) leaves the part as it is.
+  window.addEventListener('hashchange', () => {
+    const asked = partOf(location.hash);
+    if (asked === null || !html.classList.contains('bx-3d')) return;
+    select(templates.has(asked) ? asked : null);
+  });
 
   // A page opened at #part-<id> opens on that part. The browser has jumped to the part's entry in the list by then,
   // or does at load: the stage is brought back on screen after that.
-  const asked = location.hash.startsWith(`#${PREFIX}`) ? decodeURIComponent(location.hash.slice(PREFIX.length + 1)) : '';
-  if (html.classList.contains('bx-3d') && templates.has(asked)) {
+  const asked = partOf(location.hash);
+  if (html.classList.contains('bx-3d') && asked && templates.has(asked)) {
     select(asked, { reveal: false });
     if (root.readyState === 'complete') reveal();
     else window.addEventListener('load', () => requestAnimationFrame(reveal), { once: true });

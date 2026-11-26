@@ -87,6 +87,29 @@ test('only the key buttons act as key buttons, whatever <html data-focus> holds'
   await expect(page.locator('html')).not.toHaveAttribute('aria-pressed');
 });
 
+test('on a phone the stage comes right after the name and maker, before the summary and key facts; wider, after them', async ({ page, isMobile }) => {
+  for (const board of ['esp32-devkitc-v4', 'nodemcu-esp8266']) {
+    await page.goto(`/boards/${board}/`);
+    const top = async (sel: string) => (await page.locator(sel).first().boundingBox())!.y;
+    const bottom = async (sel: string) => {
+      const b = (await page.locator(sel).first().boundingBox())!;
+      return b.y + b.height;
+    };
+    const title = board === 'nodemcu-esp8266' ? '.community' : '.maker';
+    const stage = await top('#stage');
+    if (isMobile) {
+      expect(stage, `${board}: under the title block`).toBeGreaterThan(await bottom(title));
+      expect(stage, `${board}: above the summary`).toBeLessThan(await top('.summary'));
+      // Then the summary, the key facts and the two buttons, then Watch out.
+      expect(await top('.summary')).toBeLessThan(await top('.facts'));
+      expect(await bottom('.actions')).toBeLessThan(await top('#watch'));
+      expect(await bottom('#stage')).toBeLessThan(await top('.summary'));
+    } else {
+      expect(stage, board).toBeGreaterThan(await bottom('.actions'));
+    }
+  }
+});
+
 test('Show on board lights only the pins a warning is about and brings the stage into view', async ({ page }) => {
   await page.goto(url);
   await page.locator('.kbtn[data-focus="watch:wifi-analog"]').click();
