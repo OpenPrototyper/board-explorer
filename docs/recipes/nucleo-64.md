@@ -280,3 +280,4 @@ These answer the first pass's recipe gaps and override the text above where they
 8. **5 V tolerance.** Tag `5v-tolerant` from the datasheet's FT column. The logic level and limits stay 3.3 V, and UM1724's "3.3 V compatible" caution goes in a conflict entry and the 3.3 V watch-out.
 9. **Licence.** ST's design files: Open Platform License Agreement (www.st.com/opla); UM1724: www.st.com/epla. Cite and link them; never copy ST's files or drawings into the repository.
 10. **The DS10086 copy is marked preliminary data**: cite it anyway and say so in its linkNote.
+11. **Outline:** the 8-point polygon with the bottom tab (research fact F172), not a rounded rectangle. Mounting-hole x and diameter come from the drill drawing (it matches every Figure 5 dimension). Pad-1 header points come from `table.py` run on a copy of the pick-and-place that keeps Ref X/Y as the position columns. CN10 pin 18 is `do-not-use` (ruling 3 replaces answer 1).
