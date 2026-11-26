@@ -1,0 +1,1048 @@
+{
+  "id": "arduino-uno-r4-wifi",
+  "name": "Arduino UNO R4 WiFi",
+  "maker": "arduino",
+  "families": ["arduino"],
+  "kind": "mcu",
+  "variant": "ABX00087 (schematic V1.1, board files of 30 August 2023)",
+  "summary": "An UNO-shaped board with a 32-bit Renesas RA4M1 chip and 5 V pins, an ESP32-S3 module for Wi-Fi and Bluetooth, and a 12 × 8 LED matrix. One USB-C cable powers it and uploads your code. {datasheet}",
+  "aliases": ["UNO R4 WiFi", "Uno R4 WiFi", "R4 WiFi", "ABX00087", "ABX00087_CN", "ABX00087_IN"],
+  "facts": [
+    { "label": "Renesas RA4M1, 48 MHz", "src": ["datasheet", "tech-specs"] },
+    { "label": "ESP32-S3 for Wi-Fi and Bluetooth", "src": ["datasheet"] },
+    { "label": "5 V logic, 3.3 V on the ESP header and Qwiic", "src": ["datasheet", "pinout"] },
+    { "label": "256 kB flash, 32 kB RAM", "src": ["datasheet"] },
+    { "label": "USB-C", "src": ["datasheet"] },
+    { "label": "12 × 8 LED matrix", "src": ["datasheet"] },
+    { "label": "14 digital, 6 analog pins", "src": ["tech-specs"] }
+  ],
+  "cardFacts": ["5 V logic", "Wi-Fi and Bluetooth", "12 × 8 LED matrix"],
+  "filters": {
+    "logic": "5",
+    "wireless": ["wifi", "bluetooth"],
+    "shape": ["uno-shield"],
+    "core": "Arm Cortex-M4",
+    "armCortex": true,
+    "linux": false
+  },
+  "appearance": { "mask": "#0E7C86", "silk": "#E9EDF5", "pad": "#C3CBD8" },
+  "size": { "x": 68.58, "z": 53.34, "t": 1.61 },
+  "outline": {
+    "type": "polygon",
+    "points": [
+      [-34.29, 25.67], [-34.256, 25.929], [-34.156, 26.17], [-33.997, 26.377], [-33.79, 26.536], [-33.549, 26.636], [-33.29, 26.67], [30.75, 26.67], [31.009, 26.636], [31.25, 26.536], [31.457, 26.377], [31.616, 26.17], [31.716, 25.929], [31.75, 25.67], [31.75, 24.13], [34.29, 21.59], [34.29, -11.176], [31.75, -13.716], [31.75, -25.146], [30.226, -26.67], [-33.29, -26.67], [-33.549, -26.636], [-33.79, -26.536], [-33.997, -26.377], [-34.156, -26.17], [-34.256, -25.929], [-34.29, -25.67]
+    ]
+  },
+  "holes": [
+    { "x": -20.32, "z": 24.13, "d": 3.2 },
+    { "x": 31.75, "z": 19.05, "d": 3.2 },
+    { "x": 31.75, "z": -8.89, "d": 3.2 },
+    { "x": -19.05, "z": -24.13, "d": 3.2 }
+  ],
+  "headers": [
+    {
+      "id": "power",
+      "label": "JANALOG",
+      "title": "Power pins, JANALOG 1 to 8",
+      "axis": "x",
+      "origin": { "x": -6.35, "z": 24.13 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "boot", "name": "BOOT", "type": "I", "category": "control",
+          "functions": ["MD"],
+          "warning": { "level": "careful", "text": "If it is low when the chip comes out of reset, the chip starts its built-in boot mode instead of your sketch. {renesas-ra4m1-manual}" },
+          "note": "Wired to the chip's MD pin, with no pull-up resistor fitted {schematic} {bom}. The ESP32-S3 drives it through the level translator {schematic}.",
+          "sharedWith": ["level-translator"],
+          "src": ["datasheet", "pinout", "schematic", "bom", "pcb-layout", "renesas-ra4m1-manual"]
+        },
+        { "id": "ioref", "name": "IOREF", "type": "P", "category": "control", "note": "The reference for the board's logic voltage. It is wired to 5 V on this board. {datasheet}", "src": ["datasheet", "pinout", "pcb-layout"] },
+        {
+          "id": "reset", "name": "RESET", "type": "I", "category": "control",
+          "warning": { "level": "careful", "text": "The ESP32-S3 also drives this line through the level translator, to restart the main chip when a new sketch arrives. {schematic} {user-manual}" },
+          "note": "Same pin as RESET on the ICSP header. The reset button is wired to it. {schematic}",
+          "sharedWith": ["reset-button", "level-translator"],
+          "src": ["datasheet", "pinout", "schematic", "pcb-layout", "user-manual"]
+        },
+        { "id": "3v3", "name": "+3V3", "type": "P", "category": "power", "note": "3.3 V from the board's regulator, which also powers the ESP32-S3 module and the Qwiic socket. {datasheet} {power-tree}", "sharedWith": ["regulator"], "src": ["datasheet", "pinout", "power-tree", "pcb-layout"] },
+        { "id": "5v", "name": "+5V", "type": "P", "category": "power", "note": "The board's 5 V rail: about 4.7 V on USB power, 5 V from the barrel jack or VIN. {datasheet}", "src": ["datasheet", "pinout", "pcb-layout"] },
+        { "id": "gnd-power-6", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "pinout", "pcb-layout"] },
+        { "id": "gnd-power-7", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "pinout", "pcb-layout"] },
+        {
+          "id": "vin", "name": "VIN", "type": "P", "category": "power",
+          "note": "Takes 6 to 24 V. It is joined to the barrel jack before the board's reverse-polarity diode. {datasheet} {schematic}",
+          "sharedWith": ["barrel-jack", "diode-vin"],
+          "src": ["datasheet", "pinout", "schematic", "pcb-layout"]
+        }
+      ]
+    },
+    {
+      "id": "analog",
+      "label": "JANALOG",
+      "title": "Analog in, JANALOG 9 to 14",
+      "axis": "x",
+      "origin": { "x": 16.51, "z": 24.13 },
+      "pitch": 2.54,
+      "step": 1,
+      "firstNumber": 9,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "a0", "name": "A0", "code": "A0", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "dac" }],
+          "functions": ["P014", "AN009", "DA0"],
+          "note": "`analogWrite(A0, value)` drives the 12-bit DAC here, a real voltage rather than PWM {core-analog-cpp} {datasheet}. Also digital pin 14. {pins-arduino-h}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "core-analog-cpp", "pcb-layout"]
+        },
+        {
+          "id": "a1", "name": "A1", "code": "A1", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "interrupt", "limited": true }],
+          "functions": ["P000", "AN000", "AMP0+", "IRQ6"],
+          "note": "The op-amp's + input. {datasheet} Also digital pin 15. {pins-arduino-h}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "pcb-layout"]
+        },
+        {
+          "id": "a2", "name": "A2", "code": "A2", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "interrupt", "limited": true }],
+          "functions": ["P001", "AN001", "AMP0-", "IRQ7"],
+          "note": "The op-amp's − input. {datasheet} Also digital pin 16. {pins-arduino-h}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "pcb-layout"]
+        },
+        {
+          "id": "a3", "name": "A3", "code": "A3", "type": "I/O", "category": "analog",
+          "tags": [{ "id": "interrupt", "limited": true }],
+          "functions": ["P002", "AN002", "AMP0O", "IRQ2"],
+          "note": "The op-amp's output. {datasheet} Also digital pin 17. {pins-arduino-h}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "pcb-layout"]
+        },
+        {
+          "id": "a4", "name": "A4", "code": "A4", "type": "I/O", "category": "analog",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P101", "AN021", "IIC_SDA1", "SCI_TXD0", "IRQ1", "CMPREF0", "GTIOC5A"],
+          "warning": { "level": "careful", "text": "A4 and SDA are one pin on the main I2C bus, so do not use it as an analog input while that bus is in use. {datasheet}" },
+          "note": "Same pin as SDA. Also digital pin 18. {pins-arduino-h}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "pcb-layout"]
+        },
+        {
+          "id": "a5", "name": "A5", "code": "A5", "type": "I/O", "category": "analog",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P100", "AN022", "IIC_SCL1", "SCI_RXD0", "IRQ2", "CMPIN0", "GTIOC5B"],
+          "warning": { "level": "careful", "text": "A5 and SCL are one pin on the main I2C bus, so do not use it as an analog input while that bus is in use. {datasheet}" },
+          "note": "Same pin as SCL. Also digital pin 19. {pins-arduino-h}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "pcb-layout"]
+        }
+      ]
+    },
+    {
+      "id": "digital-low",
+      "label": "JDIGITAL",
+      "title": "Digital 0 to 7, JDIGITAL 1 to 8",
+      "axis": "x",
+      "origin": { "x": 29.21, "z": -24.13 },
+      "pitch": 2.54,
+      "step": -1,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "d0", "name": "D0", "printed": "D0/RX", "code": "0", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "RX", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P301", "SCI_RXD2", "SCI_SCL2", "IRQ6", "GTIOC4B"],
+          "note": "`Serial1` in code. `Serial` goes to USB, not to this pin. {core-arduino-h} {user-manual}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "core-arduino-h", "core-serialobj2", "user-manual", "pinmux-inc", "pcb-layout"]
+        },
+        {
+          "id": "d1", "name": "D1", "printed": "D1/TX", "code": "1", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TX", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P302", "SCI_TXD2", "SCI_SDA2", "IRQ5", "GTIOC4A"],
+          "note": "`Serial1` in code. `Serial` goes to USB, not to this pin. {core-arduino-h} {user-manual}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "core-arduino-h", "core-serialobj2", "user-manual", "pinmux-inc", "pcb-layout"]
+        },
+        {
+          "id": "d2", "name": "D2", "code": "2", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt" }],
+          "functions": ["P104", "IRQ1", "GTIOC1B"],
+          "src": ["datasheet", "pinout", "variant-cpp", "pinmux-inc", "ref-attachinterrupt", "pcb-layout"]
+        },
+        {
+          "id": "d3", "name": "D3", "code": "3", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }, { "id": "interrupt" }],
+          "functions": ["P105", "IRQ0", "GTIOC1A"],
+          "src": ["datasheet", "pinout", "variant-cpp", "pinmux-inc", "ref-analogwrite", "ref-attachinterrupt", "pcb-layout"]
+        },
+        {
+          "id": "d4", "name": "D4", "code": "4", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["P106", "GTIOC0B"],
+          "src": ["datasheet", "pinout", "variant-cpp", "pinmux-inc", "pcb-layout"]
+        },
+        {
+          "id": "d5", "name": "D5", "code": "5", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["P107", "GTIOC0A"],
+          "src": ["datasheet", "pinout", "variant-cpp", "pinmux-inc", "ref-analogwrite", "pcb-layout"]
+        },
+        {
+          "id": "d6", "name": "D6", "code": "6", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }, { "id": "interrupt", "limited": true }],
+          "functions": ["P111", "IRQ4", "GTIOC3A"],
+          "src": ["datasheet", "pinout", "variant-cpp", "pinmux-inc", "ref-analogwrite", "pcb-layout"]
+        },
+        {
+          "id": "d7", "name": "D7", "code": "7", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["P112", "GTIOC3B"],
+          "src": ["datasheet", "pinout", "variant-cpp", "pinmux-inc", "pcb-layout"]
+        }
+      ]
+    },
+    {
+      "id": "digital-high",
+      "label": "JDIGITAL",
+      "title": "Digital 8 to 13, AREF and I2C, JDIGITAL 9 to 18",
+      "axis": "x",
+      "origin": { "x": 7.366, "z": -24.13 },
+      "pitch": 2.54,
+      "step": -1,
+      "firstNumber": 9,
+      "style": "female-up",
+      "pins": [
+        {
+          "id": "d8", "name": "D8", "code": "8", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P304", "IRQ9", "GTIOC7A"],
+          "src": ["datasheet", "pinout", "variant-cpp", "pinmux-inc", "pcb-layout"]
+        },
+        {
+          "id": "d9", "name": "D9", "code": "9", "type": "I/O", "category": "digital",
+          "tags": [{ "id": "pwm" }],
+          "functions": ["P303", "GTIOC7B"],
+          "src": ["datasheet", "pinout", "variant-cpp", "pinmux-inc", "ref-analogwrite", "pcb-layout"]
+        },
+        {
+          "id": "d10", "name": "D10", "code": "10", "type": "I/O", "category": "digital",
+          "buses": [
+            { "bus": "spi", "role": "Chip select", "signal": "CS", "default": true },
+            { "bus": "can", "role": "Transmit", "signal": "CAN TX", "default": true }
+          ],
+          "tags": [{ "id": "pwm" }],
+          "functions": ["P103", "CSLA0", "CTX0", "AN019", "CMPREF1", "GTIOC2A"],
+          "note": "CAN needs an outside transceiver chip. {user-manual}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "ref-analogwrite", "user-manual", "pcb-layout"]
+        },
+        {
+          "id": "d11", "name": "D11", "code": "11", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "COPI", "default": true }],
+          "tags": [{ "id": "pwm" }, { "id": "interrupt", "limited": true }],
+          "functions": ["P411", "COPIA", "IRQ4", "GTIOC6A"],
+          "note": "Same pin as COPI on the ICSP header. {schematic}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "ref-analogwrite", "schematic", "pcb-layout"]
+        },
+        {
+          "id": "d12", "name": "D12", "code": "12", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "CIPO", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P410", "CIPOA", "IRQ5", "GTIOC6B"],
+          "note": "Same pin as CIPO on the ICSP header. {schematic}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "schematic", "pcb-layout"]
+        },
+        {
+          "id": "d13", "name": "D13", "code": "13", "type": "I/O", "category": "digital",
+          "buses": [
+            { "bus": "spi", "role": "Clock", "signal": "SCK", "default": true },
+            { "bus": "can", "role": "Receive", "signal": "CAN RX", "default": true }
+          ],
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["P102", "RSPCKA", "CRX0", "AN020/ADTRG0", "CMPIN1", "GTIOC2B"],
+          "warning": { "level": "careful", "text": "Switches the built-in LED through a transistor, and a 100 kΩ resistor on the board pulls it to GND {schematic}. The core drives it low before your sketch starts {variant-cpp} {core-main-cpp}." },
+          "note": "`LED_BUILTIN` in code {pins-arduino-h}. Same pin as SCK on the ICSP header. {schematic}",
+          "sharedWith": ["led-builtin"],
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "core-main-cpp", "pinmux-inc", "schematic", "pcb-layout"]
+        },
+        { "id": "gnd-digital", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "pinout", "pcb-layout"] },
+        {
+          "id": "aref", "name": "AREF", "type": "I", "category": "control",
+          "warning": { "level": "careful", "text": "Tied to 5 V through a 5.1 kΩ resistor on the board, so a reference voltage you connect here also meets that resistor. {schematic}" },
+          "note": "The reference voltage for analog readings {datasheet}. It reaches the chip's VREFH0 input through a ferrite bead {schematic}.",
+          "src": ["datasheet", "pinout", "schematic", "pcb-layout"]
+        },
+        {
+          "id": "sda", "name": "SDA", "printed": "D18/SDA", "code": "A4", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P101", "AN021", "IIC_SDA1", "SCI_TXD0", "IRQ1", "CMPREF0", "GTIOC5A"],
+          "warning": { "level": "careful", "text": "SDA and A4 are one pin on the main I2C bus, so A4 cannot be an analog input while that bus is in use. {datasheet}" },
+          "note": "Same pin as A4. The board fits no pull-up resistors on it. {schematic} {user-manual}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "schematic", "user-manual", "pcb-layout"]
+        },
+        {
+          "id": "scl", "name": "SCL", "printed": "D19/SCL", "code": "A5", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P100", "AN022", "IIC_SCL1", "SCI_RXD0", "IRQ2", "CMPIN0", "GTIOC5B"],
+          "warning": { "level": "careful", "text": "SCL and A5 are one pin on the main I2C bus, so A5 cannot be an analog input while that bus is in use. {datasheet}" },
+          "note": "Same pin as A5. The board fits no pull-up resistors on it. {schematic} {user-manual}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "pinmux-inc", "schematic", "user-manual", "pcb-layout"]
+        }
+      ]
+    },
+    {
+      "id": "icsp",
+      "label": "J3",
+      "title": "ICSP header: SPI, RESET and 5 V",
+      "axis": "z",
+      "origin": { "x": 29.337, "z": -3.81 },
+      "pitch": 2.54,
+      "step": 1,
+      "rows": 2,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {
+          "id": "icsp-cipo", "name": "CIPO", "code": "12", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Data in", "signal": "CIPO", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }, { "id": "interrupt", "limited": true }],
+          "functions": ["P410", "CIPOA", "IRQ5", "GTIOC6B"],
+          "note": "Same pin as D12. {schematic}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "pinmux-inc", "schematic", "pcb-layout"]
+        },
+        { "id": "icsp-5v", "name": "+5V", "type": "P", "category": "power", "note": "The board's 5 V rail, the same as the +5V pin. {pcb-layout}", "src": ["datasheet", "pinout", "pcb-layout"] },
+        {
+          "id": "icsp-sck", "name": "SCK", "code": "13", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Clock", "signal": "SCK", "default": true }],
+          "tags": [{ "id": "pwm", "limited": true }],
+          "functions": ["P102", "RSPCKA", "CRX0", "AN020/ADTRG0", "CMPIN1", "GTIOC2B"],
+          "warning": { "level": "careful", "text": "Switches the built-in LED through a transistor, and a 100 kΩ resistor on the board pulls it to GND {schematic}. The core drives it low before your sketch starts {variant-cpp} {core-main-cpp}." },
+          "note": "Same pin as D13. {schematic}",
+          "sharedWith": ["led-builtin"],
+          "src": ["datasheet", "pinout", "pins-arduino-h", "variant-cpp", "core-main-cpp", "pinmux-inc", "schematic", "pcb-layout"]
+        },
+        {
+          "id": "icsp-copi", "name": "COPI", "code": "11", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "spi", "role": "Data out", "signal": "COPI", "default": true }],
+          "tags": [{ "id": "pwm" }, { "id": "interrupt", "limited": true }],
+          "functions": ["P411", "COPIA", "IRQ4", "GTIOC6A"],
+          "note": "Same pin as D11. {schematic}",
+          "src": ["datasheet", "pinout", "pins-arduino-h", "pinmux-inc", "ref-analogwrite", "schematic", "pcb-layout"]
+        },
+        {
+          "id": "icsp-reset", "name": "RESET", "type": "I", "category": "control",
+          "warning": { "level": "careful", "text": "The ESP32-S3 also drives this line through the level translator, to restart the main chip when a new sketch arrives. {schematic} {user-manual}" },
+          "note": "Same pin as RESET on the power header. {pcb-layout}",
+          "sharedWith": ["reset-button", "level-translator"],
+          "src": ["datasheet", "pinout", "schematic", "pcb-layout", "user-manual"]
+        },
+        { "id": "icsp-gnd", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "pinout", "pcb-layout"] }
+      ]
+    },
+    {
+      "id": "esp",
+      "label": "J6",
+      "title": "ESP32-S3 header, 3.3 V signals",
+      "axis": "x",
+      "origin": { "x": -12.954, "z": -16.564 },
+      "pitch": 2.54,
+      "step": -1,
+      "rows": 2,
+      "rowStep": 1,
+      "order": "zigzag",
+      "style": "male-up",
+      "pins": [
+        {
+          "id": "esp-io42", "name": "GPIO42", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "debug", "role": "Debug", "signal": "MTMS" }],
+          "functions": ["ESP_IO42", "MTMS"],
+          "warning": { "level": "careful", "text": "3.3 V only. 5 V here can damage the ESP32-S3, which is not 5 V tolerant. {pinout} {datasheet}" },
+          "note": "A pin of the ESP32-S3 module, used for debugging. {datasheet}",
+          "sharedWith": ["esp32"],
+          "src": ["datasheet", "pinout", "schematic", "pcb-layout"]
+        },
+        {
+          "id": "esp-io41", "name": "GPIO41", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "debug", "role": "Debug", "signal": "MTDI" }],
+          "functions": ["ESP_IO41", "MTDI"],
+          "warning": { "level": "careful", "text": "3.3 V only. 5 V here can damage the ESP32-S3, which is not 5 V tolerant. {pinout} {datasheet}" },
+          "note": "A pin of the ESP32-S3 module, used for debugging. {datasheet}",
+          "sharedWith": ["esp32"],
+          "src": ["datasheet", "pinout", "schematic", "pcb-layout"]
+        },
+        {
+          "id": "esp-io43", "name": "GPIO43", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Transmit", "signal": "TXD0" }],
+          "functions": ["ESP_TXD0", "TXD0", "U0TXD"],
+          "warning": { "level": "careful", "text": "3.3 V only. 5 V here can damage the ESP32-S3, which is not 5 V tolerant. {pinout} {datasheet}" },
+          "note": "The ESP32-S3's serial output {datasheet}. It also carries `Serial` to the main chip and drives the RX LED. {schematic} {variant-cpp} {core-arduino-h}",
+          "sharedWith": ["esp32", "level-translator", "led-rx"],
+          "src": ["datasheet", "pinout", "schematic", "variant-cpp", "core-arduino-h", "pcb-layout"]
+        },
+        {
+          "id": "esp-io0", "name": "GPIO0", "type": "I/O", "category": "digital",
+          "functions": ["ESP_DOWNLOAD", "DOWNLOAD"],
+          "warning": { "level": "careful", "text": "3.3 V only {pinout}. Held low while the board resets, it starts the ESP32-S3's own bootloader instead of its firmware. {user-manual} {esp32-s3-mini-1-datasheet}" },
+          "note": "Reprogramming the ESP32-S3 this way replaces the firmware that links it to the main chip. {user-manual}",
+          "sharedWith": ["esp32"],
+          "src": ["datasheet", "pinout", "schematic", "user-manual", "esp32-s3-mini-1-datasheet", "pcb-layout"]
+        },
+        {
+          "id": "esp-io44", "name": "GPIO44", "type": "I/O", "category": "digital",
+          "buses": [{ "bus": "serial", "role": "Receive", "signal": "RXD0" }],
+          "functions": ["ESP_RXD0", "RXD0", "U0RXD"],
+          "warning": { "level": "careful", "text": "3.3 V only. 5 V here can damage the ESP32-S3, which is not 5 V tolerant. {pinout} {datasheet}" },
+          "note": "The ESP32-S3's serial input {datasheet}. It also receives `Serial` from the main chip. {schematic} {variant-cpp} {core-arduino-h}",
+          "sharedWith": ["esp32", "level-translator"],
+          "src": ["datasheet", "pinout", "schematic", "variant-cpp", "core-arduino-h", "pcb-layout"]
+        },
+        { "id": "esp-gnd", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "pinout", "pcb-layout"] }
+      ]
+    },
+    {
+      "id": "joff",
+      "label": "JOFF",
+      "title": "OFF and VRTC header",
+      "axis": "x",
+      "origin": { "x": -16.51, "z": 24.13 },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-up",
+      "pins": [
+        {
+          "id": "off", "name": "OFF", "type": "I", "category": "control",
+          "warning": { "level": "careful", "text": "It turns the board off only when the board runs from VIN or the barrel jack. On USB power it does nothing. {vrtc-off-tutorial} {schematic}" },
+          "note": "Connect it to GND to switch off the board's 5 V buck converter. {vrtc-off-tutorial} {schematic}",
+          "sharedWith": ["buck-converter"],
+          "src": ["datasheet", "pinout", "schematic", "vrtc-off-tutorial", "pcb-layout"]
+        },
+        { "id": "gnd-joff", "name": "GND", "type": "G", "category": "ground", "src": ["datasheet", "pinout", "schematic", "pcb-layout"] },
+        {
+          "id": "vrtc", "name": "VRTC", "type": "P", "category": "power",
+          "functions": ["VBATT"],
+          "warning": { "level": "careful", "text": "Takes 1.6 to 3.3 V, not the board's 5 V. {vrtc-off-tutorial}" },
+          "note": "Keeps the main chip's real-time clock running while the main supply is off {vrtc-off-tutorial}. It goes to the chip's VBATT pin. {schematic}",
+          "src": ["datasheet", "pinout", "schematic", "vrtc-off-tutorial", "pcb-layout"]
+        }
+      ]
+    },
+    {
+      "id": "qwiic",
+      "label": "J2",
+      "title": "Qwiic socket, I2C at 3.3 V",
+      "axis": "z",
+      "origin": { "x": 29.192, "z": 13.824 },
+      "pitch": 1,
+      "step": -1,
+      "style": "socket",
+      "pins": [
+        { "id": "qwiic-gnd", "name": "GND", "type": "G", "category": "ground", "src": ["pinout", "schematic", "pcb-layout"] },
+        {
+          "id": "qwiic-vcc", "name": "VCC", "printed": "+3.3V", "type": "P", "category": "power",
+          "warning": { "level": "careful", "text": "Gives 3.3 V. Connect only modules that work at 3.3 V. {pinout} {datasheet}" },
+          "note": "Fed from the board's 3.3 V rail through a 500 mA resettable fuse. {schematic} {bom}",
+          "src": ["datasheet", "pinout", "schematic", "bom", "pcb-layout"]
+        },
+        {
+          "id": "qwiic-sda", "name": "SDA", "printed": "IIC0_SDA", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Data", "signal": "SDA", "default": true }],
+          "functions": ["IIC0_SDA", "P401"],
+          "warning": { "level": "careful", "text": "3.3 V only. 5 V parts on this socket can damage the board. {pinout}" },
+          "note": "Use `Wire1` in code {datasheet}. It reaches the main chip's P401 through a level shifter. {schematic}",
+          "src": ["datasheet", "pinout", "schematic", "pins-arduino-h", "pcb-layout"]
+        },
+        {
+          "id": "qwiic-scl", "name": "SCL", "printed": "IIC0_SCL", "type": "I/O", "category": "bus",
+          "buses": [{ "bus": "i2c", "role": "Clock", "signal": "SCL", "default": true }],
+          "functions": ["IIC0_SCL", "P400"],
+          "warning": { "level": "careful", "text": "3.3 V only. 5 V parts on this socket can damage the board. {pinout}" },
+          "note": "Use `Wire1` in code {datasheet}. It reaches the main chip's P400 through a level shifter. {schematic}",
+          "src": ["datasheet", "pinout", "schematic", "pins-arduino-h", "pcb-layout"]
+        }
+      ]
+    }
+  ],
+  "tagFootnote": "PWM* and Interrupt*: the core can do this on the pin {pinmux-inc}, but Arduino's references list only pins 3, 5, 6, 9, 10 and 11 for PWM {ref-analogwrite} and pins 2 and 3 for interrupts {ref-attachinterrupt}. Arduino says the other PWM pins may interfere with other functions of the board {user-manual}, and some of these pins share one timer output or one interrupt channel with another pin {pinout}.",
+  "pinIntro": "Pins are listed header by header and numbered as Arduino's board file numbers its pads, so the digital header counts from D0 {pcb-layout}. The number in code is what a sketch on the main chip types, such as `13` or `A0` {pins-arduino-h}. Serial1, I2C, SPI and CAN pins are the core's defaults {pins-arduino-h}. PWM and interrupt tags follow the core's pin table {pinmux-inc}. The ESP header reaches the ESP32-S3 module directly {datasheet}, so its pins carry the module's GPIO names from Arduino's pinout {pinout} and have no number in a sketch for the main chip {variant-cpp}. Arduino's documents say CIPO and COPI for the SPI lines the code calls MISO and MOSI {pinout} {pins-arduino-h}.",
+  "watchOuts": [
+    {
+      "id": "esp-3v3",
+      "title": "The ESP header and the Qwiic socket are 3.3 V only",
+      "text": "The main chip and the shield headers work at 5 V, the ESP32-S3 module at 3.3 V {datasheet}. The ESP header and the Qwiic socket carry 3.3 V signals, and 5 V there can damage the ESP32-S3, which is not 5 V tolerant, or the board {pinout} {datasheet}. The two chips talk to each other through a level translator, U4 {datasheet}.",
+      "badge": "careful",
+      "pins": ["esp-io42", "esp-io41", "esp-io43", "esp-io0", "esp-io44", "qwiic-vcc", "qwiic-sda", "qwiic-scl"]
+    },
+    {
+      "id": "signals-5v",
+      "title": "Shield header signals are 5 V",
+      "text": "The pins on the shield headers work at 5 V {datasheet}. Renesas, the main chip's maker, allows at most 0.3 V above the chip's supply on a signal pin, and going past its limits can damage the chip for good {renesas-ra4m1-datasheet}. On USB power that supply is about 4.7 V {datasheet}. Do not feed signals or pull-up resistors into the pins while the board has no power, for example from a module with its own supply {renesas-ra4m1-datasheet}.",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "pin-current",
+      "title": "Each pin gives only a few milliamps",
+      "text": "Renesas allows 4 mA in or out of a pin at the chip's low drive setting {renesas-ra4m1-datasheet}. Arduino rates each pin at 8 mA {tech-specs} {datasheet}, and this page uses the lower figure. Renesas allows 60 mA for all pins together {renesas-ra4m1-datasheet}. Never connect anything that draws more straight to a pin, and give servo motors their own supply {datasheet}.",
+      "badge": "careful",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-in",
+      "title": "Power it through USB-C, the barrel jack or VIN",
+      "text": "Do not feed the USB-C socket more than 5 V {datasheet}. The barrel jack and VIN take 6 to 24 V, and the board's buck converter turns that into 5 V {datasheet}. A diode blocks a supply connected the wrong way round at the jack or VIN {schematic}. On USB power the board runs at about 4.7 V, because USB power passes through a diode {datasheet}. The +5V pin can give up to 1.2 A on VIN power and up to 2 A on USB power, but never power servo motors from it {user-manual}.",
+      "badge": "power",
+      "pins": ["vin", "5v"]
+    },
+    {
+      "id": "boot-pin",
+      "title": "BOOT, the first power pin, must not be held low",
+      "text": "Pin 1 of the power header is BOOT, wired to the main chip's MD pin {datasheet} {schematic}. If it is low when the chip comes out of reset, the chip starts its built-in boot mode instead of your sketch {renesas-ra4m1-manual}. No pull-up resistor is fitted on it, and the ESP32-S3 drives it through the level translator {schematic} {bom}. Leave it unconnected unless you mean to use that mode.",
+      "badge": "careful",
+      "pins": ["boot"]
+    },
+    {
+      "id": "serial-usb",
+      "title": "Serial goes to USB through the ESP32-S3, pins 0 and 1 are Serial1",
+      "text": "`Serial` reaches your computer through the ESP32-S3, which passes it on to the USB-C socket {core-arduino-h} {boards-txt} {user-manual}. To use pins 0 and 1, write `Serial1` {pins-arduino-h} {core-serialobj2} {user-manual}.",
+      "badge": "bus",
+      "pins": ["d0", "d1"]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Voltage on a shield header signal pin",
+        "min": "−0.3",
+        "max": "VCC + 0.3",
+        "unit": "V",
+        "src": ["renesas-ra4m1-datasheet"],
+        "note": "VCC is the main chip's supply: about 4.7 V on USB power, 5 V from the barrel jack or VIN {datasheet}. On A0 to A3 the limit is the chip's analog supply, AVCC0, plus 0.3 V {renesas-ra4m1-datasheet}."
+      },
+      { "parameter": "Main chip supply voltage, VCC", "min": "−0.5", "max": "6.5", "unit": "V", "src": ["renesas-ra4m1-datasheet"], "note": "The chip's own rating, not a rating for the board. {renesas-ra4m1-datasheet}" },
+      { "parameter": "ESP32-S3 module supply voltage", "min": "−0.3", "max": "3.6", "unit": "V", "src": ["esp32-s3-mini-1-datasheet"], "note": "The module's own rating. The board feeds it 3.3 V from its regulator. {datasheet}" },
+      { "parameter": "Voltage at the VRTC pin", "min": "−0.5", "max": "6.5", "unit": "V", "src": ["renesas-ra4m1-datasheet"], "note": "Renesas's rating for the chip's VBATT pin, which VRTC reaches {renesas-ra4m1-datasheet} {schematic}. Arduino says to use 1.6 to 3.3 V {vrtc-off-tutorial}." },
+      { "parameter": "Voltage at VIN or the barrel jack", "unit": "V", "src": ["datasheet"], "note": "Not specified by Arduino. Its recommended range is 6 to 24 V. {datasheet}" }
+    ],
+    "recommended": [
+      { "parameter": "Supply at VIN or the barrel jack", "min": "6", "typ": "7", "max": "24", "unit": "V", "src": ["datasheet", "tech-specs"] },
+      { "parameter": "Supply at the USB-C socket", "min": "4.8", "max": "5", "unit": "V", "src": ["datasheet"], "note": "The datasheet's table gives 5.5 V at most, but its USB section says not to go above 5 V, so this page uses 5 V. {datasheet}" },
+      { "parameter": "Signal level, shield headers", "typ": "5", "unit": "V", "src": ["datasheet", "tech-specs"] },
+      { "parameter": "Signal level, ESP header and Qwiic socket", "typ": "3.3", "unit": "V", "src": ["datasheet", "pinout"] },
+      { "parameter": "High input level at an ESP header pin", "max": "VDD + 0.3", "unit": "V", "src": ["esp32-s3-mini-1-datasheet"], "note": "VDD is the module's 3.3 V supply. Espressif's DC characteristics. {esp32-s3-mini-1-datasheet}" },
+      { "parameter": "Voltage at the VRTC pin", "min": "1.6", "max": "3.3", "unit": "V", "src": ["vrtc-off-tutorial"], "note": "Arduino's user manual and Renesas give 3.6 V at most. This page uses the lower figure. {user-manual} {renesas-ra4m1-datasheet}" },
+      { "parameter": "Operating temperature", "min": "−40", "typ": "25", "max": "85", "unit": "°C", "src": ["datasheet"] }
+    ],
+    "drive": [
+      { "parameter": "Current per shield header pin", "max": "4", "unit": "mA", "src": ["renesas-ra4m1-datasheet"], "note": "Renesas allows 4 mA in or out of a pin at the chip's low drive setting. At its middle setting D11, D12 and A0 to A3 allow 8 mA, and the other pins 8 mA in but still 4 mA out {renesas-ra4m1-datasheet}. Arduino rates each pin at 8 mA {tech-specs} {datasheet}. This page uses the lower figure." },
+      { "parameter": "Current through all signal pins together", "max": "60", "unit": "mA", "src": ["renesas-ra4m1-datasheet"], "note": "Renesas's figure for the chip. Arduino gives no total for this board." },
+      { "parameter": "Current through A0 to A3 together", "max": "30", "unit": "mA", "src": ["renesas-ra4m1-datasheet", "variant-cpp", "datasheet"], "note": "Renesas allows 30 mA in total on its ports P000 to P008 and P010 to P015 {renesas-ra4m1-datasheet}. A0 to A3 are P014, P000, P001 and P002 {variant-cpp}, and the LED matrix uses six more ports of that group, P003, P004, P011, P012, P013 and P015 {datasheet}." },
+      { "parameter": "Current from the +5V pin, on VIN or barrel-jack power", "max": "1.2", "unit": "A", "src": ["user-manual"], "note": "Shared with the rest of the board. {user-manual}" },
+      { "parameter": "Current from the +5V pin, on USB power", "max": "2", "unit": "A", "src": ["user-manual"] },
+      { "parameter": "Current from the +3V3 pin", "unit": "mA", "src": ["datasheet", "bom", "power-tree"], "note": "Not specified by Arduino. The pin is fed by the SGM2205 regulator, rated 800 mA {bom}, which also powers the ESP32-S3 module and the Qwiic socket {datasheet} {power-tree}. That is a rating for the regulator, not a figure Arduino gives for the pin." },
+      { "parameter": "Current from the Qwiic socket's 3.3 V pin", "unit": "mA", "src": ["schematic", "bom"], "note": "Not specified by Arduino. It is fed from the 3.3 V rail through a 500 mA resettable fuse, F1. {schematic} {bom}" },
+      { "parameter": "Current per ESP header pin", "unit": "mA", "src": ["datasheet", "pinout"], "note": "Not specified by Arduino." }
+    ],
+    "driveNote": "Arduino rates each shield header pin at 8 mA {tech-specs} {datasheet}. Renesas, the main chip's maker, allows 4 mA at the chip's low drive setting {renesas-ra4m1-datasheet}, so this page uses 4 mA.",
+    "note": "Power the board through USB-C, the barrel jack or the VIN pin. {datasheet}"
+  },
+  "features": [
+    "Renesas RA4M1: a 32-bit Arm Cortex-M4 with a floating point unit, at 48 MHz {datasheet}",
+    "256 kB flash, 32 kB SRAM and 8 kB data flash used as EEPROM {datasheet}",
+    "ESP32-S3-MINI-1 module for Wi-Fi 4 at 2.4 GHz and Bluetooth 5, which share one antenna and cannot be used at the same time {datasheet} {user-manual}",
+    "14 digital pins and 6 analog inputs {tech-specs}",
+    "Analog inputs read 10 bits by default and up to 14 bits, against 5 V or a built-in reference of about 1.43 V {user-manual} {pins-arduino-h} {core-analog-cpp}",
+    "PWM at 490 Hz on pins 3, 5, 6, 9, 10 and 11, Arduino's supported list {ref-analogwrite}",
+    "A 12-bit DAC on A0 and an op-amp on A1 to A3 {datasheet}",
+    "One UART on pins 0 and 1, one SPI bus, I2C on SDA and SCL, a second I2C bus on the Qwiic socket, and one CAN bus on pins 10 and 13, which needs an outside transceiver {datasheet} {pins-arduino-h} {user-manual}",
+    "12 × 8 matrix of red LEDs {datasheet}",
+    "USB-C for power, uploads and serial messages {datasheet}",
+    "Barrel jack and VIN pin for 6 to 24 V, turned into 5 V by an ISL854102 buck converter {datasheet} {bom}",
+    "2 × 3 ICSP header, 2 × 3 ESP32-S3 header and a 3-pin OFF and VRTC header {datasheet} {bom}",
+    "Reset button, a green power LED, and yellow TX, RX and built-in LEDs {datasheet} {schematic}",
+    "Circuit board 68.58 × 53.34 mm with four 3.2 mm mounting holes {mechanical-drawing} {gerber-drill}"
+  ],
+  "parts": [
+    {
+      "id": "mcu",
+      "name": "Microcontroller",
+      "partNumber": "R7FA4M1AB3CFM#AA0",
+      "summary": "The Renesas RA4M1 chip that runs your sketch: a 32-bit Arm Cortex-M4 at 48 MHz. {datasheet}",
+      "body": [
+        "It keeps your sketch in 256 kB of flash and works in 32 kB of RAM, with 8 kB of data flash that acts as EEPROM {datasheet}. It runs at 5 V, so its pins on the shield headers are 5 V pins {datasheet}.",
+        "It also drives the LED matrix on eleven of its pins that reach no header {datasheet} {variant-cpp}. Its real-time clock can keep running from the VRTC pin while the main supply is off {vrtc-off-tutorial}."
+      ],
+      "facts": [
+        ["Designator", "U1 {datasheet}"],
+        ["Part number", "Renesas R7FA4M1AB3CFM#AA0 {bom}"],
+        ["Core", "Arm Cortex-M4 with a floating point unit, 48 MHz {datasheet}"],
+        ["Package", "64-pin LQFP, 10 × 10 mm {bom}"]
+      ],
+      "shapes": [{ "kind": "chip-leaded", "x": 18.46, "z": -9.183, "w": 12.2, "d": 12.2, "h": 1.65, "rot": 90, "label": "RA4M1" }],
+      "src": ["datasheet", "bom", "variant-cpp", "vrtc-off-tutorial", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "esp32",
+      "name": "ESP32-S3 module",
+      "partNumber": "ESP32-S3-MINI-1-N8",
+      "summary": "The radio module that gives the board Wi-Fi and Bluetooth. By default it also links the USB-C socket to the main chip. {datasheet} {user-manual}",
+      "body": [
+        "It is a small board of its own with an ESP32-S3 chip and 8 MB of flash under its metal can {bom} {esp32-s3-mini-1-datasheet} {step-model}. The bare end toward the USB socket carries its printed antenna {bom} {step-model}. Wi-Fi and Bluetooth share that antenna, so they cannot be used at the same time {user-manual}.",
+        "It works at 3.3 V and talks to the main chip through the level translator {datasheet}. It passes `Serial` between USB and the main chip, and restarts the main chip when a new sketch arrives {user-manual}.",
+        "Its own pins reach the ESP header, J6 {datasheet}. Programming it directly replaces the firmware that links it to the main chip {user-manual}."
+      ],
+      "facts": [
+        ["Designator", "M1 {datasheet}"],
+        ["Part number", "Espressif ESP32-S3-MINI-1-N8 {bom}"],
+        ["Processor", "Xtensa dual-core 32-bit LX7, up to 240 MHz {datasheet} {tech-specs}"],
+        ["Radio", "Wi-Fi 4 (802.11 b/g/n) at 2.4 GHz and Bluetooth 5 {datasheet}"],
+        ["Memory", "8 MB flash, no PSRAM {esp32-s3-mini-1-datasheet}"],
+        ["Size", "15.4 × 20.5 × 2.4 mm {bom}"]
+      ],
+      "pins": ["esp-io42", "esp-io41", "esp-io43", "esp-io0", "esp-io44"],
+      "shapes": [
+        { "kind": "module", "x": -23.715, "z": 5.17, "w": 20.65, "d": 15.55, "h": 0.85, "rot": 180 },
+        { "kind": "can", "x": -20.665, "z": 5.17, "w": 13.55, "d": 14.15, "h": 2.5, "label": "ESP32-S3" }
+      ],
+      "src": ["datasheet", "bom", "esp32-s3-mini-1-datasheet", "user-manual", "tech-specs", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "led-matrix",
+      "name": "LED matrix",
+      "partNumber": "XHY-STB0603SR",
+      "summary": "96 red LEDs in a grid of 12 by 8. {datasheet} {bom}",
+      "body": [
+        "Eleven of the main chip's pins drive all 96 by charlieplexing, a way of lighting many LEDs from a few pins: P003, P004, P011, P012, P013, P015, P204, P205, P206, P212 and P213 {datasheet}. Each of these lines passes a 330 Ω resistor {schematic}. In code they are pins 28 to 38, and none of them reaches a header {variant-cpp}.",
+        "Arduino's pinout numbers the LEDs 1 to 96 in rows of twelve, starting at the corner nearest the USB socket and the digital header {pinout}."
+      ],
+      "facts": [
+        ["Designators", "1 to 96, U_LEDMATRIX in the datasheet's part list {datasheet} {bom}"],
+        ["LEDs", "Red, 0603 size, 1.6 × 0.8 mm {bom}"],
+        ["Pins", "Eleven RA4M1 pins, charlieplexed {datasheet}"]
+      ],
+      "shapes": [
+        { "kind": "led", "x": 0.122, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 2.222, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 4.322, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 6.422, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 8.522, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 10.622, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 12.722, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 14.822, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 16.922, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 19.022, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 21.122, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 23.222, "z": 0.14, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 0.122, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 2.222, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 4.322, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 6.422, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 8.522, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 10.622, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 12.722, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 14.822, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 16.922, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 19.022, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 21.122, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 23.222, "z": 2.24, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 0.122, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 2.222, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 4.322, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 6.422, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 8.522, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 10.622, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 12.722, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 14.822, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 16.922, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 19.022, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 21.122, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 23.222, "z": 4.34, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 0.122, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 2.222, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 4.322, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 6.422, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 8.522, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 10.622, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 12.722, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 14.822, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 16.922, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 19.022, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 21.122, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 23.222, "z": 6.44, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 0.122, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 2.222, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 4.322, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 6.422, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 8.522, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 10.622, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 12.722, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 14.822, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 16.922, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 19.022, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 21.122, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 23.222, "z": 8.54, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 0.122, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 2.222, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 4.322, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 6.422, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 8.522, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 10.622, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 12.722, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 14.822, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 16.922, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 19.022, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 21.122, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 23.222, "z": 10.64, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 0.122, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 2.222, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 4.322, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 6.422, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 8.522, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 10.622, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 12.722, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 14.822, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 16.922, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 19.01, "z": 12.752, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 21.122, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 23.222, "z": 12.74, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 0.122, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 2.222, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 4.322, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 6.422, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 8.522, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 10.622, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 12.722, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 14.822, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 16.922, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 19.022, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 21.122, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 },
+        { "kind": "led", "x": 23.222, "z": 14.84, "w": 1.6, "d": 0.8, "h": 0.8 }
+      ],
+      "src": ["datasheet", "bom", "schematic", "variant-cpp", "pinout", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "usb-c",
+      "name": "USB-C socket",
+      "partNumber": "CX90B-16P",
+      "summary": "Powers the board, uploads your code and carries `Serial` to your computer. {datasheet} {user-manual}",
+      "body": [
+        "Its data lines go to the ESP32-S3 by default, which passes your sketch and `Serial` on to the main chip {pinout} {schematic} {user-manual}. Two switches, U2 and U6, can connect them to the main chip instead {schematic}. Setting pin 21 high does this {variant-cpp} {user-manual}, and bridging the RA4M1 USB pads on the back does it for good {user-manual}.",
+        "USB power reaches the 5 V rail through a diode, so the board runs at about 4.7 V on USB {datasheet} {schematic}. Do not feed it more than 5 V {datasheet}."
+      ],
+      "facts": [
+        ["Designator", "J1 {datasheet}"],
+        ["Part number", "Hirose CX90B-16P {bom}"],
+        ["Highest voltage", "5 V {datasheet}"]
+      ],
+      "shapes": [{ "kind": "usb-c", "x": -31.752, "z": -11.196, "w": 6.8, "d": 9.54, "h": 3.17, "rot": 180, "label": "USB-C", "overhang": true }],
+      "src": ["datasheet", "bom", "schematic", "pinout", "variant-cpp", "user-manual", "step-model"]
+    },
+    {
+      "id": "barrel-jack",
+      "name": "Barrel jack",
+      "partNumber": "19TW-746",
+      "summary": "Takes 6 to 24 V from a power supply with a 2.1 × 5.5 mm plug. {datasheet} {bom}",
+      "body": [
+        "It is joined to the VIN pin. Both pass a diode that blocks a supply connected the wrong way round, then reach the buck converter, which makes the board's 5 V {schematic} {datasheet}.",
+        "The Arduino documents used for this page do not say which contact of the jack is positive."
+      ],
+      "facts": [
+        ["Designator", "J5 {datasheet}"],
+        ["Part number", "4UCON 19TW-746 {bom}"],
+        ["Plug", "2.1 × 5.5 mm {bom}"],
+        ["Input", "6 to 24 V {datasheet}"]
+      ],
+      "pins": ["vin"],
+      "shapes": [{ "kind": "barrel-jack", "x": -29.05, "z": 18.514, "w": 14.4, "d": 9.4, "h": 9.89, "rot": 180, "label": "Barrel jack", "overhang": true }],
+      "src": ["datasheet", "bom", "schematic", "step-model"]
+    },
+    {
+      "id": "qwiic",
+      "name": "Qwiic socket",
+      "partNumber": "SM04B-SRSS-TB(LF)(SN)",
+      "summary": "A small 4-pin socket for Qwiic I2C modules, on a second I2C bus at 3.3 V. In code it is `Wire1`. {datasheet}",
+      "body": [
+        "Its SDA and SCL lines reach the main chip's pins P401 and P400 through two transistor level shifters, Q1 and Q2, with 5.1 kΩ pull-up resistors on both sides {schematic}. So unlike the SDA and SCL header pins, this bus has pull-ups fitted {schematic} {user-manual}.",
+        "Its 3.3 V pin is fed from the board's 3.3 V rail through a 500 mA resettable fuse, F1 {schematic} {bom}. Connect only 3.3 V modules: 5 V parts can damage the board {pinout}."
+      ],
+      "facts": [
+        ["Designator", "J2 {datasheet}"],
+        ["Part number", "JST SM04B-SRSS-TB, 4 pins at 1 mm {bom}"],
+        ["Bus", "I2C0, `Wire1` in code {datasheet}"],
+        ["Voltage", "3.3 V {datasheet}"]
+      ],
+      "pins": ["qwiic-gnd", "qwiic-vcc", "qwiic-sda", "qwiic-scl"],
+      "shapes": [{ "kind": "jst", "x": 31.45, "z": 12.324, "w": 4.95, "d": 6.0, "h": 2.98, "rot": 0, "label": "Qwiic" }],
+      "src": ["datasheet", "bom", "schematic", "pinout", "user-manual", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "partNumber": "1571636-3",
+      "summary": "The board's reset button, wired to the main chip's RESET line and the RESET pins. {schematic} {datasheet}",
+      "body": [
+        "If a sketch locks the board up so USB no longer reaches it, double-tap it right after power-up to enter the bootloader {datasheet}."
+      ],
+      "facts": [
+        ["Designator", "PB1 {datasheet}"],
+        ["Part number", "TE Connectivity 1571636-3, 6 × 6 mm {bom}"]
+      ],
+      "pins": ["reset", "icsp-reset"],
+      "shapes": [{ "kind": "button", "x": -27.94, "z": -22.733, "w": 8.2, "d": 6.5, "h": 2.6, "label": "Reset" }],
+      "src": ["datasheet", "bom", "schematic", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "led-power",
+      "name": "Power LED",
+      "partNumber": "HSMG-C190",
+      "summary": "Green. Lights whenever the board's 5 V rail has power. {schematic}",
+      "facts": [
+        ["Designator", "DL3 {datasheet}"],
+        ["Part number", "Broadcom HSMG-C190 {bom}"],
+        ["Colour", "Green {schematic} {bom}"]
+      ],
+      "shapes": [{ "kind": "led", "x": 30.607, "z": -12.883, "w": 1.6, "d": 0.8, "h": 0.8, "label": "Power" }],
+      "src": ["datasheet", "schematic", "bom", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "led-tx",
+      "name": "TX LED",
+      "partNumber": "KPT-1608YC",
+      "summary": "Yellow. It is wired to the line that carries `Serial` from the main chip to the ESP32-S3, and lights when that line is low. {schematic} {variant-cpp}",
+      "body": ["That line is the main chip's port P109, pin 22 in code {schematic} {variant-cpp} {pins-arduino-h}."],
+      "facts": [
+        ["Designator", "DL1 {datasheet}"],
+        ["Colour", "Yellow {schematic}"]
+      ],
+      "shapes": [{ "kind": "led", "x": -7.874, "z": -9.906, "w": 1.6, "d": 0.8, "h": 0.8, "label": "TX" }],
+      "src": ["datasheet", "schematic", "variant-cpp", "pins-arduino-h", "bom", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "led-rx",
+      "name": "RX LED",
+      "partNumber": "KPT-1608YC",
+      "summary": "Yellow. It is wired to the ESP32-S3's serial output, which carries `Serial` to the main chip, and lights when that line is low. {schematic}",
+      "body": ["That line also reaches pin 3 of the ESP header {schematic} {pinout}."],
+      "facts": [
+        ["Designator", "DL2 {datasheet}"],
+        ["Colour", "Yellow {schematic}"]
+      ],
+      "pins": ["esp-io43"],
+      "shapes": [{ "kind": "led", "x": -7.874, "z": -7.62, "w": 1.6, "d": 0.8, "h": 0.8, "label": "RX" }],
+      "src": ["datasheet", "schematic", "pinout", "bom", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "led-builtin",
+      "name": "Built-in LED",
+      "partNumber": "KPT-1608YC",
+      "summary": "Yellow. Pin 13, `LED_BUILTIN`, lights it through a transistor. {schematic} {pins-arduino-h}",
+      "body": ["Arduino's part list calls it the SCK LED {datasheet}. Pin 13 is also the SPI clock and the CAN receive pin {pins-arduino-h}."],
+      "facts": [
+        ["Designator", "DL4 {datasheet}"],
+        ["Colour", "Yellow {schematic}"]
+      ],
+      "pins": ["d13", "icsp-sck"],
+      "tryIt": "`pinMode(LED_BUILTIN, OUTPUT);` then `digitalWrite(LED_BUILTIN, HIGH);` lights it. {pins-arduino-h} {schematic}",
+      "shapes": [{ "kind": "led", "x": -7.874, "z": -15.494, "w": 1.6, "d": 0.8, "h": 0.8, "label": "LED" }],
+      "src": ["datasheet", "schematic", "pins-arduino-h", "bom", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "buck-converter",
+      "name": "5 V buck converter",
+      "partNumber": "ISL854102FRZ-T",
+      "summary": "Turns 6 to 24 V from the barrel jack or VIN into the board's 5 V. {datasheet}",
+      "body": [
+        "A buck converter steps a higher voltage down to a lower one. Its chip is rated for 40 V in and 1.2 A out {bom}, but Arduino rates the board's input at 6 to 24 V {datasheet}. USB power does not pass through it {schematic} {power-tree} {user-manual}.",
+        "The OFF pin switches it off {vrtc-off-tutorial} {schematic}. The square part beside the chip is its 10 µH inductor, L3 {bom}."
+      ],
+      "facts": [
+        ["Designators", "U3, with inductor L3 {datasheet} {bom}"],
+        ["Chip", "Renesas ISL854102FRZ-T, 3 × 4 mm {bom}"],
+        ["Inductor", "K-WELL PMF42-103MN, 10 µH {bom}"]
+      ],
+      "pins": ["vin", "off"],
+      "shapes": [
+        { "kind": "chip", "x": -7.465, "z": 4.57, "w": 4.0, "d": 3.0, "h": 1.0, "label": "Buck" },
+        { "kind": "inductor", "x": -4.782, "z": 9.422, "w": 4.8, "d": 4.8, "h": 2.05 }
+      ],
+      "src": ["datasheet", "bom", "schematic", "power-tree", "user-manual", "vrtc-off-tutorial", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "SGM2205-3.3XKC3G/TR",
+      "summary": "Makes the board's 3.3 V from its 5 V rail, for the ESP32-S3 module, the Qwiic socket and the +3V3 pin. {datasheet} {power-tree}",
+      "facts": [
+        ["Designator", "U5 {datasheet}"],
+        ["Part number", "SGMICRO SGM2205-3.3XKC3G/TR {bom}"],
+        ["Package", "SOT-223-3 {sgm2205-page}"],
+        ["Rated output", "800 mA {bom}"]
+      ],
+      "pins": ["3v3"],
+      "shapes": [{ "kind": "regulator", "x": -7.965, "z": 16.464, "w": 7.0, "d": 6.7, "h": 1.8, "rot": 270, "label": "3.3 V" }],
+      "src": ["datasheet", "power-tree", "bom", "sgm2205-page", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "level-translator",
+      "name": "Level translator",
+      "partNumber": "TXB0108DQSR",
+      "summary": "Lets the 5 V main chip and the 3.3 V ESP32-S3 talk to each other. {datasheet}",
+      "body": ["It carries `Serial` between the two chips, and lets the ESP32-S3 drive the main chip's RESET and BOOT lines {schematic} {user-manual}."],
+      "facts": [
+        ["Designator", "U4 {datasheet}"],
+        ["Part number", "Texas Instruments TXB0108DQSR, 20-pin SON {bom}"]
+      ],
+      "pins": ["boot", "reset", "icsp-reset", "esp-io43", "esp-io44"],
+      "shapes": [{ "kind": "chip", "x": -15.594, "z": -6.628, "w": 4.0, "d": 2.0, "h": 0.55, "label": "TXB0108" }],
+      "src": ["datasheet", "schematic", "user-manual", "bom", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "diode-vin",
+      "name": "Reverse-polarity diode",
+      "partNumber": "PMEG6020AELRX",
+      "summary": "Blocks a supply connected the wrong way round at the barrel jack or VIN. {schematic} {datasheet}",
+      "body": ["A Schottky diode between VIN and the buck converter {schematic} {bom}."],
+      "facts": [
+        ["Designator", "D1 {datasheet} {schematic}"],
+        ["Part number", "Nexperia PMEG6020AELRX, 2 A, 60 V {bom}"]
+      ],
+      "pins": ["vin"],
+      "shapes": [{ "kind": "diode", "x": -18.895, "z": 18.364, "w": 3.75, "d": 2.0, "h": 1.21, "rot": 270 }],
+      "src": ["datasheet", "schematic", "bom", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "diode-usb",
+      "name": "USB diode",
+      "partNumber": "PMEG6020AELRX",
+      "summary": "Passes USB power to the 5 V rail. Its voltage drop is why the board runs at about 4.7 V on USB. {schematic} {datasheet}",
+      "body": ["Arduino's power tree calls it D1; the schematic and the part list call it D2 {power-tree} {schematic} {bom}."],
+      "facts": [
+        ["Designator", "D2 {datasheet} {schematic}"],
+        ["Part number", "Nexperia PMEG6020AELRX, 2 A, 60 V {bom}"]
+      ],
+      "shapes": [{ "kind": "diode", "x": -7.894, "z": -3.806, "w": 3.75, "d": 2.0, "h": 1.21, "rot": 90 }],
+      "src": ["datasheet", "schematic", "bom", "power-tree", "step-model", "pcb-layout"]
+    },
+    {
+      "id": "usb-jumper",
+      "name": "RA4M1 USB solder pads",
+      "summary": "Two pads on the back of the board. Joining them with solder connects USB straight to the main chip for good, bypassing the ESP32-S3. {datasheet} {user-manual}",
+      "facts": [
+        ["Designator", "SJ1 {datasheet} {pcb-layout}"],
+        ["Marked on the board", "RA4M1 USB {user-manual}"]
+      ],
+      "shapes": [
+        { "kind": "pad", "face": "bottom", "x": -24.27, "z": -7.396, "w": 1.25, "d": 1.47, "h": 0 },
+        { "kind": "pad", "face": "bottom", "x": -22.66, "z": -7.396, "w": 1.25, "d": 1.47, "h": 0 }
+      ],
+      "src": ["datasheet", "user-manual", "pcb-layout"]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Board length",
+      "text": "Arduino's Tech Specs give 68.85 mm {tech-specs}. The mechanical drawing and the board files give 68.58 mm {mechanical-drawing} {gerber-drill}. This page uses 68.58 mm."
+    },
+    {
+      "topic": "Numbering of the digital header",
+      "text": "The datasheet numbers the 18 digital-side pins from SCL as pin 1 to D0 as pin 18 {datasheet}. The schematic and the board file number them the other way, from D0 as pin 1 {schematic} {pcb-layout}. This page follows the board file."
+    },
+    {
+      "topic": "Pin 1 of the power header",
+      "text": "The datasheet and the pinout call it BOOT {datasheet} {pinout}. The schematic's header symbol labels it NC, but wires the chip's MD pin to it {schematic}. This page calls it BOOT."
+    },
+    {
+      "topic": "Numbering of the OFF header",
+      "text": "The datasheet's OFF table numbers its rows 1, 2 and 1 {datasheet}. The schematic and the board file number the pins 1 (OFF), 2 (GND) and 3 (VRTC) {schematic} {pcb-layout}. This page follows the board file."
+    },
+    {
+      "topic": "Name of D0",
+      "text": "The datasheet's digital table names D0 \"D0/TX0\" while describing it as the serial receive pin {datasheet}. The pinout and the schematic say D0/RX {pinout} {schematic}, and the core receives on pin 0 {pins-arduino-h}. This page follows the pinout and the core."
+    },
+    {
+      "topic": "CAN pins",
+      "text": "The datasheet's feature list puts CAN on D4 and D5 {datasheet}. Its own digital table, the core, the pinout and the user manual put CAN TX on D10 and CAN RX on D13 {datasheet} {pins-arduino-h} {pinout} {user-manual}. This page follows the core."
+    },
+    {
+      "topic": "USB switch pin",
+      "text": "The datasheet says the USB switches move to the main chip when its port P408 is driven high, and calls that pin D40 {datasheet}. The core makes P408 pin 21 and drives it high to swap the USB port, and the user manual says D21 {variant-cpp} {user-manual}. This page follows the core."
+    },
+    {
+      "topic": "Number of I2C buses",
+      "text": "The Tech Specs count one I2C bus, and the user manual's I2C section says the board has one {tech-specs} {user-manual}. The datasheet gives two, on the SDA and SCL pins and on the Qwiic socket, and the core defines `Wire` and `Wire1` {datasheet} {pins-arduino-h}. The user manual's own Qwiic section puts the socket on a second bus {user-manual}. This page shows two buses."
+    },
+    {
+      "topic": "PWM pins",
+      "text": "Arduino's analogWrite() reference, its user manual, the pinout's ~ marks and the Tech Specs give six PWM pins, 3, 5, 6, 9, 10 and 11 {ref-analogwrite} {user-manual} {pinout} {tech-specs}. The core's pin table gives a PWM timer to D0 to D13, A4 and A5, and `analogWrite()` uses it on any of them {pinmux-inc} {core-analog-cpp}. The user manual calls the other ten PWM capable but not officially supported {user-manual}. This page tags all sixteen, at every header position each one reaches, and marks the ten outside Arduino's list PWM*."
+    },
+    {
+      "topic": "Interrupt pins",
+      "text": "The Tech Specs, the datasheet and the attachInterrupt() reference give pins 2 and 3 {tech-specs} {datasheet} {ref-attachinterrupt}. The core's pin table gives an interrupt channel to D0, D1, D2, D3, D6, D8, D11, D12 and A1 to A5, and `attachInterrupt()` uses it {pinmux-inc} {core-interrupts-cpp}. The pinout's advanced page shows the same channels and says it is for advanced use only {pinout}. This page tags all thirteen, at every header position each one reaches, and marks the eleven outside Arduino's list Interrupt*."
+    },
+    {
+      "topic": "Current per pin",
+      "text": "Arduino gives 8 mA per pin {tech-specs} {datasheet}. Renesas allows 4 mA in or out of every header pin at the chip's low drive setting, and at its middle setting still only 4 mA out of D0 to D10, D13, A4 and A5 {renesas-ra4m1-datasheet}. This page uses 4 mA. Arduino gives no total for this board; Renesas gives 60 mA for all pins together {renesas-ra4m1-datasheet}."
+    },
+    {
+      "topic": "Highest USB voltage",
+      "text": "The datasheet's operating table gives 4.8 to 5.5 V at the USB socket {datasheet}. Its USB section says not to power the board with more than 5 V through USB-C, and the user manual says to power it with 5 V {datasheet} {user-manual}. This page uses 5 V as the maximum."
+    },
+    {
+      "topic": "VRTC voltage",
+      "text": "Arduino's VRTC tutorial gives 1.6 to 3.3 V {vrtc-off-tutorial}. Its user manual gives 1.6 to 3.6 V, and Renesas recommends 1.6 to 3.6 V on the chip's VBATT pin {user-manual} {renesas-ra4m1-datasheet}. This page uses the narrower range."
+    },
+    {
+      "topic": "USB power path",
+      "text": "The datasheet says USB and VIN both feed the buck converter {datasheet}. The schematic, the power tree and the user manual show USB reaching the 5 V rail through a diode without it {schematic} {power-tree} {user-manual}, which matches the datasheet's own 4.7 V on USB {datasheet}. This page follows the schematic, so the OFF pin does nothing on USB power {vrtc-off-tutorial}."
+    },
+    {
+      "topic": "Designators on the power tree",
+      "text": "Arduino's power tree calls the buck converter U2, the USB diode D1, the VIN diode D2 and the ICSP header J1, and draws a 2 × 5 SWD/JTAG header J2 {power-tree}. The schematic, the part list and the datasheet's part table make the buck converter U3, the VIN diode D1, the USB diode D2, the ICSP header J3 and J2 the Qwiic socket, and list no SWD header {schematic} {bom} {datasheet}. This page follows the schematic and the part list and draws no SWD header."
+    },
+    {
+      "topic": "Power LED designator",
+      "text": "One datasheet paragraph calls the power LED DL1 {datasheet}. The datasheet's own part list, the schematic and the bill of materials make DL1 the TX LED and DL3 the green power LED {datasheet} {schematic} {bom}. This page follows the part list."
+    },
+    {
+      "topic": "Flash size",
+      "text": "The bill of materials describes the chip with \"254KB flash\" {bom}. The datasheet gives 256 kB {datasheet}. This page uses 256 kB."
+    },
+    {
+      "topic": "Built-in analog reference",
+      "text": "Arduino's user manual gives the built-in analog reference, `AR_INTERNAL`, as 1.5 V {user-manual}. The core reports it as 1.43 V, and Renesas gives 1.36 V minimum, 1.43 V typical and 1.50 V maximum {pins-arduino-h} {core-analog-cpp} {renesas-ra4m1-datasheet}. This page says about 1.43 V."
+    }
+  ],
+  "sources": [
+    { "key": "hardware-page", "label": "UNO R4 WiFi hardware page", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/uno-r4-wifi/", "kind": "product-page" },
+    { "key": "tech-specs", "label": "UNO R4 WiFi Tech Specs (the Tech Specs tab of the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/uno-r4-wifi/", "kind": "product-page" },
+    { "key": "user-manual", "label": "Arduino UNO R4 WiFi user manual (cheat sheet)", "publisher": "Arduino", "url": "https://docs.arduino.cc/tutorials/uno-r4-wifi/cheat-sheet/", "kind": "user-guide" },
+    { "key": "vrtc-off-tutorial", "label": "Arduino UNO R4 WiFi VRTC and OFF pins", "publisher": "Arduino", "url": "https://docs.arduino.cc/tutorials/uno-r4-wifi/vrtc-off/", "kind": "user-guide" },
+    { "key": "datasheet", "label": "UNO R4 WiFi user manual (datasheet), ABX00087, change-log revision 10", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf", "kind": "datasheet" },
+    { "key": "power-tree", "label": "UNO R4 WiFi datasheet, Power Tree section", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf", "kind": "datasheet" },
+    { "key": "renesas-ra4m1-datasheet", "label": "Renesas RA4M1 Group datasheet, R01DS0355EJ0110 Rev.1.10", "publisher": "Renesas Electronics", "url": "https://www.renesas.com/en/document/dst/ra4m1-group-datasheet", "kind": "datasheet" },
+    { "key": "renesas-ra4m1-manual", "label": "Renesas RA4M1 Group user's manual: hardware, R01UH0887EJ0110 Rev.1.10", "publisher": "Renesas Electronics", "url": "https://www.renesas.com/en/document/mah/renesas-ra4m1-group-users-manual-hardware", "kind": "reference" },
+    { "key": "esp32-s3-mini-1-datasheet", "label": "ESP32-S3-MINI-1 and MINI-1U datasheet, version 1.7", "publisher": "Espressif Systems", "url": "https://documentation.espressif.com/esp32-s3-mini-1_mini-1u_datasheet_en.pdf", "kind": "datasheet" },
+    { "key": "sgm2205-page", "label": "SGMICRO SGM2205 product page", "publisher": "SGMICRO", "url": "https://www.sg-micro.com/product/SGM2205", "kind": "product-page" },
+    { "key": "pinout", "label": "UNO R4 WiFi full pinout, last update 23 Apr 2025", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/pinouts/ABX00087-full-pinout.pdf", "kind": "pinout" },
+    { "key": "schematic", "label": "UNO R4 WiFi schematic, ABX00087", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/schematics/ABX00087-schematics.pdf", "kind": "schematic" },
+    { "key": "mechanical-drawing", "label": "UNO R4 WiFi datasheet, Mounting Holes And Board Outline section (mechanical drawing)", "publisher": "Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf", "kind": "dimensions" },
+    { "key": "gerber-drill", "label": "UNO R4 WiFi CAD files: Gerber outline and drill files (ABX00087-cad-files.zip, under Downloads on the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/uno-r4-wifi/", "kind": "dimensions" },
+    { "key": "pcb-layout", "label": "UNO R4 WiFi CAD files: Altium board file PCB.PcbDoc (ABX00087-cad-files.zip, under Downloads on the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/uno-r4-wifi/", "kind": "dimensions" },
+    { "key": "step-model", "label": "UNO R4 WiFi CAD files: 3D model PCB(ABX00087).step (ABX00087-cad-files.zip, under Downloads on the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/uno-r4-wifi/", "kind": "dimensions" },
+    { "key": "bom", "label": "UNO R4 WiFi CAD files: bill of materials (ABX00087-cad-files.zip, under Downloads on the hardware page)", "publisher": "Arduino", "url": "https://docs.arduino.cc/hardware/uno-r4-wifi/", "kind": "other" },
+    { "key": "pins-arduino-h", "label": "ArduinoCore-renesas, variants/UNOWIFIR4/pins_arduino.h", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/UNOWIFIR4/pins_arduino.h", "kind": "code" },
+    { "key": "variant-cpp", "label": "ArduinoCore-renesas, variants/UNOWIFIR4/variant.cpp", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/UNOWIFIR4/variant.cpp", "kind": "code" },
+    { "key": "pinmux-inc", "label": "ArduinoCore-renesas, variants/UNOWIFIR4/pinmux.inc", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/variants/UNOWIFIR4/pinmux.inc", "kind": "code" },
+    { "key": "boards-txt", "label": "ArduinoCore-renesas, boards.txt", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/boards.txt", "kind": "code" },
+    { "key": "core-arduino-h", "label": "ArduinoCore-renesas, cores/arduino/Arduino.h", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/cores/arduino/Arduino.h", "kind": "code" },
+    { "key": "core-serialobj2", "label": "ArduinoCore-renesas, cores/arduino/SerialObj2.cpp", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/cores/arduino/SerialObj2.cpp", "kind": "code" },
+    { "key": "core-analog-cpp", "label": "ArduinoCore-renesas, cores/arduino/analog.cpp", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/cores/arduino/analog.cpp", "kind": "code" },
+    { "key": "core-interrupts-cpp", "label": "ArduinoCore-renesas, cores/arduino/Interrupts.cpp", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/cores/arduino/Interrupts.cpp", "kind": "code" },
+    { "key": "core-main-cpp", "label": "ArduinoCore-renesas, cores/arduino/main.cpp", "publisher": "Arduino", "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-renesas/main/cores/arduino/main.cpp", "kind": "code" },
+    { "key": "ref-analogwrite", "label": "Arduino language reference, analogWrite()", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/", "kind": "reference" },
+    { "key": "ref-attachinterrupt", "label": "Arduino language reference, attachInterrupt()", "publisher": "Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/", "kind": "reference" }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Outline, holes and header pins are read from Arduino's Gerber and drill files for this board, pin numbers from its Altium board file, and part bodies and heights from its 3D model, all with the site's position tools {gerber-drill} {pcb-layout} {step-model}. The board file fits the 96 matrix LEDs and the power LED at 45 degrees; they are drawn square to the board. The board colour is matched to Arduino's pinout picture and the pad colour is a guess."
+}
