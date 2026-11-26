@@ -96,7 +96,8 @@ file (`.mnt`, `.mnb`: `name x y rot value package`, no header). Columns are foun
 name: `ref` or `designator`, `x`, `y`, `layer` or `side`, `rot` or `orient`, and optionally
 `value`, `package`, `w`, `h`. `--board <width> <height>` is the maker's view in the table's
 units (`--unit mm|mil|inch`, default mm). Positions count from the board's lower-left corner
-with y up. Pick-and-place files are already y up, KiCad's `.pos` and CSV included (KiCad flips
+with y up; a table that counts from elsewhere takes `--origin <x> <y>`, the board's lower-left
+corner as the table writes it (in its units). Pick-and-place files are already y up, KiCad's `.pos` and CSV included (KiCad flips
 its y when it writes them), so leave `--y` alone for them: `--y down` would flip the board top
 to bottom. Use `--y down` only for readings counted downward from the upper-left corner:
 pixel rows, or coordinates read off KiCad's editor or an iBOM page. A part whose centre falls

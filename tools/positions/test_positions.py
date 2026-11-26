@@ -273,6 +273,15 @@ class TableTest(Close, unittest.TestCase):
         self.assertIn('J3', out2['warnings'][0])
         self.assertNotIn('J1', out2['warnings'][0])
 
+    def test_origin_moves_a_shifted_table_onto_the_board(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            shifted = self.write(tmp, 'shifted.csv', 'ref,x,y\nJ1,104,10\nR1,115,15\n')
+            plain = self.write(tmp, 'plain.csv', 'ref,x,y\nJ1,4,10\nR1,15,15\n')
+            out = run_tool('table.py', shifted, '--board', 40, 20, '--top', 'left', '--origin', 100, 0)
+            ref = run_tool('table.py', plain, '--board', 40, 20, '--top', 'left')
+        self.assertEqual(out['warnings'], [])
+        self.assertEqual([(p['x'], p['z']) for p in out['parts']], [(p['x'], p['z']) for p in ref['parts']])
+
     def test_y_down_mil_and_html(self):
         # Same board typed as pixel-style rows (y counted down from the top edge), in mil,
         # with pick-and-place header names, inside an HTML page.

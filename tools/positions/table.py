@@ -150,6 +150,9 @@ def main():
     ap.add_argument('--y', choices=('up', 'down'), default='up', dest='y_dir')
     ap.add_argument('--face', choices=('top', 'bottom'), default='top',
                     help='face for rows without a layer column (centroid files)')
+    ap.add_argument('--origin', nargs=2, type=float, default=(0.0, 0.0), metavar=('X', 'Y'),
+                    help="the board's lower-left corner as the table writes it, in the table's units, "
+                         'for tables that do not count from the corner')
     args = ap.parse_args()
     unit = UNITS[args.unit]
     warnings = []
@@ -168,8 +171,8 @@ def main():
         if not ref:
             continue
         try:
-            X = number(cell('x'), unit, 'x')
-            Y = sign * number(cell('y'), unit, 'y')
+            X = number(cell('x'), unit, 'x') - args.origin[0] * unit
+            Y = sign * (number(cell('y'), unit, 'y') - args.origin[1] * unit)
         except ValueError as ex:
             warnings.append('row %d (%s): %s; left out' % (n, ref, ex))
             continue
