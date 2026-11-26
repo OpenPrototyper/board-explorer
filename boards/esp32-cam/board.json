@@ -1,0 +1,1290 @@
+{
+  "id": "esp32-cam",
+  "name": "ESP32-CAM",
+  "maker": "community",
+  "provenance": "community",
+  "provenanceNote": "This page follows the ESP32-CAM (schematic ESP32_CAM revision 1.6) published by AI-Thinker {esp32cam-schematic}. Check these on the board in your hand: the voltage on the VCC pin, 3.3 V or 5 V depending on which of two 0 Ω links is fitted {esp32cam-schematic} {esp32cam-pin-picture}; the module's marking and whether it has a socket for an external antenna, which differ between AI-Thinker's two pictures {esp32cam-photo} {esp32cam-pin-picture}; and the board's length, 40 mm on AI-Thinker's drawing but 40.5 mm in its specification table {esp32cam-spec}.",
+  "families": [
+    "esp32"
+  ],
+  "kind": "mcu",
+  "variant": "AI-Thinker ESP32_CAM, schematic revision 1.6 (2018-01-30)",
+  "summary": "A small ESP32 board with a camera connector and a microSD slot. Wi-Fi and Bluetooth are on board {esp32cam-spec}. It has no USB socket, so code is uploaded through its serial pins with a USB-serial adapter {esp32cam-schematic} {esptool-boot-mode}.",
+  "aliases": [
+    "ESP32 CAM",
+    "AI Thinker ESP32-CAM",
+    "AI-Thinker ESP32-CAM",
+    "ESP32-CAM module",
+    "ESP32-CAM development board"
+  ],
+  "facts": [
+    {
+      "label": "3.3 V logic",
+      "src": [
+        "esp-faq-hardware",
+        "esp32-s-spec"
+      ]
+    },
+    {
+      "label": "Wi-Fi and Bluetooth",
+      "src": [
+        "esp32cam-spec"
+      ]
+    },
+    {
+      "label": "Camera connector",
+      "src": [
+        "esp32cam-schematic",
+        "esp32cam-wiki"
+      ]
+    },
+    {
+      "label": "microSD slot",
+      "src": [
+        "esp32cam-spec",
+        "esp32cam-schematic"
+      ]
+    },
+    {
+      "label": "No USB",
+      "src": [
+        "esp32cam-schematic"
+      ]
+    },
+    {
+      "label": "16 pins",
+      "src": [
+        "esp32cam-spec",
+        "esp32cam-schematic"
+      ]
+    }
+  ],
+  "cardFacts": [
+    "3.3 V logic",
+    "Camera and microSD",
+    "No USB on board"
+  ],
+  "filters": {
+    "logic": "3.3",
+    "wireless": [
+      "wifi",
+      "bluetooth"
+    ],
+    "shape": [],
+    "core": "Xtensa LX6",
+    "armCortex": false,
+    "linux": false
+  },
+  "appearance": {
+    "mask": "#1B2333",
+    "silk": "#E9EDF5",
+    "pad": "#D4AF37"
+  },
+  "size": {
+    "x": 40,
+    "z": 27,
+    "t": 1.6
+  },
+  "outline": {
+    "type": "rounded-rect",
+    "radius": 2.9
+  },
+  "headers": [
+    {
+      "id": "p1",
+      "label": "P1",
+      "title": "Right side, header P1",
+      "axis": "x",
+      "origin": {
+        "x": -2.36,
+        "z": -11.43
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "gnd-p1-1",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo"
+          ]
+        },
+        {
+          "id": "io1",
+          "name": "GPIO1",
+          "printed": "U0T",
+          "code": "1",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Transmit",
+              "signal": "TX",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO1",
+            "U0TXD"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The board has no USB, so this is where a USB-serial adapter connects to upload code and to read the serial monitor. {esp32cam-schematic} {idf-gpio}"
+          },
+          "note": "Serial transmit (U0TXD).",
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "arduino-pins",
+            "arduino-hardwareserial",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "io3",
+          "name": "GPIO3",
+          "printed": "U0R",
+          "code": "3",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "RX",
+              "default": true
+            }
+          ],
+          "functions": [
+            "GPIO3",
+            "U0RXD"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The board has no USB, so this is where a USB-serial adapter connects to upload code and to read the serial monitor. {esp32cam-schematic} {idf-gpio}"
+          },
+          "note": "Serial receive (U0RXD).",
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "arduino-pins",
+            "arduino-hardwareserial",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "vcc",
+          "name": "3.3V/5V",
+          "printed": "VCC",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "Power out, 3.3 V or 5 V"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Gives 3.3 V or 5 V, depending on which of two 0 Ω links (R1 to 3.3 V, R2 to 5 V) is fitted, and no AI-Thinker document says which. Measure it before you connect anything. {esp32cam-schematic} {esp32cam-pin-picture}"
+          },
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo"
+          ]
+        },
+        {
+          "id": "gnd-p1-5",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo"
+          ]
+        },
+        {
+          "id": "io0",
+          "name": "GPIO0",
+          "printed": "IO0",
+          "code": "0",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO0",
+            "CSI_MCLK"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The camera's clock, and read at reset: hold it at GND while you reset the board to upload code. The rest of the time AI-Thinker says to leave it unconnected. {esp32cam-schematic} {esp32cam-wiki} {esptool-boot-mode}"
+          },
+          "sharedWith": [
+            "camera-connector"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32cam-wiki",
+            "arduino-pins",
+            "esp32-datasheet",
+            "esptool-boot-mode"
+          ]
+        },
+        {
+          "id": "io16",
+          "name": "GPIO16",
+          "printed": "IO16",
+          "code": "16",
+          "type": "I/O",
+          "category": "digital",
+          "functions": [
+            "GPIO16",
+            "U2RXD"
+          ],
+          "warning": {
+            "level": "do-not-use",
+            "text": "This pin selects the PSRAM, the board's extra memory {esp32cam-schematic}. Espressif says GPIO16 and GPIO17 are kept for PSRAM when a board has it {esp-faq-hardware}."
+          },
+          "sharedWith": [
+            "psram"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32-datasheet",
+            "esp-faq-hardware"
+          ]
+        },
+        {
+          "id": "3v3",
+          "name": "3.3V",
+          "printed": "3V3",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "3.3 V out"
+          ],
+          "note": "Output of the board's 3.3 V regulator. {esp32cam-schematic}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "P2",
+      "title": "Left side, header P2",
+      "axis": "x",
+      "origin": {
+        "x": -2.36,
+        "z": 11.43
+      },
+      "pitch": 2.54,
+      "step": 1,
+      "style": "male-down",
+      "pins": [
+        {
+          "id": "io4",
+          "name": "GPIO4",
+          "printed": "IO4",
+          "code": "4",
+          "type": "I/O",
+          "category": "digital",
+          "buses": [
+            {
+              "bus": "serial",
+              "role": "Receive",
+              "signal": "Serial2 RX",
+              "default": true
+            }
+          ],
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "GPIO4",
+            "HS2_DATA1",
+            "ADC2_CH0",
+            "TOUCH0"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "Switches the flash LED through a transistor, so the LED lights when this pin is high. It is also the memory card's DATA1 line. {esp32cam-schematic} {esp32cam-spec}"
+          },
+          "note": "The Arduino core makes it Serial2's receive pin by default. Serial2's transmit pin, GPIO25, is the camera's VSYNC line and has no header pin. {arduino-hardwareserial} {esp32cam-schematic}",
+          "sharedWith": [
+            "flash-led",
+            "microsd"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32cam-spec",
+            "arduino-pins",
+            "arduino-hardwareserial",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "io2",
+          "name": "GPIO2",
+          "printed": "IO2",
+          "code": "2",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "GPIO2",
+            "HS2_DATA0",
+            "ADC2_CH2",
+            "TOUCH2"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The memory card's DATA0 line, which the board pulls up with 47 kΩ. Read at reset: Espressif says it must be low or unconnected to upload code, and that a pulled-up GPIO2 can block upload mode. {esp32cam-schematic} {esp32-datasheet} {esptool-boot-mode} {idf-sd-pullup}"
+          },
+          "sharedWith": [
+            "microsd"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32cam-spec",
+            "arduino-pins",
+            "esp32-datasheet",
+            "esptool-boot-mode",
+            "idf-gpio",
+            "idf-sd-pullup"
+          ]
+        },
+        {
+          "id": "io14",
+          "name": "GPIO14",
+          "printed": "IO14",
+          "code": "14",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "GPIO14",
+            "HS2_CLK",
+            "ADC2_CH6",
+            "TOUCH6"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The memory card's clock line. {esp32cam-schematic} {esp32cam-spec}"
+          },
+          "sharedWith": [
+            "microsd"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32cam-spec",
+            "arduino-pins",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "io15",
+          "name": "GPIO15",
+          "printed": "IO15",
+          "code": "15",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "GPIO15",
+            "HS2_CMD",
+            "ADC2_CH3",
+            "TOUCH3"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The memory card's CMD line, with a 47 kΩ pull-up on the board. If it is low at reset, the chip prints no start-up messages on the serial pins. {esp32cam-schematic} {esptool-boot-mode}"
+          },
+          "sharedWith": [
+            "microsd"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32cam-spec",
+            "arduino-pins",
+            "esp32-datasheet",
+            "idf-gpio",
+            "esptool-boot-mode"
+          ]
+        },
+        {
+          "id": "io13",
+          "name": "GPIO13",
+          "printed": "IO13",
+          "code": "13",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "GPIO13",
+            "HS2_DATA3",
+            "ADC2_CH4",
+            "TOUCH4"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The memory card's DATA3 line, with a 47 kΩ pull-up on the board. {esp32cam-schematic} {esp32cam-spec}"
+          },
+          "sharedWith": [
+            "microsd"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32cam-spec",
+            "arduino-pins",
+            "esp32-datasheet",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "io12",
+          "name": "GPIO12",
+          "printed": "IO12",
+          "code": "12",
+          "type": "I/O",
+          "category": "digital",
+          "tags": [
+            {
+              "id": "analog-in",
+              "limited": true
+            },
+            {
+              "id": "touch"
+            }
+          ],
+          "functions": [
+            "GPIO12",
+            "HS2_DATA2",
+            "ADC2_CH5",
+            "TOUCH5"
+          ],
+          "warning": {
+            "level": "careful",
+            "text": "The memory card's DATA2 line. Read at reset: high at that moment sets the flash memory to 1.8 V and can stop the board starting. {esp32cam-schematic} {esp32-datasheet} {esptool-boot-mode}"
+          },
+          "note": "The board leaves this line's pull-up resistor unfitted. {esp32cam-schematic}",
+          "sharedWith": [
+            "microsd"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32cam-spec",
+            "arduino-pins",
+            "esp32-datasheet",
+            "esptool-boot-mode",
+            "idf-gpio"
+          ]
+        },
+        {
+          "id": "gnd-p2-7",
+          "name": "GND",
+          "type": "G",
+          "category": "ground",
+          "functions": [
+            "Ground"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo"
+          ]
+        },
+        {
+          "id": "5v",
+          "name": "5V",
+          "type": "P",
+          "category": "power",
+          "functions": [
+            "5 V in"
+          ],
+          "note": "Power in, 4.75 to 5.25 V. It goes straight to the regulator, with no diode or fuse. {esp32cam-spec} {esp32cam-schematic}",
+          "sharedWith": [
+            "regulator"
+          ],
+          "src": [
+            "esp32cam-schematic",
+            "esp32cam-pin-picture",
+            "esp32cam-photo",
+            "esp32cam-spec"
+          ]
+        }
+      ]
+    }
+  ],
+  "tagFootnote": "Analog in* cannot be used while Wi-Fi is on. {idf-gpio}",
+  "pinIntro": "Names follow AI-Thinker's pin picture {esp32cam-pin-picture}. Each header is numbered from 1 at the antenna end, as in AI-Thinker's schematic {esp32cam-schematic}. The board prints a shorter name on the memory card side (IO4 for GPIO4), and the GPIO number is what you type in code {esp32cam-photo} {arduino-pins}. Any GPIO pin can carry PWM, because the chip can send its output signals to any pin {idf-gpio}.",
+  "watchOuts": [
+    {
+      "id": "signals-3v3",
+      "title": "Signals are 3.3 V, not 5 V",
+      "text": "Pins take 3.6 V at most, and more can damage them. A 5 V signal from an Uno or a 5 V sensor needs a voltage divider (two resistors that lower the voltage) before it reaches a pin. {esp-faq-hardware}",
+      "badge": "note",
+      "badgeLabel": "Every signal pin"
+    },
+    {
+      "id": "power-5v",
+      "title": "Power it from the 5V pin, with at least 2 A",
+      "text": "Feed 4.75 to 5.25 V into 5V {esp32cam-spec}. AI-Thinker asks for a supply of at least 5 V and 2 A, or the picture may show lines {esp32cam-wiki}. Nothing on the board protects this pin: it goes straight to the regulator, with no diode or fuse {esp32cam-schematic}.",
+      "badge": "power",
+      "pins": [
+        "5v"
+      ]
+    },
+    {
+      "id": "vcc-pin",
+      "title": "VCC may give 3.3 V or 5 V",
+      "text": "The VCC pin is joined to 3.3 V or to 5 V by one of two 0 Ω links, and AI-Thinker does not say which one is fitted {esp32cam-schematic} {esp32cam-pin-picture}. Measure it before you power a 3.3 V part from it.",
+      "badge": "careful",
+      "pins": [
+        "vcc"
+      ]
+    },
+    {
+      "id": "no-usb",
+      "title": "No USB: upload through the serial pins",
+      "text": "The board has no USB socket {esp32cam-schematic}. Code goes in through GPIO1 (U0TXD) and GPIO3 (U0RXD) from a USB-serial adapter, with GPIO0 held at GND while the board resets {idf-gpio} {esptool-boot-mode} {esp32-datasheet}. GPIO0 is also the camera's clock, so remove that wire afterwards: AI-Thinker says to leave GPIO0 unconnected in use {esp32cam-wiki}.",
+      "badge": "careful",
+      "pins": [
+        "io1",
+        "io3",
+        "io0"
+      ]
+    },
+    {
+      "id": "psram-pin",
+      "title": "GPIO16 belongs to the extra memory",
+      "text": "GPIO16 selects the 8 MB PSRAM chip {esp32cam-schematic} {esp32cam-spec}. Espressif says GPIO16 and GPIO17 are kept for PSRAM when a board has it {esp-faq-hardware}.",
+      "badge": "do-not-use",
+      "pins": [
+        "io16"
+      ]
+    },
+    {
+      "id": "card-pins",
+      "title": "Six pins are the memory card's",
+      "text": "The microSD slot uses GPIO2, GPIO4, GPIO12, GPIO13, GPIO14 and GPIO15 {esp32cam-schematic} {esp32cam-spec}. GPIO4 also switches the flash LED {esp32cam-schematic}. GPIO2, GPIO12 and GPIO15 are read at reset, and GPIO12 high at that moment can stop the board starting {esp32-datasheet} {esptool-boot-mode}.",
+      "badge": "careful",
+      "pins": [
+        "io4",
+        "io2",
+        "io14",
+        "io15",
+        "io13",
+        "io12"
+      ]
+    }
+  ],
+  "limits": {
+    "absoluteMax": [
+      {
+        "parameter": "Voltage on any signal pin",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp-faq-hardware"
+        ]
+      },
+      {
+        "parameter": "Supply of the ESP32 chip (the 3.3 V rail)",
+        "min": "−0.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current out of all signal pins together",
+        "max": "1200",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Voltage on the 5V pin",
+        "unit": "V",
+        "src": [
+          "esp32cam-spec"
+        ],
+        "note": "Not specified by AI-Thinker."
+      }
+    ],
+    "recommended": [
+      {
+        "parameter": "Supply at the 5V pin",
+        "min": "4.75",
+        "max": "5.25",
+        "unit": "V",
+        "src": [
+          "esp32cam-spec"
+        ]
+      },
+      {
+        "parameter": "Supply of the ESP-32S module (the 3.3 V rail)",
+        "min": "3.0",
+        "typ": "3.3",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp32-s-spec"
+        ],
+        "note": "The module asks for a supply able to give more than 500 mA."
+      },
+      {
+        "parameter": "Current your supply must be able to give",
+        "min": "2",
+        "unit": "A",
+        "src": [
+          "esp32cam-wiki"
+        ]
+      },
+      {
+        "parameter": "Current the board draws at 5 V, flash LED off",
+        "typ": "180",
+        "unit": "mA",
+        "src": [
+          "esp32cam-spec"
+        ]
+      },
+      {
+        "parameter": "Current the board draws at 5 V, flash LED at full brightness",
+        "typ": "310",
+        "unit": "mA",
+        "src": [
+          "esp32cam-spec"
+        ]
+      },
+      {
+        "parameter": "Operating temperature",
+        "min": "−20",
+        "max": "70",
+        "unit": "°C",
+        "src": [
+          "esp32cam-spec"
+        ]
+      },
+      {
+        "parameter": "Signal pin input read as high",
+        "min": "2.48",
+        "max": "3.6",
+        "unit": "V",
+        "src": [
+          "esp32-datasheet",
+          "esp32-s-spec"
+        ],
+        "note": "0.75 × the 3.3 V supply, up to the supply plus 0.3 V."
+      },
+      {
+        "parameter": "Signal pin input read as low",
+        "min": "−0.3",
+        "max": "0.82",
+        "unit": "V",
+        "src": [
+          "esp32-datasheet",
+          "esp32-s-spec"
+        ],
+        "note": "0.25 × the 3.3 V supply."
+      }
+    ],
+    "drive": [
+      {
+        "parameter": "Current a pin can supply when high",
+        "typ": "40",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ]
+      },
+      {
+        "parameter": "The same, for GPIO16",
+        "typ": "20",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current a pin can sink when low",
+        "typ": "28",
+        "unit": "mA",
+        "src": [
+          "esp32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Internal pull-up or pull-down resistor",
+        "typ": "45",
+        "unit": "kΩ",
+        "src": [
+          "esp32-datasheet"
+        ]
+      },
+      {
+        "parameter": "Current from the 3V3 pin",
+        "unit": "mA",
+        "src": [
+          "esp32cam-spec"
+        ],
+        "note": "Not specified by AI-Thinker."
+      },
+      {
+        "parameter": "Current from the VCC pin",
+        "unit": "mA",
+        "src": [
+          "esp32cam-spec"
+        ],
+        "note": "Not specified by AI-Thinker."
+      }
+    ],
+    "driveNote": "Pin values are the ESP32 chip's own typical figures at 3.3 V. Source current falls as more pins in the same group supply current at once. AI-Thinker publishes no current limits for this board's pins. {esp32-datasheet}",
+    "note": "Pin rows and the chip's supply limit are Espressif's figures for the ESP32 chip {esp32-datasheet} {esp-faq-hardware}. The 3.3 V rail row is AI-Thinker's figure for the ESP-32S module {esp32-s-spec}. The other supply rows are AI-Thinker's figures for the board {esp32cam-spec} {esp32cam-wiki}."
+  },
+  "features": [
+    "ESP32 with two Xtensa LX6 cores at up to 240 MHz, in AI-Thinker's ESP-32S module {esp32-s-spec} {esp32cam-schematic}",
+    "520 KB SRAM inside the chip, 8 MB PSRAM and 32 Mbit (4 MB) flash {esp32cam-spec}",
+    "Wi-Fi 802.11 b/g/n, Bluetooth 4.2 and Bluetooth LE, with a printed antenna {esp32cam-spec}",
+    "24-pin camera connector; AI-Thinker names the OV2640 and OV7670 cameras {esp32cam-schematic} {esp32cam-wiki}",
+    "microSD slot for cards up to 4 GB {esp32cam-spec}",
+    "Flash LED on GPIO4, a small LED on GPIO33, and a reset button {esp32cam-schematic}",
+    "16 pins in two rows of 8, 2.54 mm pitch, rows 22.86 mm apart {esp32cam-spec} {esp32cam-schematic}",
+    "No USB socket: code is uploaded through the serial pins {esp32cam-schematic}",
+    "Board 27 × 40 mm {esp32cam-spec}"
+  ],
+  "parts": [
+    {
+      "id": "module",
+      "name": "ESP-32S module",
+      "partNumber": "ESP-32S",
+      "summary": "AI-Thinker's ESP-32S module, the part with the metal can. Its processor is an ESP32 chip, and its antenna is printed on the board at the antenna end. {esp32cam-schematic} {esp32-s-spec} {esp32cam-spec}",
+      "facts": [
+        [
+          "Module",
+          "ESP-32S {esp32cam-schematic}"
+        ],
+        [
+          "Processor",
+          "ESP32, two Xtensa LX6 cores, up to 240 MHz {esp32-s-spec}"
+        ],
+        [
+          "Size",
+          "18.0 × 25.5 × 3.0 mm {esp32-s-spec}"
+        ],
+        [
+          "Antenna",
+          "Printed on the board, 2 dBi {esp32cam-spec}"
+        ]
+      ],
+      "shapes": [
+        {
+          "kind": "module",
+          "x": -7.043,
+          "z": -0.054,
+          "w": 25.5,
+          "d": 18.0,
+          "h": 0.8,
+          "rot": 180
+        },
+        {
+          "kind": "can",
+          "x": -4.01,
+          "z": -0.003,
+          "w": 17.53,
+          "d": 16.41,
+          "h": 3.0,
+          "label": "ESP-32S"
+        }
+      ],
+      "src": [
+        "esp32cam-schematic",
+        "esp32-s-spec",
+        "esp32cam-spec",
+        "esp32cam-pin-picture"
+      ]
+    },
+    {
+      "id": "camera-connector",
+      "name": "Camera connector",
+      "summary": "A 24-pin connector for a camera on a flat cable, on the memory card side of the board. AI-Thinker names the OV2640 and OV7670 cameras. {esp32cam-schematic} {esp32cam-photo} {esp32cam-wiki}",
+      "body": [
+        "The connector carries 14 of the chip's pins: eight data lines, XCLK, PCLK, VSYNC, HREF, SIO_D and SIO_C. Only GPIO0, the camera's clock, also reaches a header pin. {esp32cam-schematic} {arduino-camera-pins}",
+        "The Arduino core's default I2C pins (SDA 21, SCL 22), SPI pins (SS 5, MOSI 23, MISO 19, SCK 18), Serial1 pins (RX 26, TX 27) and Serial2 transmit pin (TX 25) are camera lines on this board with no header pin, so these buses need other pins chosen in code. {arduino-pins} {arduino-hardwareserial} {esp32cam-schematic}",
+        "The ESP32's two DAC pins, which can output a set voltage, are GPIO25 and GPIO26. Both are camera lines on this board, so no header pin on this board has a DAC. {arduino-pins} {esp32cam-schematic}",
+        "GPIO32 switches the camera's power through transistor Q2 and does not reach the connector. AI-Thinker says to hold it low while the camera works. {esp32cam-wiki} {esp32cam-schematic}"
+      ],
+      "facts": [
+        [
+          "Camera pins in code",
+          "CAMERA_MODEL_AI_THINKER in the core's camera example {arduino-camera-pins}"
+        ],
+        [
+          "Camera clock (XCLK)",
+          "GPIO0 {esp32cam-spec}"
+        ],
+        [
+          "Camera power switch",
+          "GPIO32, low turns the camera on {esp32cam-wiki}"
+        ]
+      ],
+      "pins": [
+        "io0"
+      ],
+      "src": [
+        "esp32cam-schematic",
+        "esp32cam-spec",
+        "esp32cam-wiki",
+        "esp32cam-photo",
+        "arduino-camera-pins",
+        "arduino-pins",
+        "arduino-hardwareserial"
+      ]
+    },
+    {
+      "id": "microsd",
+      "name": "microSD slot",
+      "summary": "Takes a microSD (TF) card of up to 4 GB, on the side of the board opposite the module. It uses GPIO2, GPIO4, GPIO12, GPIO13, GPIO14 and GPIO15. {esp32cam-spec} {esp32cam-schematic} {esp32cam-photo}",
+      "body": [
+        "The board fits 47 kΩ pull-up resistors on CMD, DATA0, DATA1 and DATA3, and none on DATA2 (GPIO12). {esp32cam-schematic}",
+        "Espressif asks for 10 kΩ pull-ups on CMD and all four DATA lines when a card runs in SPI or 1-bit mode. {idf-sd-pullup}"
+      ],
+      "facts": [
+        [
+          "CLK",
+          "GPIO14 {esp32cam-spec}"
+        ],
+        [
+          "CMD",
+          "GPIO15 {esp32cam-spec}"
+        ],
+        [
+          "DATA0 to DATA3",
+          "GPIO2, GPIO4, GPIO12, GPIO13 {esp32cam-spec}"
+        ],
+        [
+          "Largest card",
+          "4 GB {esp32cam-spec}"
+        ]
+      ],
+      "pins": [
+        "io2",
+        "io4",
+        "io12",
+        "io13",
+        "io14",
+        "io15"
+      ],
+      "src": [
+        "esp32cam-spec",
+        "esp32cam-schematic",
+        "esp32cam-photo",
+        "idf-sd-pullup"
+      ]
+    },
+    {
+      "id": "flash-led",
+      "name": "Flash LED",
+      "summary": "The camera flash, on the memory card side. GPIO4 switches it through transistor Q1, so it lights when GPIO4 is high. {esp32cam-schematic} {esp32cam-photo}",
+      "facts": [
+        [
+          "Control pin",
+          "GPIO4 {esp32cam-schematic}"
+        ],
+        [
+          "Board current with the flash at full brightness",
+          "310 mA at 5 V {esp32cam-spec}"
+        ]
+      ],
+      "pins": [
+        "io4"
+      ],
+      "src": [
+        "esp32cam-schematic",
+        "esp32cam-photo",
+        "esp32cam-spec"
+      ],
+      "body": [
+        "GPIO4 is also DATA1 of the microSD slot, so the flash can light while the card is in use. {esp32cam-schematic}"
+      ]
+    },
+    {
+      "id": "psram",
+      "name": "PSRAM",
+      "summary": "8 MB of extra memory, called PSRAM, in an 8-pin package printed SO8W. GPIO16 selects it. {esp32cam-spec} {esp32cam-schematic} {esp32cam-pin-picture}",
+      "body": [
+        "The ESP32 can map up to 4 MB of external PSRAM into its address space. {idf-external-ram}",
+        "The Arduino core's board setting for this board turns PSRAM support on. {arduino-boards}"
+      ],
+      "pins": [
+        "io16"
+      ],
+      "shapes": [
+        {
+          "kind": "chip-soic",
+          "x": 14.647,
+          "z": -6.909,
+          "w": 5.39,
+          "d": 8.2,
+          "h": 2.0,
+          "rot": 90,
+          "label": "PSRAM"
+        }
+      ],
+      "src": [
+        "esp32cam-spec",
+        "esp32cam-schematic",
+        "esp32cam-pin-picture",
+        "idf-external-ram",
+        "arduino-boards"
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "3.3 V regulator",
+      "partNumber": "AMS1117",
+      "summary": "An AMS1117 in a SOT-223 package. It makes the board's 3.3 V from the 5V pin. {esp32cam-schematic} {esp32cam-pin-picture}",
+      "facts": [
+        [
+          "Input",
+          "5V pin {esp32cam-schematic}"
+        ],
+        [
+          "Output",
+          "3.3V pin and the module {esp32cam-schematic}"
+        ],
+        [
+          "Package",
+          "SOT-223 {esp32cam-pin-picture}"
+        ]
+      ],
+      "pins": [
+        "5v",
+        "3v3"
+      ],
+      "shapes": [
+        {
+          "kind": "regulator",
+          "x": 15.604,
+          "z": 1.24,
+          "w": 6.97,
+          "d": 6.86,
+          "h": 1.8,
+          "rot": 180,
+          "label": "AMS1117"
+        }
+      ],
+      "src": [
+        "esp32cam-schematic",
+        "esp32cam-pin-picture"
+      ],
+      "body": [
+        "The 5V pin goes straight to its input, with no diode or fuse in between. Its output is the board's 3.3 V, which feeds the module and the 3V3 pin. {esp32cam-schematic}"
+      ]
+    },
+    {
+      "id": "reset",
+      "name": "Reset button",
+      "summary": "Printed RST. When pressed it connects the module's reset line (CHP_PU) to GND. {esp32cam-schematic} {esp32cam-pin-picture}",
+      "shapes": [
+        {
+          "kind": "button",
+          "x": 16.865,
+          "z": 7.954,
+          "w": 4.0,
+          "d": 3.2,
+          "h": 2.0,
+          "label": "RST"
+        }
+      ],
+      "src": [
+        "esp32cam-schematic",
+        "esp32cam-pin-picture"
+      ],
+      "body": [
+        "Pressing it joins the module's enable pin, CHP_PU, to GND. A 10 kΩ resistor, R6, pulls the pin up while the button is not pressed. {esp32cam-schematic}"
+      ],
+      "facts": [
+        [
+          "Printed",
+          "RST {esp32cam-pin-picture}"
+        ],
+        [
+          "Connects",
+          "The module's enable pin (CHP_PU) to GND {esp32cam-schematic}"
+        ],
+        [
+          "Pull-up",
+          "R6, 10 kΩ {esp32cam-schematic}"
+        ]
+      ]
+    },
+    {
+      "id": "led1",
+      "name": "LED1",
+      "summary": "A small LED on GPIO33, which has no header pin. It lights when GPIO33 is low. {esp32cam-schematic}",
+      "body": [
+        "The Arduino core defines no LED_BUILTIN for this board. Its camera example names 33 as the pin for this LED. {arduino-pins} {arduino-camera-pins}"
+      ],
+      "shapes": [
+        {
+          "kind": "led",
+          "x": 9.019,
+          "z": 3.404,
+          "w": 1.06,
+          "d": 1.53,
+          "h": 0.6
+        }
+      ],
+      "src": [
+        "esp32cam-schematic",
+        "esp32cam-pin-picture",
+        "arduino-pins",
+        "arduino-camera-pins"
+      ],
+      "facts": [
+        [
+          "Printed",
+          "LED1 {esp32cam-pin-picture}"
+        ],
+        [
+          "Pin",
+          "GPIO33, no header pin {esp32cam-schematic}"
+        ],
+        [
+          "Lights when",
+          "GPIO33 is low {esp32cam-schematic}"
+        ],
+        [
+          "Resistor",
+          "R4, 1 kΩ, from 3V3 {esp32cam-schematic}"
+        ]
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Board length",
+      "text": "AI-Thinker's specification table and wiki give 27 × 40.5 × 4.5 mm {esp32cam-spec} {esp32cam-wiki}. The dimensioned drawing in the same specification gives 27 × 40 mm {esp32cam-spec}. This page uses the drawing."
+    },
+    {
+      "topic": "Supply voltage",
+      "text": "AI-Thinker's specification gives a supply range of 4.75 to 5.25 V {esp32cam-spec}. AI-Thinker's wiki says the input power must be at least 5 V and 2 A {esp32cam-wiki}. This page keeps the specification's 4.75 V row and quotes the wiki's figure beside it."
+    },
+    {
+      "topic": "Pin numbering",
+      "text": "The schematic numbers each 8-pin header from 1 at the antenna end {esp32cam-schematic}. The specification's minimal-system diagram numbers all 16 pins round the board, from IO4 as 1 to GND as 16, and its drawing puts the square pads at 5V and 3V3 {esp32cam-spec}. This page follows the schematic."
+    },
+    {
+      "topic": "Module marking",
+      "text": "The schematic names the module ESP-32S {esp32cam-schematic}. One AI-Thinker picture shows its can marked ESP32-S with a socket for an external antenna {esp32cam-photo}; the other shows it marked ESP32-CAM with no socket {esp32cam-pin-picture}. The ESP-32S datasheet offers both a printed antenna and an external socket {esp32-s-spec}."
+    },
+    {
+      "topic": "Revision",
+      "text": "The schematic is revision 1.6 of 30 January 2018 {esp32cam-schematic}; the specification is V1.0 of 2017 {esp32cam-spec}. Neither lists revisions or says which one is sold today. This page models schematic revision 1.6."
+    },
+    {
+      "topic": "Number of IO pins",
+      "text": "The specification table says the board has 9 IO pins {esp32cam-spec}. The schematic's headers carry ten GPIO numbers {esp32cam-schematic}. This page lists the header pins as the schematic shows them."
+    },
+    {
+      "topic": "PSRAM size",
+      "text": "AI-Thinker fits 8 MB of PSRAM {esp32cam-spec}. Espressif says the ESP32 can use up to 4 MB of addresses for external PSRAM {idf-external-ram}. This page gives the 8 MB fitted."
+    }
+  ],
+  "sources": [
+    {
+      "key": "esp32cam-wiki",
+      "label": "ESP32-CAM camera development board, AI-Thinker documentation wiki (archived copy, 2025-01-22)",
+      "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd",
+      "url": "https://web.archive.org/web/20250122180807id_/https://docs.ai-thinker.com/en/esp32-cam",
+      "kind": "product-page"
+    },
+    {
+      "key": "esp32cam-spec",
+      "label": "ESP32-CAM product specification V1.0, Chinese (archived copy, 2022-07-01)",
+      "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd",
+      "url": "https://web.archive.org/web/20220701131728id_/https://docs.ai-thinker.com/_media/esp32/docs/esp32-cam_product_specification_zh.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "esp32-s-spec",
+      "label": "ESP32-S module specification V1, Chinese (archived copy, 2020-10-23)",
+      "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd",
+      "url": "https://web.archive.org/web/20201023001717id_/https://docs.ai-thinker.com/_media/esp32/docs/esp32-s_product_specification_zh.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "esp32-datasheet",
+      "label": "ESP32 Series Datasheet, version 5.3",
+      "publisher": "Espressif Systems",
+      "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf",
+      "kind": "datasheet"
+    },
+    {
+      "key": "esp32cam-schematic",
+      "label": "ESP32_CAM schematic, revision 1.6 (archived copy, 2025-01-30)",
+      "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd",
+      "url": "https://web.archive.org/web/20250130103004id_/https://docs.ai-thinker.com/_media/esp32/docs/esp32_cam_sch.pdf",
+      "kind": "schematic"
+    },
+    {
+      "key": "esp32cam-pin-picture",
+      "label": "ESP32-CAM pin definition picture (archived copy, 2024-11-21)",
+      "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd",
+      "url": "https://web.archive.org/web/20241121111126im_/https://docs.ai-thinker.com/_media/esp32/boards/269b17ad-f1e6-4295-a407-45300983906e.png",
+      "kind": "pinout"
+    },
+    {
+      "key": "esp32cam-photo",
+      "label": "ESP32-CAM pictures of both faces (archived copy, 2022-07-01)",
+      "publisher": "Shenzhen Ai-Thinker Technology Co., Ltd",
+      "url": "https://web.archive.org/web/20220701131737im_/https://docs.ai-thinker.com/_media/esp32/boards/cam.65%E8%A7%84%E6%A0%BC%E4%B9%A6.jpg",
+      "kind": "other"
+    },
+    {
+      "key": "arduino-pins",
+      "label": "Arduino core for ESP32, pins_arduino.h for the esp32 variant (commit 58531a1)",
+      "publisher": "Espressif Systems",
+      "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/variants/esp32/pins_arduino.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-camera-pins",
+      "label": "Arduino core for ESP32, CameraWebServer camera_pins.h (commit 58531a1)",
+      "publisher": "Espressif Systems",
+      "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-boards",
+      "label": "Arduino core for ESP32, boards.txt entry esp32cam (commit 58531a1)",
+      "publisher": "Espressif Systems",
+      "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/boards.txt",
+      "kind": "code"
+    },
+    {
+      "key": "arduino-hardwareserial",
+      "label": "Arduino core for ESP32, HardwareSerial.h (commit 58531a1)",
+      "publisher": "Espressif Systems",
+      "url": "https://raw.githubusercontent.com/espressif/arduino-esp32/58531a10123010af0b60921e7b537f77bfe032a0/cores/esp32/HardwareSerial.h",
+      "kind": "code"
+    },
+    {
+      "key": "idf-gpio",
+      "label": "ESP-IDF Programming Guide, GPIO and RTC GPIO",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html",
+      "kind": "reference"
+    },
+    {
+      "key": "idf-sd-pullup",
+      "label": "ESP-IDF Programming Guide, SD pull-up requirements",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sd_pullup_requirements.html",
+      "kind": "reference"
+    },
+    {
+      "key": "idf-external-ram",
+      "label": "ESP-IDF Programming Guide, support for external RAM",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/external-ram.html",
+      "kind": "reference"
+    },
+    {
+      "key": "esptool-boot-mode",
+      "label": "esptool documentation, boot mode selection",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html",
+      "kind": "reference"
+    },
+    {
+      "key": "esp-faq-hardware",
+      "label": "ESP-FAQ, hardware design",
+      "publisher": "Espressif Systems",
+      "url": "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html",
+      "kind": "reference"
+    }
+  ],
+  "checkedOn": "2026-11-24",
+  "modelNote": "Copies of this board sold by other makers may differ. This page models AI-Thinker ESP32_CAM revision 1.6. The outline and the header pins come from the dimensioned drawing in AI-Thinker's specification {esp32cam-spec}; the module, its can, the regulator, the PSRAM chip, the reset button and LED1 were measured from AI-Thinker's pin picture, to about 0.3 mm {esp32cam-pin-picture}. The microSD slot, camera connector and flash LED sit on the other face and are not drawn. No AI-Thinker picture shows which face the header pins leave from. The 3D view draws them out of the memory card face, the way the board is sold and used; that direction is taken from photos of the board as sold, not from an AI-Thinker document. The 1.6 mm board thickness and every part height except the module's 3.0 mm are estimates."
+}
