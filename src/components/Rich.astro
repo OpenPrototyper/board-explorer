@@ -1,14 +1,22 @@
 ---
-import { formatText } from '../lib/text';
+import { formatText, groupMarks } from '../lib/text';
 
 interface Props {
   text: string;
   sourceKeys: string[];
+  /** 'brackets' is the datasheet's [N]; 'quiet' is the board page's small raised numbers, together ones comma-separated. */
+  marks?: 'brackets' | 'quiet';
 }
-const { text, sourceKeys } = Astro.props;
+const { text, sourceKeys, marks = 'brackets' } = Astro.props;
 const segs = formatText(text, sourceKeys);
+const quiet = marks === 'quiet' ? groupMarks(segs) : null;
 ---
-{segs.map((s) =>
+{quiet ? quiet.map((s) =>
+  s.t === 'text' ? s.v
+  : s.t === 'code' ? <code>{s.v}</code>
+  : s.t === 'marks' ? <sup class="marks">{s.ns.map((m, i) => <Fragment>{i > 0 && ','}<a class="cite" href={`#source-${m.n}`} aria-label={`Source ${m.n}`}>{m.n}</a></Fragment>)}</sup>
+  : null
+) : segs.map((s) =>
   s.t === 'text' ? s.v
   : s.t === 'code' ? <code>{s.v}</code>
   : <a class="cite" href={`#source-${s.n}`} aria-label={`Source ${s.n}`}>[{s.n}]</a>

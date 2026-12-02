@@ -31,7 +31,7 @@ function row(pin: Pin) {
 ---
 <section id="pins" class="pins">
   <h2 class="section-title">Every pin</h2>
-  <p class="intro"><Rich text={board.pinIntro} sourceKeys={sourceKeys} /></p>
+  <p class="intro"><Rich text={board.pinIntro} sourceKeys={sourceKeys} marks="quiet" /></p>
   <div class="headers">
     {board.headers.map((header) => (
       <div>
@@ -54,9 +54,9 @@ function row(pin: Pin) {
                 )}
                 {(r.warning || r.roles || r.note) && (
                   <span class="note">
-                    {r.warning && <span class="warn"><Rich text={r.warning} sourceKeys={sourceKeys} /></span>}
+                    {r.warning && <span class="warn"><Rich text={r.warning} sourceKeys={sourceKeys} marks="quiet" /></span>}
                     {r.warning && (r.roles || r.note) && ' '}
-                    {r.roles}{r.roles && r.note ? '. ' : ''}{r.note && <Rich text={r.note} sourceKeys={sourceKeys} />}
+                    {r.roles}{r.roles && r.note ? '. ' : ''}{r.note && <Rich text={r.note} sourceKeys={sourceKeys} marks="quiet" />}
                   </span>
                 )}
               </li>
@@ -66,7 +66,7 @@ function row(pin: Pin) {
       </div>
     ))}
   </div>
-  {board.tagFootnote && <p class="foot"><Rich text={board.tagFootnote} sourceKeys={sourceKeys} /></p>}
+  {board.tagFootnote && <p class="foot"><Rich text={board.tagFootnote} sourceKeys={sourceKeys} marks="quiet" /></p>}
 </section>
 
 <style>

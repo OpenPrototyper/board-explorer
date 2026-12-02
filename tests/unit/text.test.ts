@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { citations, formatText } from '../../src/lib/text';
+import { citations, formatText, groupMarks } from '../../src/lib/text';
 import { citedKeys } from '../../src/schema/validate';
 
 describe('one citation grammar', () => {
@@ -48,5 +48,20 @@ describe('formatText', () => {
   });
   it('throws on an unknown key', () => {
     expect(() => formatText('x {nope}', keys)).toThrow('unknown source key "nope"');
+  });
+});
+
+describe('groupMarks', () => {
+  it('joins marks that sit together and hugs them to the word before', () => {
+    const segs = groupMarks(formatText('Wired to A4. {a} {b} Then {c}', ['a', 'b', 'c']));
+    expect(segs).toEqual([
+      { t: 'text', v: 'Wired to A4.' },
+      { t: 'marks', ns: [{ key: 'a', n: 1 }, { key: 'b', n: 2 }] },
+      { t: 'text', v: ' Then' },
+      { t: 'marks', ns: [{ key: 'c', n: 3 }] },
+    ]);
+  });
+  it('keeps code spans and leaves text without marks alone', () => {
+    expect(groupMarks(formatText('Call `f()` now.', []))).toEqual(formatText('Call `f()` now.', []));
   });
 });

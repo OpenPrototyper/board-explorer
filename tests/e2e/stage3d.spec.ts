@@ -725,6 +725,7 @@ test('a colour picked before the model is drawn lights it once it is', async ({ 
   await page.goto(`${url}?bxtest=1`);
   // "Show on board" in the watch-outs, far below the stage: it picks its pins and brings the stage on screen.
   const reveal = page.locator('.kbtn[data-reveal][data-focus="watch:one-supply"]');
+  await page.locator('.qrow:has(.kbtn[data-focus="watch:one-supply"]) summary').click();
   await reveal.scrollIntoViewIfNeeded();
   await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
   await reveal.click();

@@ -428,6 +428,91 @@ html:not(.js) .js-only {
   }
 }
 
+/* ---- Quiet rows: a details whose summary is one line with a chevron at its right end ---- */
+.qrow + .qrow {
+  border-top: 1px solid var(--line);
+}
+
+.qrow-sum {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 44px;
+  padding: 6px 32px 6px 4px;
+  border-radius: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.qrow-sum::-webkit-details-marker {
+  display: none;
+}
+
+.qrow-sum::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.qrow[open] > .qrow-sum::after {
+  transform: translateY(-30%) rotate(225deg);
+}
+
+.qrow-sum:hover {
+  background: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qrow-sum::after {
+    transition: none;
+  }
+}
+
+.qrow-body {
+  padding: 2px 4px 14px;
+  color: var(--ink2);
+  max-width: 78ch;
+}
+
+.qrow-body > p {
+  margin: 6px 0;
+}
+
+/* A section's count, beside its heading. */
+.count {
+  margin-left: 8px;
+  color: var(--muted);
+  font-family: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* A source number on the board page: small, muted and raised without opening up the line. */
+.marks {
+  font-size: 0.72em;
+  line-height: 0;
+  color: var(--muted);
+}
+
+.marks .cite {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marks .cite:hover {
+  text-decoration: underline;
+}
+
 /* ---- Colour key focus: pins outside the lit group fade but stay visible ---- */
 .pn[data-dim] {
   opacity: 0.14;

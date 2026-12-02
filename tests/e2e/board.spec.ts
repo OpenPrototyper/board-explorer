@@ -21,12 +21,44 @@ test('board page shows the approved content', async ({ page }) => {
   await expect(page.locator('main')).not.toContainText(/undefined|NaN|\{[a-z-]+\}/);
 });
 
-test('citations point at numbered sources', async ({ page }) => {
+test('Watch out titles show without their text until a row is opened', async ({ page }) => {
   await page.goto(url);
-  const cite = page.locator('a.cite').first();
+  const rows = page.locator('#watch ~ .watch .qrow');
+  const n = await rows.count();
+  expect(n).toBeGreaterThan(0);
+  for (let i = 0; i < n; i++) {
+    await expect(rows.nth(i).locator('summary')).toBeVisible();
+    await expect(rows.nth(i).locator('.qrow-body')).toBeHidden();
+  }
+  await rows.first().locator('summary').click();
+  await expect(rows.first().locator('.qrow-body')).toBeVisible();
+});
+
+test('a source number opens Sources at its entry', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('#watch ~ .watch .qrow summary').first().click();
+  const cite = page.locator('#watch ~ .watch .qrow').first().locator('a.cite').first();
+  await expect(cite).toHaveText(/^\d+$/);
   const href = await cite.getAttribute('href');
   expect(href).toMatch(/^#source-\d+$/);
-  await expect(page.locator(href!)).toHaveCount(1);
+  await expect(page.locator('#sources details')).not.toHaveAttribute('open', /.*/);
+  await cite.click();
+  await expect(page.locator('#sources details')).toHaveAttribute('open', '');
+  await expect(page.locator(href!)).toBeInViewport();
+});
+
+test('a Watch out row works from the keyboard and shows the focus ring', async ({ page }) => {
+  await page.goto(url);
+  const summary = page.locator('#watch ~ .watch .qrow summary').first();
+  await summary.focus();
+  await page.keyboard.press('Tab'); // away and back, so the ring is the keyboard's
+  await page.keyboard.press('Shift+Tab');
+  await expect(summary).toBeFocused();
+  expect(await summary.evaluate((el) => getComputedStyle(el).outlineWidth)).toBe('3px');
+  await page.keyboard.press('Enter');
+  await expect(summary.locator('..')).toHaveAttribute('open', '');
+  await page.keyboard.press('Space');
+  await expect(summary.locator('..')).not.toHaveAttribute('open', /.*/);
 });
 
 test('source links are https and open the vendor document', async ({ page }) => {
@@ -135,6 +167,7 @@ test('the page reads and tabs in the order it is seen: on a phone the stage befo
 
 test('Show on board lights only the pins a warning is about and brings the stage into view', async ({ page }) => {
   await page.goto(url);
+  await page.locator('.qrow:has(.kbtn[data-focus="watch:wifi-analog"]) summary').click();
   await page.locator('.kbtn[data-focus="watch:wifi-analog"]').click();
   expect(await lit(page, '#stage svg .pad.pn')).toBe(9);
   await expect(page.locator('#stage')).toBeInViewport();

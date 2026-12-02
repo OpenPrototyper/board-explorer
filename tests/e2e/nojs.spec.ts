@@ -20,3 +20,15 @@ test('board page is complete without JavaScript', async ({ page }) => {
     await expect(page.locator(`#stage ${control}`)).toBeHidden();
   }
 });
+
+test('Watch out and Sources rows open without JavaScript', async ({ page }) => {
+  await page.goto('/boards/esp32-devkitc-v4/');
+  const row = page.locator('#watch ~ .watch .qrow').first();
+  await expect(row.locator('.qrow-body')).toBeHidden();
+  await row.locator('summary').click();
+  await expect(row.locator('.qrow-body p')).toBeVisible();
+  const sources = page.locator('#sources details');
+  await expect(sources.locator('ol')).toBeHidden();
+  await sources.locator('summary').click();
+  await expect(sources.locator('ol li')).toHaveCount(12);
+});

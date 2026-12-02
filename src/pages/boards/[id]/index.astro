@@ -52,9 +52,9 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
       {board.provenance === 'community' && <CommunityBanner note={board.provenanceNote ?? ''} sources={board.sources} />}
     </section>
     <div class="lede">
-      <p class="summary"><Rich text={board.summary} sourceKeys={sourceKeys} /></p>
+      <p class="summary"><Rich text={board.summary} sourceKeys={sourceKeys} marks="quiet" /></p>
       <ul class="facts" aria-label="Key facts">
-        {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} /></li>)}
+        {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} marks="quiet" /></li>)}
       </ul>
       <div class="actions no-print">
         <a class="btn" href={`/boards/${board.id}/datasheet/`}>View generated datasheet</a>
@@ -107,6 +107,9 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
   // After the stage, which says whether the model can be drawn.
   import { initParts } from '../../../scripts/parts';
   initParts();
+  // A link into a closed row opens it: a source number, a pin's "See it in the list", an address with a hash.
+  import { initRows } from '../../../scripts/rows';
+  initRows();
 </script>
 
 <style>

@@ -30,6 +30,37 @@ export function formatText(text: string, sourceKeys: string[]): Seg[] {
   return segs;
 }
 
+export type Marks = { t: 'marks'; ns: { key: string; n: number }[] };
+
+/** Runs of cite segments separated only by whitespace become one Marks; whitespace just before a Marks is dropped. */
+export function groupMarks(segs: Seg[]): (Seg | Marks)[] {
+  const out: (Seg | Marks)[] = [];
+  for (let i = 0; i < segs.length; i++) {
+    const s = segs[i];
+    if (s.t !== 'cite') {
+      out.push(s);
+      continue;
+    }
+    const prev = out[out.length - 1];
+    if (prev?.t === 'text') {
+      const v = prev.v.trimEnd();
+      if (v === '') out.pop();
+      else prev.v = v;
+    }
+    const ns = [{ key: s.key, n: s.n }];
+    // A whitespace-only text followed by another cite is the gap inside one run.
+    for (;;) {
+      const gap = segs[i + 1];
+      const next = gap?.t === 'text' && gap.v.trim() === '' ? segs[i + 2] : gap;
+      if (next?.t !== 'cite') break;
+      ns.push({ key: next.key, n: next.n });
+      i += next === gap ? 1 : 2;
+    }
+    out.push({ t: 'marks', ns });
+  }
+  return out;
+}
+
 /** '2026-11-24' -> '24 November 2026'. */
 export function longDate(iso: string): string {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

@@ -23,24 +23,26 @@ function badge(w: WatchOut): { label: string; tone: string } {
 ---
 {board.watchOuts.length > 0 && (
   <div class="panel">
-    <h2 class="section-title" id="watch">Watch out</h2>
-    <ul class="watch">
+    <h2 class="section-title" id="watch">Watch out<span class="count" aria-hidden="true">{board.watchOuts.length}</span></h2>
+    <div class="watch">
       {board.watchOuts.map((w) => {
         const { label, tone } = badge(w);
         return (
-          <li>
-            <div class="head">
+          <details class="qrow">
+            <summary class="qrow-sum">
               <span class:list={['tag', tone]}>{label}</span>
               <strong>{w.title}</strong>
+            </summary>
+            <div class="qrow-body">
+              <p><Rich text={w.text} sourceKeys={sourceKeys} marks="quiet" /></p>
+              {focuses.has(`watch:${w.id}`) && (
+                <button type="button" class="kbtn plain js-only" data-focus={`watch:${w.id}`} data-reveal aria-pressed="false">Show on board</button>
+              )}
             </div>
-            <p><Rich text={w.text} sourceKeys={sourceKeys} /></p>
-            {focuses.has(`watch:${w.id}`) && (
-              <button type="button" class="kbtn plain js-only" data-focus={`watch:${w.id}`} data-reveal aria-pressed="false">Show on board</button>
-            )}
-          </li>
+          </details>
         );
       })}
-    </ul>
+    </div>
   </div>
 )}
 
@@ -52,34 +54,16 @@ function badge(w: WatchOut): { label: string; tone: string } {
   }
 
   .watch {
-    margin: 14px 0 0;
-    padding: 0;
-    list-style: none;
+    margin: 10px 0 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  li {
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-  }
-
-  .head .tag {
+  .watch .tag {
     margin: 0;
   }
 
   strong {
-    font-size: 18px;
-  }
-
-  p {
-    margin: 4px 0 0;
-    color: var(--ink2);
+    font-size: 17px;
   }
 
   .kbtn {

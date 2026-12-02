@@ -12,13 +12,18 @@ const sourceKeys = board.sources.map((s) => s.key);
 const checked = longDate(board.checkedOn);
 ---
 <section id="sources" class="sources">
-  <h2 class="section-title">Sources</h2>
-  <ol>
-    {board.sources.map((s, i) => (
-      <li id={`source-${i + 1}`}><a href={s.url}>{s.label}</a>, {s.publisher}{isPdf(s.url) && ' (PDF)'}</li>
-    ))}
-  </ol>
-  <p class="checked">Checked against these documents on {checked}. <Rich text={board.modelNote} sourceKeys={sourceKeys} /></p>
+  <h2 class="section-title">Sources<span class="count" aria-hidden="true">{board.sources.length}</span></h2>
+  <details class="qrow">
+    <summary class="qrow-sum"><strong>{board.sources.length} documents, checked on {checked}</strong></summary>
+    <div class="qrow-body">
+      <ol>
+        {board.sources.map((s, i) => (
+          <li id={`source-${i + 1}`}><a href={s.url}>{s.label}</a>, {s.publisher}{isPdf(s.url) && ' (PDF)'}</li>
+        ))}
+      </ol>
+      <p class="checked">Checked against these documents on {checked}. <Rich text={board.modelNote} sourceKeys={sourceKeys} marks="quiet" /></p>
+    </div>
+  </details>
 </section>
 
 <style>
@@ -29,8 +34,13 @@ const checked = longDate(board.checkedOn);
     background: var(--soft);
   }
 
+  .qrow {
+    margin-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
   ol {
-    margin: 12px 0 0;
+    margin: 4px 0 0;
     padding-left: 24px;
   }
 

@@ -35,3 +35,8 @@ test('the board page links to its datasheet', async ({ page }) => {
   await page.getByRole('link', { name: 'View generated datasheet' }).click();
   await expect(page).toHaveURL(/\/boards\/esp32-devkitc-v4\/datasheet\/$/);
 });
+
+test('the datasheet keeps its source numbers in square brackets', async ({ page }) => {
+  await page.goto('/boards/esp32-devkitc-v4/datasheet/');
+  await expect(page.locator('a.cite').first()).toHaveText(/^\[\d+\]$/);
+});

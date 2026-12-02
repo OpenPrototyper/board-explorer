@@ -30,14 +30,14 @@ const sources = part.src.flatMap((key) => {
 ---
 <Heading class:list={['name', `level-${level}`]} tabindex={level === 2 ? '-1' : undefined}>{part.name}</Heading>
 {part.partNumber && <p class="number">Part number: <code>{part.partNumber}</code></p>}
-<p><Rich text={part.summary} sourceKeys={sourceKeys} /></p>
+<p><Rich text={part.summary} sourceKeys={sourceKeys} marks="quiet" /></p>
 {part.facts && part.facts.length > 0 && (
   <table>
     <tbody>
       {part.facts.map(([name, value]) => (
         <tr>
           <th scope="row">{name}</th>
-          <td><Rich text={value} sourceKeys={sourceKeys} /></td>
+          <td><Rich text={value} sourceKeys={sourceKeys} marks="quiet" /></td>
         </tr>
       ))}
     </tbody>
@@ -56,8 +56,8 @@ const sources = part.src.flatMap((key) => {
     ))}
   </p>
 )}
-{part.body?.map((text) => <p><Rich text={text} sourceKeys={sourceKeys} /></p>)}
-{part.tryIt && <p class="try"><strong>Try it:</strong> <Rich text={part.tryIt} sourceKeys={sourceKeys} /></p>}
+{part.body?.map((text) => <p><Rich text={text} sourceKeys={sourceKeys} marks="quiet" /></p>)}
+{part.tryIt && <p class="try"><strong>Try it:</strong> <Rich text={part.tryIt} sourceKeys={sourceKeys} marks="quiet" /></p>}
 {sources.length > 0 && (
   <p class="sources">
     Sources:{' '}
