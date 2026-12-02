@@ -124,29 +124,38 @@ test('each board card shows a picture of the board, in the theme, and it is not 
   expect(await cards.first().locator('a:not([tabindex="-1"])').count()).toBe(1);
 });
 
-test('a card the search hides does not load its picture', async ({ page }) => {
+test('a card the search hides never downloads its picture', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
+  const asked: string[] = [];
+  page.on('request', (r) => { const m = /\/pictures\/(.+)-(?:light|dark)\.webp$/.exec(r.url()); if (m) asked.push(m[1]); });
   await page.goto('/');
-  await page.waitForLoadState('networkidle');
-  // Which cards' pictures (either theme's) have loaded: only a card that is on or near the screen has loaded one.
-  const loadedCards = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('#boards [data-card]')]
-    .filter((c) => [...c.querySelectorAll('img')].some((i) => i.complete && i.naturalWidth > 0)).map((c) => c.dataset.id!));
-  const before = new Set(await loadedCards()); // near the top, loaded before anyone searches
+  // Search before anyone scrolls: only the cards near the top (within the browser's lazy-load distance, at most 3000 px
+  // below the screen) may have loaded a picture by now. Eager images would have fetched every card's.
+  const NEAR = 3000;
   const word = narrowingWord();
   const keep = new Set(matching(word).map((b) => b.id));
+  const depth: Record<string, number> = await page.evaluate(() => Object.fromEntries(
+    [...document.querySelectorAll<HTMLElement>('#boards [data-card]')].map((c) => [c.dataset.id!, c.getBoundingClientRect().top + scrollY])));
   await page.getByLabel('Type the name printed on your board').fill(word);
-  const shown = page.locator('#boards [data-card]:visible');
-  await expect(shown).toHaveCount(keep.size);
-  // Look at every card that is left, so each of their pictures loads.
-  for (const img of await shown.locator('img:visible').all()) {
-    await img.scrollIntoViewIfNeeded();
+  await expect(page.locator('#boards [data-card]:visible')).toHaveCount(keep.size);
+  // Then look at the whole page, top to bottom.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    scrollTo(0, document.documentElement.scrollHeight);
+  });
+  await page.waitForLoadState('networkidle');
+  // A board that a family tile pictures is fetched for that tile, so it says nothing about its card.
+  const tiled = new Set(families.map((f) => f.picture));
+  const far = catalogue.filter((b) => !keep.has(b.id) && !tiled.has(b.id) && depth[b.id] > page.viewportSize()!.height + NEAR);
+  expect(far.length, 'some hidden card sits far below the top').toBeGreaterThan(0);
+  expect(asked.filter((id) => far.some((b) => b.id === id)), 'pictures fetched for hidden cards').toEqual([]);
+  // The cards that are shown did load theirs.
+  for (const img of await page.locator('#boards [data-card]:visible img:visible').all()) {
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   }
-  await page.waitForLoadState('networkidle');
-  expect(catalogue.some((b) => !keep.has(b.id))).toBe(true);
-  // Every card whose picture loaded since the search is one that is still shown.
-  const late = (await loadedCards()).filter((id) => !before.has(id));
-  expect(late.filter((id) => !keep.has(id))).toEqual([]);
 });
 
 test('search and filters narrow the boards and can be cleared', async ({ page }) => {
