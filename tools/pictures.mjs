@@ -1,13 +1,13 @@
-// npm run pictures:families
-// Makes the pictures on the home page's family tiles (spec 8): for each family in src/data/families.json that has a
-// `picture` (a board id), the board's 3D model on the stage's own colour, once per theme, as
-// public/families/<family-id>-<theme>.webp (720 x 450 px: twice the widest tile, 360 CSS px, so sharp on a 2x screen;
-// drawn as a 480 x 300 canvas at 1.5 device pixels to the CSS pixel, which keeps the model framed as at 480 x 300).
-// A file is written only for a page that drew with no console error, and only when it is under the size the unit test
-// allows. Exits non-zero on any failure. Takes the board:check lock, because it builds into the shared dist/; run it
-// alone. Run it again after the model of a pictured board or the viewer's look changes, and commit the files.
+// npm run pictures [-- <board-id> ...]
+// Makes the picture of every listed board (spec 10.1): the board's 3D model on the stage's own colour, once per theme,
+// as public/pictures/<board-id>-<theme>.webp (720 x 450 px: twice the widest card or tile, 360 CSS px, so sharp on a 2x
+// screen; drawn as a 480 x 300 canvas at 1.5 device pixels to the CSS pixel, which keeps the model framed as at
+// 480 x 300). The board cards and the family tiles on the home page show them. Board ids as arguments redo only those
+// boards. A file is written only for a page that drew with no console error, and only when it is under the size the
+// unit test allows. Exits non-zero on any failure. Takes the board:check lock, because it builds into the shared dist/;
+// run it alone. Run it again after the model of a board or the viewer's look changes, and commit the files.
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -19,15 +19,27 @@ const H = 300;
 const SCALE = 1.5;
 const OUT_W = W * SCALE;
 const OUT_H = H * SCALE;
-// Each file is under this many bytes, as tests/unit/families.test.ts checks.
+// Each file is under this many bytes, as tests/unit/pictures.test.ts checks.
 const MAX_BYTES = 40_000;
 const QUALITY = 0.8;
 // The share of the canvas that must be drawn: the same as DRAWN in tests/e2e/every-board.spec.ts.
 const DRAWN = 0.03;
 
-const families = JSON.parse(readFileSync('src/data/families.json', 'utf8')).filter((f) => f.picture);
-if (families.length === 0) {
-  console.error('no family in src/data/families.json has a picture');
+// Every listed board (the zz-test-* fixtures have a page but are never listed, as in src/lib/catalog.ts), or the ones named.
+const all = readdirSync('boards', { withFileTypes: true })
+  .filter((d) => d.isDirectory() && existsSync(join('boards', d.name, 'board.json')))
+  .map((d) => JSON.parse(readFileSync(join('boards', d.name, 'board.json'), 'utf8')).id)
+  .filter((id) => !id.startsWith('zz-test-'))
+  .sort();
+const asked = process.argv.slice(2);
+const unknown = asked.filter((id) => !all.includes(id));
+if (unknown.length > 0) {
+  console.error(`not a listed board: ${unknown.join(', ')}`);
+  process.exit(1);
+}
+const ids = asked.length > 0 ? [...new Set(asked)] : all;
+if (ids.length === 0) {
+  console.error('no board in boards/');
   process.exit(1);
 }
 
@@ -35,7 +47,7 @@ if (families.length === 0) {
 const lock = resolve(process.env.BX_CHECK_LOCK ?? join('.board-check', '.lock'));
 mkdirSync(dirname(lock), { recursive: true });
 if (!takeLock(lock)) {
-  console.error('board:check or pictures:families is already running (one at a time)');
+  console.error('board:check or pictures is already running (one at a time)');
   console.error(`If no other run is going, remove ${lock} and try again.`);
   process.exit(1);
 }
@@ -63,11 +75,12 @@ const free = (port) =>
 let port = 4330;
 while (!(await free(port))) port++;
 
-const outDir = resolve('public', 'families');
+const outDir = resolve('public', 'pictures');
 mkdirSync(outDir, { recursive: true });
 
 server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port)], { stdio: 'ignore' });
 let failed = false;
+let done = 0;
 try {
   const base = `http://127.0.0.1:${port}`;
   for (let i = 0; ; i++) {
@@ -85,14 +98,14 @@ try {
       await ctx.addInitScript((t) => {
         try { localStorage.setItem('bx-theme', t); } catch {}
       }, theme);
-      for (const f of families) {
-        const file = join(outDir, `${f.id}-${theme}.webp`);
+      for (const id of ids) {
+        const file = join(outDir, `${id}-${theme}.webp`);
         try {
           const page = await ctx.newPage();
           const errors = [];
           page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
           page.on('pageerror', (e) => errors.push(String(e)));
-          await page.goto(`${base}/boards/${f.picture}/?bxtest=1`, { waitUntil: 'networkidle' });
+          await page.goto(`${base}/boards/${id}/?bxtest=1`, { waitUntil: 'networkidle' });
           // No hints, no controls over the model, no rounded corners (the scene's clip them). The canvas is made exactly
           // W x H: the viewer follows its size.
           await page.addStyleTag({ content: `.hint, .zoom-hint { display: none !important; } .scene { border-radius: 0 !important; } .stage-3d { width: ${W}px !important; height: ${H}px !important; aspect-ratio: auto !important; max-height: none !important; border-radius: 0 !important; }` });
@@ -143,10 +156,11 @@ try {
           for (const e of errors) throw new Error(`console error: ${e}`);
           if (webp.length >= MAX_BYTES) throw new Error(`the WebP is ${webp.length} bytes, not under ${MAX_BYTES}: lower QUALITY`);
           writeFileSync(file, webp);
-          console.log(`${f.id}-${theme}.webp  ${webp.length} bytes  (${f.picture})`);
+          console.log(`[${++done}/${ids.length * 2}] ${id}-${theme}.webp  ${webp.length} bytes`);
           await page.close();
         } catch (e) {
-          console.error(`${f.id} (${f.picture}, ${theme}): ${e.message ?? e}`);
+          done++;
+          console.error(`[${done}/${ids.length * 2}] ${id} (${theme}): ${e.message ?? e}`);
           failed = true;
         }
       }

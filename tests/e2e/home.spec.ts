@@ -13,7 +13,7 @@ const repo = fileURLToPath(new URL('../../', import.meta.url));
 const json = (path: string) => JSON.parse(readFileSync(repo + path, 'utf8'));
 interface B { id: string; name: string; maker: string; families: string[]; aliases: string[]; filters: { wireless: string[]; logic: string; shape: string[]; core: string; armCortex: boolean; linux: boolean } }
 const makers: { id: string; name: string }[] = json('src/data/makers.json');
-const families: { id: string; name: string; blurb: string }[] = json('src/data/families.json');
+const families: { id: string; name: string; blurb: string; picture?: string }[] = json('src/data/families.json');
 const blurbs: Record<string, string> = Object.fromEntries(families.map((f) => [f.id, f.blurb]));
 const catalogue: B[] = readdirSync(repo + 'boards', { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -74,12 +74,13 @@ test('each family tile shows a picture of one of our boards, in the theme, and n
   await expect(tiles).toHaveCount(families.length);
   const pictured = families.filter((f) => catalogue.some((b) => b.families.includes(f.id)));
   expect(pictured.length).toBe(11);
+  const pictureOf = (id: string) => families.find((f) => f.id === id)!.picture!;
   const check = async (suffix: string) => {
     for (const f of pictured) {
-      const tile = page.locator('#families .tile', { has: page.locator(`img[src$="/families/${f.id}-light.webp"]`) });
+      const tile = page.locator('#families .tile', { has: page.locator(`img[src$="/pictures/${pictureOf(f.id)}-light.webp"]`) });
       const img = tile.locator('img:visible');
       await expect(img, `${f.id} in ${suffix}`).toHaveCount(1);
-      await expect(img).toHaveAttribute('src', new RegExp(`/families/${f.id}-${suffix}\\.webp$`));
+      await expect(img).toHaveAttribute('src', new RegExp(`/pictures/${pictureOf(f.id)}-${suffix}\\.webp$`));
       await img.scrollIntoViewIfNeeded(); // loading="lazy": it loads when near the screen
       await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth), `${f.id} ${suffix} loaded`).toBeGreaterThan(0);
       await expect(tile).not.toContainText(blurbs[f.id]);
@@ -90,9 +91,68 @@ test('each family tile shows a picture of one of our boards, in the theme, and n
   await switcher.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await check('dark');
-  const srcs = await page.locator('img[src*="/families/"]').evaluateAll((l) => l.map((i) => i.getAttribute('alt')));
+  const srcs = await page.locator('#families img').evaluateAll((l) => l.map((i) => i.getAttribute('alt')));
   expect(srcs.length).toBe(pictured.length * 2);
   expect(srcs.every((a) => a === '')).toBe(true);
+});
+
+test('each board card shows a picture of the board, in the theme, and it is not a second stop for Tab', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const cards = page.locator('#boards [data-card]');
+  await expect(cards).toHaveCount(total);
+  const check = async (suffix: string) => {
+    for (const b of catalogue) {
+      const card = page.locator(`#boards [data-card][data-id="${b.id}"]`);
+      const img = card.locator('img:visible');
+      await expect(img, `${b.id} in ${suffix}`).toHaveCount(1);
+      await expect(img).toHaveAttribute('src', `/pictures/${b.id}-${suffix}.webp`);
+      await expect(img).toHaveAttribute('alt', '');
+      await img.scrollIntoViewIfNeeded(); // loading="lazy": it loads when near the screen
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth), `${b.id} ${suffix} loaded`).toBeGreaterThan(0);
+      const link = card.locator('a:has(img)');
+      await expect(link).toHaveAttribute('href', `/boards/${b.id}/`);
+      await expect(link).toHaveAttribute('tabindex', '-1');
+      await expect(link).toHaveAttribute('aria-hidden', 'true');
+    }
+  };
+  await check('light');
+  await page.locator('.site-header [data-theme-switch]:visible').first().click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await check('dark');
+  // The name is the one link in the Tab order.
+  expect(await cards.first().locator('a:not([tabindex="-1"])').count()).toBe(1);
+});
+
+test('a card the search hides does not load its picture', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  const asked = new Set<string>();
+  page.on('request', (r) => { const m = /\/pictures\/(.+)-(light|dark)\.webp$/.exec(r.url()); if (m) asked.add(m[1]); });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  const before = new Set(asked); // the pictures near the top, which load before anyone searches
+  const word = narrowingWord();
+  const keep = new Set(matching(word).map((b) => b.id));
+  await page.getByLabel('Type the name printed on your board').fill(word);
+  const shown = page.locator('#boards [data-card]:visible');
+  await expect(shown).toHaveCount(keep.size);
+  // Look at every card that is left, so each of their pictures loads.
+  for (const img of await shown.locator('img:visible').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.waitForLoadState('networkidle');
+  const hidden = catalogue.filter((b) => !keep.has(b.id));
+  expect(hidden.length).toBeGreaterThan(0);
+  // What loaded after the search is a picture of a card that is still shown; no hidden card's picture was fetched.
+  const late = [...asked].filter((id) => !before.has(id));
+  expect(late.filter((id) => !keep.has(id))).toEqual([]);
+  // And a hidden card's picture that was not near the top has not loaded.
+  const loaded = await page.evaluate((ids) => ids.filter((id) => {
+    const img = document.querySelector<HTMLImageElement>(`#boards [data-card][data-id="${id}"] img[src$="-light.webp"]`)!;
+    return img.complete && img.naturalWidth > 0;
+  }), hidden.map((b) => b.id).filter((id) => !before.has(id)));
+  expect(loaded).toEqual([]);
 });
 
 test('search and filters narrow the boards and can be cleared', async ({ page }) => {
