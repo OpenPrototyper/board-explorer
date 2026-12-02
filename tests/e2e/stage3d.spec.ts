@@ -192,6 +192,37 @@ test('the model fills the page column and the colour key is on the first screen 
   expect(Math.abs((await box('#stage')).width - (await box('.board')).width)).toBeLessThanOrEqual(1);
 });
 
+// The model's height comes from where the stage sits on each board (facts on two lines, a community banner, a title row
+// that wraps on a tablet), not from the Uno's.
+for (const [board, width, height] of [
+  ['teensy-4-0', 1280, 800],
+  ['arduino-uno-r3', 768, 1024],
+  ['nodemcu-esp8266', 1440, 900],
+  ['nodemcu-esp8266', 1920, 1080],
+] as const) {
+  test(`on ${board} at ${width} x ${height} the whole stage, its colour key too, is on the first screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(`/boards/${board}/`);
+    await opened(page);
+    const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
+    await expect.poll(async () => { const k = await box('#stage .key'); return k.y + k.height; }).toBeLessThanOrEqual(height);
+    const canvas = await box('#stage .stage-3d');
+    expect(canvas.height).toBeGreaterThanOrEqual(360);
+    expect(canvas.height).toBeLessThanOrEqual(640);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+}
+
+test('on a community board at 1280 x 800 the banner keeps its place above the stage and the model keeps its 360 px', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/boards/nodemcu-esp8266/');
+  await opened(page);
+  const banner = (await page.getByRole('note', { name: 'Community design' }).boundingBox())!;
+  await expect(page.getByRole('note', { name: 'Community design' })).toContainText('Community design. No single maker stands behind this board.');
+  expect(banner.y + banner.height).toBeLessThanOrEqual((await page.locator('#stage').boundingBox())!.y);
+  expect((await page.locator('#stage .stage-3d').boundingBox())!.height).toBeGreaterThanOrEqual(360);
+});
+
 test('the ESP32 has no Underside button; a board with parts underneath has one', async ({ page }) => {
   await page.goto(url);
   await opened(page);

@@ -96,6 +96,23 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
   place();
   oneColumn.addEventListener('change', place);
 
+  // A wide stage's model is as tall as the first screen leaves under what sits above it on this board (the facts on
+  // one line or two, a community banner, a title row that wraps) and the stage's own bar and colour key (the styles
+  // below): everything in the stage but its scene. Measured at load, once the fonts are in, on resize, and whenever the
+  // stage changes size (the bar gaining the 3D buttons, a wrap). Not in full screen, which has its own rules.
+  const stage = document.getElementById('stage');
+  const scene = stage?.querySelector<HTMLElement>('.scene');
+  const measure = (): void => {
+    if (!stage || !scene || stage.classList.contains('is-full')) return;
+    const s = stage.getBoundingClientRect();
+    const chrome = Math.ceil(s.top + window.scrollY + s.height - scene.getBoundingClientRect().height);
+    stage.style.setProperty('--bx-chrome-wide', `${chrome}px`);
+  };
+  measure();
+  void document.fonts?.ready.then(measure);
+  window.addEventListener('resize', measure);
+  if (stage && typeof ResizeObserver !== 'undefined') new ResizeObserver(measure).observe(stage);
+
   import { initFocus } from '../../../scripts/focus';
   initFocus();
   import { initPopups } from '../../../scripts/popup';
@@ -201,22 +218,21 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
     display: block;
   }
 
-  .explore > :global(.part-panel) {
-    margin-top: 20px;
-  }
-
   /* The model is wide on a wide screen: tall enough to see, and short enough that the colour key is on the first
-     screen too. The flat drawing (no WebGL) is centred in the stage. Not in full screen, which has its own rules. */
+     screen too. What sits above the model and below it is measured on each board (--bx-chrome-wide, the script
+     above); without scripts, the Uno's 352 px. Never under 360 px tall, though on a community board at a short window
+     that puts the colour key just below the first screen. The flat drawing (no WebGL) is centred in the stage. Not in
+     full screen, which has its own rules. */
   @media screen and (min-width: 748px) {
     .board :global(.stage.has-3d:not(.is-full) .stage-3d) {
       aspect-ratio: auto;
-      height: clamp(360px, calc(100svh - 352px), 640px);
+      height: clamp(360px, calc(100svh - var(--bx-chrome-wide, 352px)), 640px);
       max-height: none;
     }
   }
 
-  /* One column (the two columns need 748 px, as in base.css): the stage comes right after the title block, before
-     the facts and the summary, so the model is on the first screen, and a selected part's panel right under it
+  /* One column (under 748 px, the page's breakpoint, as in base.css): the stage comes right after the title block,
+     before the facts and the summary, so the model is on the first screen, and a selected part's card right under it
      (base.css keeps the two on screen together). With the script the page's reading order is the same; without it,
      this keeps what is seen. */
   @media screen and (max-width: 747px) {
