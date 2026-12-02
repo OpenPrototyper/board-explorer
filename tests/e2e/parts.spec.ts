@@ -285,10 +285,19 @@ test.describe('with the model still', () => {
     await goHash('#part-boot');
     await expect(heading(page)).toHaveText('Boot button');
     expect(await selected(page)).toBe('boot');
+    // An edited address, like Back, leaves the stage on screen and the part's row in the list as it was: the card
+    // says it all.
+    await expect(page.locator('#stage canvas')).toBeInViewport();
+    await expect(page.locator('li#part-boot > details')).not.toHaveAttribute('open', /.*/);
     // A jump to something else on the page leaves the part as it is.
     await goHash('#pin-io12');
     expect(await selected(page)).toBe('boot');
     await expect(heading(page)).toHaveText('Boot button');
+    // The part already shown, asked for again from down there, brings the stage back.
+    await goHash('#part-boot');
+    expect(await selected(page)).toBe('boot');
+    await expect(page.locator('#stage canvas')).toBeInViewport();
+    await expect(page.locator('li#part-boot > details')).not.toHaveAttribute('open', /.*/);
     // A part the board does not have, or no part at all, lets it go.
     await goHash('#part-nope');
     await expect(panel(page)).toBeHidden();
@@ -306,6 +315,89 @@ test.describe('with the model still', () => {
     await expect(panel(page)).toBeHidden();
     await expect(page.locator('#watch')).toBeVisible();
     expect(errors).toEqual([]);
+  });
+
+  test('Back from a source the card links to brings the card back with the stage on screen, not the part\'s row in the list', async ({ page }) => {
+    const errors = errorsOf(page);
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    await labelsOff(page);
+    await page.mouse.move(0, 0);
+    const p = await onModel(page, { part: 'usb' });
+    await page.mouse.click(p.x, p.y);
+    await expect(heading(page)).toHaveText('Micro-USB port');
+    expect(await hash(page)).toBe('#part-usb');
+    // Follow the source the card names.
+    const sources = panel(page).locator('details.sub', { hasText: 'Sources' });
+    await sources.locator('summary').click();
+    const link = sources.locator('a[href^="#source-"]').first();
+    const href = (await link.getAttribute('href'))!;
+    await link.click();
+    await expect(page.locator(href)).toBeInViewport();
+    expect(await hash(page)).toBe(href);
+    await expect(page.locator('#stage canvas')).not.toBeInViewport();
+
+    await page.goBack();
+    await expect.poll(() => hash(page)).toBe('#part-usb');
+    await frames(page);
+    await expect(page.locator('#stage canvas')).toBeInViewport();
+    await expect(panel(page)).toBeVisible();
+    await expect(heading(page)).toHaveText('Micro-USB port');
+    expect(await selected(page)).toBe('usb');
+    await expect(page.locator('li#part-usb > details')).not.toHaveAttribute('open', /.*/);
+    expect(errors).toEqual([]);
+  });
+
+  test('a part picked by its label from the keyboard: Escape puts it away and the label keeps focus', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    const label = page.locator('#stage .bx-label.on', { hasText: 'EN button' });
+    const name = (await label.textContent())!.trim();
+    await label.focus();
+    await page.keyboard.press('Enter');
+    await expect(heading(page)).toHaveText(name);
+    await expect(label).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(panel(page)).toBeHidden();
+    expect(await selected(page)).toBeNull();
+    await expect(page.locator('#stage .bx-label', { hasText: name })).toBeFocused();
+  });
+
+  test('with a pin\'s pop-up open, the first Escape closes the pop-up and the card stays; the next puts the part away', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    const label = page.locator('#stage .bx-label.on', { hasText: 'EN button' });
+    const name = (await label.textContent())!.trim();
+    await label.focus();
+    await page.keyboard.press('Enter');
+    await expect(heading(page)).toHaveText(name);
+    // Focus in the card, and a pin pointed at on the model, clear of the card.
+    await panel(page).getByRole('button', { name: 'Next' }).focus();
+    await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping())).toBe(false);
+    await frames(page);
+    const card = (await panel(page).boundingBox())!;
+    const pin = await page.evaluate((cardX) => {
+      const v = window.__bxViewer!;
+      const canvas = document.querySelector('#stage canvas');
+      const host = document.querySelector('#stage .stage-3d')!.getBoundingClientRect();
+      const ids = (JSON.parse(document.getElementById('bx-model')!.textContent!) as { headers: { pins: { id: string }[] }[] })
+        .headers.flatMap((h) => h.pins.map((p) => p.id));
+      return ids.map((id) => ({ id, p: v.project({ pin: id })! })).filter((x) => x.p.visible)
+        .map(({ id, p }) => ({ id, x: host.left + p.x, y: host.top + p.y }))
+        .find((p) => p.x < cardX - 40 && document.elementFromPoint(p.x, p.y) === canvas) ?? null;
+    }, card.x);
+    expect(pin, 'a pin in sight left of the card').not.toBeNull();
+    await page.mouse.move(pin!.x, pin!.y, { steps: 3 });
+    const pop = page.locator('#bx-pop');
+    await expect(pop).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(pop).toBeHidden();
+    await expect(panel(page)).toBeVisible();
+    await expect(heading(page)).toHaveText(name);
+    expect(await selected(page)).not.toBeNull();
+    await page.keyboard.press('Escape');
+    await expect(panel(page)).toBeHidden();
+    expect(await selected(page)).toBeNull();
   });
 
   test('the stage\'s status line, always in the layout, says which part was picked', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const url = '/boards/esp32-devkitc-v4/';
@@ -164,6 +164,75 @@ test('an address naming a part opens its row when there is no model', async ({ p
   await page.goto('/boards/arduino-uno-r3/#part-usb-chip');
   await expect(page.locator('#part-usb-chip details').first()).toHaveAttribute('open', '');
   await expect(page.locator('#part-usb-chip')).toBeInViewport();
+});
+
+/** Sets the address's hash from the page, as an edited address or Back does, and waits for the page to have heard of it. */
+const goHash = (page: Page, hash: string) => page.evaluate((h) => new Promise<void>((done) => {
+  window.addEventListener('hashchange', () => requestAnimationFrame(() => done()), { once: true });
+  location.hash = h;
+}), hash);
+
+/** Waits until the page has stopped scrolling: the same scrollY over five frames. */
+const still = (page: Page) => page.evaluate(() => new Promise<void>((done) => {
+  let last = -1;
+  let same = 0;
+  const tick = () => {
+    same = scrollY === last ? same + 1 : 0;
+    last = scrollY;
+    if (same >= 5) done();
+    else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}));
+
+test('an address changed on the page opens the row it names and shows it: a pin, a source, and a part when there is no model', async ({ page }) => {
+  await page.goto(url);
+  for (const [hash, row] of [['#pin-io12', '#pin-io12 > details'], ['#source-3', '#sources details'], ['#part-boot', '#part-boot > details']]) {
+    await expect(page.locator(row!), hash).not.toHaveAttribute('open', /.*/);
+    await goHash(page, hash!);
+    await expect(page.locator(row!), hash).toHaveAttribute('open', '');
+    await expect(page.locator(hash!), hash).toBeInViewport();
+    // As a reader would, the next address only once the page has got there.
+    await still(page);
+    await expect(page.locator(hash!), hash).toBeInViewport();
+  }
+});
+
+/** Counts the page's own calls of scrollIntoView, from now on, in window.__scrolls. */
+const countScrolls = (page: Page) => page.evaluate(() => {
+  const w = window as unknown as { __scrolls: number };
+  w.__scrolls = 0;
+  const own = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (this: Element, o?: boolean | ScrollIntoViewOptions) {
+    w.__scrolls++;
+    own.call(this, o);
+  };
+});
+
+test('a source number opens Sources before the browser\'s own jump, which is then the only scroll', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('#watch ~ .watch .qrow summary').first().click();
+  const cite = page.locator('#watch ~ .watch .qrow').first().locator('a.cite').first();
+  const href = (await cite.getAttribute('href'))!;
+  await countScrolls(page);
+  await cite.click();
+  await expect(page.locator('#sources details')).toHaveAttribute('open', '');
+  await expect(page.locator(href)).toBeInViewport();
+  expect(await page.evaluate(() => (window as unknown as { __scrolls: number }).__scrolls), 'scrolls by the page on top of the jump').toBe(0);
+});
+
+test('a source number clicked with Ctrl, Shift or the middle button opens it elsewhere and leaves this page as it is', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('#watch ~ .watch .qrow summary').first().click();
+  const cite = page.locator('#watch ~ .watch .qrow').first().locator('a.cite').first();
+  await cite.scrollIntoViewIfNeeded();
+  const y = await page.evaluate(() => window.scrollY);
+  for (const how of [{ modifiers: ['Control' as const] }, { modifiers: ['Shift' as const] }, { button: 'middle' as const }]) {
+    await cite.click(how);
+    await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+    await expect(page.locator('#sources details'), JSON.stringify(how)).not.toHaveAttribute('open', /.*/);
+    expect(await page.evaluate(() => window.scrollY), JSON.stringify(how)).toBe(y);
+  }
 });
 
 test('a board with no Watch out has no Watch out heading, and no row anywhere is empty', async ({ page }) => {

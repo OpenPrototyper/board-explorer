@@ -12,8 +12,8 @@
  * address is just a link to the part's entry in the list. If the model is lost (`bx:3d-off`), the part goes too.
  *
  * The stage's status line (always in the layout, a polite live region) says "<part> selected", so a tap on the model
- * is announced. Close, or Escape in the card, puts the part away and returns focus to what picked it when it is still
- * there to take it, else to the stage.
+ * is announced. Close, or Escape wherever focus is (an open pin pop-up takes the first Escape), puts the part away;
+ * focus that was in the card goes back to what picked it when it is still there to take it, else to the stage.
  */
 
 /** The part after `current` in `order` (`dir` 1) or before it (-1), wrapping at both ends; from none, the first or the last. */
@@ -138,11 +138,15 @@ export function initParts(root: Document = document): void {
   for (const b of panel.querySelectorAll<HTMLButtonElement>('[data-part-step]')) {
     b.addEventListener('click', () => select(stepPart(order, current, b.dataset.partStep === '-1' ? -1 : 1)));
   }
-  panel.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || current === null) return;
+  // Escape puts the part away wherever focus is (in the card, on the label that picked it, on the canvas), but an open
+  // pin pop-up takes the first Escape (src/scripts/popup.ts, which listens later, on the way back up). In full screen
+  // the next Escape leaves it (src/scripts/fullscreen.ts).
+  const pop = root.getElementById('bx-pop');
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || current === null || (pop && !pop.hidden)) return;
     e.preventDefault();
     select(null);
-  });
+  }, true);
   // A tap on a part of the model or its label; null for a tap on the board or empty stage. A label picked from the
   // keyboard (or clicked, where that focuses it) is what focus goes back to.
   root.addEventListener('bx:part-tap', (e) => {
@@ -153,13 +157,16 @@ export function initParts(root: Document = document): void {
   // The model was lost (src/scripts/stage3d.ts falls back to the drawing): nothing shows the part any more.
   root.addEventListener('bx:3d-off', () => select(null));
 
-  // A link to a part on the page, or the address edited, picks that part, as a page opened there does (the browser
-  // has jumped to the part's entry in the list: the stage is brought back on screen). A `#part-` the board has not
-  // got, or an empty `#`, lets go; a jump to anything else (a pin's row) leaves the part as it is.
+  // A link to a part on the page, the address edited, or Back to a part's address picks that part, as a page opened
+  // there does. The browser may have jumped to the part's entry in the list: the stage is brought back on screen, also
+  // for the part already shown (src/scripts/rows.ts leaves that entry closed). A `#part-` the board has not got, or an
+  // empty `#`, lets go; a jump to anything else (a pin's row) leaves the part as it is.
   window.addEventListener('hashchange', () => {
     const asked = partOf(location.hash);
     if (asked === null || !html.classList.contains('bx-3d')) return;
-    select(templates.has(asked) ? asked : null);
+    const next = templates.has(asked) ? asked : null;
+    if (next !== null && next === current) reveal();
+    else select(next);
   });
 
   // A page opened at #part-<id> opens on that part. The browser has jumped to the part's entry in the list by then,

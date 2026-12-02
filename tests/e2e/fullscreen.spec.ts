@@ -387,6 +387,27 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
       await page.keyboard.press('Escape');
       await expect(page.locator('#stage')).not.toHaveClass(/\bis-full\b/);
     });
+
+    test('a part picked by its label from the keyboard in full screen: Escape puts it away, the label keeps focus and the stage stays full screen; the next Escape leaves', async ({ page }) => {
+      await withoutBrowserFullscreen(page);
+      await page.goto(`${url}?bxtest=1`);
+      await opened(page);
+      await goFull(page);
+      const name = (await page.locator('#stage .bx-label.on').first().textContent())!.trim();
+      const label = page.locator('#stage .bx-label', { hasText: name });
+      await label.focus();
+      await page.keyboard.press('Enter');
+      const panel = page.locator('#part-panel');
+      await expect(panel.getByRole('heading', { level: 2 })).toHaveText(name);
+      await expect(label).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden();
+      expect(await selected(page)).toBeNull();
+      await expect(page.locator('#stage .bx-label', { hasText: name })).toBeFocused();
+      await expect(page.locator('#stage')).toHaveClass(/\bis-full\b/);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#stage')).not.toHaveClass(/\bis-full\b/);
+    });
   });
 
   test('five theme changes and five trips in and out of full screen leave one canvas, one viewer and one render loop', async ({ page }) => {

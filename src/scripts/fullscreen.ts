@@ -113,10 +113,10 @@ export function initFullscreen(root: Document = document): void {
       else root.exitFullscreen().catch(() => {});
     }
   });
-  // Capture phase: an open pin pop-up takes the first Escape, as it does outside full screen, and so does the part's
-  // card when the key is pressed in it (it puts the part away).
+  // Capture phase: an open pin pop-up takes the first Escape, as it does outside full screen, and so does a part's
+  // card while it is shown, wherever focus is (src/scripts/parts.ts puts the part away): the next Escape leaves.
   root.addEventListener('keydown', (e) => {
-    const inCard = !!card && !card.hidden && card.contains(e.target as Node);
-    if (e.key === 'Escape' && full && (!pop || pop.hidden) && !inCard) void set(false);
+    const cardShown = !!card && !card.hidden;
+    if (e.key === 'Escape' && full && (!pop || pop.hidden) && !cardShown) void set(false);
   }, true);
 }
