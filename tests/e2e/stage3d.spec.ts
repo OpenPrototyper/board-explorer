@@ -318,6 +318,32 @@ test('a lost WebGL context is restored: the model draws again, the picked part s
   expect(errors).toEqual([]);
 });
 
+test('a lost WebGL context that is not restored within 3 s puts the drawing back; a restore after that is ignored', async ({ page }) => {
+  const errors = errorsOf(page);
+  await page.goto(`${url}?bxtest=1`);
+  await opened(page);
+  // The page's own timers from here on are the test's to run, so the 3 s need not be waited for.
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1_000)); // frozen: only runFor moves it, however slow the machine
+  await page.evaluate(() => {
+    const lose = document.querySelector<HTMLCanvasElement>('#stage canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!;
+    (window as unknown as { __lose: typeof lose }).__lose = lose;
+    lose.loseContext();
+  });
+  await page.clock.runFor(2_000);
+  await expect(page.locator('#stage')).toHaveClass(/\bhas-3d\b/);
+  await page.clock.runFor(1_500);
+  await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
+  await expect(page.locator('#stage canvas')).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'View' })).toBeHidden();
+  await page.evaluate(() => (window as unknown as { __lose: { restoreContext(): void } }).__lose.restoreContext());
+  await page.clock.runFor(1_000);
+  await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
+  await expect(page.locator('#stage canvas')).toHaveCount(0);
+  expect(await seen(page.locator('#stage svg .pill.pn').first())).toBe(true);
+  expect(errors).toEqual([]);
+});
+
 test.describe('leaving the page', () => {
   test('going to the datasheet and back leaves one canvas and no console error', async ({ page }) => {
     const errors = errorsOf(page);

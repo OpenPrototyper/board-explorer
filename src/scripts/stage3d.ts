@@ -79,6 +79,9 @@ export function initStage3d(root: Document = document): void {
   });
 }
 
+/** How long a lost WebGL context is waited for before the flat drawing takes over. */
+const LOST_MS = 3000;
+
 /**
  * Draws the model in the stage (once the viewer has loaded); returns what takes it down again. `again`: the page is
  * back from the back/forward cache, and the model comes back as it was left, a picked part already in view.
@@ -95,6 +98,7 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
   let viewer: ViewerHandle | null = null;
   let watchers: { disconnect(): void }[] = [];
   let zoomTimer = 0;
+  let lostTimer = 0;
   let stopped = false;
   // A page with no part panel (the home page) has no more to say about a part than the model shows: a tap on one
   // makes it glow and brings the camera to it, and the status line names it, until a tap elsewhere.
@@ -108,6 +112,7 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
     for (const w of watchers) w.disconnect();
     watchers = [];
     clearTimeout(zoomTimer);
+    clearTimeout(lostTimer);
     if (zoomHint) zoomHint.hidden = true;
     anchorPillsTo(null);
     const gone = viewer;
@@ -192,7 +197,13 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
     onInteract() {
       hint?.remove();
     },
-    // Nothing draws while the context is away; when it is given back the model is mounted anew, as it was left.
+    // Nothing draws while the context is away. If it is not given back in time, the drawing takes over for the rest of
+    // the page view (the viewer is gone by then, so a later restore reaches nothing); if it is, the model is mounted
+    // anew, as it was left.
+    onContextLost() {
+      clearTimeout(lostTimer);
+      lostTimer = window.setTimeout(fallBack, LOST_MS);
+    },
     onContextRestored: remount,
     onWheelScroll() {
       if (zoomHinted || !zoomHint) return;
