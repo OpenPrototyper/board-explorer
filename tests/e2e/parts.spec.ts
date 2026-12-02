@@ -222,6 +222,35 @@ test.describe('with the model still', () => {
     await expect(page.locator('#stage .bx-label', { hasText: name })).toBeFocused();
   });
 
+  // Task 4 of plan 4 makes the picked part's label stay shown (or returns focus correctly); then this becomes a plain test.
+  test.fixme('Back takes focus back to what picked the part: its "Show on board" button, or its label on the model (the first label shown)', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    const back = panel(page).getByRole('button', { name: 'Back' });
+    const show = page.locator('#parts button[data-part="boot"]');
+    await openPartRow(page, 'boot');
+    await show.focus();
+    await page.keyboard.press('Enter');
+    await expect(heading(page)).toHaveText('Boot button');
+    // Next does not change what picked it.
+    await panel(page).getByRole('button', { name: 'Next' }).click();
+    await back.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel(page)).toBeHidden();
+    await expect(show).toBeFocused();
+
+    await page.locator('#stage').scrollIntoViewIfNeeded();
+    const label = page.locator('#stage .bx-label.on').first();
+    const name = (await label.textContent())!.trim();
+    await label.focus();
+    await page.keyboard.press('Enter');
+    await expect(heading(page)).toHaveText(name);
+    await back.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel(page)).toBeHidden();
+    await expect(page.locator('#stage .bx-label', { hasText: name })).toBeFocused();
+  });
+
   test('the address picks the part: an in-page link or an edited address selects it or lets it go; a malformed one is ignored', async ({ page }) => {
     const errors = errorsOf(page);
     /** Sets the address's #part, and waits for the page to have heard of it. */
