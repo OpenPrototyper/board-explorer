@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 const url = '/boards/esp32-devkitc-v4/';
 
@@ -85,22 +86,138 @@ test('colour key lights the right pins and toggles off', async ({ page }) => {
   expect(await lit(page, '#stage svg .pad.pn')).toBe(38);
 });
 
-test('a pin row shows its warning, then its note, and what the board prints', async ({ page }) => {
+test('a closed pin row shows its pill, tags and what the board prints; open, its warning, then its note', async ({ page }) => {
   await page.goto(url);
   const io12 = page.locator('#pin-io12');
+  // Closed: what the row starts with, and the warning kept for the click.
+  await expect(io12.locator('.pill')).toBeVisible();
+  await expect(io12.locator('.tag')).toContainText(['Careful']);
+  await expect(io12).toContainText('printed 12');
+  await expect(io12.locator('.warn')).toBeHidden();
+  await io12.locator('summary').click();
   await expect(io12.locator('.warn')).toHaveText(/^\s*Read at reset\. Must be low at reset\./);
   await expect(io12.locator('.warn a.cite')).toHaveCount(3);
-  await expect(io12).toContainText('printed 12');
   const d2 = page.locator('#pin-d2');
+  await d2.locator('summary').click();
   // The warning first, then the note.
-  await expect(d2.locator('.note')).toHaveText(/^\s*Leave it unconnected\.[\s\S]*GPIO9\. Reserved for flash memory\.\s*$/);
+  await expect(d2.locator('.more')).toHaveText(/^\s*Leave it unconnected\.[\s\S]*GPIO9\. Reserved for flash memory\.\s*$/);
   await expect(d2.locator('.warn a.cite')).toHaveCount(2);
   await expect(d2.locator('.pill')).toHaveCSS('text-decoration-line', 'line-through');
   await expect(d2.locator('.tag')).toHaveText(['Do not use']);
-  await expect(page.locator('#pin-io0 .note')).toHaveText(/^\s*Read at reset\.[\s\S]*Wired to the Boot button\./);
+  await page.locator('#pin-io0 summary').click();
+  await expect(page.locator('#pin-io0 .more')).toHaveText(/^\s*Read at reset\.[\s\S]*Wired to the Boot button\./);
   await expect(page.locator('#pin-io34')).toContainText(/IO34\s*printed 34/);
   for (const id of ['3v3', 'd2', 'tx']) await expect(page.locator(`#pin-${id}`)).not.toContainText('printed');
 });
+
+test('a pin with nothing more to say is a plain line with no chevron', async ({ page }) => {
+  await page.goto(url);
+  const gnd = page.locator('#pins .pin-row:has(.pill:text-is("GND"))').first();
+  await expect(gnd).toBeVisible();
+  await expect(gnd.locator('details')).toHaveCount(0);
+  await expect(gnd.locator('.qrow-sum.plain')).toHaveCount(1);
+  await expect(gnd.locator('.qrow-sum.plain')).toHaveCSS('cursor', 'default');
+});
+
+test('"How to read these names" holds the intro and the tag footnote, closed', async ({ page }) => {
+  await page.goto('/boards/arduino-uno-r3/');
+  const how = page.locator('#pins > details.qrow');
+  await expect(how.locator('summary')).toHaveText('How to read these names');
+  await expect(how.locator('.qrow-body')).toBeHidden();
+  await how.locator('summary').click();
+  await expect(how.locator('.qrow-body p')).toHaveCount(2);
+});
+
+test('a part row shows its name and a lead line; open, its details with How it works closed', async ({ page }) => {
+  await page.goto('/boards/arduino-uno-r3/');
+  const row = page.locator('#part-usb-chip details.qrow').first();
+  await expect(row.locator('summary h3')).toHaveText('USB chip');
+  await expect(row.locator('summary .lead')).toBeVisible();
+  await expect(row.locator('summary .lead')).toHaveAttribute('aria-hidden', 'true');
+  const body = row.locator(':scope > .qrow-body');
+  await expect(body).toBeHidden();
+  await row.locator('summary').first().click();
+  await expect(row.locator('summary .lead')).toBeHidden();
+  await expect(body).toContainText('ATMEGA16U2-MU(R)');
+  await expect(body).toContainText('Package');
+  await expect(row.locator('.uses .pill').first()).toBeVisible();
+  const how = row.locator('details.sub', { hasText: 'How it works' });
+  await expect(how).toHaveCount(1);
+  await expect(how).not.toHaveAttribute('open', /.*/);
+  await expect(row.locator('details.sub', { hasText: /^\s*Sources \(\d+\)/ })).toHaveCount(1);
+});
+
+test('an address naming a pin opens its row and shows it', async ({ page }) => {
+  await page.goto('/boards/esp32-devkitc-v4/#pin-io12');
+  await expect(page.locator('#pin-io12 details')).toHaveAttribute('open', '');
+  await expect(page.locator('#pin-io12')).toBeInViewport();
+  await expect(page.locator('#pin-io12 .warn')).toBeVisible();
+});
+
+test('an address naming a source opens Sources at it', async ({ page }) => {
+  await page.goto('/boards/esp32-devkitc-v4/#source-3');
+  await expect(page.locator('#sources details')).toHaveAttribute('open', '');
+  await expect(page.locator('#source-3')).toBeInViewport();
+});
+
+test('an address naming a part opens its row when there is no model', async ({ page }) => {
+  await page.goto('/boards/arduino-uno-r3/#part-usb-chip');
+  await expect(page.locator('#part-usb-chip details').first()).toHaveAttribute('open', '');
+  await expect(page.locator('#part-usb-chip')).toBeInViewport();
+});
+
+test('a board with no Watch out has no Watch out heading, and no row anywhere is empty', async ({ page }) => {
+  for (const id of ['zz-test-everything', 'zz-test-shapes']) {
+    await page.goto(`/boards/${id}/`);
+    await expect(page.locator('#watch'), id).toHaveCount(0);
+  }
+  for (const id of ['zz-test-everything', 'zz-test-shapes', 'esp32-devkitc-v4']) {
+    await page.goto(`/boards/${id}/`);
+    const empty = await page.locator('details.qrow').evaluateAll((els) =>
+      els.filter((d) => !d.querySelector(':scope > .qrow-body')?.textContent?.trim()).map((d) => d.closest('[id]')?.id ?? d.textContent!.trim().slice(0, 30)));
+    expect(empty, `${id}: rows with an empty body`).toEqual([]);
+  }
+});
+
+test('the colour key dims pin rows, open or closed, and a dimmed row still opens', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('#pin-io12 summary').click(); // one open, the rest closed
+  await page.locator('#stage .kbtn[data-focus="power"]').click();
+  const dimmed = await page.locator('#pins .pn:not([data-dim])').evaluateAll((els) => els.map((e) => e.id));
+  const power = await page.locator('#pins .pn:not([data-dim]) .pill.c-power').count();
+  expect(dimmed.length).toBeGreaterThan(0);
+  expect(power).toBe(dimmed.length); // only the power pins stay lit
+  await expect(page.locator('#pin-io12')).toHaveAttribute('data-dim', '');
+  await expect(page.locator('#pin-io0')).toHaveAttribute('data-dim', '');
+  await page.locator('#pin-io0 summary').click();
+  await expect(page.locator('#pin-io0 details')).toHaveAttribute('open', '');
+});
+
+/** Text as the page shows it to a reader: citations and backticks gone, runs of space made one. */
+const plain = (t: string) => t.replace(/`([^`]*)`|\{[a-z0-9]+(?:-[a-z0-9]+)*\}/g, (_m, c?: string) => c ?? '').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
+
+for (const id of ['arduino-uno-r3', 'nodemcu-esp8266']) {
+  test(`${id}: every sentence of the data is in the page, with every row closed`, async ({ page }) => {
+    const board = JSON.parse(readFileSync(`boards/${id}/board.json`, 'utf8'));
+    const fields: string[] = [
+      board.summary, board.pinIntro, board.tagFootnote, board.provenanceNote, board.modelNote,
+      ...board.watchOuts.flatMap((w: { title: string; text: string }) => [w.title, w.text]),
+      ...board.headers.flatMap((h: { pins: { warning?: { text: string }; note?: string }[] }) =>
+        h.pins.flatMap((p) => [p.warning?.text, p.note])),
+      ...board.parts.flatMap((p: { summary: string; body?: string[]; tryIt?: string }) => [p.summary, ...(p.body ?? []), p.tryIt]),
+    ].filter((f): f is string => typeof f === 'string' && f.trim() !== '');
+    await page.goto(`/boards/${id}/`);
+    expect(await page.locator('details[open]').count()).toBe(0);
+    // The page's words: its scripts and styles are not read, and a source number is not one of the data's words.
+    const text = plain(await page.evaluate(() => {
+      const copy = document.body.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll('script, style, .marks').forEach((e) => e.remove());
+      return copy.textContent ?? '';
+    }));
+    expect(fields.length).toBeGreaterThan(20);
+    for (const f of fields) expect(text, `${id}: "${plain(f).slice(0, 50)}"`).toContain(plain(f));
+  });
+}
 
 test('only the key buttons act as key buttons, whatever <html data-focus> holds', async ({ page }) => {
   // Before the page scripts run, <html> already carries a focus, as it does once a key button is pressed.

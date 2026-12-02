@@ -32,3 +32,16 @@ test('Watch out and Sources rows open without JavaScript', async ({ page }) => {
   await sources.locator('summary').click();
   await expect(sources.locator('ol li')).toHaveCount(12);
 });
+
+test('a pin row and a part row open without JavaScript', async ({ page }) => {
+  await page.goto('/boards/arduino-uno-r3/');
+  const pin = page.locator('#pins .pin-row:has(details)').first();
+  await expect(pin.locator('.qrow-body')).toBeHidden();
+  await pin.locator('summary').click();
+  await expect(pin.locator('.qrow-body')).toBeVisible();
+  const part = page.locator('#parts li').first();
+  await expect(part.locator('.qrow-body').first()).toBeHidden();
+  await part.locator('summary').first().click();
+  await expect(part.locator('.qrow-body').first()).toBeVisible();
+  await expect(page.locator('#parts button[data-part]').first()).toBeHidden();
+});

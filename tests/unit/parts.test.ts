@@ -47,6 +47,8 @@ const full: Part = {
   src: ['devkitc-user-guide', 'esp32-datasheet'],
 } as Part;
 const loose: Part = { id: 'loose', name: 'Loose part', summary: 'Not drawn on the model.', src: ['devkitc-user-guide'] } as Part;
+/** A part with no body, no "Try it" and no sources: it has no sub-rows at all. */
+const bare: Part = { id: 'bare', name: 'Bare part', summary: 'Nothing more.', src: [], shapes: [{ kind: 'chip', x: 0, z: 0, w: 1, d: 1, h: 1 }] } as Part;
 const board: Board = { ...esp, parts: [...esp.parts, full, loose] };
 
 /** The text a reader gets, with tags and runs of white space gone. */
@@ -73,7 +75,9 @@ describe('the parts list and the part panel', () => {
     const tpl = templates(await c.renderToString(PartPanel, { props: { board } }));
     expect([...tpl.keys()]).toEqual([...esp.parts.map((p) => p.id), 'demo']);
     for (const [id, inner] of tpl) {
-      expect(text(inner), id).toBe(text(list.get(id)!).replace(/ ?Show on board$/, ''));
+      // The row's lead line (the opening of the summary, clipped by CSS) is the row's own; the rest is the card's.
+      const entry = list.get(id)!.replace(/<span class="lead"[^>]*>[\s\S]*?<\/span>/, '');
+      expect(text(inner), id).toBe(text(entry).replace(/ ?Show on board$/, ''));
     }
     expect(list.get('loose')).toContain('Not drawn on the model.');
   });
@@ -88,10 +92,23 @@ describe('the parts list and the part panel', () => {
     expect(inner).toMatch(/<a[^>]*href="#source-1"[^>]*>ESP32-DevKitC V4 user guide<\/a>/);
     const words = text(inner);
     const order = ['Demo chip', 'Part number: DEMO-1', 'What the demo chip does', 'Supply 3.3 V', 'Pins it uses: IO0 3V3',
-      'How the demo chip works.', 'Try it: Press the demo button.', 'Sources: ESP32-DevKitC V4 user guide'];
+      'How it works How the demo chip works.', 'Try it: Press the demo button.', 'Sources (2) ESP32-DevKitC V4 user guide'];
     const at = order.map((w) => words.indexOf(w));
     expect(at.every((i) => i >= 0), `${words}`).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
+  });
+
+  it('puts How it works and Sources in closed rows of their own, and leaves out a row with nothing in it', async () => {
+    const c = await AstroContainer.create();
+    const tpl = templates(await c.renderToString(PartPanel, { props: { board: { ...board, parts: [full, bare] } } }));
+    expect(tpl.get('demo')).toMatch(/<details class="qrow sub[^"]*"[^>]*>\s*<summary[^>]*><strong[^>]*>How it works<\/strong>/);
+    expect(tpl.get('demo')).toMatch(/<details class="qrow sub[^"]*"[^>]*>\s*<summary[^>]*><strong[^>]*>Sources \(2\)<\/strong>/);
+    expect(tpl.get('demo')).not.toMatch(/<details[^>]*\bopen\b/);
+    expect(text(tpl.get('bare')!)).not.toMatch(/How it works|Sources/);
+    // In the list the row's summary holds the name, so the part has no heading of its own there.
+    const list = entries(await c.renderToString(PartsList, { props: { board } }));
+    expect(list.get('demo')).toMatch(/<summary[^>]*><h3[^>]*>Demo chip<\/h3>/);
+    expect(list.get('demo')).not.toMatch(/<h2/);
   });
 
   it('has a panel hidden until a part is picked, with Back, Previous and Next; the stage\'s status line announces the pick', async () => {

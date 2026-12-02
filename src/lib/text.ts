@@ -45,7 +45,7 @@ export function groupMarks(segs: Seg[]): (Seg | Marks)[] {
     if (prev?.t === 'text') {
       const v = prev.v.trimEnd();
       if (v === '') out.pop();
-      else prev.v = v;
+      else out[out.length - 1] = { ...prev, v };
     }
     const ns = [{ key: s.key, n: s.n }];
     // A whitespace-only text followed by another cite is the gap inside one run.
@@ -59,6 +59,15 @@ export function groupMarks(segs: Seg[]): (Seg | Marks)[] {
     out.push({ t: 'marks', ns });
   }
   return out;
+}
+
+/** Text with its {citations} gone and its `backticks` kept off: for a line that shows no marks. */
+export function stripMarks(text: string): string {
+  return text
+    .replace(TOKEN, (_m, code?: string) => code ?? '')
+    .replace(/\s+/g, ' ')
+    .replace(/ ([.,;:!?])/g, '$1')
+    .trim();
 }
 
 /** '2026-11-24' -> '24 November 2026'. */

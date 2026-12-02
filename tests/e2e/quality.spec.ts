@@ -83,3 +83,24 @@ test('reduced motion removes transitions', async ({ page }) => {
   const d = await page.locator('#stage svg .pad.pn').first().evaluate((e) => getComputedStyle(e).transitionDuration);
   expect(d).toBe('0s');
 });
+
+test('with one row of each kind open, the page has no axe violations', async ({ page }) => {
+  await page.goto('/boards/arduino-uno-r3/');
+  await page.locator('#watch ~ .watch .qrow summary').first().click();
+  await page.locator('#pins .pin-row:has(details) summary').first().click();
+  const part = page.locator('#parts li').first();
+  await part.locator('summary').first().click();
+  await part.locator('details.sub summary').first().click();
+  await page.locator('#sources summary').click();
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});
+
+test('with every row open, the Nucleo F446RE page does not scroll sideways at 320 px', async ({ page }) => {
+  await page.goto('/boards/nucleo-f446re/');
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  await page.setViewportSize({ width: 320, height: 800 });
+  const over = await page.evaluate(() => new Promise<number>((done) => requestAnimationFrame(() => requestAnimationFrame(() =>
+    done(document.documentElement.scrollWidth - document.documentElement.clientWidth)))));
+  expect(over).toBe(0);
+});

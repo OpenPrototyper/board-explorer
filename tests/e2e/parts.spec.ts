@@ -1,5 +1,6 @@
 import { expect, test, type CDPSession, type Locator, type Page } from '@playwright/test';
 import type { ViewerHandle } from '../../src/viewer/index';
+import { openPartRow } from './part-row';
 
 /*
  * Selecting a part (src/scripts/parts.ts): a tap on the model, a part label or a "Show on board" button in "Parts on
@@ -105,16 +106,21 @@ test.describe('with the model still', () => {
     await expect(panel(page)).toBeVisible();
     await expect(heading(page)).toHaveText('Micro-USB port');
     await expect(panel(page)).toContainText('Power in, and the data link to your computer.');
-    await expect(panel(page)).toContainText('Sources: ESP32-DevKitC V4 user guide');
-    // Everything its entry in "Parts on the board" says, facts and all.
-    const entry = (await words(page.locator('li#part-usb'))).replace(/ ?Show on board$/, '');
-    expect(await words(panel(page).locator('.part-body'))).toBe(entry);
+    // Its sources are in a row of their own, closed until clicked.
+    await expect(panel(page).locator('details.sub summary')).toHaveText('Sources (1)');
+    await panel(page).locator('details.sub summary').click();
+    await expect(panel(page)).toContainText('ESP32-DevKitC V4 user guide');
+    await panel(page).locator('details.sub summary').click();
     await expect(page.locator('#watch')).toBeHidden();
     expect(await selected(page)).toBe('usb');
     // The address names the part, and the page did not jump to its entry in the list.
     expect(await hash(page)).toBe('#part-usb');
     await expect(page.locator('#stage canvas')).toBeInViewport();
     await expect(page.locator('li#part-usb')).not.toBeInViewport();
+    // Everything its row in "Parts on the board" says once open, facts and all (its heading is the row's summary).
+    await openPartRow(page, 'usb');
+    const entry = (await words(page.locator('li#part-usb .qrow-body').first())).replace(/ ?Show on board$/, '');
+    expect(await words(panel(page).locator('.part-body'))).toBe(`Micro-USB port ${entry}`);
 
     // Next and Previous step in the data file's order: usb, then boot.
     await panel(page).getByRole('button', { name: 'Next' }).click();
@@ -145,6 +151,7 @@ test.describe('with the model still', () => {
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
     const show = page.locator('#parts button[data-part="en"]');
+    await openPartRow(page, 'en');
     await expect(show).toHaveText('Show on board');
     await show.focus();
     await page.keyboard.press('Enter');
@@ -164,6 +171,7 @@ test.describe('with the model still', () => {
     await opened(page);
     await pressed(page, 'Pinout').click();
     await expect(page.locator('#stage')).toHaveAttribute('data-view', 'top');
+    await openPartRow(page, 'usb');
     await page.locator('#parts button[data-part="usb"]').click();
     await expect(page.locator('#stage')).toHaveAttribute('data-view', '3d');
     await expect(pressed(page, '3D')).toHaveAttribute('aria-pressed', 'true');
@@ -176,6 +184,7 @@ test.describe('with the model still', () => {
     await opened(page);
     await pressed(page, 'Underside').click();
     await expect(pressed(page, 'Underside')).toHaveAttribute('aria-pressed', 'true');
+    await openPartRow(page, 'fpga');
     await page.locator('#parts button[data-part="fpga"]').click();
     expect(await selected(page)).toBe('fpga');
     await expect(pressed(page, 'Underside')).toHaveAttribute('aria-pressed', 'false');
@@ -188,6 +197,7 @@ test.describe('with the model still', () => {
     await opened(page);
     const back = panel(page).getByRole('button', { name: 'Back' });
     const show = page.locator('#parts button[data-part="boot"]');
+    await openPartRow(page, 'boot');
     await show.focus();
     await page.keyboard.press('Enter');
     await expect(heading(page)).toHaveText('Boot button');
@@ -302,6 +312,7 @@ test.describe('with the model still', () => {
     await page.mouse.click(q.x, q.y);
     await frames(page);
     expect(await page.evaluate(() => (window as unknown as { reveals: number }).reveals)).toBe(0);
+    await openPartRow(page, 'usb');
     await page.locator('#parts button[data-part="usb"]').click();
     await expect(heading(page)).toBeFocused();
     expect(await page.evaluate(() => (window as unknown as { picks: number }).picks)).toBe(0);
@@ -312,6 +323,7 @@ test.describe('with the model still', () => {
     const errors = errorsOf(page);
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
+    await openPartRow(page, 'boot');
     await page.locator('#parts button[data-part="boot"]').click();
     await expect(heading(page)).toHaveText('Boot button');
     await page.evaluate(() => {
@@ -330,6 +342,7 @@ test.describe('with the model still', () => {
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
     await labelsOff(page);
+    await openPartRow(page, 'boot');
     await page.locator('#parts button[data-part="boot"]').click();
     await expect(heading(page)).toHaveText('Boot button');
     await expect.poll(() => selected(page)).toBe('boot');
@@ -418,6 +431,7 @@ test.describe('on a phone', () => {
   test('after "Show on board" or a tap on the model, the canvas and the part\'s heading are both on screen', async ({ page }) => {
     await page.goto(`${url}?bxtest=1`);
     const show = page.locator('#parts button[data-part="boot"]');
+    await openPartRow(page, 'boot');
     await show.scrollIntoViewIfNeeded();
     await show.tap();
     await opened(page);

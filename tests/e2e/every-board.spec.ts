@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import type { ViewerModel } from '../../src/lib/viewer-model';
 import type { ViewerHandle } from '../../src/viewer/index';
+import { openPartRow } from './part-row';
 
 /*
  * Every board in the build, the test fixtures too, drawn in 3D (the `boards` project, software WebGL). Each board's page
@@ -220,6 +221,7 @@ for (const id of boards) {
           if (await label.count()) await label.click();
           else {
             test.info().annotations.push({ type: 'buried', description: `${part.id}: label left out, picked from the parts list` });
+            await openPartRow(page, part.id);
             await page.locator(`#parts button[data-part="${part.id}"]`).click();
           }
         } else {

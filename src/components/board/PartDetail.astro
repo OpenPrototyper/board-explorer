@@ -10,11 +10,10 @@ import { isPdf } from '../../lib/text';
 interface Props {
   board: Board;
   part: Part;
-  /** 3 in the list (under "Parts on the board"), 2 in the panel (beside the stage, as "Watch out" is). */
-  level: 2 | 3;
+  /** 'h2' in the card over the model (it is focused when a part is picked); 'none' in the list, where the row's summary holds the name. */
+  heading: 'h2' | 'none';
 }
-const { board, part, level } = Astro.props;
-const Heading = level === 2 ? 'h2' : 'h3';
+const { board, part, heading } = Astro.props;
 const sourceKeys = board.sources.map((s) => s.key);
 const pinById = new Map(board.headers.flatMap((h) => h.pins).map((p) => [p.id, p]));
 const pins = (part.pins ?? []).flatMap((id) => {
@@ -28,7 +27,7 @@ const sources = part.src.flatMap((key) => {
   return i < 0 ? [] : [{ n: i + 1, label: board.sources[i]!.label, pdf: isPdf(board.sources[i]!.url) }];
 });
 ---
-<Heading class:list={['name', `level-${level}`]} tabindex={level === 2 ? '-1' : undefined}>{part.name}</Heading>
+{heading === 'h2' && <h2 class="name" tabindex="-1">{part.name}</h2>}
 {part.partNumber && <p class="number">Part number: <code>{part.partNumber}</code></p>}
 <p><Rich text={part.summary} sourceKeys={sourceKeys} marks="quiet" /></p>
 {part.facts && part.facts.length > 0 && (
@@ -56,31 +55,32 @@ const sources = part.src.flatMap((key) => {
     ))}
   </p>
 )}
-{part.body?.map((text) => <p><Rich text={text} sourceKeys={sourceKeys} marks="quiet" /></p>)}
-{part.tryIt && <p class="try"><strong>Try it:</strong> <Rich text={part.tryIt} sourceKeys={sourceKeys} marks="quiet" /></p>}
+{(part.body?.length || part.tryIt) && (
+  <details class="qrow sub">
+    <summary class="qrow-sum"><strong>How it works</strong></summary>
+    <div class="qrow-body">
+      {part.body?.map((text) => <p><Rich text={text} sourceKeys={sourceKeys} marks="quiet" /></p>)}
+      {part.tryIt && <p class="try"><strong>Try it:</strong> <Rich text={part.tryIt} sourceKeys={sourceKeys} marks="quiet" /></p>}
+    </div>
+  </details>
+)}
 {sources.length > 0 && (
-  <p class="sources">
-    Sources:{' '}
-    {sources.map((s, i) => (
-      <Fragment>{i > 0 && ', '}<a href={`#source-${s.n}`}>{s.label}</a>{s.pdf && ' (PDF)'}</Fragment>
-    ))}
-  </p>
+  <details class="qrow sub">
+    <summary class="qrow-sum"><strong>Sources ({sources.length})</strong></summary>
+    <div class="qrow-body">
+      <p class="sources">
+        {sources.map((s, i) => (
+          <Fragment>{i > 0 && ', '}<a href={`#source-${s.n}`}>{s.label}</a>{s.pdf && ' (PDF)'}</Fragment>
+        ))}
+      </p>
+    </div>
+  </details>
 )}
 
 <style>
+  /* The card's heading. */
   .name {
     margin: 0;
-    font-family: inherit;
-    color: var(--ink);
-  }
-
-  .level-3 {
-    font-size: 18px;
-    font-weight: 800;
-  }
-
-  /* Beside the stage it heads the panel, as "Watch out" does. */
-  .level-2 {
     font-family: 'Sono Variable', 'Trebuchet MS', sans-serif;
     font-size: 26px;
     line-height: 1.15;
@@ -142,8 +142,13 @@ const sources = part.src.flatMap((key) => {
     margin: 0 3px;
   }
 
-  .try {
+  .sub {
     margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .sub + .sub {
+    margin-top: 0;
   }
 
   .try strong {
@@ -151,7 +156,6 @@ const sources = part.src.flatMap((key) => {
   }
 
   .sources {
-    margin-top: 8px;
     font-size: 14.5px;
     color: var(--muted);
     /* A source named by its file path (the Nano 33 BLE's pins_arduino.h) breaks where it must, never past the screen. */

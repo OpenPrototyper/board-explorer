@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type BrowserType, type CDPSession, type Locator, type Page } from '@playwright/test';
 import type { ViewerHandle } from '../../src/viewer/index';
+import { openPartRow } from './part-row';
 
 /*
  * The board page's stage opens on the 3D model (src/scripts/stage3d.ts). It runs in the `webgl` project, the one with
@@ -299,6 +300,7 @@ test('a lost WebGL context is restored: the model draws again, the picked part s
   const errors = errorsOf(page);
   await page.goto(`${url}?bxtest=1`);
   await opened(page);
+  await openPartRow(page, 'usb');
   await page.locator('#parts button[data-part="usb"]').click();
   await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.selected())).toBe('usb');
   await page.evaluate(() => {
@@ -419,6 +421,7 @@ test.describe('leaving the page', () => {
       await page.goto(`${url}?bxtest=1`);
       await opened(page);
       const overview = await page.evaluate(() => window.__bxViewer!.test!.distance());
+      await openPartRow(page, 'usb');
       await page.locator('#parts button[data-part="usb"]').click();
       await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.selected())).toBe('usb');
       await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping())).toBe(false);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { openTo } from '../../src/scripts/rows';
+import { openTo, initPrintRows } from '../../src/scripts/rows';
 
 // The project has no DOM library, so these are the few members openTo reads: a tag, a parent and, on a details, open.
 type Node = { tagName: string; open?: boolean; parentElement: Node | null };
@@ -19,5 +19,19 @@ describe('openTo', () => {
     const d = node('DETAILS');
     expect(openTo(d as unknown as Element)).toBe(true);
     expect(d.open).toBe(true);
+  });
+});
+
+describe('printing', () => {
+  // Three rows of the board page, one already open; a fourth, a plain one, is not a details at all.
+  const row = (open: boolean) => ({ open });
+  it('opens every closed row on beforeprint and closes only those again on afterprint', () => {
+    const rows = [row(true), row(false), row(false)];
+    const target = new EventTarget();
+    initPrintRows(target, { querySelectorAll: () => rows } as unknown as ParentNode);
+    target.dispatchEvent(new Event('beforeprint'));
+    expect(rows.map((r) => r.open)).toEqual([true, true, true]);
+    target.dispatchEvent(new Event('afterprint'));
+    expect(rows.map((r) => r.open)).toEqual([true, false, false]);
   });
 });

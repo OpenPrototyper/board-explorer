@@ -139,6 +139,9 @@ try {
               const show = page.locator('#parts button[data-part]').first();
               if (drawn && (await show.count())) {
                 await stage.locator('.views [data-view="3d"]').click();
+                // The button is in the part's row, which is closed until clicked.
+                const row = show.locator('xpath=ancestor::details[1]');
+                if (!(await row.evaluate((d) => d.open))) await row.locator('summary').first().click();
                 await show.click();
                 await page.mouse.move(0, 0);
                 await page.waitForFunction(() => window.__bxViewer?.test?.selected() != null);

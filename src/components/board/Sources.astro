@@ -14,7 +14,7 @@ const checked = longDate(board.checkedOn);
 <section id="sources" class="sources">
   <h2 class="section-title">Sources<span class="count" aria-hidden="true">{board.sources.length}</span></h2>
   <details class="qrow">
-    <summary class="qrow-sum"><strong>{board.sources.length} documents, checked on {checked}</strong></summary>
+    <summary class="qrow-sum"><strong>{board.sources.length} {board.sources.length === 1 ? 'document' : 'documents'}, checked on {checked}</strong></summary>
     <div class="qrow-body">
       <ol>
         {board.sources.map((s, i) => (
@@ -37,6 +37,11 @@ const checked = longDate(board.checkedOn);
   .qrow {
     margin-top: 10px;
     border-top: 1px solid var(--line);
+  }
+
+  /* The panel is --soft already, so the hover needs a different shade. */
+  .qrow :global(.qrow-sum:hover) {
+    background: var(--line);
   }
 
   ol {

@@ -191,3 +191,25 @@ test('Tab from a pill to a key button closes the pop-up', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.locator('#bx-pop')).toBeHidden();
 });
+
+test('"See it in the list" opens that pin\'s row and shows it', async ({ page, isMobile }) => {
+  await page.goto(url);
+  const pad = page.locator('#stage svg .pad.pn[data-pin="io12"]');
+  if (isMobile) await pad.tap(); else await pad.hover();
+  await expect(page.locator('#pin-io12 details')).not.toHaveAttribute('open', /.*/);
+  await page.locator('#bx-pop').getByRole('link', { name: 'See it in the list' }).click();
+  await expect(page.locator('#pin-io12 details')).toHaveAttribute('open', '');
+  await expect(page.locator('#pin-io12 .warn')).toBeInViewport();
+});
+
+test('Enter on a pin opens that pin\'s row', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('#stage svg .pill.pn[tabindex="0"]').focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#pin-vp')).toBeInViewport();
+  await expect(page.locator('#pin-vp details')).toHaveAttribute('open', '');
+});

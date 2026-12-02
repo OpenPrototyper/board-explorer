@@ -26,6 +26,13 @@ test('printing shows the pinout and pin lists in the light theme, without the co
   await expect(page.locator('[id^="pin-"].pn:visible')).toHaveCount(38);
 });
 
+test('a pin row prints with its warning although every row is closed', async ({ page }) => {
+  await page.goto('/boards/esp32-devkitc-v4/');
+  expect(await page.locator('#pins details[open]').count()).toBe(0);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#pin-io12 .warn')).toBeVisible();
+});
+
 test('a pin dimmed by the colour key prints at full strength', async ({ page }) => {
   await page.goto('/boards/esp32-devkitc-v4/');
   await page.locator('#stage .kbtn[data-focus="power"]').click();
@@ -37,4 +44,19 @@ test('a pin dimmed by the colour key prints at full strength', async ({ page }) 
   await expect(pad).toHaveCSS('opacity', '1');
   await expect(row).toHaveCSS('opacity', '1');
   await expect(page.locator('#stage svg .pill.pn[data-pin="io12"]')).toHaveCSS('opacity', '1');
+});
+
+test('every row prints open: pin warnings, Watch out, parts and Sources', async ({ page }) => {
+  await page.goto('/boards/arduino-uno-r3/');
+  expect(await page.locator('details[open]').count()).toBe(0);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#watch ~ .watch .qrow-body p').first()).toBeVisible();
+  await expect(page.locator('#sources ol li').first()).toBeVisible();
+  await expect(page.locator('#part-usb-chip .qrow-body').first()).toBeVisible();
+  await expect(page.locator('#part-usb-chip details.sub .qrow-body').first()).toBeVisible();
+  await expect(page.locator('#part-usb-chip .lead')).toBeHidden();
+  await expect(page.locator('#pins > details .qrow-body')).toBeVisible();
+  await expect(page.locator('.qrow-sum:visible').first()).toBeVisible();
+  // No chevron is printed.
+  expect(await page.locator('#sources summary').evaluate((e) => getComputedStyle(e, '::after').display)).toBe('none');
 });

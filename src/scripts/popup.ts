@@ -1,5 +1,6 @@
 import type { PinPop } from '../lib/pins';
 import { leaveFullscreen } from './fullscreen';
+import { openTo } from './rows';
 
 /** A box in viewport pixels. */
 export interface Box { left: number; top: number; width: number; height: number }
@@ -293,6 +294,7 @@ export function initPopups(root: Document = document): void {
     const row = rowOf(id);
     if (!row) { location.assign(rowHref(id)); return; }
     await leaveFullscreen(root);
+    openTo(row); // the pin's row is closed until it is opened
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     row.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     row.focus({ preventScroll: true });
@@ -325,8 +327,13 @@ export function initPopups(root: Document = document): void {
     if (!link) return;
     const id = open?.id;
     // Outside full screen the link does what a link does; in full screen its row would be hidden behind the stage.
-    if (id === undefined || !inFull() || !rowOf(id)) { hide(); return; }
+    if (id === undefined || !inFull() || !rowOf(id)) {
+      if (id !== undefined) openTo(rowOf(id)); // before the browser's jump, so it lands on an open row
+      hide();
+      return;
+    }
     e.preventDefault();
+    openTo(rowOf(id));
     history.pushState(null, '', link.href);
     void goToRow(id);
   });

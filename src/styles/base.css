@@ -471,6 +471,20 @@ html:not(.js) .js-only {
   background: var(--soft);
 }
 
+/* A line with nothing more to say: no chevron, nothing to click. */
+.qrow-sum.plain {
+  padding-right: 4px;
+  cursor: default;
+}
+
+.qrow-sum.plain::after {
+  display: none;
+}
+
+.qrow-sum.plain:hover {
+  background: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .qrow-sum::after {
     transition: none;
@@ -797,6 +811,21 @@ html:not(.bx-3d) .part-show {
   .stage,
   .pin-row {
     break-inside: avoid;
+  }
+
+  /* Every row prints open (src/scripts/rows.ts does the same for browsers without ::details-content). */
+  details.qrow::details-content {
+    content-visibility: visible;
+    display: contents;
+  }
+
+  details.qrow > .qrow-sum::after {
+    display: none;
+  }
+
+  /* The open row shows the whole summary, so the clipped opening of it goes. */
+  .lead {
+    display: none !important;
   }
 
   /* A pin the colour key dimmed on screen still prints at full strength. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { citations, formatText, groupMarks } from '../../src/lib/text';
+import { citations, formatText, groupMarks, stripMarks } from '../../src/lib/text';
 import { citedKeys } from '../../src/schema/validate';
 
 describe('one citation grammar', () => {
@@ -63,5 +63,18 @@ describe('groupMarks', () => {
   });
   it('keeps code spans and leaves text without marks alone', () => {
     expect(groupMarks(formatText('Call `f()` now.', []))).toEqual(formatText('Call `f()` now.', []));
+  });
+});
+
+describe('groupMarks and stripMarks, further', () => {
+  it('does not change the segments it is given', () => {
+    const segs = formatText('Wired to A4. {a}', ['a']);
+    const before = structuredClone(segs);
+    groupMarks(segs);
+    expect(segs).toEqual(before);
+  });
+  it('strips citations and backticks from a line, closing the gap before punctuation', () => {
+    expect(stripMarks('Wired to `A4` {a} {b}. Then {c}, done.')).toBe('Wired to A4. Then, done.');
+    expect(stripMarks('  Plain\n text. ')).toBe('Plain text.');
   });
 });
