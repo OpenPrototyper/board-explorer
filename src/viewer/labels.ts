@@ -4,7 +4,9 @@ import type { Theme } from './materials';
 /*
  * Part labels: one HTML button per part with shapes, floated over the canvas at the part (handoff brief:
  * `layoutLabels`). A label shows only where its part faces the camera, fits inside the canvas, and covers no pin and
- * no label placed before it; labels are placed selected part first, then in the data file's order.
+ * no label placed before it; labels are placed selected part first, then in the data file's order. The selected part's
+ * own label covers a pin rather than go: it may hold focus (a label picked from the keyboard), which it would take
+ * with it, and Close gives focus back to it.
  */
 
 /** Gap between a label's bottom and the point it names, px. */
@@ -23,8 +25,11 @@ const PIN_GAP = 2;
 const CLIMB = 8;
 const MAX_REACH = 96;
 
-/** A label to place: the canvas point it names (CSS px), its size, and whether its part faces the camera. */
-export interface LabelSpot { x: number; y: number; w: number; h: number; show: boolean }
+/**
+ * A label to place: the canvas point it names (CSS px), its size, and whether its part faces the camera. `picked`: the
+ * selected part's, which shows over a pin where no place clear of them is in reach.
+ */
+export interface LabelSpot { x: number; y: number; w: number; h: number; show: boolean; picked?: boolean }
 /** A box on the canvas, CSS px. */
 export interface Rect { x0: number; y0: number; x1: number; y1: number }
 
@@ -34,7 +39,8 @@ const meets = (a: Rect, b: Rect, gx = 0, gy = 0): boolean => a.x0 < b.x1 + gx &&
  * Each label's top-left corner, centred above its point, or null where it is hidden. Pure. Pins come first: a label
  * never covers one of `pins` (the pins in sight, as boxes). A label that would cover a pin, or a label placed before
  * it, climbs its leader line (`reach`, px more than LIFT) until it is clear, and is hidden if it is not by MAX_REACH.
- * No label covers the leader line of another.
+ * No label covers the leader line of another. A `picked` label not clear of the pins by then takes the first place it
+ * had clear of the other labels, over a pin.
  */
 export function layoutLabels(spots: LabelSpot[], width: number, height: number, pins: Rect[] = []): ({ left: number; top: number; reach: number } | null)[] {
   const boxes: Rect[] = [];
@@ -43,20 +49,27 @@ export function layoutLabels(spots: LabelSpot[], width: number, height: number, 
     if (!s.show) return null;
     const left = s.x - s.w / 2;
     if (left < EDGE || left + s.w > width - EDGE) return null;
+    let over: { top: number; reach: number; box: Rect; stem: Rect } | null = null;
     for (let reach = 0; reach <= MAX_REACH; reach += CLIMB) {
       const top = s.y - s.h - LIFT - reach;
-      if (top < EDGE) return null; // climbing only takes it further out
+      if (top < EDGE) break; // climbing only takes it further out
       if (top + s.h > height - EDGE) continue;
       const box = { x0: left, y0: top, x1: left + s.w, y1: top + s.h };
       // The leader line runs from the pill's bottom (LIFT above the button's) down to the point.
       const stem = { x0: s.x - 1, y0: box.y1 - LIFT, x1: s.x + 1, y1: s.y };
       if (boxes.some((b) => meets(box, b, GAP_X, GAP_Y)) || stems.some((t) => meets(box, t)) || boxes.some((b) => meets(stem, b))) continue;
-      if (pins.some((p) => meets(box, p, PIN_GAP, PIN_GAP))) continue;
+      if (pins.some((p) => meets(box, p, PIN_GAP, PIN_GAP))) {
+        if (s.picked && !over) over = { top, reach, box, stem };
+        continue;
+      }
       boxes.push(box);
       stems.push(stem);
       return { left, top, reach };
     }
-    return null;
+    if (!over) return null;
+    boxes.push(over.box);
+    stems.push(over.stem);
+    return { left, top: over.top, reach: over.reach };
   });
 }
 
@@ -188,7 +201,7 @@ export function makeLabels(host: HTMLElement, parts: { id: string; name: string 
         .filter((it) => on || it.id === keep);
       const spots = ranked.map((it) => {
         const p = at(it.id);
-        return { x: p?.x ?? 0, y: p?.y ?? 0, w: it.w, h: it.h, show: !!p?.show };
+        return { x: p?.x ?? 0, y: p?.y ?? 0, w: it.w, h: it.h, show: !!p?.show, picked: it.id === selected };
       });
       layoutLabels(spots, width, height, pins).forEach((pos, i) => {
         const { el } = ranked[i]!;

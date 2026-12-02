@@ -30,10 +30,10 @@ export interface ViewerHandle {
   setLabels(on: boolean): void;
   setTheme(theme: Theme): void;
   /**
-   * How many CSS px at the foot of the canvas something on the page covers (the part's card in full screen, 0 when
-   * nothing does). A selected part is framed in the view above it.
+   * How many CSS px of the canvas something on the page covers (the part's card), at its foot (a phone in full screen)
+   * and at its right (a wide stage); 0 where nothing does. A selected part is framed in the middle of what is left.
    */
-  setCover(px: number): void;
+  setCover(px: { bottom: number; right: number }): void;
   /**
    * Where a pin or part is drawn, in CSS pixels inside the canvas; `visible` when it faces the camera, unhidden, on
    * screen. A part's point is one where a tap lands on it (it is `visible` only if there is such a point).
@@ -235,8 +235,8 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
   let fit: (phi: number, theta: number) => number = () => sphere.radius * 3;
   /** While a part is selected: the pose that shows it, from the camera's angle `from`. */
   let framing: ((from: Pose) => Pose) | null = null;
-  /** How many CSS px at the canvas's foot the page covers (setCover). */
-  let cover = 0;
+  /** How many CSS px at the canvas's foot and at its right the page covers (setCover). */
+  let cover = { bottom: 0, right: 0 };
   let interacted = false;
   let selected: string | null = null;
   let hoverPin: string | null = null;
@@ -680,7 +680,8 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
         const below = part.top ? (part.bottom ? !above() : false) : true;
         const box = (below ? part.faces.bottom : part.faces.top)!;
         if (view === 'underside' && !below) view = '3d';
-        framing = (from) => partPose(box, from, below, camera.aspect, controls.minDistance, viewPose('3d').radius, cover / height);
+        framing = (from) => partPose(box, from, below, camera.aspect, controls.minDistance, viewPose('3d').radius,
+          { bottom: cover.bottom / height, right: cover.right / width });
         moveTo(framing(poseOf(camera, controls.target)), o?.instant ?? false);
       } else {
         framing = null;
@@ -717,8 +718,8 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
       invalidate();
     },
     setCover(px) {
-      if (Math.abs(px - cover) < 0.5) return;
-      cover = Math.max(0, px);
+      if (Math.abs(px.bottom - cover.bottom) < 0.5 && Math.abs(px.right - cover.right) < 0.5) return;
+      cover = { bottom: Math.max(0, px.bottom), right: Math.max(0, px.right) };
       refit();
       invalidate();
     },

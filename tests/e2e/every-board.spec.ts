@@ -241,8 +241,8 @@ for (const id of boards) {
         await page.waitForFunction(() => window.__bxViewer!.test!.selected() === null, null, { polling: 100 });
         posed = picked && v === '3d' ? '3d' : null;
         await centre(page);
-        // The part's panel came and went beside the stage, so the canvas may have changed size: two frames let the
-        // viewer refit to it (its resize observer) before the next part is looked for.
+        // The part's card came and went (over the model, or under the stage on a narrow page, where the canvas may
+        // change size): two frames let the viewer refit to it (its resize observer) before the next part is looked for.
         await frames(page);
       }
     });

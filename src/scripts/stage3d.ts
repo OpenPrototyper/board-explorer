@@ -134,7 +134,7 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
     delete stage.dataset.view;
     host.replaceChildren();
     host.hidden = true;
-    // What needs the model lets go of it: a picked part goes back to Watch out (src/scripts/parts.ts).
+    // What needs the model lets go of it: a picked part is put away (src/scripts/parts.ts).
     if (panelless && kept.part !== null) {
       kept.part = null;
       if (status) status.textContent = '';
@@ -305,19 +305,23 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
     // Keyboard: the drawing's pills stay the tab stop in 3D and Underside; a pill's pop-up points at its pin on the model.
     anchorPillsTo((id) => (stage.dataset.view === 'top' ? null : onModel(id, true)), placing);
 
-    // In full screen the part's panel is a card over the canvas's foot (src/scripts/fullscreen.ts): the viewer frames
-    // a picked part in the view above it.
+    // On a wide stage, and in full screen, the part's card is over the model (src/scripts/fullscreen.ts puts it in the
+    // scene): on its right side, or over its foot on a phone in full screen. The viewer frames a picked part in the
+    // middle of what the card leaves, to its left or above it. A card under the stage, in the page, covers nothing.
     const card = root.getElementById('part-panel');
-    const cover = (): number => {
+    const cover = (): { bottom: number; right: number } => {
+      const none = { bottom: 0, right: 0 };
       const scene = host.parentElement;
-      if (!card || card.hidden || !scene?.contains(card)) return 0;
+      if (!card || card.hidden || !scene?.contains(card)) return none;
       const h = host.getBoundingClientRect();
       const c = card.getBoundingClientRect();
-      if (c.width === 0 || c.right <= h.left || c.left >= h.right) return 0;
-      return Math.max(0, h.bottom - Math.max(c.top, h.top));
+      if (c.width === 0 || c.right <= h.left || c.left >= h.right) return none;
+      // A card that starts in the canvas's top quarter stands down its right side; any other lies over its foot.
+      if (c.top <= h.top + h.height / 4) return { bottom: 0, right: Math.max(0, h.right - c.left) };
+      return { bottom: Math.max(0, h.bottom - Math.max(c.top, h.top)), right: 0 };
     };
     // A part selected (src/scripts/parts.ts), before the model was drawn too, such as by the page's address. The
-    // panel is shown by then.
+    // card is shown by then.
     root.addEventListener('bx:part', (e) => {
       const part = (e as CustomEvent<{ part: string | null }>).detail.part;
       // The flat drawing hides the model: a part picked from Pinout turns the stage to 3D first.

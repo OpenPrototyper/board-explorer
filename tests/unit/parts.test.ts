@@ -111,7 +111,7 @@ describe('the parts list and the part panel', () => {
     expect(list.get('demo')).not.toMatch(/<h2/);
   });
 
-  it('has a panel hidden until a part is picked, with Back, Previous and Next; the stage\'s status line announces the pick', async () => {
+  it('has a card hidden until a part is picked, with Previous, Next and Close; the stage\'s status line announces the pick', async () => {
     const c = await AstroContainer.create();
     const html = await c.renderToString(PartPanel, { props: { board } });
     expect(html).toMatch(/<section[^>]*id="part-panel"[^>]*hidden/);
@@ -122,9 +122,10 @@ describe('the parts list and the part panel', () => {
     const status = stage.match(/<p[^>]*class="part-status[^"]*"[^>]*>/)?.[0] ?? '';
     expect(status).toMatch(/aria-live="polite"/);
     expect(status).not.toMatch(/\bhidden\b/);
-    expect(html).toMatch(/<button[^>]*data-part-back[^>]*>Back<\/button>/);
-    expect(html).toMatch(/<button[^>]*data-part-step="-1"[^>]*>Previous<\/button>/);
-    expect(html).toMatch(/<button[^>]*data-part-step="1"[^>]*>Next<\/button>/);
+    // In this order: Previous, Next, then Close, a cross named "Close".
+    expect(html).toMatch(/<button[^>]*data-part-step="-1"[^>]*>Previous<\/button>\s*<button[^>]*data-part-step="1"[^>]*>Next<\/button>\s*<button[^>]*data-part-close[^>]*>×<\/button>/);
+    expect(html).toMatch(/<button type="button"[^>]*data-part-close[^>]*aria-label="Close"[^>]*>×<\/button>/);
+    expect(html).not.toMatch(/data-part-back|>Back</);
   });
 
   it('render nothing for a board with no part on the model', async () => {

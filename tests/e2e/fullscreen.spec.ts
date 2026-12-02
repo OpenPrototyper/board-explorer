@@ -148,8 +148,9 @@ test('a late note that the browser\'s full screen ended does not undo a new entr
 
 /*
  * Full screen with the model drawn: these run in the `webgl` project (tag @webgl), with software WebGL. The canvas
- * fills the stage, and a part picked there shows as a card over the stage's lower part, not beside it (spec 11.6).
- * `?bxtest=1` puts the viewer's handle, with its test hooks, on window.__bxViewer.
+ * fills the stage, and a part picked there shows as a card over the model: down its right side on a wide screen, over
+ * its foot on a phone (spec 7.3 of the calm board page). `?bxtest=1` puts the viewer's handle, with its test hooks, on
+ * window.__bxViewer.
  */
 test.describe('with the 3D model', { tag: '@webgl' }, () => {
   function errorsOf(page: Page): string[] {
@@ -260,7 +261,7 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
         expect(errors).toEqual([]);
       });
 
-      test('a part picked in full screen is a card over the lower part of the stage; leaving keeps it picked, with one canvas', async ({ page, isMobile }) => {
+      test('a part picked in full screen is a card over the model (down its right side wide, over its foot on a phone); leaving keeps it picked, with one canvas', async ({ page, isMobile }) => {
         const errors = errorsOf(page);
         await page.goto(`${url}?bxtest=1`);
         await opened(page);
@@ -274,18 +275,27 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
         const heading = panel.getByRole('heading', { level: 2 });
         await expect(panel).toBeVisible();
         await expect(heading).toHaveText('Micro-USB port');
-        // Inside the stage, the one thing the browser's full screen shows; over the canvas's lower half, not the key.
-        expect(await panel.evaluate((el) => !!el.closest('#stage'))).toBe(true);
+        // Inside the stage, the one thing the browser's full screen shows; over the model, never over the key.
+        expect(await panel.evaluate((el) => !!el.closest('#stage .scene'))).toBe(true);
         await frames(page);
         const card = await box(panel);
         const canvas = await box(page.locator('#stage canvas'));
-        expect(card.y).toBeGreaterThanOrEqual(canvas.y + canvas.height / 2);
         expect(card.y + card.height).toBeLessThanOrEqual(canvas.y + canvas.height + 1);
         expect(card.x).toBeGreaterThanOrEqual(canvas.x - 1);
         expect(card.x + card.width).toBeLessThanOrEqual(canvas.x + canvas.width + 1);
-        // The camera has flown to the part, which stays in sight above the card.
-        await expect.poll(async () => (await partAt(page, 'usb')).y).toBeLessThan(card.y);
-        for (const c of [panel.getByRole('button', { name: 'Next' }), panel.getByRole('button', { name: 'Back' }),
+        if (isMobile) {
+          // Over the canvas's lower half; the camera has flown to the part, which stays in sight above the card.
+          expect(card.y).toBeGreaterThanOrEqual(canvas.y + canvas.height / 2);
+          await expect.poll(async () => (await partAt(page, 'usb')).y).toBeLessThan(card.y);
+        } else {
+          // Down the right side, 12 px in from the model's area, as on the page; the part stays in sight to its left.
+          const scene = await box(page.locator('#stage .scene'));
+          expect(Math.abs(scene.x + scene.width - (card.x + card.width) - 12)).toBeLessThanOrEqual(2);
+          expect(card.width).toBeLessThanOrEqual(380);
+          expect(card.y).toBeGreaterThanOrEqual(canvas.y);
+          await expect.poll(async () => (await partAt(page, 'usb')).x).toBeLessThan(card.x);
+        }
+        for (const c of [panel.getByRole('button', { name: 'Next' }), panel.getByRole('button', { name: 'Close' }),
           page.locator('#stage .kbtn[data-focus="power"]'), button(page, 'Exit full screen'), button(page, 'Pinout')]) {
           expect(await usable(page, c), await c.textContent() ?? '').toBe(true);
         }
@@ -296,17 +306,22 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
         await expect(page.locator('#stage')).not.toHaveClass(/\bis-full\b/);
         expect(await page.evaluate(() => document.querySelectorAll('canvas').length)).toBe(1);
         expect(await selected(page)).toBe('boot');
-        // Back in its place beside the stage (under it on a phone), in place of Watch out.
+        // Still over the model on a wide page; back in its place under the stage on a phone. Watch out stays.
         await expect(panel).toBeVisible();
         await expect(heading).toHaveText('Boot button');
-        expect(await panel.evaluate((el) => !el.closest('#stage') && !!el.closest('.explore'))).toBe(true);
-        await expect(page.locator('#watch')).toBeHidden();
+        if (isMobile) expect(await panel.evaluate((el) => !el.closest('#stage') && !!el.closest('.explore'))).toBe(true);
+        else expect(await panel.evaluate((el) => !!el.closest('#stage .scene'))).toBe(true);
+        await expect(page.locator('#watch')).toBeVisible();
         expect(await page.locator('[inert]').count()).toBe(0);
         expect(errors).toEqual([]);
       });
 
-      /** The part is in the middle of the canvas above the card: across, and between the canvas's top and the card's. */
-      async function framedAboveCard(page: Page, part: string): Promise<void> {
+      /**
+       * The part is in the middle of the room the card leaves on the canvas. On a phone, above a card over the foot:
+       * across the middle, and between the canvas's top and the card's. Wide, left of a card down the right side:
+       * between the canvas's left and the card's, and up and down the middle.
+       */
+      async function framedClearOfCard(page: Page, part: string, isMobile: boolean): Promise<void> {
         const panel = page.locator('#part-panel');
         await expect(panel).toBeVisible();
         await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping())).toBe(false);
@@ -314,36 +329,43 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
         const card = await box(panel);
         const canvas = await box(page.locator('#stage canvas'));
         const p = await partAt(page, part);
-        const open = card.y - canvas.y;
-        expect(open, 'room above the card').toBeGreaterThan(100);
-        expect(Math.abs(p.y - (canvas.y + open / 2)), `${part} in the middle of the room above the card, up and down`).toBeLessThan(0.12 * open);
-        expect(Math.abs(p.x - (canvas.x + canvas.width / 2)), `${part} in the middle, across`).toBeLessThan(0.1 * canvas.width);
+        if (isMobile) {
+          const open = card.y - canvas.y;
+          expect(open, 'room above the card').toBeGreaterThan(100);
+          expect(Math.abs(p.y - (canvas.y + open / 2)), `${part} in the middle of the room above the card, up and down`).toBeLessThan(0.12 * open);
+          expect(Math.abs(p.x - (canvas.x + canvas.width / 2)), `${part} in the middle, across`).toBeLessThan(0.1 * canvas.width);
+        } else {
+          const open = card.x - canvas.x;
+          expect(open, 'room left of the card').toBeGreaterThan(200);
+          expect(Math.abs(p.x - (canvas.x + open / 2)), `${part} in the middle of the room left of the card, across`).toBeLessThan(0.12 * open);
+          expect(Math.abs(p.y - (canvas.y + canvas.height / 2)), `${part} in the middle, up and down`).toBeLessThan(0.1 * canvas.height);
+        }
       }
 
-      test('in full screen a part picked on the model is framed in the middle of the room above the card', async ({ page, isMobile }) => {
+      test('in full screen a part picked on the model is framed in the middle of the room the card leaves', async ({ page, isMobile }) => {
         await page.goto(`${url}?bxtest=1`);
         await opened(page);
         await labelsOff(page);
         await goFull(page);
         const p = await partAt(page, 'usb');
         if (isMobile) await page.touchscreen.tap(p.x, p.y); else await page.mouse.click(p.x, p.y);
-        await framedAboveCard(page, 'usb');
+        await framedClearOfCard(page, 'usb', isMobile);
       });
 
-      test('in full screen a part opened from the page\'s address is framed above the card too, with reduced motion', async ({ page }) => {
+      test('in full screen a part opened from the page\'s address is framed clear of the card too, with reduced motion', async ({ page, isMobile }) => {
         await page.goto(`${url}?bxtest=1#part-usb`);
         await opened(page);
         await expect.poll(() => selected(page)).toBe('usb');
         await goFull(page);
-        await framedAboveCard(page, 'usb');
+        await framedClearOfCard(page, 'usb', isMobile);
       });
     });
   }
 
   test.describe('with the model still', () => {
-    test.use({ reducedMotion: 'reduce' });
+    test.use({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
 
-    test('Escape in the card puts the part away and stays in full screen; the next Escape leaves', async ({ page }) => {
+    test('Escape in the card puts the part away and stays in full screen; the next Escape leaves (a wide window)', async ({ page }) => {
       await withoutBrowserFullscreen(page);
       await page.goto(`${url}?bxtest=1`);
       await opened(page);
@@ -353,6 +375,8 @@ test.describe('with the 3D model', { tag: '@webgl' }, () => {
       await page.mouse.click(p.x, p.y);
       const panel = page.locator('#part-panel');
       await expect(panel).toBeVisible();
+      // The side card, over the model.
+      expect(await panel.evaluate((el) => !!el.closest('#stage .scene'))).toBe(true);
       await panel.getByRole('button', { name: 'Next' }).focus();
       await page.keyboard.press('Escape');
       await expect(panel).toBeHidden();

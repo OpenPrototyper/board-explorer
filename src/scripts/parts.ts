@@ -1,9 +1,10 @@
 /*
- * Selecting a part (spec 11.3). A tap on a part of the model or on its label (src/scripts/stage3d.ts sends
- * `bx:part-tap`), or a "Show on board" button in "Parts on the board", swaps the panel beside the stage from Watch
- * out to that part (PartPanel.astro), and the stage shows it: `bx:part` on the document, detail `{ part }` (null once
- * cleared), which the stage passes to the viewer's selectPart. Until the model is drawn the stage carries the choice
- * as `data-selected-part`, and the viewer takes it from there once mounted.
+ * Selecting a part (spec 7.3 of the calm board page). A tap on a part of the model or on its label
+ * (src/scripts/stage3d.ts sends `bx:part-tap`), or a "Show on board" button in "Parts on the board", shows that part's
+ * card (PartPanel.astro): over the right side of the model on a wide screen and in full screen, under the stage on a
+ * phone (src/scripts/fullscreen.ts places it). Watch out stays where it is. The stage shows the part too: `bx:part` on
+ * the document, detail `{ part }` (null once cleared), which the stage passes to the viewer's selectPart. Until the
+ * model is drawn the stage carries the choice as `data-selected-part`, and the viewer takes it from there once mounted.
  *
  * The address names the part (`#part-<id>`), and a page loaded with that address opens on it; a link to `#part-<id>`
  * on the page, or the address edited, picks that part, and a `#part-` the board has not got, or an empty `#`, lets go.
@@ -11,7 +12,8 @@
  * address is just a link to the part's entry in the list. If the model is lost (`bx:3d-off`), the part goes too.
  *
  * The stage's status line (always in the layout, a polite live region) says "<part> selected", so a tap on the model
- * is announced. Back, or Escape in the panel, returns focus to what picked the part when it is still there to take it.
+ * is announced. Close, or Escape in the card, puts the part away and returns focus to what picked it when it is still
+ * there to take it, else to the stage.
  */
 
 /** The part after `current` in `order` (`dir` 1) or before it (-1), wrapping at both ends; from none, the first or the last. */
@@ -43,9 +45,6 @@ export function initParts(root: Document = document): void {
   const templates = new Map([...root.querySelectorAll<HTMLTemplateElement>(`template[id^="${PREFIX}tpl-"]`)]
     .map((t) => [t.id.slice(`${PREFIX}tpl-`.length), t]));
   const order = [...templates.keys()];
-  // Watch out, the panel's default: the panel holding its heading. A board may have none.
-  const watchHead = root.getElementById('watch');
-  const watch = watchHead?.closest<HTMLElement>('.panel') ?? null;
   const status = stage.querySelector<HTMLElement>('.part-status');
   let current: string | null = null;
   /** What picked the part shown (its "Show on board" button, its label), for focus to go back to. */
@@ -54,9 +53,10 @@ export function initParts(root: Document = document): void {
   const reduce = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /**
-   * On a phone the stage keeps to 55% of the screen while a part is shown (base.css): the canvas gets that less the
-   * rest of the stage, but for the colour key, which gives way: its padding and its bar of buttons, which gains the
-   * 3D buttons once the model is drawn and wraps to more rows on a narrow screen (so it is watched).
+   * On a phone the card sits under the stage, which keeps to 55% of the screen while a part is shown (base.css), so
+   * the model and the card's first lines are on screen together. The canvas gets that less the rest of the stage, but
+   * for the colour key, which gives way: its padding and its bar of buttons, which gains the 3D buttons once the model
+   * is drawn and wraps to more rows on a narrow screen (so it is watched).
    */
   const fit = (): void => {
     if (current === null) return;
@@ -69,8 +69,8 @@ export function initParts(root: Document = document): void {
   if (bar && typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(bar);
 
   /**
-   * Brings the stage on screen, as a "Show on board" button does. Where the panel sits under the stage (a phone), the
-   * stage's top goes to the top of the screen, so the model and the panel's heading are on screen together.
+   * Brings the stage on screen, as a "Show on board" button does. Where the card sits under the stage (a phone), the
+   * stage's top goes to the top of the screen, so the model and the card's heading are on screen together.
    */
   const reveal = (): void => {
     if (html.classList.contains('bx-full')) return;
@@ -87,12 +87,12 @@ export function initParts(root: Document = document): void {
     !!el && el.isConnected && !el.closest('[inert]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
 
   /**
-   * Shows `id`'s part (null: back to Watch out). `focus`: the panel's heading takes focus (a button picked it).
+   * Shows `id`'s part (null: puts it away). `focus`: the card's heading takes focus (a button picked it).
    * `from`: what picked it, for focus to go back to when the part is put away.
    */
   const select = (id: string | null, opts: { reveal?: boolean; focus?: boolean; from?: HTMLElement | null } = {}): void => {
     const next = id !== null && templates.has(id) ? id : null;
-    // The part already shown, or nothing to clear (a tap on the board): the camera, the panel, the address and the
+    // The part already shown, or nothing to clear (a tap on the board): the camera, the card, the address and the
     // status line stay as they are. A button that asked for the part still gets it on screen and focused; a tap on
     // the model, which is on screen already, moves nothing.
     if (next === current) {
@@ -108,13 +108,11 @@ export function initParts(root: Document = document): void {
     if (next) {
       body.replaceChildren(templates.get(next)!.content.cloneNode(true));
       panel.hidden = false;
-      if (watch) watch.hidden = true;
       stage.dataset.selectedPart = next;
       fit();
     } else {
       panel.hidden = true;
       body.replaceChildren();
-      if (watch) watch.hidden = false;
       delete stage.dataset.selectedPart;
     }
     if (status) status.textContent = next ? `${body.querySelector('h2')?.textContent?.trim() ?? next} selected` : '';
@@ -123,15 +121,11 @@ export function initParts(root: Document = document): void {
     root.dispatchEvent(new CustomEvent('bx:part', { detail: { part: next } }));
     if (next && opts.reveal !== false) reveal();
     if (next && opts.focus) body.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
-    // Focus in the panel would be lost as it hides: what picked the part takes it back, else Watch out, else the
-    // stage (in full screen, where Watch out is out of reach).
+    // Focus in the card would be lost as it hides: what picked the part takes it back (its "Show on board" button,
+    // or its label, which stays shown while its part is picked), else the stage's first button.
     if (!next && hadFocus) {
       if (focusable(opener)) opener.focus();
-      else {
-        watchHead?.setAttribute('tabindex', '-1');
-        const home = focusable(watchHead) ? watchHead : [...stage.querySelectorAll<HTMLElement>('button')].find(focusable);
-        home?.focus({ preventScroll: true });
-      }
+      else [...stage.querySelectorAll<HTMLElement>('button')].find(focusable)?.focus({ preventScroll: true });
     }
     if (!next) opener = null;
   };
@@ -139,7 +133,7 @@ export function initParts(root: Document = document): void {
   for (const b of root.querySelectorAll<HTMLButtonElement>('#parts button[data-part]')) {
     b.addEventListener('click', () => select(b.dataset.part!, { focus: true, from: b }));
   }
-  panel.querySelector('[data-part-back]')?.addEventListener('click', () => select(null));
+  panel.querySelector('[data-part-close]')?.addEventListener('click', () => select(null));
   for (const b of panel.querySelectorAll<HTMLButtonElement>('[data-part-step]')) {
     b.addEventListener('click', () => select(stepPart(order, current, b.dataset.partStep === '-1' ? -1 : 1)));
   }

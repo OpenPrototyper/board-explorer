@@ -4,8 +4,9 @@ import { openPartRow } from './part-row';
 
 /*
  * Selecting a part (src/scripts/parts.ts): a tap on the model, a part label or a "Show on board" button in "Parts on
- * the board" swaps the panel beside the stage from Watch out to that part. Runs in the `webgl` project (software
- * WebGL); `?bxtest=1` puts the viewer's handle, with its test hooks, on window.__bxViewer.
+ * the board" shows that part's card: over the right side of the model on a wide screen, under the stage on a phone.
+ * Watch out stays where it is. Runs in the `webgl` project (software WebGL); `?bxtest=1` puts the viewer's handle, with
+ * its test hooks, on window.__bxViewer.
  */
 
 declare global {
@@ -60,6 +61,11 @@ const frames = (page: Page): Promise<void> => page.evaluate(() => new Promise<vo
   requestAnimationFrame(() => requestAnimationFrame(() => done()))));
 const panel = (page: Page) => page.locator('#part-panel');
 const heading = (page: Page) => panel(page).getByRole('heading', { level: 2 });
+const close = (page: Page) => panel(page).getByRole('button', { name: 'Close' });
+/** Whether the card is over the model: in the stage's scene. */
+const overModel = (page: Page) => panel(page).evaluate((el) => !!el.closest('#stage .scene'));
+/** Whether the card is under the stage, in the page. */
+const underStage = (page: Page) => panel(page).evaluate((el) => !el.closest('#stage') && !!el.closest('.explore'));
 const hash = (page: Page) => page.evaluate(() => location.hash);
 
 type Rect = { x: number; y: number; width: number; height: number };
@@ -89,7 +95,7 @@ async function touchDrag(cdp: CDPSession, from: { x: number; y: number }, to: { 
 test.describe('with the model still', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('a click on a part of the model shows it beside the stage in place of Watch out; Next, Previous and Back step and return', async ({ page }) => {
+  test('a click on a part of the model shows its card over the model, and Watch out stays; Next, Previous and Close step and put it away', async ({ page }) => {
     const errors = errorsOf(page);
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
@@ -104,6 +110,7 @@ test.describe('with the model still', () => {
     await page.mouse.click(p.x, p.y);
 
     await expect(panel(page)).toBeVisible();
+    expect(await overModel(page)).toBe(true);
     await expect(heading(page)).toHaveText('Micro-USB port');
     await expect(panel(page)).toContainText('Power in, and the data link to your computer.');
     // Its sources are in a row of their own, closed until clicked.
@@ -111,7 +118,8 @@ test.describe('with the model still', () => {
     await panel(page).locator('details.sub summary').click();
     await expect(panel(page)).toContainText('ESP32-DevKitC V4 user guide');
     await panel(page).locator('details.sub summary').click();
-    await expect(page.locator('#watch')).toBeHidden();
+    // Watch out no longer gives way to the part.
+    await expect(page.locator('#watch')).toBeVisible();
     expect(await selected(page)).toBe('usb');
     // The address names the part, and the page did not jump to its entry in the list.
     expect(await hash(page)).toBe('#part-usb');
@@ -131,7 +139,7 @@ test.describe('with the model still', () => {
     await expect(heading(page)).toHaveText('Micro-USB port');
     expect(await selected(page)).toBe('usb');
 
-    await panel(page).getByRole('button', { name: 'Back' }).click();
+    await close(page).click();
     await expect(panel(page)).toBeHidden();
     await expect(page.locator('#watch')).toBeVisible();
     expect(await selected(page)).toBeNull();
@@ -147,7 +155,7 @@ test.describe('with the model still', () => {
     await expect(page.locator('#stage canvas')).toBeInViewport();
   });
 
-  test('"Show on board" selects its part and takes focus to it; Escape there goes back to Watch out, and focus to the button', async ({ page }) => {
+  test('"Show on board" selects its part and takes focus to it; Escape in the card puts it away, and focus goes back to the button', async ({ page }) => {
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
     const show = page.locator('#parts button[data-part="en"]');
@@ -159,6 +167,7 @@ test.describe('with the model still', () => {
     await expect(heading(page)).toBeFocused();
     await expect(page.locator('#stage canvas')).toBeInViewport();
     expect(await selected(page)).toBe('en');
+    await expect(page.locator('#watch')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(panel(page)).toBeHidden();
     await expect(page.locator('#watch')).toBeVisible();
@@ -192,10 +201,10 @@ test.describe('with the model still', () => {
     await expect(page.locator('#stage')).toHaveAttribute('data-view', '3d');
   });
 
-  test('Back takes focus back to what picked the part: its "Show on board" button, or its label on the model', async ({ page }) => {
+  test('Close takes focus back to what picked the part: its "Show on board" button, or its label on the model', async ({ page }) => {
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
-    const back = panel(page).getByRole('button', { name: 'Back' });
+    const back = close(page);
     const show = page.locator('#parts button[data-part="boot"]');
     await openPartRow(page, 'boot');
     await show.focus();
@@ -209,8 +218,7 @@ test.describe('with the model still', () => {
     await expect(show).toBeFocused();
 
     await page.locator('#stage').scrollIntoViewIfNeeded();
-    // A label that stays shown while its part is picked (the camera's framing hides a picked part's own label on a
-    // wide stage when it would cover a pin): focus goes back to a label that is still there.
+    // A label further along the model, at the stage's left, clear of the card.
     const label = page.locator('#stage .bx-label.on', { hasText: 'EN button' });
     const name = (await label.textContent())!.trim();
     await label.focus();
@@ -222,11 +230,11 @@ test.describe('with the model still', () => {
     await expect(page.locator('#stage .bx-label', { hasText: name })).toBeFocused();
   });
 
-  // Task 4 of plan 4 makes the picked part's label stay shown (or returns focus correctly); then this becomes a plain test.
-  test.fixme('Back takes focus back to what picked the part: its "Show on board" button, or its label on the model (the first label shown)', async ({ page }) => {
+  // The picked part's own label stays shown while its part is picked, even where it then covers a pin: focus is on it.
+  test('Close takes focus back to what picked the part: its "Show on board" button, or its label on the model (the first label shown)', async ({ page }) => {
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
-    const back = panel(page).getByRole('button', { name: 'Back' });
+    const back = close(page);
     const show = page.locator('#parts button[data-part="boot"]');
     await openPartRow(page, 'boot');
     await show.focus();
@@ -245,6 +253,9 @@ test.describe('with the model still', () => {
     await label.focus();
     await page.keyboard.press('Enter');
     await expect(heading(page)).toHaveText(name);
+    // The label that picked it is still there, with focus, once the camera has flown to the part.
+    await frames(page);
+    await expect(page.locator('#stage .bx-label.on.sel', { hasText: name })).toBeFocused();
     await back.focus();
     await page.keyboard.press('Enter');
     await expect(panel(page)).toBeHidden();
@@ -312,7 +323,7 @@ test.describe('with the model still', () => {
     await expect(status).toHaveText('Micro-USB port selected');
     await panel(page).getByRole('button', { name: 'Next' }).click();
     await expect(status).toHaveText('Boot button selected');
-    await panel(page).getByRole('button', { name: 'Back' }).click();
+    await close(page).click();
     await expect(status).toHaveText('');
   });
 
@@ -456,8 +467,93 @@ test.describe('with the model still', () => {
   });
 });
 
+test.describe('on a wide page', () => {
+  test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  const uno = '/boards/arduino-uno-r3/?bxtest=1';
+
+  test('a part picked on the model shows the card down the model\'s right side, and the part is drawn clear of it, to its left', async ({ page }) => {
+    const errors = errorsOf(page);
+    await page.goto(uno);
+    await page.locator('#stage').scrollIntoViewIfNeeded();
+    await opened(page);
+    // The chip itself, where the model draws it: the overview leaves its label out, which would cover a pin. (A label
+    // sends the same pick; the Close tests above pick by label.)
+    const at = await onModel(page, { part: 'usb-chip' });
+    expect(at.visible).toBe(true);
+    expect(await tagAt(page, at)).toBe('CANVAS');
+    await page.mouse.click(at.x, at.y);
+    await expect(panel(page)).toBeVisible();
+    await expect(heading(page)).toHaveText('USB chip');
+    expect(await overModel(page)).toBe(true);
+    await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping())).toBe(false);
+    await frames(page);
+    const card = (await panel(page).boundingBox())!;
+    const scene = (await page.locator('#stage .scene').boundingBox())!;
+    const canvas = (await page.locator('#stage canvas').boundingBox())!;
+    // 12 px in from the right of the model's area, at most 380 px wide, within the model's area top to bottom: never
+    // over the stage's bar or the colour key.
+    expect(Math.abs(scene.x + scene.width - (card.x + card.width) - 12)).toBeLessThanOrEqual(2);
+    expect(card.width).toBeLessThanOrEqual(380);
+    expect(card.y).toBeGreaterThanOrEqual(canvas.y);
+    expect(card.y + card.height).toBeLessThanOrEqual(canvas.y + canvas.height);
+    const key = (await page.locator('#stage .key').boundingBox())!;
+    expect(card.y + card.height).toBeLessThanOrEqual(key.y);
+    // Watch out stays where it is.
+    await expect(page.locator('#watch')).toBeVisible();
+    // The part is drawn in the room the card leaves, to its left.
+    const p = await onModel(page, { part: 'usb-chip' });
+    expect(p.x).toBeLessThan(card.x);
+    expect(p.x).toBeGreaterThan(canvas.x);
+    // A long part scrolls inside the card, under Previous, Next and Close.
+    expect(await panel(page).locator('.part-body').evaluate((el) => getComputedStyle(el).overflowY)).toBe('auto');
+    // Pinout with the part still picked: the flat drawing sits clear of the card too.
+    await pressed(page, 'Pinout').click();
+    await expect(page.locator('#stage')).toHaveAttribute('data-view', 'top');
+    await expect(panel(page)).toBeVisible();
+    const poster = (await page.locator('#stage .drawing .poster').boundingBox())!;
+    expect(poster.x + poster.width).toBeLessThanOrEqual(card.x);
+    expect(errors).toEqual([]);
+  });
+
+  test('the card follows the window across 748 px: under the stage when narrow, over the model when wide, keeping focus', async ({ page }) => {
+    await page.goto(uno);
+    await opened(page);
+    await openPartRow(page, 'usb-chip');
+    await page.locator('#parts button[data-part="usb-chip"]').click();
+    await expect(heading(page)).toHaveText('USB chip');
+    expect(await overModel(page)).toBe(true);
+    const next = panel(page).getByRole('button', { name: 'Next' });
+    await next.focus();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => underStage(page)).toBe(true);
+    await expect(next).toBeFocused();
+    const stage = (await page.locator('#stage').boundingBox())!;
+    expect((await panel(page).boundingBox())!.y).toBeGreaterThanOrEqual(stage.y + stage.height - 1);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(() => overModel(page)).toBe(true);
+    await expect(next).toBeFocused();
+    expect(await selected(page)).toBe('usb-chip');
+  });
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+
+  test('on the Uno, "Show on board" puts the card right under the stage, which keeps to 55% of the screen, its heading on screen', async ({ page }) => {
+    await page.goto('/boards/arduino-uno-r3/?bxtest=1');
+    const show = page.locator('#parts button[data-part="usb-chip"]');
+    await openPartRow(page, 'usb-chip');
+    await show.scrollIntoViewIfNeeded();
+    await show.tap();
+    await opened(page);
+    await expect(heading(page)).toHaveText('USB chip');
+    expect(await underStage(page)).toBe(true);
+    await expect.poll(() => inside(page, heading(page))).toBe(true);
+    await expect.poll(async () => (await page.locator('#stage').boundingBox())!.height).toBeLessThanOrEqual(844 * 0.55);
+    const stage = (await page.locator('#stage').boundingBox())!;
+    expect((await panel(page).boundingBox())!.y).toBeGreaterThanOrEqual(stage.y + stage.height - 1);
+    await expect.poll(() => inside(page, page.locator('#stage canvas'))).toBe(true);
+  });
 
   test('after "Show on board" or a tap on the model, the canvas and the part\'s heading are both on screen', async ({ page }) => {
     await page.goto(`${url}?bxtest=1`);
@@ -470,15 +566,15 @@ test.describe('on a phone', () => {
     const canvas = page.locator('#stage canvas');
     await expect.poll(() => inside(page, canvas)).toBe(true);
     await expect.poll(() => inside(page, heading(page))).toBe(true);
-    // The panel sits right under the stage, and the stage keeps to 55% of the screen's height.
+    // The card sits right under the stage, and the stage keeps to 55% of the screen's height.
     const stage = (await page.locator('#stage').boundingBox())!;
     expect(stage.height).toBeLessThanOrEqual(844 * 0.55);
     const top = (await panel(page).boundingBox())!.y;
     expect(top).toBeGreaterThanOrEqual(stage.y + stage.height);
     expect(top - (stage.y + stage.height)).toBeLessThanOrEqual(40);
 
-    // Back, then the stage lower down the screen, and a tap on the model.
-    await panel(page).getByRole('button', { name: 'Back' }).tap();
+    // Close, then the stage lower down the screen, and a tap on the model.
+    await close(page).tap();
     await expect(panel(page)).toBeHidden();
     await page.locator('#stage').evaluate((s) => window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45));
     await page.waitForTimeout(100);
@@ -510,7 +606,7 @@ test.describe('on a phone', () => {
     await page.touchscreen.tap(tapAt.x, tapAt.y);
     await expect(heading(page)).toHaveText(tapAt.name);
     await expect.poll(() => selected(page)).not.toBeNull();
-    await panel(page).getByRole('button', { name: 'Back' }).tap();
+    await close(page).tap();
     await expect.poll(() => selected(page)).toBeNull();
 
     const azimuth = () => page.evaluate(() => window.__bxViewer!.test!.azimuth());

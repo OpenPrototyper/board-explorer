@@ -186,6 +186,22 @@ describe('layoutLabels', () => {
     expect(layoutLabels([label(400, 60)], 800, 600, [pin(400, 30)])[0]).toBeNull();
   });
 
+  it('keeps the picked part\'s label shown where no place clear of the pins is in reach: at its first place in the canvas', () => {
+    // The picked part's label goes first. Focus may be on it (a label picked from the keyboard), so it must not vanish.
+    const column = Array.from({ length: 20 }, (_, i) => pin(200, 196 - i * 6));
+    const out = layoutLabels([{ ...label(200, 200), picked: true }, label(600, 300)], 800, 600, column);
+    expect(out[0]).toEqual({ left: 150, top: 200 - 44 - LIFT, reach: 0 });
+    expect(out[1]).toEqual({ left: 550, top: 300 - 44 - LIFT, reach: 0 });
+    // Clear of the pins where it can be, as any label.
+    const [clear] = layoutLabels([{ ...label(200, 200), picked: true }], 800, 600, [pin(200, 200 - LIFT - 10)]);
+    expect(clear!.reach).toBeGreaterThan(0);
+    expect(overlaps(clear!, pin(200, 200 - LIFT - 10))).toBe(false);
+    // Still hidden where its part faces away or it would leave the canvas.
+    expect(layoutLabels([{ ...label(200, 200, false), picked: true }], 800, 600)[0]).toBeNull();
+    expect(layoutLabels([{ ...label(20, 300), picked: true }], 800, 600)[0]).toBeNull();
+    expect(layoutLabels([{ ...label(400, 30), picked: true }], 800, 600)[0]).toBeNull();
+  });
+
   it('does not climb into a label placed before it', () => {
     // The second label must climb past a pin, and the only height clear of it is where the first label stands.
     const out = layoutLabels([label(300, 200), label(390, 260)], 800, 600, [pin(390, 230)]);

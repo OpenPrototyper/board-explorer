@@ -142,15 +142,21 @@ export function lerpPose(a: Pose, b: Pose, k: number): Pose {
 }
 
 /**
+ * What of the view something on the page covers (the part's card): the share of its height at its foot, and the
+ * share of its width at its right, each 0 to 0.9.
+ */
+export interface Cover { bottom: number; right: number }
+
+/**
  * Where to look at one part: from its own face of the board (a part underneath is seen from below, swung over the +z
  * edge so its print reads), tilted between 0.5 and 0.95 rad off the vertical, close enough to fill about a third of
  * the view but never nearer than `min` or farther than `max`.
  *
- * `cover`: the share of the view's height, at its foot, that something on the page covers (the part's card in full
- * screen). The part is then framed in the view above it, in the middle of what is left: the camera looks at a point
- * below the part, by as much as puts the part there.
+ * `cover`: what of the view the part's card covers, at its foot (a phone in full screen) or at its right (a wide
+ * stage). The part is then framed in the middle of what is left, above or to the left of the card: the camera looks at
+ * a point below the part, or to its right, by as much as puts the part there.
  */
-export function partPose(box: THREE.Box3, from: Pose, below: boolean, aspect: number, min: number, max: number, cover = 0): Pose {
+export function partPose(box: THREE.Box3, from: Pose, below: boolean, aspect: number, min: number, max: number, cover: Cover = { bottom: 0, right: 0 }): Pose {
   const centre = box.getCenter(new THREE.Vector3());
   let { phi, theta } = from;
   if (below !== phi > Math.PI / 2) {
@@ -161,14 +167,19 @@ export function partPose(box: THREE.Box3, from: Pose, below: boolean, aspect: nu
   phi = below ? Math.PI - tilt : tilt;
   const size = box.getSize(new THREE.Vector3());
   const room = box.clone().expandByScalar(Math.max(4, Math.max(size.x, size.z)));
-  const open = 1 - THREE.MathUtils.clamp(cover, 0, 0.9);
-  // The open view is as wide as the whole, and `open` of its height: its half-angle up is that much smaller.
-  const fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(FOV) / 2) * open));
-  const radius = THREE.MathUtils.clamp(fitRadius(room, centre, phi, theta, aspect / open, fov), min, max);
-  // The open view's middle is (1 - open) / 2 of the height above the view's: at the part's distance, that is
-  // (1 - open) of the half-height the view spans there.
-  const shift = (1 - open) * radius * Math.tan(THREE.MathUtils.degToRad(FOV) / 2);
-  const target = centre.clone().addScaledVector(basis(phi, theta).up, -shift);
+  const bottom = THREE.MathUtils.clamp(cover.bottom, 0, 0.9);
+  const right = THREE.MathUtils.clamp(cover.right, 0, 0.9);
+  // The open view is (1 - right) of the width and (1 - bottom) of the height: its half-angle up is that much smaller,
+  // and its aspect is the open width over the open height.
+  const tanHalf = Math.tan(THREE.MathUtils.degToRad(FOV) / 2);
+  const fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanHalf * (1 - bottom)));
+  const radius = THREE.MathUtils.clamp(fitRadius(room, centre, phi, theta, (aspect * (1 - right)) / (1 - bottom), fov), min, max);
+  // The open view's middle is bottom / 2 of the height above the view's, and right / 2 of the width left of it: at the
+  // part's distance, that is `bottom` of the half-height the view spans there, and `right` of the half-width.
+  const { up, right: across } = basis(phi, theta);
+  const target = centre.clone()
+    .addScaledVector(up, -bottom * radius * tanHalf)
+    .addScaledVector(across, right * radius * tanHalf * aspect);
   return { target, radius, phi, theta };
 }
 

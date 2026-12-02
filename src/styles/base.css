@@ -742,9 +742,14 @@ html.bx-full {
     aspect-ratio: auto;
     max-height: none;
   }
+}
 
-  /* The selected part's panel, carried into the scene in full screen (src/scripts/fullscreen.ts): a card over the
-     model's lower part, under the pin pop-up. The camera flies a picked part to the middle, above the card. */
+/* ---- The selected part's card over the model (spec 7.3 of the calm board page). src/scripts/fullscreen.ts carries
+   it into the scene on a wide screen and in full screen; it sits under the pin pop-up. The camera frames a picked
+   part in the middle of what the card leaves (src/scripts/stage3d.ts measures it). ---- */
+
+/* A phone in full screen: a card over the model's lower part; the part is framed above it. */
+@media screen and (max-width: 747px) {
   .stage.is-full .scene > .part-panel {
     align-self: end;
     justify-self: center;
@@ -763,6 +768,56 @@ html.bx-full {
   }
 }
 
+/* A wide screen, in the page or in full screen: a card down the model's right side, 12 px in from its top, right
+   and bottom edges, scrolling inside itself; the part is framed to its left. The scene holds only the model's area,
+   so the card never covers the stage's bar or the colour key. Taken out of the scene's grid, so a long card never
+   makes the scene taller. */
+@media screen and (min-width: 748px) {
+  .stage.has-3d .scene > .part-panel:not([hidden]) {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 3;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: min(380px, 44%);
+    border: 1px solid var(--muted);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+
+  /* Previous, Next and Close stay at the top while the part's text scrolls under them. */
+  .stage.has-3d .scene > .part-panel > .part-nav {
+    flex: none;
+    margin: 0;
+    padding: 8px 8px 8px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stage.has-3d .scene > .part-panel > .part-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 16px 16px;
+  }
+
+  /* The part's name, sized to the narrower card. */
+  .stage.has-3d .scene > .part-panel h2 {
+    font-size: 22px;
+  }
+
+  /* Pinout with a part still picked: the flat drawing is centred in the room the card leaves, as the model's part is. */
+  .stage.has-3d[data-view='top'][data-selected-part] .scene > .drawing {
+    padding-right: calc(min(380px, 44%) + 24px);
+  }
+}
+
 /* ---- A selected part (src/scripts/parts.ts) ---- */
 
 /* "Show on board" needs the model: src/scripts/stage3d.ts marks <html> `bx-3d` where it can be drawn. */
@@ -770,10 +825,9 @@ html:not(.bx-3d) .part-show {
   display: none;
 }
 
-/* One column (the page's two columns need 748 px): the part's panel sits right under the stage, and the stage keeps
-   to 55% of the screen's height, so the model and the first lines of the part's text are on screen together. The
-   colour key gives way while the part is shown; the canvas takes what the stage's bar leaves (--bx-chrome, measured
-   by parts.ts). */
+/* One column (under 748 px): the part's card sits right under the stage, and the stage keeps to 55% of the screen's
+   height, so the model and the first lines of the part's text are on screen together. The colour key gives way while
+   the part is shown; the canvas takes what the stage's bar leaves (--bx-chrome, measured by parts.ts). */
 @media screen and (max-width: 747px) {
   .stage.has-3d[data-selected-part]:not(.is-full) .key {
     display: none;
@@ -784,7 +838,8 @@ html:not(.bx-3d) .part-show {
   }
 }
 
-/* ---- Print: the title, the pinout drawing and the pin lists, without the controls (light theme: tokens.css) ---- */
+/* ---- Print: the title, the pinout drawing and the pin lists, without the controls or a picked part's card (its row
+   in the list prints open) (light theme: tokens.css) ---- */
 @media print {
   .site-header,
   .site-footer,
@@ -795,7 +850,8 @@ html:not(.bx-3d) .part-show {
   #bx-pop,
   .stage-3d,
   .hint,
-  .zoom-hint {
+  .zoom-hint,
+  .part-panel {
     display: none !important;
   }
 

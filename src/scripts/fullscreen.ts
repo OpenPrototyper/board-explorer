@@ -16,8 +16,11 @@ const nextFrame = (): Promise<void> => new Promise((done) => requestAnimationFra
  * works; the browser's own full screen is requested on top of it where it exists, and its refusal changes nothing.
  * While it is on, everything outside the stage is inert, so Tab and screen readers stay inside it.
  *
- * The selected part's panel (src/scripts/parts.ts), beside the stage on the page, travels into the stage's scene
- * while it is full screen, where it is a card over the model's lower part (base.css), and back to its place after.
+ * The selected part's card (src/scripts/parts.ts) is rendered right after the stage. It travels into the stage's
+ * scene, where it floats over the model (base.css), while the stage is full screen or the window is wide (748 px, the
+ * page's one-column breakpoint): over the model's right side, or over its foot on a phone in full screen. On a phone
+ * in the page it goes back to its place under the stage. (A viewport query, not a container query: in full screen the
+ * stage drops its containment, so the pin pop-up can place itself against the window.)
  */
 export function initFullscreen(root: Document = document): void {
   const stage = root.getElementById('stage');
@@ -27,21 +30,29 @@ export function initFullscreen(root: Document = document): void {
   const pop = root.getElementById('bx-pop');
   const card = root.getElementById('part-panel');
   const scene = stage.querySelector('.scene');
-  // Where the panel goes back to.
-  const cardHome = root.createComment(' the selected part\'s panel, while the stage is full screen ');
+  // A browser without matchMedia keeps the card under the stage but in full screen.
+  const wide = typeof matchMedia === 'function' ? matchMedia('(min-width: 748px)') : null;
+  // Where the card goes back to.
+  const cardHome = root.createComment(' the selected part\'s card, while it is over the model ');
   let scrollY = 0;
   let full = false;
   /** Whether the browser's own full screen has come on since ours did: only its end, not a late note, leaves ours. */
   let native = false;
   let shut: Element[] = [];
 
-  const carry = (on: boolean): void => {
+  /** The card into the scene, or back to its place: focus in it stays there (a move would drop it). */
+  const carry = (): void => {
+    const on = full || !!wide?.matches;
     if (!card || !scene || stage.contains(card) === on) return;
+    const had = card.contains(root.activeElement) ? (root.activeElement as HTMLElement) : null;
     if (on) {
       card.before(cardHome);
       scene.append(card);
     } else cardHome.replaceWith(card);
+    had?.focus({ preventScroll: true });
   };
+  carry();
+  wide?.addEventListener('change', carry);
 
   // Inert: the siblings of the stage and of each of its ancestors up to <body>. Only what this script set is undone.
   const shutOut = (on: boolean): void => {
@@ -67,10 +78,10 @@ export function initFullscreen(root: Document = document): void {
     html.classList.toggle('bx-full', on);
     button.setAttribute('aria-pressed', String(on));
     button.textContent = on ? 'Exit full screen' : 'Full screen';
-    // The browser shows only what is inside the full-screen element, so the pop-up and the part's panel travel with
-    // the stage. Before shutting the rest out, which would shut out the panel too.
+    // The browser shows only what is inside the full-screen element, so the pop-up and the part's card travel with
+    // the stage. Before shutting the rest out, which would shut out the card too.
     if (pop) (on ? stage : root.body).append(pop);
-    carry(on);
+    carry();
     shutOut(on);
     if (on) {
       if (stage.requestFullscreen) stage.requestFullscreen().catch(() => { /* refused: the CSS mode still works */ });

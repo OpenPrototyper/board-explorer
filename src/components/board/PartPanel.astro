@@ -3,11 +3,12 @@ import type { Board } from '../../schema/board';
 import PartDetail from './PartDetail.astro';
 
 /*
- * The panel beside the stage while a part is selected, in place of Watch out (src/scripts/parts.ts). Each part on
- * the model is rendered once, in a template, from the same component as its entry in "Parts on the board"; the
- * selected part's template is cloned into the panel. In full screen it travels into the stage and is a card over the
- * model's lower part (src/scripts/fullscreen.ts, base.css). It is not a live region (it would read the whole part out
- * at every step): the stage's status line says which part was picked.
+ * The selected part's card (src/scripts/parts.ts). Each part on the model is rendered once, in a template, from the
+ * same component as its entry in "Parts on the board"; the selected part's template is cloned into the card. It is
+ * rendered right after the stage. On a wide screen, and in full screen, it travels into the stage's scene and floats
+ * over the model: on its right side, or over its foot on a phone in full screen (src/scripts/fullscreen.ts, base.css).
+ * On a phone in the page it stays under the stage. It is not a live region (it would read the whole part out at every
+ * step): the stage's status line says which part was picked.
  */
 interface Props {
   board: Board;
@@ -19,11 +20,9 @@ const shown = board.parts.filter((p) => p.shapes && p.shapes.length > 0);
   <Fragment>
     <section class="panel part-panel" id="part-panel" aria-label="Selected part" hidden>
       <div class="part-nav">
-        <button type="button" class="kbtn plain" data-part-back>Back</button>
-        <span class="step">
-          <button type="button" class="kbtn plain" data-part-step="-1">Previous</button>
-          <button type="button" class="kbtn plain" data-part-step="1">Next</button>
-        </span>
+        <button type="button" class="kbtn plain" data-part-step="-1">Previous</button>
+        <button type="button" class="kbtn plain" data-part-step="1">Next</button>
+        <button type="button" class="kbtn plain close" data-part-close aria-label="Close">×</button>
       </div>
       <div class="part-body"></div>
     </section>
@@ -34,9 +33,7 @@ const shown = board.parts.filter((p) => p.shapes && p.shapes.length > 0);
 )}
 
 <style>
-  /* Beside the stage on the board page (a flex item there), as Watch out is; under it on a phone. */
   .panel {
-    flex: 1 1 340px;
     min-width: 0;
   }
 
@@ -48,16 +45,22 @@ const shown = board.parts.filter((p) => p.shapes && p.shapes.length > 0);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0 12px;
+    gap: 6px;
     margin-bottom: 8px;
   }
 
   .kbtn {
-    margin: 0 6px 6px 0;
+    margin: 0;
   }
 
-  .step .kbtn:last-child {
-    margin-right: 0;
+  /* A round cross at the far end of the row. */
+  .close {
+    justify-content: center;
+    width: 44px;
+    margin-left: auto;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
   }
 </style>
