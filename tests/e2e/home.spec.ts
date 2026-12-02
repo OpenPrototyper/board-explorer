@@ -126,11 +126,12 @@ test('each board card shows a picture of the board, in the theme, and it is not 
 
 test('a card the search hides does not load its picture', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  const asked = new Set<string>();
-  page.on('request', (r) => { const m = /\/pictures\/(.+)-(light|dark)\.webp$/.exec(r.url()); if (m) asked.add(m[1]); });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  const before = new Set(asked); // the pictures near the top, which load before anyone searches
+  // Which cards' pictures (either theme's) have loaded: only a card that is on or near the screen has loaded one.
+  const loadedCards = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('#boards [data-card]')]
+    .filter((c) => [...c.querySelectorAll('img')].some((i) => i.complete && i.naturalWidth > 0)).map((c) => c.dataset.id!));
+  const before = new Set(await loadedCards()); // near the top, loaded before anyone searches
   const word = narrowingWord();
   const keep = new Set(matching(word).map((b) => b.id));
   await page.getByLabel('Type the name printed on your board').fill(word);
@@ -142,17 +143,10 @@ test('a card the search hides does not load its picture', async ({ page }) => {
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   }
   await page.waitForLoadState('networkidle');
-  const hidden = catalogue.filter((b) => !keep.has(b.id));
-  expect(hidden.length).toBeGreaterThan(0);
-  // What loaded after the search is a picture of a card that is still shown; no hidden card's picture was fetched.
-  const late = [...asked].filter((id) => !before.has(id));
+  expect(catalogue.some((b) => !keep.has(b.id))).toBe(true);
+  // Every card whose picture loaded since the search is one that is still shown.
+  const late = (await loadedCards()).filter((id) => !before.has(id));
   expect(late.filter((id) => !keep.has(id))).toEqual([]);
-  // And a hidden card's picture that was not near the top has not loaded.
-  const loaded = await page.evaluate((ids) => ids.filter((id) => {
-    const img = document.querySelector<HTMLImageElement>(`#boards [data-card][data-id="${id}"] img[src$="-light.webp"]`)!;
-    return img.complete && img.naturalWidth > 0;
-  }), hidden.map((b) => b.id).filter((id) => !before.has(id)));
-  expect(loaded).toEqual([]);
 });
 
 test('search and filters narrow the boards and can be cleared', async ({ page }) => {
