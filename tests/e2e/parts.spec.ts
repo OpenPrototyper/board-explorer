@@ -308,20 +308,21 @@ test.describe('with the model still', () => {
     await expect(heading(page)).toHaveAttribute('data-mark', 'first');
   });
 
-  test('losing the WebGL context lets go of the part: Watch out comes back and the address forgets it', async ({ page }) => {
+  test('a lost WebGL context that comes back keeps the part: the panel stays and the model has it picked again', async ({ page }) => {
     const errors = errorsOf(page);
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
     await page.locator('#parts button[data-part="boot"]').click();
     await expect(heading(page)).toHaveText('Boot button');
-    await page.evaluate(() => document.querySelector<HTMLCanvasElement>('#stage canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
-    await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
-    await expect(panel(page)).toBeHidden();
-    await expect(page.locator('#watch')).toBeVisible();
-    expect(await hash(page)).toBe('');
-    await expect(page.locator('#stage')).not.toHaveAttribute('data-selected-part');
-    await expect(page.locator('#stage .part-status')).toHaveText('');
-    await expect(page.locator('#parts button[data-part="boot"]')).toBeHidden();
+    await page.evaluate(() => {
+      const lose = document.querySelector<HTMLCanvasElement>('#stage canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!;
+      (window as unknown as { __lose: typeof lose }).__lose = lose;
+      lose.loseContext();
+    });
+    await expect(panel(page)).toBeVisible();
+    await page.evaluate(() => (window as unknown as { __lose: { restoreContext(): void } }).__lose.restoreContext());
+    await expect.poll(() => page.evaluate(() => window.__bxViewer?.test?.selected() ?? 'none'), { timeout: 30_000 }).toBe('boot');
+    await expect(heading(page)).toHaveText('Boot button');
     expect(errors).toEqual([]);
   });
 

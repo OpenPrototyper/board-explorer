@@ -61,8 +61,13 @@ export function initStage3d(root: Document = document): void {
     if (!entries.some((e) => e.isIntersecting)) return;
     io.disconnect();
     seen = true;
-    leave = mount(root, stage, host, model, kept);
+    leave = mount(root, stage, host, model, kept, false, remount);
   });
+  /** A lost WebGL context came back: a fresh viewer in the same view, the part picked still picked. */
+  const remount = (): void => {
+    leave?.();
+    leave = mount(root, stage, host, model, kept, true, remount);
+  };
   io.observe(stage);
   window.addEventListener('pagehide', () => {
     leave?.();
@@ -70,7 +75,7 @@ export function initStage3d(root: Document = document): void {
   });
   window.addEventListener('pageshow', (e) => {
     // Not after a fall back to the drawing (no `bx-3d`), which holds for the rest of the page view.
-    if (e.persisted && seen && !leave && html.classList.contains('bx-3d')) leave = mount(root, stage, host, model, kept, true);
+    if (e.persisted && seen && !leave && html.classList.contains('bx-3d')) leave = mount(root, stage, host, model, kept, true, remount);
   });
 }
 
@@ -78,7 +83,7 @@ export function initStage3d(root: Document = document): void {
  * Draws the model in the stage (once the viewer has loaded); returns what takes it down again. `again`: the page is
  * back from the back/forward cache, and the model comes back as it was left, a picked part already in view.
  */
-function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: ViewerModel, kept: Kept, again = false): () => void {
+function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: ViewerModel, kept: Kept, again = false, remount: () => void = () => {}): () => void {
   const views = [...stage.querySelectorAll<HTMLButtonElement>('.views [data-view]')];
   const labels = stage.querySelector<HTMLButtonElement>('[data-labels]');
   const hint = stage.querySelector<HTMLElement>('.hint');
@@ -187,7 +192,8 @@ function mount(root: Document, stage: HTMLElement, host: HTMLElement, model: Vie
     onInteract() {
       hint?.remove();
     },
-    onContextLost: fallBack,
+    // Nothing draws while the context is away; when it is given back the model is mounted anew, as it was left.
+    onContextRestored: remount,
     onWheelScroll() {
       if (zoomHinted || !zoomHint) return;
       zoomHinted = true;

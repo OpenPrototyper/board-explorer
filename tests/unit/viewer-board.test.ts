@@ -6,6 +6,7 @@ import { viewerModel, type VHeader, type ViewerModel } from '../../src/lib/viewe
 import { makeMaterials } from '../../src/viewer/materials';
 import { buildBoard, facePrint, outlineShape } from '../../src/viewer/board-mesh';
 import { buildHeaders } from '../../src/viewer/headers';
+import { pinPosition } from '../../src/lib/pins';
 import { ctx, loadBoardFrom, loadBoards } from './helpers';
 
 const everything = () => viewerModel(loadBoardFrom('tests/fixtures/boards/zz-test-everything'));
@@ -118,6 +119,23 @@ describe('buildHeaders on the fixture with every arrangement', () => {
     }
     // A male-up pin's pop-up sits at the pin's tip.
     expect(pins.get('j3-1')!.top.y).toBeCloseTo(8.5, 3);
+  });
+});
+
+describe('buildHeaders on every board', () => {
+  it('puts each pin marker over the x and z the board data gives its pin (socket headers may sit higher)', () => {
+    for (const board of loadBoards()) {
+      const { group, pins } = buildHeaders(viewerModel(board), mats);
+      group.updateMatrixWorld(true);
+      for (const h of board.headers) {
+        h.pins.forEach((p, i) => {
+          const want = pinPosition(h, i);
+          const at = worldOf(pins.get(p.id)!.marker);
+          expect(Math.abs(at.x - want.x), `${board.id} ${p.id} x`).toBeLessThan(1e-6);
+          expect(Math.abs(at.z - want.z), `${board.id} ${p.id} z`).toBeLessThan(1e-6);
+        });
+      }
+    }
   });
 });
 

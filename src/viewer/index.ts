@@ -103,8 +103,10 @@ export interface ViewerEvents {
   onPartTap(partId: string | null): void;
   /** The first drag, zoom, tap or label click: the caller stops the hint. Called once. */
   onInteract(): void;
-  /** The browser took the WebGL context away: nothing more will be drawn, so the caller disposes and falls back. */
+  /** The browser took the WebGL context away: nothing is drawn until it is given back (`onContextRestored`). */
   onContextLost?(): void;
+  /** The browser gave the context back. Its GPU resources are gone, so the caller disposes this viewer and mounts anew. */
+  onContextRestored?(): void;
   /**
    * A mouse wheel without Ctrl or Cmd over the canvas: it scrolls the page, not the model (Ctrl or Cmd + wheel and a
    * pinch zoom). The caller may say how to zoom.
@@ -581,11 +583,20 @@ function build(undo: (() => void)[], canvasHost: HTMLElement, model: ViewerModel
   };
   canvasHost.addEventListener('wheel', onWheel, { capture: true });
   undo.push(() => canvasHost.removeEventListener('wheel', onWheel, { capture: true }));
-  const onLost = () => {
+  // Cancelled, or the browser never gives the context back; the caller mounts anew when it does.
+  const onLost = (e: Event) => {
+    e.preventDefault();
     if (!disposed) events.onContextLost?.();
   };
+  const onRestored = () => {
+    if (!disposed) events.onContextRestored?.();
+  };
   canvas.addEventListener('webglcontextlost', onLost);
-  undo.push(() => canvas.removeEventListener('webglcontextlost', onLost));
+  canvas.addEventListener('webglcontextrestored', onRestored);
+  undo.push(() => {
+    canvas.removeEventListener('webglcontextlost', onLost);
+    canvas.removeEventListener('webglcontextrestored', onRestored);
+  });
   // Reduced motion, when it follows the page: a move under way ends where it was going, and the glide stops.
   const onMotion = () => {
     reduced = motion!.matches;

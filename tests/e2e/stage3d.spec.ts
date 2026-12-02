@@ -295,16 +295,26 @@ test.describe('with the model still', () => {
   });
 });
 
-test('losing the WebGL context puts the drawing back', async ({ page }) => {
+test('a lost WebGL context is restored: the model draws again, the picked part still picked', async ({ page }) => {
   const errors = errorsOf(page);
-  await page.goto(url);
+  await page.goto(`${url}?bxtest=1`);
   await opened(page);
-  await page.evaluate(() => document.querySelector<HTMLCanvasElement>('#stage canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
-  await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
-  await expect(page.locator('#stage canvas')).toHaveCount(0);
-  await expect(page.getByRole('group', { name: 'View' })).toBeHidden();
-  await expect(page.locator('#stage .hint')).toBeHidden();
-  expect(await seen(page.locator('#stage svg .pill.pn').first())).toBe(true);
+  await page.locator('#parts button[data-part="usb"]').click();
+  await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.selected())).toBe('usb');
+  await page.evaluate(() => {
+    const gl = document.querySelector<HTMLCanvasElement>('#stage canvas')!.getContext('webgl2')!;
+    const lose = gl.getExtension('WEBGL_lose_context')!;
+    (window as unknown as { __lose: typeof lose }).__lose = lose;
+    lose.loseContext();
+  });
+  // Lost is not gone: the stage stays in 3D while it waits.
+  await expect(page.locator('#stage')).toHaveClass(/\bhas-3d\b/);
+  await page.evaluate(() => (window as unknown as { __lose: { restoreContext(): void } }).__lose.restoreContext());
+  await expect.poll(() => page.evaluate(() => window.__bxViewer?.test?.selected() ?? 'none'), { timeout: 30_000 }).toBe('usb');
+  await expect(page.locator('#stage')).toHaveClass(/\bhas-3d\b/);
+  await expect(page.locator('#stage canvas')).toHaveCount(1);
+  expect(await page.evaluate(() => window.__bxViewer!.test!.viewers())).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.drawn()), { timeout: 30_000 }).toBeGreaterThan(0.01);
   expect(errors).toEqual([]);
 });
 
