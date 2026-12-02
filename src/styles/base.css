@@ -770,10 +770,15 @@ html.bx-full {
 
 /* A wide screen, in the page or in full screen: a card down the model's right side, 12 px in from its top, right
    and bottom edges, scrolling inside itself; the part is framed to its left. The scene holds only the model's area,
-   so the card never covers the stage's bar or the colour key. Taken out of the scene's grid, so a long card never
-   makes the scene taller. */
+   so the card never covers the stage's bar or the colour key. Taken out of the scene's flow, so a long card never
+   makes the scene taller. Styled from the card's first paint: a page opened at #part-<id> shows it before the model is
+   drawn (the stage loads the model only once it is on screen), over the flat drawing until then. */
 @media screen and (min-width: 748px) {
-  .stage.has-3d .scene > .part-panel:not([hidden]) {
+  .stage .scene {
+    position: relative;
+  }
+
+  .stage .scene > .part-panel:not([hidden]) {
     position: absolute;
     top: 12px;
     right: 12px;
@@ -792,14 +797,14 @@ html.bx-full {
   }
 
   /* Previous, Next and Close stay at the top while the part's text scrolls under them. */
-  .stage.has-3d .scene > .part-panel > .part-nav {
+  .stage .scene > .part-panel > .part-nav {
     flex: none;
     margin: 0;
     padding: 8px 8px 8px 12px;
     border-bottom: 1px solid var(--line);
   }
 
-  .stage.has-3d .scene > .part-panel > .part-body {
+  .stage .scene > .part-panel > .part-body {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
@@ -808,11 +813,13 @@ html.bx-full {
   }
 
   /* The part's name, sized to the narrower card. */
-  .stage.has-3d .scene > .part-panel h2 {
+  .stage .scene > .part-panel h2 {
     font-size: 22px;
   }
 
-  /* Pinout with a part still picked: the flat drawing is centred in the room the card leaves, as the model's part is. */
+  /* The flat drawing with a part picked (in Pinout, or before the model is drawn): centred in the room the card
+     leaves, as the model's part is. */
+  .stage[data-selected-part]:not(.has-3d) .scene > .drawing,
   .stage.has-3d[data-view='top'][data-selected-part] .scene > .drawing {
     padding-right: calc(min(380px, 44%) + 24px);
   }

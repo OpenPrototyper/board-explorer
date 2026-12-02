@@ -4,9 +4,10 @@ import type { Theme } from './materials';
 /*
  * Part labels: one HTML button per part with shapes, floated over the canvas at the part (handoff brief:
  * `layoutLabels`). A label shows only where its part faces the camera, fits inside the canvas, and covers no pin and
- * no label placed before it; labels are placed selected part first, then in the data file's order. The selected part's
- * own label covers a pin rather than go: it may hold focus (a label picked from the keyboard), which it would take
- * with it, and Close gives focus back to it.
+ * no label placed before it; labels are placed selected part first, then one that holds focus, then in the data
+ * file's order. Those two cover a pin rather than go, because a label that goes takes focus with it. The selected
+ * part's label may hold focus (picked from the keyboard). Close gives focus back to it, and it keeps it while the camera
+ * flies back from the part.
  */
 
 /** Gap between a label's bottom and the point it names, px. */
@@ -27,7 +28,7 @@ const MAX_REACH = 96;
 
 /**
  * A label to place: the canvas point it names (CSS px), its size, and whether its part faces the camera. `picked`: the
- * selected part's, which shows over a pin where no place clear of them is in reach.
+ * selected part's, or one that holds focus, which shows over a pin where no place clear of them is in reach.
  */
 export interface LabelSpot { x: number; y: number; w: number; h: number; show: boolean; picked?: boolean }
 /** A box on the canvas, CSS px. */
@@ -197,11 +198,13 @@ export function makeLabels(host: HTMLElement, parts: { id: string; name: string 
       }
     },
     place(at, width, height, pins = []) {
-      const ranked = [...items].sort((a, b) => (a.id === selected ? -1 : 0) - (b.id === selected ? -1 : 0) || a.order - b.order)
+      const focused = root.ownerDocument.activeElement;
+      const rank = (it: (typeof items)[number]): number => (it.id === selected ? 0 : it.el === focused ? 1 : 2);
+      const ranked = [...items].sort((a, b) => rank(a) - rank(b) || a.order - b.order)
         .filter((it) => on || it.id === keep);
       const spots = ranked.map((it) => {
         const p = at(it.id);
-        return { x: p?.x ?? 0, y: p?.y ?? 0, w: it.w, h: it.h, show: !!p?.show, picked: it.id === selected };
+        return { x: p?.x ?? 0, y: p?.y ?? 0, w: it.w, h: it.h, show: !!p?.show, picked: rank(it) < 2 };
       });
       layoutLabels(spots, width, height, pins).forEach((pos, i) => {
         const { el } = ranked[i]!;

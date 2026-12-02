@@ -122,7 +122,8 @@ export function initParts(root: Document = document): void {
     if (next && opts.reveal !== false) reveal();
     if (next && opts.focus) body.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
     // Focus in the card would be lost as it hides: what picked the part takes it back (its "Show on board" button,
-    // or its label, which stays shown while its part is picked), else the stage's first button.
+    // or its label, which stays shown while its part is picked and while it holds focus), else the stage's first
+    // button.
     if (!next && hadFocus) {
       if (focusable(opener)) opener.focus();
       else [...stage.querySelectorAll<HTMLElement>('button')].find(focusable)?.focus({ preventScroll: true });

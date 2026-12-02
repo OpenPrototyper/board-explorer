@@ -467,6 +467,39 @@ test.describe('with the model still', () => {
   });
 });
 
+test.describe('with motion', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('Close gives focus back to the label that picked the part, and it keeps it while the camera flies back', async ({ page }) => {
+    await page.goto(`${url}?bxtest=1`);
+    await opened(page);
+    // The idle turn stops for good (as at a visitor's first touch), so the labels hold still to be picked from.
+    await page.evaluate(() => window.__bxViewer!.interact());
+    const settled = () => expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping()), { timeout: 30_000 }).toBe(false);
+    await settled();
+    await frames(page);
+    const label = page.locator('#stage .bx-label.on').first();
+    const name = (await label.textContent())!.trim();
+    const own = page.locator('#stage .bx-label', { hasText: name });
+    await label.focus();
+    await page.keyboard.press('Enter');
+    await expect(heading(page)).toHaveText(name);
+    // The camera flies to the part; the label that picked it stays, with focus.
+    await settled();
+    await frames(page);
+    await expect(own).toBeFocused();
+    await close(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(panel(page)).toBeHidden();
+    await expect(own).toBeFocused();
+    // The camera flies back to the whole board, frame by frame; the label keeps focus all the way.
+    await settled();
+    await frames(page);
+    await expect(own).toBeFocused();
+    await expect(own).toHaveClass(/\bon\b/);
+  });
+});
+
 test.describe('on a wide page', () => {
   test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const uno = '/boards/arduino-uno-r3/?bxtest=1';
@@ -513,6 +546,44 @@ test.describe('on a wide page', () => {
     const poster = (await page.locator('#stage .drawing .poster').boundingBox())!;
     expect(poster.x + poster.width).toBeLessThanOrEqual(card.x);
     expect(errors).toEqual([]);
+  });
+
+  test('a page opened at a part shows the card down the right of the stage from its first paint, before the model is drawn', async ({ page }) => {
+    // The model's chunk (three.js) is held back, so the stage stays on the flat drawing while the card is looked at.
+    let release!: () => void;
+    const held = new Promise<void>((done) => { release = done; });
+    await page.route(/\/_astro\/[^/]+\.js$/, async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      if (body.includes('THREE.WebGLRenderer')) await held;
+      await route.fulfill({ response, body });
+    });
+    try {
+      await page.goto('/boards/arduino-uno-r3/?bxtest=1#part-mcu', { waitUntil: 'domcontentloaded' });
+      await expect(heading(page)).toHaveText('ATmega328P');
+      await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
+      expect(await overModel(page)).toBe(true);
+      const card = (await panel(page).boundingBox())!;
+      const scene = (await page.locator('#stage .scene').boundingBox())!;
+      // A card, not plain text: its own background, over the scene, 12 px in from its top, right and bottom.
+      expect(await panel(page).evaluate((el) => getComputedStyle(el).position)).toBe('absolute');
+      expect(await panel(page).evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+      expect(Math.abs(scene.x + scene.width - (card.x + card.width) - 12)).toBeLessThanOrEqual(2);
+      expect(Math.abs(card.y - scene.y - 12)).toBeLessThanOrEqual(2);
+      expect(Math.abs(scene.y + scene.height - (card.y + card.height) - 12)).toBeLessThanOrEqual(2);
+      expect(card.width).toBeLessThanOrEqual(380);
+      // The flat drawing sits clear of it.
+      const poster = (await page.locator('#stage .drawing .poster').boundingBox())!;
+      expect(poster.x + poster.width).toBeLessThanOrEqual(card.x);
+      await expect(page.locator('#stage')).not.toHaveClass(/\bhas-3d\b/);
+    } finally {
+      release();
+    }
+    // Once the model is drawn the card stays where it was.
+    await opened(page);
+    await expect(heading(page)).toHaveText('ATmega328P');
+    expect(await overModel(page)).toBe(true);
+    expect(await panel(page).evaluate((el) => getComputedStyle(el).position)).toBe('absolute');
   });
 
   test('the card follows the window across 748 px: under the stage when narrow, over the model when wide, keeping focus', async ({ page }) => {
