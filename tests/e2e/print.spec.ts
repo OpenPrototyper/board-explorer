@@ -46,7 +46,15 @@ test('a pin dimmed by the colour key prints at full strength', async ({ page }) 
   await expect(page.locator('#stage svg .pill.pn[data-pin="io12"]')).toHaveCSS('opacity', '1');
 });
 
-test('every row prints open: pin warnings, Watch out, parts and Sources', async ({ page }) => {
+test('every row prints open: pin warnings, Watch out, parts, Sources and a community board\'s note', async ({ page }) => {
+  // What differs between factories, under a community board's banner.
+  await page.goto('/boards/nodemcu-esp8266/');
+  const differs = page.locator('details.qrow', { has: page.locator('summary', { hasText: 'What differs between factories' }) });
+  await expect(differs).not.toHaveAttribute('open', /.*/);
+  await page.emulateMedia({ media: 'print' });
+  await expect(differs.locator('.qrow-body')).toBeVisible();
+  await page.emulateMedia({ media: 'screen' });
+
   await page.goto('/boards/arduino-uno-r3/');
   expect(await page.locator('details[open]').count()).toBe(0);
   await page.emulateMedia({ media: 'print' });

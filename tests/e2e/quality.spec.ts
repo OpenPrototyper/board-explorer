@@ -57,6 +57,18 @@ for (const path of pages) {
       });
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect.soft(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`), `axe in ${scheme}`).toEqual([]);
+      // Again with every row open (spec 12.6): what only some boards say, shown only once a row is opened. Then the
+      // rows are closed again, for the measures below.
+      const opened = await page.evaluate(() => {
+        const closed = [...document.querySelectorAll('details')].filter((d) => !d.open);
+        for (const d of closed) d.open = true;
+        return closed.length;
+      });
+      if (opened > 0) {
+        const open = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+        expect.soft(open.violations.map((v) => `${v.id}: ${v.nodes.length}`), `axe in ${scheme} with every row open`).toEqual([]);
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = false; }));
+      }
       if (scheme === 'dark') continue;
 
       // Buttons and header links. Inline text links are exempt (plan 1 ruling).
