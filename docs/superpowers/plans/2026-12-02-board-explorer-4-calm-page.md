@@ -536,3 +536,45 @@
 1. Run the final whole-branch review on the most capable model, with its one fix wave and a scoped re-review.
 2. Check all 50 boards: run `npm run board:check -- <id>` one at a time for `arduino-uno-r3`, `esp32-devkitc-v4`, `nodemcu-esp8266`, `raspberry-pi-5` and `nucleo-f446re`, plus `npm run test:boards`.
 3. Deploy as the global constraints say, and confirm that an anonymous request still gets the 302.
+
+---
+
+## Build record (added 2026-12-02, when the plan finished)
+
+Built in commits a4a3b56..bd10bfb on first-build, then deployed (board-explorer-9k38qp96e, behind Vercel login). Every task had a task review; the whole branch had a final review, one fix wave and a scoped re-review, all clean. The last full end-to-end run: 548 passed, 0 failed.
+
+**Rulings made while building** (each with what it costs if wrong):
+
+- A part's "How it works" and "Sources (N)" rows appear only when they have content. Cost if wrong: none.
+- The `openTo` unit test uses hand-made node objects. The plan wrongly said the repo has jsdom, and adding it would break "no new dependency". Cost if wrong: thinner unit coverage; the e2e tests cover it.
+- Printing opens every row on the board page, not only the pins, because today every section prints in full. Cost if wrong: more paper.
+- The picked part's label stays shown everywhere, the home page included. Cost if wrong: one home-page label may sit over a pin.
+- The part card is hidden in print, and the Pinout drawing is centred clear of the card. Cost if wrong: none.
+- **The community banner keeps its full fixed words above the stage.** The owner confirmed this on 2026-12-02 ("keep it"). On those 7 boards, on windows under about 900 px tall, the 360 px model floor wins and the colour key sits just below the first screen. The alternative is a one-line banner.
+- The fix wave also took the cheap minors that touched the same lines: T1-6, T1-7, T3-4, T4-4, T5-1, T5-2 and T5-5. Cost if wrong: none.
+
+**Deferred: small findings the final review triaged as "can wait".**
+
+- **Tests and coverage:**
+  - Thin `groupMarks` edge tests.
+  - No unit test for the `li` path of `openTo`.
+  - The "nothing lost" test skips bus roles, part facts and part numbers.
+  - The print test does not check that "Show on board" is hidden. The `.kbtn` rule covers it.
+  - `partPose` is untested for `below` and for both covers at once.
+  - The test across the 748 px breakpoint checks the card's place, not the camera.
+  - Uncommented or redundant test details:
+    - the fullscreen.spec scroll offset of 120;
+    - the lazy-load test leaning on a 150 px title block;
+    - a redundant expectation in the Tab test.
+  - The family test does not check families with no boards, or the exact pairs.
+  - The home tile test hard-codes 11.
+- **Behaviour:**
+  - Watch out lost its list semantics.
+  - `openTo` would open the first row of `#pins` or `#sources` if a link ever pointed there. None does.
+  - An `h3` inside a part's summary flattens for some screen readers (Firefox). Do one manual check with NVDA and Firefox.
+  - The kept picked label, or a focused label, can sit over a pin and take the pointer until focus moves.
+  - The canvas height is not re-measured when something above the stage changes height on its own.
+  - Clicking a link to the part already in the address jumps to the closed list row. This predates this plan.
+- **Picture tool:**
+  - A failed page is not closed.
+  - The preview server's child process may outlive the tool, as with `board:check`.
