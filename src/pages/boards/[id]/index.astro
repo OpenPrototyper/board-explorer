@@ -39,36 +39,35 @@ const sourceKeys = board.sources.map((s) => s.key);
 const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `{${k}}`).join(' ')}`;
 ---
 <Base title={`${board.name} on Board Explorer`}>
-  {/* On a phone the stage moves up under the title block, so the model is on the first screen (see the styles), and
-      the summary, facts and actions move after the selected part's panel in the page too, so they are read and
-      tabbed to in the order they are seen. */}
+  {/* The model comes first, across the full width. On a phone the facts move after the stage and the selected part's
+      panel in the page too (the script below), so they are read and tabbed to in the order they are seen. */}
   <div class="board">
     <section class="top">
       <nav class="path" aria-label="Breadcrumb">
         <a href="/#boards">Boards</a> / <a href={`/families/${family.id}/`}>{family.name}</a> / {board.name}
       </nav>
-      <h1>{board.name}</h1>
-      <p class="maker">made by <a href={`/makers/${maker.id}/`}>{maker.name}</a></p>
+      <div class="titlerow">
+        <h1>{board.name}</h1>
+        <p class="maker">made by <a href={`/makers/${maker.id}/`}>{maker.name}</a></p>
+        <span class="actions no-print">
+          <a class="quiet" href={`/boards/${board.id}/datasheet/`}>Datasheet</a>
+          <button type="button" class="quiet js-only" onclick="window.print()">Print pinout</button>
+        </span>
+      </div>
       {board.provenance === 'community' && <CommunityBanner note={board.provenanceNote ?? ''} sources={board.sources} />}
     </section>
-    <div class="lede">
-      <p class="summary"><Rich text={board.summary} sourceKeys={sourceKeys} marks="quiet" /></p>
-      <ul class="facts" aria-label="Key facts">
-        {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} marks="quiet" /></li>)}
-      </ul>
-      <div class="actions no-print">
-        <a class="btn" href={`/boards/${board.id}/datasheet/`}>View generated datasheet</a>
-        <button type="button" class="btn js-only" onclick="window.print()">Print this pinout</button>
-      </div>
-    </div>
+    <ul class="facts" aria-label="Key facts">
+      {board.facts.map((f) => <li><Rich text={factText(f)} sourceKeys={sourceKeys} marks="quiet" /></li>)}
+    </ul>
 
     <section class="explore">
       <Stage board={board} />
-      {/* Beside the stage: Watch out, or the selected part in its place (src/scripts/parts.ts). */}
+      {/* The selected part, under the stage (src/scripts/parts.ts); on a wide screen a card over the model. */}
       <PartPanel board={board} />
-      <WatchOut board={board} />
     </section>
 
+    <p class="summary"><Rich text={board.summary} sourceKeys={sourceKeys} marks="quiet" /></p>
+    <WatchOut board={board} />
     <PinList board={board} />
     <PartsList board={board} />
     <Sources board={board} />
@@ -76,21 +75,22 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
 </Base>
 
 <script>
-  // One column (as in the styles below): the summary, facts and actions follow the stage and the part's panel in the
-  // page, as they do on screen, so a screen reader and Tab meet them in that order; wider, they are back above the
-  // stage. The name stays first either way.
-  const lede = document.querySelector<HTMLElement>('.board > .lede, .explore > .lede');
+  // One column (as in the styles below): the key facts follow the stage and the part's panel in the page, as they do
+  // on screen, so a screen reader and Tab meet them in that order; wider, they are back above the stage. The name
+  // stays first either way.
+  const facts = document.querySelector<HTMLElement>('.board > ul.facts');
   const explore = document.querySelector<HTMLElement>('.board > .explore');
-  const watch = explore?.querySelector(':scope > #watch, :scope > .panel:has(#watch)');
   const oneColumn = matchMedia('screen and (max-width: 747px)');
   const place = (): void => {
-    if (!lede || !explore) return;
-    const had = lede.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
+    if (!facts || !explore) return;
+    const had = facts.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
     if (oneColumn.matches) {
-      if (lede.parentElement === explore) return;
-      if (watch) watch.before(lede); else explore.append(lede);
-    } else if (lede.parentElement === explore) explore.before(lede);
-    else return;
+      if (facts.previousElementSibling === explore) return;
+      explore.after(facts);
+    } else {
+      if (facts.nextElementSibling === explore) return;
+      explore.before(facts);
+    }
     had?.focus({ preventScroll: true });
   };
   place();
@@ -117,91 +117,108 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
     padding: 22px 0 0;
   }
 
-  .lede {
-    padding-bottom: 28px;
-  }
-
   .path {
     margin: 0 0 6px;
     font-size: 15px;
   }
 
+  .titlerow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 16px;
+  }
+
   h1 {
     margin: 0;
-    font-size: clamp(34px, 5.6vw, 70px);
-    line-height: 1.04;
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.08;
     font-weight: 800;
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
 
   .maker {
-    margin: 6px 0 0;
-    font-size: 18px;
-    color: var(--ink2);
+    margin: 0;
+    font-size: 16px;
+    color: var(--muted);
   }
 
-  .summary {
-    margin: 14px 0 0;
-    max-width: 62ch;
-    font-size: 19px;
-    color: var(--ink2);
+  .actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
   }
 
+  .quiet {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 22px;
+    background: transparent;
+    color: var(--link);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .quiet:hover {
+    background: var(--soft);
+  }
+
+  /* One muted line: the facts with a middle dot between them, each followed by its quiet source marks. */
   .facts {
-    margin: 18px 0 0;
+    margin: 10px 0 14px;
     padding: 0;
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 2px 0;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
   }
 
-  .facts li {
-    padding: 5px 14px;
-    border: 2px solid var(--ink);
-    border-radius: 18px;
-    font-weight: 700;
+  .facts li:not(:last-child)::after {
+    content: '\00b7';
+    margin: 0 10px;
+    color: var(--line);
   }
 
-  .actions {
-    margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    height: 48px;
-    padding: 0 22px;
-    border: 2px solid var(--ink);
-    border-radius: 24px;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
+  .summary {
+    margin: 18px 0 0;
+    max-width: 70ch;
+    font-size: 17px;
+    color: var(--ink2);
   }
 
   .explore {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 28px 36px;
+    display: block;
   }
 
-  .explore > :global(.stage) {
-    flex: 1.15 1 340px;
+  .explore > :global(.part-panel) {
+    margin-top: 20px;
+  }
+
+  /* The model is wide on a wide screen: tall enough to see, and short enough that the colour key is on the first
+     screen too. The flat drawing (no WebGL) is centred in the stage. Not in full screen, which has its own rules. */
+  @media screen and (min-width: 748px) {
+    .board :global(.stage.has-3d:not(.is-full) .stage-3d) {
+      aspect-ratio: auto;
+      height: clamp(360px, calc(100svh - 352px), 640px);
+      max-height: none;
+    }
   }
 
   /* One column (the two columns need 748 px, as in base.css): the stage comes right after the title block, before
-     the summary and the key facts, so the model is on the first screen, and a selected part's panel right under it
-     (base.css keeps the two on screen together). The page's reading order stays as written: the name, the summary,
-     the facts, then the stage. */
+     the facts and the summary, so the model is on the first screen, and a selected part's panel right under it
+     (base.css keeps the two on screen together). With the script the page's reading order is the same; without it,
+     this keeps what is seen. */
   @media screen and (max-width: 747px) {
     .board {
       display: grid;
@@ -230,15 +247,21 @@ const factText = (f: Board['facts'][number]) => `${f.label} ${f.src.map((k) => `
       margin-top: 28px;
     }
 
-    .explore > :global(:not(.stage, .part-panel)) {
+    .board > :global(:not(.top, .explore)) {
       margin-top: 28px;
     }
 
-    /* After the stage and the part's panel, in the page as on screen (the script above moves it there). */
-    .lede,
-    .explore > .lede {
-      margin-top: 14px;
-      padding-bottom: 0;
+    .board > .facts {
+      margin: 14px 0 0;
+    }
+
+    .actions {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+
+    .quiet {
+      padding-left: 0;
     }
   }
 </style>

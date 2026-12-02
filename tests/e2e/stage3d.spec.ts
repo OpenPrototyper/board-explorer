@@ -181,6 +181,17 @@ test('the stage opens on the model; Pinout shows the drawing, 3D hides it; a dra
   expect(errors).toEqual([]);
 });
 
+test('the model fills the page column and the colour key is on the first screen at 1280 x 800', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/boards/arduino-uno-r3/');
+  await opened(page);
+  const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
+  const key = await box('#stage .key');
+  expect(key.y + key.height).toBeLessThanOrEqual(800);
+  expect((await box('#stage .stage-3d')).height).toBeGreaterThanOrEqual(360);
+  expect(Math.abs((await box('#stage')).width - (await box('.board')).width)).toBeLessThanOrEqual(1);
+});
+
 test('the ESP32 has no Underside button; a board with parts underneath has one', async ({ page }) => {
   await page.goto(url);
   await opened(page);
@@ -351,7 +362,7 @@ test.describe('leaving the page', () => {
     const errors = errorsOf(page);
     await page.goto(`${url}?bxtest=1`);
     await opened(page);
-    await page.getByRole('link', { name: 'View generated datasheet' }).click();
+    await page.getByRole('link', { name: 'Datasheet', exact: true }).click();
     await expect(page).toHaveURL(/\/datasheet\/$/);
     await page.goBack();
     await opened(page);
@@ -391,7 +402,7 @@ test.describe('leaving the page', () => {
       await opened(page);
       await view(page, 'Pinout');
       await page.evaluate(() => { (window as unknown as { left: unknown }).left = window.__bxViewer; });
-      await page.getByRole('link', { name: 'View generated datasheet' }).click();
+      await page.getByRole('link', { name: 'Datasheet', exact: true }).click();
       await expect(page).toHaveURL(/\/datasheet\/$/);
       // A page restored from the cache fires pageshow, not load.
       await page.goBack({ waitUntil: 'commit' });
@@ -426,7 +437,7 @@ test.describe('leaving the page', () => {
       await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.selected())).toBe('usb');
       await expect.poll(() => page.evaluate(() => window.__bxViewer!.test!.looping())).toBe(false);
       await page.evaluate(() => { (window as unknown as { left: unknown }).left = window.__bxViewer; });
-      await page.getByRole('link', { name: 'View generated datasheet' }).click();
+      await page.getByRole('link', { name: 'Datasheet', exact: true }).click();
       await expect(page).toHaveURL(/\/datasheet\/$/);
       await page.goBack({ waitUntil: 'commit' });
       // Read in the first frame the fresh viewer is there: it is at the part already, close in. A flight would
@@ -462,11 +473,11 @@ test('three.js loads only once a stage is on screen, and never on a page without
   }
   expect(scripts).toEqual([]);
 
-  // A short window, two columns wide (on a phone the stage comes right after the board's name).
-  await page.setViewportSize({ width: 1280, height: 300 });
+  // A short window: the stage is up under the title, so only a very short one leaves it below the fold.
+  await page.setViewportSize({ width: 1280, height: 150 });
   await page.goto(url);
   const stage = page.locator('#stage');
-  expect((await stage.boundingBox())!.y, 'the stage starts below the fold').toBeGreaterThan(300);
+  expect((await stage.boundingBox())!.y, 'the stage starts below the fold').toBeGreaterThan(150);
   await page.waitForLoadState('networkidle');
   expect(scripts).toEqual([]);
   await expect(stage).not.toHaveClass(/\bhas-3d\b/);

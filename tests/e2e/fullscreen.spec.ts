@@ -22,7 +22,7 @@ const enterFull = (page: Page, isMobile: boolean) => {
 
 test('the stage fills the window and comes back to the same place', async ({ page, isMobile }) => {
   await page.goto('/boards/esp32-devkitc-v4/');
-  await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+  await page.evaluate(() => window.scrollTo({ top: 120, behavior: 'instant' }));
   const before = await page.evaluate(() => window.scrollY);
   await enterFull(page, isMobile);
   const stage = page.locator('#stage');

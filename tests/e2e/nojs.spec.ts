@@ -9,7 +9,7 @@ test('board page is complete without JavaScript', async ({ page }) => {
   await expect(page.locator('[id^="pin-"].pn')).toHaveCount(38);
   await expect(page.getByRole('heading', { name: 'Sources', exact: true })).toBeVisible();
   await expect(page.locator('.kbtn:visible')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Print this pinout' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Print pinout' })).toBeHidden();
   await expect(page.getByRole('button', { name: /Switch to/ })).toBeHidden();
   // The 3D stage needs JavaScript: the drawing is the stage, with no canvas, view switch, Labels button or hint.
   await expect(page.locator('#stage svg.poster')).toBeVisible();

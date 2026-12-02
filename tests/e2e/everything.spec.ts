@@ -29,7 +29,7 @@ test('the fixture board is not listed anywhere', async ({ page }) => {
 // Console errors, sideways scroll, axe and 44 px targets for this board and its datasheet: quality.spec.ts.
 test('the banner sits under the "made by" line, with the exact words and the note', async ({ page }) => {
   await page.goto(url);
-  const banner = page.locator('p.maker + aside.community[role="note"][aria-label="Community design"]');
+  const banner = page.locator('.titlerow + aside.community[role="note"][aria-label="Community design"]');
   await expect(banner).toHaveCount(1);
   await expect(banner).toContainText(
     'Community design. No single maker stands behind this board. Factories copy it and change it, so the board in your hand may differ from this page. Every fact here still links to where it came from.',

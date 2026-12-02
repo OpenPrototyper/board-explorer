@@ -6,7 +6,7 @@ const url = '/boards/esp32-devkitc-v4/';
 test('board page shows the approved content', async ({ page }) => {
   await page.goto(url);
   await expect(page.getByRole('heading', { level: 1, name: 'ESP32-DevKitC V4' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'View generated datasheet' })).toHaveAttribute('href', '/boards/esp32-devkitc-v4/datasheet/');
+  await expect(page.getByRole('link', { name: 'Datasheet', exact: true })).toHaveAttribute('href', '/boards/esp32-devkitc-v4/datasheet/');
   for (const h of ['Watch out', 'Every pin', 'Parts on the board', 'Sources']) {
     await expect(page.getByRole('heading', { name: h, exact: true })).toBeVisible();
   }
@@ -236,7 +236,7 @@ test('only the key buttons act as key buttons, whatever <html data-focus> holds'
   await expect(page.locator('html')).not.toHaveAttribute('aria-pressed');
 });
 
-test('on a phone the stage comes right after the name and maker, before the summary and key facts; wider, after them', async ({ page, isMobile }) => {
+test('seen from top to bottom: on a phone the stage right after the name, then the facts; wider, the facts then the stage', async ({ page, isMobile }) => {
   for (const board of ['esp32-devkitc-v4', 'nodemcu-esp8266']) {
     await page.goto(`/boards/${board}/`);
     const top = async (sel: string) => (await page.locator(sel).first().boundingBox())!.y;
@@ -244,42 +244,87 @@ test('on a phone the stage comes right after the name and maker, before the summ
       const b = (await page.locator(sel).first().boundingBox())!;
       return b.y + b.height;
     };
-    const title = board === 'nodemcu-esp8266' ? '.community' : '.maker';
+    const title = board === 'nodemcu-esp8266' ? '.community' : '.titlerow';
     const stage = await top('#stage');
+    expect(stage, `${board}: under the title block`).toBeGreaterThan(await bottom(title) - 1);
     if (isMobile) {
-      expect(stage, `${board}: under the title block`).toBeGreaterThan(await bottom(title));
-      expect(stage, `${board}: above the summary`).toBeLessThan(await top('.summary'));
-      // Then the summary, the key facts and the two buttons, then Watch out.
-      expect(await top('.summary')).toBeLessThan(await top('.facts'));
-      expect(await bottom('.actions')).toBeLessThan(await top('#watch'));
-      expect(await bottom('#stage')).toBeLessThan(await top('.summary'));
+      expect(await bottom('#stage'), board).toBeLessThanOrEqual(await top('.facts'));
     } else {
-      expect(stage, board).toBeGreaterThan(await bottom('.actions'));
+      expect(await bottom('.facts'), board).toBeLessThanOrEqual(stage);
     }
+    expect(await top('.facts'), board).toBeLessThan(await top('.summary'));
+    expect(await bottom('#stage'), board).toBeLessThanOrEqual(await top('.summary'));
+    expect(await bottom('.summary'), board).toBeLessThanOrEqual(await top('#watch'));
   }
 });
 
-test('the page reads and tabs in the order it is seen: on a phone the stage before the summary, wider after; the name first', async ({ page, isMobile }) => {
+test('the page reads and tabs in the order it is seen: the facts move under the stage on a phone; the name first', async ({ page, isMobile }) => {
   /** The page's landmarks in document order: what a screen reader reads and Tab walks, in order. */
   const order = () => page.evaluate(() => {
-    const els = { name: 'h1', stage: '#stage', summary: '.summary', actions: '.actions', panel: '#part-panel', watch: '#watch' };
+    const els = { name: 'h1', facts: '.facts', stage: '#stage', panel: '#part-panel', summary: '.summary', watch: '#watch' };
     return Object.entries(els).map(([k, sel]) => [k, document.querySelector(sel)!] as const)
       .sort(([, a], [, b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)).map(([k]) => k);
   });
+  const wide = ['name', 'facts', 'stage', 'panel', 'summary', 'watch'];
+  const narrow = ['name', 'stage', 'panel', 'facts', 'summary', 'watch'];
   await page.goto('/boards/esp32-devkitc-v4/');
-  expect(await order()).toEqual(isMobile
-    ? ['name', 'stage', 'panel', 'summary', 'actions', 'watch']
-    : ['name', 'summary', 'actions', 'stage', 'panel', 'watch']);
-  // Tab from the maker's link goes where the eye goes next: the stage on a phone, the summary's links wider.
-  await page.locator('.maker a').focus();
+  expect(await order()).toEqual(isMobile ? narrow : wide);
+  // Tab from the Print button goes where the eye goes next: the facts' links wide, the stage on a phone.
+  await page.locator('.actions a').focus();
   await page.keyboard.press('Tab');
-  const next = await page.evaluate(() => (document.activeElement?.closest('#stage') ? 'stage' : document.activeElement?.closest('.lede') ? 'lede' : document.activeElement?.tagName));
-  expect(next).toBe(isMobile ? 'stage' : 'lede');
+  await page.keyboard.press('Tab');
+  const next = await page.evaluate(() => (document.activeElement?.closest('#stage') ? 'stage' : document.activeElement?.closest('.facts') ? 'facts' : document.activeElement?.tagName));
+  expect(['stage', 'facts']).toContain(next);
+  expect(next).toBe(isMobile ? 'stage' : 'facts');
   // Turned to the other width, the order follows the layout.
   await page.setViewportSize(isMobile ? { width: 1280, height: 900 } : { width: 390, height: 844 });
-  await expect.poll(order).toEqual(isMobile
-    ? ['name', 'summary', 'actions', 'stage', 'panel', 'watch']
-    : ['name', 'stage', 'panel', 'summary', 'actions', 'watch']);
+  await expect.poll(order).toEqual(isMobile ? wide : narrow);
+});
+
+test('the facts keep focus when they move under the stage', async ({ page, isMobile }) => {
+  await page.goto('/boards/esp32-devkitc-v4/');
+  const link = page.locator('.facts a').first();
+  await link.focus();
+  await page.setViewportSize(isMobile ? { width: 1280, height: 900 } : { width: 390, height: 844 });
+  await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('.facts'))).toBe(true);
+});
+
+test('the stage is as wide as the page column, with nothing beside it', async ({ page }) => {
+  await page.goto(url);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const [stage, board] = await Promise.all([page.locator('#stage').boundingBox(), page.locator('.board').boundingBox()]);
+    expect(Math.abs(stage!.width - board!.width), `${width}`).toBeLessThanOrEqual(1);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const beside = await page.evaluate(() => {
+    const s = document.querySelector('#stage')!.getBoundingClientRect();
+    return [...document.querySelectorAll('.board *')].filter((e) => {
+      if (e.closest('#stage') || e.closest('[hidden]')) return false;
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.left >= s.right - 1 && r.top < s.bottom && r.bottom > s.top;
+    }).map((e) => e.tagName + '.' + e.className);
+  });
+  expect(beside).toEqual([]);
+});
+
+test('with every row closed the page is short enough to scroll through', async ({ page }) => {
+  await page.goto('/boards/arduino-uno-r3/');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(4300);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(9500);
+});
+
+test('a community design says so in full, and keeps its factory note in a closed row', async ({ page }) => {
+  await page.goto('/boards/nodemcu-esp8266/');
+  await expect(page.getByText('No single maker stands behind this board')).toBeVisible();
+  const row = page.locator('.community details.qrow');
+  await expect(row.locator('summary')).toHaveText(/What differs between factories/);
+  const note = row.locator('.qrow-body');
+  await expect(note).toBeHidden();
+  await row.locator('summary').click();
+  await expect(note).toBeVisible();
 });
 
 test('Show on board lights only the pins a warning is about and brings the stage into view', async ({ page }) => {

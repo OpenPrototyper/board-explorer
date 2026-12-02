@@ -18,7 +18,10 @@ const sourceKeys = sources.map((s) => s.key);
   </svg>
   <div class="words">
     <p><strong>Community design.</strong> No single maker stands behind this board. Factories copy it and change it, so the board in your hand may differ from this page. Every fact here still links to where it came from.</p>
-    <p><Rich text={note} sourceKeys={sourceKeys} marks="quiet" /></p>
+    <details class="qrow">
+      <summary class="qrow-sum">What differs between factories</summary>
+      <div class="qrow-body"><p><Rich text={note} sourceKeys={sourceKeys} marks="quiet" /></p></div>
+    </details>
   </div>
 </aside>
 
@@ -55,7 +58,7 @@ const sourceKeys = sources.map((s) => s.key);
     margin: 0;
   }
 
-  .words p + p {
-    margin-top: 6px;
+  .words .qrow {
+    margin-top: 2px;
   }
 </style>

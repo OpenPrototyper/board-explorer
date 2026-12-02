@@ -209,7 +209,9 @@ test.describe('with the model still', () => {
     await expect(show).toBeFocused();
 
     await page.locator('#stage').scrollIntoViewIfNeeded();
-    const label = page.locator('#stage .bx-label.on').first();
+    // A label that stays shown while its part is picked (the camera's framing hides a picked part's own label on a
+    // wide stage when it would cover a pin): focus goes back to a label that is still there.
+    const label = page.locator('#stage .bx-label.on', { hasText: 'EN button' });
     const name = (await label.textContent())!.trim();
     await label.focus();
     await page.keyboard.press('Enter');

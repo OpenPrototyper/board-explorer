@@ -12,8 +12,8 @@ test('printing shows the pinout and pin lists in the light theme, without the co
     await expect(page.locator(hidden)).toBeHidden();
   }
   await expect(page.locator('.kbtn:visible')).toHaveCount(0); // key buttons and "Show on board"
-  await expect(page.getByRole('button', { name: 'Print this pinout' })).toBeHidden();
-  await expect(page.getByRole('link', { name: 'View generated datasheet' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Print pinout' })).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Datasheet', exact: true })).toBeHidden();
   const look = await page.evaluate(() => {
     const body = getComputedStyle(document.body);
     const row = document.querySelector('#pin-io12')!;

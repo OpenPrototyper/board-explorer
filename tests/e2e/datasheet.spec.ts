@@ -32,7 +32,7 @@ test('the way back opens the board page', async ({ page }) => {
 
 test('the board page links to its datasheet', async ({ page }) => {
   await page.goto('/boards/esp32-devkitc-v4/');
-  await page.getByRole('link', { name: 'View generated datasheet' }).click();
+  await page.getByRole('link', { name: 'Datasheet', exact: true }).click();
   await expect(page).toHaveURL(/\/boards\/esp32-devkitc-v4\/datasheet\/$/);
 });
 
