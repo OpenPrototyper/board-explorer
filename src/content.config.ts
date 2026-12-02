@@ -20,7 +20,7 @@ const boards = defineCollection({
 
 const families = defineCollection({
   loader: file('src/data/families.json'),
-  schema: z.object({ id, name: z.string(), blurb: z.string(), mask: z.string().regex(/^#[0-9A-Fa-f]{6}$/) }),
+  schema: z.object({ id, name: z.string(), blurb: z.string(), mask: z.string().regex(/^#[0-9A-Fa-f]{6}$/), picture: id.optional() }),
 });
 
 const makers = defineCollection({

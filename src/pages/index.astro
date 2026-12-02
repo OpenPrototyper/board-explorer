@@ -14,7 +14,7 @@ const FEATURED_ID = 'esp32-devkitc-v4';
 const { boards, cards, families } = await loadCatalog();
 const featured = pickFeatured(boards, FEATURED_ID);
 const quick = boards.slice(0, 4);
-const tiles = families.map((f) => ({ ...f, count: cards.filter((c) => c.families.includes(f.id)).length }));
+const tiles = families.map((f) => ({ id: f.id, name: f.name, picture: f.picture, count: cards.filter((c) => c.families.includes(f.id)).length }));
 ---
 <Base title="Board Explorer" description="Find your development board by the name printed on it, see what every pin does, and follow each fact to its source.">
   <section class="hero">

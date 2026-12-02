@@ -1,29 +1,28 @@
 ---
 interface Props {
-  families: { id: string; name: string; blurb: string; mask: string; count: number }[];
+  families: { id: string; name: string; picture?: string; count: number }[];
 }
 const { families } = Astro.props;
 ---
 <ul class="tiles">
   {families.map((f) => (
-    <li style={`--accent:${f.mask}`}>
+    <li>
       {f.count > 0 ? (
         <a class="tile" href={`/families/${f.id}/`}>
-          <span class="bar" aria-hidden="true"></span>
-          <span class="txt">
-            <strong>{f.name}</strong>
-            <span>{f.blurb}</span>
-            <em>{f.count} {f.count === 1 ? 'board' : 'boards'}</em>
-          </span>
+          {/* One picture per theme, drawn on the stage's colour by tools/family-pictures.mjs. CSS shows the one that matches. */}
+          {f.picture && (
+            <>
+              <img class="pic pic-light" src={`/families/${f.id}-light.webp`} width="240" height="150" loading="lazy" alt="" />
+              <img class="pic pic-dark" src={`/families/${f.id}-dark.webp`} width="240" height="150" loading="lazy" alt="" />
+            </>
+          )}
+          <strong>{f.name}</strong>
+          <em>{f.count} {f.count === 1 ? 'board' : 'boards'}</em>
         </a>
       ) : (
         <div class="tile soon">
-          <span class="bar" aria-hidden="true"></span>
-          <span class="txt">
-            <strong>{f.name}</strong>
-            <span>{f.blurb}</span>
-            <em>Coming soon</em>
-          </span>
+          <strong>{f.name}</strong>
+          <em>Coming soon</em>
         </div>
       )}
     </li>
@@ -42,8 +41,11 @@ const { families } = Astro.props;
 
   .tile {
     display: flex;
+    flex-direction: column;
+    gap: 4px;
     min-height: 100%;
     min-width: 0;
+    padding-bottom: 14px;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: var(--soft);
@@ -60,19 +62,21 @@ const { families } = Astro.props;
     border-style: dashed;
   }
 
-  .bar {
-    flex: none;
-    width: 14px;
-    background: var(--accent);
-    border-right: 1px solid var(--edge);
+  .pic {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    margin-bottom: 6px;
   }
 
-  .txt {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 44px;
-    padding: 14px 16px;
+  strong,
+  em {
+    padding: 0 16px;
+  }
+
+  .soon strong {
+    padding-top: 14px;
   }
 
   strong {
@@ -81,14 +85,45 @@ const { families } = Astro.props;
     color: var(--brand);
   }
 
-  .txt span {
-    color: var(--ink2);
-  }
-
   em {
     margin-top: auto;
     font-style: normal;
     font-weight: 700;
     color: var(--ink);
+  }
+
+  /* The picture that matches the theme, by the selectors tokens.css uses: bare :root is dark, then
+     [data-theme='light'], then a light device with no data-theme. */
+  .pic-light {
+    display: none;
+  }
+
+  :global(:root[data-theme='light']) .pic-light {
+    display: block;
+  }
+
+  :global(:root[data-theme='light']) .pic-dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .pic-light {
+      display: block;
+    }
+
+    :global(:root:not([data-theme])) .pic-dark {
+      display: none;
+    }
+  }
+
+  /* Print is always the light theme (tokens.css). */
+  @media print {
+    .pic-light {
+      display: block !important;
+    }
+
+    .pic-dark {
+      display: none !important;
+    }
   }
 </style>

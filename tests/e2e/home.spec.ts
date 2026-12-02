@@ -13,7 +13,8 @@ const repo = fileURLToPath(new URL('../../', import.meta.url));
 const json = (path: string) => JSON.parse(readFileSync(repo + path, 'utf8'));
 interface B { id: string; name: string; maker: string; families: string[]; aliases: string[]; filters: { wireless: string[]; logic: string; shape: string[]; core: string; armCortex: boolean; linux: boolean } }
 const makers: { id: string; name: string }[] = json('src/data/makers.json');
-const families: { id: string; name: string }[] = json('src/data/families.json');
+const families: { id: string; name: string; blurb: string }[] = json('src/data/families.json');
+const blurbs: Record<string, string> = Object.fromEntries(families.map((f) => [f.id, f.blurb]));
 const catalogue: B[] = readdirSync(repo + 'boards', { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => json(`boards/${d.name}/board.json`) as B)
@@ -64,6 +65,34 @@ test('home page has the approved sections and a working stage', async ({ page })
   expect(await page.locator('#stage svg .pad.pn:not([data-dim])').count()).toBe(2);
   await page.getByRole('link', { name: 'Open this board' }).click();
   await expect(page).toHaveURL(/\/boards\/esp32-devkitc-v4\/$/);
+});
+
+test('each family tile shows a picture of one of our boards, in the theme, and not the blurb', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const tiles = page.locator('#families .tiles > li');
+  await expect(tiles).toHaveCount(families.length);
+  const pictured = families.filter((f) => catalogue.some((b) => b.families.includes(f.id)));
+  expect(pictured.length).toBe(11);
+  const check = async (suffix: string) => {
+    for (const f of pictured) {
+      const tile = page.locator('#families .tile', { has: page.locator(`img[src$="/families/${f.id}-light.webp"]`) });
+      const img = tile.locator('img:visible');
+      await expect(img, `${f.id} in ${suffix}`).toHaveCount(1);
+      await expect(img).toHaveAttribute('src', new RegExp(`/families/${f.id}-${suffix}\\.webp$`));
+      await img.scrollIntoViewIfNeeded(); // loading="lazy": it loads when near the screen
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth), `${f.id} ${suffix} loaded`).toBeGreaterThan(0);
+      await expect(tile).not.toContainText(blurbs[f.id]);
+    }
+  };
+  await check('light');
+  const switcher = page.locator('.site-header [data-theme-switch]:visible').first();
+  await switcher.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await check('dark');
+  const srcs = await page.locator('img[src*="/families/"]').evaluateAll((l) => l.map((i) => i.getAttribute('alt')));
+  expect(srcs.length).toBe(pictured.length * 2);
+  expect(srcs.every((a) => a === '')).toBe(true);
 });
 
 test('search and filters narrow the boards and can be cleared', async ({ page }) => {

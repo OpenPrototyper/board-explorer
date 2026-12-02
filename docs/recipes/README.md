@@ -319,3 +319,5 @@ For a board with no single maker (`provenance: "community"`):
 - Limits that depend on a part that varies are given as the chip's own limits, and the page
   says the board's parts may lower them.
 - The model is of the most common version. `variant` and `modelNote` say which.
+
+After changing the model of a board pictured on a family tile (`picture` in `src/data/families.json`), or the viewer's look, run `npm run pictures:families` and commit the files it writes.
