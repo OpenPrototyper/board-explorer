@@ -578,3 +578,15 @@ Built in commits a4a3b56..bd10bfb on first-build, then deployed (board-explorer-
 - **Picture tool:**
   - A failed page is not closed.
   - The preview server's child process may outlive the tool, as with `board:check`.
+
+### Follow-up: pictures on the board cards (2026-12-02)
+
+The owner asked for this after plan 4; it fulfils spec 10.1 item 4 of the first design ("Each card shows a render of the real model"). Commits d0da1c3..84fe9c7, deployed as board-explorer-p9gmyb477 (behind login). The last full e2e run: 552 passed, 0 failed.
+
+- **Supersedes the family-picture names above.** `tools/family-pictures.mjs`, `npm run pictures:families` and `public/families/` are gone. One picture per listed board now lives at `public/pictures/<board-id>-<theme>.webp` (720 × 450), made by `npm run pictures [-- <id>...]`. The family tiles reuse their board's picture.
+- **Ruling:** one picture set, shared by cards and tiles, so the files are not stored twice. Cost if wrong: none.
+- **Deferred minors:**
+  - `Card.mask` is now unused.
+  - The picture tool does not close a failed page.
+  - The Tab-order check looks only at the first card.
+  - The "each card shows a picture" test is long and can time out under heavy load.
