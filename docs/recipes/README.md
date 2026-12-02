@@ -320,4 +320,4 @@ For a board with no single maker (`provenance: "community"`):
   says the board's parts may lower them.
 - The model is of the most common version. `variant` and `modelNote` say which.
 
-After changing the model of a board pictured on a family tile (`picture` in `src/data/families.json`), or the viewer's look, run `npm run pictures:families` and commit the files it writes.
+After changing a board's model, or the viewer's look, run `npm run pictures -- <id>` (or `npm run pictures` for all boards) and commit the files it writes to `public/pictures/`.

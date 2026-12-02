@@ -8,8 +8,12 @@ interface Props {
 const { card, level = 'h3' } = Astro.props;
 const Heading = level;
 ---
-<li class="card" data-card data-id={card.id} data-search={card.search} data-filters={card.filters.join(' ')} style={`--accent:${card.mask}`}>
-  <span class="chip" aria-hidden="true"></span>
+<li class="card" data-card data-id={card.id} data-search={card.search} data-filters={card.filters.join(' ')}>
+  {/* The board's picture, one per theme, drawn by tools/pictures.mjs; CSS shows the one that matches. The name below is the one link in the Tab order. */}
+  <a class="pic" href={`/boards/${card.id}/`} tabindex="-1" aria-hidden="true">
+    <img class="pic-light" src={`/pictures/${card.id}-light.webp`} width="720" height="450" loading="lazy" decoding="async" alt="" />
+    <img class="pic-dark" src={`/pictures/${card.id}-dark.webp`} width="720" height="450" loading="lazy" decoding="async" alt="" />
+  </a>
   <div class="body">
     <Heading><a href={`/boards/${card.id}/`}>{card.name}</a></Heading>
     {card.community && <span class="badge-community">Community design</span>}
@@ -20,6 +24,7 @@ const Heading = level;
 <style>
   .card {
     display: flex;
+    flex-direction: column;
     min-width: 0;
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -31,11 +36,17 @@ const Heading = level;
     display: none;
   }
 
-  .chip {
+  .pic {
+    display: block;
     flex: none;
-    width: 14px;
-    background: var(--accent);
-    border-right: 1px solid var(--edge);
+  }
+
+  .pic-light,
+  .pic-dark {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
   }
 
   .body {
@@ -77,5 +88,40 @@ const Heading = level;
     font-size: 13px;
     font-weight: 700;
     line-height: 22px;
+  }
+
+  /* The picture that matches the theme, by the selectors FamilyTiles and tokens.css use: bare :root is dark, then
+     [data-theme='light'], then a light device with no data-theme. */
+  .pic-light {
+    display: none;
+  }
+
+  :global(:root[data-theme='light']) .pic-light {
+    display: block;
+  }
+
+  :global(:root[data-theme='light']) .pic-dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .pic-light {
+      display: block;
+    }
+
+    :global(:root:not([data-theme])) .pic-dark {
+      display: none;
+    }
+  }
+
+  /* Print is always the light theme (tokens.css). */
+  @media print {
+    .pic-light {
+      display: block !important;
+    }
+
+    .pic-dark {
+      display: none !important;
+    }
   }
 </style>

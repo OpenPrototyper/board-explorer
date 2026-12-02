@@ -9,11 +9,11 @@ const { families } = Astro.props;
     <li>
       {f.count > 0 ? (
         <a class="tile" href={`/families/${f.id}/`}>
-          {/* One picture per theme, drawn on the stage's colour by tools/family-pictures.mjs. CSS shows the one that matches. */}
+          {/* One picture per theme, the picture of the family's board, drawn on the stage's colour by tools/pictures.mjs. CSS shows the one that matches. */}
           {f.picture && (
             <>
-              <img class="pic pic-light" src={`/families/${f.id}-light.webp`} width="240" height="150" loading="lazy" alt="" />
-              <img class="pic pic-dark" src={`/families/${f.id}-dark.webp`} width="240" height="150" loading="lazy" alt="" />
+              <img class="pic pic-light" src={`/pictures/${f.picture}-light.webp`} width="240" height="150" loading="lazy" alt="" />
+              <img class="pic pic-dark" src={`/pictures/${f.picture}-dark.webp`} width="240" height="150" loading="lazy" alt="" />
             </>
           )}
           <strong>{f.name}</strong>
