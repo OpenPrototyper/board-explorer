@@ -54,6 +54,14 @@ test('the legal page carries the trademark notices and the three.js licence', as
   await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/OpenPrototyper/board-explorer');
 });
 
+test('the chip logo is in the header, and every icon the page names loads', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-header .mark svg rect')).toHaveCount(7);
+  const icons = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((ls) => ls.map((l) => (l as HTMLLinkElement).href));
+  expect(icons.length).toBe(3);
+  for (const href of icons) expect((await page.request.get(href)).status(), href).toBe(200);
+});
+
 test('header links and wordmark are present', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Board Explorer' })).toBeVisible();
