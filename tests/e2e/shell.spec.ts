@@ -43,6 +43,16 @@ test('the footer credits Open Prototype with a link to its page', async ({ page 
   await expect(page.locator('.site-footer').getByRole('link', { name: 'Made by Open Prototype' })).toHaveAttribute('href', 'https://links.openprototype.dev/');
 });
 
+test('the legal page carries the trademark notices and the three.js licence', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.site-footer').getByRole('link', { name: 'Legal' }).click();
+  await expect(page).toHaveURL(/\/legal\/$/);
+  await expect(page.getByText('Raspberry Pi is a trademark of Raspberry Pi Ltd.')).toBeVisible();
+  await expect(page.getByText('No board maker made, endorsed or sponsors it.')).toBeVisible();
+  await expect(page.locator('pre')).toContainText('three.js authors');
+  await expect(page.locator('pre')).toContainText('Permission is hereby granted');
+});
+
 test('header links and wordmark are present', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Board Explorer' })).toBeVisible();

@@ -1,0 +1,42 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+
+// three.js is MIT: its notice must travel with the copy of it this site serves.
+const threeLicence = readFileSync(join(process.cwd(), 'node_modules/three/LICENSE'), 'utf8').trim();
+---
+<Base title="Legal | Board Explorer" description="Who makes Board Explorer, whose names it uses, what it stores about you, and the software it is built with.">
+  <article class="page">
+    <h1>Legal</h1>
+
+    <h2>An independent project</h2>
+    <p>Board Explorer is made by <a href="https://links.openprototype.dev/">Open Prototype</a>. No board maker made, endorsed or sponsors it.</p>
+
+    <h2>Names and trademarks</h2>
+    <p>Board, chip and company names appear only to say which board a page is about. They belong to their owners. Raspberry Pi is a trademark of Raspberry Pi Ltd. micro:bit is a trademark of the Micro:bit Educational Foundation.</p>
+    <p>The site shows no maker's logos, photos, drawings or CAD files. The 3D models and pictures are our own simplified drawings, built from measurements in the makers' published documents, and every fact links to the document it came from.</p>
+    <p>If you make one of these boards and want something changed, <a href="https://links.openprototype.dev/">get in touch</a>.</p>
+
+    <h2>Check before you wire</h2>
+    <p>Everything here is given as is, without any warranty. Mistakes are possible, so check the maker's own documents before you connect power. Open Prototype is not responsible for damage to boards, parts or anything else.</p>
+
+    <h2>Privacy</h2>
+    <p>No cookies, no analytics, no accounts. If you switch between light and dark, your browser remembers the choice; it never leaves your device. The host, Vercel, keeps standard request logs, such as IP addresses, for security and running the service: see <a href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>.</p>
+
+    <h2>Built with</h2>
+    <ul>
+      <li><a href="https://astro.build/">Astro</a>, MIT License.</li>
+      <li>Fonts Archivo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and Sono, SIL Open Font License 1.1, through <a href="https://fontsource.org/">Fontsource</a>.</li>
+      <li><a href="https://threejs.org/">three.js</a>, MIT License:</li>
+    </ul>
+    <pre>{threeLicence}</pre>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 70ch; padding: 22px 0 28px; }
+  h1 { margin: 0; font-size: clamp(34px, 5.6vw, 64px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  h2 { margin: 28px 0 0; font-size: 26px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; color: var(--ink2); }
+</style>

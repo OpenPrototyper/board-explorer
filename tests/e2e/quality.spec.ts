@@ -26,6 +26,7 @@ const pages = [
   '/families/esp32/',
   '/makers/espressif/',
   '/add-a-board/',
+  '/legal/',
   ...boards.flatMap((id) => [`/boards/${id}/`, `/boards/${id}/datasheet/`]),
 ];
 const widths = [320, 360, 390, 768, 1280];
