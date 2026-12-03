@@ -586,7 +586,10 @@ The owner asked for this after plan 4; it fulfils spec 10.1 item 4 of the first 
 - **Supersedes the family-picture names above.** `tools/family-pictures.mjs`, `npm run pictures:families` and `public/families/` are gone. One picture per listed board now lives at `public/pictures/<board-id>-<theme>.webp` (720 × 450), made by `npm run pictures [-- <id>...]`. The family tiles reuse their board's picture.
 - **Ruling:** one picture set, shared by cards and tiles, so the files are not stored twice. Cost if wrong: none.
 - **Deferred minors:**
-  - `Card.mask` is now unused.
   - The picture tool does not close a failed page.
   - The Tab-order check looks only at the first card.
   - The "each card shows a picture" test is long and can time out under heavy load.
+
+### Follow-up: thumbnails, not big pictures (2026-12-03)
+
+The owner meant a small thumbnail, not a picture across the top that made every card taller. Each card has its colour stripe back (`Card.mask` is used again), then a 96 px thumbnail of the same picture, zoomed 1.3× to trim the margin, then the name and line. The thumbnail is still a link that Tab skips, and it is still lazy-loaded.

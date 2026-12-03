@@ -8,8 +8,9 @@ interface Props {
 const { card, level = 'h3' } = Astro.props;
 const Heading = level;
 ---
-<li class="card" data-card data-id={card.id} data-search={card.search} data-filters={card.filters.join(' ')}>
-  {/* The board's picture, one per theme, drawn by tools/pictures.mjs; CSS shows the one that matches. The name below is the one link in the Tab order. */}
+<li class="card" data-card data-id={card.id} data-search={card.search} data-filters={card.filters.join(' ')} style={`--accent:${card.mask}`}>
+  <span class="chip" aria-hidden="true"></span>
+  {/* A thumbnail of the board, one per theme, drawn by tools/pictures.mjs; CSS shows the one that matches. The name is the one link in the Tab order. */}
   <a class="pic" href={`/boards/${card.id}/`} tabindex="-1" aria-hidden="true">
     <img class="pic-light" src={`/pictures/${card.id}-light.webp`} width="720" height="450" loading="lazy" decoding="async" alt="" />
     <img class="pic-dark" src={`/pictures/${card.id}-dark.webp`} width="720" height="450" loading="lazy" decoding="async" alt="" />
@@ -24,7 +25,6 @@ const Heading = level;
 <style>
   .card {
     display: flex;
-    flex-direction: column;
     min-width: 0;
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -36,9 +36,22 @@ const Heading = level;
     display: none;
   }
 
-  .pic {
-    display: block;
+  .chip {
     flex: none;
+    width: 14px;
+    background: var(--accent);
+    border-right: 1px solid var(--edge);
+  }
+
+  /* A thumbnail beside the text, so the card keeps its size. The pictures leave room around the board; the zoom trims it. */
+  .pic {
+    flex: none;
+    align-self: center;
+    width: 96px;
+    margin-left: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
   }
 
   .pic-light,
@@ -47,11 +60,13 @@ const Heading = level;
     width: 100%;
     height: auto;
     aspect-ratio: 8 / 5;
+    transform: scale(1.3);
   }
 
   .body {
+    flex: 1;
     min-width: 0;
-    padding: 14px 16px 16px;
+    padding: 14px 16px 16px 14px;
   }
 
   h2,
