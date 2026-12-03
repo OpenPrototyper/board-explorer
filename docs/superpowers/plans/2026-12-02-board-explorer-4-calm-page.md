@@ -595,3 +595,5 @@ The owner asked for this after plan 4; it fulfils spec 10.1 item 4 of the first 
 The owner meant a small thumbnail, not a picture across the top that made every card taller. Each card has its colour stripe back (`Card.mask` is used again), then a 96 px thumbnail of the same picture, zoomed 1.3× to trim the margin, then the name and line. The thumbnail is still a link that Tab skips, and it is still lazy-loaded.
 
 Same day, after seeing both: the owner preferred the big picture, but with the colour stripe. Each card now has the stripe down its left side and, beside it, the full-width picture with the name and line under it. The thumbnail styles are gone.
+
+Then "slightly smaller": the card shows the picture at 9:5 instead of 8:5 (object-fit: cover, anchored 90% down). The trim is mostly the empty space above the board. The tightest board, Basys 3, keeps 8 px below it.
