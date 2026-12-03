@@ -38,6 +38,11 @@ test('the footer claims no licence', async ({ page }) => {
   await expect(page.locator('.site-footer p')).toHaveText("Each board is one data file, checked against the maker's own documents.");
 });
 
+test('the footer credits Open Prototype with a link to its page', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-footer').getByRole('link', { name: 'Made by Open Prototype' })).toHaveAttribute('href', 'https://links.openprototype.dev/');
+});
+
 test('header links and wordmark are present', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Board Explorer' })).toBeVisible();
