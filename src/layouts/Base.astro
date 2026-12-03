@@ -23,6 +23,16 @@ const { title, description } = Astro.props;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    {/* The card X, Mastodon and chat apps show for a shared link. The image needs the full address. */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Board Explorer" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content="https://board-explorer.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Board Explorer: every pin on 50 dev boards, in 3D, explained in plain words." />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       (function () {
         var d = document.documentElement;

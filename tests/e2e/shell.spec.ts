@@ -62,6 +62,15 @@ test('the chip logo is in the header, and every icon the page names loads', asyn
   for (const href of icons) expect((await page.request.get(href)).status(), href).toBe(200);
 });
 
+test('a shared link gets a large preview card whose image is on this site', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Board Explorer/);
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(image).toBe('https://board-explorer.vercel.app/og.png');
+  expect((await page.request.get('/og.png')).status()).toBe(200);
+});
+
 test('header links and wordmark are present', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Board Explorer' })).toBeVisible();
