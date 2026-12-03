@@ -597,3 +597,5 @@ The owner meant a small thumbnail, not a picture across the top that made every 
 Same day, after seeing both: the owner preferred the big picture, but with the colour stripe. Each card now has the stripe down its left side and, beside it, the full-width picture with the name and line under it. The thumbnail styles are gone.
 
 Then "slightly smaller": the card shows the picture at 9:5 instead of 8:5 (object-fit: cover, anchored 90% down). The trim is mostly the empty space above the board. The tightest board, Basys 3, keeps 8 px below it.
+
+Still "quite large": the picture now sits in a band 140 px tall, on --stage (the colour the pictures are drawn on), so a board shows at about 70% of the card-wide size and the band's sides blend in.

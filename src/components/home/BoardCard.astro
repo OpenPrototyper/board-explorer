@@ -51,17 +51,22 @@ const Heading = level;
     min-width: 0;
   }
 
+  /* A band of fixed height. The pictures are drawn on --stage, so the band's sides blend into them. */
   .pic {
-    display: block;
+    display: flex;
+    justify-content: center;
+    height: 140px;
+    overflow: hidden;
+    background: var(--stage);
     border-bottom: 1px solid var(--line);
   }
 
   .pic-light,
   .pic-dark {
     display: block;
-    width: 100%;
-    height: auto;
-    /* A little shorter than the 8:5 picture: the boards sit low in it, so most of the trim is empty space above. */
+    height: 100%;
+    width: auto;
+    /* Shorter than the 8:5 picture: the boards sit low in it, so most of the trim is empty space above. */
     aspect-ratio: 9 / 5;
     object-fit: cover;
     object-position: 50% 90%;
