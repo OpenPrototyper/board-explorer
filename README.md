@@ -2,6 +2,8 @@
 
 A static website (Astro) that explains development boards to beginners. It has a home page with search and board families, a board page with a flat pinout drawing (colour key, pin pop-ups, full screen), a printable generated datasheet for each board, family and maker pages, and an "Add a board" page. Every fact links to its source.
 
+Live at https://board-explorer.vercel.app. Made by [Open Prototype](https://links.openprototype.dev/).
+
 ## Run
 
     npm install
@@ -32,6 +34,10 @@ Design notes, research and reference mockups are in `docs/`, `research/` and `re
 
 ## Open items
 
-- The 3D viewer is plan 2 and does not exist yet.
-- The Tang Nano 20K needs the owner's multimeter test of pins 25 and 26 before its data is final.
-- The two Nucleo boards wait for ST's documents.
+- The Tang Nano 20K needs a multimeter test of pins 25 and 26 before its data is final.
+
+## Licence
+
+The code is under the MIT License (`LICENSE`). The board data in `boards/` is under CC BY-SA 4.0 (`boards/LICENSE.md`). The fonts are under the SIL Open Font License 1.1, and three.js under the MIT License.
+
+Board Explorer is not made, endorsed or sponsored by any board maker. Product and company names are trademarks of their owners; Raspberry Pi is a trademark of Raspberry Pi Ltd.

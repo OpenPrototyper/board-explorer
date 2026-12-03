@@ -51,6 +51,7 @@ test('the legal page carries the trademark notices and the three.js licence', as
   await expect(page.getByText('No board maker made, endorsed or sponsors it.')).toBeVisible();
   await expect(page.locator('pre')).toContainText('three.js authors');
   await expect(page.locator('pre')).toContainText('Permission is hereby granted');
+  await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/OpenPrototyper/board-explorer');
 });
 
 test('header links and wordmark are present', async ({ page }) => {
