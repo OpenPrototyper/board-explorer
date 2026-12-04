@@ -165,7 +165,7 @@ model or a dimension printed on Heltec's drawing.
 ## Left out
 
 - **Holes.** The board solid has four 2.80 mm holes at x 8.965 and −20.034, z ±7.00 (the
-  screen bracket's screws, which Heltec says are plastic near the antenna), two 0.65 mm holes
+  screen bracket's screws, which Heltec says are plastic near the 2.4 GHz antenna), two 0.65 mm holes
   at x 20.42, z ±2.89 (the USB-C socket's pegs, by their place) and one 0.70 mm hole at
   x 8.965, z −1.27. None is a mounting hole for the board, and the large ones lie under the
   bracket. The drawing prints Ø1.90 for the bracket holes; the model's are 2.80 mm. Not drawn.
@@ -195,7 +195,7 @@ model or a dimension printed on Heltec's drawing.
 
 ## Conflicts between sources not shown on the page
 
-The page shows fourteen. Also in `research.json`, not shown:
+The page shows fifteen. Also in `research.json`, not shown:
 
 - Frequency of the high-power build: the datasheet's Table 1.5 says 868 to 928 MHz; its
   Table 3.5.1 and the product page say 863 to 928 MHz. The page says 863 to 928 MHz.
@@ -227,4 +227,42 @@ the code, and shows the conflict.
   name it.
 - GPIO15 to GPIO20 are tagged Analog in with `limited` (ADC2, shared with Wi-Fi).
 - `secondPass` in `research.json` is the builder's own scripted recheck, not the independent
-  second reader of recipe section 7; an independent reading has not been run on this board.
+  second reader of recipe section 7. The independent reading is recorded below.
+
+## Second reading (recipe section 7)
+
+Done on 2026-12-04 by a reader who had not seen the build, from fresh downloads of every
+source in `sources` (the 3D model's download matched the builder's copy byte for byte). Every
+header pin was checked against the V4.3 schematic's JP4, JP5, P4 and P5 symbols, the V4.3.1
+datasheet's Tables 2.2.1 to 2.2.3, both pin pictures and the core's `pins_arduino.h`; the
+mirror check and the header holes were rerun on the 3D model. What changed:
+
+- **GPIO42.** Its warning said it reaches the GNSS reset contact through 499 Ω. The schematic's
+  vector lines run chip pin 48 (MTMS, GPIO42) straight to RST_GPS; R45 499R sits on chip pin 49
+  (U0TXD, GPIO43), between the chip and the TX pin. Warning corrected, the TX pin's note now
+  names the resistor; research F112 corrected and F161 added.
+- **GPIO1.** Its function was `VBAT_Read1`; the 1 is the datasheet table's superscript
+  footnote mark. Now `VBAT_Read`.
+- **Watch-out title.** "Three pins are read at reset" was not true of the ESP32-S3, which also
+  latches GPIO3 at reset. Now "Three pins set how it starts"; the text was already right.
+- **GNSS contacts.** The conflict named the pictures' labels for contacts 6 and 7 in reverse
+  order. Counting from the reset contact, the pin map gives 3V3 and GPIO34, the datasheet's
+  figure 5V and GPIO37. The socket's text no longer says both pictures disagree on both
+  contacts.
+- **Low-power build.** The datasheet's HTIT-WB32LAF-N row lists 433, 470 to 510 and 863 to
+  928 MHz, so the conflict and `modelNote` no longer call it a build for 433 and 470 to 510 MHz
+  only.
+- **2.4 GHz socket.** "Not connected as sold" is true of the screen version only; Heltec's FAQ
+  says the screenless version uses the socket by default (F163).
+- **Smaller wording:** the drawing conflict now says what the drawing shows rather than naming
+  its revision; the GPIO19 conflict names the datasheet's pin figure beside the pin map; the
+  USB part says `Serial` uses USB once USB CDC On Boot is enabled, matching the watch-out; the
+  features line on buttons and LEDs also cites the datasheet, where the names PRG and RST come
+  from.
+- **Added:** a "Charge LED colour" conflict (schematic red, datasheet picture orange, F162).
+
+Confirmed as written, among the points flagged for a hard look: Vext polarity (P-channel Q2,
+R8 100 kΩ pull-up, sketch drives `Vext` low); GPIO2, GPIO5, GPIO7 and DIO2 on V4.3 against
+GPIO2, GPIO46, GPIO7 and DIO2 on V4.2; GPIO26 as the in-package PSRAM select; the battery,
+solar and GNSS socket contacts; every supply range and the 540 mA charge current; the LED on
+GPIO35; the R8's moved pins.
