@@ -27,8 +27,9 @@ The Basys 3 has a research map (its entry in `research/scouting/strong-makers-b.
   part's facts list its FPGA balls from the master constraint file.
 - **Geometry (changed 2026-12-22):** Digilent publishes a "dimensions" zip for each board, with a
   DXF (board edge and every drilled hole, in mm) and a vector PDF (every part's outline, both
-  faces). Scripts opened all four zips on 2026-12-22, but the site refused a second reader later the
-  same day (403): keep the first copy in scratch and do not fetch it again. Positions come from these two files through
+  faces). All four zips opened on 2026-12-22. The site then refused every request from us (403), most
+  likely because we sent too many at once: ask for one file at a time, never guess file names, keep the
+  first copy in scratch, and stop at the first 403. Positions come from these two files through
   `tools/positions/pdfmech.py` and `dxf.py`; see Geometry. A photo is only for telling which
   outline is which part, which face it is on, and what the board prints.
 - **Top of the flat drawing:** the pin rows must run along `x` (README section 2). Basys 3 and
