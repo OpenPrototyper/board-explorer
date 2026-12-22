@@ -75,8 +75,7 @@ Pin positions are the drilled pads in the DXF (F126).
 | JC | (0.01, −50.79) | x, +1 | `rowStep` −1, toward the right edge |
 | J6 | (−17.74, 41.93) | z, −1 | single row |
 
-The two rows of each Pmod are 2.50 mm apart in the DXF. They are drawn 2.54 mm apart (0.04 mm off),
-because `rowPitch` would also change the spacing of the holes in the front of the 3D socket.
+The two rows of each Pmod are 2.50 mm apart in the DXF, so `rowPitch` is 2.5.
 
 Pmod pin 1 is the square pad, at the lower end of JA and JXADC and the upper end of JB and JC
 (F57, and seen again on the bottom photo). Pins 1 to 6 are the footprint row farther from the
