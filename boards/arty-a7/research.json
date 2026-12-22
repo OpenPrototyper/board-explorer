@@ -1,0 +1,1087 @@
+{
+  "board": "arty-a7",
+  "checkedOn": "2026-12-22",
+  "about": "Digilent Arty A7-100T FPGA board (SKU 410-319-1, AMD Artix 7 XC7A100T-1CSG324C), modelled as Rev E from the Rev E.2 schematic Digilent's shop page links. Pins come from Digilent's constraint file and schematic, positions from Digilent's mechanical drawing, and the names of the parts in it from the photo in the reference manual.",
+  "sources": {
+    "shop-page": {
+      "label": "Arty A7-100T shop page",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/",
+      "kind": "product-page",
+      "covers": "Which variant is sold (100T) and that the 35T is retired; FPGA resources; memory sizes; feature list; which flash parts are fitted; which schematic Digilent links today.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: HTML saved, 214,066 bytes, and read from that copy. Later the same day digilent.com answered 403 to every request from this machine, so the link was not opened a second time."
+    },
+    "reference-manual": {
+      "label": "Arty A7 Reference Manual (Digilent, printed July 31, 2019; copy hosted by TestEquity)",
+      "publisher": "Digilent",
+      "url": "https://assets.testequity.com/te1/Documents/pdf/digilent/Digilent_Arty_A7_Reference_Manual.pdf",
+      "kind": "user-guide",
+      "covers": "Power, programming, memory, Ethernet, clock, USB serial, buttons, LEDs, Pmod types and pins, shield pins with their voltage table, analog inputs; page 11 has a straight-on photo of the board with numbered callouts.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: HTTP 200, 5,553,981 bytes, 28 pages. It is Digilent's own web manual printed to PDF, kept by the distributor TestEquity. Digilent's web manual and its own PDF answer 403 to scripts and were not read, so a newer text may exist. Page numbers are PDF pages."
+    },
+    "schematic": {
+      "label": "Arty A7 schematic, Rev E.2 (public)",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/programmable-logic/arty-a7/arty-a7-e2-sch.pdf",
+      "kind": "schematic",
+      "covers": "Every connector pin, FPGA pin and series resistor; bank supplies; analog input circuits; regulators; part numbers; which parts are not fitted.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: PDF saved, 3,767,567 bytes, 12 sheets, dated 1/25/2022, Doc# 500-319, 'Copyright 2022', and read from that copy. Later the same day digilent.com answered 403 to every request from this machine. Sheet 10 (USB PROG/UART) is published blank."
+    },
+    "master-xdc": {
+      "label": "Arty-A7-100-Master.xdc (digilent-xdc repository)",
+      "publisher": "Digilent",
+      "url": "https://github.com/Digilent/digilent-xdc/blob/master/Arty-A7-100-Master.xdc",
+      "kind": "code",
+      "covers": "FPGA pin, signal standard and port name of every signal except the DDR3L memory.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: 21,223 bytes. MIT licence, Copyright (c) 2017 Digilent. First line: 'for the Arty A7-100 Rev. D and Rev. E'."
+    },
+    "vivado-board-files": {
+      "label": "Vivado board files for arty-a7-100, revision E.0 (vivado-boards repository)",
+      "publisher": "Digilent",
+      "url": "https://github.com/Digilent/vivado-boards/tree/master/new/board_files/arty-a7-100/E.0",
+      "kind": "code",
+      "covers": "The FPGA's part name in Vivado; pins of the Pmod ports, shield pins IO0 to IO41, A0 to A5, SPI, I2C and its pull-ups, and the flash clock.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22 at commit d8d43ed9f3f7e367ee3de82782ed601d88305677: folders 1.0 and 1.1, each with board.xml, part0_pins.xml and preset.xml. MIT licence, 2021."
+    },
+    "mechanical-drawing": {
+      "label": "Arty A7 dimensions: mechanical drawing (PDF) and DXF, in a zip, dated September 2020",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/arty-a7/arty_a7.zip",
+      "kind": "dimensions",
+      "covers": "Board outline and every drilled pad (Arty_A7_DXF.DXF, millimetres); outline of every part on both faces (Mechanical_Arty_A7.pdf, vector).",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: zip saved, 870,125 bytes, and read from that copy. Later the same day digilent.com answered 403 to every request from this machine. No licence stated; read and linked, not copied. No board revision named."
+    },
+    "artix7-datasheet": {
+      "label": "Artix 7 FPGAs Data Sheet: DC and AC Switching Characteristics (DS181) v1.27.1",
+      "publisher": "AMD",
+      "url": "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet",
+      "kind": "datasheet",
+      "covers": "FPGA absolute maximum and recommended voltages, clamp-diode current, LVCMOS33 levels and drive strengths, junction temperature, XADC input ranges.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: PDF, 2,010,373 bytes, 64 pages, header 'DS181 (v1.27.1) July 3, 2024'. No open licence."
+    },
+    "xadc-guide": {
+      "label": "7 Series FPGAs and Zynq-7000 SoC XADC Dual 12-Bit 1 MSPS Analog-to-Digital Converter User Guide (UG480) v1.11",
+      "publisher": "AMD (Xilinx)",
+      "url": "https://docs.amd.com/v/u/en-US/ug480_7Series_XADC",
+      "kind": "reference",
+      "covers": "Input range of an analog pair in unipolar mode; the external 1.25 V reference.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: PDF, 2,076,696 bytes, 82 pages. No open licence."
+    },
+    "config-guide": {
+      "label": "7 Series FPGAs Configuration User Guide (UG470) v1.17",
+      "publisher": "AMD (Xilinx)",
+      "url": "https://docs.amd.com/v/u/en-US/ug470_7Series_Config",
+      "kind": "reference",
+      "covers": "What the PUDC_B pin does; the state of the pins until a design has loaded; the size of an XC7A100T bitstream.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: PDF, 3,921,767 bytes, 174 pages. No open licence."
+    },
+    "photo-bottom": {
+      "label": "Arty bottom view product photo (Rev C, older)",
+      "publisher": "Digilent",
+      "url": "https://cdn11.bigcommerce.com/s-7gavg/images/stencil/original/products/471/2729/Arty_bottom_600__80385.1670977989.png",
+      "kind": "other",
+      "covers": "That the oscillator IC2 is on the underside; the four rubber feet; the older revision's layout.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: HTTP 200, PNG 600 x 600, 138,034 bytes. The silk says 'REV C'. No licence stated; linked, not copied."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The board sold today is the Arty A7-100T, SKU 410-319-1.",
+      "value": "SKU 410-319-1",
+      "source": "shop-page",
+      "locator": "Product heading",
+      "quote": "410-319-1"
+    },
+    {
+      "id": "F2",
+      "claim": "The Arty A7-35T is retired.",
+      "value": "35T no longer made",
+      "source": "shop-page",
+      "locator": "Product description",
+      "quote": "The Arty A7-35T variant is no longer in production and is retired."
+    },
+    {
+      "id": "F3",
+      "claim": "The 100T carries the XC7A100TCSG324-1; the 35T carried the XC7A35TICSG324-1L.",
+      "value": "XC7A100TCSG324-1",
+      "source": "shop-page",
+      "locator": "Product description",
+      "quote": "The Arty A7-35T features the XC7A35TICSG324-1L, and the Arty A7-100T features the larger XC7A100TCSG324-1."
+    },
+    {
+      "id": "F4",
+      "claim": "The FPGA is the only difference between the two variants.",
+      "value": "Same board, different FPGA",
+      "source": "reference-manual",
+      "locator": "Page 12, Purchasing Options",
+      "quote": "The only difference between the Arty A7-35 and Arty A7-100 are the capabilities of the Artix-7 part."
+    },
+    {
+      "id": "F5",
+      "claim": "The manual calls the board formerly the Arty.",
+      "value": "Alias: Arty",
+      "source": "reference-manual",
+      "locator": "Page 1",
+      "quote": "The Arty A7, formerly known as the Arty, is a ready-to-use development platform"
+    },
+    {
+      "id": "F6",
+      "claim": "The schematic is Rev E.2, dated 1/25/2022, 12 sheets.",
+      "value": "E.2, 1/25/2022, Doc# 500-319",
+      "source": "schematic",
+      "locator": "Title block, every sheet",
+      "quote": "E.2 | 1/25/2022 | 500-319"
+    },
+    {
+      "id": "F7",
+      "claim": "The shop page links that schematic as the board's schematic.",
+      "value": "arty-a7-e2-sch.pdf",
+      "source": "shop-page",
+      "locator": "Quick links, Schematic",
+      "quote": "https://digilent.com/reference/_media/programmable-logic/arty-a7/arty-a7-e2-sch.pdf"
+    },
+    {
+      "id": "F8",
+      "claim": "The constraint file is for Rev. D and Rev. E.",
+      "value": "Rev. D and Rev. E",
+      "source": "master-xdc",
+      "locator": "Line 1",
+      "quote": "## This file is a general .xdc for the Arty A7-100 Rev. D and Rev. E"
+    },
+    {
+      "id": "F9",
+      "claim": "The Vivado board files are for revision E.0 and name the part xc7a100tcsg324-1.",
+      "value": "E.0; xc7a100tcsg324-1",
+      "source": "vivado-board-files",
+      "locator": "board.xml, revision and part_name",
+      "quote": "E.0 | xc7a100tcsg324-1"
+    },
+    {
+      "id": "F10",
+      "claim": "The free edition of Vivado supports both variants.",
+      "value": "WebPACK edition",
+      "source": "shop-page",
+      "locator": "Product description",
+      "quote": "Both variants of the Arty A7 are supported by the free WebPACK edition"
+    },
+    {
+      "id": "F11",
+      "claim": "The FPGA has 101,440 logic cells, 240 DSP slices and 4,860 Kbits of block RAM.",
+      "value": "101,440; 240; 4,860 Kbits",
+      "source": "shop-page",
+      "locator": "Comparison table, column Arty A7-100T",
+      "quote": "101,440 | 240 | 4,860"
+    },
+    {
+      "id": "F12",
+      "claim": "The FPGA has an on-chip analog converter.",
+      "value": "XADC",
+      "source": "shop-page",
+      "locator": "Feature list",
+      "quote": "On-chip analog-to-digital converter (XADC)"
+    },
+    {
+      "id": "F13",
+      "claim": "The schematic's part number for the FPGA.",
+      "value": "XC7A100T-1CSG324C",
+      "source": "schematic",
+      "locator": "Sheet 5, under IC1",
+      "quote": "XC7A100T-1CSG324C"
+    },
+    {
+      "id": "F14",
+      "claim": "The design is lost at power-off or when PROG is pressed.",
+      "value": "Volatile configuration",
+      "source": "reference-manual",
+      "locator": "Page 17",
+      "quote": "it remains valid until it is erased by removing board power, by pressing the reset button attached to the PROG input, or by writing a new configuration file using the JTAG port"
+    },
+    {
+      "id": "F15",
+      "claim": "After PROG the FPGA loads again from the source the jumper selects.",
+      "value": "PROG clears, then reloads",
+      "source": "reference-manual",
+      "locator": "Page 17",
+      "quote": "Pressing the \"PROG\" button at any time will reset the configuration memory in the FPGA. After being reset, the FPGA will immediately attempt to reprogram itself from whatever method has been selected by the programming mode jumpers."
+    },
+    {
+      "id": "F16",
+      "claim": "The board was designed for the MicroBlaze processor.",
+      "value": "MicroBlaze",
+      "source": "reference-manual",
+      "locator": "Page 1",
+      "quote": "It was designed specifically for use as a MicroBlaze Soft Processing System."
+    },
+    {
+      "id": "F17",
+      "claim": "MicroBlaze is a 32-bit processor built inside the FPGA, programmed in C, and is optional.",
+      "value": "32-bit soft processor",
+      "source": "reference-manual",
+      "locator": "Page 13",
+      "quote": "MicroBlaze is a 32-bit RISC soft processor core, designed specifically to be used in Xilinx FPGAs. ... Programs are written in C ... it can also be programmed with a Register-Transfer Level (RTL) circuit description like any other FPGA development platform"
+    },
+    {
+      "id": "F18",
+      "claim": "Banks 0, 14, 15, 16 and 35 run from 3.3 V; bank 34, used only for the memory, from DDRVCC (1.35 V).",
+      "value": "VCCO 3.3 V on every bank with a connector pin",
+      "source": "schematic",
+      "locator": "Sheet 7, FPGA power",
+      "quote": "VCC3V3 | DDRVCC"
+    },
+    {
+      "id": "F19",
+      "claim": "Every line in the constraint file uses LVCMOS33 for the Pmod and shield pins.",
+      "value": "LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Pmod and ChipKit sections",
+      "quote": "#set_property -dict { PACKAGE_PIN V15 IOSTANDARD LVCMOS33 } [get_ports { ck_io0 }]"
+    },
+    {
+      "id": "F20",
+      "claim": "PUDC_B is held high: R169 (1 kΩ) to 3.3 V is fitted and R171 to ground is not.",
+      "value": "PUDC_B high, so no pull-ups before configuration",
+      "source": "schematic",
+      "locator": "Sheet 6, configuration",
+      "quote": "R169 | R171 | No Load"
+    },
+    {
+      "id": "F21",
+      "claim": "With PUDC_B high the FPGA's pull-ups are off during configuration.",
+      "value": "Pins float",
+      "source": "config-guide",
+      "locator": "Table 2-4, row PUDC_B, page 22",
+      "quote": "When PUDC_B is High, internal pull-up resistors are disabled on each SelectIO pin."
+    },
+    {
+      "id": "F22",
+      "claim": "While the configuration memory is cleared the I/Os are high impedance.",
+      "value": "High-Z",
+      "source": "config-guide",
+      "locator": "Chapter 5, Clear Configuration Memory, page 81",
+      "quote": "the I/Os are placed in a High-Z state through the use of the global three-state (GTS) and will have an internal pull-up if PUDC_B is low"
+    },
+    {
+      "id": "F23",
+      "claim": "By default the pins become active one step after DONE is released.",
+      "value": "Phase 4 DONE, phase 5 I/O",
+      "source": "config-guide",
+      "locator": "Table 5-11, page 85",
+      "quote": "4 Release DONE pin | 5 Negate GTS, activating I/O"
+    },
+    {
+      "id": "F24",
+      "claim": "A design for the XC7A100T is 30,606,304 bits.",
+      "value": "30,606,304 bits = 3,825,788 bytes",
+      "source": "config-guide",
+      "locator": "Table 1-1, page 10",
+      "quote": "7A100T 30,606,304"
+    },
+    {
+      "id": "F25",
+      "claim": "The board runs from 5 V, from USB port J10, or from 7 to 15 V on jack J13 or pin 8 of J7.",
+      "value": "USB, J13 or J7 pin 8",
+      "source": "reference-manual",
+      "locator": "Page 13",
+      "quote": "The Arty A7 requires a 5 volt power source to operate. This power source can come from the Digilent USB-JTAG port (J10) or it can be derived from a 7 to 15 Volt DC power supply that's connected to the Power Jack (J13) or Pin 8 of Header J7."
+    },
+    {
+      "id": "F26",
+      "claim": "Digilent gives no number for the USB port.",
+      "value": "Enough for the vast majority of designs",
+      "source": "reference-manual",
+      "locator": "Page 14",
+      "quote": "The USB port can deliver enough power for the vast majority of designs."
+    },
+    {
+      "id": "F27",
+      "claim": "The external supply: centre positive, 2.1 or 2.5 mm, 7 to 15 V, at least 1 A, ideally 12 V at 3 A.",
+      "value": "7 to 15 V, 1 A minimum, 12 V 3 A ideal",
+      "source": "reference-manual",
+      "locator": "Page 14",
+      "quote": "The supply must use a coaxial, center-positive 2.1mm (or 2.5mm) internal-diameter plug, and provide a voltage of 7 to 15 Volts DC. The supply should provide a minimum current of 1 amp. Ideally, the supply should be capable of providing 36 Watts of power (12 Volts DC, 3 amps)."
+    },
+    {
+      "id": "F28",
+      "claim": "A battery goes on J7 pins 8 (VIN) and 7 (GND), 7 to 15 V, never together with a supply in J13.",
+      "value": "Not both at once",
+      "source": "reference-manual",
+      "locator": "Page 14",
+      "quote": "The battery must provide a voltage between 7 and 15 volts DC, and should NOT be installed while there is a supply connected to Power Jack J13."
+    },
+    {
+      "id": "F29",
+      "claim": "With a supply in the jack the board uses it, whatever is on USB.",
+      "value": "Jack wins over USB",
+      "source": "reference-manual",
+      "locator": "Page 14",
+      "quote": "If an external supply is connected to Power Jack J13, it will be used as the input source regardless of whether or not anything is plugged into the USB port (J10)."
+    },
+    {
+      "id": "F30",
+      "claim": "Pulling the jack while USB is connected causes a brown-out.",
+      "value": "Power dips for a moment",
+      "source": "reference-manual",
+      "locator": "Page 14",
+      "quote": "then the 5V power source will switch over to USB power, and a brown-out"
+    },
+    {
+      "id": "F31",
+      "claim": "VIN is in parallel with the power jack.",
+      "value": "Same net, VU",
+      "source": "reference-manual",
+      "locator": "Page 25, table",
+      "quote": "Connected in parallel with the external power supply connector (J13)."
+    },
+    {
+      "id": "F32",
+      "claim": "The 5 V regulator for the jack and VIN is IC12.",
+      "value": "IC12",
+      "source": "reference-manual",
+      "locator": "Page 14",
+      "quote": "the on-board Monolithic Power Systems 5V regulator (IC12) provides the 5V source"
+    },
+    {
+      "id": "F33",
+      "claim": "IC12 is an MP8756GD with coil L5, SRP7028A-1R8M; the input is marked 7 to 15 V.",
+      "value": "MP8756GD, SRP7028A-1R8M",
+      "source": "schematic",
+      "locator": "Sheet 12, power",
+      "quote": "MP8756GD | SRP7028A-1R8M | Input Voltage 7-15V."
+    },
+    {
+      "id": "F34",
+      "claim": "Table 3.1: 5 V 1.0 A, or 5.0 A with the jack; 3.3 V 2.0 A; core 2.5 A; 1.8 V 1.5 A; 1.35 V 2.5 A; 1.25 V reference 25 mA. The core runs at 1.0 V on the 100T.",
+      "value": "See claim",
+      "source": "reference-manual",
+      "locator": "Page 15, Table 3.1",
+      "quote": "NCP380 1.0A (5.0A) | DA9062 2.0A | 0.95V (1.0V) | DA9062 2.5A | DA9062 1.5A | REF3012 25mA | With external power provided via Power Jack J13 Arty A7-100 variant value in parentheses"
+    },
+    {
+      "id": "F35",
+      "claim": "The main regulator is a DA9062-00AM; the sheet marks its outputs 2.5 A, 2.5 A, 2 A and 1.5 A.",
+      "value": "IC11",
+      "source": "schematic",
+      "locator": "Sheet 11, power regulation",
+      "quote": "DA9062-00AM | 2.5A | 2A | 1.5A"
+    },
+    {
+      "id": "F36",
+      "claim": "The analog converter can measure the input voltage (divided by 16), the 5 V supply and its current, and the core's current.",
+      "value": "XADC channels 2, 1, 9 and 10",
+      "source": "reference-manual",
+      "locator": "Pages 15 and 16",
+      "quote": "The unregulated input voltage, VU, is divided by 16 and then fed into Auxiliary Channel 2 ... fed into Auxiliary Channel 10 ... fed into Auxiliary Channel 1 on the XADC ... fed into Auxiliary Channel 9"
+    },
+    {
+      "id": "F37",
+      "claim": "LD11 shows that the board has power and its supplies work.",
+      "value": "LD11",
+      "source": "reference-manual",
+      "locator": "Page 14",
+      "quote": "indicates that the board is receiving power and that the onboard supplies are functioning as expected"
+    },
+    {
+      "id": "F38",
+      "claim": "JP1 selects whether the FPGA loads from the flash at power-on.",
+      "value": "JP1",
+      "source": "reference-manual",
+      "locator": "Page 17",
+      "quote": "An on-board \"mode\" jumper (JP1) selects whether the FPGA will be programmed by the Quad-SPI flash on power up."
+    },
+    {
+      "id": "F39",
+      "claim": "USB programming works whether JP1 is fitted or not; leaving it off stops loading from flash.",
+      "value": "JTAG always works",
+      "source": "reference-manual",
+      "locator": "Page 17",
+      "quote": "regardless of whether the mode jumper (JP1) is set. ... Not setting the mode jumper (seen in Figure 4.1) is useful to prevent the FPGA from being configured from Quad-SPI Flash until a JTAG programming occurs."
+    },
+    {
+      "id": "F40",
+      "claim": "The manual attaches an external JTAG programmer to J8.",
+      "value": "J8",
+      "source": "reference-manual",
+      "locator": "Page 17",
+      "quote": "an external JTAG programmer, such as the Digilent JTAG-HS2, attached to port J8"
+    },
+    {
+      "id": "F41",
+      "claim": "The schematic marks J8 as not fitted.",
+      "value": "J8 No Load",
+      "source": "schematic",
+      "locator": "Sheet 6",
+      "quote": "J8 | No Load"
+    },
+    {
+      "id": "F42",
+      "claim": "The memory is 256 MB of DDR3L on a 16-bit bus, part MT41K128M16JT-125, at 667 Mbit/s and 1.35 V.",
+      "value": "256 MB, 16-bit, 667 Mbps",
+      "source": "reference-manual",
+      "locator": "Page 18 and its Table 2",
+      "quote": "a 256MB DDR3L SDRAM and a 128Mb (16MB) non-volatile serial Flash device ... 3000ps (667Mbps data rate) ... MT41K128M16JT-125 ... 1.35V"
+    },
+    {
+      "id": "F43",
+      "claim": "Vivado's MIG wizard builds the memory controller and needs the pins entered; Digilent offers a project file.",
+      "value": "MIG Project download",
+      "source": "reference-manual",
+      "locator": "Page 18",
+      "quote": "The easiest way to accomplish this on the Arty A7 is to use the Xilinx 7-series memory interface solutions core generated by the MIG (Memory Interface Generator) Wizard. ... The MIG Wizard will require the fixed pin-out of the memory signals to be entered and validated before generating the IP core. ... It is included in the \"MIG Project\" design resource download."
+    },
+    {
+      "id": "F44",
+      "claim": "The schematic's memory part.",
+      "value": "MT41K128M16JT-125:K",
+      "source": "schematic",
+      "locator": "Sheet 9, IC7",
+      "quote": "MT41K128M16JT-125:K"
+    },
+    {
+      "id": "F45",
+      "claim": "The shop page states the memory speed as 333 MHz, 667 MT/s.",
+      "value": "667 MT/s",
+      "source": "shop-page",
+      "locator": "Feature list",
+      "quote": "256MB DDR3L with a 16-bit bus @ 333 MHz (667 MT/s)"
+    },
+    {
+      "id": "F46",
+      "claim": "Boards carry an S25FL127S or an S25FL128S flash.",
+      "value": "Either part",
+      "source": "shop-page",
+      "locator": "Product description",
+      "quote": "either the S25FL127S or S25FL128S Flash Memory may be loaded on your board. These parts are not functionally equivalent, but flash programming through Vivado and the QSPI boot mode are not affected."
+    },
+    {
+      "id": "F47",
+      "claim": "The schematic fits the flash S25FL128SAGMFI00 as IC4.",
+      "value": "S25FL128SAGMFI00",
+      "source": "schematic",
+      "locator": "Sheet 6, SPI flash",
+      "quote": "S25FL128SAGMFI00"
+    },
+    {
+      "id": "F48",
+      "claim": "The manual names the flash S25FL128SAGMF100.",
+      "value": "S25FL128SAGMF100",
+      "source": "reference-manual",
+      "locator": "Page 19",
+      "quote": "Spansion part number S25FL128SAGMF100"
+    },
+    {
+      "id": "F49",
+      "claim": "The flash clock also reaches an ordinary pin, so STARTUPE2 is not needed.",
+      "value": "No STARTUPE2",
+      "source": "reference-manual",
+      "locator": "Page 19",
+      "quote": "on the Arty A7 the SCK signal is routed to an additional general purpose pin that can be accessed after configuration ... without having to instantiate the special FPGA primitive called STARTUPE2"
+    },
+    {
+      "id": "F50",
+      "claim": "That ordinary pin is L16.",
+      "value": "L16",
+      "source": "vivado-board-files",
+      "locator": "part0_pins.xml, qspi_sclk_i",
+      "quote": "qspi_sclk_i | L16"
+    },
+    {
+      "id": "F51",
+      "claim": "The rest of the flash is free for user data.",
+      "value": "User data",
+      "source": "reference-manual",
+      "locator": "Page 19",
+      "quote": "available for user data"
+    },
+    {
+      "id": "F52",
+      "claim": "Ethernet is a TI DP83848J, 10/100 Mb/s, over MII, address 00001.",
+      "value": "DP83848J, MII, address 1",
+      "source": "reference-manual",
+      "locator": "Page 19",
+      "quote": "The Arty A7 includes a Texas Instruments 10/100 Ethernet PHY (TI part number DP83848J) paired with an RJ-45 Ethernet jack ... The TI PHY uses the MII interface and supports 10/100 Mb/s. ... PHY address=00001"
+    },
+    {
+      "id": "F53",
+      "claim": "The design must generate a 25 MHz clock for the Ethernet chip.",
+      "value": "ETH_REF_CLK, 25 MHz",
+      "source": "reference-manual",
+      "locator": "Page 19",
+      "quote": "clock needs to be generated for the X1 pin of the external PHY, labeled ETH_REF_CLK in the Arty A7 schematic"
+    },
+    {
+      "id": "F54",
+      "claim": "Two LEDs in the socket show link and activity; one lit is normal.",
+      "value": "J9 LEDs",
+      "source": "reference-manual",
+      "locator": "Page 19",
+      "quote": "Two LEDs found in the Ethernet connector (J9) are connected to the PHY to provide link status and data activity feedback. ... to be illuminated and one to be off, even when not using the Ethernet PHY"
+    },
+    {
+      "id": "F55",
+      "claim": "The board carries a MAC address sticker.",
+      "value": "Callout 4",
+      "source": "reference-manual",
+      "locator": "Page 12, callout table (photo on page 11)",
+      "quote": "4 MAC address sticker"
+    },
+    {
+      "id": "F56",
+      "claim": "The clock is 100 MHz on pin E3.",
+      "value": "E3",
+      "source": "reference-manual",
+      "locator": "Page 20",
+      "quote": "crystal oscillator connected to pin E3"
+    },
+    {
+      "id": "F57",
+      "claim": "The oscillator's part number.",
+      "value": "ASEM1-100.000MHZ-LC-T",
+      "source": "schematic",
+      "locator": "Sheet 5, IC2",
+      "quote": "ASEM1-100.000MHZ-LC-T"
+    },
+    {
+      "id": "F58",
+      "claim": "The constraint file calls the clock CLK100MHZ on E3 with a 10 ns period.",
+      "value": "CLK100MHZ",
+      "source": "master-xdc",
+      "locator": "Clock signal section",
+      "quote": "PACKAGE_PIN E3 IOSTANDARD LVCMOS33 } [get_ports { CLK100MHZ }] | -period 10.00"
+    },
+    {
+      "id": "F59",
+      "claim": "The USB serial port uses FPGA pins A9 and D10; LD10 is transmit, LD9 receive; directions are from the PC's side.",
+      "value": "A9, D10; LD10, LD9",
+      "source": "reference-manual",
+      "locator": "Page 20",
+      "quote": "serial data traffic on the A9 and D10 FPGA pins ... (LD10) and the receive LED () (LD9). Signal names that imply direction are from the point-of-view of the DTE (Data Terminal Equipment), in this case the PC."
+    },
+    {
+      "id": "F60",
+      "claim": "In the constraint file D10 is uart_rxd_out and A9 is uart_txd_in.",
+      "value": "D10, A9",
+      "source": "master-xdc",
+      "locator": "USB-UART Interface section",
+      "quote": "PACKAGE_PIN D10 IOSTANDARD LVCMOS33 } [get_ports { uart_rxd_out }] | PACKAGE_PIN A9 IOSTANDARD LVCMOS33 } [get_ports { uart_txd_in }]"
+    },
+    {
+      "id": "F61",
+      "claim": "Programming and the serial port work independently over one cable that also powers the board.",
+      "value": "One cable",
+      "source": "reference-manual",
+      "locator": "Page 20",
+      "quote": "the USB-UART and USB-JTAG functions behave entirely independent of one another. ... allows the Arty A7 to be programmed, communicated with via UART, and powered from a computer attached with a single Micro USB cable"
+    },
+    {
+      "id": "F62",
+      "claim": "With JP2 fitted, the USB chip can pull the shield reset line, as when an Arduino sketch is loaded.",
+      "value": "JP2",
+      "source": "reference-manual",
+      "locator": "Page 20",
+      "quote": "When JP2 is shorted, the FT2232HQ can trigger a Microblaze reset, mimicking the behavior of Arduino and chipKIT boards when sketches are loaded."
+    },
+    {
+      "id": "F63",
+      "claim": "Digilent publishes the USB programming sheet blank.",
+      "value": "Sheet 10 blank",
+      "source": "schematic",
+      "locator": "Sheet 10",
+      "quote": "This page intentionally left blank"
+    },
+    {
+      "id": "F64",
+      "claim": "The cable is Micro B USB.",
+      "value": "Micro B",
+      "source": "shop-page",
+      "locator": "What you need",
+      "quote": "Micro B USB cable"
+    },
+    {
+      "id": "F65",
+      "claim": "Buttons and switches reach the FPGA through series resistors; buttons are high when pressed.",
+      "value": "Active high buttons",
+      "source": "reference-manual",
+      "locator": "Page 21",
+      "quote": "The push buttons and slide switches are connected to the FPGA via series resistors to prevent damage from inadvertent short circuits ... a high output only when they are pressed. Slide switches generate constant high or low inputs depending on their position."
+    },
+    {
+      "id": "F66",
+      "claim": "RESET is high at rest and low when pressed, meant for a MicroBlaze reset, usable as a button.",
+      "value": "Active low, ck_rst",
+      "source": "reference-manual",
+      "locator": "Page 21",
+      "quote": "The red reset button labeled \"RESET\" generates a high output when at rest and a low output when pressed. The RESET button is intended to be used in Microblaze designs to reset the processor, but you can also use it as a general purpose push button."
+    },
+    {
+      "id": "F67",
+      "claim": "The four single LEDs have 330 Ω resistors and light on a high level.",
+      "value": "330 Ω, active high",
+      "source": "reference-manual",
+      "locator": "Page 21",
+      "quote": "anode-connected to the FPGA via 330-ohm resistors, so they will turn on when a logic high voltage is applied"
+    },
+    {
+      "id": "F68",
+      "claim": "RGB LEDs light when driven high; Digilent recommends PWM with at most 50 % duty.",
+      "value": "PWM, 50 % at most",
+      "source": "reference-manual",
+      "locator": "Page 22",
+      "quote": "to light up the tri-color LED (), the corresponding signals need to be driven high. ... Note: Digilent strongly recommends the use of pulse-width modulation (PWM) when driving the tri-color LEDs. ... ensuring that none of the tri-color signals are driven with more than a 50% duty cycle"
+    },
+    {
+      "id": "F69",
+      "claim": "The board has 4 switches, 4 buttons, 1 reset button, 4 LEDs and 4 RGB LEDs.",
+      "value": "4, 4, 1, 4, 4",
+      "source": "shop-page",
+      "locator": "Feature list",
+      "quote": "4 Switches | 4 Buttons | 1 Reset Button | 4 LEDs | 4 RGB LEDs"
+    },
+    {
+      "id": "F70",
+      "claim": "Port led[0] is the LED printed LD4: the schematic names its net LED4.",
+      "value": "led[0] to led[3] = LD4 to LD7",
+      "source": "master-xdc",
+      "locator": "LEDs section, Sch comments",
+      "quote": "PACKAGE_PIN H5 IOSTANDARD LVCMOS33 } [get_ports { led[0] }]; #IO_L24N_T3_35 Sch=led[4]"
+    },
+    {
+      "id": "F71",
+      "claim": "Pmod sockets have 3.3 V on pins 6 and 12, ground on 5 and 11, and 1 A on VCC and ground.",
+      "value": "1 A",
+      "source": "reference-manual",
+      "locator": "Page 22",
+      "quote": "Each 12-pin Pmod connector provides two 3.3V VCC () signals (pins 6 and 12), two Ground signals (pins 5 and 11), and eight logic signals ... pins can deliver up to 1A of current"
+    },
+    {
+      "id": "F72",
+      "claim": "JA and JD are standard, JB and JC high-speed; the FPGA pins of each.",
+      "value": "See quote",
+      "source": "reference-manual",
+      "locator": "Page 22, table",
+      "quote": "Pmod Type Standard High-Speed High-Speed Standard Pin 1 G13 E15 U12 D4 Pin 2 B11 E16 V12 D3 Pin 3 A11 D15 V10 F4 Pin 4 D12 C15 V11 F3 Pin 7 D13 J17 U14 E2 Pin 8 B18 J18 V14 D2 Pin 9 A18 K15 T13 H2 Pin 10 K16 J15 U13 G2"
+    },
+    {
+      "id": "F73",
+      "claim": "Standard Pmods have 200 Ω series resistors.",
+      "value": "JA, JD: 200 Ω",
+      "source": "reference-manual",
+      "locator": "Page 23",
+      "quote": "The standard Pmod connectors are connected to the FPGA via 200 Ohm series resistors."
+    },
+    {
+      "id": "F74",
+      "claim": "High-speed Pmods have 0 Ω links and no protection; pairs are 1-2, 3-4, 7-8, 9-10; single signals may disturb each other.",
+      "value": "JB, JC: 0 Ω",
+      "source": "reference-manual",
+      "locator": "Page 23",
+      "quote": "the Arty A7 ships with these loaded as 0-Ohm shunts. With the series resistors shunted, these Pmods offer no protection against short circuits ... pins 1 and 2, pins 3 and 4, pins 7 and 8, and pins 9 and 10 ... If used as single-ended, coupled pairs may have significant crosstalk."
+    },
+    {
+      "id": "F75",
+      "claim": "Constraint file, Pmod JA: eight ports with their FPGA pins and schematic names.",
+      "value": "ja[0] G13 = ja[1]; ja[1] B11 = ja[2]; ja[2] A11 = ja[3]; ja[3] D12 = ja[4]; ja[4] D13 = ja[7]; ja[5] B18 = ja[8]; ja[6] A18 = ja[9]; ja[7] K16 = ja[10]",
+      "source": "master-xdc",
+      "locator": "Pmod Header JA section",
+      "quote": "#set_property -dict { PACKAGE_PIN G13 IOSTANDARD LVCMOS33 } [get_ports { ja[0] }]; #IO_0_15 Sch=ja[1] | #set_property -dict { PACKAGE_PIN B11 IOSTANDARD LVCMOS33 } [get_ports { ja[1] }]; #IO_L4P_T0_15 Sch=ja[2] | #set_property -dict { PACKAGE_PIN A11 IOSTANDARD LVCMOS33 } [get_ports { ja[2] }]; #IO_L4N_T0_15 Sch=ja[3] | #set_property -dict { PACKAGE_PIN D12 IOSTANDARD LVCMOS33 } [get_ports { ja[3] }]; #IO_L6P_T0_15 Sch=ja[4] | #set_property -dict { PACKAGE_PIN D13 IOSTANDARD LVCMOS33 } [get_ports { ja[4] }]; #IO_L6N_T0_VREF_15 Sch=ja[7] | #set_property -dict { PACKAGE_PIN B18 IOSTANDARD LVCMOS33 } [get_ports { ja[5] }]; #IO_L10P_T1_AD11P_15 Sch=ja[8] | #set_property -dict { PACKAGE_PIN A18 IOSTANDARD LVCMOS33 } [get_ports { ja[6] }]; #IO_L10N_T1_AD11N_15 Sch=ja[9] | #set_property -dict { PACKAGE_PIN K16 IOSTANDARD LVCMOS33 } [get_ports { ja[7] }]; #IO_25_15 Sch=ja[10]"
+    },
+    {
+      "id": "F76",
+      "claim": "Constraint file, Pmod JB: eight ports with their FPGA pins and schematic names.",
+      "value": "jb[0] E15 = jb_p[1]; jb[1] E16 = jb_n[1]; jb[2] D15 = jb_p[2]; jb[3] C15 = jb_n[2]; jb[4] J17 = jb_p[3]; jb[5] J18 = jb_n[3]; jb[6] K15 = jb_p[4]; jb[7] J15 = jb_n[4]",
+      "source": "master-xdc",
+      "locator": "Pmod Header JB section",
+      "quote": "#set_property -dict { PACKAGE_PIN E15 IOSTANDARD LVCMOS33 } [get_ports { jb[0] }]; #IO_L11P_T1_SRCC_15 Sch=jb_p[1] | #set_property -dict { PACKAGE_PIN E16 IOSTANDARD LVCMOS33 } [get_ports { jb[1] }]; #IO_L11N_T1_SRCC_15 Sch=jb_n[1] | #set_property -dict { PACKAGE_PIN D15 IOSTANDARD LVCMOS33 } [get_ports { jb[2] }]; #IO_L12P_T1_MRCC_15 Sch=jb_p[2] | #set_property -dict { PACKAGE_PIN C15 IOSTANDARD LVCMOS33 } [get_ports { jb[3] }]; #IO_L12N_T1_MRCC_15 Sch=jb_n[2] | #set_property -dict { PACKAGE_PIN J17 IOSTANDARD LVCMOS33 } [get_ports { jb[4] }]; #IO_L23P_T3_FOE_B_15 Sch=jb_p[3] | #set_property -dict { PACKAGE_PIN J18 IOSTANDARD LVCMOS33 } [get_ports { jb[5] }]; #IO_L23N_T3_FWE_B_15 Sch=jb_n[3] | #set_property -dict { PACKAGE_PIN K15 IOSTANDARD LVCMOS33 } [get_ports { jb[6] }]; #IO_L24P_T3_RS1_15 Sch=jb_p[4] | #set_property -dict { PACKAGE_PIN J15 IOSTANDARD LVCMOS33 } [get_ports { jb[7] }]; #IO_L24N_T3_RS0_15 Sch=jb_n[4]"
+    },
+    {
+      "id": "F77",
+      "claim": "Constraint file, Pmod JC: eight ports with their FPGA pins and schematic names.",
+      "value": "jc[0] U12 = jc_p[1]; jc[1] V12 = jc_n[1]; jc[2] V10 = jc_p[2]; jc[3] V11 = jc_n[2]; jc[4] U14 = jc_p[3]; jc[5] V14 = jc_n[3]; jc[6] T13 = jc_p[4]; jc[7] U13 = jc_n[4]",
+      "source": "master-xdc",
+      "locator": "Pmod Header JC section",
+      "quote": "#set_property -dict { PACKAGE_PIN U12 IOSTANDARD LVCMOS33 } [get_ports { jc[0] }]; #IO_L20P_T3_A08_D24_14 Sch=jc_p[1] | #set_property -dict { PACKAGE_PIN V12 IOSTANDARD LVCMOS33 } [get_ports { jc[1] }]; #IO_L20N_T3_A07_D23_14 Sch=jc_n[1] | #set_property -dict { PACKAGE_PIN V10 IOSTANDARD LVCMOS33 } [get_ports { jc[2] }]; #IO_L21P_T3_DQS_14 Sch=jc_p[2] | #set_property -dict { PACKAGE_PIN V11 IOSTANDARD LVCMOS33 } [get_ports { jc[3] }]; #IO_L21N_T3_DQS_A06_D22_14 Sch=jc_n[2] | #set_property -dict { PACKAGE_PIN U14 IOSTANDARD LVCMOS33 } [get_ports { jc[4] }]; #IO_L22P_T3_A05_D21_14 Sch=jc_p[3] | #set_property -dict { PACKAGE_PIN V14 IOSTANDARD LVCMOS33 } [get_ports { jc[5] }]; #IO_L22N_T3_A04_D20_14 Sch=jc_n[3] | #set_property -dict { PACKAGE_PIN T13 IOSTANDARD LVCMOS33 } [get_ports { jc[6] }]; #IO_L23P_T3_A03_D19_14 Sch=jc_p[4] | #set_property -dict { PACKAGE_PIN U13 IOSTANDARD LVCMOS33 } [get_ports { jc[7] }]; #IO_L23N_T3_A02_D18_14 Sch=jc_n[4]"
+    },
+    {
+      "id": "F78",
+      "claim": "Constraint file, Pmod JD: eight ports with their FPGA pins and schematic names.",
+      "value": "jd[0] D4 = jd[1]; jd[1] D3 = jd[2]; jd[2] F4 = jd[3]; jd[3] F3 = jd[4]; jd[4] E2 = jd[7]; jd[5] D2 = jd[8]; jd[6] H2 = jd[9]; jd[7] G2 = jd[10]",
+      "source": "master-xdc",
+      "locator": "Pmod Header JD section",
+      "quote": "#set_property -dict { PACKAGE_PIN D4 IOSTANDARD LVCMOS33 } [get_ports { jd[0] }]; #IO_L11N_T1_SRCC_35 Sch=jd[1] | #set_property -dict { PACKAGE_PIN D3 IOSTANDARD LVCMOS33 } [get_ports { jd[1] }]; #IO_L12N_T1_MRCC_35 Sch=jd[2] | #set_property -dict { PACKAGE_PIN F4 IOSTANDARD LVCMOS33 } [get_ports { jd[2] }]; #IO_L13P_T2_MRCC_35 Sch=jd[3] | #set_property -dict { PACKAGE_PIN F3 IOSTANDARD LVCMOS33 } [get_ports { jd[3] }]; #IO_L13N_T2_MRCC_35 Sch=jd[4] | #set_property -dict { PACKAGE_PIN E2 IOSTANDARD LVCMOS33 } [get_ports { jd[4] }]; #IO_L14P_T2_SRCC_35 Sch=jd[7] | #set_property -dict { PACKAGE_PIN D2 IOSTANDARD LVCMOS33 } [get_ports { jd[5] }]; #IO_L14N_T2_SRCC_35 Sch=jd[8] | #set_property -dict { PACKAGE_PIN H2 IOSTANDARD LVCMOS33 } [get_ports { jd[6] }]; #IO_L15P_T2_DQS_35 Sch=jd[9] | #set_property -dict { PACKAGE_PIN G2 IOSTANDARD LVCMOS33 } [get_ports { jd[7] }]; #IO_L15N_T2_DQS_35 Sch=jd[10]"
+    },
+    {
+      "id": "F79",
+      "claim": "On the schematic the Pmod signals reach socket pins 1 to 4 and 7 to 10 through 200 Ω on JA and JD and 0 Ω on JB and JC.",
+      "value": "Sheet 1 of the schematic",
+      "source": "schematic",
+      "locator": "Sheet 1, Pmod connectors, wiring read by eye",
+      "quote": "200 R1 200 R5 200 R9 200 R13 0 R17 0 R21 0 R25 0 R29 | JA1 JA2 JA3 JA4 JA7 JA8 JA9 JA10 | JB1_P JB1_N | JC1_P JC1_N | JD1 JD2 JD3 JD4 JD7 JD8 JD9 JD10"
+    },
+    {
+      "id": "F80",
+      "claim": "The shield has 49 FPGA pins and fits most Arduino and chipKIT shields.",
+      "value": "49 pins",
+      "source": "reference-manual",
+      "locator": "Page 23",
+      "quote": "compatible with the majority of Arduino and chipKIT shields on the market. The shield connector has 49 pins connected to the FPGA for general purpose Digital I/O."
+    },
+    {
+      "id": "F81",
+      "claim": "Shields with 5 V digital or analog signals are not compatible; above 5 V may damage the FPGA.",
+      "value": "No 5 V shields",
+      "source": "reference-manual",
+      "locator": "Page 23, note",
+      "quote": "Note: The Arty A7 is not compatible with shields that output 5V digital or analog signals. Driving pins on the shield connector above 5V may cause damage to the FPGA."
+    },
+    {
+      "id": "F82",
+      "claim": "Shield pin voltages: powered -0.4 V absolute minimum, -0.2 to 3.4 V recommended, 3.75 V absolute maximum; unpowered -0.4 to 0.55 V.",
+      "value": "3.4 V recommended, 3.75 V absolute, 0.55 V unpowered",
+      "source": "reference-manual",
+      "locator": "Page 25, table",
+      "quote": "Absolute Minimum Voltage Recommended Minimum Operating Voltage Recommended Maximum Operating Voltage Absolute Maximum Voltage Powered -0.4 V -0.2 V 3.4 V 3.75 V Unpowered -0.4 V N/A N/A 0.55 V"
+    },
+    {
+      "id": "F83",
+      "claim": "The manual says 200 Ω sits between the FPGA and the digital I/O pins, I2C included.",
+      "value": "200 Ω",
+      "source": "reference-manual",
+      "locator": "Page 25",
+      "quote": "These pins include the I2C, SPI, and general purpose I/O pins. There are 200 Ohm series resistors between the FPGA and the digital I/O pins"
+    },
+    {
+      "id": "F84",
+      "claim": "IOREF is the 3.3 V supply; RST is the red button and an FPGA pin; 3V3, 5V0 and GND as named.",
+      "value": "J7",
+      "source": "reference-manual",
+      "locator": "Page 25, table",
+      "quote": "IOREF Digital I/O Voltage reference Connected to the 3.3V Power Rail ... Connected to the red \"RESET\" button and a Digital I/O of the FPGA. ... 5V0 5.0V Power Rail Connected to the 5.0V Power Rail"
+    },
+    {
+      "id": "F85",
+      "claim": "XVREF is the 1.25 V, 25 mA analog reference; XGND the analog ground.",
+      "value": "1.25 V, 25 mA",
+      "source": "reference-manual",
+      "locator": "Page 25, table",
+      "quote": "XGND XADC Analog Ground ... Connected to 1.25 V, 25mA rail used to drive the XADC voltage reference on the FPGA (VREFP)"
+    },
+    {
+      "id": "F86",
+      "claim": "A0 to A5 have a circuit that scales 0 to 3.3 V to the 0 to 1 V the FPGA expects, and also a direct digital line.",
+      "value": "0 to 3.3 V",
+      "source": "reference-manual",
+      "locator": "Page 25",
+      "quote": "The FPGA expects that the inputs range from 0-1 V. On the pins labeled A0-A5 we use an external circuit to scale down the input voltage from 3.3V. ... This circuit allows the XADC module to accurately measure any voltage between 0V and 3.3V ... they are also connected directly to the FPGA before the resistor divider circuit"
+    },
+    {
+      "id": "F87",
+      "claim": "A6 to A11 are three pairs, 0 to 1 V between the pins, even numbers plus, also usable as digital pins.",
+      "value": "0 to 1 V per pair",
+      "source": "reference-manual",
+      "locator": "Page 26",
+      "quote": "These pairs of pins can be used as differential analog inputs with a voltage difference between 0-1V. The even numbers are connected to the positive pins of the pair and the odd numbers are connected to the negative pins ... it is also possible to use these pins for Digital I/O"
+    },
+    {
+      "id": "F88",
+      "claim": "V_P and V_N are the dedicated analog pair, 0 to 1 V, never digital.",
+      "value": "0 to 1 V, analog only",
+      "source": "reference-manual",
+      "locator": "Page 26",
+      "quote": "This pair of pins can also be used as a differential analog input with voltage between 0-1V, but they cannot be used as Digital I/O."
+    },
+    {
+      "id": "F89",
+      "claim": "V_P reaches FPGA pin J10 (VP_0) and V_N K9 (VN_0); the constraint file has no line for either.",
+      "value": "J10, K9",
+      "source": "schematic",
+      "locator": "Sheet 6, XADC pins of IC1",
+      "quote": "VP_0 | VN_0 | J10 | K9"
+    },
+    {
+      "id": "F90",
+      "claim": "A6 to A11 pass 140 Ω each; the capacitors between each pair are not fitted.",
+      "value": "AD12, AD13, AD14",
+      "source": "schematic",
+      "locator": "Sheet 5, R156 to R162, C13, C15, C16",
+      "quote": "CK_A6 | CK_A11 | AD12_P | AD14_N | C13 | C16 | No Load"
+    },
+    {
+      "id": "F91",
+      "claim": "SDA and SCL have 2.2 kΩ pull-ups R100 and R101 fed from FPGA pins A13 and A14, and no series resistor. The IO pins and the SPI header have 200 Ω, A6 to A11, V_P and V_N have 140 Ω, and the digital side of A0 to A5 has none.",
+      "value": "R100, R101: 2.2K",
+      "source": "schematic",
+      "locator": "Sheet 3, CHipKIT IO, wiring read by eye",
+      "quote": "2.2K R100 2.2K R101 SDA_PUP | SCL_PUP | 200 R142 200 R143 200 R145 200 R144"
+    },
+    {
+      "id": "F92",
+      "claim": "A0 to A5 each have a 2.32 kΩ and 1 kΩ divider, 140 Ω, a 1 nF capacitor, and 845 Ω from the minus side to ground.",
+      "value": "2.32K / 1K",
+      "source": "schematic",
+      "locator": "Sheet 3, ANALOG",
+      "quote": "2.32K R107 1% 1K R140 | 845 R115 | 140 R110 | 1nF C3"
+    },
+    {
+      "id": "F93",
+      "claim": "Pin order of the shield connectors J1 to J7, read by eye from the sheet and checked against the printed names on the board.",
+      "value": "J2, J4 2x8; J1 2x6; J6 2x3; J7 1x8; J5 1x4; J3 1x2",
+      "source": "schematic",
+      "locator": "Sheet 3; manual page 11 photo for the printed names",
+      "quote": "2x8 J2 | 2x8 J4 | 1x8 J7 | 2x3 J6 | 1x4 3 4 J5 | 1x2 J3"
+    },
+    {
+      "id": "F94",
+      "claim": "RST has a 10 kΩ pull-up to 3.3 V, and A0 to A5 reach ground through their dividers (3.32 kΩ), so these pins do not float before a design loads.",
+      "value": "R155 10K; 2.32K + 1K",
+      "source": "schematic",
+      "locator": "Sheet 5, CK_RST; sheet 3, ANALOG; wiring read by eye",
+      "quote": "10K R155 | 200 R158 | CK_RST | 2.32K R107 1% 1K R140"
+    },
+    {
+      "id": "F95",
+      "claim": "The pull-ups work only when the design drives their FPGA pins high.",
+      "value": "sda_pup, scl_pup high",
+      "source": "vivado-board-files",
+      "locator": "board.xml, i2c_pullups interface",
+      "quote": "Shield i2c pullups, must pull high if using the shield I2C on J3"
+    },
+    {
+      "id": "F96",
+      "claim": "Constraint file, shield IO0 to IO13: 14 lines.",
+      "value": "ck_io0 V15; ck_io1 U16; ck_io2 P14; ck_io3 T11; ck_io4 R12; ck_io5 T14; ck_io6 T15; ck_io7 T16; ck_io8 N15; ck_io9 M16; ck_io10 V17; ck_io11 U18; ck_io12 R17; ck_io13 P17",
+      "source": "master-xdc",
+      "locator": "ChipKit sections",
+      "quote": "#set_property -dict { PACKAGE_PIN V15 IOSTANDARD LVCMOS33 } [get_ports { ck_io0 }]; #IO_L16P_T2_CSI_B_14 Sch=ck_io[0] | #set_property -dict { PACKAGE_PIN U16 IOSTANDARD LVCMOS33 } [get_ports { ck_io1 }]; #IO_L18P_T2_A12_D28_14 Sch=ck_io[1] | #set_property -dict { PACKAGE_PIN P14 IOSTANDARD LVCMOS33 } [get_ports { ck_io2 }]; #IO_L8N_T1_D12_14 Sch=ck_io[2] | #set_property -dict { PACKAGE_PIN T11 IOSTANDARD LVCMOS33 } [get_ports { ck_io3 }]; #IO_L19P_T3_A10_D26_14 Sch=ck_io[3] | #set_property -dict { PACKAGE_PIN R12 IOSTANDARD LVCMOS33 } [get_ports { ck_io4 }]; #IO_L5P_T0_D06_14 Sch=ck_io[4] | #set_property -dict { PACKAGE_PIN T14 IOSTANDARD LVCMOS33 } [get_ports { ck_io5 }]; #IO_L14P_T2_SRCC_14 Sch=ck_io[5] | #set_property -dict { PACKAGE_PIN T15 IOSTANDARD LVCMOS33 } [get_ports { ck_io6 }]; #IO_L14N_T2_SRCC_14 Sch=ck_io[6] | #set_property -dict { PACKAGE_PIN T16 IOSTANDARD LVCMOS33 } [get_ports { ck_io7 }]; #IO_L15N_T2_DQS_DOUT_CSO_B_14 Sch=ck_io[7] | #set_property -dict { PACKAGE_PIN N15 IOSTANDARD LVCMOS33 } [get_ports { ck_io8 }]; #IO_L11P_T1_SRCC_14 Sch=ck_io[8] | #set_property -dict { PACKAGE_PIN M16 IOSTANDARD LVCMOS33 } [get_ports { ck_io9 }]; #IO_L10P_T1_D14_14 Sch=ck_io[9] | #set_property -dict { PACKAGE_PIN V17 IOSTANDARD LVCMOS33 } [get_ports { ck_io10 }]; #IO_L18N_T2_A11_D27_14 Sch=ck_io[10] | #set_property -dict { PACKAGE_PIN U18 IOSTANDARD LVCMOS33 } [get_ports { ck_io11 }]; #IO_L17N_T2_A13_D29_14 Sch=ck_io[11] | #set_property -dict { PACKAGE_PIN R17 IOSTANDARD LVCMOS33 } [get_ports { ck_io12 }]; #IO_L12N_T1_MRCC_14 Sch=ck_io[12] | #set_property -dict { PACKAGE_PIN P17 IOSTANDARD LVCMOS33 } [get_ports { ck_io13 }]; #IO_L12P_T1_MRCC_14 Sch=ck_io[13]"
+    },
+    {
+      "id": "F97",
+      "claim": "Constraint file, shield IO26 to IO42: 17 lines.",
+      "value": "ck_io26 U11; ck_io27 V16; ck_io28 M13; ck_io29 R10; ck_io30 R11; ck_io31 R13; ck_io32 R15; ck_io33 P15; ck_io34 R16; ck_io35 N16; ck_io36 N14; ck_io37 U17; ck_io38 T18; ck_io39 R18; ck_io40 P18; ck_io41 N17; ck_ioa M17",
+      "source": "master-xdc",
+      "locator": "ChipKit sections",
+      "quote": "#set_property -dict { PACKAGE_PIN U11 IOSTANDARD LVCMOS33 } [get_ports { ck_io26 }]; #IO_L19N_T3_A09_D25_VREF_14 Sch=ck_io[26] | #set_property -dict { PACKAGE_PIN V16 IOSTANDARD LVCMOS33 } [get_ports { ck_io27 }]; #IO_L16N_T2_A15_D31_14 Sch=ck_io[27] | #set_property -dict { PACKAGE_PIN M13 IOSTANDARD LVCMOS33 } [get_ports { ck_io28 }]; #IO_L6N_T0_D08_VREF_14 Sch=ck_io[28] | #set_property -dict { PACKAGE_PIN R10 IOSTANDARD LVCMOS33 } [get_ports { ck_io29 }]; #IO_25_14 Sch=ck_io[29] | #set_property -dict { PACKAGE_PIN R11 IOSTANDARD LVCMOS33 } [get_ports { ck_io30 }]; #IO_0_14 Sch=ck_io[30] | #set_property -dict { PACKAGE_PIN R13 IOSTANDARD LVCMOS33 } [get_ports { ck_io31 }]; #IO_L5N_T0_D07_14 Sch=ck_io[31] | #set_property -dict { PACKAGE_PIN R15 IOSTANDARD LVCMOS33 } [get_ports { ck_io32 }]; #IO_L13N_T2_MRCC_14 Sch=ck_io[32] | #set_property -dict { PACKAGE_PIN P15 IOSTANDARD LVCMOS33 } [get_ports { ck_io33 }]; #IO_L13P_T2_MRCC_14 Sch=ck_io[33] | #set_property -dict { PACKAGE_PIN R16 IOSTANDARD LVCMOS33 } [get_ports { ck_io34 }]; #IO_L15P_T2_DQS_RDWR_B_14 Sch=ck_io[34] | #set_property -dict { PACKAGE_PIN N16 IOSTANDARD LVCMOS33 } [get_ports { ck_io35 }]; #IO_L11N_T1_SRCC_14 Sch=ck_io[35] | #set_property -dict { PACKAGE_PIN N14 IOSTANDARD LVCMOS33 } [get_ports { ck_io36 }]; #IO_L8P_T1_D11_14 Sch=ck_io[36] | #set_property -dict { PACKAGE_PIN U17 IOSTANDARD LVCMOS33 } [get_ports { ck_io37 }]; #IO_L17P_T2_A14_D30_14 Sch=ck_io[37] | #set_property -dict { PACKAGE_PIN T18 IOSTANDARD LVCMOS33 } [get_ports { ck_io38 }]; #IO_L7N_T1_D10_14 Sch=ck_io[38] | #set_property -dict { PACKAGE_PIN R18 IOSTANDARD LVCMOS33 } [get_ports { ck_io39 }]; #IO_L7P_T1_D09_14 Sch=ck_io[39] | #set_property -dict { PACKAGE_PIN P18 IOSTANDARD LVCMOS33 } [get_ports { ck_io40 }]; #IO_L9N_T1_DQS_D13_14 Sch=ck_io[40] | #set_property -dict { PACKAGE_PIN N17 IOSTANDARD LVCMOS33 } [get_ports { ck_io41 }]; #IO_L9P_T1_DQS_14 Sch=ck_io[41] | #set_property -dict { PACKAGE_PIN M17 IOSTANDARD LVCMOS33 } [get_ports { ck_ioa }]; #IO_L10N_T1_D15_14 Sch=ck_ioa"
+    },
+    {
+      "id": "F98",
+      "claim": "Constraint file, shield A0 to A5, digital side: 6 lines.",
+      "value": "ck_a0 F5; ck_a1 D8; ck_a2 C7; ck_a3 E7; ck_a4 D7; ck_a5 D5",
+      "source": "master-xdc",
+      "locator": "ChipKit sections",
+      "quote": "#set_property -dict { PACKAGE_PIN F5 IOSTANDARD LVCMOS33 } [get_ports { ck_a0 }]; #IO_0_35 Sch=ck_a[0] | #set_property -dict { PACKAGE_PIN D8 IOSTANDARD LVCMOS33 } [get_ports { ck_a1 }]; #IO_L4P_T0_35 Sch=ck_a[1] | #set_property -dict { PACKAGE_PIN C7 IOSTANDARD LVCMOS33 } [get_ports { ck_a2 }]; #IO_L4N_T0_35 Sch=ck_a[2] | #set_property -dict { PACKAGE_PIN E7 IOSTANDARD LVCMOS33 } [get_ports { ck_a3 }]; #IO_L6P_T0_35 Sch=ck_a[3] | #set_property -dict { PACKAGE_PIN D7 IOSTANDARD LVCMOS33 } [get_ports { ck_a4 }]; #IO_L6N_T0_VREF_35 Sch=ck_a[4] | #set_property -dict { PACKAGE_PIN D5 IOSTANDARD LVCMOS33 } [get_ports { ck_a5 }]; #IO_L11P_T1_SRCC_35 Sch=ck_a[5]"
+    },
+    {
+      "id": "F99",
+      "claim": "Constraint file, shield A6 to A11, digital side: 6 lines.",
+      "value": "ck_a6 B7; ck_a7 B6; ck_a8 E6; ck_a9 E5; ck_a10 A4; ck_a11 A3",
+      "source": "master-xdc",
+      "locator": "ChipKit sections",
+      "quote": "#set_property -dict { PACKAGE_PIN B7 IOSTANDARD LVCMOS33 } [get_ports { ck_a6 }]; #IO_L2P_T0_AD12P_35 Sch=ad_p[12] | #set_property -dict { PACKAGE_PIN B6 IOSTANDARD LVCMOS33 } [get_ports { ck_a7 }]; #IO_L2N_T0_AD12N_35 Sch=ad_n[12] | #set_property -dict { PACKAGE_PIN E6 IOSTANDARD LVCMOS33 } [get_ports { ck_a8 }]; #IO_L5P_T0_AD13P_35 Sch=ad_p[13] | #set_property -dict { PACKAGE_PIN E5 IOSTANDARD LVCMOS33 } [get_ports { ck_a9 }]; #IO_L5N_T0_AD13N_35 Sch=ad_n[13] | #set_property -dict { PACKAGE_PIN A4 IOSTANDARD LVCMOS33 } [get_ports { ck_a10 }]; #IO_L8P_T1_AD14P_35 Sch=ad_p[14] | #set_property -dict { PACKAGE_PIN A3 IOSTANDARD LVCMOS33 } [get_ports { ck_a11 }]; #IO_L8N_T1_AD14N_35 Sch=ad_n[14]"
+    },
+    {
+      "id": "F100",
+      "claim": "Constraint file, shield A0 to A5, analog side: 12 lines.",
+      "value": "vaux4_n C5; vaux4_p C6; vaux5_n A5; vaux5_p A6; vaux6_n B4; vaux6_p C4; vaux7_n A1; vaux7_p B1; vaux15_n B2; vaux15_p B3; vaux0_n C14; vaux0_p D14",
+      "source": "master-xdc",
+      "locator": "ChipKit sections",
+      "quote": "#set_property -dict { PACKAGE_PIN C5 IOSTANDARD LVCMOS33 } [get_ports { vaux4_n }]; #IO_L1N_T0_AD4N_35 Sch=ck_an_n[0] ChipKit pin=A0 | #set_property -dict { PACKAGE_PIN C6 IOSTANDARD LVCMOS33 } [get_ports { vaux4_p }]; #IO_L1P_T0_AD4P_35 Sch=ck_an_p[0] ChipKit pin=A0 | #set_property -dict { PACKAGE_PIN A5 IOSTANDARD LVCMOS33 } [get_ports { vaux5_n }]; #IO_L3N_T0_DQS_AD5N_35 Sch=ck_an_n[1] ChipKit pin=A1 | #set_property -dict { PACKAGE_PIN A6 IOSTANDARD LVCMOS33 } [get_ports { vaux5_p }]; #IO_L3P_T0_DQS_AD5P_35 Sch=ck_an_p[1] ChipKit pin=A1 | #set_property -dict { PACKAGE_PIN B4 IOSTANDARD LVCMOS33 } [get_ports { vaux6_n }]; #IO_L7N_T1_AD6N_35 Sch=ck_an_n[2] ChipKit pin=A2 | #set_property -dict { PACKAGE_PIN C4 IOSTANDARD LVCMOS33 } [get_ports { vaux6_p }]; #IO_L7P_T1_AD6P_35 Sch=ck_an_p[2] ChipKit pin=A2 | #set_property -dict { PACKAGE_PIN A1 IOSTANDARD LVCMOS33 } [get_ports { vaux7_n }]; #IO_L9N_T1_DQS_AD7N_35 Sch=ck_an_n[3] ChipKit pin=A3 | #set_property -dict { PACKAGE_PIN B1 IOSTANDARD LVCMOS33 } [get_ports { vaux7_p }]; #IO_L9P_T1_DQS_AD7P_35 Sch=ck_an_p[3] ChipKit pin=A3 | #set_property -dict { PACKAGE_PIN B2 IOSTANDARD LVCMOS33 } [get_ports { vaux15_n }]; #IO_L10N_T1_AD15N_35 Sch=ck_an_n[4] ChipKit pin=A4 | #set_property -dict { PACKAGE_PIN B3 IOSTANDARD LVCMOS33 } [get_ports { vaux15_p }]; #IO_L10P_T1_AD15P_35 Sch=ck_an_p[4] ChipKit pin=A4 | #set_property -dict { PACKAGE_PIN C14 IOSTANDARD LVCMOS33 } [get_ports { vaux0_n }]; #IO_L1N_T0_AD0N_15 Sch=ck_an_n[5] ChipKit pin=A5 | #set_property -dict { PACKAGE_PIN D14 IOSTANDARD LVCMOS33 } [get_ports { vaux0_p }]; #IO_L1P_T0_AD0P_15 Sch=ck_an_p[5] ChipKit pin=A5"
+    },
+    {
+      "id": "F101",
+      "claim": "Constraint file, shield SPI, I2C and reset: 9 lines.",
+      "value": "ck_miso G1; ck_mosi H1; ck_sck F1; ck_ss C1; ck_scl L18; ck_sda M18; scl_pup A14; sda_pup A13; ck_rst C2",
+      "source": "master-xdc",
+      "locator": "ChipKit sections",
+      "quote": "#set_property -dict { PACKAGE_PIN G1 IOSTANDARD LVCMOS33 } [get_ports { ck_miso }]; #IO_L17N_T2_35 Sch=ck_miso | #set_property -dict { PACKAGE_PIN H1 IOSTANDARD LVCMOS33 } [get_ports { ck_mosi }]; #IO_L17P_T2_35 Sch=ck_mosi | #set_property -dict { PACKAGE_PIN F1 IOSTANDARD LVCMOS33 } [get_ports { ck_sck }]; #IO_L18P_T2_35 Sch=ck_sck | #set_property -dict { PACKAGE_PIN C1 IOSTANDARD LVCMOS33 } [get_ports { ck_ss }]; #IO_L16N_T2_35 Sch=ck_ss | #set_property -dict { PACKAGE_PIN L18 IOSTANDARD LVCMOS33 } [get_ports { ck_scl }]; #IO_L4P_T0_D04_14 Sch=ck_scl | #set_property -dict { PACKAGE_PIN M18 IOSTANDARD LVCMOS33 } [get_ports { ck_sda }]; #IO_L4N_T0_D05_14 Sch=ck_sda | #set_property -dict { PACKAGE_PIN A14 IOSTANDARD LVCMOS33 } [get_ports { scl_pup }]; #IO_L9N_T1_DQS_AD3N_15 Sch=scl_pup | #set_property -dict { PACKAGE_PIN A13 IOSTANDARD LVCMOS33 } [get_ports { sda_pup }]; #IO_L9P_T1_DQS_AD3P_15 Sch=sda_pup | #set_property -dict { PACKAGE_PIN C2 IOSTANDARD LVCMOS33 } [get_ports { ck_rst }]; #IO_L16P_T2_35 Sch=ck_rst"
+    },
+    {
+      "id": "F102",
+      "claim": "Vivado's board files put shield pin 10 on C1 and SPI SS on V17, the other way round from the constraint file.",
+      "value": "IO10 C1, SS V17",
+      "source": "vivado-board-files",
+      "locator": "part0_pins.xml, shield_dp0_dp19_tri_i_10 and spi_ss_i",
+      "quote": "shield_dp0_dp19_tri_i_10 | spi_ss_i | loc=\"C1\" | loc=\"V17\""
+    },
+    {
+      "id": "F103",
+      "claim": "Absolute maximum ratings: bank supply -0.5 to 3.6 V, pin voltage -0.4 V to VCCO + 0.55 V.",
+      "value": "3.85 V at VCCO 3.3 V",
+      "source": "artix7-datasheet",
+      "locator": "Table 1, pages 1 and 2",
+      "quote": "I/O input voltage | –0.4 | VCCO + 0.55"
+    },
+    {
+      "id": "F104",
+      "claim": "Beyond the absolute maximum the device might be damaged for good.",
+      "value": "Permanent damage",
+      "source": "artix7-datasheet",
+      "locator": "Table 1, note 1, page 2",
+      "quote": "might cause permanent damage to the device"
+    },
+    {
+      "id": "F105",
+      "claim": "Absolute maximum temperatures: junction 125 °C, storage -65 to 150 °C.",
+      "value": "125; -65 to 150",
+      "source": "artix7-datasheet",
+      "locator": "Table 1, page 2",
+      "quote": "Storage temperature (ambient) | Maximum junction temperature"
+    },
+    {
+      "id": "F106",
+      "claim": "Recommended pin voltage is -0.20 V to VCCO + 0.20 V.",
+      "value": "3.5 V at VCCO 3.3 V",
+      "source": "artix7-datasheet",
+      "locator": "Table 2, page 2",
+      "quote": "–0.20 | VCCO + 0.20"
+    },
+    {
+      "id": "F107",
+      "claim": "Clamp-diode current: 10 mA per pin, 200 mA in total for one bank.",
+      "value": "10 mA; 200 mA per bank",
+      "source": "artix7-datasheet",
+      "locator": "Table 2, row IIN, and note 8, pages 2 and 3",
+      "quote": "Maximum current through any pin in a powered or unpowered bank when forward biasing the clamp diode. | A total of 200 mA per bank should not be exceeded."
+    },
+    {
+      "id": "F108",
+      "claim": "Commercial-grade parts, the C at the end of the name, run at a junction temperature of 0 to 85 °C.",
+      "value": "0 to 85 °C",
+      "source": "artix7-datasheet",
+      "locator": "Table 2, pages 2 and 3",
+      "quote": "Junction temperature operating range for commercial (C) temperature devices"
+    },
+    {
+      "id": "F109",
+      "claim": "LVCMOS33 reads low below 0.8 V and high from 2.0 to 3.45 V; drive settings are 4, 8, 12 or 16 mA.",
+      "value": "0.8; 2.0 to 3.45; 4 to 16 mA",
+      "source": "artix7-datasheet",
+      "locator": "Table 8, page 9, and its note 4, page 10",
+      "quote": "LVCMOS33 –0.300 0.8 2.000 3.450 | Supported drive strengths of 4, 8, 12, or 16 mA in HR I/O banks."
+    },
+    {
+      "id": "F110",
+      "claim": "The analog converter reads 0 to 1 V in unipolar mode and -0.5 to +0.5 V in bipolar mode.",
+      "value": "0 to 1 V; ±0.5 V",
+      "source": "artix7-datasheet",
+      "locator": "Table 65, page 57",
+      "quote": "Unipolar operation 0 – 1 V | Bipolar operation –0.5 – +0.5 V"
+    },
+    {
+      "id": "F111",
+      "claim": "In unipolar mode the plus pin may reach 1.5 V at most.",
+      "value": "1.5 V",
+      "source": "xadc-guide",
+      "locator": "Chapter 2, page 23",
+      "quote": "Because the differential input range is from 0V to 1.0V (VP to VN), the maximum signal on VP is 1.5V."
+    },
+    {
+      "id": "F112",
+      "claim": "The board is a rectangle of 109.0 by 87.0 mm with no mounting holes.",
+      "value": "x 25.4 to 134.4, y 25.4 to 112.4 mm; largest drill 1.575 mm",
+      "source": "mechanical-drawing",
+      "locator": "Arty_A7_DXF.DXF, board outline and drill layer; Mechanical_Arty_A7.pdf overall dimensions",
+      "quote": "4.3in / 3.4in"
+    },
+    {
+      "id": "F113",
+      "claim": "The drilled pads fix where all 112 header pins sit.",
+      "value": "Site coordinates of pin 1: JA (-40.65, -30.5), JB (-17.85, -30.5), JC (4.95, -30.5), JD (27.75, -30.5), J3 (4.99, -22.54), J2 (25.29, -22.54), J4 (47.1, -22.54), J7 (11.54, 25.72), J5 (21.7, 23.18), J1 (34.4, 25.7), J6 (47.1, -2.22)",
+      "source": "mechanical-drawing",
+      "locator": "Arty_A7_DXF.DXF, drill layer",
+      "quote": "CIRCLE entities, one per drilled pad"
+    },
+    {
+      "id": "F114",
+      "claim": "Part outlines give the centre and size of every part drawn; the FPGA outline is a square turned by 45 degrees, 21.2 mm across its corners.",
+      "value": "FPGA body 15.0 mm square at (12.5, 2.5)",
+      "source": "mechanical-drawing",
+      "locator": "Mechanical_Arty_A7.pdf, vector part outlines",
+      "quote": "vector outline, no text"
+    },
+    {
+      "id": "F115",
+      "claim": "On the older Rev C board the oscillator IC2 is on the underside, at the place where the drawing has a 3.19 by 5.01 mm outline and the top photo shows no part.",
+      "value": "Bottom face",
+      "source": "photo-bottom",
+      "locator": "Lower left of the photo, silk IC2",
+      "quote": "IC2 / REV C"
+    },
+    {
+      "id": "F116",
+      "claim": "An XADC input may go 100 mV above VCCADC (1.8 V) or below GNDADC without damage; past the 1 V range the reading clips.",
+      "value": "-0.1 to 1.9 V",
+      "source": "xadc-guide",
+      "locator": "Chapter 6, Over and Under Voltages, page 67",
+      "quote": "The input voltage can exceed VCCADC (1.8V) or go below GNDADC by as much as 100 mV without damage to the XADC. | If the analog input range (1V) is exceeded, the ADC output code clips at the maximum output code"
+    },
+    {
+      "id": "F117",
+      "claim": "In unipolar mode the minus pin stays within 0 to 0.5 V; in bipolar mode both inputs must still be positive with respect to analog ground.",
+      "value": "VN 0 to 0.5 V; neither pin below GNDADC",
+      "source": "xadc-guide",
+      "locator": "Chapter 2, page 23",
+      "quote": "common mode signal on VN can vary from 0V to +0.5V (measured with respect to GNDADC) | input voltages must be positive with respect to analog ground (GNDADC)."
+    }
+  ],
+  "conflictsBetweenSources": [
+    "Shield pin 10 and SPI SS. vivado-board-files part0_pins.xml (1.0 and 1.1): shield_dp0_dp19_tri_i_10 is C1 and spi_ss_i is V17. master-xdc: ck_io10 V17, ck_ss C1. schematic agrees with master-xdc. The page follows master-xdc and schematic.",
+    "5 V on the shield. reference-manual p23: 'Driving pins on the shield connector above 5V may cause damage'; p25 table: 3.75 V absolute maximum, 3.4 V recommended maximum. artix7-datasheet: VCCO + 0.55 V = 3.85 V and VCCO + 0.20 V = 3.5 V. The page follows Digilent's lower table values for the shield.",
+    "Series resistors. reference-manual p25: 200 ohm between the FPGA and the digital I/O pins, I2C included. schematic: 200 ohm on IO0 to IO13, IO26 to IO41, A and SPI; none on SDA, SCL or the direct digital lines of A0 to A5. The page follows the schematic.",
+    "LED numbers. master-xdc ports led[0] to led[3] carry the schematic names led[4] to led[7], the LEDs printed LD4 to LD7. LD0 to LD3 are the RGB LEDs.",
+    "Flash part. schematic IC4 S25FL128SAGMFI00; reference-manual p19 S25FL128SAGMF100 (a one-character difference, F1 for FI); shop-page S25FL127S or S25FL128S; the Vivado board files name a Micron N25Q128A13ESF40. The page names the schematic's part.",
+    "External JTAG J8. reference-manual p17 attaches a programmer there; schematic sheet 6 marks it 'No Load'. Not drawn.",
+    "Revision. master-xdc Rev. D and Rev. E; vivado-board-files E.0; schematic E.2; shop photos Rev C, with a different power section and connector numbers; mechanical-drawing names none. The page models Rev E.",
+    "FPGA part number. shop-page and reference-manual XC7A100TCSG324-1; schematic XC7A100T-1CSG324C. Same chip.",
+    "Memory speed. shop-page 333 MHz (667 MT/s); reference-manual p18 667 Mbps data rate. The same speed said two ways; the page says 667 Mbit/s per data line.",
+    "Pin names. reference-manual p23 AN0 to AN11 and p24 SCLK; silk, schematic and p24 to p26 A0 to A11 and SCK.",
+    "Manual version. The copy read is a print of 7/31/2019. Digilent's web manual may be newer and could not be read (403).",
+    "Board size. mechanical-drawing prints 4.3in and 3.4in; its outline is 109.0 by 87.0 mm (4.29 by 3.43 in). The printed figures are rounded."
+  ],
+  "alsoWorthKnowing": [
+    "Every pin line in the constraint file is commented out: uncomment the ones you use and rename the ports (master-xdc lines 2 to 4).",
+    "JB and JC balls include clock-capable pins (names with MRCC or SRCC, for example JB1 E15 and JB3 D15) (master-xdc comments).",
+    "A0 to A5 pass a 2.32 kohm and 1 kohm divider, then 140 ohm with a 1 nF capacitor; the minus side goes to ground through 845 ohm (schematic).",
+    "The schematic has three bare footprints: J8 (JTAG, 1x6), J11 (regulator I2C, 1x6) and J12 (ground test point), all marked No Load.",
+    "The flash clock is on L16 as an ordinary pin as well as on the configuration clock pin E9 (schematic sheet 6).",
+    "Programming the flash can take four to five minutes (reference-manual p18).",
+    "The Vivado board files come in versions 1.0 and 1.1. Both have the IO10 and SS swap."
+  ],
+  "leftOut": [
+    "Digilent's web reference manual, resource center and its own PDF manual: 403 to scripts. Not worked around. The TestEquity copy of the 2019 print was used.",
+    "Board thickness and every part height: no source. Estimates, labelled in README.md.",
+    "Current per signal pin and for all signal pins together: not specified by Digilent.",
+    "Current from the USB port: only \"enough power for the vast majority of designs\".",
+    "A limit for V_P and V_N of their own: not looked up beyond the 0 to 1 V range and the 1.5 V maximum on the plus pin.",
+    "Air temperature for the board: not given.",
+    "Wireless: no radio part on the schematic and none mentioned.",
+    "The DDR termination regulator IC17 (AP2303): the drawing has a likely outline at (36.5, -10.9), but the only underside photo is of Rev C, which has no such part there. Not drawn.",
+    "Whether JP1 and JP2 come fitted: both have a jumper in the manual's photo. The page draws them and does not call it the default.",
+    "The DDR3L pins: not in the constraint file; the page does not list them."
+  ],
+  "notesForBuilder": [
+    "dxf.py must run with --top left: the USB, Ethernet and power edge is -x and the Pmod edge is -z.",
+    "The shop photos show Rev C. Use the photo on page 11 of the reference manual for part names: it matches the drawing."
+  ],
+  "secondPass": [
+    {
+      "id": "F1 to F115",
+      "verdict": "confirmed",
+      "note": "Second reader, 2026-12-22, on the saved copies: 290 of 290 text quotes found and 4 drawing or photo readings hold. Pins 112 of 112 against the schematic, 82 of 82 against the constraint file, positions within 0.04 mm, parts 36 of 36 within 0.02 mm. F91 was wrong about A0 to A11, V_P and V_N and is corrected."
+    },
+    {
+      "id": "F116, F117",
+      "verdict": "confirmed",
+      "note": "Found by the second reader (V_P and V_N were shown as 3.4 V pins) and read again in UG480 by the coordinator, 2026-12-22."
+    }
+  ],
+  "missing": []
+}
