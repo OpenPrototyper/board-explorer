@@ -1,7 +1,7 @@
 """Tests for the position tools.
 
 Run: python3 -I -m unittest discover -s tools/positions -p 'test_*.py'
-DXF test runs only under: uv run --with ezdxf python3 -I -m unittest discover -s tools/positions -p 'test_*.py'
+DXF tests run only under: uv run --with ezdxf --with pymupdf python3 -I -m unittest discover -s tools/positions -p 'test_*.py'
 
 Every fixture describes the same hand-made 40 x 20 mm board (vendor view, y up, origin at
 the lower-left corner, so the centre is (20, 10)):
@@ -610,6 +610,49 @@ class DxfTest(Close, unittest.TestCase):
         self.at(bottom, *LEFT['J3'][:2])
         self.close(bottom['w'], 1.4)
         self.assertEqual({p['face'] for p in forced['parts']}, {'top'})
+
+    @unittest.skipUnless(has_module('ezdxf') and has_module('pymupdf'),
+                         'pdfmech: needs ezdxf and pymupdf; run under uv run --with ezdxf --with pymupdf')
+    def test_mechanical_pdf_laid_on_dxf(self):
+        import ezdxf
+        import pymupdf
+        with tempfile.TemporaryDirectory() as tmp:
+            dxf, pdf, merged = (os.path.join(tmp, n) for n in ('board.dxf', 'mech.pdf', 'merged.dxf'))
+            doc = ezdxf.new()
+            doc.header['$INSUNITS'] = 4
+            msp = doc.modelspace()
+            for a, b in (((0, 0), (40, 0)), ((40, 0), (40, 20)), ((40, 20), (0, 20)), ((0, 20), (0, 0))):
+                msp.add_line(a, b, dxfattribs={'layer': 'Mechanical1'})
+            msp.add_circle((30, 4), 1.5, dxfattribs={'layer': 'PadHoleLayer'})
+            msp.add_circle((9, 9), 0.2, dxfattribs={'layer': 'ViaHoleLayer'})  # a via, not a part
+            doc.saveas(dxf)
+            # The same board printed at 5 points per mm, its lower-left corner 50 points in and up.
+            page = (sheet := pymupdf.open()).new_page(width=400, height=300)
+
+            def stroke(x0, y0, x1, y1):
+                page.draw_line((50 + 5 * x0, 250 - 5 * y0), (50 + 5 * x1, 250 - 5 * y1))
+            for x0, y0, x1, y1 in ((0, 0, 40, 20), (1, 6, 7, 14)):  # board edge, then J1
+                for line in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
+                    stroke(*line)
+            sheet.save(pdf)
+            tool = [sys.executable, '-I', os.path.join(HERE, 'pdfmech.py'), pdf, dxf]
+            long = subprocess.run(tool + ['--long'], capture_output=True, text=True, check=True).stdout
+            box = ['--out', merged, '--dxf-box', '0', '0', '40', '20', '--pdf-box', '50', '50', '250']
+            subprocess.run(tool + box + ['150'], capture_output=True, text=True, check=True)
+            wrong = subprocess.run(tool + box + ['140'], capture_output=True, text=True)
+            out = run_tool('dxf.py', merged, '--top', 'left', '--outline-layer', 'outline', '--layers', 'holes,parts')
+        self.assertIn('pdf 50.0 50.0 250.0 50.0', long)
+        self.assertNotEqual(wrong.returncode, 0)
+        self.assertIn('not the board edge', wrong.stderr)
+        self.assertEqual((out['size']['x'], out['size']['z']), (40, 20))
+        hole = next(p for p in out['parts'] if p['name'].startswith('holes'))
+        self.close(hole['x'], 10)
+        self.close(hole['z'], 6)
+        j1 = min((p for p in out['parts'] if p['name'].startswith('parts')), key=lambda p: p['w'])
+        self.close(j1['x'], -16)
+        self.close(j1['z'], 0)
+        self.close(j1['w'], 6)
+        self.close(j1['d'], 8)
 
     @unittest.skipUnless(has_module('ezdxf'), 'dxf: ezdxf not importable; run under uv run --with ezdxf')
     def test_strokes_solids_and_line_end_dots(self):

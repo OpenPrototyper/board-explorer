@@ -6,8 +6,8 @@ its numbers through `frame.py`, and `--top` is the only choice you make.
 
 Tools read the file given by path, print one JSON object to standard output and nothing else,
 and never write anything. Errors go to standard error with a non-zero exit status. The
-standard library is enough for every tool except `dxf.py` (`ezdxf`), `step.py` (`OCP`) and
-`altium.py` (`olefile`), which are run through `uv run --with ...` as shown below.
+standard library is enough for every tool except `dxf.py` (`ezdxf`), `pdfmech.py` (`ezdxf` and
+`pymupdf`), `step.py` (`OCP`) and `altium.py` (`olefile`), which are run through `uv run --with ...` as shown below.
 
 ## The one conversion
 
@@ -165,6 +165,20 @@ $ uv run --with ezdxf python3 -I tools/positions/dxf.py board.dxf --layers Parts
   {"name": "Parts#1", "value": null, "package": null, "face": "top", "x": -16.0, "z": 0.0, "w": 6.0, "d": 8.0, ...},
 ```
 
+**pdfmech.py.** For a maker who publishes a DXF with only the board edge and the drilled holes,
+beside a vector PDF of the same drawing that has every part's outline (Digilent's "dimensions"
+zips). It lays the PDF on the DXF, board edge on board edge, and writes one DXF for `dxf.py`, with
+the layers `outline`, `holes` and `parts`. Run `--long` first to read the board edge's two corners
+in each file. It stops when the two boxes differ in shape by more than 0.4 %. Always check that a
+header's outline is centred on its own holes. The PDF does not say which face a part is on, or its
+name.
+
+```
+$ uv run --with ezdxf --with pymupdf python3 -I tools/positions/pdfmech.py mech.pdf board.dxf --long
+$ uv run --with ezdxf --with pymupdf python3 -I tools/positions/pdfmech.py mech.pdf board.dxf --out merged.dxf --pdf-box 50 50 250 150 --dxf-box 0 0 40 20
+$ uv run --with ezdxf python3 -I tools/positions/dxf.py merged.dxf --top left --outline-layer outline --layers holes,parts
+```
+
 **step.py.** A 3D model. One part per solid, with its box and `base` and `height`: where the
 solid starts and ends above the board's top face (negative below it). The board is the solid
 with the largest footprint, and its box is the outline's box (`outline` is null). A solid whose
@@ -227,7 +241,7 @@ on a real file named in `BX_ALTIUM_SAMPLE`.
 
 ```
 npm run test:tools
-uv run --with ezdxf python3 -I -m unittest discover -s tools/positions -p 'test_*.py'
+uv run --with ezdxf --with pymupdf python3 -I -m unittest discover -s tools/positions -p 'test_*.py'
 ```
 
 The fixtures in `fixtures/` are one hand-made 40 by 20 mm board written in each format; nothing
