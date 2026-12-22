@@ -1,0 +1,1407 @@
+{
+  "board": "cmod-a7",
+  "checkedOn": "2026-12-22",
+  "about": "Digilent Cmod A7 breadboard FPGA module (SKU 410-328-35, AMD Artix 7 XC7A35T-1CPG236C), modelled as Rev C.0, the schematic Digilent's shop page links today. Positions come from Digilent's dimensions zip; which outline is which part, faces and silk come from its Rev B photos. The Rev B.1 and C.0 schematics differ only in the flash part.",
+  "sources": {
+    "shop-page": {
+      "label": "Cmod A7-35T shop page",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/shop/cmod-a7-35t-breadboardable-artix-7-fpga-module/",
+      "kind": "product-page",
+      "covers": "Product name, SKU, feature list, supply range, Vivado support, the link to the current (Rev C.0) schematic, and the three product photos.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22, 198,630 bytes. Title 'Cmod A7-35T: Breadboardable Artix-7 FPGA Module - Digilent'. Quick Links: 'Schematic' goes to cmod_a7_sch_rev_c0.pdf; 'Reference Manual' and 'Resource Center' go to HTML pages the recipe forbids opening (403 to scripts)."
+    },
+    "reference-manual": {
+      "label": "Cmod A7 Reference Manual (PDF, revised October 4, 2019, applies to Rev. B)",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/cmod-a7/cmod_a7_rm.pdf",
+      "kind": "user-guide",
+      "covers": "Overview and variant table, power (section 1, Tables 1.1 and 1.1.1), configuration (2), SRAM (3), flash (4), clock (5), USB serial port (6), LEDs and buttons (7), DIP pin diagram and voltage ratings (8, Figure 8.1, Table 8.1), analog inputs (8.2), Pmod (9, Table 9.1).",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22, 472,263 bytes, 11 pages, 'Revised October 4, 2019 / This manual applies to the Cmod A7 Rev. B / DOC#: 502-328'."
+    },
+    "artix7-datasheet": {
+      "label": "Artix 7 FPGAs Data Sheet: DC and AC Switching Characteristics (DS181) v1.27.1",
+      "publisher": "AMD",
+      "url": "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet",
+      "kind": "datasheet",
+      "covers": "FPGA absolute maximum and recommended voltages (Tables 1 and 2), clamp-diode current, LVCMOS33 levels and drive strengths (Table 8), junction temperature.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: viewer page HTTP 200; PDF 2,010,373 bytes, 64 pages, 'DS181 (v1.27.1) July 3, 2024'. The same edition boards/basys-3 quotes; every quote below was found again in it. Same chip there and here: XC7A35T-1CPG236C, every bank at 3.3 V."
+    },
+    "config-guide": {
+      "label": "7 Series FPGAs Configuration User Guide (UG470) v1.17",
+      "publisher": "AMD (Xilinx)",
+      "url": "https://docs.amd.com/v/u/en-US/ug470_7Series_Config",
+      "kind": "reference",
+      "covers": "What the PUDC_B pin does and the state of the pins before a design has loaded.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: viewer page HTTP 200; PDF 3,921,767 bytes, 174 pages, 'UG470 (v1.17) December 5, 2023'. The same edition boards/basys-3 quotes."
+    },
+    "flash-datasheet": {
+      "label": "MX25L3233F data sheet, rev. 1.7",
+      "publisher": "Macronix",
+      "url": "https://www.macronix.com/Lists/Datasheet/Attachments/8933/MX25L3233F,%203V,%2032Mb,%20v1.7.pdf",
+      "kind": "datasheet",
+      "covers": "Package code and body size of the flash chip on schematic Rev C.0.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: HTTP 200, 1,875,001 bytes, 86 pages, 'Rev. 1.7, February 19, 2021'."
+    },
+    "schematic-rev-c": {
+      "label": "Cmod A7 schematic, Rev C.0",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/cmod-a7/cmod_a7_sch_rev_c0.pdf",
+      "kind": "schematic",
+      "covers": "The revision modelled: DIP numbering, Pmod wiring and series resistors, analog divider, LED and button wiring, FPGA banks and ball of every signal, bank supplies, flash, SRAM, regulator, D1. Sheet 5 (USB PROG/UART) is published blank.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22, 1,665,425 bytes, 7 pages. Title blocks: 'Cmod A7', Rev 'C.0', '4/25/2019', Doc# '500-328', 'Copyright 2019'."
+    },
+    "schematic-rev-b": {
+      "label": "Cmod A7 schematic, Rev B.1 (older)",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/cmod-a7/cmod_a7_sch.pdf",
+      "kind": "schematic",
+      "covers": "The older revision B.1, used only to find what changed.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22, 406,977 bytes, 7 pages. Title blocks: Rev 'B.1', '2/9/2016', 'Copyright 2015'. A text diff against Rev C.0 finds only dates, revision letters, the title block of the blank sheet and one part number (the flash)."
+    },
+    "mechanical-drawing": {
+      "label": "Cmod A7 dimensions: mechanical drawing (PDF) and DXF, in a zip, dated September 2020",
+      "publisher": "Digilent",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/cmod-a7/cmod_a7_dimensions.zip",
+      "kind": "dimensions",
+      "covers": "Board outline and every drilled pad (Cmod_A7_DXF.DXF, millimetres); outline of every part on both faces with overall dimensions (Mechanical_Cmod_A7.pdf, vector).",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22, 379,755 bytes. No licence stated; read and linked, not copied. Drawing files dated 2020-09-03; no board revision named. The zip also holds small editor previews of the sheets and of the circuit board; the previews of the schematic sheets were not opened as pictures or used."
+    },
+    "master-xdc": {
+      "label": "Cmod-A7-Master.xdc (digilent-xdc repository)",
+      "publisher": "Digilent",
+      "url": "https://github.com/Digilent/digilent-xdc/blob/master/Cmod-A7-Master.xdc",
+      "kind": "code",
+      "covers": "The FPGA ball (PACKAGE_PIN), I/O standard and port name of every signal, with the 'Sch name' comment that ties each port to a schematic net.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: HTTP 200, 12,909 bytes; repository HEAD c8644a9fe31cc803789643124545d56b3bef4600. Licence MIT (License.txt, 2017)."
+    },
+    "vivado-board-files": {
+      "label": "Vivado board files for cmod_a7-35t, revision B.0 (vivado-boards repository)",
+      "publisher": "Digilent",
+      "url": "https://github.com/Digilent/vivado-boards/tree/master/new/board_files/cmod_a7-35t/B.0",
+      "kind": "code",
+      "covers": "Named interfaces, FPGA part name, reset button, and a second ball list (part0_pins.xml) used to check the constraint file.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: board.xml 22,890 bytes, part0_pins.xml 5,212 bytes; repository HEAD d8d43ed9f3f7e367ee3de82782ed601d88305677. Licence MIT (License.txt, 2021)."
+    },
+    "photo-top": {
+      "label": "Cmod A7 top view product photo (Rev B)",
+      "publisher": "Digilent",
+      "url": "https://cdn11.bigcommerce.com/s-7gavg/images/stencil/original/products/516/4032/Cmod_A7-top-600__97587.1670978506.png",
+      "kind": "other",
+      "covers": "Straight-on top view of a Rev B board: which outline is which part, printed labels, square pads of pins 1 and 25.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: HTTP 200, 56,432 bytes, PNG 600 x 600. No licence stated."
+    },
+    "photo-bottom": {
+      "label": "Cmod A7 bottom view product photo (Rev B)",
+      "publisher": "Digilent",
+      "url": "https://cdn11.bigcommerce.com/s-7gavg/images/stencil/original/products/516/4034/Cmod_A7-bottom-600__60047.1670984730.png",
+      "kind": "other",
+      "covers": "Straight-on view of the underside: which parts sit there, 'REV B' and 'PB200-328' on the silk, JA's square pad.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: HTTP 200, 56,777 bytes, PNG 600 x 600. No licence stated."
+    },
+    "photo-oblique": {
+      "label": "Cmod A7 angled product photo",
+      "publisher": "Digilent",
+      "url": "https://cdn11.bigcommerce.com/s-7gavg/images/stencil/original/products/516/4033/Cmod_A7-obl-600__50330.1670977720.png",
+      "kind": "other",
+      "covers": "Angled view: the Pmod socket stands upright and the two pin rows point down.",
+      "resolved": true,
+      "linkNote": "Opened 2026-12-22: HTTP 200, 69,303 bytes, PNG 600 x 600. No licence stated."
+    }
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The board sold today is the Cmod A7-35T, SKU 410-328-35.",
+      "value": "Cmod A7-35T; SKU 410-328-35; part number 410-328",
+      "source": "shop-page",
+      "locator": "Page title; SKU line; product data",
+      "quote": "Cmod A7-35T: Breadboardable Artix-7 FPGA Module | SKU: 410-328-35 | \"mpn\":\"410-328\""
+    },
+    {
+      "id": "F2",
+      "claim": "The schematic Digilent links from the shop page today is the Rev C.0 file, so the page models Rev C.0.",
+      "value": "cmod_a7_sch_rev_c0.pdf",
+      "source": "shop-page",
+      "locator": "Quick Links, 'Schematic' button",
+      "quote": "<a class=\"button button--default\" href=\"https://digilent.com/reference/_media/reference/programmable-logic/cmod-a7/cmod_a7_sch_rev_c0.pdf\" target=\"_blank\" rel=\"noopener\">Schematic</a>"
+    },
+    {
+      "id": "F3",
+      "claim": "The Rev C.0 schematic is dated 4/25/2019, in 7 sheets.",
+      "value": "Sheets: 1 GENERAL IO; 2 CONFIG, SPI FLASH; 3 FPGA BANKS; 4 FPGA POWER; 5 USB PROG/UART (blank); 6 MEMORY; 7 POWER",
+      "source": "schematic-rev-c",
+      "locator": "Title block, every sheet",
+      "quote": "Title Cmod A7 | Rev C.0 | Circuit GENERAL IO | Doc# 500-328 | Engineer MTA | Author GMA | Date 4/25/2019 | Sheet# 1 out of 7 | Copyright 2019"
+    },
+    {
+      "id": "F4",
+      "claim": "The PDF manual was revised October 4, 2019 and is for Rev. B.",
+      "value": "Rev. B",
+      "source": "reference-manual",
+      "locator": "Page 1",
+      "quote": "Revised October 4, 2019 / This manual applies to the Cmod A7 Rev. B"
+    },
+    {
+      "id": "F5",
+      "claim": "The Cmod A7 comes with a 15T or a 35T FPGA, and the FPGA's capabilities are the only difference.",
+      "value": "Cmod A7-15T: XC7A15T-1CPG236C; Cmod A7-35T: XC7A35T-1CPG236C",
+      "source": "reference-manual",
+      "locator": "Page 1, Overview; page 2, variant table",
+      "quote": "The only difference between the Cmod A7-15T and Cmod A7-35T are the capabilities of the FPGA found on the board. | FPGA Part XC7A15T-1CPG236C XC7A35T-1CPG236C"
+    },
+    {
+      "id": "F6",
+      "claim": "The 35T has 20,800 look-up tables, 41,600 flip-flops, 225 KB of block RAM and 5 clock management tiles.",
+      "value": "As claimed",
+      "source": "reference-manual",
+      "locator": "Page 2, variant table, Cmod A7-35T column",
+      "quote": "Look-up Tables (LUTs) 10,400 20,800 | Flip-Flops 20,800 41,600 | Block RAM 112.5 KB 225 KB | Clock Management Tiles 5 5"
+    },
+    {
+      "id": "F7",
+      "claim": "It is a 48-pin DIP board for solderless breadboards.",
+      "value": "44 digital, 2 analog, 0.7 by 2.75 in",
+      "source": "reference-manual",
+      "locator": "Page 1, Overview",
+      "quote": "The Digilent Cmod A7 is a small, 48-pin DIP form factor board built around a Xilinx Artix-7 FPGA. ... There are 44 Digital FPGA I/O signals and two FPGA Analog inputs that are routed to 100-mil-spaced through-hole pins so that users can integrate programmable logic design directly into a solderless breadboard circuit. At just 0.7” by 2.75”, it can also be loaded in a standard socket and used in embedded systems."
+    },
+    {
+      "id": "F8",
+      "claim": "Feature list: SRAM, flash, supply range, LEDs, buttons, connectors.",
+      "value": "512KB SRAM; 4MB flash; 2 LEDs; 1 RGB LED; 2 buttons; 48-pin DIP; one Pmod",
+      "source": "shop-page",
+      "locator": "Description, System Features to Expansion Connectors",
+      "quote": "512KB SRAM with an 8-bit bus and 8ns access times | 4MB Quad-SPI Flash | USB-JTAG Programming Circuitry | Powered from USB or external 3.3-5.5V supply connected to DIP pins | USB-UART bridge | 2 LEDs | 1 RGB LED | 2 Push Buttons | 48-pin DIP connector with 44 Digital I/O and 2 Analog inputs (0-3.3V) | One Pmod connector with 8 Digital I/O"
+    },
+    {
+      "id": "F9",
+      "claim": "The free edition of Vivado supports both variants.",
+      "value": "WebPACK",
+      "source": "shop-page",
+      "locator": "Description",
+      "quote": "Both variants of the Cmod A7 are supported by the free WebPACK edition of the Vivado Design Suite."
+    },
+    {
+      "id": "F10",
+      "claim": "Vivado's name for the FPGA is xc7a35tcpg236-1.",
+      "value": "xc7a35tcpg236-1",
+      "source": "vivado-board-files",
+      "locator": "board.xml, component part0; part0_pins.xml, part_info",
+      "quote": "part_name=\"xc7a35tcpg236-1\""
+    },
+    {
+      "id": "F11",
+      "claim": "J1 is DIP pins 1 to 24 in order: PIO01 to PIO14, AIN15, AIN16, PIO17 to PIO23, VU.",
+      "value": "J1 pad n is DIP pin n",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 1, J1, column DIP PIN#",
+      "quote": "DIP PIN# 1 PIO01 ... 14 PIO14 | 15 AIN15 | 16 AIN16 | 17 PIO17 ... 23 PIO23 | 24 VU (J1, 1x24)"
+    },
+    {
+      "id": "F12",
+      "claim": "J2 is DIP pins 25 to 48: GND, then PIO26 to PIO48.",
+      "value": "J2 pad n is DIP pin 24 + n",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 1, J2, column DIP PIN#",
+      "quote": "DIP PIN# 48 PIO48 (24) ... 26 PIO26 (2) | 25 GND (1) (J2, 1x24)"
+    },
+    {
+      "id": "F13",
+      "claim": "Seen from above, pins 1 and 48 are at the Pmod end, and pins 24 and 25 at the USB end; the count goes down one row and back up the other.",
+      "value": "With the Pmod at the top: 1 to 24 down the left, 25 to 48 up the right",
+      "source": "reference-manual",
+      "locator": "Page 9, Figure 8.1 DIP pin diagram",
+      "quote": "Left column 1 to 24 from the Pmod to the USB socket; right column 48 to 25 | Digital | Analog 15 16 | VU 24 | GND 25"
+    },
+    {
+      "id": "F14",
+      "claim": "The board marks the same numbering: square pads at pin 1 (Pmod end) and pin 25 (USB end), and the numbers 1, 6, 10, 20, 24 and VU on one row and GND, 25, 29, 33, 39, 43 and 48 on the other.",
+      "value": "As claimed",
+      "source": "photo-top",
+      "locator": "Silk beside the two rows",
+      "quote": "1 | 6 | 10 | 20 | 24 | VU ; GND | 25 | 29 | 33 | 39 | 43 | 48"
+    },
+    {
+      "id": "F15",
+      "claim": "JA pins 1 to 4 and 7 to 10 are signals, 5 and 11 ground, 6 and 12 3.3 V, each signal through 200 ohm.",
+      "value": "R14 to R19, R21, R22: 200",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 1, JA (Pmod 2x6)",
+      "quote": "JA1 R14 200 | JA2 R16 200 | JA3 R18 200 | JA4 R21 200 | JA7 R15 200 | JA8 R17 200 | JA9 R19 200 | JA10 R22 200 | GND 5, 11 | VCC3V3 6, 12"
+    },
+    {
+      "id": "F16",
+      "claim": "JA pins 1 to 6 are the row nearer the buttons, pin 1 at the end beside DIP pin 1.",
+      "value": "Silk beside the inner row 1, 2, 3, 4, G, V; beside the outer row 7, G, V. The underside photo shows JA's square pad in the inner row at the J1 end.",
+      "source": "photo-top",
+      "locator": "Silk beside JA",
+      "quote": "1 | 2 | 3 | 4 | G | V (inner side); 7 | G | V (outer side)"
+    },
+    {
+      "id": "F17",
+      "claim": "The Pmod's FPGA pins, from the manual.",
+      "value": "JA1 G17, JA2 G19, JA3 N18, JA4 L18, JA7 H17, JA8 H19, JA9 J19, JA10 K18",
+      "source": "reference-manual",
+      "locator": "Page 11, Table 9.1",
+      "quote": "Pin 1 G17 | Pin 2 G19 | Pin 3 N18 | Pin 4 L18 | Pin 7 H17 | Pin 8 H19 | Pin 9 J19 | Pin 10 K18"
+    },
+    {
+      "id": "F18",
+      "claim": "The Pmod port's VCC and GND pins and current.",
+      "value": "6 and 12 are 3.3 V, 5 and 11 ground, up to 1 A within the regulator budget",
+      "source": "reference-manual",
+      "locator": "Page 11, section 9",
+      "quote": "Each 12-pin Pmod connector provides two 3.3V VCC signals (pins 6 and 12), two ground signals (pins 5 and 11), and eight logic signals, as shown in Fig. 9.1. The VCC and Ground pins can deliver up to 1A of current, but care must be taken not to exceed any of the power budgets of the onboard regulators of the external power supply"
+    },
+    {
+      "id": "F19",
+      "claim": "DIP pin 1 (PIO01) is FPGA pin M3, port pio1.",
+      "value": "M3; pio1; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 42",
+      "quote": "#set_property -dict { PACKAGE_PIN M3    IOSTANDARD LVCMOS33 } [get_ports { pio1  }]; #IO_L8N_T1_AD14N_35 Sch=pio[01]"
+    },
+    {
+      "id": "F20",
+      "claim": "DIP pin 2 (PIO02) is FPGA pin L3, port pio2.",
+      "value": "L3; pio2; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 43",
+      "quote": "#set_property -dict { PACKAGE_PIN L3    IOSTANDARD LVCMOS33 } [get_ports { pio2  }]; #IO_L8P_T1_AD14P_35 Sch=pio[02]"
+    },
+    {
+      "id": "F21",
+      "claim": "DIP pin 3 (PIO03) is FPGA pin A16, port pio3.",
+      "value": "A16; pio3; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 44",
+      "quote": "#set_property -dict { PACKAGE_PIN A16   IOSTANDARD LVCMOS33 } [get_ports { pio3  }]; #IO_L12P_T1_MRCC_16 Sch=pio[03]"
+    },
+    {
+      "id": "F22",
+      "claim": "DIP pin 4 (PIO04) is FPGA pin K3, port pio4.",
+      "value": "K3; pio4; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 45",
+      "quote": "#set_property -dict { PACKAGE_PIN K3    IOSTANDARD LVCMOS33 } [get_ports { pio4  }]; #IO_L7N_T1_AD6N_35 Sch=pio[04]"
+    },
+    {
+      "id": "F23",
+      "claim": "DIP pin 5 (PIO05) is FPGA pin C15, port pio5.",
+      "value": "C15; pio5; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 46",
+      "quote": "#set_property -dict { PACKAGE_PIN C15   IOSTANDARD LVCMOS33 } [get_ports { pio5  }]; #IO_L11P_T1_SRCC_16 Sch=pio[05]"
+    },
+    {
+      "id": "F24",
+      "claim": "DIP pin 6 (PIO06) is FPGA pin H1, port pio6.",
+      "value": "H1; pio6; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 47",
+      "quote": "#set_property -dict { PACKAGE_PIN H1    IOSTANDARD LVCMOS33 } [get_ports { pio6  }]; #IO_L3P_T0_DQS_AD5P_35 Sch=pio[06]"
+    },
+    {
+      "id": "F25",
+      "claim": "DIP pin 7 (PIO07) is FPGA pin A15, port pio7.",
+      "value": "A15; pio7; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 48",
+      "quote": "#set_property -dict { PACKAGE_PIN A15   IOSTANDARD LVCMOS33 } [get_ports { pio7  }]; #IO_L6N_T0_VREF_16 Sch=pio[07]"
+    },
+    {
+      "id": "F26",
+      "claim": "DIP pin 8 (PIO08) is FPGA pin B15, port pio8.",
+      "value": "B15; pio8; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 49",
+      "quote": "#set_property -dict { PACKAGE_PIN B15   IOSTANDARD LVCMOS33 } [get_ports { pio8  }]; #IO_L11N_T1_SRCC_16 Sch=pio[08]"
+    },
+    {
+      "id": "F27",
+      "claim": "DIP pin 9 (PIO09) is FPGA pin A14, port pio9.",
+      "value": "A14; pio9; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 50",
+      "quote": "#set_property -dict { PACKAGE_PIN A14   IOSTANDARD LVCMOS33 } [get_ports { pio9  }]; #IO_L6P_T0_16 Sch=pio[09]"
+    },
+    {
+      "id": "F28",
+      "claim": "DIP pin 10 (PIO10) is FPGA pin J3, port pio10.",
+      "value": "J3; pio10; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 51",
+      "quote": "#set_property -dict { PACKAGE_PIN J3    IOSTANDARD LVCMOS33 } [get_ports { pio10 }]; #IO_L7P_T1_AD6P_35 Sch=pio[10]"
+    },
+    {
+      "id": "F29",
+      "claim": "DIP pin 11 (PIO11) is FPGA pin J1, port pio11.",
+      "value": "J1; pio11; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 52",
+      "quote": "#set_property -dict { PACKAGE_PIN J1    IOSTANDARD LVCMOS33 } [get_ports { pio11 }]; #IO_L3N_T0_DQS_AD5N_35 Sch=pio[11]"
+    },
+    {
+      "id": "F30",
+      "claim": "DIP pin 12 (PIO12) is FPGA pin K2, port pio12.",
+      "value": "K2; pio12; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 53",
+      "quote": "#set_property -dict { PACKAGE_PIN K2    IOSTANDARD LVCMOS33 } [get_ports { pio12 }]; #IO_L5P_T0_AD13P_35 Sch=pio[12]"
+    },
+    {
+      "id": "F31",
+      "claim": "DIP pin 13 (PIO13) is FPGA pin L1, port pio13.",
+      "value": "L1; pio13; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 54",
+      "quote": "#set_property -dict { PACKAGE_PIN L1    IOSTANDARD LVCMOS33 } [get_ports { pio13 }]; #IO_L6N_T0_VREF_35 Sch=pio[13]"
+    },
+    {
+      "id": "F32",
+      "claim": "DIP pin 14 (PIO14) is FPGA pin L2, port pio14.",
+      "value": "L2; pio14; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 55",
+      "quote": "#set_property -dict { PACKAGE_PIN L2    IOSTANDARD LVCMOS33 } [get_ports { pio14 }]; #IO_L5N_T0_AD13N_35 Sch=pio[14]"
+    },
+    {
+      "id": "F33",
+      "claim": "DIP pin 15 (AIN15) is FPGA pin G3, port xa_p[0].",
+      "value": "G3; xa_p[0]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 36",
+      "quote": "#set_property -dict { PACKAGE_PIN G3    IOSTANDARD LVCMOS33 } [get_ports { xa_p[0] }]; #IO_L1P_T0_AD4P_35 Sch=ain_p[15]"
+    },
+    {
+      "id": "F34",
+      "claim": "DIP pin 15 (AIN15) is FPGA pin G2, port xa_n[0].",
+      "value": "G2; xa_n[0]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 35",
+      "quote": "#set_property -dict { PACKAGE_PIN G2    IOSTANDARD LVCMOS33 } [get_ports { xa_n[0] }]; #IO_L1N_T0_AD4N_35 Sch=ain_n[15]"
+    },
+    {
+      "id": "F35",
+      "claim": "DIP pin 16 (AIN16) is FPGA pin H2, port xa_p[1].",
+      "value": "H2; xa_p[1]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 38",
+      "quote": "#set_property -dict { PACKAGE_PIN H2    IOSTANDARD LVCMOS33 } [get_ports { xa_p[1] }]; #IO_L2P_T0_AD12P_35 Sch=ain_p[16]"
+    },
+    {
+      "id": "F36",
+      "claim": "DIP pin 16 (AIN16) is FPGA pin J2, port xa_n[1].",
+      "value": "J2; xa_n[1]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 37",
+      "quote": "#set_property -dict { PACKAGE_PIN J2    IOSTANDARD LVCMOS33 } [get_ports { xa_n[1] }]; #IO_L2N_T0_AD12N_35 Sch=ain_n[16]"
+    },
+    {
+      "id": "F37",
+      "claim": "DIP pin 17 (PIO17) is FPGA pin M1, port pio17.",
+      "value": "M1; pio17; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 56",
+      "quote": "#set_property -dict { PACKAGE_PIN M1    IOSTANDARD LVCMOS33 } [get_ports { pio17 }]; #IO_L9N_T1_DQS_AD7N_35 Sch=pio[17]"
+    },
+    {
+      "id": "F38",
+      "claim": "DIP pin 18 (PIO18) is FPGA pin N3, port pio18.",
+      "value": "N3; pio18; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 57",
+      "quote": "#set_property -dict { PACKAGE_PIN N3    IOSTANDARD LVCMOS33 } [get_ports { pio18 }]; #IO_L12P_T1_MRCC_35 Sch=pio[18]"
+    },
+    {
+      "id": "F39",
+      "claim": "DIP pin 19 (PIO19) is FPGA pin P3, port pio19.",
+      "value": "P3; pio19; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 58",
+      "quote": "#set_property -dict { PACKAGE_PIN P3    IOSTANDARD LVCMOS33 } [get_ports { pio19 }]; #IO_L12N_T1_MRCC_35 Sch=pio[19]"
+    },
+    {
+      "id": "F40",
+      "claim": "DIP pin 20 (PIO20) is FPGA pin M2, port pio20.",
+      "value": "M2; pio20; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 59",
+      "quote": "#set_property -dict { PACKAGE_PIN M2    IOSTANDARD LVCMOS33 } [get_ports { pio20 }]; #IO_L9P_T1_DQS_AD7P_35 Sch=pio[20]"
+    },
+    {
+      "id": "F41",
+      "claim": "DIP pin 21 (PIO21) is FPGA pin N1, port pio21.",
+      "value": "N1; pio21; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 60",
+      "quote": "#set_property -dict { PACKAGE_PIN N1    IOSTANDARD LVCMOS33 } [get_ports { pio21 }]; #IO_L10N_T1_AD15N_35 Sch=pio[21]"
+    },
+    {
+      "id": "F42",
+      "claim": "DIP pin 22 (PIO22) is FPGA pin N2, port pio22.",
+      "value": "N2; pio22; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 61",
+      "quote": "#set_property -dict { PACKAGE_PIN N2    IOSTANDARD LVCMOS33 } [get_ports { pio22 }]; #IO_L10P_T1_AD15P_35 Sch=pio[22]"
+    },
+    {
+      "id": "F43",
+      "claim": "DIP pin 23 (PIO23) is FPGA pin P1, port pio23.",
+      "value": "P1; pio23; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 62",
+      "quote": "#set_property -dict { PACKAGE_PIN P1    IOSTANDARD LVCMOS33 } [get_ports { pio23 }]; #IO_L19N_T3_VREF_35 Sch=pio[23]"
+    },
+    {
+      "id": "F44",
+      "claim": "DIP pin 26 (PIO26) is FPGA pin R3, port pio26.",
+      "value": "R3; pio26; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 63",
+      "quote": "#set_property -dict { PACKAGE_PIN R3    IOSTANDARD LVCMOS33 } [get_ports { pio26 }]; #IO_L2P_T0_34 Sch=pio[26]"
+    },
+    {
+      "id": "F45",
+      "claim": "DIP pin 27 (PIO27) is FPGA pin T3, port pio27.",
+      "value": "T3; pio27; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 64",
+      "quote": "#set_property -dict { PACKAGE_PIN T3    IOSTANDARD LVCMOS33 } [get_ports { pio27 }]; #IO_L2N_T0_34 Sch=pio[27]"
+    },
+    {
+      "id": "F46",
+      "claim": "DIP pin 28 (PIO28) is FPGA pin R2, port pio28.",
+      "value": "R2; pio28; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 65",
+      "quote": "#set_property -dict { PACKAGE_PIN R2    IOSTANDARD LVCMOS33 } [get_ports { pio28 }]; #IO_L1P_T0_34 Sch=pio[28]"
+    },
+    {
+      "id": "F47",
+      "claim": "DIP pin 29 (PIO29) is FPGA pin T1, port pio29.",
+      "value": "T1; pio29; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 66",
+      "quote": "#set_property -dict { PACKAGE_PIN T1    IOSTANDARD LVCMOS33 } [get_ports { pio29 }]; #IO_L3P_T0_DQS_34 Sch=pio[29]"
+    },
+    {
+      "id": "F48",
+      "claim": "DIP pin 30 (PIO30) is FPGA pin T2, port pio30.",
+      "value": "T2; pio30; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 67",
+      "quote": "#set_property -dict { PACKAGE_PIN T2    IOSTANDARD LVCMOS33 } [get_ports { pio30 }]; #IO_L1N_T0_34 Sch=pio[30]"
+    },
+    {
+      "id": "F49",
+      "claim": "DIP pin 31 (PIO31) is FPGA pin U1, port pio31.",
+      "value": "U1; pio31; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 68",
+      "quote": "#set_property -dict { PACKAGE_PIN U1    IOSTANDARD LVCMOS33 } [get_ports { pio31 }]; #IO_L3N_T0_DQS_34 Sch=pio[31]"
+    },
+    {
+      "id": "F50",
+      "claim": "DIP pin 32 (PIO32) is FPGA pin W2, port pio32.",
+      "value": "W2; pio32; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 69",
+      "quote": "#set_property -dict { PACKAGE_PIN W2    IOSTANDARD LVCMOS33 } [get_ports { pio32 }]; #IO_L5N_T0_34 Sch=pio[32]"
+    },
+    {
+      "id": "F51",
+      "claim": "DIP pin 33 (PIO33) is FPGA pin V2, port pio33.",
+      "value": "V2; pio33; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 70",
+      "quote": "#set_property -dict { PACKAGE_PIN V2    IOSTANDARD LVCMOS33 } [get_ports { pio33 }]; #IO_L5P_T0_34 Sch=pio[33]"
+    },
+    {
+      "id": "F52",
+      "claim": "DIP pin 34 (PIO34) is FPGA pin W3, port pio34.",
+      "value": "W3; pio34; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 71",
+      "quote": "#set_property -dict { PACKAGE_PIN W3    IOSTANDARD LVCMOS33 } [get_ports { pio34 }]; #IO_L6N_T0_VREF_34 Sch=pio[34]"
+    },
+    {
+      "id": "F53",
+      "claim": "DIP pin 35 (PIO35) is FPGA pin V3, port pio35.",
+      "value": "V3; pio35; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 72",
+      "quote": "#set_property -dict { PACKAGE_PIN V3    IOSTANDARD LVCMOS33 } [get_ports { pio35 }]; #IO_L6P_T0_34 Sch=pio[35]"
+    },
+    {
+      "id": "F54",
+      "claim": "DIP pin 36 (PIO36) is FPGA pin W5, port pio36.",
+      "value": "W5; pio36; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 73",
+      "quote": "#set_property -dict { PACKAGE_PIN W5    IOSTANDARD LVCMOS33 } [get_ports { pio36 }]; #IO_L12P_T1_MRCC_34 Sch=pio[36]"
+    },
+    {
+      "id": "F55",
+      "claim": "DIP pin 37 (PIO37) is FPGA pin V4, port pio37.",
+      "value": "V4; pio37; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 74",
+      "quote": "#set_property -dict { PACKAGE_PIN V4    IOSTANDARD LVCMOS33 } [get_ports { pio37 }]; #IO_L11N_T1_SRCC_34 Sch=pio[37]"
+    },
+    {
+      "id": "F56",
+      "claim": "DIP pin 38 (PIO38) is FPGA pin U4, port pio38.",
+      "value": "U4; pio38; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 75",
+      "quote": "#set_property -dict { PACKAGE_PIN U4    IOSTANDARD LVCMOS33 } [get_ports { pio38 }]; #IO_L11P_T1_SRCC_34 Sch=pio[38]"
+    },
+    {
+      "id": "F57",
+      "claim": "DIP pin 39 (PIO39) is FPGA pin V5, port pio39.",
+      "value": "V5; pio39; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 76",
+      "quote": "#set_property -dict { PACKAGE_PIN V5    IOSTANDARD LVCMOS33 } [get_ports { pio39 }]; #IO_L16N_T2_34 Sch=pio[39]"
+    },
+    {
+      "id": "F58",
+      "claim": "DIP pin 40 (PIO40) is FPGA pin W4, port pio40.",
+      "value": "W4; pio40; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 77",
+      "quote": "#set_property -dict { PACKAGE_PIN W4    IOSTANDARD LVCMOS33 } [get_ports { pio40 }]; #IO_L12N_T1_MRCC_34 Sch=pio[40]"
+    },
+    {
+      "id": "F59",
+      "claim": "DIP pin 41 (PIO41) is FPGA pin U5, port pio41.",
+      "value": "U5; pio41; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 78",
+      "quote": "#set_property -dict { PACKAGE_PIN U5    IOSTANDARD LVCMOS33 } [get_ports { pio41 }]; #IO_L16P_T2_34 Sch=pio[41]"
+    },
+    {
+      "id": "F60",
+      "claim": "DIP pin 42 (PIO42) is FPGA pin U2, port pio42.",
+      "value": "U2; pio42; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 79",
+      "quote": "#set_property -dict { PACKAGE_PIN U2    IOSTANDARD LVCMOS33 } [get_ports { pio42 }]; #IO_L9N_T1_DQS_34 Sch=pio[42]"
+    },
+    {
+      "id": "F61",
+      "claim": "DIP pin 43 (PIO43) is FPGA pin W6, port pio43.",
+      "value": "W6; pio43; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 80",
+      "quote": "#set_property -dict { PACKAGE_PIN W6    IOSTANDARD LVCMOS33 } [get_ports { pio43 }]; #IO_L13N_T2_MRCC_34 Sch=pio[43]"
+    },
+    {
+      "id": "F62",
+      "claim": "DIP pin 44 (PIO44) is FPGA pin U3, port pio44.",
+      "value": "U3; pio44; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 81",
+      "quote": "#set_property -dict { PACKAGE_PIN U3    IOSTANDARD LVCMOS33 } [get_ports { pio44 }]; #IO_L9P_T1_DQS_34 Sch=pio[44]"
+    },
+    {
+      "id": "F63",
+      "claim": "DIP pin 45 (PIO45) is FPGA pin U7, port pio45.",
+      "value": "U7; pio45; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 82",
+      "quote": "#set_property -dict { PACKAGE_PIN U7    IOSTANDARD LVCMOS33 } [get_ports { pio45 }]; #IO_L19P_T3_34 Sch=pio[45]"
+    },
+    {
+      "id": "F64",
+      "claim": "DIP pin 46 (PIO46) is FPGA pin W7, port pio46.",
+      "value": "W7; pio46; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 83",
+      "quote": "#set_property -dict { PACKAGE_PIN W7    IOSTANDARD LVCMOS33 } [get_ports { pio46 }]; #IO_L13P_T2_MRCC_34 Sch=pio[46]"
+    },
+    {
+      "id": "F65",
+      "claim": "DIP pin 47 (PIO47) is FPGA pin U8, port pio47.",
+      "value": "U8; pio47; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 84",
+      "quote": "#set_property -dict { PACKAGE_PIN U8    IOSTANDARD LVCMOS33 } [get_ports { pio47 }]; #IO_L14P_T2_SRCC_34 Sch=pio[47]"
+    },
+    {
+      "id": "F66",
+      "claim": "DIP pin 48 (PIO48) is FPGA pin V8, port pio48.",
+      "value": "V8; pio48; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 85",
+      "quote": "#set_property -dict { PACKAGE_PIN V8    IOSTANDARD LVCMOS33 } [get_ports { pio48 }]; #IO_L14N_T2_SRCC_34 Sch=pio[48]"
+    },
+    {
+      "id": "F67",
+      "claim": "Pmod pin JA1 (JA1) is FPGA pin G17, port ja[0].",
+      "value": "G17; ja[0]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 24",
+      "quote": "#set_property -dict { PACKAGE_PIN G17   IOSTANDARD LVCMOS33 } [get_ports { ja[0] }]; #IO_L5N_T0_D07_14 Sch=ja[1]"
+    },
+    {
+      "id": "F68",
+      "claim": "Pmod pin JA2 (JA2) is FPGA pin G19, port ja[1].",
+      "value": "G19; ja[1]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 25",
+      "quote": "#set_property -dict { PACKAGE_PIN G19   IOSTANDARD LVCMOS33 } [get_ports { ja[1] }]; #IO_L4N_T0_D05_14 Sch=ja[2]"
+    },
+    {
+      "id": "F69",
+      "claim": "Pmod pin JA3 (JA3) is FPGA pin N18, port ja[2].",
+      "value": "N18; ja[2]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 26",
+      "quote": "#set_property -dict { PACKAGE_PIN N18   IOSTANDARD LVCMOS33 } [get_ports { ja[2] }]; #IO_L9P_T1_DQS_14 Sch=ja[3]"
+    },
+    {
+      "id": "F70",
+      "claim": "Pmod pin JA4 (JA4) is FPGA pin L18, port ja[3].",
+      "value": "L18; ja[3]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 27",
+      "quote": "#set_property -dict { PACKAGE_PIN L18   IOSTANDARD LVCMOS33 } [get_ports { ja[3] }]; #IO_L8P_T1_D11_14 Sch=ja[4]"
+    },
+    {
+      "id": "F71",
+      "claim": "Pmod pin JA7 (JA7) is FPGA pin H17, port ja[4].",
+      "value": "H17; ja[4]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 28",
+      "quote": "#set_property -dict { PACKAGE_PIN H17   IOSTANDARD LVCMOS33 } [get_ports { ja[4] }]; #IO_L5P_T0_D06_14 Sch=ja[7]"
+    },
+    {
+      "id": "F72",
+      "claim": "Pmod pin JA8 (JA8) is FPGA pin H19, port ja[5].",
+      "value": "H19; ja[5]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 29",
+      "quote": "#set_property -dict { PACKAGE_PIN H19   IOSTANDARD LVCMOS33 } [get_ports { ja[5] }]; #IO_L4P_T0_D04_14 Sch=ja[8]"
+    },
+    {
+      "id": "F73",
+      "claim": "Pmod pin JA9 (JA9) is FPGA pin J19, port ja[6].",
+      "value": "J19; ja[6]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 30",
+      "quote": "#set_property -dict { PACKAGE_PIN J19   IOSTANDARD LVCMOS33 } [get_ports { ja[6] }]; #IO_L6N_T0_D08_VREF_14 Sch=ja[9]"
+    },
+    {
+      "id": "F74",
+      "claim": "Pmod pin JA10 (JA10) is FPGA pin K18, port ja[7].",
+      "value": "K18; ja[7]; LVCMOS33",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 31",
+      "quote": "#set_property -dict { PACKAGE_PIN K18   IOSTANDARD LVCMOS33 } [get_ports { ja[7] }]; #IO_L8N_T1_D12_14 Sch=ja[10]"
+    },
+    {
+      "id": "F75",
+      "claim": "Every signal net on schematic sheet 3 reaches the same FPGA pin as in the constraint file.",
+      "value": "66 nets matched by position on the sheet with a script (44 PIO, 8 JA, 4 AIN, LEDs, buttons, clock, serial); CRYPTO_SDA on D17 read by eye",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 3 FPGA BANKS",
+      "quote": "M3 PIO01 | L3 PIO02 | A16 PIO03 | ... | U8 PIO47 | V8 PIO48 | G3 AIN15_P | G2 AIN15_N | H2 AIN16_P | J2 AIN16_N"
+    },
+    {
+      "id": "F76",
+      "claim": "Pins 15 and 16 measure 0 V to 3.3 V relative to GND on pin 25; a circuit scales that to the 0 to 1 V the FPGA expects.",
+      "value": "0 to 3.3 V",
+      "source": "reference-manual",
+      "locator": "Page 10, section 8.2",
+      "quote": "Pins 15 and 16 of the DIP connector are used as analog inputs to the XADC module of the FPGA. The FPGA expects that the inputs range from 0-1V, so we use an external circuit to scale down the input voltage from 3.3V. ... This circuit allows the XACD module to accurately measure any voltage between 0V and 3.3V (relative to GND on pin 25) that is applied to either of these pins."
+    },
+    {
+      "id": "F77",
+      "claim": "The divider is 2.32 kΩ over 1 kΩ, then 140 Ω and 1 nF at the FPGA.",
+      "value": "1 / 3.32 of the pin voltage: 3.3 V gives 0.994 V",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 1, AIN15 and AIN16",
+      "quote": "R6 2.32K 1% | R7 2.32K 1% | R12 1K 1% | R13 1K 1% | R8 140 1% | R10 140 1% | R9 845 1% | R11 845 1% | C1 1nF | C2 1nF"
+    },
+    {
+      "id": "F78",
+      "claim": "Pin 15 is analog channel VAUX4 and pin 16 VAUX12.",
+      "value": "vaux4, vaux12",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 34",
+      "quote": "## Only declare these if you want to use pins 15 and 16 as single ended analog inputs. pin 15 -> vaux4, pin16 -> vaux12"
+    },
+    {
+      "id": "F79",
+      "claim": "The converter is 12 bits, 1 MSPS.",
+      "value": "12 bits, 1 MSPS",
+      "source": "reference-manual",
+      "locator": "Page 10, section 8.2",
+      "quote": "The XADC core within the Artix-7 is a dual-channel 12-bit analog-to-digital converter capable of operating at 1 MSPS."
+    },
+    {
+      "id": "F80",
+      "claim": "USB takes 4.5 to 5.5 V; VU 3.32 to 5.5 V, 5 V recommended.",
+      "value": "USB J3 4.5/5/5.5; J1 pin 24 3.32/5/5.5",
+      "source": "reference-manual",
+      "locator": "Page 3, Table 1.1.1",
+      "quote": "USB J3 USB5V0 4.5/5/5.5 | DIP J1 (Pin 24) VU 3.32/5/5.5"
+    },
+    {
+      "id": "F81",
+      "claim": "The lowest VU depends on the current drawn from the Pmod.",
+      "value": "3.32 V at 0 mA, 3.38 V at 100 mA, 3.48 V at 250 mA",
+      "source": "reference-manual",
+      "locator": "Page 3, section 1.1",
+      "quote": "With 0mA drawn from the Pmod header, the minimum external voltage is 3.32V. With 100mA drawn from the Pmod header, the minimum external voltage is 3.38V. With 250mA drawn from the Pmod header, the minimum external voltage is 3.48V."
+    },
+    {
+      "id": "F82",
+      "claim": "The schematic asks for 4.5 to 5.5 V on VU.",
+      "value": "4.5 to 5.5 V",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 7 POWER, note top left",
+      "quote": "Note: VU must be between 4.5 and 5.5V for safe operation."
+    },
+    {
+      "id": "F83",
+      "claim": "Pins 24 and 25 are the external supply input.",
+      "value": "VU and GND",
+      "source": "reference-manual",
+      "locator": "Page 3, section 1.1",
+      "quote": "It is possible to power the Cmod A7 from either USB or from an external power supply attached to pins 24 and 25 of the DIP connector, labeled “VU” and “GND”, respectively."
+    },
+    {
+      "id": "F84",
+      "claim": "With USB plugged in, VU is driven to the USB voltage, and a supply on VU must be disconnected first.",
+      "value": "Risk of damaging the supply, a battery above all",
+      "source": "reference-manual",
+      "locator": "Page 3, Warning (repeated on pages 4 and 7)",
+      "quote": "Warning: When a USB host is attached to the Micro-USB connector, the VU pin on the DIP connector (pin 24) is driven to the voltage being provided by the USB host (typically between 4.5V-5.5V). If you have a power source attached to the VU pin, you must disconnect it before attaching a USB host, or risk damaging it. This can be particularly dangerous if the power source is a battery."
+    },
+    {
+      "id": "F85",
+      "claim": "VU can power your own circuit from USB, at close to 5 V.",
+      "value": "Schottky diode drop",
+      "source": "reference-manual",
+      "locator": "Page 3, section 1.1",
+      "quote": "This allows users to power an external circuit from the USB host in addition to the Cmod A7. The VU pin is driven via a schottky diode, so a small voltage drop will occur, but it should be assumed the voltage present on VU will be close to 5V."
+    },
+    {
+      "id": "F86",
+      "claim": "D1, a PMEG2020EJ, carries USB5V0 to VU.",
+      "value": "Anode USB5V0, cathode VU",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 7 POWER, D1",
+      "quote": "USB5V0 | D1 PMEG2020EJ,115 | VU"
+    },
+    {
+      "id": "F87",
+      "claim": "The regulator is an LTC3569 with 1.0 V 1.2 A, 1.8 V 0.6 A and 3.3 V 0.6 A.",
+      "value": "VCC1V0 1.2 A; VCC1V8 0.6 A; VCC3V3 0.6 A",
+      "source": "reference-manual",
+      "locator": "Page 3, Table 1.1",
+      "quote": "VCC1V0 VU Switching PS IC10 0.95V/1.00V/1.05V 1.2A FPGA Core and Block RAM | VCC1V8 ... 0.6A FPGA AUX and ADC, USB Core | VCC3V3 ... 3.135V/3.30V/3.465V 0.6A SRAM, USB Controller, PMOD, LEDS, Buttons, FPGA USER I/O"
+    },
+    {
+      "id": "F88",
+      "claim": "Regulator part number.",
+      "value": "LTC3569EUDC#TRPBF",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 7 POWER, IC10",
+      "quote": "IC10 LTC3569EUDC#TRPBF"
+    },
+    {
+      "id": "F89",
+      "claim": "Every FPGA bank runs from 3.3 V.",
+      "value": "VCCO_0, 14, 16, 34, 35 on VCC3V3",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 4 FPGA POWER, IC2G",
+      "quote": "VCCO_0 V9 G12 | VCCO_14 | VCCO_16 | VCCO_34 | VCCO_35 | VCC3V3"
+    },
+    {
+      "id": "F90",
+      "claim": "Digilent rates the DIP pins wired to the FPGA: absolute -0.4 to 3.75 V, recommended -0.2 to 3.4 V, and -0.4 to 0.55 V with the board unpowered.",
+      "value": "As claimed",
+      "source": "reference-manual",
+      "locator": "Page 10, section 8.1, Table 8.1",
+      "quote": "Powered from USB or VU -0.4 V -0.2 V 3.4 V 3.75 V | Unpowered -0.4 V N/A N/A 0.55 V"
+    },
+    {
+      "id": "F91",
+      "claim": "No series resistors sit between the FPGA and the DIP pins.",
+      "value": "None",
+      "source": "reference-manual",
+      "locator": "Page 10, section 8.1",
+      "quote": "There are no series resistors between the FPGA and the DIP pins, so care should be taken not to cause shorts or connect them to voltages greater than allowed by the FPGA."
+    },
+    {
+      "id": "F92",
+      "claim": "Pmod signals go through 200 ohm resistors.",
+      "value": "200 ohm",
+      "source": "reference-manual",
+      "locator": "Page 11, section 9",
+      "quote": "Standard Pmod connectors are connected to the FPGA via 200-ohm series resistors."
+    },
+    {
+      "id": "F93",
+      "claim": "The FPGA's absolute maximum ratings.",
+      "value": "VCCO -0.5 to 3.6 V; VIN -0.4 V to VCCO + 0.55 V (3.85 V at 3.3 V); Tj 125 C; storage -65 to 150 C",
+      "source": "artix7-datasheet",
+      "locator": "Table 1, pages 1-2",
+      "quote": "VCCO Output drivers supply voltage for HR I/O banks –0.5 3.6 V | VIN(2)(3)(4) I/O input voltage –0.4 VCCO + 0.55 V | TSTG Storage temperature (ambient) –65 150 °C | Tj Maximum junction temperature(6) – +125 °C"
+    },
+    {
+      "id": "F94",
+      "claim": "Beyond the absolute maximum the FPGA might be damaged permanently.",
+      "value": "Table 1 note 1",
+      "source": "artix7-datasheet",
+      "locator": "Table 1, note 1, page 2",
+      "quote": "Stresses beyond those listed under Absolute Maximum Ratings might cause permanent damage to the device."
+    },
+    {
+      "id": "F95",
+      "claim": "The FPGA's recommended conditions: input -0.20 V to VCCO + 0.20 V; 10 mA per pin through the clamp diode, 200 mA per bank.",
+      "value": "3.5 V at 3.3 V; 10 mA; 200 mA",
+      "source": "artix7-datasheet",
+      "locator": "Table 2, page 2, and note 8, page 3",
+      "quote": "VIN(6) I/O input voltage –0.20 – VCCO + 0.20 V | IIN(8) Maximum current through any pin in a powered or unpowered bank when forward biasing the clamp diode. – – 10 mA | 8. A total of 200 mA per bank should not be exceeded."
+    },
+    {
+      "id": "F96",
+      "claim": "LVCMOS33 levels and drive settings.",
+      "value": "Low to 0.8 V, high from 2.0 V to 3.45 V; 4, 8, 12 or 16 mA",
+      "source": "artix7-datasheet",
+      "locator": "Table 8, row LVCMOS33, page 9; note 4",
+      "quote": "LVCMOS33 –0.300 0.8 2.000 3.450 0.400 VCCO – 0.400 Note 4 Note 4 | 4. Supported drive strengths of 4, 8, 12, or 16 mA in HR I/O banks."
+    },
+    {
+      "id": "F97",
+      "claim": "Commercial grade junction temperature is 0 to 85 C.",
+      "value": "0 to 85 C",
+      "source": "artix7-datasheet",
+      "locator": "Table 2, Temperature, page 3",
+      "quote": "Junction temperature operating range for commercial (C) temperature devices 0 – 85 °C"
+    },
+    {
+      "id": "F98",
+      "claim": "PUDC_B is pulled up to 3.3 V through 1 kΩ.",
+      "value": "E18 to VCC3V3 through R28 1K",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 2 CONFIG, SPI FLASH, R28",
+      "quote": "VCC3V3 | R28 1K | E18 IO_L3P_T0_DQS_PUDC_B_14"
+    },
+    {
+      "id": "F99",
+      "claim": "With PUDC_B high the pull-ups are off, and the pins are high impedance until the design has loaded.",
+      "value": "High-Z, no pull-ups",
+      "source": "config-guide",
+      "locator": "Table 2-4, row PUDC_B, page 22; Clear Configuration Memory, page 81; Table 5-11, page 85",
+      "quote": "When PUDC_B is High, internal pull-up resistors are disabled on each SelectIO pin. | During this time, with the exception of a few configuration output pins, the I/Os are placed in a High-Z state through the use of the global three-state (GTS) and will have an internal pull-up if PUDC_B is low. | 4 Release DONE pin | 5 Negate GTS, activating I/O"
+    },
+    {
+      "id": "F100",
+      "claim": "The USB chip is an FT2232HQ, used for the serial port and for programming.",
+      "value": "FT2232HQ; J17 and J18",
+      "source": "reference-manual",
+      "locator": "Pages 6-7, section 6",
+      "quote": "The Cmod A7 includes an FTDI FT2232HQ USB-UART bridge (attached to the Micro-USB connector) ... to produce serial data traffic on the J17 and J18 FPGA pins. | The FT2232HQ is also used as the controller for the Digilent USB-JTAG circuitry, but the USB-UART and USB-JTAG functions behave entirely independent of one another."
+    },
+    {
+      "id": "F101",
+      "claim": "TXD goes from the USB chip to J17 and RXD comes from J18.",
+      "value": "J17 in, J18 out",
+      "source": "reference-manual",
+      "locator": "Page 7, Figure 5.1 (USB-UART), arrows",
+      "quote": "TXD to J17 | RXD from J18"
+    },
+    {
+      "id": "F102",
+      "claim": "Port uart_rxd_out is FPGA pin J18.",
+      "value": "J18",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 88",
+      "quote": "#set_property -dict { PACKAGE_PIN J18   IOSTANDARD LVCMOS33 } [get_ports { uart_rxd_out }]; #IO_L7N_T1_D10_14 Sch=uart_rxd_out"
+    },
+    {
+      "id": "F103",
+      "claim": "Port uart_txd_in is FPGA pin J17.",
+      "value": "J17",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 89",
+      "quote": "#set_property -dict { PACKAGE_PIN J17   IOSTANDARD LVCMOS33 } [get_ports { uart_txd_in  }]; #IO_L7P_T1_D09_14 Sch=uart_txd_in"
+    },
+    {
+      "id": "F104",
+      "claim": "Port sysclk is FPGA pin L17.",
+      "value": "L17",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 7",
+      "quote": "#set_property -dict { PACKAGE_PIN L17   IOSTANDARD LVCMOS33 } [get_ports { sysclk }]; #IO_L12P_T1_MRCC_14 Sch=gclk"
+    },
+    {
+      "id": "F105",
+      "claim": "Port led[0] is FPGA pin A17.",
+      "value": "A17",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 11",
+      "quote": "#set_property -dict { PACKAGE_PIN A17   IOSTANDARD LVCMOS33 } [get_ports { led[0] }]; #IO_L12N_T1_MRCC_16 Sch=led[1]"
+    },
+    {
+      "id": "F106",
+      "claim": "Port led[1] is FPGA pin C16.",
+      "value": "C16",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 12",
+      "quote": "#set_property -dict { PACKAGE_PIN C16   IOSTANDARD LVCMOS33 } [get_ports { led[1] }]; #IO_L13P_T2_MRCC_16 Sch=led[2]"
+    },
+    {
+      "id": "F107",
+      "claim": "Port led0_r is FPGA pin C17.",
+      "value": "C17",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 17",
+      "quote": "#set_property -dict { PACKAGE_PIN C17   IOSTANDARD LVCMOS33 } [get_ports { led0_r }]; #IO_L14P_T2_SRCC_16 Sch=led0_r"
+    },
+    {
+      "id": "F108",
+      "claim": "Port led0_g is FPGA pin B16.",
+      "value": "B16",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 16",
+      "quote": "#set_property -dict { PACKAGE_PIN B16   IOSTANDARD LVCMOS33 } [get_ports { led0_g }]; #IO_L13N_T2_MRCC_16 Sch=led0_g"
+    },
+    {
+      "id": "F109",
+      "claim": "Port led0_b is FPGA pin B17.",
+      "value": "B17",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 15",
+      "quote": "#set_property -dict { PACKAGE_PIN B17   IOSTANDARD LVCMOS33 } [get_ports { led0_b }]; #IO_L14N_T2_SRCC_16 Sch=led0_b"
+    },
+    {
+      "id": "F110",
+      "claim": "Port btn[0] is FPGA pin A18.",
+      "value": "A18",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 20",
+      "quote": "#set_property -dict { PACKAGE_PIN A18   IOSTANDARD LVCMOS33 } [get_ports { btn[0] }]; #IO_L19N_T3_VREF_16 Sch=btn[0]"
+    },
+    {
+      "id": "F111",
+      "claim": "Port btn[1] is FPGA pin B18.",
+      "value": "B18",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 21",
+      "quote": "#set_property -dict { PACKAGE_PIN B18   IOSTANDARD LVCMOS33 } [get_ports { btn[1] }]; #IO_L19P_T3_16 Sch=btn[1]"
+    },
+    {
+      "id": "F112",
+      "claim": "Port crypto_sda is FPGA pin D17.",
+      "value": "D17",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 92",
+      "quote": "#set_property -dict { PACKAGE_PIN D17   IOSTANDARD LVCMOS33 } [get_ports { crypto_sda }]; #IO_0_14 Sch=crypto_sda"
+    },
+    {
+      "id": "F113",
+      "claim": "Port qspi_cs is FPGA pin K19.",
+      "value": "K19",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 95",
+      "quote": "#set_property -dict { PACKAGE_PIN K19   IOSTANDARD LVCMOS33 } [get_ports { qspi_cs    }]; #IO_L6P_T0_FCS_B_14 Sch=qspi_cs"
+    },
+    {
+      "id": "F114",
+      "claim": "Port qspi_dq[0] is FPGA pin D18.",
+      "value": "D18",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 96",
+      "quote": "#set_property -dict { PACKAGE_PIN D18   IOSTANDARD LVCMOS33 } [get_ports { qspi_dq[0] }]; #IO_L1P_T0_D00_MOSI_14 Sch=qspi_dq[0]"
+    },
+    {
+      "id": "F115",
+      "claim": "Port qspi_dq[1] is FPGA pin D19.",
+      "value": "D19",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 97",
+      "quote": "#set_property -dict { PACKAGE_PIN D19   IOSTANDARD LVCMOS33 } [get_ports { qspi_dq[1] }]; #IO_L1N_T0_D01_DIN_14 Sch=qspi_dq[1]"
+    },
+    {
+      "id": "F116",
+      "claim": "Port qspi_dq[2] is FPGA pin G18.",
+      "value": "G18",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 98",
+      "quote": "#set_property -dict { PACKAGE_PIN G18   IOSTANDARD LVCMOS33 } [get_ports { qspi_dq[2] }]; #IO_L2P_T0_D02_14 Sch=qspi_dq[2]"
+    },
+    {
+      "id": "F117",
+      "claim": "Port qspi_dq[3] is FPGA pin F18.",
+      "value": "F18",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 99",
+      "quote": "#set_property -dict { PACKAGE_PIN F18   IOSTANDARD LVCMOS33 } [get_ports { qspi_dq[3] }]; #IO_L2N_T0_D03_14 Sch=qspi_dq[3]"
+    },
+    {
+      "id": "F118",
+      "claim": "Port RamOEn is FPGA pin P19.",
+      "value": "P19",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 129",
+      "quote": "#set_property -dict { PACKAGE_PIN P19   IOSTANDARD LVCMOS33 } [get_ports { RamOEn     }]; #IO_L10P_T1_D14_14 Sch=sram-oe"
+    },
+    {
+      "id": "F119",
+      "claim": "Port RamWEn is FPGA pin R19.",
+      "value": "R19",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 130",
+      "quote": "#set_property -dict { PACKAGE_PIN R19   IOSTANDARD LVCMOS33 } [get_ports { RamWEn     }]; #IO_L10N_T1_D15_14 Sch=sram-we"
+    },
+    {
+      "id": "F120",
+      "claim": "Port RamCEn is FPGA pin N19.",
+      "value": "N19",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, line 131",
+      "quote": "#set_property -dict { PACKAGE_PIN N19   IOSTANDARD LVCMOS33 } [get_ports { RamCEn     }]; #IO_L9N_T1_DQS_D13_14 Sch=sram-ce"
+    },
+    {
+      "id": "F121",
+      "claim": "The clock constraint is an 83.33 ns period.",
+      "value": "83.33 ns",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, clock section",
+      "quote": "#create_clock -add -name sys_clk_pin -period 83.33 -waveform {0 41.66} [get_ports {sysclk}];"
+    },
+    {
+      "id": "F122",
+      "claim": "The SRAM address and data pins.",
+      "value": "MemAdr[0..18]: M18, M19, K17, N17, P17, P18, R18, W19, U19, V19, W18, T17, T18, U17, U18, V16, W16, W17, V15; MemDB[0..7]: W15, W13, W14, U15, U16, V13, V14, U14",
+      "source": "master-xdc",
+      "locator": "Cmod-A7-Master.xdc, lines 102-128",
+      "quote": "#set_property -dict { PACKAGE_PIN M18   IOSTANDARD LVCMOS33 } [get_ports { MemAdr[0]  }]; #IO_L11P_T1_SRCC_14 Sch=sram- a[0] ... #set_property -dict { PACKAGE_PIN U14   IOSTANDARD LVCMOS33 } [get_ports { MemDB[7]   }]; #IO_25_14 Sch=sram-dq[7]"
+    },
+    {
+      "id": "F123",
+      "claim": "Vivado's board files give the same pins for the clock, LEDs, buttons, serial port, flash, SRAM and JA.",
+      "value": "Compared by script, no difference",
+      "source": "vivado-board-files",
+      "locator": "part0_pins.xml, index 0-52",
+      "quote": "<pin index=\"0\" name =\"clk\" iostandard=\"LVCMOS33\" loc=\"L17\"/> ... <pin index=\"52\" name =\"JA10\" iostandard=\"LVCMOS33\" loc=\"K18\"/>"
+    },
+    {
+      "id": "F124",
+      "claim": "Vivado offers BTN0 as the reset signal.",
+      "value": "Reset (BTN0)",
+      "source": "vivado-board-files",
+      "locator": "board.xml, component reset",
+      "quote": "<component name=\"reset\" display_name=\"Reset (BTN0)\" type=\"chip\" sub_type=\"reset\" major_group=\"Reset\">"
+    },
+    {
+      "id": "F125",
+      "claim": "The serial LED sits beside DIP pin 25.",
+      "value": "Blinks with TX or RX",
+      "source": "reference-manual",
+      "locator": "Page 7, section 6",
+      "quote": "the LED next to DIP pin 25 will blink in response to TX or RX traffic."
+    },
+    {
+      "id": "F126",
+      "claim": "The SRAM is an ISSI IS61WV5128BLL-10BLI, 512 KB, 19 address, 8 data and 3 control signals, usable at 8 ns.",
+      "value": "As claimed",
+      "source": "reference-manual",
+      "locator": "Page 5, section 3",
+      "quote": "The Cmod A7 includes 512 KB of Static Random-Access Memory (SRAM). This memory has a standard, easy-to-use parallel interface with 19 address signals, 8 bi-directional data signals, and 3 control signals. The part used is the ISSI IS61WV5128BLL-10BLI. ... This allows the IS61WV5128BLL-10BLI part to be written to and read from with 8 ns access times."
+    },
+    {
+      "id": "F127",
+      "claim": "SRAM CE, OE and WE are active low.",
+      "value": "Overbars on CE, OE, WE",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 6 MEMORY, IC9",
+      "quote": "IS61WV5128BLL-10BLI IC9 | CE G3 | OE G2 | WE B3 (each with an overbar)"
+    },
+    {
+      "id": "F128",
+      "claim": "The Rev C.0 flash is a Macronix MX25L3233FZBI-08G.",
+      "value": "MX25L3233FZBI-08G/Q",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 2 CONFIG, SPI FLASH, IC3",
+      "quote": "IC3 MX25L3233FZBI-08G/Q"
+    },
+    {
+      "id": "F129",
+      "claim": "The Rev B.1 flash is a Micron N25Q032A.",
+      "value": "N25Q032A13EF440F",
+      "source": "schematic-rev-b",
+      "locator": "Sheet 2 CONFIG, SPI FLASH, IC3",
+      "quote": "IC3 N25Q032A13EF440F"
+    },
+    {
+      "id": "F130",
+      "claim": "The manual names the Micron N25Q032A; a design takes 17,536,096 bits, leaving just over 2 MB.",
+      "value": "N25Q032A",
+      "source": "reference-manual",
+      "locator": "Page 5, section 4",
+      "quote": "FPGA configuration files can be written to the Quad-SPI Flash (Micron part number N25Q032A) ... An Artix-7 35T or 15T configuration file requires 17,536,096 bits of memory, leaving about half of the flash device (just over 2MB) available for user data."
+    },
+    {
+      "id": "F131",
+      "claim": "Flash writing takes up to four to five minutes; loading less than a second.",
+      "value": "As claimed",
+      "source": "reference-manual",
+      "locator": "Page 5, section 2.2",
+      "quote": "Programming the flash can take as long as four to five minutes ... Once written, however, FPGA configuration can be very fast—less than a second."
+    },
+    {
+      "id": "F132",
+      "claim": "The flash clock can be driven from E19 without STARTUPE2.",
+      "value": "E19",
+      "source": "reference-manual",
+      "locator": "Pages 5-6, section 4",
+      "quote": "on the Cmod A7 the SCK signal is routed to an additional general purpose pin that can be accessed after configuration (pin E19). This allows access to this pin without having to instantiate the special FPGA primitive called STARTUPE2."
+    },
+    {
+      "id": "F133",
+      "claim": "E19 reaches QSPI_SCK through 49.9 Ω.",
+      "value": "R29 49.9",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 2 CONFIG, SPI FLASH, R29",
+      "quote": "QSPI_SCK R29 49.9 E19 IO_L3N_T0_DQS_EMCCLK_14"
+    },
+    {
+      "id": "F134",
+      "claim": "The flash package is an 8-USON, 4 x 3 mm, 0.55 mm high.",
+      "value": "4.00 x 3.00 x 0.55 mm nominal",
+      "source": "flash-datasheet",
+      "locator": "Ordering information, page 76; package outline 20-3, page 80",
+      "quote": "MX25L3233FZBI-08G 133 -40°C to 85°C 8-USON (4x3mm) | A Nom. 0.55, D Nom. 4.00, E Nom. 3.00"
+    },
+    {
+      "id": "F135",
+      "claim": "The clock is 12 MHz on L17; too slow for a PLL (19 MHz minimum), fine for an MMCM.",
+      "value": "12 MHz; L17",
+      "source": "reference-manual",
+      "locator": "Page 6, section 5",
+      "quote": "The Cmod A7 board includes a single 12 MHz clock input connected to pin L17 (L17 is a MRCC input on bank 14). The input clock can drive MMCMs ... The 12 MHz input clock cannot directly drive a PLL because they have a minimum input frequency of 19 MHz."
+    },
+    {
+      "id": "F136",
+      "claim": "The FPGA's clock comes from the USB circuit's 12 MHz, and the separate oscillator IC4 is not fitted.",
+      "value": "USB_12MHZ through R80 49.9 to GCLK; IC4 No Load",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 3 FPGA BANKS, bottom",
+      "quote": "USB_12MHZ R80 49.9 GCLK | IC4 No Load ASEM1-100.000MHZ-LC-T"
+    },
+    {
+      "id": "F137",
+      "claim": "A metal-can part is fitted on top between the USB chip and the FPGA; the bare four-pad footprint underneath is IC4.",
+      "value": "Can on top, bare pads marked IC4 below. Read as the 12 MHz oscillator by elimination: no source names it (schematic sheet 5 is blank).",
+      "source": "photo-top",
+      "locator": "Between IC6 and IC2; underside photo, IC4",
+      "quote": "Metal can on four pads; underside: IC4, four bare pads"
+    },
+    {
+      "id": "F138",
+      "claim": "The buttons read high while pressed and go through series resistors.",
+      "value": "Active high",
+      "source": "reference-manual",
+      "locator": "Page 7, section 7",
+      "quote": "The push buttons are connected to the FPGA via series resistors to prevent damage from inadvertent short circuits ... normally generate a low output when they are at rest, and a high output only when they are pressed."
+    },
+    {
+      "id": "F139",
+      "claim": "LD1 and LD2 light on a high level, through 330 Ω.",
+      "value": "Active high",
+      "source": "reference-manual",
+      "locator": "Page 8, section 7",
+      "quote": "The two individual high-efficiency LEDs are anode-connected to the FPGA via 330-ohm resistors, so they will turn on when a logic high voltage is applied to their respective I/O pin."
+    },
+    {
+      "id": "F140",
+      "claim": "The colour LED lights on a low level.",
+      "value": "Active low",
+      "source": "reference-manual",
+      "locator": "Page 8, section 7.1",
+      "quote": "The anodes of these LEDs are connected to the 3.3V rail, and the cathodes are connected to FPGA signals. Driving one of the RGB LED signals connected to the FPGA low will cause current to flow through the corresponding LED, illuminating it."
+    },
+    {
+      "id": "F141",
+      "claim": "Digilent recommends PWM at 50 % or less for the colour LED.",
+      "value": "At most 50 % duty",
+      "source": "reference-manual",
+      "locator": "Page 8, section 7.1, Note",
+      "quote": "Digilent strongly recommends the use of pulse-width modulation (PWM) when driving the tri-color LED. ... You can avoid this by ensuring that none of the tri-color signals are driven with more than 50% duty cycle."
+    },
+    {
+      "id": "F142",
+      "claim": "LED wiring and names: LD1 on net LED1, LD2 on LED2, LD0 on LED0_B, LED0_R and LED0_G with its anodes at 3.3 V.",
+      "value": "As claimed",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 1, LD0, LD1, LD2",
+      "quote": "VCC3V3 R1 182 LD0 B LED0_B | R2 182 R LED0_R | R3 100 G LED0_G | LED1 R4 330 LD1 | LED2 R5 330 LD2 GND"
+    },
+    {
+      "id": "F143",
+      "claim": "LD3 is the DONE LED.",
+      "value": "DONE through R40 to LD3",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 2 CONFIG, SPI FLASH, LD3",
+      "quote": "DONE | R40 100 | LD3 | GND"
+    },
+    {
+      "id": "F144",
+      "claim": "The DONE LED lights once the FPGA is programmed.",
+      "value": "As claimed",
+      "source": "reference-manual",
+      "locator": "Page 4, section 2",
+      "quote": "After being successfully programmed, the FPGA will cause the “DONE” LED to illuminate."
+    },
+    {
+      "id": "F145",
+      "claim": "LD5 is the power LED, lit from the regulator's power-good output.",
+      "value": "PGOOD, Q2, LD5",
+      "source": "schematic-rev-c",
+      "locator": "Sheet 7 POWER, LD5",
+      "quote": "VCC3V3 | LD5 | R78 680 | Q2 | PGOOD"
+    },
+    {
+      "id": "F146",
+      "claim": "LD5 is named the power-on LED.",
+      "value": "LD5",
+      "source": "reference-manual",
+      "locator": "Page 2, Figure 1.1",
+      "quote": "Power On LED (LD5)"
+    },
+    {
+      "id": "F147",
+      "claim": "A design in the FPGA is lost without power; one in the flash loads at power-on.",
+      "value": "As claimed",
+      "source": "reference-manual",
+      "locator": "Page 4, section 2",
+      "quote": "it remains valid until it is erased by removing board power or by writing a new configuration file using the JTAG port. | On power-up the Cmod A7 is programmed by the Quad-SPI flash."
+    },
+    {
+      "id": "F148",
+      "claim": "The Pmod socket stands upright.",
+      "value": "Openings face up",
+      "source": "photo-oblique",
+      "locator": "Pmod socket JA",
+      "quote": "Twelve openings on top of the socket, body standing on the board"
+    },
+    {
+      "id": "F149",
+      "claim": "The regulator IC10 and the diode D1 sit on the underside; the board prints REV B.",
+      "value": "As claimed",
+      "source": "photo-bottom",
+      "locator": "Silk beside the parts",
+      "quote": "IC10 | D1 | REV B | PB200-328"
+    },
+    {
+      "id": "F150",
+      "claim": "The board is 69.85 mm by 17.78 mm (2.75 by 0.70 in).",
+      "value": "Mechanical1 lines form a rectangle from (25.4, 26.67) to (95.25, 44.45) mm",
+      "source": "mechanical-drawing",
+      "locator": "Mechanical_Cmod_A7.pdf, overall dimension lines; Cmod_A7_DXF.DXF layer Mechanical1",
+      "quote": "2.75in / 0.70in"
+    },
+    {
+      "id": "F151",
+      "claim": "The two rows are 15.24 mm (0.6 in) apart.",
+      "value": "24 pads at z -7.62 and 24 at z 7.62",
+      "source": "mechanical-drawing",
+      "locator": "Mechanical_Cmod_A7.pdf, 0.60in dimension; DXF layer PadHoleLayer",
+      "quote": "0.60in"
+    },
+    {
+      "id": "F152",
+      "claim": "The drilled pads of J1, J2 and JA fix where every header pin sits.",
+      "value": "Site coordinates: J1 pin 1 (26.035, -7.62), J2 pin 25 (-32.385, 7.62), JA pin 1 (29.865, -6.35). Second JA row 2.5 mm nearer the edge.",
+      "source": "mechanical-drawing",
+      "locator": "Cmod_A7_DXF.DXF layer PadHoleLayer, circles of diameter 1.067",
+      "quote": "CIRCLE, PadHoleLayer, 1.067 mm (60 of them)"
+    },
+    {
+      "id": "F153",
+      "claim": "Digilent's manual and schematics carry no open licence.",
+      "value": "All rights reserved",
+      "source": "reference-manual",
+      "locator": "Footer, every page",
+      "quote": "Copyright Digilent, Inc. All rights reserved."
+    },
+    {
+      "id": "F154",
+      "claim": "digilent-xdc is under the MIT licence.",
+      "value": "MIT",
+      "source": "master-xdc",
+      "locator": "License.txt",
+      "quote": "MIT License Copyright (c) 2017 Digilent"
+    },
+    {
+      "id": "F155",
+      "claim": "vivado-boards is under the MIT licence.",
+      "value": "MIT",
+      "source": "vivado-board-files",
+      "locator": "License.txt",
+      "quote": "MIT License Copyright (c) 2021 Digilent, Inc."
+    }
+  ],
+  "conflictsBetweenSources": [
+    "Lowest VU. schematic-rev-c sheet 7: 'Note: VU must be between 4.5 and 5.5V for safe operation.' reference-manual Table 1.1.1: 3.32/5/5.5. shop-page: 'external 3.3-5.5V supply'. The page follows the narrower 4.5 to 5.5 V (README rule 3) and shows the manual's figures in the note.",
+    "Signal pin maximum. reference-manual Table 8.1: 3.4 V recommended, 3.75 V absolute. artix7-datasheet: VCCO + 0.20 V and VCCO + 0.55 V, which is 3.5 V and 3.85 V at 3.3 V. The page follows Digilent's lower values for the breadboard pins and AMD's for the Pmod signals, for which Digilent gives none.",
+    "Pmod supply current. reference-manual section 9: 'can deliver up to 1A of current, but care must be taken not to exceed any of the power budgets of the onboard regulators'. reference-manual Table 1.1: VCC3V3 0.6 A. The page uses 0.6 A for everything on the 3.3 V supply.",
+    "Pmod socket direction. reference-manual section 9: 'Pmod connecters are 2x6, right-angle, 100-mil spaced female connectors'. photo-top and photo-oblique show an upright socket. The page draws the photos' upright one.",
+    "Flash part. schematic-rev-c IC3 'MX25L3233FZBI-08G/Q'; schematic-rev-b IC3 'N25Q032A13EF440F'; reference-manual section 4 'Micron part number N25Q032A'. The page follows Rev C.0.",
+    "Colour LED level. reference-manual 7.1 says low lights a colour, then 'Driving any of the inputs to a steady logic ‘1’ will result in the LED being illuminated at an uncomfortably bright level'. schematic-rev-c sheet 1 has the anodes at VCC3V3 and the cathodes at the FPGA. The page says low lights it.",
+    "Security chip IC1. schematic-rev-c and schematic-rev-b sheet 1: 'IC1 No Load ATSHA204A-MAHCZ-T'. master-xdc: '## Crypto 1 Wire Interface' crypto_sda on D17. photo-top (Rev B) shows a chip at IC1. The page does not draw it (part numbers and fitting: schematic of the revision modelled).",
+    "Revision. shop-page links Rev C.0 (2019); reference-manual 'applies to the Cmod A7 Rev. B'; master-xdc 'for the CmodA7 rev. B'; vivado-board-files B.0; photo-bottom silk 'REV B'. The page models C.0.",
+    "FPGA name. schematic-rev-c prints XC7A15T-1CPG236C on every FPGA symbol; reference-manual lists both variants and says the FPGA is the only difference; shop-page sells the 35T. The page models the 35T.",
+    "Oscillator size. mechanical-drawing outlines a 3.2 x 5.0 mm body at (-15.62, -2.84); photo-top (Rev B) shows a can of about 2.5 x 3.0 mm on the same four pads. The page draws the drawing's outline (README: the footprint the board file places).",
+    "Manual version. The shop page links an HTML manual that may be newer than the 2019 PDF. It answers 403 to scripts and was not read."
+  ],
+  "alsoWorthKnowing": [
+    "Twelve more breadboard pins (PIO01, 02, 04, 06, 10, 11, 12, 14, 17, 20, 21, 22) sit on FPGA pins whose names carry auxiliary analog channels (AD5, AD6, AD7, AD13, AD14, AD15; master-xdc comments). Digilent calls only pins 15 and 16 analog and gives only those a scaling circuit, so only they carry the analog-in tag.",
+    "Clock-capable breadboard pins (names with MRCC or SRCC, P side): PIO03 A16, PIO05 C15, PIO18 N3, PIO36 W5, PIO38 U4, PIO46 W7, PIO47 U8 (master-xdc comments).",
+    "Every pin line in the constraint file is commented out; uncomment the ones you use and rename the ports (master-xdc lines 2-4). Unlike the Basys 3 file it has no configuration lines at the end.",
+    "The constraint file calls the SRAM \"Cellular RAM\" and Vivado calls it \"Cell RAM\" (master-xdc; vivado-board-files). It is an ordinary SRAM (reference-manual section 3).",
+    "The mode pins are strapped by resistors to start from the flash: \"Defaults to SPI Programming\" (schematic-rev-c sheet 2, R41 to R43). There is no mode jumper.",
+    "The XADC uses its own on-chip reference on this board: VREFP and VREFN are tied to XADCGND (schematic-rev-c sheet 2).",
+    "The SRAM's part number ends in -10, but Digilent says 8 ns works because the 3.3 V supply is held to better than 5 % (reference-manual section 3)."
+  ],
+  "leftOut": [
+    "What happened to the Cmod A7-15T: no Digilent document that could be opened says whether it is still made. The shop page sells the 35T only and does not mention it. The HTML reference pages, which may say so, answer 403 to scripts.",
+    "Absolute maximum for AIN15 and AIN16: Digilent gives only the measuring range.",
+    "Current per signal pin, total signal current, current available from VU, and the current a supply must give: not given by Digilent.",
+    "Absolute maximum for VU: Digilent gives only the operating range.",
+    "IC5 (a small square chip on top beside the oscillator), IC7 (six legs, underside) and the USB wiring: schematic sheet 5 is published blank, so no source names them.",
+    "The oscillator's part number and designator: it belongs to the blank sheet.",
+    "The serial LED's designator: it belongs to the blank sheet, and the manual names it only by its place.",
+    "IC4 (bare pads), IC1 (not fitted on the schematic), Q1, Q2, inductors L1 to L3, resistors and capacitors: support parts no watch-out names.",
+    "SRAM body height: ISSI's data sheet did not open as a PDF, so the height is an estimate."
+  ],
+  "secondPass": [
+    {
+      "id": "F1 to F155",
+      "verdict": "confirmed",
+      "note": "Second reader, 2026-12-22, on the saved copies: 128 quotes matched by script, 27 readings of schematics, figures, photos and the drawing by eye. Pins 60 of 60, FPGA balls 56 of 56, positions 60 of 60 at 0.000 mm, parts 16 of 16. Corrections went into board.json: the board-off limit and a recommended range for JA, the oscillator named as our reading, the flash suffix 08G/Q, and \"can take less than a second\"."
+    }
+  ],
+  "missing": []
+}
